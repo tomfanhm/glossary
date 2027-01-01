@@ -449,3 +449,125 @@ terms:
         name: スコープ限定APIキーとプレフィックス設計
         summary: シークレットスキャンで検知可能な識別プレフィックス、細かな権限スコープ、有効期限を備えた高エントロピーAPIキーを発行し、ハッシュ化して保存する設計。
         prompt_example: "`sk_live_<32-byte-base62>` 形式のAPIキー発行サービスを設計してください。DBにはプレフィックスとSHA-256ハッシュのみを保存し、明示的な権限スコープと任意のIP許可リストを必須とし、即時失効に対応させてください。"
+
+  - id: oauth-pushed-authorization-requests
+    term: OAuth 2.0 Pushed Authorization Requests (PAR)
+    tags:
+      - security
+      - oauth
+      - authentication
+    related:
+      - pkce
+      - oidc-discovery
+      - oauth-mix-up-and-login-csrf
+    translations:
+      en:
+        name: OAuth 2.0 Pushed Authorization Requests (PAR)
+        summary: "An OAuth 2.0 extension (RFC 9126) where the client authenticates and sends authorization parameters directly to the authorization server over a back-channel `/par` endpoint, then redirects the browser with only a short-lived opaque `request_uri` to prevent front-channel parameter tampering."
+        prompt_example: "Upgrade our OAuth 2.0 login flow to use Pushed Authorization Requests (PAR): POST `client_id`, `redirect_uri`, `scope`, `state`, and PKCE `code_challenge` to the IdP's `pushed_authorization_request_endpoint` with client authentication, then redirect the user agent using only `client_id` and the returned `request_uri`."
+      zh-Hant:
+        name: OAuth 2.0 推送授權請求（PAR）
+        summary: "一種 OAuth 2.0 擴充規範（RFC 9126），由客戶端先透過後端通道 `/par` 端點驗證身分並送出授權參數，再僅以短效不透明 `request_uri` 導向瀏覽器，徹底防範前端網址列參數遭竄改或外洩。"
+        prompt_example: "請將我們的 OAuth 2.0 登入流程升級為推送授權請求（PAR）：先攜帶客戶端憑證將 `client_id`、`redirect_uri`、`scope`、`state` 與 PKCE `code_challenge` 以 POST 送至 IdP 的 `pushed_authorization_request_endpoint`，再僅用 `client_id` 與回傳的 `request_uri` 重新導向瀏覽器。"
+      ja:
+        name: OAuth 2.0 Pushed Authorization Requests（PAR）
+        summary: "クライアントが認証済みバックチャネルの `/par` エンドポイントへ認可パラメータを事前送信し、ブラウザのリダイレクトには短命で不透明な `request_uri` のみを使うことでフロントチャネル改ざんを防ぐOAuth 2.0拡張（RFC 9126）。"
+        prompt_example: "OAuth 2.0ログインフローをPushed Authorization Requests（PAR）対応にしてください。クライアント認証付きで `client_id`・`redirect_uri`・`scope`・`state`・PKCE `code_challenge` を `pushed_authorization_request_endpoint` へPOSTし、ブラウザには `client_id` と返却された `request_uri` のみでリダイレクトしてください。"
+
+  - id: oauth-token-exchange
+    term: OAuth 2.0 Token Exchange (RFC 8693)
+    tags:
+      - security
+      - oauth
+      - microservices
+    related:
+      - short-lived-credentials
+      - confused-deputy-problem
+      - impersonation-audit-trail
+      - zero-trust-networking
+    translations:
+      en:
+        name: OAuth 2.0 Token Exchange (RFC 8693)
+        summary: "A standardized protocol for trading an incoming end-user access token at a security token service for a newly minted, audience-restricted, least-privilege downstream token—preventing over-scoped token forwarding across internal microservices."
+        prompt_example: "Replace raw Bearer token forwarding between our API gateway and billing service with OAuth 2.0 Token Exchange (RFC 8693): exchange the user's incoming JWT for a 2-minute token scoped strictly to `aud: billing-service` and `scope: invoices:read`, preserving the calling service in the `act` claim."
+      zh-Hant:
+        name: OAuth 2.0 權杖交換（RFC 8693）
+        summary: "一套標準化協定，讓中繼服務向安全權杖服務將收到的終端使用者權杖換發為僅限特定受眾與最小權限的下游權杖，避免在微服務間直接轉發權限過大的權杖而引發權限混淆。"
+        prompt_example: "請以 OAuth 2.0 權杖交換（RFC 8693）取代 API 閘道至帳務服務的原始 Bearer 權杖轉發：將使用者 JWT 換發為效期 2 分鐘、限定 `aud: billing-service` 與 `scope: invoices:read` 的下游權杖，並在 `act` 宣告中保留呼叫端服務身分。"
+      ja:
+        name: OAuth 2.0 トークン交換（RFC 8693）
+        summary: "受信したエンドユーザーのアクセストークンをSTSで受け渡し先限定の最小権限トークンへ交換する標準プロトコル。マイクロサービス間での過剰権限トークン転送や混乱した代理人問題を防止する。"
+        prompt_example: "APIゲートウェイから請求サービスへの生Bearerトークン転送をOAuth 2.0 Token Exchange（RFC 8693）に置き換えてください。受信JWTを `aud: billing-service` と `scope: invoices:read` に限定した有効期限2分のトークンへ交換し、呼び出し元サービスを `act` クレームに記録してください。"
+
+  - id: transaction-authorization-dynamic-linking
+    term: Transaction Authorization & Dynamic Linking
+    tags:
+      - security
+      - authentication
+      - payments
+    related:
+      - step-up-authentication
+      - webauthn-passkeys
+      - digital-signature-ed25519
+    translations:
+      en:
+        name: Transaction Authorization & Dynamic Linking
+        summary: "Bind a one-time cryptographic approval (such as a WebAuthn challenge or signed OTP) directly to the exact high-risk transaction payload—recipient, amount, currency, and nonce—so an attacker with an active session cannot alter parameters after user consent."
+        prompt_example: "Implement dynamic linking for wire transfers: generate a server-side WebAuthn challenge derived from `SHA-256(transferId || payeeId || amountCents || currency || nonce)`, display the exact summary during approval, and verify on the server that the signed challenge matches the immutable pending transaction before execution."
+      zh-Hant:
+        name: 交易授權與動態連結
+        summary: "將一次性加密授權證明（如 WebAuthn 挑戰值或簽章 OTP）直接與高風險交易的精確參數（受款人、金額、幣別與隨機數）綁定，防止擁有有效工作階段的攻擊者在使用者確認後竄改交易內容。"
+        prompt_example: "請為匯款功能實作動態連結交易授權：由伺服器端以 `SHA-256(transferId || payeeId || amountCents || currency || nonce)` 產生 WebAuthn 挑戰值、於授權畫面顯示完整交易摘要，並在執行前驗證簽章挑戰值與不可變待處理交易完全一致。"
+      ja:
+        name: トランザクション認可とダイナミックリンキング
+        summary: "送金先・金額・通貨・Nonceなどの高リスク取引パラメータそのものに一回限りの暗号学的承認（WebAuthnチャレンジや署名付きOTP）を紐付け、承認後のパラメータ改ざんを構造的に防ぐ仕組み。"
+        prompt_example: "送金処理にダイナミックリンキングを実装してください。サーバー側で `SHA-256(transferId || payeeId || amountCents || currency || nonce)` からWebAuthnチャレンジを生成し、承認画面に取引内容を明示したうえで、実行前に署名済みチャレンジと未確定トランザクションの一致を検証してください。"
+
+  - id: device-bound-session-credentials
+    term: Device-Bound Session Credentials (DBSC)
+    tags:
+      - security
+      - session-management
+      - authentication
+    related:
+      - token-binding
+      - session-fixation-protection
+      - cookie-prefixes-hardening
+      - short-lived-credentials
+    translations:
+      en:
+        name: Device-Bound Session Credentials (DBSC)
+        summary: "A defense against post-login cookie theft and infostealers that binds short-lived session cookies to a hardware-backed asymmetric key pair stored on the user's device, requiring signed proof-of-possession challenges to refresh the session."
+        prompt_example: "Add Device-Bound Session Credentials (DBSC) support alongside short-lived session cookies: register the client's device-bound public key at login via `Sec-Session-Registration`, issue 10-minute session cookies, and require a signed JWT challenge proof on the `/auth/session-refresh` endpoint to mint a fresh cookie."
+      zh-Hant:
+        name: 裝置綁定工作階段憑證（DBSC）
+        summary: "透過將短效工作階段 Cookie 與儲存在使用者裝置硬體安全模組中的非對稱金鑰對綁定，並於更新工作階段時驗證簽章持有證明，有效阻斷惡意軟體竊取 Cookie 後的異地重放。"
+        prompt_example: "請為短效工作階段 Cookie 實作裝置綁定工作階段憑證（DBSC）：登入時透過 `Sec-Session-Registration` 註冊客戶端裝置公鑰、核發 10 分鐘效期 Cookie，並要求 `/auth/session-refresh` 端點驗證簽章挑戰證明後才換發新 Cookie。"
+      ja:
+        name: デバイスバインドセッション資格情報（DBSC）
+        summary: "短命なセッションCookieをユーザー端末のハードウェア保護された非対称鍵ペアに紐付け、セッション更新時に署名付き所持証明を要求することで、インフォスティーラー等によるCookie窃取・再利用を無力化する防御技術。"
+        prompt_example: "短命セッションCookieと組み合わせてDBSC（Device-Bound Session Credentials）を実装してください。ログイン時に `Sec-Session-Registration` で端末公開鍵を登録し、有効期限10分のCookieを発行し、`/auth/session-refresh` で署名済みチャレンジを検証したときのみ更新してください。"
+
+  - id: saml-assertion-validation
+    term: Strict SAML Assertion & Signature Validation
+    tags:
+      - security
+      - sso
+      - authentication
+    related:
+      - xxe-entity-expansion
+      - oidc-discovery
+      - session-fixation-protection
+    translations:
+      en:
+        name: Strict SAML Assertion & Signature Validation
+        summary: "Prevent XML Signature Wrapping (XSW), comment-truncation spoofing, and assertion replay in enterprise SAML SSO by validating XML schemas, verifying the cryptographic signature covers the exact parsed `<Assertion>` or `<Response>` element, and enforcing `InResponseTo`, `Audience`, `Recipient`, `NotOnOrAfter`, and a replay cache."
+        prompt_example: "Harden our SAML 2.0 Service Provider callback handler: disable external XML entities, verify the XMLDSig signature against the pinned IdP X.509 certificate on the exact assertion node used for identity extraction, reject comments inside `NameID`, enforce `Audience`, `Recipient`, and `NotOnOrAfter`, and store consumed Assertion IDs in Redis until expiration."
+      zh-Hant:
+        name: 嚴格 SAML 斷言與簽章驗證
+        summary: "針對企業級 SAML 單一登入防範 XML 簽章包裝（XSW）、註解截斷偽造與斷言重放：強制驗證 XML 結構、確認簽章涵蓋實際解析的 `<Assertion>` 或 `<Response>` 節點，並嚴格核對 `InResponseTo`、`Audience`、`Recipient`、`NotOnOrAfter` 與重放快取。"
+        prompt_example: "請強化 SAML 2.0 SP 回呼處理器：停用外部 XML 實體、以釘選的 IdP X.509 憑證驗證實際取出使用者身分之 `<Assertion>` 節點的 XMLDSig 簽章、拒絕含註解的 `NameID`、強制核對 `Audience`/`Recipient`/`NotOnOrAfter`，並將已使用的 Assertion ID 寫入 Redis 防重放。"
+      ja:
+        name: 厳格なSAMLアサーションおよび署名検証
+        summary: "エンタープライズSAML SSOにおけるXML署名ラッピング（XSW）、コメント挿入によるなりすまし、アサーションリプレイを防ぐため、実際に参照する `<Assertion>` ノードへの署名範囲確認と `InResponseTo`・`Audience`・`NotOnOrAfter`・リプレイキャッシュ検証を徹底する対策。"
+        prompt_example: "SAML 2.0 SPのコールバック処理を強化してください。外部XMLエンティティを無効化し、固定したIdP証明書で実際にID抽出に使う `<Assertion>` ノードのXMLDSig署名を検証し、`NameID` 内のコメントを拒否、`Audience`・`Recipient`・`NotOnOrAfter` とRedisによるAssertion IDリプレイ防止を実装してください。"

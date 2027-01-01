@@ -441,3 +441,149 @@ terms:
         name: サブリソース完全性（SRI）
         summary: "外部CDNから読み込む `<script>` や `<link>` にSHA-384/SHA-512の `integrity` ハッシュと `crossorigin=\"anonymous\"` を付与し、CDN改ざん時にブラウザが実行を拒否するようにする仕組み。"
         prompt_example: "ビルドパイプラインで外部CDNの `<script>`・`<link>` タグすべてにSHA-384のSRI（`integrity` 属性）と `crossorigin=\"anonymous\"` を自動付与し、SRI未設定の外部アセットを拒否するCIチェックを追加してください。"
+
+  - id: trusted-types-dom-xss
+    term: Trusted Types API for DOM XSS Prevention
+    tags:
+      - security
+      - web
+      - xss
+    related:
+      - content-security-policy
+      - output-encoding-sanitization
+      - dom-clobbering
+    translations:
+      en:
+        name: Trusted Types API for DOM XSS Prevention
+        summary: "A browser-enforced CSP mechanism (`require-trusted-types-for 'script'`) that locks down dangerous DOM injection sinks (`innerHTML`, `document.write`, `eval`) so they reject raw strings and only accept typed objects produced by audited `TrustedTypePolicy` sanitizers."
+        prompt_example: "Enable Trusted Types across our web app: add `require-trusted-types-for 'script'; trusted-types dompurify-policy` to the CSP header, wrap all DOMPurify HTML sanitization calls in a single `window.trustedTypes.createPolicy('dompurify-policy', ...)` module, and remove direct `innerHTML` string assignments."
+      zh-Hant:
+        name: 防範 DOM XSS 的 Trusted Types API
+        summary: "由瀏覽器透過 CSP（`require-trusted-types-for 'script'`）強制執行的安全機制，封鎖 `innerHTML`、`document.write`、`eval` 等高風險 DOM 匯入點，拒絕原始字串並僅接受經稽核 `TrustedTypePolicy` 產出的型別化物件。"
+        prompt_example: "請為前端應用啟用 Trusted Types：在 CSP 標頭中加入 `require-trusted-types-for 'script'; trusted-types dompurify-policy`，將所有 DOMPurify 淨化邏輯集中至單一 `window.trustedTypes.createPolicy('dompurify-policy', ...)` 模組，並消除直接指派字串給 `innerHTML` 的程式碼。"
+      ja:
+        name: DOM XSS対策のTrusted Types API
+        summary: "CSPの `require-trusted-types-for 'script'` により `innerHTML` や `eval` などの危険なDOMシンクへの生文字列代入をブラウザ側で拒否し、監査済みの `TrustedTypePolicy` が生成した型付きオブジェクトのみを許可する仕組み。"
+        prompt_example: "WebアプリでTrusted Typesを有効化してください。CSPヘッダーに `require-trusted-types-for 'script'; trusted-types dompurify-policy` を追加し、すべてのDOMPurifyサニタイズ処理を単一の `trustedTypes.createPolicy` モジュールへ集約して生の `innerHTML` 代入を排除してください。"
+
+  - id: cookie-prefixes-hardening
+    term: Cookie Prefixes (`__Host-` & `__Secure-`)
+    tags:
+      - security
+      - cookies
+      - web
+    related:
+      - csrf-synchronizer-token
+      - session-fixation-protection
+      - subdomain-takeover
+      - device-bound-session-credentials
+    translations:
+      en:
+        name: Cookie Prefixes (`__Host-` & `__Secure-`)
+        summary: "Browser-enforced cookie naming conventions—especially `__Host-`, which mandates `Secure`, `Path=/`, and no `Domain` attribute—preventing compromised sibling subdomains or insecure HTTP origins from tossing or shadowing session and CSRF cookies."
+        prompt_example: "Rename our session and CSRF cookies to `__Host-session` and `__Host-csrf`: enforce `Secure`, `HttpOnly` (for session), `SameSite=Lax`, `Path=/`, and omit the `Domain` attribute so sibling subdomains cannot overwrite them via cookie tossing, and add a unit test asserting exact `Set-Cookie` attributes."
+      zh-Hant:
+        name: Cookie 前綴強化（`__Host-` 與 `__Secure-`）
+        summary: "由瀏覽器強制驗證的 Cookie 命名規範（特別是要求必須設定 `Secure`、`Path=/` 且禁止 `Domain` 屬性的 `__Host-`），有效防範遭入侵的相鄰子網域或非加密 HTTP 來源透過 Cookie Tossing 覆蓋工作階段與 CSRF Cookie。"
+        prompt_example: "請將工作階段與 CSRF Cookie 重新命名為 `__Host-session` 與 `__Host-csrf`：強制設定 `Secure`、`HttpOnly`（工作階段）、`SameSite=Lax`、`Path=/` 且不設定 `Domain` 屬性以防子網域 Cookie Tossing，並新增單元測試驗證 `Set-Cookie` 標頭。"
+      ja:
+        name: Cookieプレフィックス強化（`__Host-`・`__Secure-`）
+        summary: "ブラウザが厳格に検証するCookie命名規約（特に `Secure`・`Path=/` 必須かつ `Domain` 属性禁止の `__Host-`）を用い、侵害された別サブドメインやHTTP経由のCookieトッシングによるセッション上書きを防ぐ手法。"
+        prompt_example: "セッションCookieとCSRF Cookieを `__Host-session` と `__Host-csrf` に改名してください。`Secure`・`HttpOnly`（セッション）・`SameSite=Lax`・`Path=/` を強制し `Domain` 属性を省くことでサブドメインからのCookieトッシングを防ぎ、`Set-Cookie` 属性の単体テストを追加してください。"
+
+  - id: fetch-metadata-request-isolation
+    term: Fetch Metadata Resource Isolation (`Sec-Fetch-*`)
+    tags:
+      - security
+      - web
+      - csrf
+    related:
+      - csrf-synchronizer-token
+      - cors-strict-origin
+      - xs-leaks-side-channel
+    translations:
+      en:
+        name: Fetch Metadata Resource Isolation (`Sec-Fetch-*`)
+        summary: "Inspect browser-controlled, JavaScript-immutable `Sec-Fetch-Site`, `Sec-Fetch-Mode`, and `Sec-Fetch-Dest` headers in server middleware to reject unexpected cross-site requests before reaching application logic, defending statelessly against CSRF, XSSI, and XS-Leaks."
+        prompt_example: "Add a Fetch Metadata resource isolation middleware ahead of our API routes: allow requests where `Sec-Fetch-Site` is `same-origin`, `same-site`, or `none`, allow simple top-level `GET` navigations (`Sec-Fetch-Mode: navigate` and `Sec-Fetch-Dest: document`), and return `403 Forbidden` for all other cross-site requests unless explicitly opted in."
+      zh-Hant:
+        name: Fetch Metadata 資源隔離（`Sec-Fetch-*`）
+        summary: "於伺服器中介軟體中檢查瀏覽器自動送出且前端腳本無法偽造的 `Sec-Fetch-Site`、`Sec-Fetch-Mode` 與 `Sec-Fetch-Dest` 標頭，在進入業務邏輯前直接攔截異常跨站請求，提供無狀態的 CSRF、XSSI 與 XS-Leaks 防護。"
+        prompt_example: "請在 API 路由前加入 Fetch Metadata 資源隔離中介軟體：放行 `Sec-Fetch-Site` 為 `same-origin`、`same-site` 或 `none` 的請求，以及頂層 `GET` 導覽（`Sec-Fetch-Mode: navigate` 且 `Sec-Fetch-Dest: document`），其餘未明確開放的跨站請求一律回傳 `403 Forbidden`。"
+      ja:
+        name: Fetch Metadataリソース分離（`Sec-Fetch-*`）
+        summary: "ブラウザが付与しJSから改ざん不可能な `Sec-Fetch-Site`・`Sec-Fetch-Mode`・`Sec-Fetch-Dest` ヘッダーをミドルウェアで検証し、想定外のクロスサイトリクエストをルーティング前に拒否してCSRF・XSSI・XS-Leaksをステートレスに防ぐ対策。"
+        prompt_example: "APIルートの前段にFetch Metadataリソース分離ミドルウェアを追加してください。`Sec-Fetch-Site` が `same-origin`・`same-site`・`none` の場合とトップレベル `GET` ナビゲーション（`Sec-Fetch-Mode: navigate` かつ `Sec-Fetch-Dest: document`）のみ許可し、明示的に許可していない他のクロスサイトリクエストは `403 Forbidden` を返してください。"
+
+  - id: cross-origin-isolation-headers
+    term: Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)
+    tags:
+      - security
+      - web
+      - browser
+    related:
+      - http-security-headers
+      - xs-leaks-side-channel
+      - postmessage-origin-bypass
+    translations:
+      en:
+        name: Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)
+        summary: "Configure `Cross-Origin-Opener-Policy`, `Cross-Origin-Embedder-Policy`, and `Cross-Origin-Resource-Policy` headers to place documents in dedicated browsing context groups, sever cross-origin `window.opener` handles, and block unauthorized cross-origin resource reads or side-channel leaks."
+        prompt_example: "Harden our authenticated web app with cross-origin isolation headers: set `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` on sensitive API and user-asset responses, and `Cross-Origin-Embedder-Policy: credentialless` (or `require-corp`) where `SharedArrayBuffer` or strict process isolation is needed."
+      zh-Hant:
+        name: 跨來源隔離標頭（`COOP`、`COEP`、`CORP`）
+        summary: "透過設定 `Cross-Origin-Opener-Policy`、`Cross-Origin-Embedder-Policy` 與 `Cross-Origin-Resource-Policy` 標頭，將頁面置於獨立瀏覽脈絡群組、切斷跨來源 `window.opener` 參照並阻擋未授權的跨來源資源嵌入與側通道外洩。"
+        prompt_example: "請為登入後的 Web 應用設定跨來源隔離標頭：於頁面回應加上 `Cross-Origin-Opener-Policy: same-origin`，於敏感 API 與使用者資源回應加上 `Cross-Origin-Resource-Policy: same-origin`，並在需要嚴格隔離或 `SharedArrayBuffer` 的路由啟用 `Cross-Origin-Embedder-Policy: credentialless`。"
+      ja:
+        name: クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`）
+        summary: "`Cross-Origin-Opener-Policy`・`Cross-Origin-Embedder-Policy`・`Cross-Origin-Resource-Policy` を設定し、ドキュメントを独立したブラウジングコンテキストへ分離して `window.opener` 参照やクロスオリジン資源読み込み・サイドチャネル漏洩を防ぐ手法。"
+        prompt_example: "認証済みWebアプリにクロスオリジン分離ヘッダーを設定してください。ページに `Cross-Origin-Opener-Policy: same-origin`、機密APIとユーザー資産に `Cross-Origin-Resource-Policy: same-origin` を付与し、厳格な分離が必要なルートでは `Cross-Origin-Embedder-Policy: credentialless` を有効化してください。"
+
+  - id: clickjacking-frame-ancestors
+    term: Clickjacking & DoubleClickjacking Defense
+    tags:
+      - security
+      - web
+      - browser
+    related:
+      - content-security-policy
+      - http-security-headers
+      - cross-origin-isolation-headers
+    translations:
+      en:
+        name: Clickjacking & DoubleClickjacking Defense
+        summary: "Prevent UI redressing attacks by setting CSP `frame-ancestors 'none'` (with `X-Frame-Options: DENY` for legacy browsers) to block hidden iframes, and protect high-value buttons (such as OAuth consent or payouts) against DoubleClickjacking by disabling action controls when the window loses focus until a fresh explicit gesture occurs."
+        prompt_example: "Protect our OAuth consent and billing confirmation pages against both Clickjacking and DoubleClickjacking: send `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`, and disable the confirm button on `window.blur` or tab visibility changes, re-enabling it only after a short delay plus fresh pointer movement inside the focused window."
+      zh-Hant:
+        name: 點擊劫持與雙擊劫持防禦
+        summary: "透過設定 CSP `frame-ancestors 'none'`（並輔以 `X-Frame-Options: DENY` 相容舊瀏覽器）阻擋隱藏 iframe 疊加，同時在 OAuth 授權同意或付款按鈕於視窗失焦時暫時停用控制項，防範跨視窗的雙擊劫持（DoubleClickjacking）。"
+        prompt_example: "請為 OAuth 同意與付款確認頁面加上點擊劫持與雙擊劫持防禦：回應 `Content-Security-Policy: frame-ancestors 'none'` 與 `X-Frame-Options: DENY`，並於 `window.blur` 或分頁切換時停用確認按鈕，須待視窗重新聚焦並經過短暫延遲與有效指標移動後才恢復可點擊。"
+      ja:
+        name: クリックジャッキングおよびダブルクリックジャッキング対策
+        summary: "CSPの `frame-ancestors 'none'`（互換用に `X-Frame-Options: DENY`）で不可視iframe埋め込みを禁止しつつ、OAuth同意や決済ボタンではウィンドウフォーカス喪失時に操作を無効化することで別ウィンドウ悪用のダブルクリックジャッキングも防ぐ防御策。"
+        prompt_example: "OAuth認可同意画面と決済確認画面にクリックジャッキング・ダブルクリックジャッキング対策を実装してください。`Content-Security-Policy: frame-ancestors 'none'` と `X-Frame-Options: DENY` を返し、`window.blur` やタブ切替時に確認ボタンを無効化してフォーカス復帰後の明示的操作まで再有効化しないようにしてください。"
+
+  - id: websocket-origin-and-cswsh-defense
+    term: WebSocket Origin & CSWSH Defense
+    tags:
+      - security
+      - websockets
+      - api
+    related:
+      - csrf-synchronizer-token
+      - cors-strict-origin
+      - websocket-reconnection
+      - rate-limiting
+    translations:
+      en:
+        name: WebSocket Origin & CSWSH Defense
+        summary: "Defend against Cross-Site WebSocket Hijacking (CSWSH)—where browsers attach session cookies to cross-origin WebSocket upgrades without CORS—by strictly validating the `Origin` header on handshake, requiring a single-use short-lived handshake ticket, and enforcing per-message authorization and payload size limits."
+        prompt_example: "Harden our `/ws` WebSocket upgrade handler against CSWSH: reject upgrades whose `Origin` header is not an exact match in our allowlist, issue a 30-second single-use ticket from an authenticated `POST /api/ws-ticket` endpoint instead of trusting cookies alone, enforce a 64 KB max message size, and re-verify permissions on subscribed channels."
+      zh-Hant:
+        name: WebSocket 來源驗證與 CSWSH 防禦
+        summary: "由於瀏覽器在 WebSocket 升級交握時不套用 CORS 卻會自動夾帶 Cookie，需透過嚴格比對 `Origin` 標頭、改用短效單次交握票證，並強制執行每則訊息的授權與大小上限，以防範跨站 WebSocket 劫持（CSWSH）。"
+        prompt_example: "請強化 `/ws` WebSocket 升級處理器以防範 CSWSH：拒絕 `Origin` 標頭未精確符合白名單的連線、改由已驗證的 `POST /api/ws-ticket` 核發 30 秒單次票證（不單靠 Cookie）、限制單則訊息上限 64 KB，並在每次訂閱頻道時重新驗證授權。"
+      ja:
+        name: WebSocket Origin検証とCSWSH対策
+        summary: "ブラウザがCORSなしでCookie付きWebSocketアップグレードを送る挙動を悪用したクロスサイトWebSocketハイジャック（CSWSH）を防ぐため、ハンドシェイク時の厳格な `Origin` 検証、短命ワンタイムチケット、メッセージ単位の認可とサイズ上限を強制する対策。"
+        prompt_example: "`/ws` のWebSocketアップグレード処理をCSWSH対策で強化してください。許可リストと完全一致しない `Origin` ヘッダーを拒否し、Cookie単独認証をやめて認証済み `POST /api/ws-ticket` で発行する30秒有効のワンタイムチケットを必須化し、最大メッセージサイズ64KBとチャンネル購読時の再認可を実装してください。"

@@ -440,3 +440,103 @@ terms:
         name: CI/CDアクションのSHA固定とOIDCフェデレーション
         summary: "サードパーティCI/CDアクションを可変タグ（`@v4`）ではなく不変の40文字コミットSHAに固定し、トップレベル `permissions: {}` で最小権限化し、静的クラウド鍵をOIDCフェデレーションへ置き換える対策。"
         prompt_example: "`.github/workflows/*.yml` をハードニングしてください。全サードパーティアクションを40文字の完全コミットSHAで固定し、トップレベルに `permissions: {}` を設定し、`${{ github.event.* }}` は `env:` 経由で渡してインジェクションを防ぎ、静的クラウド鍵をOIDCへ移行してください。"
+
+  - id: server-side-document-renderer-sandboxing
+    term: Server-Side Document & Media Renderer Sandboxing
+    tags:
+      - security
+      - sandboxing
+      - infrastructure
+    related:
+      - sandboxed-code-execution
+      - file-upload-validation
+      - ssrf-prevention
+      - egress-filtering
+      - seccomp-apparmor
+    translations:
+      en:
+        name: Server-Side Document & Media Renderer Sandboxing
+        summary: "Isolate untrusted HTML-to-PDF, SVG, Office, image, and video conversion engines (such as Headless Chromium, WeasyPrint, ImageMagick, Ghostscript, or FFmpeg) inside ephemeral, network-isolated sandboxes with local file access disabled and strict CPU/memory/timeout limits to neutralize SSRF, local file read, and parser RCE."
+        prompt_example: "Isolate our HTML-to-PDF and image-processing workers: run Headless Chromium and ImageMagick in dedicated ephemeral containers with no outbound internet or cloud-metadata access, disable `file://` and external URL fetching via request interception and a restrictive `policy.xml`, mount a read-only root filesystem, and enforce a 10s wall-clock timeout and 512 MB memory cap."
+      zh-Hant:
+        name: 伺服器端文件與媒體算繪沙盒化
+        summary: "將處理不可信 HTML 轉 PDF、SVG、Office、圖片與影音的轉換引擎（如 Headless Chromium、WeasyPrint、ImageMagick、Ghostscript 或 FFmpeg）隔離於無對外網路、停用本機檔案讀取且具嚴格資源上限的短生命週期沙盒中，阻斷 SSRF、本機讀檔與解析器遠端程式碼執行。"
+        prompt_example: "請將 HTML 轉 PDF 與圖片處理工作程序沙盒化：將 Headless Chromium 與 ImageMagick 移至無外網與無雲端中繼資料存取權的獨立短效容器，透過請求攔截與嚴格 `policy.xml` 禁用 `file://` 與外部網址抓取、掛載唯讀根檔案系統，並強制設定 10 秒逾時與 512 MB 記憶體上限。"
+      ja:
+        name: サーバー側ドキュメント・メディアレンダラーのサンドボックス化
+        summary: "信頼できないHTML→PDF・SVG・Office・画像・動画変換エンジン（Headless Chromium・ImageMagick・Ghostscript・FFmpeg等）を、外部通信遮断・ローカルファイル参照無効・厳格なCPU/メモリ/時間上限付きの一時サンドボックスへ隔離し、SSRFやパーサーRCEを防ぐ手法。"
+        prompt_example: "HTML→PDF生成と画像処理ワーカーをサンドボックス化してください。Headless ChromiumとImageMagickを外部通信・メタデータ遮断の一時コンテナで実行し、リクエスト遮断と厳格な `policy.xml` で `file://`・外部URL取得を禁止し、読み取り専用ルートFSと10秒タイムアウト・512MB上限を強制してください。"
+
+  - id: grpc-message-and-stream-hardening
+    term: gRPC Transport, Message-Size & Stream Hardening
+    tags:
+      - security
+      - grpc
+      - api
+    related:
+      - mtls
+      - fail-closed-authorization
+      - grpc-streaming
+      - rate-limiting
+    translations:
+      en:
+        name: gRPC Transport, Message-Size & Stream Hardening
+        summary: "Harden gRPC services beyond standard HTTP middleware by enforcing TLS/mTLS, applying fail-closed authentication and authorization interceptors to both unary and streaming RPCs, capping `MaxRecvMsgSize` and concurrent streams, validating Protobuf payloads, and disabling server reflection in production."
+        prompt_example: "Harden our gRPC server setup: enforce mTLS, attach both unary and stream server interceptors that verify caller identity and per-method authorization, cap `MaxRecvMsgSize` at 2 MB and `MaxConcurrentStreams` at 100, require deadlines on all RPCs, validate incoming Protobuf messages with `protovalidate`, and disable gRPC reflection outside development."
+      zh-Hant:
+        name: gRPC 傳輸、訊息大小與串流強化
+        summary: "針對無法直接套用傳統 HTTP WAF 的 gRPC 服務，強制啟用 TLS／mTLS、為單次呼叫（Unary）與串流（Streaming）RPC 皆掛載預設拒絕的驗證授權攔截器、限制 `MaxRecvMsgSize` 與並發串流數、驗證 Protobuf 結構並於正式環境停用 Reflection。"
+        prompt_example: "請強化 gRPC 伺服器設定：強制啟用 mTLS、為 Unary 與 Stream 攔截器皆加上呼叫端身分與方法層級授權檢查、將 `MaxRecvMsgSize` 限制為 2 MB 且 `MaxConcurrentStreams` 限制為 100、強制所有 RPC 設定 Deadline、以 `protovalidate` 驗證 Protobuf 訊息，並於正式環境停用 Reflection。"
+      ja:
+        name: gRPCトランスポート・メッセージサイズ・ストリーム強化
+        summary: "従来のHTTP WAFが効かないgRPCサービスに対し、TLS/mTLSの強制、UnaryとStreaming両方のフェイルクローズ認可インターセプタ、`MaxRecvMsgSize`・同時ストリーム数上限、Protobuf検証、本番環境でのリフレクション無効化を徹底する手法。"
+        prompt_example: "gRPCサーバーをハードニングしてください。mTLSを強制し、Unary・Stream両方のインターセプタで呼び出し元認証とメソッド単位の認可を検証し、`MaxRecvMsgSize` を2MB・`MaxConcurrentStreams` を100に制限し、全RPCにデッドラインと `protovalidate` 検証を必須化、本番ではリフレクションを無効化してください。"
+
+  - id: credential-stuffing-and-bot-mitigation
+    term: Credential Stuffing & Automated Abuse Defense
+    tags:
+      - security
+      - authentication
+      - anti-abuse
+    related:
+      - account-enumeration-defense
+      - k-anonymity-breached-password-check
+      - webauthn-passkeys
+      - rate-limiting
+    translations:
+      en:
+        name: Credential Stuffing & Automated Abuse Defense
+        summary: "Defend login and high-value endpoints against distributed credential-stuffing botnets by layering per-account, per-IP, and per-subnet sliding-window rate limits with progressive delays, breached-password checks, TLS/client fingerprinting, and MFA/passkey enforcement without causing denial-of-service lockouts for legitimate users."
+        prompt_example: "Implement layered credential-stuffing defense on `POST /auth/login`: enforce sliding-window rate limits keyed by `(ip, subnet, normalized_email)` with exponential backoff instead of permanent account lockout, require step-up MFA or WebAuthn on anomalous ASN/device fingerprints, block known breached passwords via k-anonymity, and emit structured login-failure metrics."
+      zh-Hant:
+        name: 撞庫攻擊與自動化濫用防禦
+        summary: "針對分散式撞庫機器人網路，在登入與高價值端點疊加按帳號、IP 與子網段計算的滑動視窗限流、漸進式延遲、外洩密碼檢查、TLS／裝置指紋分析與 MFA／Passkey 驗證，同時避免永久鎖定導致正常使用者遭阻斷服務。"
+        prompt_example: "請為 `POST /auth/login` 實作分層撞庫防禦：依 `(ip, subnet, normalized_email)` 套用滑動視窗限流與指數退避（避免永久鎖帳號引發 DoS）、對異常 ASN 或裝置指紋觸發 MFA／WebAuthn、透過 k-匿名封鎖已外洩密碼，並輸出結構化登入失敗監控指標。"
+      ja:
+        name: クレデンシャルスタッフィングおよび自動化悪用対策
+        summary: "分散型ボットネットによるリスト型攻撃に対し、アカウント・IP・サブネット単位のスライディングウィンドウ制限、段階的遅延、漏洩パスワード検査、TLS/クライアント指紋分析、MFA/パスキーを多層適用し、正規ユーザーのロックアウトDoSを避けつつ防御する設計。"
+        prompt_example: "`POST /auth/login` に多層クレデンシャルスタッフィング対策を実装してください。永久ロックアウトを避けて `(ip, subnet, normalized_email)` 単位のスライディングウィンドウ制限と指数バックオフを適用し、異常なASN・端末指紋ではMFA/WebAuthnを要求し、k-匿名性漏洩パスワード拒否と構造化メトリクスを追加してください。"
+
+  - id: virtual-patching-waf-rules
+    term: Virtual Patching & Compensating Edge Controls
+    tags:
+      - security
+      - waf
+      - incident-response
+    related:
+      - defense-in-depth
+      - sast-dast-pipeline
+      - http-security-headers
+    translations:
+      en:
+        name: Virtual Patching & Compensating Edge Controls
+        summary: "Deploy a targeted, temporary inspection rule at the WAF, API gateway, or reverse proxy to block exploitation of a newly disclosed vulnerability immediately while the permanent code fix is engineered and rolled out—always paired with an expiration ticket so temporary rules do not accumulate as permanent debt."
+        prompt_example: "Draft a scoped virtual patch rule for our Cloudflare WAF / Envoy edge proxy to block active exploitation of CVE-YYYY-NNNN on `/api/v1/export` (rejecting requests with malformed `template` parameters matching the exploit signature), run it first in `log` mode with synthetic exploit tests before switching to `block`, and attach an expiration date tied to the root-cause patch PR."
+      zh-Hant:
+        name: 虛擬修補與邊緣補償控制
+        summary: "在根本程式碼修補尚未完成測試與部署前，於 WAF、API 閘道或反向代理迅速部署具針對性的臨時檢查規則以即時阻斷新揭露漏洞（CVE）的利用，並強制綁定到期追蹤工單以避免臨時規則永久堆積。"
+        prompt_example: "請為 Cloudflare WAF／Envoy 邊緣代理撰寫精準的虛擬修補規則，針對 `/api/v1/export` 攔截符合 CVE-YYYY-NNNN 攻擊特徵的異常 `template` 參數：先以 `log` 模式搭配合成攻擊測試驗證無誤報後再切換為 `block`，並標註與根因修補 PR 關聯的移除期限。"
+      ja:
+        name: 仮想パッチとエッジ補償統制
+        summary: "新規公表された脆弱性（CVE）の根本修正を開発・検証・展開する間、WAF・APIゲートウェイ・リバースプロキシへ限定的な一時検査ルールを即時適用して悪用を遮断し、必ず失効チケットを紐付けて技術的負債化を防ぐ運用手法。"
+        prompt_example: "`/api/v1/export` のCVE-YYYY-NNNN悪用を遮断するCloudflare WAF／Envoy向け仮想パッチルールを作成してください。攻撃シグネチャに合致する不正 `template` パラメータをまず `log` モードと擬似攻撃テストで検証してから `block` へ切り替え、根本修正PRに紐づく削除期限を付与してください。"

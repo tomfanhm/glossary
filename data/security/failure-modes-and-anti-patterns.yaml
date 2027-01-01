@@ -513,3 +513,149 @@ terms:
         name: サブドメイン乗っ取り（ダングリングDNS）
         summary: "削除済みのクラウド資源（S3バケット、GitHub Pages、Azure App Service等）を指すDNSの `CNAME` や `A` レコードが放置され、攻撃者がその資源を取得して正規ドメイン配下でフィッシング配信や親ドメインCookie窃取を行うインフラ障害モード。"
         prompt_example: "DNSゾーンとIaC破棄スクリプトのサブドメイン乗っ取りリスクを監査してください。クラウド資源の破棄前に必ず `CNAME`/`A` レコードを削除し、広範な親ドメインCookie（`Domain=.example.com`）を避け、未取得クラウド資源を指すダングリングDNSを検知する定期CIチェックを追加してください。"
+
+  - id: jwt-header-parameter-injection
+    term: JWT Header Parameter Injection (`jku`, `kid`, `jwk`)
+    tags:
+      - security
+      - jwt
+      - failure-mode
+    related:
+      - jwt-algorithm-confusion
+      - oidc-discovery
+      - ssrf-prevention
+      - path-traversal-prevention
+    translations:
+      en:
+        name: JWT Header Parameter Injection (`jku`, `kid`, `jwk`)
+        summary: "A JWT verification failure mode where a server blindly trusts attacker-controlled header parameters—verifying signatures with an embedded `jwk`, fetching untrusted remote `jku`/`x5u` URLs, or interpolating `kid` into filesystem paths or SQL queries to forge tokens or trigger SSRF/injection."
+        prompt_example: "Audit our JWT verification middleware for `jku`, `jwk`, `x5u`, and `kid` header injection: ignore embedded `jwk` and untrusted `jku`/`x5u` headers entirely, resolve signing keys only from a preconfigured allowlisted JWKS map keyed by strict alphanumeric `kid` values, and reject unknown `kid`s immediately."
+      zh-Hant:
+        name: JWT 標頭參數注入（`jku`、`kid`、`jwk`）
+        summary: "一種 JWT 驗簽失效模式：伺服器盲目信任攻擊者可控的標頭參數——直接使用內嵌 `jwk` 驗簽、向任意 `jku`/`x5u` 網址抓取公鑰，或將 `kid` 拼接至檔案路徑與 SQL 查詢，導致偽造權杖、SSRF 或注入攻擊。"
+        prompt_example: "請稽核 JWT 驗證中介軟體的 `jku`、`jwk`、`x5u` 與 `kid` 標頭注入風險：完全忽略內嵌 `jwk` 與未受信 `jku`/`x5u` 標頭，僅以嚴格英數格式的 `kid` 從預先設定的 JWKS 白名單對應表查詢驗簽金鑰，遇到未知 `kid` 立即拒絕。"
+      ja:
+        name: JWTヘッダーパラメータインジェクション（`jku`・`kid`・`jwk`）
+        summary: "JWT検証処理が攻撃者制御のヘッダーを盲信し、埋め込み `jwk` での署名検証、任意の `jku`/`x5u` URL取得（SSRF・偽造鍵）、あるいは `kid` のファイルパス・SQL連結を許してしまう認証破綻モード。"
+        prompt_example: "JWT検証ミドルウェアの `jku`・`jwk`・`x5u`・`kid` インジェクションを監査してください。埋め込み `jwk` や任意の `jku`/`x5u` を完全に無視し、厳格な英数字 `kid` で事前設定済みJWKSマップのみを参照し、未知の `kid` は即座に拒否してください。"
+
+  - id: client-side-desync
+    term: Client-Side Desync (CSD) & Pause-Based Desync
+    tags:
+      - security
+      - http
+      - failure-mode
+    related:
+      - request-smuggling-mitigation
+      - web-cache-poisoning-and-deception
+      - http-host-header-injection
+    translations:
+      en:
+        name: Client-Side Desync (CSD) & Pause-Based Desync
+        summary: "A browser-powered request smuggling failure mode that works even without a reverse proxy: when an endpoint ignores the `Content-Length` body of an HTTP/1.1 request (such as a redirect or static route) and keeps the connection alive, leftover bytes poison the victim browser's subsequent request on the same socket."
+        prompt_example: "Audit our HTTP/1.1 edge server and custom handlers for Client-Side Desync: ensure every handler either drains the full request body before responding or sends `Connection: close` on early error/redirect responses, reject bodies on `GET`/`HEAD` requests, and prefer HTTP/2 end-to-end."
+      zh-Hant:
+        name: 客戶端不同步攻擊（CSD）與暫停式不同步
+        summary: "一種不需反向代理即可觸發的瀏覽器端請求走私失效模式：當端點（如重新導向或靜態路由）忽略 HTTP/1.1 請求的 `Content-Length` 內文卻保持連線存活，殘留於 Socket 的位元組會污染受害者瀏覽器在同一連線送出的下一個請求。"
+        prompt_example: "請稽核 HTTP/1.1 邊緣伺服器與自訂處理器是否存在客戶端不同步（CSD）漏洞：確保所有處理器在回應前完整讀取請求主體，或在提前回傳錯誤／重新導向時強制送出 `Connection: close`、拒絕 `GET`/`HEAD` 夾帶主體，並優先採用端對端 HTTP/2。"
+      ja:
+        name: クライアントサイドデシンク（CSD）とポーズベースデシンク
+        summary: "リバースプロキシがない単一サーバー構成でも発生するブラウザ起因のリクエストスマグリング障害。リダイレクト等のエンドポイントがHTTP/1.1の `Content-Length` ボディを読まずにkeep-aliveを維持すると、残留バイトが同一ソケット上の後続リクエストを汚染する。"
+        prompt_example: "HTTP/1.1エッジサーバーとハンドラをクライアントサイドデシンク（CSD）観点で監査してください。応答前にリクエストボディを完全に読み切るか早期エラー・リダイレクト応答時に `Connection: close` を必ず送り、`GET`/`HEAD` のボディを拒否し、エンドツーエンドHTTP/2を優先してください。"
+
+  - id: single-packet-limit-overrun
+    term: Single-Packet Limit-Overrun Race Condition
+    tags:
+      - security
+      - concurrency
+      - failure-mode
+    related:
+      - toctou-race-condition
+      - transaction-isolation-levels
+      - rate-limiting
+    translations:
+      en:
+        name: Single-Packet Limit-Overrun Race Condition
+        summary: "A business-logic concurrency failure where an attacker multiplexes dozens of HTTP/2 requests into a single TCP packet to eliminate network jitter and arrive simultaneously, bypassing non-atomic read-check-write guards on single-use coupons, account balances, MFA attempts, or rate limits."
+        prompt_example: "Eliminate single-packet limit-overrun race conditions in coupon redemption and wallet transfers: replace application-level read-then-update checks with an atomic SQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *` (or `SERIALIZABLE` / `SELECT ... FOR UPDATE`), plus a unique constraint on `(user_id, coupon_id)`, and add a concurrent burst test."
+      zh-Hant:
+        name: 單封包超限競爭條件
+        summary: "一種業務邏輯併發失效模式：攻擊者透過 HTTP/2 多工將數十個請求壓縮進單一 TCP 封包以消除網路抖動並於次毫秒內同時抵達，藉此繞過單次優惠券、餘額扣款、MFA 嘗試次數或限流器的非原子「讀取-檢查-寫入」防線。"
+        prompt_example: "請消除優惠券兌換與錢包扣款的單封包超限競爭條件：將應用層的先讀後寫改為原子化 SQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *`（或 `SELECT ... FOR UPDATE`），加上 `(user_id, coupon_id)` 唯一約束，並撰寫高併發突發整合測試。"
+      ja:
+        name: シングルパケット上限超過競合状態
+        summary: "攻撃者がHTTP/2多重化で多数のリクエストを単一TCPパケットに詰めてネットワークジッターを排除し同時到達させることで、使い切りクーポン・残高・MFA試行回数・レート制限の非アトミックな読込→検証→更新ガードを突破するビジネスロジック障害。"
+        prompt_example: "クーポン適用と残高引き落としのシングルパケット上限超過競合を修正してください。アプリ層の読込後更新をやめ、アトミックなSQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *` と `(user_id, coupon_id)` 一意制約を導入し、並列バーストテストを追加してください。"
+
+  - id: graphql-alias-batching-abuse
+    term: GraphQL Alias & Query Batching Rate-Limit Bypass
+    tags:
+      - security
+      - graphql
+      - failure-mode
+    related:
+      - graphql-query-depth-limiting
+      - rate-limiting
+      - credential-stuffing-and-bot-mitigation
+    translations:
+      en:
+        name: GraphQL Alias & Query Batching Rate-Limit Bypass
+        summary: "A GraphQL API abuse failure mode where attackers bypass HTTP-request-level rate limits and brute-force protections by packing hundreds of aliased mutations (e.g., `a1: login(...)`, `a2: login(...)`) or JSON-array batched operations into a single shallow `POST /graphql` request."
+        prompt_example: "Harden our GraphQL server against alias and query batching abuse: disable HTTP JSON-array query batching (or cap batch length to 5), add a validation rule rejecting queries with more than 10 aliases or repeated sensitive mutations (`login`, `verifyOtp`), and enforce cost-based rate limiting per resolver invocation rather than per HTTP request."
+      zh-Hant:
+        name: GraphQL 別名與批次查詢繞過限流
+        summary: "一種 GraphQL API 濫用失效模式：攻擊者在單一淺層 `POST /graphql` 請求中透過數百個欄位別名（如 `a1: login(...)`、`a2: login(...)`）或 JSON 陣列批次操作塞入大量暴力嘗試，輕易繞過僅計算 HTTP 請求數的限流與防暴力破解機制。"
+        prompt_example: "請強化 GraphQL 伺服器以防範別名與批次查詢濫用：停用 HTTP JSON 陣列批次查詢（或上限設為 5）、新增驗證規則限制別名總數不超過 10 且禁止單次請求重複呼叫敏感變更（`login`、`verifyOtp`），並將限流改為依解析器呼叫成本計費而非僅計 HTTP 請求次數。"
+      ja:
+        name: GraphQLエイリアス・バッチングによるレート制限回避
+        summary: "単一の浅い `POST /graphql` リクエスト内に多数のエイリアス付きミューテーション（`a1: login(...)`、`a2: login(...)`）やJSON配列バッチを詰め込み、HTTPリクエスト数ベースのレート制限やブルートフォース対策をすり抜けるAPI悪用障害。"
+        prompt_example: "GraphQLサーバーのエイリアスおよびクエリバッチング悪用を対策してください。JSON配列バッチングを無効化（または上限5件）し、エイリアス数上限10件と機密ミューテーション（`login`・`verifyOtp`）の重複呼び出し禁止ルールを追加し、HTTP件数ではなくリゾルバコスト単位のレート制限へ切り替えてください。"
+
+  - id: xs-leaks-side-channel
+    term: Cross-Site Leaks (XS-Leaks)
+    tags:
+      - security
+      - browser
+      - failure-mode
+    related:
+      - cross-origin-isolation-headers
+      - fetch-metadata-request-isolation
+      - csrf-synchronizer-token
+      - postmessage-origin-bypass
+    translations:
+      en:
+        name: Cross-Site Leaks (XS-Leaks)
+        summary: "A class of browser side-channel attacks where a malicious origin infers sensitive cross-origin user state (such as search-result existence, login status, or record counts) by observing indirect browser signals like iframe counts (`window.length`), `onload`/`onerror` events, redirect behavior, or cache timing."
+        prompt_example: "Audit our authenticated search and profile endpoints for Cross-Site Leaks (XS-Leaks): enforce `SameSite=Lax` cookies, add `Cross-Origin-Resource-Policy: same-origin` and `Cross-Origin-Opener-Policy: same-origin`, reject cross-site subresource fetches via `Sec-Fetch-Site`, and ensure error/empty states return uniform status codes without leaking record existence."
+      zh-Hant:
+        name: 跨站側通道資訊洩漏（XS-Leaks）
+        summary: "一類瀏覽器側通道攻擊：惡意網站藉由觀察 iframe 數量（`window.length`）、`onload`/`onerror` 事件差異、重新導向行為或快取時間差等間接訊號，推斷受害者在目標網站的登入狀態、搜尋結果是否存在等敏感資訊。"
+        prompt_example: "請稽核登入後的搜尋與個人資料端點是否存在 XS-Leaks 風險：強制 Cookie 設定 `SameSite=Lax`、加上 `Cross-Origin-Resource-Policy: same-origin` 與 `Cross-Origin-Opener-Policy: same-origin`、透過 `Sec-Fetch-Site` 拒絕跨站子資源請求，並統一空結果與錯誤回應狀態碼。"
+      ja:
+        name: クロスサイトリーク（XS-Leaks）
+        summary: "悪意あるオリジンが `window.length` のフレーム数、`onload`/`onerror` イベント差、リダイレクト挙動、キャッシュ応答時間などのブラウザ側サイドチャネルを観測し、別サイトのログイン状態や検索結果の有無を推測する攻撃クラス。"
+        prompt_example: "認証済み検索・プロフィールエンドポイントをXS-Leaks観点で監査してください。`SameSite=Lax` Cookie、`Cross-Origin-Resource-Policy: same-origin`、`Cross-Origin-Opener-Policy: same-origin` を強制し、`Sec-Fetch-Site` でクロスサイトサブリソース取得を拒否し、空結果とエラーのステータスコード差をなくしてください。"
+
+  - id: dns-rebinding-ssrf-bypass
+    term: DNS Rebinding & Time-of-Check IP Bypass
+    tags:
+      - security
+      - ssrf
+      - failure-mode
+    related:
+      - ssrf-prevention
+      - toctou-race-condition
+      - egress-filtering
+    translations:
+      en:
+        name: DNS Rebinding & Time-of-Check IP Bypass
+        summary: "An SSRF defense failure mode where an application validates a hostname's resolved IP against a private-network blocklist and then lets the HTTP client resolve the hostname a second time—allowing an attacker's TTL=0 DNS server to return a public IP during validation and `127.0.0.1` or `169.254.169.254` during connection."
+        prompt_example: "Fix the DNS rebinding TOCTOU gap in our outbound URL fetcher: perform DNS resolution once inside a custom `http.Agent` `lookup` hook, validate all returned IPv4/IPv6 addresses against private, loopback, and link-local CIDRs, connect directly to the validated IP while preserving the original hostname for TLS SNI and the `Host` header, and re-run the same hook on redirects."
+      zh-Hant:
+        name: DNS 重綁定與檢查期 IP 繞過
+        summary: "一種 SSRF 防護失效模式：應用程式先透過 DNS 解析驗證網域 IP 不在內網黑名單，隨後卻交由 HTTP 客戶端再次解析該網域，讓攻擊者的 TTL=0 DNS 伺服器在驗證時回傳公網 IP、實際連線時切換成 `127.0.0.1` 或 `169.254.169.254`。"
+        prompt_example: "請修補對外網址擷取器的 DNS 重綁定漏洞：在自訂 `http.Agent` 的 `lookup` 掛鉤中只執行一次 DNS 解析、驗證所有回傳的 IPv4/IPv6 位址不在私有與雲端中繼資料網段，直接連線至已驗證 IP 並保留原始主機名稱作為 TLS SNI 與 `Host` 標頭，且每次重新導向皆套用相同檢查。"
+      ja:
+        name: DNSリバインディングと検証時IPバイパス
+        summary: "URL検証時にDNS解決したIPをプライベート網ブロックリストで確認した後、HTTPクライアントに再度DNS解決させてしまうSSRF防御の欠陥。TTL=0の攻撃者DNSが検証時はパブリックIP、接続時は `127.0.0.1` や `169.254.169.254` を返して突破する。"
+        prompt_example: "外部URLフェッチャーのDNSリバインディング脆弱性を修正してください。カスタム `http.Agent` の `lookup` フック内でDNS解決を1回だけ行い、返却IPがプライベート・ループバック・リンクローカル網でないことを検証したうえで解決済みIPへ直接接続し、元のホスト名はTLS SNIと `Host` ヘッダーに保持してください。"
