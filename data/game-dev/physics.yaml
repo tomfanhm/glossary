@@ -431,3 +431,123 @@ terms:
         name: 決定論的固定小数点シミュレーション
         summary: 整数ベースの固定小数点演算・シード固定PRNG・エンティティ更新順序の正規化によりCPU間の浮動小数点誤差を排除し、同一入力から常にビット単位で同一の結果を得る設計。
         prompt_example: "コア戦闘シミュレーションを決定論的にしてください。`Math.random()` をシード付き `xoshiro128**` に置き換え、各固定ステップ前にエンティティID順でソートし、衝突計算にQ16.16固定小数点座標を使用してください。"
+
+  - id: semi-implicit-euler-integration
+    term: Semi-Implicit (Symplectic) Euler Integration
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - verlet-integration
+      - rk4-integration
+    translations:
+      en:
+        name: Semi-Implicit (Symplectic) Euler Integration
+        summary: Updating velocity from acceleration first and then advancing position using the newly computed velocity (`v += a * dt; x += v * dt`), providing symplectic energy-bounded stability for springs, gravity, and constraints at the same `O(1)` cost as explicit Euler.
+        prompt_example: "Switch the rigidbody and spring-damper integrator from explicit Euler to semi-implicit (symplectic) Euler by computing `velocity += acceleration * dt` before `position += velocity * dt` inside the fixed timestep loop."
+      zh-Hant:
+        name: 半隱式（辛）歐拉積分
+        summary: 先以加速度更新速度、再以更新後的新速度推進位置（`v += a * dt; x += v * dt`）；以與顯式歐拉相同的 `O(1)` 成本提供辛積分能量有界穩定性，是即時遊戲物理引擎最常用的標準積分器。
+        prompt_example: "請將剛體與彈簧阻尼的數值積分器由顯式歐拉改為半隱式歐拉積分（Semi-Implicit Euler）：在固定時間步長迴圈內先計算 `velocity += acceleration * dt`，再以新速度更新 `position += velocity * dt`。"
+      ja:
+        name: 半陰的（シンプレクティック）オイラー法
+        summary: 加速度から速度を先に更新し、その新しい速度で位置を進める（`v += a * dt; x += v * dt`）数値積分法。陽的オイラー法と同じ `O(1)` 計算量ながらエネルギー発散を抑えるシンプレクティック性を備え、ゲーム物理の標準として広く使われる。
+        prompt_example: "剛体とバネダンパーの積分器を陽的オイラーから半陰的オイラー法へ変更してください。固定タイムステップ内で先に `velocity += acceleration * dt` を計算し、その後で `position += velocity * dt` を更新してください。"
+
+  - id: rk4-integration
+    term: Runge-Kutta 4th-Order (RK4) Integration
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - semi-implicit-euler-integration
+      - verlet-integration
+      - fixed-timestep-accumulator
+    translations:
+      en:
+        name: Runge-Kutta 4th-Order (RK4) Integration
+        summary: A fourth-order numerical integrator that evaluates four derivative slopes across each timestep (start, two midpoints, and end) and blends them with `(a + 2b + 2c + d) / 6`, achieving high trajectory accuracy for ballistic arcs, orbital mechanics, and smooth continuous-force simulations.
+        prompt_example: "Use an RK4 integrator for the orbital spacecraft and long-range ballistic projectile preview so predicted trajectories remain accurate over multi-second flights without requiring tiny sub-millisecond timesteps."
+      zh-Hant:
+        name: 四階龍格-庫塔積分（RK4）
+        summary: 在每個時間步長內於起點、兩次中點與終點共取樣四次導數並以 `(a + 2b + 2c + d) / 6` 加權平均的四階數值積分器，適用於彈道預測、軌道力學與高精度的連續力場模擬。
+        prompt_example: "請為太空船軌道與長距離彈道預覽線實作四階龍格-庫塔積分（RK4），在不需極小微步長的情況下，確保數秒飛行後的落點預測依然精準無漂移。"
+      ja:
+        name: 4次ルンゲ＝クッタ法（RK4）
+        summary: 1タイムステップ内で始点・2つの中点・終点の計4回の微分評価を行い `(a + 2b + 2c + d) / 6` で加重平均する4次精度の数値積分法。軌道計算や長距離弾道予測など高精度な連続力シミュレーションに適する。
+        prompt_example: "宇宙船の軌道計算と長距離弾道予測ラインにRK4積分器を実装してください。極小のサブステップを使わずに数秒先の軌跡を高精度に算出できるようにしてください。"
+
+  - id: render-state-interpolation
+    term: Render State Interpolation (Alpha Blending)
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - entity-interpolation
+      - double-buffered-simulation
+    translations:
+      en:
+        name: Render State Interpolation (Alpha Blending)
+        summary: Storing both `previousState` and `currentState` across fixed physics ticks and rendering each frame at `lerp(previous, current, alpha)` where `alpha = accumulator / fixedDt`, eliminating micro-stutter when a 60 Hz simulation renders on 120 Hz, 144 Hz, or variable-refresh monitors.
+        prompt_example: "Eliminate high-refresh-rate micro-stutter by storing `prevTransform` before each fixed 60 Hz physics step and computing the rendered transform as `lerp(prevTransform, currTransform, accumulator / FIXED_DT)` (using quaternion `slerp` for rotation)."
+      zh-Hant:
+        name: 渲染狀態插值（Alpha 混合）
+        summary: 在固定頻率物理步進前後保存 `previousState` 與 `currentState`，並於每個繪製幀以 `alpha = accumulator / fixedDt` 進行插值繪製，徹底消除 60 Hz 物理模擬在 120 Hz、144 Hz 或可變更新率螢幕上的微卡頓。
+        prompt_example: "請實作渲染狀態插值（Render State Interpolation）以消除高更新率螢幕微卡頓：每次 60 Hz 物理步進前備份 `prevTransform`，繪製時以 `alpha = accumulator / FIXED_DT` 對位置做 `lerp`、對旋轉四元數做 `slerp`。"
+      ja:
+        name: 描画状態補間（アルファブレンド）
+        summary: 固定物理ステップの直前状態 `previousState` と現在状態 `currentState` を保持し、描画時に `alpha = accumulator / fixedDt` で補間することで、60Hz物理を120Hz/144Hzや可変リフレッシュ環境で描画する際の微細なカクつきを解消する手法。
+        prompt_example: "高リフレッシュ環境での微細なカクつきを解消するため描画状態補間を実装してください。各60Hz物理ステップ前に `prevTransform` を保存し、描画時は `alpha = accumulator / FIXED_DT` で位置を `lerp`、回転を `slerp` してください。"
+
+  - id: inertia-tensor-and-angular-momentum
+    term: Inertia Tensor & Angular Momentum Integration
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - semi-implicit-euler-integration
+      - gimbal-lock
+      - coulomb-friction-and-impulse-resolution
+    translations:
+      en:
+        name: Inertia Tensor & Angular Momentum Integration
+        summary: Integrating 3D rigidbody rotation by accumulating torque into primary angular momentum (`L`), transforming the body-space inverse inertia tensor into world space (`I^-1 = R * I_body^-1 * R^T`), and deriving angular velocity (`w = I^-1 * L`) to update the orientation quaternion accurately.
+        prompt_example: "Implement 3D rigidbody rotational dynamics using angular momentum integration: compute `worldInvInertia = R * bodyInvInertia * transpose(R)` each step, derive `angularVelocity = worldInvInertia * angularMomentum`, and integrate orientation via quaternion derivative `dq/dt = 0.5 * (0, w) * q`."
+      zh-Hant:
+        name: 慣性張量與角動量積分
+        summary: 在 3D 剛體模擬中以角動量（`L`）作為主狀態累積力矩，每步將局部逆慣性張量轉至世界空間（`I^-1 = R * I_body^-1 * R^T`）再導出角速度（`w = I^-1 * L`）以更新旋轉四元數，實現真實的非對稱翻滾力學。
+        prompt_example: "請以角動量積分實作 3D 剛體旋轉動力學：每步計算 `worldInvInertia = R * bodyInvInertia * transpose(R)`、由 `angularVelocity = worldInvInertia * angularMomentum` 取得角速度，並透過四元數導數 `dq/dt = 0.5 * (0, w) * q` 更新朝向後正規化。"
+      ja:
+        name: 慣性テンソルと角運動量積分
+        summary: 3D剛体の回転シミュレーションで角運動量（`L`）を主状態としてトルクを積分し、ボディ空間の逆慣性テンソルをワールド空間へ変換（`I^-1 = R * I_body^-1 * R^T`）して角速度（`w = I^-1 * L`）を導出し、クォータニオン姿勢を正確に更新する手法。
+        prompt_example: "角運動量積分による3D剛体回転を実装してください。各ステップで `worldInvInertia = R * bodyInvInertia * transpose(R)` を求め、`angularVelocity = worldInvInertia * angularMomentum` からクォータニオン微分 `dq/dt = 0.5 * (0, w) * q` で姿勢を更新・正規化してください。"
+
+  - id: coulomb-friction-and-impulse-resolution
+    term: Impulse-Based Collision & Coulomb Friction
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - inertia-tensor-and-angular-momentum
+      - gjk-and-epa
+      - physics-explosion-and-penetration-jitter
+    translations:
+      en:
+        name: Impulse-Based Collision & Coulomb Friction
+        summary: Resolving rigidbody contacts instantaneously by applying a normal restitution impulse (`j_n`) to stop interpenetration and a perpendicular tangential friction impulse clamped to the Coulomb friction cone (`|j_t| <= mu * j_n`), distinguishing static and dynamic friction without spongy spring forces.
+        prompt_example: "Add impulse-based collision response with Coulomb friction to the rigidbody solver: compute normal impulse `j_n` with restitution `e` (zeroed below a resting velocity threshold), then apply tangential impulse clamped to `±muStatic * j_n` or `±muDynamic * j_n`."
+      zh-Hant:
+        name: 衝量碰撞響應與庫侖摩擦
+        summary: 在剛體接觸瞬間施加法向恢復衝量（`j_n`）消除穿透，並施加受限於庫侖摩擦錐（`|j_t| <= mu * j_n`）的切向摩擦衝量以區分靜摩擦與動摩擦，避免罰函數彈簧造成的軟彈與滑動抖動。
+        prompt_example: "請在剛體解算器中實作衝量碰撞響應與庫侖摩擦（Coulomb Friction）：先依恢復係數 `e`（低於靜止速度閾值時歸零）計算並施加法向衝量 `j_n`，再依靜／動摩擦係數將切向衝量夾限在 `±mu * j_n` 內。"
+      ja:
+        name: インパルス衝突応答とクーロン摩擦
+        summary: 剛体接触時に法線方向の反発インパルス（`j_n`）でめり込みを止め、接線方向の摩擦インパルスをクーロン摩擦円錐（`|j_t| <= mu * j_n`）内にクランプして静止摩擦と動摩擦を再現する衝突解決手法。
+        prompt_example: "剛体ソルバーにクーロン摩擦付きインパルス衝突応答を実装してください。静止閾値未満で反発係数 `e` を0にする法線インパルス `j_n` を計算し、接線インパルスを静止・動摩擦係数に応じた `±mu * j_n` の範囲へクランプしてください。"

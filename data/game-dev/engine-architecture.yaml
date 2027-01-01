@@ -1,0 +1,298 @@
+domain: game-dev
+topic: engine-architecture
+title:
+  en: Game Engine Architecture & Data-Oriented Patterns
+  zh-Hant: 遊戲引擎架構與資料導向模式
+  ja: ゲームエンジン設計とデータ指向パターン
+description:
+  en: Structural, behavioral, sequencing, and cache-friendly memory patterns that decouple gameplay systems, prevent update-order bugs, and keep per-frame CPU overhead predictable.
+  zh-Hant: 解耦遊戲子系統、消除更新順序耦合缺陷並維持每幀 CPU 開銷穩定的結構、行為、時序與快取友善記憶體設計模式。
+  ja: ゲームプレイサブシステムの疎結合化、更新順序バグの排除、キャッシュ効率に優れたメモリ配置によって毎フレームのCPU負荷を安定させる設計パターン。
+terms:
+  - id: hierarchical-state-machine
+    term: Hierarchical State Machine (HSM)
+    tags:
+      - game-dev
+      - architecture
+      - state
+    related:
+      - state-machine
+      - pushdown-automaton
+      - behavior-tree
+    translations:
+      en:
+        name: Hierarchical State Machine (HSM)
+        summary: Organizing gameplay states into parent superstates and child substates so shared transitions and input handlers (such as jumping or taking damage while `Grounded`) are defined once on the superstate instead of duplicated across every leaf state.
+        prompt_example: "Refactor the player's flat FSM into a Hierarchical State Machine (HSM): group `Idle`, `Run`, and `Crouch` under a `Grounded` superstate that handles `Jump` and `Fall` transitions once, letting leaf states bubble unhandled events upward."
+      zh-Hant:
+        name: 階層式狀態機（HSM）
+        summary: 將遊戲狀態組織為父狀態與子狀態的樹狀階層，讓共用轉換與輸入處理（例如在 `Grounded` 狀態下均可跳躍或受擊）集中在父狀態實作，避免所有葉狀態重複撰寫相同邏輯。
+        prompt_example: "請將玩家的平面狀態機重構為階層式狀態機（HSM）：把 `Idle`、`Run` 與 `Crouch` 歸入 `Grounded` 父狀態，由父狀態統一處理 `Jump` 與 `Fall` 轉換，未處理事件則沿子狀態向上冒泡。"
+      ja:
+        name: 階層型ステートマシン（HSM）
+        summary: 状態を親（スーパーステート）と子（サブステート）の階層で構造化し、`Grounded` 状態共通のジャンプや被弾遷移などを親状態に集約することで、状態爆発と遷移ロジックの重複を防ぐ設計。
+        prompt_example: "プレイヤーのフラットなFSMを階層型ステートマシン（HSM）へリファクタリングしてください。`Idle`・`Run`・`Crouch` を `Grounded` 親状態の下にまとめ、未処理イベントを親へバブリングさせて `Jump` と `Fall` 遷移を一箇所で処理してください。"
+
+  - id: pushdown-automaton
+    term: Pushdown Automaton (State Stack)
+    tags:
+      - game-dev
+      - architecture
+      - state
+    related:
+      - state-machine
+      - hierarchical-state-machine
+      - command-pattern-input
+    translations:
+      en:
+        name: Pushdown Automaton (State Stack)
+        summary: Extending a finite state machine with a LIFO stack of active states so temporary interruptions (like opening a pause menu, triggering a dialogue overlay, or flinching mid-attack) can be pushed on top and popped cleanly to resume the exact prior state.
+        prompt_example: "Implement a pushdown automaton (state stack) for the game UI and modal flow: push `PauseMenu` over `Gameplay` and `SettingsModal` over `PauseMenu`, forwarding input only to the top state while optionally rendering underlying states."
+      zh-Hant:
+        name: 下推自動機（狀態堆疊）
+        summary: 以後進先出（LIFO）堆疊擴充有限狀態機，讓暫停選單、對話框覆蓋或受擊硬直等暫時性中斷狀態可推入頂端並在結束後彈出，精準恢復先前狀態。
+        prompt_example: "請為遊戲介面與選單流程實作下推自動機（狀態堆疊）：允許在 `Gameplay` 上推入 `PauseMenu`、再推入 `SettingsModal`，僅將輸入導向堆疊頂端狀態，並可選擇是否繼續繪製底層狀態。"
+      ja:
+        name: プッシュダウンオートマトン（ステートスタック）
+        summary: 有限状態機械にLIFOスタックを組み合わせ、ポーズメニュー・ダイアログ・怯みなどの一時的な割り込み状態を積んで処理し、終了時にポップして直前の状態へ正確に復帰させる設計。
+        prompt_example: "ゲームのUI・画面遷移にプッシュダウンオートマトン（ステートスタック）を実装してください。`Gameplay` の上に `PauseMenu`、`SettingsModal` を順にプッシュし、入力は最上位状態のみへ転送しつつ下層状態の描画有無を切り替えられるようにしてください。"
+
+  - id: double-buffered-simulation
+    term: Double-Buffered Simulation State
+    tags:
+      - game-dev
+      - architecture
+      - simulation
+    related:
+      - update-order-coupling
+      - double-and-triple-buffering
+      - deterministic-lockstep-physics
+    translations:
+      en:
+        name: Double-Buffered Simulation State
+        summary: Maintaining separate `current` (read-only) and `next` (write-only) state buffers during a simulation tick and swapping them atomically at tick end, guaranteeing that all entities perceive the exact same world snapshot regardless of iteration order.
+        prompt_example: "Eliminate order-dependent AI and cellular-automata artifacts by double-buffering the grid/actor state: read neighbor values exclusively from `currentBuffer`, write results to `nextBuffer`, and swap buffer references once all updates finish."
+      zh-Hant:
+        name: 雙緩衝模擬狀態
+        summary: 在單一模擬步進中拆分唯讀的 `current` 與唯寫的 `next` 兩份狀態緩衝區，並於步進結束時原子交換，確保所有實體無論更新先後順序都能讀取到完全一致的世界快照。
+        prompt_example: "請為 AI 與細胞自動機網格導入雙緩衝模擬狀態（Double-Buffered Simulation）：所有鄰居查詢僅讀取 `currentBuffer`，計算結果一律寫入 `nextBuffer`，待全部更新完成後再交換緩衝區指標以消除順序偏差。"
+      ja:
+        name: ダブルバッファ・シミュレーション状態
+        summary: シミュレーション更新中に読み取り専用の `current` と書き込み専用の `next` バッファを分離し、ティック末尾で一括スワップすることで、エンティティの更新順序による結果の偏りを完全に排除する手法。
+        prompt_example: "AIやセルオートマトンの更新順序依存バグを解消するため、グリッド状態をダブルバッファ化してください。近傍参照は必ず `currentBuffer` から読み、結果は `nextBuffer` へ書き込んで全更新完了後に参照をスワップしてください。"
+
+  - id: ring-buffer-event-queue
+    term: Ring-Buffer Event Queue & Coalescing
+    tags:
+      - game-dev
+      - architecture
+      - performance
+    related:
+      - gc-allocation-spike
+      - command-pattern-input
+      - object-pooling
+    translations:
+      en:
+        name: Ring-Buffer Event Queue & Coalescing
+        summary: Decoupling event producers from consumers using a fixed-capacity circular array with head/tail indices—avoiding heap allocations—and coalescing duplicate pending events (such as five simultaneous hit-sound triggers) into a single higher-priority entry before dispatch.
+        prompt_example: "Build a zero-allocation ring-buffer event queue for the audio subsystem with `head`/`tail` wraparound indices, and coalesce duplicate `PlaySound(clipId)` requests in the pending window by keeping the highest volume instead of spawning overlapping voices."
+      zh-Hant:
+        name: 環形緩衝事件佇列與合併去重
+        summary: 以固定容量的循環陣列與頭尾索引解耦事件發送與處理時機，達到零堆積配置，並在派發前將同幀重複事件（如多個同時觸發的命中音效）合併為單一最高優先項目。
+        prompt_example: "請為音效子系統實作零配置的環形緩衝事件佇列（Ring-Buffer Event Queue）：使用 `head`/`tail` 循環索引，並在待處理區間內合併重複的 `PlaySound(clipId)` 請求，保留最大音量以避免音軌重疊爆音。"
+      ja:
+        name: リングバッファ・イベントキューと統合（Coalescing）
+        summary: 固定長循環配列と先頭・末尾インデックスでイベント発行と処理をゼロアロケーションで疎結合化し、同一フレーム内の重複イベント（同時ヒット音など）をディスパッチ前に1件へ統合するパターン。
+        prompt_example: "オーディオサブシステム向けにゼロアロケーションのリングバッファ・イベントキューを実装してください。`head`/`tail` インデックスで循環管理し、未処理の重複 `PlaySound(clipId)` は最大音量を採用して1件に統合してください。"
+
+  - id: type-object-pattern
+    term: Type Object Pattern (Data-Driven Archetypes)
+    tags:
+      - game-dev
+      - architecture
+      - data-driven
+    related:
+      - entity-component-system
+      - flyweight-intrinsic-extrinsic
+      - subclass-sandbox
+    translations:
+      en:
+        name: Type Object Pattern (Data-Driven Archetypes)
+        summary: Replacing rigid subclass hierarchies (`FireGoblin extends Goblin extends Monster`) with a single runtime class holding a reference to a data-defined archetype object (`Breed` or `ItemDef`), enabling designers to author and hot-reload new entity types via JSON or assets without compiling code.
+        prompt_example: "Replace the hard-coded enemy subclass hierarchy with a Type Object pattern: create a single `Enemy` runtime class referencing an immutable `EnemyBreed` loaded from JSON, supporting optional `parentBreed` fallback inheritance for stat overrides."
+      zh-Hant:
+        name: 類型物件模式（資料驅動原型）
+        summary: 以單一執行期類別搭配指向資料定義原型物件（如 `Breed` 或 `ItemDef`）的參考，取代僵化的深層繼承樹，讓企劃可透過 JSON 或資產檔直接新增與熱重載實體類型而不必重編程式碼。
+        prompt_example: "請將寫死的敵人繼承樹改為類型物件模式（Type Object Pattern）：以單一 `Enemy` 類別參照從 JSON 載入的不可變 `EnemyBreed` 定義，並支援透過 `parentBreed` 委派繼承預設數值與覆寫。"
+      ja:
+        name: タイプオブジェクト・パターン（データ駆動アーキタイプ）
+        summary: 深いクラス継承（`FireGoblin extends Goblin` など）の代わりに、単一の実行時クラスがデータ定義のアーキタイプ（`Breed` 等）を参照する構造とし、コード再コンパイルなしでJSON等から新種別を追加・ホットリロードできるようにする設計。
+        prompt_example: "ハードコードされた敵クラスの継承階層をタイプオブジェクト・パターンへ置き換えてください。単一の `Enemy` クラスがJSONから読み込んだ不変の `EnemyBreed` を参照し、`parentBreed` による差分継承をサポートしてください。"
+
+  - id: subclass-sandbox
+    term: Subclass Sandbox Pattern
+    tags:
+      - game-dev
+      - architecture
+      - decoupling
+    related:
+      - type-object-pattern
+      - service-locator-null-service
+      - gameplay-bytecode-vm
+    translations:
+      en:
+        name: Subclass Sandbox Pattern
+        summary: Defining a curated set of `protected` engine primitives (`playSound`, `spawnVfx`, `applyImpulse`) on a base class so dozens of designer-authored abilities or scripted behaviors implement a single virtual `activate()` method without coupling directly to engine singletons.
+        prompt_example: "Refactor the 25 skill classes to use the Subclass Sandbox pattern: expose `protected` helper operations (`spawnProjectile`, `playSfx`, `dealAreaDamage`) on `AbilityBase` injected with subsystem references once, so subclasses never import global engine managers."
+      zh-Hant:
+        name: 子類別沙盒模式
+        summary: 在基底類別上封裝一組受控的 `protected` 引擎原語（如 `playSound`、`spawnVfx`、`applyImpulse`），讓大量技能或行為子類別僅實作單一 `activate()` 方法，徹底隔離對外部全域單例與子系統的耦合。
+        prompt_example: "請將 25 個技能類別重構為子類別沙盒模式（Subclass Sandbox）：在 `AbilityBase` 注入所需子系統並僅提供 `protected` 操作原語（`spawnProjectile`、`playSfx`、`dealAreaDamage`），禁止各技能子類別直接引入全域管理器。"
+      ja:
+        name: サブクラスサンドボックス・パターン
+        summary: 基底クラスに厳選された `protected` 操作群（`playSound`・`spawnVfx`・`applyImpulse` など）を提供し、多数のスキルや行動サブクラスが単一の `activate()` 実装だけで完結するようにしてエンジン全体との密結合を防ぐ設計。
+        prompt_example: "25種類のスキルクラスをサブクラスサンドボックス・パターンへリファクタリングしてください。`AbilityBase` にサブシステム参照を集約し、`protected` な操作メソッドのみを公開してサブクラスからグローバルマネージャへの直接依存を排除してください。"
+
+  - id: gameplay-bytecode-vm
+    term: Gameplay Bytecode VM
+    tags:
+      - game-dev
+      - architecture
+      - scripting
+    related:
+      - subclass-sandbox
+      - type-object-pattern
+      - deterministic-lockstep-physics
+    translations:
+      en:
+        name: Gameplay Bytecode VM
+        summary: Encoding spells, card effects, or moddable AI behaviors as compact stack-based bytecode instructions executed by an in-engine virtual machine with a per-tick instruction budget—enabling safe sandboxing, hot-reloading, and deterministic serialization.
+        prompt_example: "Design a minimal stack-based gameplay bytecode VM for card effects with opcodes (`PUSH_CONST`, `GET_STAT`, `ADD`, `DEAL_DAMAGE`, `BRANCH_IF_ZERO`) and a strict `MAX_INSTRUCTIONS_PER_CAST = 256` budget to prevent infinite-loop mods."
+      zh-Hant:
+        name: 遊戲邏輯位元組碼虛擬機
+        summary: 將法術、卡牌效果或可模組化 AI 行為編碼為精簡的堆疊式位元組碼指令，由引擎內建虛擬機搭配每幀指令上限執行，兼具安全沙盒隔離、熱重載與確定性序列化能力。
+        prompt_example: "請為卡牌效果設計極簡堆疊式遊戲位元組碼虛擬機（Gameplay Bytecode VM）：定義 `PUSH_CONST`、`GET_STAT`、`ADD`、`DEAL_DAMAGE`、`BRANCH_IF_ZERO` 等操作碼，並強制加上 `MAX_INSTRUCTIONS_PER_CAST = 256` 上限防止模組無窮迴圈。"
+      ja:
+        name: ゲームプレイ・バイトコードVM
+        summary: 魔法・カード効果・MOD向けAI挙動をコンパクトなスタック型バイトコード命令列として表現し、実行命令数上限付きのエンジン内仮想マシンで解釈することで、安全なサンドボックス化・ホットリロード・決定論的シリアライズを実現する設計。
+        prompt_example: "カード効果用の最小スタック型バイトコードVMを実装してください。`PUSH_CONST`・`GET_STAT`・`ADD`・`DEAL_DAMAGE`・`BRANCH_IF_ZERO` 命令を定義し、無限ループMODを防ぐため `MAX_INSTRUCTIONS_PER_CAST = 256` の上限を設けてください。"
+
+  - id: flyweight-intrinsic-extrinsic
+    term: Flyweight Intrinsic/Extrinsic Split
+    tags:
+      - game-dev
+      - memory
+      - performance
+    related:
+      - type-object-pattern
+      - draw-call-batching
+      - data-oriented-soa
+    translations:
+      en:
+        name: Flyweight Intrinsic/Extrinsic Split
+        summary: Separating immutable, memory-heavy shared asset state (meshes, textures, terrain movement costs = intrinsic) from tiny per-instance contextual data (world transform, tint, durability = extrinsic) so massive worlds with hundreds of thousands of tiles or props fit cleanly in RAM.
+        prompt_example: "Refactor the 512x512 tilemap using a Flyweight intrinsic/extrinsic split: store shared `TerrainType` definitions (texture UV, friction, walkability) as immutable singletons and represent each grid cell as a compact `uint8` index plus dynamic extrinsic overlays."
+      zh-Hant:
+        name: 享元模式：內在與外在狀態拆分
+        summary: 將佔用大量記憶體的不可變共用資源（網格、貼圖、地形移動成本＝內在狀態）與微小的逐實例資料（座標、色偏、耐久度＝外在狀態）分離，讓數十萬格地圖或植被也能輕鬆裝入記憶體。
+        prompt_example: "請以享元模式（Flyweight）重構 512x512 地磚地圖：將共用的 `TerrainType`（貼圖 UV、摩擦力、可通行性）抽成不可變內在定義，每個地圖格僅存 1 位元組的 `uint8` 索引與必要的外在動態狀態。"
+      ja:
+        name: フライウェイト（固有状態と外部状態の分離）
+        summary: メモリ消費の大きい不変の共有データ（メッシュ・テクスチャ・地形コスト＝固有状態）と、個体ごとの軽量な文脈データ（座標・色味・耐久値＝外部状態）を分離し、数十万単位のタイルやプロップを省メモリで扱う手法。
+        prompt_example: "512x512のタイルマップをフライウェイトパターンで最適化してください。共有の `TerrainType`（UV・摩擦・通行可否）を不変の固有データとして定義し、各セルは `uint8` インデックスと最小限の外部状態のみ保持してください。"
+
+  - id: hot-cold-data-splitting
+    term: Hot/Cold Data Splitting
+    tags:
+      - game-dev
+      - performance
+      - memory
+    related:
+      - data-oriented-soa
+      - packed-array-swap-and-pop
+      - frame-budget-profiling
+    translations:
+      en:
+        name: Hot/Cold Data Splitting
+        summary: Splitting entity structs into a tightly packed "hot" block containing fields read every frame (position, velocity, active flags) and a separate "cold" block for rarely touched metadata (display name, lore, loot drops), keeping CPU cache lines dense during inner-loop updates.
+        prompt_example: "Apply hot/cold data splitting to the `NpcActor` struct: keep `pos`, `vel`, `hp`, and `stateFlags` in a contiguous 32-byte hot array for the 60 Hz simulation loop, and move `displayName`, `dialogueId`, and `lootTable` to a parallel cold table indexed by entity ID."
+      zh-Hant:
+        name: 冷熱資料分離（Hot/Cold Splitting）
+        summary: 將實體結構拆分為每幀高頻存取的緊密「熱資料」（座標、速度、狀態旗標）與低頻存取的「冷資料」（名稱、劇情、掉落表），避免冷欄位污染 CPU 快取行而拖慢主迴圈遍歷。
+        prompt_example: "請對 `NpcActor` 結構套用冷熱資料分離（Hot/Cold Splitting）：將 `pos`、`vel`、`hp` 與 `stateFlags` 緊密排入 32 位元組連續熱陣列供 60 Hz 模擬迴圈遍歷，並把 `displayName`、`dialogueId` 與 `lootTable` 移至以實體 ID 索引的冷資料表。"
+      ja:
+        name: ホット／コールドデータ分離
+        summary: 毎フレーム参照される高頻度フィールド（位置・速度・フラグ）を密に詰めた「ホット」構造体と、滅多に触れないメタデータ（表示名・説明文・ドロップ表）の「コールド」領域に分離し、CPUキャッシュラインの汚染を防ぐ最適化。
+        prompt_example: "`NpcActor` にホット／コールドデータ分離を適用してください。60Hz更新で読む `pos`・`vel`・`hp`・`stateFlags` を32バイト単位の連続ホット配列にまとめ、`displayName` や `lootTable` はID参照のコールドテーブルへ分離してください。"
+
+  - id: packed-array-swap-and-pop
+    term: Contiguous Packed Array (Swap-and-Pop)
+    tags:
+      - game-dev
+      - performance
+      - memory
+    related:
+      - hot-cold-data-splitting
+      - data-oriented-soa
+      - intrusive-free-list
+    translations:
+      en:
+        name: Contiguous Packed Array (Swap-and-Pop)
+        summary: Keeping all active entities or particles packed contiguously in indices `[0 .. activeCount - 1]` and removing a dead element in `O(1)` by swapping it with the last active element and decrementing `activeCount`, eliminating branchy `if (isActive)` checks and cache gaps.
+        prompt_example: "Refactor the particle array to a contiguous packed array using swap-and-pop removal: iterate `0 .. activeCount - 1` without an `isAlive` branch, and when a particle expires, overwrite its slot with `particles[activeCount - 1]` and decrement `activeCount`."
+      zh-Hant:
+        name: 緊密連續陣列（交換並彈出 Swap-and-Pop）
+        summary: 將所有活躍實體或粒子緊密排列於索引 `[0 .. activeCount - 1]`，刪除失效元素時以最後一個活躍元素覆寫該槽位並遞減 `activeCount`，達成 `O(1)` 刪除並徹底消除空洞與 `if (isActive)` 分支誤判。
+        prompt_example: "請將粒子陣列重構為緊密連續陣列並採用 Swap-and-Pop 移除：更新迴圈直接遍歷 `0 .. activeCount - 1` 而免除 `isAlive` 判斷，粒子結束時將 `particles[activeCount - 1]` 搬移填補空位並遞減 `activeCount`。"
+      ja:
+        name: 密配列とスワップ＆ポップ削除
+        summary: アクティブな要素を常に `[0 .. activeCount - 1]` に隙間なく詰め、削除時は末尾のアクティブ要素を空きスロットへ上書き移動して `activeCount` を減らすことで、`O(1)` 削除と `if (isActive)` 分岐の排除を両立するデータ構造。
+        prompt_example: "パーティクル配列をスワップ＆ポップ方式の密配列へリファクタリングしてください。更新ループは `0 .. activeCount - 1` を分岐なしで走査し、寿命切れの要素は `particles[activeCount - 1]` で上書きして `activeCount` をデクリメントしてください。"
+
+  - id: intrusive-free-list
+    term: Intrusive Free List (In-Place Pool Recycling)
+    tags:
+      - game-dev
+      - memory
+      - performance
+    related:
+      - object-pooling
+      - packed-array-swap-and-pop
+      - gc-allocation-spike
+    translations:
+      en:
+        name: Intrusive Free List (In-Place Pool Recycling)
+        summary: Repurposing the unused memory of inactive objects inside an object pool (via a union or next-index slot) to form an embedded singly linked list of free slots, enabling `O(1)` acquire and release with zero linear scanning and zero auxiliary memory overhead.
+        prompt_example: "Upgrade the fixed-size bullet pool to use an intrusive free list: store `nextFreeIndex` inside inactive slots and maintain a `firstFree` head index so spawning and despawning bullets are strictly `O(1)` with no linear pool scans."
+      zh-Hant:
+        name: 侵入式空閒串列（原地池回收）
+        summary: 直接復用物件池中閒置物件本身的記憶體空間（透過 union 或下一個空閒索引）串成單向空閒鏈表，讓借出與歸還皆為 `O(1)`，無需線性掃描且不佔額外追蹤記憶體。
+        prompt_example: "請將固定大小的子彈物件池升級為侵入式空閒串列（Intrusive Free List）：在閒置槽位原地儲存 `nextFreeIndex` 並維護 `firstFree` 頭索引，讓生成與回收皆為嚴格 `O(1)` 且零線性掃描。"
+      ja:
+        name: 侵入型フリーリスト（インプレース回収）
+        summary: オブジェクトプール内の未使用スロット自身のメモリ領域（共用体や次インデックス）を使って空きスロットの単方向リストを構成し、追加メモリなし・線形探索なしの `O(1)` で確保と返却を行う手法。
+        prompt_example: "固定サイズの弾丸オブジェクトプールに侵入型フリーリストを導入してください。非アクティブスロット内に `nextFreeIndex` を保持し、`firstFree` 先頭インデックス経由で確保・返却を完全 `O(1)` 化してください。"
+
+  - id: service-locator-null-service
+    term: Service Locator with Null Service
+    tags:
+      - game-dev
+      - architecture
+      - decoupling
+    related:
+      - subclass-sandbox
+      - state-machine
+      - ring-buffer-event-queue
+    translations:
+      en:
+        name: Service Locator with Null Service
+        summary: Providing decoupled global access to engine subsystems (audio, analytics, haptics) behind an abstract interface that defaults to a safe no-op Null Service—eliminating scattered null checks and allowing seamless headless-server runs, unit tests, and logging decorators.
+        prompt_example: "Replace direct `AudioManager.instance` calls with a `ServiceLocator<IAudioService>` initialized by default to `NullAudioService`, and add a `LoggedAudioDecorator` that wraps the active provider in debug builds without modifying callers."
+      zh-Hant:
+        name: 服務定位器與空服務（Null Service）
+        summary: 透過抽象介面為音效、遙測、震動等引擎子系統提供解耦存取點，並預設註冊無副作用的空服務（Null Service），消除四散的空指標檢查，同時輕鬆支援無頭伺服器、單元測試與日誌裝飾器。
+        prompt_example: "請以 `ServiceLocator<IAudioService>` 取代直接呼叫 `AudioManager.instance`，預設綁定無副作用的 `NullAudioService`，並在除錯建置中透過 `LoggedAudioDecorator` 包裝實際服務而無須更動呼叫端。"
+      ja:
+        name: サービスロケータとNullサービス
+        summary: オーディオや解析などのエンジン機能へ抽象インターフェース経由でアクセスする窓口を用意し、初期値に何もしないNullサービスを登録することで、呼び出し側のnullチェックを排除しつつヘッドレス実行やログ用デコレータ差し替えを容易にする設計。
+        prompt_example: "`AudioManager.instance` の直接参照を `ServiceLocator<IAudioService>` に置き換えてください。初期登録を `NullAudioService` とし、デバッグビルド時のみ呼び出し側を変えずに `LoggedAudioDecorator` でラップできるようにしてください。"

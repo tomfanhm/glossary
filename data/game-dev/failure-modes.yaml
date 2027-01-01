@@ -474,3 +474,54 @@ terms:
         name: 進行不能ソフトロックと地形外抜け（OoB）
         summary: クラッシュしていないにもかかわらず、即死ループ直前でのオートセーブ、一度きりトリガーの不発、壁抜けによるマップ外落下などで進行が永久に詰んでしまう回復不能なエッジケース。
         prompt_example: "クエストとチェックポイントにソフトロック対策を実装してください。クエスト条件を冪等にしてロード時に再評価し、空中・戦闘中・ダメージ領域内でのオートセーブを禁止したうえで、マップ外検知時に直前の安全な接地座標へ復帰させてください。"
+
+  - id: explicit-euler-energy-blowup
+    term: Explicit Euler Energy Blowup (Integrator Instability)
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - simulation
+    related:
+      - semi-implicit-euler-integration
+      - rk4-integration
+      - physics-explosion-and-penetration-jitter
+      - fixed-timestep-accumulator
+    translations:
+      en:
+        name: Explicit Euler Energy Blowup (Integrator Instability)
+        summary: A numerical instability caused by advancing position with the old velocity before updating velocity (`x += v * dt; v += a * dt`) on springs, orbits, or stiff forces, artificially injecting energy every tick until oscillations diverge exponentially into `NaN` or infinity.
+        prompt_example: "Fix the spring suspension and rope oscillation blowup by replacing explicit Euler (`x += v * dt; v += a * dt`) with semi-implicit Euler (`v += a * dt; x += v * dt`) or Verlet integration inside a fixed timestep, and clamp maximum restoring force per substep."
+      zh-Hant:
+        name: 顯式歐拉能量爆炸（積分器發散）
+        summary: 在彈簧、軌道或高剛性力場中使用顯式歐拉積分（先以舊速度推進位置再更新速度：`x += v * dt; v += a * dt`），導致每步人為注入額外能量，最終使振幅指數發散並炸出 `NaN` 或無限大。
+        prompt_example: "請修復車輛懸吊彈簧與繩索振盪發散問題：將固定步長內的顯式歐拉（`x += v * dt; v += a * dt`）改為半隱式歐拉（`v += a * dt; x += v * dt`）或 Verlet 積分，並對每個子步的最大回復力做上限夾限。"
+      ja:
+        name: 陽的オイラー法のエネルギー発散（積分不安定化）
+        summary: バネや軌道・高剛性力の計算で更新前の速度から位置を進める陽的オイラー法（`x += v * dt; v += a * dt`）を使うと毎ステップ系に人工的なエネルギーが注入され、振動が指数関数的に増大して `NaN` や無限大へ破綻する不具合。
+        prompt_example: "サスペンションやロープの振動発散を修正してください。陽的オイラー法（`x += v * dt; v += a * dt`）を固定ステップ内の半陰的オイラー法（`v += a * dt; x += v * dt`）またはベルレ法へ置き換え、復元力の上限もクランプしてください。"
+
+  - id: udp-packet-amplification-vulnerability
+    term: UDP Amplification & Spoofed-Source Flood
+    tags:
+      - game-dev
+      - failure-modes
+      - networking
+      - security
+    related:
+      - udp-connect-token-and-challenge
+      - authoritative-server
+      - bandwidth-flooding-and-packet-fragmentation
+    translations:
+      en:
+        name: UDP Amplification & Spoofed-Source Flood
+        summary: A network security failure where a custom UDP game server replies with a larger handshake or server-info packet to a small unauthenticated request—allowing attackers to spoof a victim's IP and abuse the game server as a DDoS reflection amplifier or exhaust server connection slots.
+        prompt_example: "Eliminate UDP amplification and connection-slot exhaustion on the game server: reject unauthenticated connection requests smaller than `1200` bytes (forcing client padding larger than any server reply) and validate a stateless challenge token before allocating per-client memory."
+      zh-Hant:
+        name: UDP 反射放大與偽造來源洪泛漏洞
+        summary: 自訂 UDP 遊戲伺服器若對微小的未驗證請求回覆較大的交握或狀態封包，攻擊者即可偽造受害者 IP 將伺服器當成 DDoS 反射放大器，或迅速耗盡伺服器連線槽位的安全失效模式。
+        prompt_example: "請修補遊戲伺服器的 UDP 反射放大與連線槽耗盡漏洞：拒收小於 `1200` 位元組的未驗證連線請求（強制客戶端封包大於伺服器任何回應），並在驗證無狀態挑戰權杖通過前禁止配置任何客戶端記憶體。"
+      ja:
+        name: UDP増幅攻撃と送信元偽装フラッド脆弱性
+        summary: 独自UDPゲームサーバーが未認証の小さな要求に対してより大きなハンドシェイク応答や情報パケットを返すと、攻撃者が送信元IPを偽装してDDoS反射増幅器として悪用したり、セッション枠を枯渇させたりできるセキュリティ障害モード。
+        prompt_example: "ゲームサーバーのUDP増幅とスロット枯渇を防止してください。`1200` バイト未満の未認証接続要求を破棄して応答より要求を大きく保ち、ステートレスなチャレンジ検証が完了するまでクライアント用メモリを確保しないでください。"
