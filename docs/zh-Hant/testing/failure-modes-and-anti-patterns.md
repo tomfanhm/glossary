@@ -383,6 +383,12 @@ tags:
 
 後續測試仰賴前面測試所遺留的狀態變更或建立的資料，必須依照固定順序執行才會通過；一旦單獨執行、並行跑或隨機排序就會引發連鎖失敗。
 
+```mermaid
+flowchart LR
+  T1["Test 1: Create User"] -.->|"Mutates Shared State"| T2["Test 2: Update User"]
+  T1 -.->|"If T1 Fails or Reorders"| Boom["T2 Fails Cascadingly (Anti-Pattern)"]
+```
+
 **Prompt 範例:**
 
 ```text

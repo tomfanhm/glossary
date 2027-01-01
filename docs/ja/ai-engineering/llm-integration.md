@@ -41,6 +41,13 @@ tags:
 
 生成時に指定したJSON Schemaや型定義へLLMの応答を厳密に準拠させ、壊れやすい正規表現や場当たり的なJSONパースを排除する手法。
 
+```mermaid
+flowchart LR
+  Prompt["Prompt + JSON Schema"] --> Decode["Constrained Decoding"]
+  Decode --> JSON["Guaranteed Valid JSON"]
+  JSON --> App["Typed Application Code"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -73,6 +80,13 @@ vLLM推論サーバーで制約付きデコーディング（Constrained Decodin
 
 長大なシステム指示やスキーマ、参照文書などの静的なプロンプト接頭辞に対する計算済みKV状態をリクエスト間で再利用し、TTFTと入力トークンコストを大幅に削減する仕組み。
 
+```mermaid
+flowchart LR
+  Req["Request: Static Prefix + Dynamic Query"] --> Check{"Prefix in KV Cache?"}
+  Check -->|Hit| Fast["Reuse Cached Prefix (Low Cost & TTFT)"]
+  Check -->|Miss| Full["Compute Full Prefill & Store Prefix"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -88,6 +102,14 @@ vLLM推論サーバーで制約付きデコーディング（Constrained Decodin
 ## セマンティックキャッシュ (Semantic Caching)
 
 ユーザークエリの埋め込みベクトルをキーにしてLLM応答をキャッシュし、意味的に同等の再質問に対してLLMを呼び出さず即時応答する仕組み。
+
+```mermaid
+flowchart LR
+  Q["User Query"] --> Emb["Embed Query"]
+  Emb --> VDB[("Semantic Cache")]
+  VDB -->|"Similarity >= 0.95"| Hit["Return Cached Answer"]
+  VDB -->|Miss| LLM["Call LLM & Store"]
+```
 
 **プロンプト例:**
 
@@ -105,6 +127,13 @@ FAQアシスタントの前段にRedisベースのセマンティックキャッ
 
 タスクの複雑度・遅延予算・意図分類に応じて、各リクエストを軽量高速モデルと高性能フロンティアモデルなどの最適なモデル層へ動的に振り分ける設計。
 
+```mermaid
+flowchart LR
+  Req["Incoming Prompt"] --> Router["Lightweight Classifier"]
+  Router -->|Simple FAQ| Fast["Small / Fast Model"]
+  Router -->|Complex Reasoning| Strong["Frontier Model"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -120,6 +149,13 @@ FAQアシスタントの前段にRedisベースのセマンティックキャッ
 ## LLMフォールバックチェーン (LLM Fallback Chain)
 
 HTTP 429のレート制限、5xx障害、タイムアウト発生時に自動的に引き継ぐバックアップモデルやプロバイダーの優先順位リストを定義し、可用性を維持する仕組み。
+
+```mermaid
+flowchart LR
+  Req["Request"] --> Primary["Primary Provider"]
+  Primary -->|Timeout / 429| Secondary["Secondary Provider"]
+  Secondary -->|Failure| Local["Cached / Degraded Response"]
+```
 
 **プロンプト例:**
 
@@ -152,6 +188,14 @@ HTTP 429のレート制限、5xx障害、タイムアウト発生時に自動的
 ## コンテキスト圧縮 (Context Compaction)
 
 古い会話ターンや冗長なツール出力を定期的に高密度な状態サマリーへ要約・剪定し、長期セッションでも精度を保ちつつコンテキスト上限内に収める手法。
+
+```mermaid
+flowchart LR
+  Hist["Long Message History"] --> Check{"Near Token Limit?"}
+  Check -->|No| Send["Send Full Context"]
+  Check -->|Yes| Summ["Summarize Old Turns + Keep Recent"]
+  Summ --> Send
+```
 
 **プロンプト例:**
 

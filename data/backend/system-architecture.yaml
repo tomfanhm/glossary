@@ -20,6 +20,12 @@ terms:
       - transactional-inbox
       - at-least-once-delivery
       - pessimistic-locking
+    diagram: |
+      flowchart LR
+        Tx["Single DB Transaction"] --> Data[("Domain Table")]
+        Tx --> Outbox[("Outbox Table")]
+        Relay["Outbox Relay Worker"] -->|"Poll / CDC"| Outbox
+        Relay --> Broker[("Message Broker")]
     translations:
       en:
         name: Transactional Outbox Pattern
@@ -71,6 +77,13 @@ terms:
       - event-sourcing
       - materialized-view
       - double-buffered-simulation
+    diagram: |
+      flowchart LR
+        Client["Client"] -->|Commands| Write["Write Model"]
+        Write --> WDB[("Write DB")]
+        WDB -.->|Sync / Events| RDB[("Read View / Projection")]
+        Client -->|Queries| Read["Read Model"]
+        Read --> RDB
     translations:
       en:
         name: CQRS (Command Query Responsibility Segregation)
@@ -98,6 +111,11 @@ terms:
       - optimistic-locking
       - command-pattern-input
       - state-synchronization-hybrid
+    diagram: |
+      flowchart LR
+        Cmd["Command"] --> Append["Append Immutable Event"]
+        Append --> Log[("Event Store: Created -> Paid -> Shipped")]
+        Log --> Replay["Fold / Project Current State"]
     translations:
       en:
         name: Event Sourcing
@@ -122,6 +140,13 @@ terms:
     related:
       - competing-consumers
       - at-least-once-delivery
+    diagram: |
+      flowchart LR
+        Q[("Main Queue")] --> Worker["Consumer"]
+        Worker -->|Fail| Retry{"Retries Left?"}
+        Retry -->|Yes| Q
+        Retry -->|No| DLQ[("Dead-Letter Queue")]
+        DLQ --> Alert["Inspect & Replay"]
     translations:
       en:
         name: Dead-Letter Queue (DLQ)
@@ -150,6 +175,12 @@ terms:
       - subcutaneous-test
       - humble-object
       - service-locator-null-service
+    diagram: |
+      flowchart LR
+        HTTP["HTTP Adapter"] --> Core["Domain Core (Ports)"]
+        CLI["CLI Adapter"] --> Core
+        Core --> DB["DB Adapter"]
+        Core --> Email["Email Adapter"]
     translations:
       en:
         name: Hexagonal Architecture (Ports & Adapters)
@@ -206,6 +237,16 @@ terms:
       - stateless-share-nothing-process
       - sticky-session-state-coupling
       - just-in-time-context-retrieval
+    diagram: |
+      sequenceDiagram
+        participant App
+        participant Cache
+        participant DB
+        App->>Cache: GET key
+        Cache-->>App: Cache Miss
+        App->>DB: SELECT row
+        DB-->>App: Data
+        App->>Cache: SET key (with TTL)
     translations:
       en:
         name: Cache-Aside (Lazy Loading)
@@ -231,6 +272,10 @@ terms:
       - cache-aside
       - cache-stampede-prevention
       - atomic-upsert
+    diagram: |
+      flowchart TD
+        WT["Write-Through: App -> Cache -> Sync DB Write"]
+        WB["Write-Behind: App -> Cache (Fast Ack) -.-> Async Batch DB Write"]
     translations:
       en:
         name: Write-Through & Write-Behind Caching
@@ -307,6 +352,12 @@ terms:
       - transactional-outbox
       - webhook
       - unbounded-fanout-cost-explosion
+    diagram: |
+      flowchart LR
+        Pub["Order Created Event"] --> Topic[("Pub/Sub Topic")]
+        Topic --> S1["Email Service"]
+        Topic --> S2["Inventory Service"]
+        Topic --> S3["Analytics Service"]
     translations:
       en:
         name: Event-Driven Fan-Out (Pub/Sub)
@@ -334,6 +385,11 @@ terms:
       - pessimistic-locking
       - tenant-isolation
       - batch-inference
+    diagram: |
+      flowchart LR
+        Q[("Shared Work Queue")] --> W1["Worker 1 (Msg A)"]
+        Q --> W2["Worker 2 (Msg B)"]
+        Q --> W3["Worker 3 (Msg C)"]
     translations:
       en:
         name: Competing Consumers Pattern
@@ -410,6 +466,11 @@ terms:
     related:
       - transactional-outbox
       - cache-aside
+    diagram: |
+      flowchart LR
+        App["App Service"] -->|"1. Succeeds"| DB[("Database")]
+        App -.->|"2. Crash / Timeout!"| Broker[("Message Broker")]
+        DB ---|"Out of Sync!"| Broker
     translations:
       en:
         name: Dual-Write Inconsistency Anti-Pattern
@@ -495,6 +556,12 @@ terms:
       - file-upload-validation
       - envelope-encryption
       - artifact-pass-by-reference
+    diagram: |
+      flowchart LR
+        Prod["Producer"] -->|"1. Upload Large File"| Blob[("Object Storage")]
+        Prod -->|"2. Send Small Ref ID"| Q[("Message Queue")]
+        Q --> Cons["Consumer"]
+        Cons -->|"3. Fetch by Ref ID"| Blob
     translations:
       en:
         name: Claim-Check Pattern
@@ -524,6 +591,12 @@ terms:
       - claim-check-pattern
       - programmatic-tool-calling
       - deterministic-llm-offloading
+    diagram: |
+      flowchart LR
+        In["Raw Input"] --> F1["Filter 1: Validate"]
+        F1 --> F2["Filter 2: Transform"]
+        F2 --> F3["Filter 3: Enrich"]
+        F3 --> Out["Final Output"]
     translations:
       en:
         name: Pipes and Filters Pattern

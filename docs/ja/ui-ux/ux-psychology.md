@@ -42,6 +42,12 @@ tags:
 
 選択肢の数と複雑さが増えるほど意思決定にかかる時間は対数的に増加する法則。メニューや操作を整理して迷いを減らす。
 
+```mermaid
+flowchart LR
+  Many["12 Flat Unorganized Options -> Slow Decision"]
+  Grouped["3 Clear Categories -> Fast Progressive Choice"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -57,6 +63,8 @@ tags:
 ## フィッツの法則 (Fitts's Law)
 
 ターゲットに到達する時間は距離と大きさに依存する法則。頻出の主要アクションは大きく手の届きやすい位置に置き、危険な操作は離して配置する。
+
+![Fitts's Law](../../../assets/diagrams/fitts-law.svg)
 
 **プロンプト例:**
 
@@ -138,6 +146,8 @@ tags:
 
 距離が近い要素同士は同じグループとして知覚されるゲシュタルト原則。ラベルと入力欄を近づけ、項目間を広げることで枠線なしに関係性を示す。
 
+![Law of Proximity](../../../assets/diagrams/gestalt-proximity.svg)
+
 **プロンプト例:**
 
 ```text
@@ -153,6 +163,8 @@ tags:
 ## 共通領域の法則 (Law of Common Region)
 
 カードや淡い背景色・枠線など共通の境界内に収められた要素は、異なる情報種別でも一つの機能グループとして直感的に認識される法則。
+
+![Law of Common Region](../../../assets/diagrams/gestalt-common-region.svg)
 
 **プロンプト例:**
 

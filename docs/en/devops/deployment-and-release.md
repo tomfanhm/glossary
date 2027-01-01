@@ -37,6 +37,13 @@ tags:
 
 Run two identical production environments (Blue active, Green staging), validate the new release on Green, and atomically cut over load-balancer traffic for instant rollback capability.
 
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Load Balancer / Router"]
+  LB -->|"100% Current"| Blue["Blue (v1)"]
+  LB -.->|"Instant Cutover"| Green["Green (v2 - Tested)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -52,6 +59,16 @@ Configure a blue-green deployment in AWS ALB and Terraform with two target group
 ## Canary Release
 
 Route a small percentage of live production traffic (e.g., 5% -> 25% -> 100%) to a new version while monitoring error rates and latency, limiting blast radius before full rollout.
+
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Traffic Router"]
+  LB -->|"95% Traffic"| Stable["Stable (v1)"]
+  LB -->|"5% Traffic"| Canary["Canary (v2)"]
+  Canary --> Metrics{"Metrics Healthy?"}
+  Metrics -->|Yes| Ramp["Ramp to 100%"]
+  Metrics -->|No| Rollback["Rollback to v1"]
+```
 
 **Prompt Example:**
 
@@ -69,6 +86,13 @@ Write an Argo Rollouts `Rollout` manifest for a canary release that shifts traff
 
 Incrementally replace old application instances with new ones using bounded `maxSurge` and `maxUnavailable` quotas so capacity stays intact while the fleet converges on the new version.
 
+```mermaid
+flowchart LR
+  S1["Batch 1: Replace Pod 1 -> v2"] --> S2["Health Check Pass"]
+  S2 --> S3["Batch 2: Replace Pod 2 -> v2"]
+  S3 --> S4["Batch 3: Replace Pod 3 -> v2"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -84,6 +108,13 @@ Configure the Kubernetes Deployment `strategy.rollingUpdate` with `maxSurge: 25%
 ## Feature Flags
 
 Decouple code deployment from feature release using runtime configuration toggles, allowing instant kill-switches, percentage rollouts, and targeted cohort testing without redeploying.
+
+```mermaid
+flowchart LR
+  Deploy["Deploy Code to Prod"] --> Eval{"Flag Enabled for User?"}
+  Eval -->|Yes| New["New Feature Path"]
+  Eval -->|No| Old["Existing Path"]
+```
 
 **Prompt Example:**
 
@@ -116,6 +147,14 @@ Replace the Ansible in-place patching playbook with a Packer template that bakes
 ## Infrastructure Drift Detection
 
 Scheduled automated comparison between declared IaC state and live cloud resources to surface unauthorized manual console edits before they cause silent outages or failed deployments.
+
+```mermaid
+flowchart LR
+  Code["IaC Desired State (Git)"] --> Diff{"Compare State"}
+  Live["Live Cloud Resources"] --> Diff
+  Diff -->|Match| Ok["In Sync"]
+  Diff -->|Mismatch| Alert["Flag Drift & Reconcile"]
+```
 
 **Prompt Example:**
 
@@ -165,6 +204,14 @@ Create a GitHub Actions workflow that provisions an ephemeral preview environmen
 
 Automatically abort a rollout and revert traffic to the last known-good revision the moment real-time health metrics (5xx rate, p99 latency, or crash loops) breach predefined thresholds.
 
+```mermaid
+flowchart LR
+  Release["Deploy v2"] --> Monitor["Watch Error Rate & Latency"]
+  Monitor --> Check{"SLO Breached?"}
+  Check -->|No| Keep["Keep v2"]
+  Check -->|Yes| Revert["Auto-Revert to v1"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -180,6 +227,14 @@ Add automated rollback to our Argo Rollouts canary pipeline: query Prometheus ev
 ## Zero-Downtime Deployment
 
 End-to-end release engineering guaranteeing zero dropped user requests during rollouts by combining readiness gates, graceful connection draining, backward-compatible DB migrations, and rolling/blue-green cutovers.
+
+```mermaid
+flowchart LR
+  Start["Start New Instance"] --> Ready["Readiness Probe Passes"]
+  Ready --> Route["Shift Traffic to New"]
+  Route --> Drain["Drain Old Connections"]
+  Drain --> Stop["Terminate Old Instance"]
+```
 
 **Prompt Example:**
 

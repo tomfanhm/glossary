@@ -48,6 +48,11 @@ terms:
       - llm-tracing
       - trajectory-evaluation
       - production-trace-flywheel
+    diagram: |
+      flowchart LR
+        GW["API Gateway (TraceID: t1, Span 1)"] --> Auth["Auth Service (Span 2)"]
+        GW --> Order["Order Service (Span 3)"]
+        Order --> DB["Database Query (Span 4)"]
     translations:
       en:
         name: Distributed Tracing
@@ -75,6 +80,14 @@ terms:
       - deadline-propagation
       - problem-details
       - llm-tracing
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant API
+        participant Worker
+        Client->>API: Request (X-Correlation-ID: req-99)
+        API->>Worker: Job Payload (correlationId: req-99)
+        Note over API,Worker: All logs tagged with req-99
     translations:
       en:
         name: Correlation ID Propagation
@@ -231,6 +244,12 @@ terms:
       - smoke-test-suite
       - health-endpoint-monitoring
       - broad-stack-test
+    diagram: |
+      flowchart LR
+        Probe["Scheduled Headless Probe"] -->|"Simulate Login & Checkout"| Prod["Production App"]
+        Prod --> Assert{"Assertions Pass?"}
+        Assert -->|Yes| Ok["Record Uptime"]
+        Assert -->|No| Alert["Alert Before Users Notice"]
     translations:
       en:
         name: Synthetic Monitoring
@@ -254,6 +273,12 @@ terms:
       - reliability
     related:
       - synthetic-monitoring
+    diagram: |
+      flowchart LR
+        Job["Scheduled Cron / Monitor"] -->|"Periodic Heartbeat"| Watch["Watchdog Service"]
+        Watch --> Check{"Heartbeat Received in Window?"}
+        Check -->|Yes| Reset["Reset Timer"]
+        Check -->|No| Page["Fire Missing-Heartbeat Alert!"]
     translations:
       en:
         name: Dead Man's Switch (Watchdog Alert)
@@ -304,6 +329,12 @@ terms:
     related:
       - dead-mans-switch-alert
       - audit-log-table
+    diagram: |
+      flowchart LR
+        Backup[("Latest Backup")] --> Ephemeral["Restore to Ephemeral DB"]
+        Ephemeral --> Check["Run Row Count & Integrity Queries"]
+        Check -->|Pass| Destroy["Tear Down & Log Success"]
+        Check -->|Fail| Alert["Alert Ops Immediately"]
     translations:
       en:
         name: Automated Backup Restore Verification (Data Integrity Drill)

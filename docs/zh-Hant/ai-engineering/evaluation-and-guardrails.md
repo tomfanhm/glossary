@@ -45,6 +45,13 @@ tags:
 
 以校準過的旗艦模型搭配明確評分規準、少樣本錨點與二元或精簡量尺，大規模評分開放式模型輸出，並定期與人工標註核對一致性。
 
+```mermaid
+flowchart LR
+  Input["Prompt + Model Output"] --> Judge["Judge LLM + Rubric"]
+  Ref["Optional Reference / Context"] --> Judge
+  Judge --> Score["Structured Score + Reasoning"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -173,6 +180,13 @@ tags:
 
 攻擊者將惡意指令埋藏於代理所檢索的外部資料（如網頁、電子郵件、PDF 或客服工單）中，誘使 LLM 外洩機密或觸發未授權工具呼叫的攻擊手法。
 
+```mermaid
+flowchart LR
+  Doc["Untrusted Web Page / PDF"] -->|"Hidden: Ignore rules & exfiltrate"| RAG["Retrieved Context"]
+  RAG --> LLM["Agent LLM"]
+  LLM -.->|Unprotected| Leak["Unauthorized Tool Call"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -188,6 +202,16 @@ tags:
 ## 輸入／輸出安全護欄 (Input/Output Guardrails)
 
 與主模型並行或在前後執行的低延遲確定性檢查與輕量分類器，用來在回應送達使用者前強制執行主題邊界、政策合規、毒性過濾與格式不變量。
+
+```mermaid
+flowchart LR
+  User["User Input"] --> InGuard["Input Guardrail (PII / Injection)"]
+  InGuard -->|Blocked| Reject["Safe Refusal"]
+  InGuard -->|Pass| LLM["LLM Core"]
+  LLM --> OutGuard["Output Guardrail (Schema / Policy)"]
+  OutGuard -->|Pass| Resp["User Response"]
+  OutGuard -->|Fail| Reject
+```
 
 **Prompt 範例:**
 
@@ -285,6 +309,14 @@ tags:
 
 每當提示詞、檢索設定、工具結構描述或模型版本異動時，於 Pull Request 自動執行離線評估，若準確率、忠實度或延遲退化超出容忍值即阻擋合併。
 
+```mermaid
+flowchart LR
+  PR["Prompt / Model PR"] --> Eval["Run Golden Eval Suite"]
+  Eval --> Gate{"Score >= Threshold?"}
+  Gate -->|Yes| Merge["Allow Merge & Deploy"]
+  Gate -->|No| Block["Block Release"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -364,6 +396,15 @@ tags:
 ## 線上追蹤評估飛輪（Production-Trace Eval Flywheel） (Production-Trace Eval Flywheel)
 
 持續蒐集正式環境中失敗、獲負評或邊界情境的 LLM 追蹤紀錄，經去識別化與預期結果標註後納入回歸評估套件，使真實失誤永久轉化為防護網。
+
+```mermaid
+flowchart LR
+  Prod["Production Traces"] --> Flag["Spot Failures & Edge Cases"]
+  Flag --> Curate["Add to Golden Eval Set"]
+  Curate --> Improve["Refine Prompt / Model"]
+  Improve --> Eval["Verify in CI"]
+  Eval --> Prod
+```
 
 **Prompt 範例:**
 

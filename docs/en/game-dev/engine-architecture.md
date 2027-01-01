@@ -35,6 +35,17 @@ tags:
 
 Organizing gameplay states into parent superstates and child substates so shared transitions and input handlers (such as jumping or taking damage while `Grounded`) are defined once on the superstate instead of duplicated across every leaf state.
 
+```mermaid
+stateDiagram-v2
+  state Grounded {
+    [*] --> Idle
+    Idle --> Walk
+    Walk --> Run
+  }
+  Grounded --> Airborne: Jump / Walk Off Ledge
+  Airborne --> Grounded: Touch Ground
+```
+
 **Prompt Example:**
 
 ```text
@@ -51,6 +62,13 @@ Refactor the player's flat FSM into a Hierarchical State Machine (HSM): group `I
 
 Extending a finite state machine with a LIFO stack of active states so temporary interruptions (like opening a pause menu, triggering a dialogue overlay, or flinching mid-attack) can be pushed on top and popped cleanly to resume the exact prior state.
 
+```mermaid
+flowchart LR
+  S1["Stack: [Gameplay]"] -->|"Push Pause"| S2["Stack: [Gameplay, Pause]"]
+  S2 -->|"Push Settings"| S3["Stack: [Gameplay, Pause, Settings]"]
+  S3 -->|"Pop"| S2
+```
+
 **Prompt Example:**
 
 ```text
@@ -66,6 +84,13 @@ Implement a pushdown automaton (state stack) for the game UI and modal flow: pus
 ## Double-Buffered Simulation State
 
 Maintaining separate `current` (read-only) and `next` (write-only) state buffers during a simulation tick and swapping them atomically at tick end, guaranteeing that all entities perceive the exact same world snapshot regardless of iteration order.
+
+```mermaid
+flowchart LR
+  Read["Current Buffer (Read-Only)"] --> Sim["Simulation Step"]
+  Sim --> Write["Next Buffer (Write)"]
+  Write -->|"Swap Buffers at Frame End"| Read
+```
 
 **Prompt Example:**
 

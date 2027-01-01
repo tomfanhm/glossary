@@ -35,6 +35,17 @@ tags:
 
 將遊戲狀態組織為父狀態與子狀態的樹狀階層，讓共用轉換與輸入處理（例如在 `Grounded` 狀態下均可跳躍或受擊）集中在父狀態實作，避免所有葉狀態重複撰寫相同邏輯。
 
+```mermaid
+stateDiagram-v2
+  state Grounded {
+    [*] --> Idle
+    Idle --> Walk
+    Walk --> Run
+  }
+  Grounded --> Airborne: Jump / Walk Off Ledge
+  Airborne --> Grounded: Touch Ground
+```
+
 **Prompt 範例:**
 
 ```text
@@ -51,6 +62,13 @@ tags:
 
 以後進先出（LIFO）堆疊擴充有限狀態機，讓暫停選單、對話框覆蓋或受擊硬直等暫時性中斷狀態可推入頂端並在結束後彈出，精準恢復先前狀態。
 
+```mermaid
+flowchart LR
+  S1["Stack: [Gameplay]"] -->|"Push Pause"| S2["Stack: [Gameplay, Pause]"]
+  S2 -->|"Push Settings"| S3["Stack: [Gameplay, Pause, Settings]"]
+  S3 -->|"Pop"| S2
+```
+
 **Prompt 範例:**
 
 ```text
@@ -66,6 +84,13 @@ tags:
 ## 雙緩衝模擬狀態 (Double-Buffered Simulation State)
 
 在單一模擬步進中拆分唯讀的 `current` 與唯寫的 `next` 兩份狀態緩衝區，並於步進結束時原子交換，確保所有實體無論更新先後順序都能讀取到完全一致的世界快照。
+
+```mermaid
+flowchart LR
+  Read["Current Buffer (Read-Only)"] --> Sim["Simulation Step"]
+  Sim --> Write["Next Buffer (Write)"]
+  Write -->|"Swap Buffers at Frame End"| Read
+```
 
 **Prompt 範例:**
 

@@ -56,6 +56,8 @@ tags:
 
 在提交著色前，先剔除包圍體位於相機六個視錐平面之外的物件，並透過階層深度緩衝（Hi-Z）或傳送門剔除完全被不透明牆體遮擋的物件。
 
+![Frustum & Occlusion Culling](../../../assets/diagrams/frustum-and-occlusion-culling.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -72,6 +74,8 @@ tags:
 
 依據物件在螢幕上的占比或與相機距離，自動將高面數模型與複雜著色器切換為簡化網格或看板替身（Impostor），並加入遲滯區間避免來回閃爍。
 
+![Level of Detail (LOD)](../../../assets/diagrams/level-of-detail.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -87,6 +91,8 @@ tags:
 ## 貼圖圖集與精靈打包 (Texture Atlas & Sprite Packing)
 
 將多張精靈圖、地塊或 UI 圖示合併進單張大貼圖並加上邊緣外擴填充，讓數百個元素能合併為單次繪製且在雙線性過濾下不產生接縫滲色。
+
+![Texture Atlas & Sprite Packing](../../../assets/diagrams/texture-atlas.svg)
 
 **Prompt 範例:**
 
@@ -119,6 +125,13 @@ tags:
 ## Forward+ 與延遲著色 (Forward+ & Deferred Shading)
 
 在延遲著色（以 G-Buffer 分離幾何與光照）與分塊／分簇 Forward+（先將光源剔除至螢幕格塊再著色）間做取捨，以支援數十盞動態光源同時兼顧透明材質與 MSAA。
+
+```mermaid
+flowchart LR
+  Geom["Geometry Pass"] --> GBuffer["G-Buffer (Albedo, Normal, Depth)"]
+  GBuffer --> Light["Lighting Pass (Screen-Space Lights)"]
+  Light --> Final["Final Lit Image"]
+```
 
 **Prompt 範例:**
 
@@ -184,6 +197,12 @@ tags:
 
 先關閉色彩寫入僅將不透明幾何繪製到深度緩衝區，讓主著色階段能藉由硬體 Early-Z 提前捨棄被遮擋像素，避免昂貴的 PBR 光照計算白白浪費。
 
+```mermaid
+flowchart LR
+  Pass1["1. Depth-Only Pass (Cheap)"] --> ZBuf[("Depth Buffer Filled")]
+  ZBuf --> Pass2["2. Shading Pass (Early-Z Discards Hidden Pixels)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -232,6 +251,12 @@ tags:
 
 協調前後幀緩衝區（如 FIFO 垂直同步、Mailbox 三重緩衝與最大並行幀數上限），在消除畫面撕裂的同時防止 GPU 佇列積壓導致操作輸入延遲飆升。
 
+```mermaid
+flowchart LR
+  GPU["GPU Renders Back Buffer"] --> Swap["VSync Swap"]
+  Swap --> Display["Front Buffer Shown on Monitor"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -247,6 +272,12 @@ tags:
 ## 陣列結構佈局（SoA） (Structure of Arrays (SoA))
 
 將高頻存取的實體欄位拆分存放於各自連續的型別陣列（如 `posX[]`、`posY[]`、`velX[]`），取代傳統物件陣列（AoS），大幅提升 CPU L1 快取命中率並利於 SIMD 向量化。
+
+```mermaid
+flowchart TD
+  AoS["Array of Structs: [Pos,Vel,HP], [Pos,Vel,HP] (Cache Misses)"]
+  SoA["Struct of Arrays: [Pos,Pos,Pos] | [Vel,Vel,Vel] (Cache-Line Friendly)"]
+```
 
 **Prompt 範例:**
 
@@ -295,6 +326,15 @@ tags:
 ## 髒旗標模式（Dirty Flag） (Dirty Flag Pattern)
 
 當父節點或屬性變動時僅標記衍生資料（如場景圖世界變換矩陣或 UI 排版）為已過期，並延遲到實際讀取時才重新計算，避免靜止物件每幀白白重算。
+
+```mermaid
+flowchart LR
+  Mut["Move Parent Transform"] --> Flag["Mark Children Dirty"]
+  Flag --> Read["Need World Matrix?"]
+  Read --> Check{"Is Dirty?"}
+  Check -->|Yes| Recalc["Recompute Once & Clear Flag"]
+  Check -->|No| Cached["Return Cached Matrix"]
+```
 
 **Prompt 範例:**
 

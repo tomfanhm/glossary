@@ -19,6 +19,13 @@ terms:
       - circuit-breaker
       - bounded-worker-pool
       - connection-pooling
+    diagram: |
+      flowchart TD
+        App["Application"] --> P1["Pool A: Payments (10 slots)"]
+        App --> P2["Pool B: Search (20 slots)"]
+        App --> P3["Pool C: Analytics (5 slots)"]
+        P3 -.->|"Exhausted"| Fail["Analytics Degrades Only"]
+        P1 --> Ok["Payments Stay Healthy"]
     translations:
       en:
         name: Bulkhead Isolation Pattern
@@ -45,6 +52,13 @@ terms:
       - websocket-reconnection
       - fault-injection-stub
       - llm-fallback-chain
+    diagram: |
+      flowchart LR
+        Fail1["Attempt 1 Fails"] --> W1["Wait 1s + random jitter"]
+        W1 --> Fail2["Attempt 2 Fails"]
+        Fail2 --> W2["Wait 2s + random jitter"]
+        W2 --> Fail3["Attempt 3 Fails"]
+        Fail3 --> W3["Wait 4s + random jitter"]
     translations:
       en:
         name: Exponential Backoff with Jitter
@@ -73,6 +87,11 @@ terms:
       - use-metrics
       - spike-load-testing
       - ring-buffer-event-queue
+    diagram: |
+      flowchart LR
+        Prod["Fast Producer"] -->|"Data"| Q["Bounded Buffer (Full)"]
+        Q -.->|"Slow Down / Pause Signal"| Prod
+        Q --> Cons["Slower Consumer"]
     translations:
       en:
         name: Backpressure
@@ -102,6 +121,12 @@ terms:
       - stateless-share-nothing-process
       - slow-startup-disposability-violation
       - automated-teardown
+    diagram: |
+      flowchart LR
+        Sig["SIGTERM Received"] --> Stop["Stop Accepting New Requests"]
+        Stop --> Drain["Wait for In-Flight Requests"]
+        Drain --> Close["Close DB & Queue Connections"]
+        Close --> Exit["Exit Code 0"]
     translations:
       en:
         name: Graceful Shutdown
@@ -127,6 +152,12 @@ terms:
       - backpressure
       - golden-signals
       - spike-load-testing
+    diagram: |
+      flowchart LR
+        Traffic["Traffic Spike"] --> Check{"Queue / CPU Overloaded?"}
+        Check -->|Normal| Serve["Process Normally"]
+        Check -->|Overloaded| Shed["Drop Low-Priority Requests (503)"]
+        Check -->|Critical Path| Serve
     translations:
       en:
         name: Load Shedding
@@ -445,6 +476,11 @@ terms:
       - bulkhead-pattern
       - priority-queue-pattern
       - ring-buffer-event-queue
+    diagram: |
+      flowchart LR
+        Spike["Spiky Producers"] --> Q[("Message Queue")]
+        Q -->|"Steady Rate"| Worker["Backend Workers"]
+        Worker --> DB[("Database")]
     translations:
       en:
         name: Queue-Based Load Leveling Pattern

@@ -20,6 +20,17 @@ terms:
       - parallel-tool-execution
       - idempotent-tool-design
       - schema-contract-validation
+    diagram: |
+      sequenceDiagram
+        participant App
+        participant LLM
+        participant Tool
+        App->>LLM: Prompt + Tool Schemas
+        LLM-->>App: tool_call(name, args)
+        App->>Tool: Execute with validated args
+        Tool-->>App: Structured result
+        App->>LLM: Append tool result
+        LLM-->>App: Final grounded answer
     translations:
       en:
         name: Tool Calling (Function Calling)
@@ -47,6 +58,12 @@ terms:
       - tool-sandboxing
       - principle-of-least-privilege
       - api-key-scoping
+    diagram: |
+      flowchart LR
+        Host["AI Host / IDE"] --> Client["MCP Client"]
+        Client <-->|JSON-RPC| S1["MCP Server: DB"]
+        Client <-->|JSON-RPC| S2["MCP Server: Git"]
+        Client <-->|JSON-RPC| S3["MCP Server: Docs"]
     translations:
       en:
         name: Model Context Protocol (MCP)
@@ -71,6 +88,14 @@ terms:
       - tool-calling
       - loop-guard
       - reflection-and-self-correction
+    diagram: |
+      flowchart LR
+        Goal["User Goal"] --> Think["Reason (Thought)"]
+        Think --> Act["Act (Call Tool)"]
+        Act --> Obs["Observe (Tool Output)"]
+        Obs --> Check{"Goal Met?"}
+        Check -->|No| Think
+        Check -->|Yes| Final["Final Answer"]
     translations:
       en:
         name: ReAct Loop
@@ -95,6 +120,14 @@ terms:
       - react-loop
       - orchestrator-workers
       - structured-agent-state
+    diagram: |
+      flowchart TD
+        Goal["Complex Task"] --> Planner["Planner LLM: Create Step List"]
+        Planner --> Exec["Executor: Run Next Step"]
+        Exec --> Replan{"Adjust Plan?"}
+        Replan -->|Yes| Planner
+        Replan -->|More Steps| Exec
+        Replan -->|Done| Result["Final Output"]
     translations:
       en:
         name: Plan-and-Execute Pattern
@@ -119,6 +152,13 @@ terms:
       - reflection-and-self-correction
       - loop-guard
       - structured-outputs
+    diagram: |
+      flowchart LR
+        Task["Input Task"] --> Gen["Generator LLM"]
+        Gen --> Draft["Draft Output"]
+        Draft --> Eval["Evaluator LLM (Rubric)"]
+        Eval -->|Pass| Done["Accept Output"]
+        Eval -->|Fail + Critique| Gen
     translations:
       en:
         name: Evaluator-Optimizer Loop
@@ -143,6 +183,15 @@ terms:
       - plan-and-execute
       - agent-handoff
       - context-engineering
+    diagram: |
+      flowchart TD
+        Req["User Request"] --> Orch["Orchestrator LLM"]
+        Orch --> W1["Worker 1: Research"]
+        Orch --> W2["Worker 2: Code"]
+        Orch --> W3["Worker 3: Tests"]
+        W1 --> Synth["Synthesize Results"]
+        W2 --> Synth
+        W3 --> Synth
     translations:
       en:
         name: Orchestrator-Workers Pattern
@@ -170,6 +219,13 @@ terms:
       - step-up-authentication
       - destructive-confirmation
       - confirmation-fatigue
+    diagram: |
+      flowchart LR
+        Agent["AI Agent"] --> Action["High-Risk Action"]
+        Action --> Gate{"Human Approval?"}
+        Gate -->|Approve| Exec["Execute Tool"]
+        Gate -->|Edit| Adjust["Modify Params"] --> Exec
+        Gate -->|Reject| Abort["Cancel & Inform Agent"]
     translations:
       en:
         name: Human-in-the-Loop (HITL) Approval
@@ -195,6 +251,14 @@ terms:
       - idempotent-tool-design
       - structured-agent-state
       - idempotent-background-jobs
+    diagram: |
+      flowchart LR
+        S1["Step 1: Plan"] --> CP1[("Checkpoint")]
+        CP1 --> S2["Step 2: Tool Call"]
+        S2 --> Crash["Crash / Restart"]
+        Crash -.->|Resume from Checkpoint| CP1
+        S2 --> CP2[("Checkpoint")]
+        CP2 --> S3["Step 3: Finish"]
     translations:
       en:
         name: Durable Agent Execution
@@ -296,6 +360,13 @@ terms:
       - orchestrator-workers
       - structured-agent-state
       - context-engineering
+    diagram: |
+      flowchart LR
+        User["User"] --> Triage["Triage Agent"]
+        Triage -->|Billing| Bill["Billing Specialist"]
+        Triage -->|Tech Bug| Tech["Support Specialist"]
+        Bill --> User
+        Tech --> User
     translations:
       en:
         name: Agent Handoff
@@ -370,6 +441,12 @@ terms:
       - token-budgeting
       - tool-sandboxing
       - deadline-propagation
+    diagram: |
+      flowchart LR
+        Step["Agent Step"] --> Inc["Increment Counter"]
+        Inc --> Check{"Steps <= Max & No Repeat?"}
+        Check -->|Yes| Next["Continue Loop"] --> Step
+        Check -->|No| Stop["Halt & Return Fallback"]
     translations:
       en:
         name: Loop Guard & Step Budget
@@ -422,6 +499,15 @@ terms:
       - time-to-first-token
       - bounded-worker-pool
       - structured-concurrency
+    diagram: |
+      flowchart LR
+        LLM["LLM emits 3 tool calls"] --> T1["Fetch Weather"]
+        LLM --> T2["Query DB"]
+        LLM --> T3["Search Docs"]
+        T1 --> Join["Wait All (Promise.all)"]
+        T2 --> Join
+        T3 --> Join
+        Join --> Next["Single Follow-up LLM Turn"]
     translations:
       en:
         name: Parallel Tool Execution
@@ -448,6 +534,14 @@ terms:
       - human-in-the-loop
       - state-machine
       - ui-state-machine
+    diagram: |
+      stateDiagram-v2
+        [*] --> GatherContext
+        GatherContext --> DraftPlan
+        DraftPlan --> ExecuteTool
+        ExecuteTool --> VerifyOutput
+        VerifyOutput --> DraftPlan: Needs Revision
+        VerifyOutput --> [*]: Approved
     translations:
       en:
         name: Typed State Graph

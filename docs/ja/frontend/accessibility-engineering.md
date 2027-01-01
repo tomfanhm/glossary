@@ -51,6 +51,14 @@ tags:
 
 モーダルダイアログやドロワーの表示中に `Tab`/`Shift+Tab` のキーボードフォーカスを内部へ閉じ込め、背面のページ要素へフォーカスが抜けるのを防ぐ実装。
 
+```mermaid
+flowchart LR
+  First["First Focusable Control"] --> Mid["Modal Inputs"]
+  Mid --> Last["Close / Confirm Button"]
+  Last -->|"Tab wraps"| First
+  First -->|"Shift+Tab wraps"| Last
+```
+
 **プロンプト例:**
 
 ```text
@@ -66,6 +74,12 @@ tags:
 ## ロービングtabindex (Roving tabindex)
 
 ツールバーやタブリスト等の複合ウィジェットで、現在アクティブな項目のみ `tabindex="0"`・他を `tabindex="-1"` とし、矢印キーで内部移動しつつTabキー1回で抜けるキーボード実装パターン。
+
+```mermaid
+flowchart LR
+  I1["Item 1 (tabindex=-1)"] <-->|"Arrow Keys"| I2["Active Item 2 (tabindex=0)"]
+  I2 <-->|"Arrow Keys"| I3["Item 3 (tabindex=-1)"]
+```
 
 **プロンプト例:**
 
@@ -290,6 +304,12 @@ Windowsハイコントラスト等の強制カラーモード（`@media (forced-
 ## プログラム的フォーカス復元 (Programmatic Focus Restoration)
 
 モーダルやメニューを閉じた後に起動元ボタンへフォーカスを戻し、リスト行削除時には次の論理的な要素へフォーカスを移すことで、フォーカスが `document.body` へ落ちて迷子になるのを防ぐ実装。
+
+```mermaid
+flowchart LR
+  Trigger["Trigger Button"] -->|"Open Modal"| Modal["Focus Moves Inside Modal"]
+  Modal -->|"Close / Escape"| Restore["Focus Restored to Trigger Button"]
+```
 
 **プロンプト例:**
 

@@ -18,6 +18,7 @@ terms:
     related:
       - focal-point
       - modular-type-scale
+    image: assets/diagrams/visual-hierarchy.svg
     translations:
       en:
         name: Visual Hierarchy
@@ -42,6 +43,7 @@ terms:
       - visual-hierarchy
       - above-the-fold
       - focal-point
+    image: assets/diagrams/scanning-patterns.svg
     translations:
       en:
         name: F-Pattern & Z-Pattern Scanning
@@ -69,6 +71,7 @@ terms:
       - image-decoding-priority
       - lcp-subparts-optimization
       - critical-rendering-path
+    image: assets/diagrams/above-the-fold.svg
     translations:
       en:
         name: Above the Fold
@@ -237,6 +240,7 @@ terms:
       - affordance
       - stacking-context
       - popover-top-layer
+    image: assets/diagrams/elevation-hierarchy.svg
     translations:
       en:
         name: Elevation Hierarchy
@@ -356,6 +360,7 @@ terms:
       - asymmetric-balance
       - negative-space
       - container-queries
+    image: assets/diagrams/bento-grid.svg
     translations:
       en:
         name: Bento Grid
@@ -453,6 +458,7 @@ terms:
       - thumb-zone-ergonomics
       - sticky-header-obstruction
       - mobile-viewport-height-trap
+    image: assets/diagrams/safe-area-insets.svg
     translations:
       en:
         name: Safe Area Insets

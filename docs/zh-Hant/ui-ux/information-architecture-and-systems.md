@@ -60,6 +60,12 @@ tags:
 
 跨平台儲存視覺決策（色彩、間距、圓角、字體與動態）的具名變數作為單一真實來源，確保主題切換與品牌更新在所有元件一致生效。
 
+```mermaid
+flowchart LR
+  Prim["Primitive: blue-600 (#2563eb)"] --> Sem["Semantic: color-action-primary"]
+  Sem --> Comp["Component: button-primary-bg"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -107,6 +113,13 @@ tags:
 ## 輻射式導覽 (Hub-and-Spoke Navigation)
 
 讓使用者從中央總覽畫面（樞紐）進入專注無干擾的獨立任務頁面（輻條），完成後再俐落返回中央總覽，特別適合各任務彼此獨立的應用。
+
+```mermaid
+flowchart TD
+  Hub["Central Dashboard (Hub)"] <--> S1["Task A (Spoke)"]
+  Hub <--> S2["Task B (Spoke)"]
+  Hub <--> S3["Task C (Spoke)"]
+```
 
 **Prompt 範例:**
 
@@ -171,6 +184,8 @@ tags:
 ## 拇指熱區人因設計 (Thumb Zone Ergonomics)
 
 將行動裝置的高頻操作與主要導覽置於單手拇指自然觸及的螢幕中下方區域，並把破壞性或低頻設定移至不易誤觸的頂部角落。
+
+![Thumb Zone Ergonomics](../../../assets/diagrams/thumb-zone-ergonomics.svg)
 
 **Prompt 範例:**
 
@@ -283,6 +298,14 @@ tags:
 ## 原子設計層級 (Atomic Design Hierarchy)
 
 將介面系統依序拆解為原子（基礎元素）、分子（簡易組合）、組織（完整區塊）、範本（版面骨架）與頁面（真實內容實例）五個層次，最大化元件重用性與一致性。
+
+```mermaid
+flowchart LR
+  A["Atoms (Button, Input)"] --> M["Molecules (Search Bar)"]
+  M --> O["Organisms (Header)"]
+  O --> T["Templates"]
+  T --> P["Pages"]
+```
 
 **Prompt 範例:**
 

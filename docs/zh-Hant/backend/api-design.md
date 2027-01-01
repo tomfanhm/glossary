@@ -44,6 +44,21 @@ tags:
 
 確保同一個 API 請求重複送出多次時，對系統狀態造成的結果與只執行一次完全相同，避免重試導致重複扣款或重複建立資料。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Store as Idempotency Store
+  Client->>API: POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Miss)
+  API->>API: Process Charge
+  API->>Store: Save Response for abc-123
+  API-->>Client: 200 OK (Charge #1)
+  Client->>API: Retry POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Hit)
+  API-->>Client: 200 OK (Cached Charge #1, No Re-Charge)
+```
+
 **Prompt 範例:**
 
 ```text
@@ -59,6 +74,13 @@ tags:
 ## 速率限制 (Rate Limiting)
 
 限制單一客戶端或金鑰在指定時間區間內可發送的請求次數，以保護後端服務免於濫用與突發流量衝擊。
+
+```mermaid
+flowchart LR
+  Req["Client Request"] --> Limiter{"Tokens Available?"}
+  Limiter -->|Yes| Allow["Consume Token -> Forward to API"]
+  Limiter -->|No| Deny["Reject 429 + Retry-After"]
+```
 
 **Prompt 範例:**
 
@@ -92,6 +114,18 @@ tags:
 
 由來源系統在事件發生時主動發送 HTTP 回呼通知至目標網址的機制，用來即時傳遞事件並避免不斷輪詢。
 
+```mermaid
+sequenceDiagram
+  participant Provider
+  participant YourAPI
+  participant Queue
+  Provider->>YourAPI: POST /webhook (Signed Payload)
+  YourAPI->>YourAPI: Verify HMAC Signature
+  YourAPI->>Queue: Enqueue Event
+  YourAPI-->>Provider: 200 OK (Fast Ack)
+  Queue->>YourAPI: Async Worker Processes Event
+```
+
 **Prompt 範例:**
 
 ```text
@@ -107,6 +141,15 @@ tags:
 ## 斷路器 (Circuit Breaker)
 
 當下游相依服務持續失敗時暫時切斷呼叫的容錯保護機制，讓系統快速失敗並等待恢復，避免故障連鎖擴散。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Closed
+  Closed --> Open: Failure Threshold Exceeded
+  Open --> HalfOpen: Cooldown Timer Expires
+  HalfOpen --> Closed: Probe Succeeds
+  HalfOpen --> Open: Probe Fails
+```
 
 **Prompt 範例:**
 
@@ -140,6 +183,16 @@ tags:
 
 透過資源版本雜湊值（`ETag`）搭配 `If-None-Match` 實現省流量的 304 快取驗證，並以 `If-Match` 進行 HTTP 層級的樂觀併發控制，避免覆寫衝突。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Server: GET /items/1
+  Server-->>Client: 200 OK + ETag: "v4"
+  Client->>Server: GET /items/1 (If-None-Match: "v4")
+  Server-->>Client: 304 Not Modified (Empty Body)
+```
+
 **Prompt 範例:**
 
 ```text
@@ -156,6 +209,16 @@ tags:
 
 基於標準 HTTP 的單向串流協定（`text/event-stream`），讓伺服器透過長連線持續推送增量事件，原生支援自動重連與 `Last-Event-ID` 斷點續傳。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /events (Accept: text/event-stream)
+  Server-->>Browser: data: event 1
+  Server-->>Browser: data: event 2
+  Server-->>Browser: data: event 3 (One-way HTTP stream)
+```
+
 **Prompt 範例:**
 
 ```text
@@ -171,6 +234,20 @@ tags:
 ## 非同步請求回應模式（HTTP 202） (Asynchronous Request-Reply (HTTP 202))
 
 將耗時操作與 HTTP 逾時解耦：端點立即回傳 `202 Accepted` 與指向工作狀態端點的 `Location` 標頭，讓客戶端輪詢進度或等待完成通知。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: POST /reports
+  API->>Worker: Enqueue Job #42
+  API-->>Client: 202 Accepted (Location: /jobs/42)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: processing)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: done, result_url)
+```
 
 **Prompt 範例:**
 
@@ -235,6 +312,15 @@ tags:
 ## 請求合併（Singleflight） (Request Coalescing (Singleflight))
 
 將同時進行中且鍵值相同的多個請求合併為單一次上游或資料庫呼叫，其餘併發呼叫者共享同一筆執行結果，避免快取失效瞬間打爆後端。
+
+```mermaid
+flowchart LR
+  R1["Request 1 (Key X)"] --> SF["Singleflight Group"]
+  R2["Request 2 (Key X)"] --> SF
+  R3["Request 3 (Key X)"] --> SF
+  SF -->|"1 Upstream Call"| DB[("Database")]
+  DB -->|"Shared Result"| SF
+```
 
 **Prompt 範例:**
 
@@ -347,6 +433,16 @@ tags:
 ## 代客泊車金鑰模式（Valet Key） (Valet Key Pattern)
 
 由後端核發短效且權限嚴格受限的預簽章 URL 或權杖，讓客戶端直接對雲端物件儲存進行大型檔案上傳或下載，避免大量二進位串流佔滿應用伺服器的記憶體與頻寬。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Storage as Object Storage
+  Client->>API: Request Upload Permission
+  API-->>Client: Short-Lived Presigned URL
+  Client->>Storage: Direct PUT File (Bypasses API)
+```
 
 **Prompt 範例:**
 

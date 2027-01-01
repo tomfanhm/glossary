@@ -39,6 +39,18 @@ tags:
 
 一種 OAuth 2.0 擴充機制，透過動態產生的驗證碼與 SHA-256 挑戰值將授權碼與原始請求綁定，防止公開或機密客戶端的授權碼遭攔截盜用。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Auth as Auth Server
+  App->>App: Generate code_verifier & SHA256(code_challenge)
+  App->>Auth: Authorize Request + code_challenge
+  Auth-->>App: Authorization Code
+  App->>Auth: Token Request + Code + code_verifier
+  Auth->>Auth: Verify SHA256(verifier) == challenge
+  Auth-->>App: Access Token
+```
+
 **Prompt 範例:**
 
 ```text
@@ -54,6 +66,12 @@ tags:
 ## 更新權杖輪換與重用偵測 (Refresh Token Rotation & Reuse Detection)
 
 每次換發存取權杖時同時核發新的更新權杖並作廢舊權杖；若偵測到已作廢的舊權杖再次被送出，立即撤銷整個權杖家族以阻斷盜用。
+
+```mermaid
+flowchart LR
+  RT1["Refresh Token #1"] -->|"Exchange"| RT2["Issue New RT #2 + Invalidate RT #1"]
+  RT1 -.->|"Stolen Replay Detected!"| Revoke["Revoke Entire Token Family"]
+```
 
 **Prompt 範例:**
 
@@ -119,6 +137,16 @@ tags:
 
 基於非對稱公鑰加密且嚴格綁定網站來源（Origin）的抗網路釣魚驗證標準，徹底消除密碼外洩與簡訊／TOTP 遭中間人攔截的風險。
 
+```mermaid
+sequenceDiagram
+  participant User as Device Authenticator
+  participant Server
+  Server-->>User: Random Challenge
+  User->>User: Biometric Unlock + Sign with Private Key
+  User-->>Server: Signed Assertion
+  Server->>Server: Verify with Stored Public Key
+```
+
 **Prompt 範例:**
 
 ```text
@@ -134,6 +162,13 @@ tags:
 ## OIDC 探索與 JWKS 金鑰驗證 (OIDC Discovery & JWKS Verification)
 
 透過 `.well-known/openid-configuration` 與 JWKS 端點動態取得發行者中繼資料與輪換中的公開驗簽金鑰，並嚴格核對 `iss`、`aud`、`exp` 與允許的簽章演算法。
+
+```mermaid
+flowchart LR
+  App["Backend API"] -->|"Fetch /.well-known/openid-configuration"| IdP["Identity Provider"]
+  IdP --> JWKS["Public Keys (JWKS)"]
+  App --> Verify["Verify JWT Signature Locally"]
+```
 
 **Prompt 範例:**
 
@@ -166,6 +201,13 @@ tags:
 ## 進階升級驗證（Step-Up Authentication） (Step-Up Authentication)
 
 在執行高風險操作（如變更收款帳戶、建立 API 金鑰或刪除帳號）前，要求使用者重新完成高強度驗證（如 MFA 或 Passkey），縮小工作階段遭劫持的損害範圍。
+
+```mermaid
+flowchart LR
+  Req["Sensitive Action (e.g. Wire Transfer)"] --> Check{"Recent Strong Auth?"}
+  Check -->|Yes| Allow["Proceed"]
+  Check -->|No| Prompt["Require Passkey / MFA Re-Auth"] --> Allow
+```
 
 **Prompt 範例:**
 
@@ -214,6 +256,18 @@ tags:
 ## OAuth 2.0 裝置授權流程 (OAuth 2.0 Device Authorization Grant)
 
 專為 CLI 工具與輸入受限裝置設計的 OAuth 2.0 流程（RFC 8628），透過短使用者代碼將瀏覽器登入委派至另一台裝置，並以受限速率輪詢換取權杖。
+
+```mermaid
+sequenceDiagram
+  participant TV as CLI / Smart TV
+  participant Auth as Auth Server
+  participant Phone as User Browser
+  TV->>Auth: Request Device Code
+  Auth-->>TV: user_code + verification_uri
+  Phone->>Auth: User Enters user_code & Approves
+  TV->>Auth: Poll Token Endpoint
+  Auth-->>TV: Access Token
+```
 
 **Prompt 範例:**
 

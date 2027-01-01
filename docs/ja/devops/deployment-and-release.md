@@ -37,6 +37,13 @@ tags:
 
 本番同等の2環境（稼働中のBlueと待機中のGreen）を用意し、Greenで新バージョンを検証してからロードバランサーのトラフィックを一括切替することで即時ロールバックを可能にする手法。
 
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Load Balancer / Router"]
+  LB -->|"100% Current"| Blue["Blue (v1)"]
+  LB -.->|"Instant Cutover"| Green["Green (v2 - Tested)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -52,6 +59,16 @@ AWS ALBとTerraformでブルーグリーンデプロイメント（Blue-Green De
 ## カナリアリリース (Canary Release)
 
 本番トラフィックのごく一部（5%→25%→100%など）を段階的に新バージョンへ振り分け、エラー率やレイテンシを監視しながら影響範囲を限定して展開するリリース手法。
+
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Traffic Router"]
+  LB -->|"95% Traffic"| Stable["Stable (v1)"]
+  LB -->|"5% Traffic"| Canary["Canary (v2)"]
+  Canary --> Metrics{"Metrics Healthy?"}
+  Metrics -->|Yes| Ramp["Ramp to 100%"]
+  Metrics -->|No| Rollback["Rollback to v1"]
+```
 
 **プロンプト例:**
 
@@ -69,6 +86,13 @@ NGINX Ingress経由で5%→20%→50%→100%と段階的にトラフィックを�
 
 `maxSurge` と `maxUnavailable` の上限を制御しながら古いインスタンスを新バージョンへ順次入れ替え、サービス容量を維持したまま更新を進めるデプロイ方式。
 
+```mermaid
+flowchart LR
+  S1["Batch 1: Replace Pod 1 -> v2"] --> S2["Health Check Pass"]
+  S2 --> S3["Batch 2: Replace Pod 2 -> v2"]
+  S3 --> S4["Batch 3: Replace Pod 3 -> v2"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -84,6 +108,13 @@ Kubernetes Deploymentのローリングアップデート（Rolling Update）戦
 ## フィーチャーフラグ (Feature Flags)
 
 コードのデプロイと機能の公開を分離する実行時トグル機構。再デプロイなしで即時のキルスイッチ、段階的ロールアウト、特定ユーザー群への限定公開を実現する。
+
+```mermaid
+flowchart LR
+  Deploy["Deploy Code to Prod"] --> Eval{"Flag Enabled for User?"}
+  Eval -->|Yes| New["New Feature Path"]
+  Eval -->|No| Old["Existing Path"]
+```
 
 **プロンプト例:**
 
@@ -116,6 +147,14 @@ Kubernetes Deploymentのローリングアップデート（Rolling Update）戦
 ## インフラドリフト検知 (Infrastructure Drift Detection)
 
 IaCの宣言状態と実際のクラウドリソースを定期比較し、コンソールからの手動変更などによる意図しない差分を本番障害やデプロイ失敗の前に検出する仕組み。
+
+```mermaid
+flowchart LR
+  Code["IaC Desired State (Git)"] --> Diff{"Compare State"}
+  Live["Live Cloud Resources"] --> Diff
+  Diff -->|Match| Ok["In Sync"]
+  Diff -->|Mismatch| Alert["Flag Drift & Reconcile"]
+```
 
 **プロンプト例:**
 
@@ -165,6 +204,14 @@ PRごとにKubernetesネームスペース `pr-<number>` へエフェメラル�
 
 5xxエラー率・p99レイテンシ・クラッシュループなどのリアルタイム指標が閾値を超えた瞬間に、人手を介さず自動でロールアウトを中止し直前の正常リビジョンへ切り戻す仕組み。
 
+```mermaid
+flowchart LR
+  Release["Deploy v2"] --> Monitor["Watch Error Rate & Latency"]
+  Monitor --> Check{"SLO Breached?"}
+  Check -->|No| Keep["Keep v2"]
+  Check -->|Yes| Revert["Auto-Revert to v1"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -180,6 +227,14 @@ Argo Rolloutsのカナリアパイプラインに自動ロールバック（Auto
 ## ゼロダウンタイムデプロイメント (Zero-Downtime Deployment)
 
 レディネスプローブ、接続のグレースフルドレイン、後方互換なDB移行、ローリング/ブルーグリーン切替を統合し、リリース中にユーザーリクエストを一切落とさないデプロイ設計。
+
+```mermaid
+flowchart LR
+  Start["Start New Instance"] --> Ready["Readiness Probe Passes"]
+  Ready --> Route["Shift Traffic to New"]
+  Route --> Drain["Drain Old Connections"]
+  Drain --> Stop["Terminate Old Instance"]
+```
 
 **プロンプト例:**
 

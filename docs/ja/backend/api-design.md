@@ -44,6 +44,21 @@ tags:
 
 同じAPIリクエストを複数回実行しても、1回だけ実行した場合とサーバー状態が同一になる性質で、リトライ時の重複処理を防ぐ。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Store as Idempotency Store
+  Client->>API: POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Miss)
+  API->>API: Process Charge
+  API->>Store: Save Response for abc-123
+  API-->>Client: 200 OK (Charge #1)
+  Client->>API: Retry POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Hit)
+  API-->>Client: 200 OK (Cached Charge #1, No Re-Charge)
+```
+
 **プロンプト例:**
 
 ```text
@@ -59,6 +74,13 @@ tags:
 ## レート制限 (Rate Limiting)
 
 一定時間内にクライアントやAPIキーが送信できるリクエスト数を制限し、悪用やトラフィック急増からバックエンドを保護する仕組み。
+
+```mermaid
+flowchart LR
+  Req["Client Request"] --> Limiter{"Tokens Available?"}
+  Limiter -->|Yes| Allow["Consume Token -> Forward to API"]
+  Limiter -->|No| Deny["Reject 429 + Retry-After"]
+```
 
 **プロンプト例:**
 
@@ -92,6 +114,18 @@ tags:
 
 あるシステムでイベントが発生した際に、登録済みのURLへ自動的にHTTPリクエストを送信してリアルタイム通知する仕組み。
 
+```mermaid
+sequenceDiagram
+  participant Provider
+  participant YourAPI
+  participant Queue
+  Provider->>YourAPI: POST /webhook (Signed Payload)
+  YourAPI->>YourAPI: Verify HMAC Signature
+  YourAPI->>Queue: Enqueue Event
+  YourAPI-->>Provider: 200 OK (Fast Ack)
+  Queue->>YourAPI: Async Worker Processes Event
+```
+
 **プロンプト例:**
 
 ```text
@@ -107,6 +141,15 @@ tags:
 ## サーキットブレーカー (Circuit Breaker)
 
 障害が発生している下流サービスへの呼び出しを一時的に遮断し、高速に失敗させて連鎖障害を防ぎながら回復を待つ耐障害パターン。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Closed
+  Closed --> Open: Failure Threshold Exceeded
+  Open --> HalfOpen: Cooldown Timer Expires
+  HalfOpen --> Closed: Probe Succeeds
+  HalfOpen --> Open: Probe Fails
+```
 
 **プロンプト例:**
 
@@ -140,6 +183,16 @@ tags:
 
 リソースのバージョン識別子（`ETag`）を用い、`If-None-Match` による304キャッシュ最適化と `If-Match` による更新衝突防止（楽観的排他制御）を実現するHTTP仕組み。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Server: GET /items/1
+  Server-->>Client: 200 OK + ETag: "v4"
+  Client->>Server: GET /items/1 (If-None-Match: "v4")
+  Server-->>Client: 304 Not Modified (Empty Body)
+```
+
 **プロンプト例:**
 
 ```text
@@ -156,6 +209,16 @@ tags:
 
 単一のHTTP接続（`text/event-stream`）上でサーバーからクライアントへイベントを逐次プッシュする標準プロトコル。自動再接続と `Last-Event-ID` による再開を備える。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /events (Accept: text/event-stream)
+  Server-->>Browser: data: event 1
+  Server-->>Browser: data: event 2
+  Server-->>Browser: data: event 3 (One-way HTTP stream)
+```
+
 **プロンプト例:**
 
 ```text
@@ -171,6 +234,20 @@ tags:
 ## 非同期リクエスト・リプライ（HTTP 202） (Asynchronous Request-Reply (HTTP 202))
 
 長時間処理をHTTPタイムアウトから切り離し、即座に `202 Accepted` とステータス確認用の `Location` ヘッダーを返して後から結果を取得させるAPIパターン。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: POST /reports
+  API->>Worker: Enqueue Job #42
+  API-->>Client: 202 Accepted (Location: /jobs/42)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: processing)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: done, result_url)
+```
 
 **プロンプト例:**
 
@@ -235,6 +312,15 @@ tags:
 ## リクエスト結合（Singleflight） (Request Coalescing (Singleflight))
 
 同一キーに対する同時実行中の重複リクエストを1つの処理にまとめ、他の待機リクエストへ同じ結果を共有することでバックエンドへの集中負荷を防ぐ手法。
+
+```mermaid
+flowchart LR
+  R1["Request 1 (Key X)"] --> SF["Singleflight Group"]
+  R2["Request 2 (Key X)"] --> SF
+  R3["Request 3 (Key X)"] --> SF
+  SF -->|"1 Upstream Call"| DB[("Database")]
+  DB -->|"Shared Result"| SF
+```
 
 **プロンプト例:**
 
@@ -347,6 +433,16 @@ HTTPの `Accept`・`Accept-Encoding`・`Accept-Language` ヘッダーに応じ�
 ## バレーキーパターン（Valet Key） (Valet Key Pattern)
 
 短命かつ最小権限に限定した署名付きURLやトークンを発行し、クライアントがオブジェクトストレージへ直接大容量ファイルを送受信できるようにして、アプリサーバーのI/O負荷を回避するパターン。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Storage as Object Storage
+  Client->>API: Request Upload Permission
+  API-->>Client: Short-Lived Presigned URL
+  Client->>Storage: Direct PUT File (Bypasses API)
+```
 
 **プロンプト例:**
 

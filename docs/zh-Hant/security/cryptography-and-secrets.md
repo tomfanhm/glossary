@@ -72,6 +72,14 @@ tags:
 
 使用每筆資料或每租戶專屬的資料加密金鑰（DEK）於本機加密資料，再透過雲端 KMS 的金鑰加密金鑰（KEK）封裝 DEK，兼顧高效能本機加解密與無痛金鑰輪換。
 
+```mermaid
+flowchart LR
+  Plain["Plaintext Data"] -->|"Encrypt with DEK"| Cipher["Ciphertext"]
+  DEK["Data Encryption Key"] -->|"Encrypt via KMS KEK"| EncDEK["Encrypted DEK"]
+  Cipher --> Store[("Store Together")]
+  EncDEK --> Store
+```
+
 **Prompt 範例:**
 
 ```text
@@ -135,6 +143,13 @@ tags:
 ## 零停機機密輪換（Zero-Downtime Secret Rotation） (Zero-Downtime Secret Rotation)
 
 同時支援多組作用中的金鑰版本（`kid`）——以最新金鑰簽章或加密，驗證與解密則相容新舊金鑰——確保定期輪換金鑰時不中斷線上工作階段與 Webhook 服務。
+
+```mermaid
+flowchart LR
+  S1["1. Generate Key v2"] --> S2["2. Accept v1 & v2 (Dual-Read)"]
+  S2 --> S3["3. Switch Signing/Writes to v2"]
+  S3 --> S4["4. Retire & Revoke v1"]
+```
 
 **Prompt 範例:**
 
@@ -295,6 +310,16 @@ tags:
 ## k-匿名外洩密碼篩檢 (k-Anonymity Breached Password Screening)
 
 於註冊與重設密碼時在本機計算候選密碼的 SHA-1 雜湊，僅將前 5 碼送往外洩密碼查詢介面（如 HIBP）並於記憶體中比對剩餘後綴，在不外傳明文或完整雜湊的前提下攔截已知外洩密碼。
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant API as Breach API
+  App->>App: SHA-1(password) -> Prefix (5 chars) + Suffix
+  App->>API: GET /range/{5-char-prefix}
+  API-->>App: List of Matching Hash Suffixes
+  App->>App: Check Suffix Locally (Password Never Sent)
+```
 
 **Prompt 範例:**
 

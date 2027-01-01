@@ -41,6 +41,13 @@ tags:
 
 Enforce that an LLM response strictly conforms to a supplied JSON Schema or typed definition at generation time, eliminating fragile regex or ad-hoc JSON parsing.
 
+```mermaid
+flowchart LR
+  Prompt["Prompt + JSON Schema"] --> Decode["Constrained Decoding"]
+  Decode --> JSON["Guaranteed Valid JSON"]
+  JSON --> App["Typed Application Code"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -73,6 +80,13 @@ Configure our vLLM inference server to use constrained decoding with a regex gra
 
 Reuse the precomputed key-value attention states of static prompt prefixes (such as long system instructions, schemas, or reference docs) across requests to slash TTFT and input token costs.
 
+```mermaid
+flowchart LR
+  Req["Request: Static Prefix + Dynamic Query"] --> Check{"Prefix in KV Cache?"}
+  Check -->|Hit| Fast["Reuse Cached Prefix (Low Cost & TTFT)"]
+  Check -->|Miss| Full["Compute Full Prefill & Store Prefix"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -88,6 +102,14 @@ Restructure the prompt builder for prompt caching by placing static system rules
 ## Semantic Caching
 
 Cache LLM responses keyed by the vector embedding of the user query so semantically equivalent future queries return cached answers without invoking the LLM.
+
+```mermaid
+flowchart LR
+  Q["User Query"] --> Emb["Embed Query"]
+  Emb --> VDB[("Semantic Cache")]
+  VDB -->|"Similarity >= 0.95"| Hit["Return Cached Answer"]
+  VDB -->|Miss| LLM["Call LLM & Store"]
+```
 
 **Prompt Example:**
 
@@ -105,6 +127,13 @@ Add a Redis-backed semantic caching layer in front of the FAQ assistant that emb
 
 Dynamically dispatch each request to the most cost-effective model tier (small fast model vs. frontier reasoning model) based on task complexity, latency budget, or intent classification.
 
+```mermaid
+flowchart LR
+  Req["Incoming Prompt"] --> Router["Lightweight Classifier"]
+  Router -->|Simple FAQ| Fast["Small / Fast Model"]
+  Router -->|Complex Reasoning| Strong["Frontier Model"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -120,6 +149,13 @@ Implement a model routing layer that uses a lightweight classifier to send simpl
 ## LLM Fallback Chain
 
 Define an ordered list of backup models or providers that automatically take over on HTTP 429 rate limits, 5xx outages, or timeouts to preserve availability.
+
+```mermaid
+flowchart LR
+  Req["Request"] --> Primary["Primary Provider"]
+  Primary -->|Timeout / 429| Secondary["Secondary Provider"]
+  Secondary -->|Failure| Local["Cached / Degraded Response"]
+```
 
 **Prompt Example:**
 
@@ -152,6 +188,14 @@ Add a token budgeting utility using the provider's tokenizer that reserves 2,000
 ## Context Compaction
 
 Periodically summarize older conversation turns or prune verbose tool outputs into a dense state summary so long-running sessions stay accurate and within context limits.
+
+```mermaid
+flowchart LR
+  Hist["Long Message History"] --> Check{"Near Token Limit?"}
+  Check -->|No| Send["Send Full Context"]
+  Check -->|Yes| Summ["Summarize Old Turns + Keep Recent"]
+  Summ --> Send
+```
 
 **Prompt Example:**
 

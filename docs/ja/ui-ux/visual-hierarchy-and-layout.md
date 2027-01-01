@@ -44,6 +44,8 @@ tags:
 
 サイズ・コントラスト・ウェイト・配置を意図的に設計し、最重要情報から補足情報へとユーザーの視線を自然な順序で誘導する原則。
 
+![Visual Hierarchy](../../../assets/diagrams/visual-hierarchy.svg)
+
 **プロンプト例:**
 
 ```text
@@ -60,6 +62,8 @@ tags:
 
 情報量の多いページは左揃えの見出し中心のF字型、余白の多いランディングページは主要CTAへ視線を導くZ字型に合わせて配置するレイアウト手法。
 
+![F-Pattern & Z-Pattern Scanning](../../../assets/diagrams/scanning-patterns.svg)
+
 **プロンプト例:**
 
 ```text
@@ -75,6 +79,8 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 ## ファーストビュー (Above the Fold)
 
 スクロールせずに最初に視界に入る領域。情報を詰め込みすぎず、製品の価値提案と次のアクションを明確に伝えることが重要。
+
+![Above the Fold](../../../assets/diagrams/above-the-fold.svg)
 
 **プロンプト例:**
 
@@ -188,6 +194,8 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 背景の明度差・繊細な境界線・影の強さを段階的に使い分け、キャンバス・カード・ポップオーバー・モーダルの前後関係を直感的に示す設計体系。
 
+![Elevation Hierarchy](../../../assets/diagrams/elevation-hierarchy.svg)
+
 **プロンプト例:**
 
 ```text
@@ -268,6 +276,8 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 日本の弁当箱のように異なるサイズの独立したカードを組み合わせ、機能紹介・指標・ビジュアルを整理して一望しやすくするモジュラーレイアウト。
 
+![Bento Grid](../../../assets/diagrams/bento-grid.svg)
+
 **プロンプト例:**
 
 ```text
@@ -331,6 +341,8 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 ## セーフエリアインセット (Safe Area Insets)
 
 ノッチ・角丸・ホームインジケータなどのハードウェアやOS領域を避けて操作要素と本文を保護しつつ、背景やスクロール領域は画面端まで広げるレイアウト設計。
+
+![Safe Area Insets](../../../assets/diagrams/safe-area-insets.svg)
 
 **プロンプト例:**
 

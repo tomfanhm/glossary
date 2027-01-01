@@ -46,6 +46,16 @@ tags:
 
 Applying the local player's movement and action inputs immediately on the client without waiting for a server round-trip so controls feel instant even at 100ms+ latency.
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Client: Apply Input #12 Locally (0ms Feel)
+  Client->>Server: Send Input #12
+  Server-->>Client: Authoritative State @ #12
+  Client->>Client: Confirm or Reconcile
+```
+
 **Prompt Example:**
 
 ```text
@@ -61,6 +71,14 @@ Implement client-side prediction for player movement: run the shared determinist
 ## Server Reconciliation
 
 Comparing an authoritative server state snapshot against the client's stored prediction for the same input sequence number; if they diverge, snapping to the server state and replaying all unacknowledged inputs in order.
+
+```mermaid
+flowchart LR
+  Auth["Authoritative Server State (Tick N)"] --> Diff{"Matches Predicted Tick N?"}
+  Diff -->|Yes| Discard["Discard Old Inputs"]
+  Diff -->|No| Rewind["Snap to Server State"]
+  Rewind --> Replay["Replay Unacked Inputs N+1..Current"]
+```
 
 **Prompt Example:**
 
@@ -78,6 +96,13 @@ Add server reconciliation on top of client-side prediction: when snapshot `lastP
 
 Buffering incoming authoritative snapshots for remote entities and rendering them slightly in the past (typically 2 snapshot intervals, ~100ms) so remote players glide smoothly despite low send rates and packet jitter.
 
+```mermaid
+flowchart LR
+  S1["Snapshot t=100ms"] --> Lerp["Interpolate Position at Render Time (t - 100ms)"]
+  S2["Snapshot t=150ms"] --> Lerp
+  Lerp --> Smooth["Smooth Remote Player Motion"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -94,6 +119,16 @@ Implement entity interpolation for remote players using a 100ms render delay buf
 
 Recording a short rolling history (e.g., 250ms) of player hitbox transforms on the server so when a shot arrives, the server temporarily rewinds targets to the shooter's perceived timestamp to validate hits fairly.
 
+```mermaid
+sequenceDiagram
+  participant Shooter
+  participant Server
+  Shooter->>Server: Fire Shot (Client Time t - 80ms)
+  Server->>Server: Rewind Hitboxes to t - 80ms
+  Server->>Server: Raycast Hit Check -> Restore World
+  Server-->>Shooter: Hit Confirmed
+```
+
 **Prompt Example:**
 
 ```text
@@ -109,6 +144,14 @@ Implement server-side lag compensation for hitscan weapons: retain a 300ms ring 
 ## Rollback Netcode
 
 Executing local inputs immediately while predicting missing remote inputs (usually repeating the last known input); when actual remote inputs arrive and differ, restoring a saved snapshot and fast-forwarding simulation to the current frame.
+
+```mermaid
+flowchart LR
+  Pred["Predict Remote Input & Simulate"] --> Arr["Late Remote Input Arrives"]
+  Arr --> Match{"Matches Prediction?"}
+  Match -->|Yes| Continue["Continue Normally"]
+  Match -->|No| Rollback["Restore Snapshot -> Resimulate to Now"]
+```
 
 **Prompt Example:**
 
@@ -141,6 +184,14 @@ Build a deterministic lockstep turn manager with a 2-turn command buffer: collec
 ## Authoritative Server Architecture
 
 Running the canonical game simulation, collision checks, damage calculation, and inventory mutations exclusively on the server while treating clients as untrusted input senders and visual renderers to prevent cheating.
+
+```mermaid
+flowchart LR
+  C1["Client 1 (Inputs Only)"] --> Server["Authoritative Server (Simulates Truth)"]
+  C2["Client 2 (Inputs Only)"] --> Server
+  Server -->|"Validated Snapshots"| C1
+  Server -->|"Validated Snapshots"| C2
+```
 
 **Prompt Example:**
 
@@ -301,6 +352,14 @@ Implement listen-server host migration: elect the next host by lowest average RT
 ## NAT Punchthrough & Relay Fallback
 
 Using a lightweight signaling/STUN server to coordinate simultaneous outbound UDP packets (hole punching) for direct peer-to-peer connections, automatically falling back to a TURN/packet relay when symmetric NATs or strict firewalls block direct traffic.
+
+```mermaid
+flowchart LR
+  P1["Peer A (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig["Signaling / STUN"]
+  P2["Peer B (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig
+  P1 <-->|"2. Direct P2P (If Open)"| P2
+  P1 -.->|"3. Fallback"| Relay["TURN Relay"] -.-> P2
+```
 
 **Prompt Example:**
 

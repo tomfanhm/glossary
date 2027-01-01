@@ -44,6 +44,8 @@ tags:
 
 Deliberately ranking elements by size, contrast, weight, and placement so the user's eye naturally reads the primary message, secondary details, and tertiary metadata in order.
 
+![Visual Hierarchy](../../../assets/diagrams/visual-hierarchy.svg)
+
 **Prompt Example:**
 
 ```text
@@ -60,6 +62,8 @@ Establish a stronger visual hierarchy on the pricing card: make the monthly pric
 
 Designing content-heavy pages for F-shaped left-aligned scanning (strong headings and leading keywords) and sparse landing pages for Z-shaped diagonal flow ending at the primary CTA.
 
+![F-Pattern & Z-Pattern Scanning](../../../assets/diagrams/scanning-patterns.svg)
+
 **Prompt Example:**
 
 ```text
@@ -75,6 +79,8 @@ Restructure the SaaS hero section around a Z-pattern scanning flow: place the br
 ## Above the Fold
 
 The content visible in the initial viewport before scrolling; it must communicate what the product does and offer a clear next step without cramming every feature into the first screen.
+
+![Above the Fold](../../../assets/diagrams/above-the-fold.svg)
 
 **Prompt Example:**
 
@@ -188,6 +194,8 @@ Give the checkout summary a single focal point: demote 'Apply Coupon' and 'Conti
 
 Using consistent layered depth cues—surface luminance shifts, subtle borders, and directional shadows—to distinguish base canvas, cards, sticky bars, dropdowns, and modals.
 
+![Elevation Hierarchy](../../../assets/diagrams/elevation-hierarchy.svg)
+
 **Prompt Example:**
 
 ```text
@@ -268,6 +276,8 @@ Constrain the documentation article body to an optimal line length of 65ch while
 
 A modular, asymmetrical grid of rounded, self-contained compartments inspired by Japanese bento boxes that organizes heterogeneous features, stats, and visuals into an effortlessly scannable overview.
 
+![Bento Grid](../../../assets/diagrams/bento-grid.svg)
+
 **Prompt Example:**
 
 ```text
@@ -331,6 +341,8 @@ Design a content priority reflow strategy for the analytics table: keep item nam
 ## Safe Area Insets
 
 Reserving protective margins around display cutouts, rounded corners, and OS home indicators so interactive controls remain unobstructed while full-bleed backgrounds and scrolling lists still extend edge-to-edge.
+
+![Safe Area Insets](../../../assets/diagrams/safe-area-insets.svg)
 
 **Prompt Example:**
 

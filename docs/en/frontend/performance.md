@@ -51,6 +51,22 @@ tags:
 
 Update the interface immediately when the user takes an action, assuming the server request will succeed, and roll back cleanly if it fails.
 
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant Server
+  User->>UI: Click "Like"
+  UI-->>User: Immediately show Liked (Optimistic)
+  UI->>Server: POST /like
+  alt Success
+    Server-->>UI: 200 OK (Confirm state)
+  else Failure
+    Server-->>UI: 500 Error
+    UI-->>User: Rollback UI + Show Error Toast
+  end
+```
+
 **Prompt Example:**
 
 ```text
@@ -66,6 +82,14 @@ Implement optimistic UI for the comment like button: increment the count and fil
 ## Debounce
 
 Delay invoking a function until a burst of rapid events—such as typing or window resizing—pauses for a specified wait time.
+
+```mermaid
+flowchart LR
+  E1["Keystroke 1"] --> T1["Reset 300ms Timer"]
+  E2["Keystroke 2 (100ms later)"] --> T2["Reset 300ms Timer"]
+  E3["User Stops Typing"] --> Wait["300ms Quiet Period"]
+  Wait --> Fire["Execute Search Once"]
+```
 
 **Prompt Example:**
 
@@ -83,6 +107,8 @@ Debounce the search input handler by 300ms so the autocomplete API is only calle
 
 Render only the items currently visible inside the scroll viewport (plus a small overscan buffer) instead of mounting thousands of DOM nodes at once.
 
+![Virtual Scrolling](../../../assets/diagrams/virtual-scrolling.svg)
+
 **Prompt Example:**
 
 ```text
@@ -98,6 +124,13 @@ Refactor the 10,000-row audit log table to use virtual scrolling with fixed 44px
 ## Code Splitting
 
 Split a JavaScript bundle into smaller chunks loaded on demand per route or heavy component so the initial page load stays fast.
+
+```mermaid
+flowchart LR
+  Entry["Initial Bundle (Core UI)"] --> RouteA["Lazy Chunk: /dashboard"]
+  Entry --> RouteB["Lazy Chunk: /settings"]
+  Entry --> Modal["Lazy Chunk: Chart Library"]
+```
 
 **Prompt Example:**
 
@@ -115,6 +148,13 @@ Apply route-level code splitting to the admin analytics dashboard and lazy-load 
 
 Cache the result of an expensive computation or component render and reuse it when inputs have not changed.
 
+```mermaid
+flowchart LR
+  Call["fn(args)"] --> Check{"Args in Cache?"}
+  Check -->|Hit| Return["Return Cached Result"]
+  Check -->|Miss| Compute["Compute -> Save -> Return"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -131,6 +171,13 @@ Memoize the filtered and sorted dataset selector so toggling unrelated UI state 
 
 Limit a function so it executes at most once within every fixed time interval during continuous high-frequency events like scrolling or pointer movement.
 
+```mermaid
+flowchart LR
+  E1["Scroll Event 0ms"] --> Fire1["Run Immediately"]
+  E2["Events 10ms–90ms"] --> Drop["Ignore During Cooldown"]
+  E3["Event 100ms"] --> Fire2["Run Again"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -146,6 +193,13 @@ Throttle the scroll progress listener to run at most once every 100ms with trail
 ## Layout Thrashing
 
 A performance bottleneck caused by interleaving DOM style writes with layout-reading properties (like `offsetHeight` or `getBoundingClientRect`), forcing repeated synchronous reflows.
+
+```mermaid
+flowchart LR
+  Loop["For each DOM item"] --> Write["Write Style (Invalidates Layout)"]
+  Write --> Read["Read offsetHeight (Forces Reflow)"]
+  Read --> Loop
+```
 
 **Prompt Example:**
 
@@ -210,6 +264,16 @@ Refactor the icon barrel file and mark pure utility packages with `"sideEffects"
 ## Web Worker Offloading
 
 Move CPU-intensive tasks—such as CSV parsing, image compression, or fuzzy search indexing—into a background Web Worker using Transferable Objects to keep the main UI thread responsive.
+
+```mermaid
+sequenceDiagram
+  participant Main as Main Thread (UI 60fps)
+  participant Worker as Web Worker
+  Main->>Worker: postMessage(heavyData)
+  Note over Main: UI stays smooth & responsive
+  Worker->>Worker: Compute / Parse
+  Worker-->>Main: postMessage(result)
+```
 
 **Prompt Example:**
 
@@ -370,6 +434,13 @@ Pass a shared `AbortController.signal` to all `window` and `document` event list
 ## Main-Thread Yielding (`scheduler.yield()`)
 
 Break long JavaScript tasks into smaller chunks with `await scheduler.yield()` (falling back to `setTimeout(0)`) so the browser can process urgent user input and paint frames while keeping the remaining work at prioritized continuation order.
+
+```mermaid
+flowchart LR
+  T1["Chunk 1 (15ms)"] --> Yield["await scheduler.yield()"]
+  Yield --> Paint["Browser Handles Input & Paint"]
+  Paint --> T2["Chunk 2 (15ms)"]
+```
 
 **Prompt Example:**
 

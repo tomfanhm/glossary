@@ -86,6 +86,13 @@ Configure our Go and Docker build pipeline for reproducible builds: pass `-trimp
 
 Merge small, short-lived feature branches into `main` daily—guarding incomplete work behind feature flags—so integration conflicts stay tiny and `main` remains continuously releasable.
 
+```mermaid
+flowchart LR
+  M1["main (c1)"] --> M2["main (c2)"] --> M3["main (c3)"] --> M4["main (c4)"]
+  M1 --> B1["short-lived branch"] --> M2
+  M2 --> B2["short-lived branch"] --> M3
+```
+
 **Prompt Example:**
 
 ```text
@@ -118,6 +125,17 @@ Add path-filtered triggers to our monorepo workflows using `dorny/paths-filter` 
 
 Authenticate CI/CD pipelines to AWS, GCP, or Azure using short-lived, cryptographically signed OIDC JWTs scoped to a specific repo and branch/environment, eliminating static long-lived cloud access keys in secrets.
 
+```mermaid
+sequenceDiagram
+  participant CI as CI Runner
+  participant IdP as OIDC Provider
+  participant Cloud as Cloud IAM
+  CI->>IdP: Request Short-Lived JWT
+  IdP-->>CI: Signed OIDC Token
+  CI->>Cloud: Exchange JWT for Temp Creds
+  Cloud-->>CI: Ephemeral Access Token (No Static Keys)
+```
+
 **Prompt Example:**
 
 ```text
@@ -133,6 +151,14 @@ Replace static `AWS_ACCESS_KEY_ID` secrets in our deploy workflow with OIDC work
 ## Build-Once, Promote-Everywhere
 
 Compile and package an immutable artifact (container digest or binary) once on CI, then promote that exact byte-identical artifact across dev, staging, and production by injecting environment configuration only at runtime.
+
+```mermaid
+flowchart LR
+  Commit["Git Commit"] --> Build["Build Immutable Artifact (SHA)"]
+  Build --> Dev["Deploy + Dev Config"]
+  Dev --> Stage["Promote + Staging Config"]
+  Stage --> Prod["Promote + Prod Config"]
+```
 
 **Prompt Example:**
 
@@ -198,6 +224,14 @@ Add pipeline concurrency control to our GitHub Actions workflows: cancel stale P
 
 Pause a CD pipeline before promoting artifacts to sensitive environments (like production) until required human reviewers, wait timers, or automated policy checks approve the promotion.
 
+```mermaid
+flowchart LR
+  CI["Tests Pass"] --> Stage["Deploy Staging"]
+  Stage --> Gate{"Manual / Policy Approval"}
+  Gate -->|Approved| Prod["Deploy Production"]
+  Gate -->|Rejected| Halt["Stop Pipeline"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -213,6 +247,13 @@ Split our CD workflow into `deploy-staging` and `deploy-production` jobs using G
 ## Monorepo Affected-Target Execution
 
 Compute the workspace dependency graph from the Git diff against `origin/main` and run lint, build, and test tasks only for changed packages and their transitive dependents.
+
+```mermaid
+flowchart LR
+  Change["Modified: packages/ui"] --> Graph["Dependency Graph"]
+  Graph --> Run1["Test: apps/web (Affected)"]
+  Graph -.-> Skip["Skip: apps/api (Unaffected)"]
+```
 
 **Prompt Example:**
 
@@ -230,6 +271,13 @@ Configure Turborepo in CI for monorepo affected-target execution using `turbo ru
 
 Run fast, deterministic static checks—linting, type-checking, secret scanning, IaC policy checks (Conftest/Checkov), and SAST—on every pull request before expensive integration tests or deployments.
 
+```mermaid
+flowchart LR
+  IDE["Local / Pre-Commit"] --> PR["PR Checks (Lint, Unit, SAST)"]
+  PR --> Stage["Staging Integration"]
+  Stage --> Prod["Production"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -245,6 +293,13 @@ Structure our PR CI pipeline with shift-left pipeline quality gates: run `gitlea
 ## Strict Build, Release, Run Stage Separation
 
 Enforce an immutable boundary between compiling source into a build artifact, combining that build with environment config into a uniquely versioned release, and running processes—forbidding runtime code mutation or hot-patching.
+
+```mermaid
+flowchart LR
+  Code["Code + Deps"] --> Build["1. Build Stage (Immutable Bundle)"]
+  Build --> Rel["2. Release Stage (Bundle + Env Config)"]
+  Rel --> Run["3. Run Stage (Stateless Process)"]
+```
 
 **Prompt Example:**
 

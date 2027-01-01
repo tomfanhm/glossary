@@ -42,6 +42,13 @@ tags:
 
 サーバーで事前レンダリングされたHTMLに対し、DOMを再生成せずイベントリスナーやクライアント状態を結びつける処理。サーバーとクライアントの出力不一致を避ける設計が重要。
 
+```mermaid
+flowchart LR
+  SSR["1. Server Sends Static HTML"] --> Paint["2. Fast First Paint (Non-Interactive)"]
+  Paint --> JS["3. Download & Execute JS"]
+  JS --> Hydrate["4. Attach Listeners -> Interactive"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -58,6 +65,16 @@ tags:
 
 チャンク転送でHTMLシェルを即座にブラウザへ送出し、時間のかかるデータ依存セクションはサーバー側の解決順にストリーム送信してTTFBを大幅に短縮する手法。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /page
+  Server-->>Browser: Shell HTML + Fallback Skeletons (Immediate)
+  Server-->>Browser: Streamed Chunk: Product Details
+  Server-->>Browser: Streamed Chunk: Reviews
+```
+
 **プロンプト例:**
 
 ```text
@@ -73,6 +90,14 @@ tags:
 ## アイランドアーキテクチャ (Islands Architecture)
 
 ページの大部分をJavaScriptゼロの静的HTMLとして出力し、インタラクティブな部分（「島」）だけをロード時・アイドル時・画面表示時に個別ハイドレーションする設計。
+
+```mermaid
+flowchart TD
+  Page["Static HTML Page (Zero JS)"] --> Header["Static Header"]
+  Page --> Article["Static Article Body"]
+  Page --> I1["Interactive Island: Search Bar (Hydrated)"]
+  Page --> I2["Interactive Island: Cart Button (Hydrated)"]
+```
 
 **プロンプト例:**
 
@@ -121,6 +146,14 @@ tags:
 ## エラーバウンダリ (Error Boundary)
 
 配下のコンポーネントツリーで発生した描画時エラーを捕捉し、ログ送信と局所的なフォールバックUI・再試行ボタンを表示することでアプリ全体のクラッシュを防ぐ仕組み。
+
+```mermaid
+flowchart TD
+  App["App Root"] --> Nav["Sidebar (Stays Working)"]
+  App --> EB["Error Boundary"]
+  EB --> Widget["Broken Widget Throws"]
+  EB -.->|Catches Error| Fallback["Render Safe Fallback UI"]
+```
 
 **プロンプト例:**
 
@@ -314,6 +347,15 @@ DOMサブツリーの属性・子要素・テキスト変更をマイクロタ�
 
 ファーストビュー用の重要CSSをインライン化し、非クリティカルなCSSに `media` 条件を付け、パーサーを止めるスクリプトを `defer` 化することで、初回描画までの処理経路を最短化する手法。
 
+```mermaid
+flowchart LR
+  HTML["HTML -> DOM"] --> RT["Render Tree"]
+  CSS["CSS -> CSSOM"] --> RT
+  RT --> Layout["Layout (Geometry)"]
+  Layout --> Paint["Paint (Pixels)"]
+  Paint --> Comp["Composite (GPU)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -329,6 +371,14 @@ DOMサブツリーの属性・子要素・テキスト変更をマイクロタ�
 ## Service Workerキャッシュ戦略 (Service Worker Caching Strategies)
 
 Service Worker内でリクエスト種別ごとにCache Storage戦略を使い分ける設計。ハッシュ付き静的アセットはCache-First、HTMLやAPIはタイムアウト付きNetwork-First、アバター等はStale-While-Revalidateを適用する。
+
+```mermaid
+flowchart LR
+  Req["Fetch Request"] --> SW["Service Worker"]
+  SW -->|"Cache-First"| Cache[("Cache Storage")]
+  SW -->|"Network-First"| Net["Network API"]
+  Net -.->|"Offline Fallback"| Cache
+```
 
 **プロンプト例:**
 

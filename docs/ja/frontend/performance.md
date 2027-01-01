@@ -51,6 +51,22 @@ tags:
 
 サーバー処理の成功を見込んでユーザー操作直後に画面を先行更新し、万が一失敗した場合に元の状態へロールバックする手法。
 
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant Server
+  User->>UI: Click "Like"
+  UI-->>User: Immediately show Liked (Optimistic)
+  UI->>Server: POST /like
+  alt Success
+    Server-->>UI: 200 OK (Confirm state)
+  else Failure
+    Server-->>UI: 500 Error
+    UI-->>User: Rollback UI + Show Error Toast
+  end
+```
+
 **プロンプト例:**
 
 ```text
@@ -66,6 +82,14 @@ tags:
 ## デバウンス (Debounce)
 
 キー入力やウィンドウリサイズなどの連続イベントが一定時間止まった後に一度だけ処理を実行し、不要な呼び出しを抑える手法。
+
+```mermaid
+flowchart LR
+  E1["Keystroke 1"] --> T1["Reset 300ms Timer"]
+  E2["Keystroke 2 (100ms later)"] --> T2["Reset 300ms Timer"]
+  E3["User Stops Typing"] --> Wait["300ms Quiet Period"]
+  Wait --> Fire["Execute Search Once"]
+```
 
 **プロンプト例:**
 
@@ -83,6 +107,8 @@ tags:
 
 数千件のDOMノードをすべて描画するのではなく、スクロール表示領域内とわずかなバッファ分の項目だけを動的に描画する最適化手法。
 
+![Virtual Scrolling](../../../assets/diagrams/virtual-scrolling.svg)
+
 **プロンプト例:**
 
 ```text
@@ -98,6 +124,13 @@ tags:
 ## コード分割 (Code Splitting)
 
 JavaScriptバンドルをルートや重いコンポーネント単位の小さなチャンクに分け、必要なときにオンデマンドで読み込むことで初期表示を高速化する手法。
+
+```mermaid
+flowchart LR
+  Entry["Initial Bundle (Core UI)"] --> RouteA["Lazy Chunk: /dashboard"]
+  Entry --> RouteB["Lazy Chunk: /settings"]
+  Entry --> Modal["Lazy Chunk: Chart Library"]
+```
 
 **プロンプト例:**
 
@@ -115,6 +148,13 @@ JavaScriptバンドルをルートや重いコンポーネント単位の小さ�
 
 計算コストの高い処理やコンポーネント描画の結果をキャッシュし、入力が変わらない限り再計算を省く最適化手法。
 
+```mermaid
+flowchart LR
+  Call["fn(args)"] --> Check{"Args in Cache?"}
+  Check -->|Hit| Return["Return Cached Result"]
+  Check -->|Miss| Compute["Compute -> Save -> Return"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -131,6 +171,13 @@ JavaScriptバンドルをルートや重いコンポーネント単位の小さ�
 
 スクロールやポインター移動などの高頻度イベント中に、一定時間間隔ごとに最大1回だけ処理を実行するよう制限する手法。
 
+```mermaid
+flowchart LR
+  E1["Scroll Event 0ms"] --> Fire1["Run Immediately"]
+  E2["Events 10ms–90ms"] --> Drop["Ignore During Cooldown"]
+  E3["Event 100ms"] --> Fire2["Run Again"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -146,6 +193,13 @@ JavaScriptバンドルをルートや重いコンポーネント単位の小さ�
 ## レイアウトスラッシング (Layout Thrashing)
 
 DOMのスタイル書き込みと `offsetHeight` や `getBoundingClientRect` などのレイアウト読み取りを交互に行うことで、強制同期リフローが何度も発生するパフォーマンス低下。
+
+```mermaid
+flowchart LR
+  Loop["For each DOM item"] --> Write["Write Style (Invalidates Layout)"]
+  Write --> Read["Read offsetHeight (Forces Reflow)"]
+  Read --> Loop
+```
 
 **プロンプト例:**
 
@@ -210,6 +264,16 @@ CSSの `content-visibility: auto` と `contain-intrinsic-size` を組み合わ�
 ## Web Workerオフロード (Web Worker Offloading)
 
 大容量CSV解析・画像圧縮・検索インデックス構築などの重いCPU処理をバックグラウンドのWeb Workerへ移し、Transferable Objectsを活用してメインスレッドの応答性を保つ手法。
+
+```mermaid
+sequenceDiagram
+  participant Main as Main Thread (UI 60fps)
+  participant Worker as Web Worker
+  Main->>Worker: postMessage(heavyData)
+  Note over Main: UI stays smooth & responsive
+  Worker->>Worker: Compute / Parse
+  Worker-->>Main: postMessage(result)
+```
 
 **プロンプト例:**
 
@@ -370,6 +434,13 @@ CDNオリジンに `preconnect` を追加し、ファーストビューのヒー
 ## メインスレッドへの制御返却（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))
 
 重いJS処理を `await scheduler.yield()`（フォールバックは `setTimeout(0)`）で分割し、ユーザー入力やフレーム描画を優先処理させつつ後続処理の優先順位を維持するスケジューリング手法。
+
+```mermaid
+flowchart LR
+  T1["Chunk 1 (15ms)"] --> Yield["await scheduler.yield()"]
+  Yield --> Paint["Browser Handles Input & Paint"]
+  Paint --> T2["Chunk 2 (15ms)"]
+```
 
 **プロンプト例:**
 

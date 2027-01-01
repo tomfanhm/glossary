@@ -99,6 +99,10 @@ terms:
     related:
       - composite-index
       - covering-index
+    diagram: |
+      flowchart TD
+        Bad["N+1 Pattern: 1 Query for 50 Posts + 50 Queries for Authors = 51 Queries"]
+        Good["Batched Pattern: 1 Query for 50 Posts + 1 WHERE id IN (...) = 2 Queries"]
     translations:
       en:
         name: N+1 Query Problem
@@ -126,6 +130,17 @@ terms:
       - optimistic-ui
       - deterministic-concurrency-testing
       - single-packet-limit-overrun
+    diagram: |
+      sequenceDiagram
+        participant A as User A
+        participant B as User B
+        participant DB
+        A->>DB: Read Row (version = 1)
+        B->>DB: Read Row (version = 1)
+        A->>DB: UPDATE SET val=X, version=2 WHERE version=1
+        DB-->>A: 1 Row Updated (Success)
+        B->>DB: UPDATE SET val=Y, version=2 WHERE version=1
+        DB-->>B: 0 Rows Updated (Conflict -> Retry)
     translations:
       en:
         name: Optimistic Locking
@@ -208,6 +223,11 @@ terms:
       - poisoned-rollback-schema-skew
       - one-off-admin-processes
       - table-truncation-teardown
+    diagram: |
+      flowchart LR
+        S1["1. Expand: Add new column"] --> S2["2. Dual-Write: Write old & new"]
+        S2 --> S3["3. Backfill & Switch Reads"]
+        S3 --> S4["4. Contract: Drop old column"]
     translations:
       en:
         name: Expand-and-Contract Migration
@@ -335,6 +355,12 @@ terms:
       - object-pooling
       - attached-backing-services
       - resource-pool-size-one-testing
+    diagram: |
+      flowchart LR
+        R1["Request 1"] --> Pool["Connection Pool (Fixed Size)"]
+        R2["Request 2"] --> Pool
+        R3["Request 3"] --> Pool
+        Pool -->|"Reuse Warm Conns"| DB[("Database")]
     translations:
       en:
         name: Connection Pooling

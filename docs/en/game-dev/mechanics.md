@@ -43,6 +43,8 @@ tags:
 
 A brief grace window after a character walks off a ledge during which pressing jump still triggers a normal jump, making platforming feel fair and responsive.
 
+![Coyote Time](../../../assets/diagrams/coyote-time.svg)
+
 **Prompt Example:**
 
 ```text
@@ -58,6 +60,8 @@ Add 120ms of coyote time to the player controller so pressing jump right after w
 ## Input Buffering
 
 Temporarily store an action button pressed slightly too early (such as just before landing) and execute it automatically the instant the character becomes able to act.
+
+![Input Buffering](../../../assets/diagrams/input-buffering.svg)
 
 **Prompt Example:**
 
@@ -91,6 +95,13 @@ Add a configurable hitstop manager that pauses attacker and target animations fo
 
 Pre-allocate and reuse frequently spawned entities—like bullets, particles, or enemies—instead of repeatedly creating and destroying them to avoid garbage-collection spikes.
 
+```mermaid
+flowchart LR
+  Pool["Pre-Allocated Pool"] -->|"Acquire (No GC)"| Active["Active Bullet"]
+  Active -->|"On Hit / Expire"| Reset["Reset State"]
+  Reset -->|"Return"| Pool
+```
+
 **Prompt Example:**
 
 ```text
@@ -106,6 +117,17 @@ Refactor the projectile spawner to use a generic object pool pre-warmed with 100
 ## State Machine
 
 Model an entity's behavior as a discrete set of mutually exclusive states (such as Idle, Run, Jump, Fall) with explicit transition rules to eliminate tangled boolean flags.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Run: Move Input
+  Run --> Idle: Stop
+  Idle --> Jump: Jump Input
+  Run --> Jump: Jump Input
+  Jump --> Fall: VelocityY < 0
+  Fall --> Idle: Landed
+```
 
 **Prompt Example:**
 
@@ -203,6 +225,8 @@ Add invincibility frames (i-frames) to the health and dodge systems: grant 0.35s
 
 Decoupling offensive damage-dealing volumes (hitboxes) from defensive vulnerable volumes (hurtboxes) and movement colliders so combat spacing feels fair and readable per animation frame.
 
+![Hitbox & Hurtbox Separation](../../../assets/diagrams/hurtbox-and-hitbox.svg)
+
 **Prompt Example:**
 
 ```text
@@ -218,6 +242,13 @@ Refactor melee combat to separate movement colliders, hurtboxes, and frame-drive
 ## Animation Canceling
 
 Allowing specific high-priority actions—such as dodging, parrying, or chaining a combo—to interrupt an attack's recovery frames once its active frames finish, making combat feel responsive and expressive.
+
+```mermaid
+flowchart LR
+  Startup["Startup Frames"] --> Active["Active Hit Frames"]
+  Active --> Recovery["Recovery Frames"]
+  Recovery -->|"Dash / Guard Input"| Cancel["Cancel Into Next Action Early"]
+```
 
 **Prompt Example:**
 
@@ -235,6 +266,14 @@ Split each attack animation into `startup`, `active`, and `recovery` windows, an
 
 An architectural pattern that models game objects as lightweight entity IDs composed of pure data components processed in tight loops by stateless systems, replacing brittle inheritance hierarchies.
 
+```mermaid
+flowchart LR
+  E["Entity (ID #42)"] --> C1["Position Component"]
+  E --> C2["Velocity Component"]
+  Sys["Movement System"] -->|"Iterates Tightly Packed Arrays"| C1
+  Sys --> C2
+```
+
 **Prompt Example:**
 
 ```text
@@ -250,6 +289,14 @@ Design the simulation layer using an Entity-Component-System (ECS) architecture:
 ## Behavior Tree
 
 A hierarchical AI decision structure composed of control nodes (Selector, Sequence, Decorator) and action/condition leaf nodes returning `Success`, `Failure`, or `Running`, making complex NPC logic modular and debuggable.
+
+```mermaid
+flowchart TD
+  Root["Selector (?)"] --> Seq["Sequence (->): Attack"]
+  Root --> Patrol["Action: Patrol"]
+  Seq --> Check["Condition: Enemy In Range?"]
+  Seq --> Fire["Action: Shoot"]
+```
 
 **Prompt Example:**
 
@@ -314,6 +361,8 @@ Refactor player controls to emit immutable `InputCommand` records (tick, action 
 ## Camera Deadzone & Lookahead
 
 Keeping the camera stationary while the player moves inside a central deadzone rectangle, while biasing the framing ahead of the player's facing or velocity direction so upcoming hazards stay visible.
+
+![Camera Deadzone & Lookahead](../../../assets/diagrams/camera-deadzone-and-lookahead.svg)
 
 **Prompt Example:**
 

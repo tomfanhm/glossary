@@ -546,6 +546,10 @@ terms:
       - ambient-state-leakage
       - hermetic-test
       - dev-prod-parity
+    diagram: |
+      flowchart LR
+        T1["Test 1: Create User"] -.->|"Mutates Shared State"| T2["Test 2: Update User"]
+        T1 -.->|"If T1 Fails or Reorders"| Boom["T2 Fails Cascadingly (Anti-Pattern)"]
     translations:
       en:
         name: Chained Tests (Interacting Tests)

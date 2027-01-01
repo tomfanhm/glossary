@@ -21,6 +21,11 @@ terms:
       - subresource-integrity
       - hydration
       - third-party-script-spof
+    diagram: |
+      flowchart LR
+        Server["Server Generates Random Nonce"] --> Header["CSP: script-src 'nonce-abc'"]
+        Header --> Browser["Browser Executes Only Nonced Scripts"]
+        Injected["Injected Inline Script (No Nonce)"] -.->|"Blocked!"| Browser
     translations:
       en:
         name: Content Security Policy (CSP) with Nonces
@@ -45,6 +50,13 @@ terms:
       - session-fixation-protection
       - cors-strict-origin
       - http-security-headers
+    diagram: |
+      sequenceDiagram
+        participant Browser
+        participant Server
+        Server-->>Browser: Form + CSRF Token + SameSite Cookie
+        Browser->>Server: POST + Cookie + X-CSRF-Token Header
+        Server->>Server: Compare Token == Session Token
     translations:
       en:
         name: CSRF Protection & SameSite Cookies
@@ -69,6 +81,12 @@ terms:
       - webhook-signature-verification
       - open-redirect-prevention
       - indirect-prompt-injection
+    diagram: |
+      flowchart LR
+        URL["User-Provided URL"] --> Parse["Parse & Resolve DNS"]
+        Parse --> Check{"Public IP & Allowlisted?"}
+        Check -->|No / Private IP| Block["Reject Request"]
+        Check -->|Yes| Fetch["Fetch Pinned IP (Disable Redirects)"]
     translations:
       en:
         name: SSRF Prevention & Egress Allowlisting
@@ -94,6 +112,11 @@ terms:
       - row-level-security
       - fail-closed-authorization
       - authoritative-server
+    diagram: |
+      flowchart LR
+        Req["GET /invoices/42 (User A)"] --> Authz{"invoice.ownerId == user.id?"}
+        Authz -->|Yes| Allow["Return Invoice"]
+        Authz -->|No| Deny["403 Forbidden / 404"]
     translations:
       en:
         name: BOLA / IDOR Prevention
@@ -166,6 +189,13 @@ terms:
     related:
       - csrf-synchronizer-token
       - http-security-headers
+    diagram: |
+      sequenceDiagram
+        participant Browser
+        participant API
+        Browser->>API: OPTIONS Preflight (Origin: https://app.example.com)
+        API->>API: Check Exact Allowlist Match
+        API-->>Browser: Access-Control-Allow-Origin: https://app.example.com
     translations:
       en:
         name: Strict CORS Origin Allowlisting
@@ -190,6 +220,13 @@ terms:
       - webhook
       - idempotency
       - ssrf-prevention
+    diagram: |
+      flowchart LR
+        Req["Webhook Payload + Timestamp + Signature"] --> Time{"Timestamp Fresh (<5m)?"}
+        Time -->|No| Reject["Reject Replay"]
+        Time -->|Yes| HMAC["Compute HMAC & Constant-Time Compare"]
+        HMAC -->|Match| Process["Process Event"]
+        HMAC -->|Mismatch| Reject
     translations:
       en:
         name: Webhook HMAC Signature & Replay Protection
@@ -462,6 +499,13 @@ terms:
       - cors-strict-origin
       - xs-leaks-side-channel
       - service-worker-caching-strategies
+    diagram: |
+      flowchart LR
+        Req["Incoming Request"] --> Check{"Sec-Fetch-Site == same-origin?"}
+        Check -->|Yes| Allow["Allow"]
+        Check -->|cross-site| Nav{"Safe GET Navigation?"}
+        Nav -->|Yes| Allow
+        Nav -->|No| Block["403 Reject Cross-Site Request"]
     translations:
       en:
         name: Fetch Metadata Resource Isolation (`Sec-Fetch-*`)

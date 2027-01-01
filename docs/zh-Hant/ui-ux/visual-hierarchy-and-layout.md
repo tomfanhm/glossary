@@ -44,6 +44,8 @@ tags:
 
 刻意運用尺寸、對比、字重與位置來排列元素權重，引導使用者的視線依序閱讀核心訊息、次要說明與輔助資訊。
 
+![Visual Hierarchy](../../../assets/diagrams/visual-hierarchy.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -60,6 +62,8 @@ tags:
 
 依據人眼瀏覽習慣編排版面：資訊密集頁採用靠左標題與重點字詞的 F 型掃視，精簡登陸頁則採用終點落於主要按鈕的 Z 型動線。
 
+![F-Pattern & Z-Pattern Scanning](../../../assets/diagrams/scanning-patterns.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -75,6 +79,8 @@ tags:
 ## 首屏可視區 (Above the Fold)
 
 使用者在捲動頁面前第一眼看到的視窗範圍，應清楚傳達產品價值與主要操作入口，但避免把過多雜訊硬塞進首屏。
+
+![Above the Fold](../../../assets/diagrams/above-the-fold.svg)
 
 **Prompt 範例:**
 
@@ -188,6 +194,8 @@ tags:
 
 運用一致的表面明度差異、細緻邊線與方向性陰影，清楚區分底層畫布、卡片、固定工具列、下拉選單與彈窗的空間前後關係。
 
+![Elevation Hierarchy](../../../assets/diagrams/elevation-hierarchy.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -268,6 +276,8 @@ tags:
 
 靈感源自日式便當盒的模組化不對稱卡片排版，將不同型態的功能亮點、數據指標與視覺預覽收納於獨立隔間中，兼具美感與掃視效率。
 
+![Bento Grid](../../../assets/diagrams/bento-grid.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -331,6 +341,8 @@ tags:
 ## 安全區域內距 (Safe Area Insets)
 
 在螢幕瀏海、動態島、圓角邊緣與系統主畫面橫條周圍保留保護內距，確保按鈕與文字不被遮擋，同時允許背景與捲動清單延伸至滿版邊緣。
+
+![Safe Area Insets](../../../assets/diagrams/safe-area-insets.svg)
 
 **Prompt 範例:**
 

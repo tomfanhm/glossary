@@ -35,6 +35,17 @@ tags:
 
 状態を親（スーパーステート）と子（サブステート）の階層で構造化し、`Grounded` 状態共通のジャンプや被弾遷移などを親状態に集約することで、状態爆発と遷移ロジックの重複を防ぐ設計。
 
+```mermaid
+stateDiagram-v2
+  state Grounded {
+    [*] --> Idle
+    Idle --> Walk
+    Walk --> Run
+  }
+  Grounded --> Airborne: Jump / Walk Off Ledge
+  Airborne --> Grounded: Touch Ground
+```
+
 **プロンプト例:**
 
 ```text
@@ -51,6 +62,13 @@ tags:
 
 有限状態機械にLIFOスタックを組み合わせ、ポーズメニュー・ダイアログ・怯みなどの一時的な割り込み状態を積んで処理し、終了時にポップして直前の状態へ正確に復帰させる設計。
 
+```mermaid
+flowchart LR
+  S1["Stack: [Gameplay]"] -->|"Push Pause"| S2["Stack: [Gameplay, Pause]"]
+  S2 -->|"Push Settings"| S3["Stack: [Gameplay, Pause, Settings]"]
+  S3 -->|"Pop"| S2
+```
+
 **プロンプト例:**
 
 ```text
@@ -66,6 +84,13 @@ tags:
 ## ダブルバッファ・シミュレーション状態 (Double-Buffered Simulation State)
 
 シミュレーション更新中に読み取り専用の `current` と書き込み専用の `next` バッファを分離し、ティック末尾で一括スワップすることで、エンティティの更新順序による結果の偏りを完全に排除する手法。
+
+```mermaid
+flowchart LR
+  Read["Current Buffer (Read-Only)"] --> Sim["Simulation Step"]
+  Sim --> Write["Next Buffer (Write)"]
+  Write -->|"Swap Buffers at Frame End"| Read
+```
 
 **プロンプト例:**
 

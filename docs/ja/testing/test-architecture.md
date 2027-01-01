@@ -46,6 +46,8 @@ tags:
 
 静的解析を土台に、最も厚い層として統合テストを重視し、最小限のE2Eテストと狙いを定めた単体テストを組み合わせることで、保守コストあたりの信頼性を最大化するテスト戦略。
 
+![Testing Trophy](../../../assets/diagrams/testing-trophy.svg)
+
 **プロンプト例:**
 
 ```text
@@ -62,6 +64,12 @@ tags:
 
 テストを前提準備（Arrange）、対象処理の実行（Act）、結果検証（Assert）の3フェーズに明確分離し、失敗箇所と意図を即座に把握できるようにする構造パターン。
 
+```mermaid
+flowchart LR
+  A["1. Arrange: Set up inputs & state"] --> B["2. Act: Execute unit under test"]
+  B --> C["3. Assert: Verify expected outcome"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -77,6 +85,12 @@ tags:
 ## Given-When-Then記法 (Given-When-Then)
 
 前提条件（Given）、ドメイン上のトリガー（When）、観測可能なビジネス結果（Then）をユビキタス言語で記述する振る舞い駆動の仕様表現形式。
+
+```mermaid
+flowchart LR
+  G["Given: Initial precondition"] --> W["When: User / system event"]
+  W --> T["Then: Observable behavior"]
+```
 
 **プロンプト例:**
 
@@ -238,6 +252,14 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 外部ネットワーク・共有ステージング環境・実時刻・ホスト固有の状態に一切依存せず、ローカルでもCIでも常に同一結果を保証する自己完結型テスト。
 
+```mermaid
+flowchart LR
+  Test["Hermetic Test"] --> LocalDB["Ephemeral Local DB"]
+  Test --> FakeClock["Fake Clock"]
+  Test --> LocalMock["Local HTTP Stub"]
+  Net["External Internet"] -.->|"Blocked / Isolated"| Test
+```
+
 **プロンプト例:**
 
 ```text
@@ -286,6 +308,13 @@ HTTPエンドポイントからバリデーション、ドメインロジック�
 
 ユーザー視点の失敗する受け入れテストを外側に先に書き、それを満たすために内側の単体テストで実装を駆動していくダブルループ開発手法。
 
+```mermaid
+flowchart TD
+  E2E["1. Failing Acceptance Test (API / UI)"] --> Int["2. Failing Integration Test"]
+  Int --> Unit["3. Unit Tests Drive Implementation"]
+  Unit --> Green["4. Outer Acceptance Test Turns Green"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -302,6 +331,11 @@ HTTPエンドポイントからバリデーション、ドメインロジック�
 
 UIフレームワークや非同期ランタイムなどテスト困難な境界から分岐・ドメインロジックをすべて純粋な協調オブジェクトへ抽出し、元の境界をロジックを持たない薄いラッパーにする設計パターン。
 
+```mermaid
+flowchart LR
+  Hard["Humble Shell (UI / IO / Clock - Thin, No Logic)"] --> Pure["Pure Logic Core (100% Unit Testable)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -317,6 +351,13 @@ UIフレームワークや非同期ランタイムなどテスト困難な境界
 ## 皮下テスト（サブキューテニアステスト） (Subcutaneous Test)
 
 UI層のすぐ下（プレゼンター、コントローラー、アプリケーションサービス層）から直接業務フローを検証する機能テスト。ブラウザ操作の脆さや実行コストを避けつつ高い信頼性を得る。
+
+```mermaid
+flowchart LR
+  UI["UI Presentation Layer (Bypassed)"] -.-> Service["Application Service Boundary"]
+  Test["Subcutaneous Test"] -->|"Calls Directly"| Service
+  Service --> Domain["Domain & Real DB"]
+```
 
 **プロンプト例:**
 

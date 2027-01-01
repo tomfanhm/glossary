@@ -114,6 +114,13 @@ SSHログインやクラウドコンソールからの手動変更が積み重�
 
 失敗した新バージョンが破壊的DBマイグレーションを実行済み、または旧バージョン（N-1）が解釈できない新形式のキャッシュ／キューデータを書き込んだために、ロールバック後に旧版がクラッシュする障害。
 
+```mermaid
+flowchart LR
+  V2["Deploy v2 + Destructive Column Drop"] --> Bug["v2 Fails in Prod"]
+  Bug --> Rollback["Rollback Code to v1"]
+  Rollback --> Crash["v1 Crashes: Missing Column!"]
+```
+
 **プロンプト例:**
 
 ```text

@@ -46,6 +46,16 @@ tags:
 
 在收到伺服器確認前，先於本地端立即執行玩家輸入的移動與動作，讓即使在 100ms 以上延遲環境中操作手感依然即時零遲滯。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Client: Apply Input #12 Locally (0ms Feel)
+  Client->>Server: Send Input #12
+  Server-->>Client: Authoritative State @ #12
+  Client->>Client: Confirm or Reconcile
+```
+
 **Prompt 範例:**
 
 ```text
@@ -61,6 +71,14 @@ tags:
 ## 伺服器校正（重播對帳） (Server Reconciliation)
 
 將伺服器權威快照與客戶端相同序號的預測歷史比對；若出現偏差則回退至伺服器狀態並依序重播所有尚未確認的本地輸入，平順修正不同步。
+
+```mermaid
+flowchart LR
+  Auth["Authoritative Server State (Tick N)"] --> Diff{"Matches Predicted Tick N?"}
+  Diff -->|Yes| Discard["Discard Old Inputs"]
+  Diff -->|No| Rewind["Snap to Server State"]
+  Rewind --> Replay["Replay Unacked Inputs N+1..Current"]
+```
 
 **Prompt 範例:**
 
@@ -78,6 +96,13 @@ tags:
 
 將遠端實體的權威快照暫存於緩衝區，並刻意以略微延遲的時間點（通常為 2 個快照間隔，約 100ms）插值繪製，使其他玩家在低頻率發包與網路抖動下依然移動平順。
 
+```mermaid
+flowchart LR
+  S1["Snapshot t=100ms"] --> Lerp["Interpolate Position at Render Time (t - 100ms)"]
+  S2["Snapshot t=150ms"] --> Lerp
+  Lerp --> Smooth["Smooth Remote Player Motion"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -94,6 +119,16 @@ tags:
 
 在伺服器保留一段簡短的玩家受擊框歷史紀錄（如 250ms），當收到開火請求時暫時將目標回溯至開槍者當下所見的時間點進行命中判定，讓瞄準體感公平準確。
 
+```mermaid
+sequenceDiagram
+  participant Shooter
+  participant Server
+  Shooter->>Server: Fire Shot (Client Time t - 80ms)
+  Server->>Server: Rewind Hitboxes to t - 80ms
+  Server->>Server: Raycast Hit Check -> Restore World
+  Server-->>Shooter: Hit Confirmed
+```
+
 **Prompt 範例:**
 
 ```text
@@ -109,6 +144,14 @@ tags:
 ## 回滾網路代碼（Rollback Netcode） (Rollback Netcode)
 
 立即執行本地輸入並預測尚未抵達的遠端輸入（通常沿用上一幀）；當實際遠端輸入抵達且與預測不符時，還原歷史快照並高速重演模擬至當前幀，廣泛用於格鬥與高速動作遊戲。
+
+```mermaid
+flowchart LR
+  Pred["Predict Remote Input & Simulate"] --> Arr["Late Remote Input Arrives"]
+  Arr --> Match{"Matches Prediction?"}
+  Match -->|Yes| Continue["Continue Normally"]
+  Match -->|No| Rollback["Restore Snapshot -> Resimulate to Now"]
+```
 
 **Prompt 範例:**
 
@@ -141,6 +184,14 @@ tags:
 ## 權威伺服器架構 (Authoritative Server Architecture)
 
 將唯一的遊戲真相、碰撞判定、傷害計算與經濟背包異動完全置於伺服器端執行，將客戶端視為不可信的輸入與渲染終端，從架構層面杜絕外掛篡改。
+
+```mermaid
+flowchart LR
+  C1["Client 1 (Inputs Only)"] --> Server["Authoritative Server (Simulates Truth)"]
+  C2["Client 2 (Inputs Only)"] --> Server
+  Server -->|"Validated Snapshots"| C1
+  Server -->|"Validated Snapshots"| C2
+```
 
 **Prompt 範例:**
 
@@ -301,6 +352,14 @@ tags:
 ## NAT 穿透與中繼備援 (NAT Punchthrough & Relay Fallback)
 
 透過輕量信令與 STUN 伺服器協調雙方同時發送對外 UDP 封包進行打洞（Hole Punching）以建立 P2P 直連，並在遇到對稱型 NAT 或嚴格防火牆時自動降級至中繼伺服器（Relay）。
+
+```mermaid
+flowchart LR
+  P1["Peer A (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig["Signaling / STUN"]
+  P2["Peer B (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig
+  P1 <-->|"2. Direct P2P (If Open)"| P2
+  P1 -.->|"3. Fallback"| Relay["TURN Relay"] -.-> P2
+```
 
 **Prompt 範例:**
 

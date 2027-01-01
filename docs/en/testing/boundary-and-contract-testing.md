@@ -39,6 +39,12 @@ tags:
 
 Automatically validating live HTTP requests and responses (or message-bus events) in integration tests against the canonical OpenAPI, JSON Schema, or Protobuf specification so docs and code never diverge.
 
+```mermaid
+flowchart LR
+  Spec["Shared OpenAPI / JSON Schema"] --> Prod["Provider Tests Verify Responses"]
+  Spec --> Cons["Consumer Tests Verify Requests"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -55,6 +61,14 @@ Add an OpenAPI response-validator assertion to our HTTP integration harness so e
 
 Verifying universal domain invariants across hundreds of randomly generated inputs (using fast-check, Hypothesis, or proptest) rather than hand-picking a few examples, uncovering obscure Unicode, overflow, and edge-case bugs.
 
+```mermaid
+flowchart LR
+  Gen["Generator: 100s of Random Inputs"] --> Run["Execute Function"]
+  Run --> Inv{"Invariant Holds?"}
+  Inv -->|Yes| Next["Next Input"]
+  Inv -->|No| Shrink["Shrink to Minimal Failing Case"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -70,6 +84,12 @@ Write property-based tests using `fast-check` for our money-splitting function v
 ## Counterexample Shrinking
 
 The automated minimization phase in property-based testing that reduces a large, noisy failing input into the smallest, simplest counterexample that still triggers the bug—ready to paste as a regression test.
+
+```mermaid
+flowchart LR
+  Fail["Failing Input: [941, -12, 0, 88, 7]"] --> S1["Try Smaller: [-12, 0]"]
+  S1 --> S2["Minimal Repro: [-1, 0]"]
+```
 
 **Prompt Example:**
 
@@ -103,6 +123,14 @@ Add metamorphic tests for the full-text search API: adding a stricter filter mus
 
 Automatically injecting small synthetic faults (mutants like flipping `<` to `<=`, negating conditionals, or deleting statements) via Stryker or PITest to verify your test suite actually fails when logic breaks.
 
+```mermaid
+flowchart LR
+  Src["Source Code"] --> Mut["Inject Small Fault (e.g. > to >=)"]
+  Mut --> Suite["Run Test Suite"]
+  Suite -->|Test Fails| Killed["Mutant Killed (Good!)"]
+  Suite -->|All Pass| Survived["Mutant Survived (Weak Test!)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -118,6 +146,11 @@ Run Stryker mutation testing on `src/domain/pricing/` with a minimum 85% mutatio
 ## Boundary Value Analysis (BVA)
 
 Systematically targeting exact threshold edges (`min - 1`, `min`, `min + 1`, `max - 1`, `max`, `max + 1`, empty, and single-element inputs) where off-by-one and inclusive/exclusive comparison bugs cluster.
+
+```mermaid
+flowchart LR
+  Below["Min - 1 (Invalid)"] --- Min["Min (Valid)"] --- Mid["Normal"] --- Max["Max (Valid)"] --- Above["Max + 1 (Invalid)"]
+```
 
 **Prompt Example:**
 
@@ -167,6 +200,12 @@ Generate a pairwise (all-pairs) test matrix for the checkout configuration acros
 
 Generating random sequences of stateful commands (create, update, cancel, refund) and running them simultaneously against the real system and a simple reference model to catch illegal state transitions and subtle ordering bugs.
 
+```mermaid
+flowchart LR
+  Model["Simplified Reference Model"] -->|"Apply Random Command"| Compare{"Model State == System State?"}
+  SUT["Real System Under Test"] -->|"Apply Same Command"| Compare
+```
+
 **Prompt Example:**
 
 ```text
@@ -183,6 +222,14 @@ Write a `fast-check` model-based state machine test for our `OrderStateMachine` 
 
 Feeding identical inputs into two independent implementations—such as a legacy engine and its replacement, or a naive reference algorithm and an optimized one—and flagging any output discrepancy as a bug.
 
+```mermaid
+flowchart LR
+  Input["Same Test Input"] --> Old["Reference / Legacy Impl"]
+  Input --> New["New / Optimized Impl"]
+  Old --> Diff{"Outputs Identical?"}
+  New --> Diff
+```
+
 **Prompt Example:**
 
 ```text
@@ -198,6 +245,14 @@ Write a differential test harness comparing our new Rust/WASM markdown parser ag
 ## Round-Trip Property
 
 An algebraic test invariant verifying that applying a pair of inverse transformations—such as `decode(encode(x)) === x`, `parse(format(ast))`, or `deserialize(serialize(obj))`—preserves all data losslessly across arbitrary inputs.
+
+```mermaid
+flowchart LR
+  X["Original Data (x)"] --> Enc["Encode / Serialize"]
+  Enc --> Wire["Serialized Form"]
+  Wire --> Dec["Decode / Deserialize"]
+  Dec --> Check{"Result == x?"}
+```
 
 **Prompt Example:**
 
@@ -246,6 +301,14 @@ Use small inline snapshots (`toMatchInlineSnapshot`) to lock down the exact Grap
 ## Visual Regression Testing
 
 Capturing rendered component or page screenshots across viewports and themes in a deterministic browser environment and performing pixel or perceptual diffs to catch CSS layout shifts, clipping, and overlap bugs.
+
+```mermaid
+flowchart LR
+  Base["Baseline Screenshot"] --> Diff{"Pixel / Structural Diff"}
+  Curr["Current PR Screenshot"] --> Diff
+  Diff -->|Changed| Review["Flag Visual Diff for Approval"]
+  Diff -->|Identical| Pass["Pass"]
+```
 
 **Prompt Example:**
 

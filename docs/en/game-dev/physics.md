@@ -46,6 +46,14 @@ tags:
 
 Decoupling physics updates from variable render frame rates by accumulating elapsed frame time, stepping physics in fixed increments (e.g., 1/60s), and interpolating rendered transforms by the leftover fraction.
 
+```mermaid
+flowchart LR
+  DT["Frame deltaTime (Clamped)"] --> Acc["accumulator += dt"]
+  Acc --> Loop{"accumulator >= fixedStep?"}
+  Loop -->|Yes| Step["PhysicsStep(fixedStep); acc -= fixedStep"] --> Loop
+  Loop -->|No| Render["Render(alpha = acc / fixedStep)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -61,6 +69,8 @@ Refactor the game loop to use a fixed timestep accumulator (`FIXED_DT = 1 / 60`,
 ## Continuous Collision Detection (CCD)
 
 Sweeping a collider along its displacement vector between frames to find the exact time of impact, preventing fast projectiles or dashing characters from tunneling through thin walls.
+
+![Continuous Collision Detection (CCD)](../../../assets/diagrams/continuous-collision-detection.svg)
 
 **Prompt Example:**
 
@@ -78,6 +88,8 @@ Enable continuous collision detection (CCD) on high-speed projectiles by sweepin
 
 Partitioning 2D or 3D world space into uniform cells mapped via a hash function so broad-phase collision checks and neighbor lookups run in near O(1) time for thousands of moving entities.
 
+![Spatial Hash Grid](../../../assets/diagrams/spatial-hash-grid.svg)
+
 **Prompt Example:**
 
 ```text
@@ -93,6 +105,8 @@ Replace the O(n²) pairwise enemy collision loop with a 2D spatial hash grid siz
 ## Quadtree & Octree
 
 Hierarchical tree structures that recursively subdivide 2D (4 quadrants) or 3D (8 octants) space only where objects cluster, accelerating range queries and culling across unevenly distributed worlds.
+
+![Quadtree & Octree](../../../assets/diagrams/quadtree-and-octree.svg)
 
 **Prompt Example:**
 
@@ -110,6 +124,8 @@ Implement a loose quadtree for the open-world 2D map with a max bucket capacity 
 
 Organizing scene geometry into a binary tree of tight nested bounding boxes (AABBs) so raycasts, broad-phase collisions, and visibility tests discard entire subtrees in logarithmic time.
 
+![Bounding Volume Hierarchy (BVH)](../../../assets/diagrams/bounding-volume-hierarchy.svg)
+
 **Prompt Example:**
 
 ```text
@@ -125,6 +141,8 @@ Build a dynamic AABB tree (BVH) with fat bounding boxes enlarged by a velocity m
 ## Separating Axis Theorem (SAT)
 
 Testing whether two convex polygons or polyhedra intersect by projecting both onto every candidate edge normal; if any axis has a gap they do not collide, otherwise the smallest overlap yields the Minimum Translation Vector (MTV).
+
+![Separating Axis Theorem (SAT)](../../../assets/diagrams/separating-axis-theorem.svg)
 
 **Prompt Example:**
 

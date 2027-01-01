@@ -47,6 +47,19 @@ tags:
 
 以嚴格的 JSON Schema 參數定義與清晰描述對模型公開外部動作，讓 LLM 輸出結構化的呼叫請求並由宿主程式驗證後安全執行。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant LLM
+  participant Tool
+  App->>LLM: Prompt + Tool Schemas
+  LLM-->>App: tool_call(name, args)
+  App->>Tool: Execute with validated args
+  Tool-->>App: Structured result
+  App->>LLM: Append tool result
+  LLM-->>App: Final grounded answer
+```
+
 **Prompt 範例:**
 
 ```text
@@ -62,6 +75,14 @@ tags:
 ## 模型上下文協定（MCP） (Model Context Protocol (MCP))
 
 標準化 AI 應用與代理如何探索並呼叫外部工具、讀取結構化資源及取用可重用提示範本的開放式用戶端—伺服器協定。
+
+```mermaid
+flowchart LR
+  Host["AI Host / IDE"] --> Client["MCP Client"]
+  Client <-->|JSON-RPC| S1["MCP Server: DB"]
+  Client <-->|JSON-RPC| S2["MCP Server: Git"]
+  Client <-->|JSON-RPC| S3["MCP Server: Docs"]
+```
 
 **Prompt 範例:**
 
@@ -79,6 +100,16 @@ tags:
 
 交替執行推理思考（Reasoning）、外部工具行動（Acting）與觀察回饋（Observation）的迭代代理控制循環，直到任務達成可驗證的終止條件。
 
+```mermaid
+flowchart LR
+  Goal["User Goal"] --> Think["Reason (Thought)"]
+  Think --> Act["Act (Call Tool)"]
+  Act --> Obs["Observe (Tool Output)"]
+  Obs --> Check{"Goal Met?"}
+  Check -->|No| Think
+  Check -->|Yes| Final["Final Answer"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -94,6 +125,16 @@ tags:
 ## 規劃與執行分離模式 (Plan-and-Execute Pattern)
 
 將前期的多步驟任務規劃（常由高推理能力模型負責）與逐步驟執行（可由高速模型或確定性程式執行）分離，僅在步驟失敗或出現新資訊時重新規劃。
+
+```mermaid
+flowchart TD
+  Goal["Complex Task"] --> Planner["Planner LLM: Create Step List"]
+  Planner --> Exec["Executor: Run Next Step"]
+  Exec --> Replan{"Adjust Plan?"}
+  Replan -->|Yes| Planner
+  Replan -->|More Steps| Exec
+  Replan -->|Done| Result["Final Output"]
+```
 
 **Prompt 範例:**
 
@@ -111,6 +152,15 @@ tags:
 
 將生成模型與獨立評估者（確定性檢查或依評分規準運作的審查模型）配對，由評估者回饋具體修正意見讓生成器反覆改進，直到達標或觸及迭代上限。
 
+```mermaid
+flowchart LR
+  Task["Input Task"] --> Gen["Generator LLM"]
+  Gen --> Draft["Draft Output"]
+  Draft --> Eval["Evaluator LLM (Rubric)"]
+  Eval -->|Pass| Done["Accept Output"]
+  Eval -->|Fail + Critique| Gen
+```
+
 **Prompt 範例:**
 
 ```text
@@ -126,6 +176,17 @@ tags:
 ## 協調者—工作者模式 (Orchestrator-Workers Pattern)
 
 由中央協調模型動態將複雜任務拆解為獨立子任務，並行分派給具隔離上下文的專責工作者代理執行，最後彙整各工作者的結構化成果。
+
+```mermaid
+flowchart TD
+  Req["User Request"] --> Orch["Orchestrator LLM"]
+  Orch --> W1["Worker 1: Research"]
+  Orch --> W2["Worker 2: Code"]
+  Orch --> W3["Worker 3: Tests"]
+  W1 --> Synth["Synthesize Results"]
+  W2 --> Synth
+  W3 --> Synth
+```
 
 **Prompt 範例:**
 
@@ -143,6 +204,15 @@ tags:
 
 在代理即將執行高風險或不可逆工具呼叫（例如扣款、刪除資料或寄送外部郵件）前暫停並建立中斷檢查點，待人工核准、修改參數或駁回後再繼續執行。
 
+```mermaid
+flowchart LR
+  Agent["AI Agent"] --> Action["High-Risk Action"]
+  Action --> Gate{"Human Approval?"}
+  Gate -->|Approve| Exec["Execute Tool"]
+  Gate -->|Edit| Adjust["Modify Params"] --> Exec
+  Gate -->|Reject| Abort["Cancel & Inform Agent"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -158,6 +228,16 @@ tags:
 ## 持久化代理執行 (Durable Agent Execution)
 
 將代理的每一步狀態、LLM 回應與工具結果以只增不改的檢查點持久化，讓長時運行或等待人工審批的工作流在程序重啟後能從最後完成點恢復，不重複觸發先前副作用。
+
+```mermaid
+flowchart LR
+  S1["Step 1: Plan"] --> CP1[("Checkpoint")]
+  CP1 --> S2["Step 2: Tool Call"]
+  S2 --> Crash["Crash / Restart"]
+  Crash -.->|Resume from Checkpoint| CP1
+  S2 --> CP2[("Checkpoint")]
+  CP2 --> S3["Step 3: Finish"]
+```
 
 **Prompt 範例:**
 
@@ -223,6 +303,15 @@ tags:
 
 將對話主控權、限定範圍的工具權限與精簡的型別化狀態載荷從一個專責代理明確移交給另一個代理（例如從分流代理移交給帳務專員代理），同時避免無關歷史造成干擾。
 
+```mermaid
+flowchart LR
+  User["User"] --> Triage["Triage Agent"]
+  Triage -->|Billing| Bill["Billing Specialist"]
+  Triage -->|Tech Bug| Tech["Support Specialist"]
+  Bill --> User
+  Tech --> User
+```
+
 **Prompt 範例:**
 
 ```text
@@ -271,6 +360,14 @@ tags:
 
 對代理迭代次數、執行總時長與最高花費設定硬性上限，並搭配重複偵測機制，在代理反覆呼叫相同失敗工具時即時中止或升級交由人工處理。
 
+```mermaid
+flowchart LR
+  Step["Agent Step"] --> Inc["Increment Counter"]
+  Inc --> Check{"Steps <= Max & No Repeat?"}
+  Check -->|Yes| Next["Continue Loop"] --> Step
+  Check -->|No| Stop["Halt & Return Fallback"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -303,6 +400,17 @@ tags:
 
 將單一 LLM 回合中產出的多個互不相依工具呼叫以並行方式執行（例如透過 `Promise.allSettled`），同時維持各呼叫結果的對應順序並隔離單一工具失敗。
 
+```mermaid
+flowchart LR
+  LLM["LLM emits 3 tool calls"] --> T1["Fetch Weather"]
+  LLM --> T2["Query DB"]
+  LLM --> T3["Search Docs"]
+  T1 --> Join["Wait All (Promise.all)"]
+  T2 --> Join
+  T3 --> Join
+  Join --> Next["Single Follow-up LLM Turn"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -318,6 +426,16 @@ tags:
 ## 型別化狀態圖 (Typed State Graph)
 
 將代理工作流建模為具備明確結構驗證狀態物件與確定性轉換邊的有限狀態機或有向圖，讓控制流程可預測、可測試，而非完全依賴開放式提示詞。
+
+```mermaid
+stateDiagram-v2
+  [*] --> GatherContext
+  GatherContext --> DraftPlan
+  DraftPlan --> ExecuteTool
+  ExecuteTool --> VerifyOutput
+  VerifyOutput --> DraftPlan: Needs Revision
+  VerifyOutput --> [*]: Approved
+```
 
 **Prompt 範例:**
 

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Law of Proximity">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Law of Proximity — Spacing Creates Perceived Groups</text>
+    <!-- Left: Uniform -->
+    <rect x="28" y="54" width="268" height="200" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="162" y="78" font-size="12" font-weight="700" fill="#475569" text-anchor="middle">Equal Spacing → 1 Single Grid</text>
+    <g fill="#64748b">
+      <circle cx="90" cy="112" r="10"/><circle cx="138" cy="112" r="10"/><circle cx="186" cy="112" r="10"/><circle cx="234" cy="112" r="10"/>
+      <circle cx="90" cy="154" r="10"/><circle cx="138" cy="154" r="10"/><circle cx="186" cy="154" r="10"/><circle cx="234" cy="154" r="10"/>
+      <circle cx="90" cy="196" r="10"/><circle cx="138" cy="196" r="10"/><circle cx="186" cy="196" r="10"/><circle cx="234" cy="196" r="10"/>
+    </g>
+    <!-- Right: Grouped by proximity -->
+    <rect x="332" y="54" width="280" height="200" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="472" y="78" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">Tight vs. Wide Gaps → 2 Distinct Groups</text>
+    <g fill="#2563eb">
+      <circle cx="380" cy="112" r="10"/><circle cx="412" cy="112" r="10"/>
+      <circle cx="380" cy="144" r="10"/><circle cx="412" cy="144" r="10"/>
+      <circle cx="380" cy="176" r="10"/><circle cx="412" cy="176" r="10"/>
+    </g>
+    <g fill="#16a34a">
+      <circle cx="524" cy="112" r="10"/><circle cx="556" cy="112" r="10"/>
+      <circle cx="524" cy="144" r="10"/><circle cx="556" cy="144" r="10"/>
+      <circle cx="524" cy="176" r="10"/><circle cx="556" cy="176" r="10"/>
+    </g>
+    <text x="396" y="216" font-size="11" font-weight="600" fill="#1d4ed8" text-anchor="middle">Group A</text>
+    <text x="540" y="216" font-size="11" font-weight="600" fill="#15803d" text-anchor="middle">Group B</text>
+  
+  </g>
+</svg>

@@ -47,6 +47,12 @@ tags:
 
 一種權限濫用失效模式：低權限呼叫者誘騙高權限服務以其自身的環境權限去操作目標資源，藉此繞過呼叫者原本不具備的存取限制。
 
+```mermaid
+flowchart LR
+  Attacker["Low-Privilege Caller"] -->|"Crafts Request"| Deputy["Privileged Service"]
+  Deputy -->|"Uses Own High Privileges"| Target["Protected Resource"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -62,6 +68,17 @@ tags:
 ## TOCTOU（檢查與使用時間差）競態條件 (TOCTOU (Time-of-Check to Time-of-Use) Race Condition)
 
 安全檢查（如餘額、配額、權限或檔案路徑驗證）與後續狀態變更操作之間不具原子性，導致並行請求或符號連結抽換得以在時間差內繞過防護。
+
+```mermaid
+sequenceDiagram
+  participant T1 as Request 1
+  participant T2 as Request 2
+  participant DB
+  T1->>DB: Check Balance ($100 >= $80)
+  T2->>DB: Check Balance ($100 >= $80)
+  T1->>DB: Deduct $80
+  T2->>DB: Deduct $80 (Overdraft Bug!)
+```
 
 **Prompt 範例:**
 
@@ -110,6 +127,12 @@ tags:
 ## 二階注入（Second-Order Injection） (Second-Order Injection)
 
 一種隱蔽的注入邊緣案例：不可信輸入在寫入資料庫時雖經安全參數化處理，但後續被背景任務或報表功能讀回並誤當成「可信內部資料」，直接拼接進動態 SQL、Shell 指令或 HTML 郵件而觸發注入。
+
+```mermaid
+flowchart LR
+  Input["1. Malicious Payload Saved Safely"] --> DB[("Database")]
+  DB -->|"2. Later Read as Trusted"| Unsafe["3. Concatenated into Query / HTML -> Exploit"]
+```
 
 **Prompt 範例:**
 
@@ -303,6 +326,13 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 多身分提供者 OAuth 整合中的失效模式：缺少綁定工作階段的不透明 `state` 參數會讓攻擊者強迫受害者登入攻擊者帳號（登入 CSRF）；未驗證回呼 `iss` 參數（RFC 9207）則可能讓惡意 IdP 竊取原本要送給其他 IdP 的授權碼（Mix-Up）。
 
+```mermaid
+flowchart LR
+  Attacker["Attacker Starts OAuth Flow"] --> Link["Sends Callback URL to Victim"]
+  Link --> Victim["Victim Completes Callback"]
+  Victim -.->|"Missing state Check"| Bind["Victim Logged Into Attacker Account"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -383,6 +413,12 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 一種業務邏輯併發失效模式：攻擊者透過 HTTP/2 多工將數十個請求壓縮進單一 TCP 封包以消除網路抖動並於次毫秒內同時抵達，藉此繞過單次優惠券、餘額扣款、MFA 嘗試次數或限流器的非原子「讀取-檢查-寫入」防線。
 
+```mermaid
+flowchart LR
+  Attacker["Synchronized HTTP/2 Single-Packet Burst"] -->|"10 Parallel Requests Arrive Together"| App["Non-Atomic Check"]
+  App -.->|"All Pass Before Lock"| Overrun["Coupon Redeemed 10x"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -414,6 +450,15 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 ## DNS 重綁定與檢查期 IP 繞過 (DNS Rebinding & Time-of-Check IP Bypass)
 
 一種 SSRF 防護失效模式：應用程式先透過 DNS 解析驗證網域 IP 不在內網黑名單，隨後卻交由 HTTP 客戶端再次解析該網域，讓攻擊者的 TTL=0 DNS 伺服器在驗證時回傳公網 IP、實際連線時切換成 `127.0.0.1` 或 `169.254.169.254`。
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant DNS as Attacker DNS (TTL=0)
+  App->>DNS: 1. Validate Hostname -> 93.184.216.34 (Public OK)
+  App->>DNS: 2. Fetch Hostname -> 169.254.169.254 (Metadata IP!)
+  Note over App: Fix: Resolve once, validate IP, pin socket to IP
+```
 
 **Prompt 範例:**
 

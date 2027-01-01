@@ -19,6 +19,10 @@ terms:
       - progressive-disclosure
       - choice-overload
       - cognitive-load
+    diagram: |
+      flowchart LR
+        Many["12 Flat Unorganized Options -> Slow Decision"]
+        Grouped["3 Clear Categories -> Fast Progressive Choice"]
     translations:
       en:
         name: Hick's Law
@@ -43,6 +47,7 @@ terms:
       - affordance
       - direct-manipulation
       - destructive-confirmation
+    image: assets/diagrams/fitts-law.svg
     translations:
       en:
         name: Fitts's Law
@@ -169,6 +174,7 @@ terms:
       - negative-space
       - gestalt-common-region
       - chunking
+    image: assets/diagrams/gestalt-proximity.svg
     translations:
       en:
         name: Law of Proximity
@@ -193,6 +199,7 @@ terms:
       - gestalt-proximity
       - figure-ground-separation
       - bento-grid
+    image: assets/diagrams/gestalt-common-region.svg
     translations:
       en:
         name: Law of Common Region

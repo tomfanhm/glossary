@@ -42,6 +42,13 @@ tags:
 
 固定タイムステップのゲームループで1回の物理更新が固定ステップ幅を超過し、アキュムレータが無限に増大してサブステップ数が雪だるま式に増え続け、最終的にフリーズする正のフィードバック現象。
 
+```mermaid
+flowchart LR
+  Slow["Slow Frame (High dt)"] --> Many["Many Catch-Up Physics Steps"]
+  Many --> Slower["Next Frame Even Slower"]
+  Slower --> Many
+```
+
 **プロンプト例:**
 
 ```text

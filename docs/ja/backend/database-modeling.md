@@ -89,6 +89,12 @@ tags:
 
 親レコードをN件取得した後、関連する子レコードをループ内で1件ずつN回クエリしてしまう性能アンチパターン。JOINや一括 `IN` 取得で解消する。
 
+```mermaid
+flowchart TD
+  Bad["N+1 Pattern: 1 Query for 50 Posts + 50 Queries for Authors = 51 Queries"]
+  Good["Batched Pattern: 1 Query for 50 Posts + 1 WHERE id IN (...) = 2 Queries"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -104,6 +110,19 @@ tags:
 ## 楽観的ロック (Optimistic Locking)
 
 読み取り時にロックを保持せず、更新時に `UPDATE ... WHERE id = $1 AND version = $2` のようにバージョン列を照合し、更新件数0件なら競合としてリトライまたは拒否する排他制御。
+
+```mermaid
+sequenceDiagram
+  participant A as User A
+  participant B as User B
+  participant DB
+  A->>DB: Read Row (version = 1)
+  B->>DB: Read Row (version = 1)
+  A->>DB: UPDATE SET val=X, version=2 WHERE version=1
+  DB-->>A: 1 Row Updated (Success)
+  B->>DB: UPDATE SET val=Y, version=2 WHERE version=1
+  DB-->>B: 0 Rows Updated (Conflict -> Retry)
+```
 
 **プロンプト例:**
 
@@ -152,6 +171,13 @@ tags:
 ## 拡張・縮小マイグレーション（Expand-and-Contract） (Expand-and-Contract Migration)
 
 破壊的なスキーマ変更を「新列追加→二重書き込みとバックフィル→読み取り切替→旧列削除」の段階に分け、ローリングデプロイ中も新旧アプリが共存できる無停止マイグレーション手法。
+
+```mermaid
+flowchart LR
+  S1["1. Expand: Add new column"] --> S2["2. Dual-Write: Write old & new"]
+  S2 --> S3["3. Backfill & Switch Reads"]
+  S3 --> S4["4. Contract: Drop old column"]
+```
 
 **プロンプト例:**
 
@@ -232,6 +258,14 @@ tags:
 ## コネクションプーリング (Connection Pooling)
 
 確立済みのDB接続を上限付きで再利用し（アプリ内プールやPgBouncerのトランザクションモード）、接続数枯渇や接続確立オーバーヘッドを防ぐ基盤パターン。
+
+```mermaid
+flowchart LR
+  R1["Request 1"] --> Pool["Connection Pool (Fixed Size)"]
+  R2["Request 2"] --> Pool
+  R3["Request 3"] --> Pool
+  Pool -->|"Reuse Warm Conns"| DB[("Database")]
+```
 
 **プロンプト例:**
 

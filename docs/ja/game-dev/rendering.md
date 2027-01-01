@@ -56,6 +56,8 @@ tags:
 
 カメラの6つの視錐台平面の外にあるオブジェクトや、不透明な壁の背後に完全に隠れたオブジェクト（Hi-Zやポータル利用）をシェーディング前に描画対象から除外する最適化。
 
+![Frustum & Occlusion Culling](../../../assets/diagrams/frustum-and-occlusion-culling.svg)
+
 **プロンプト例:**
 
 ```text
@@ -72,6 +74,8 @@ tags:
 
 画面占有率やカメラ距離に応じて高ポリゴンモデルを低ポリゴン版やビルボード・インポスターへ自動切替し、ヒステリシスやディザフェードで切り替わり時のポッピングを抑える手法。
 
+![Level of Detail (LOD)](../../../assets/diagrams/level-of-detail.svg)
+
 **プロンプト例:**
 
 ```text
@@ -87,6 +91,8 @@ tags:
 ## テクスチャアトラスとスプライトパッキング (Texture Atlas & Sprite Packing)
 
 複数のスプライトやUIアイコンをエッジパディング付きで1枚のテクスチャへ統合し、テクスチャ切替を減らしてバッチ描画を可能にしつつ境界のにじみを防ぐ技法。
+
+![Texture Atlas & Sprite Packing](../../../assets/diagrams/texture-atlas.svg)
 
 **プロンプト例:**
 
@@ -119,6 +125,13 @@ tags:
 ## Forward+とディファードシェーディング (Forward+ & Deferred Shading)
 
 Gバッファでジオメトリとライティングを分離するディファード方式か、画面タイル単位で光源をカリングするForward+方式を選択し、多数の動的ライトを破綻なく描画する設計。
+
+```mermaid
+flowchart LR
+  Geom["Geometry Pass"] --> GBuffer["G-Buffer (Albedo, Normal, Depth)"]
+  GBuffer --> Light["Lighting Pass (Screen-Space Lights)"]
+  Light --> Final["Final Lit Image"]
+```
 
 **プロンプト例:**
 
@@ -184,6 +197,12 @@ Gバッファでジオメトリとライティングを分離するディファ�
 
 カラー書き込みを無効にして不透明ジオメトリを先に深度バッファへ描画し、メインパスではGPUのEarly-Zで遮蔽ピクセルを破棄して高負荷なPBRフラグメントシェーダー実行を省く手法。
 
+```mermaid
+flowchart LR
+  Pass1["1. Depth-Only Pass (Cheap)"] --> ZBuf[("Depth Buffer Filled")]
+  ZBuf --> Pass2["2. Shading Pass (Early-Z Discards Hidden Pixels)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -232,6 +251,12 @@ PBRライティングパスの前に不透明メッシュ専用のZプリパス�
 
 FIFO VSyncやメールボックス型トリプルバッファリング、同時進行フレーム数制限を適切に制御し、ティアリングを防ぎつつ入力から表示までの遅延を最小限に抑える手法。
 
+```mermaid
+flowchart LR
+  GPU["GPU Renders Back Buffer"] --> Swap["VSync Swap"]
+  Swap --> Display["Front Buffer Shown on Monitor"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -247,6 +272,12 @@ FIFO VSyncやメールボックス型トリプルバッファリング、同時�
 ## 配列の構造体（SoA） (Structure of Arrays (SoA))
 
 ホットなエンティティ属性をオブジェクト配列（AoS）ではなく個別の連続配列（`posX[]`・`velX[]` 等）として配置し、CPU L1キャッシュ効率とSIMDベクトル化を最大化するデータ指向レイアウト。
+
+```mermaid
+flowchart TD
+  AoS["Array of Structs: [Pos,Vel,HP], [Pos,Vel,HP] (Cache Misses)"]
+  SoA["Struct of Arrays: [Pos,Pos,Pos] | [Vel,Vel,Vel] (Cache-Line Friendly)"]
+```
 
 **プロンプト例:**
 
@@ -295,6 +326,15 @@ FIFO VSyncやメールボックス型トリプルバッファリング、同時�
 ## ダーティフラグパターン (Dirty Flag Pattern)
 
 入力が変化した際だけ派生値（シーングラフのワールド変換行列やUIレイアウト等）にダーティフラグを立て、実際に参照されるまで再計算を遅延して毎フレームの無駄な計算を省くパターン。
+
+```mermaid
+flowchart LR
+  Mut["Move Parent Transform"] --> Flag["Mark Children Dirty"]
+  Flag --> Read["Need World Matrix?"]
+  Read --> Check{"Is Dirty?"}
+  Check -->|Yes| Recalc["Recompute Once & Clear Flag"]
+  Check -->|No| Cached["Return Cached Matrix"]
+```
 
 **プロンプト例:**
 

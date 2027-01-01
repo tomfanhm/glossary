@@ -47,6 +47,12 @@ tags:
 
 A privilege-misuse failure mode where a more-privileged service is tricked by a less-privileged caller into exercising its own ambient authority on a target resource the caller cannot access directly.
 
+```mermaid
+flowchart LR
+  Attacker["Low-Privilege Caller"] -->|"Crafts Request"| Deputy["Privileged Service"]
+  Deputy -->|"Uses Own High Privileges"| Target["Protected Resource"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -62,6 +68,17 @@ Audit our cross-account AWS STS assumption and internal billing worker for the C
 ## TOCTOU (Time-of-Check to Time-of-Use) Race Condition
 
 A vulnerability where a security check (such as balance, quota, permission, or file path validation) and the subsequent state-changing action are non-atomic, allowing concurrent requests or symlink swaps to bypass the guard.
+
+```mermaid
+sequenceDiagram
+  participant T1 as Request 1
+  participant T2 as Request 2
+  participant DB
+  T1->>DB: Check Balance ($100 >= $80)
+  T2->>DB: Check Balance ($100 >= $80)
+  T1->>DB: Deduct $80
+  T2->>DB: Deduct $80 (Overdraft Bug!)
+```
 
 **Prompt Example:**
 
@@ -110,6 +127,12 @@ Eliminate the padding oracle in our legacy token decryption utility: migrate fro
 ## Second-Order Injection
 
 An injection edge case where untrusted input is stored safely on ingestion (e.g., via parameterized queries), but later read back from the database as 'trusted' data and interpolated unsafely into dynamic SQL, shell commands, HTML emails, or templates.
+
+```mermaid
+flowchart LR
+  Input["1. Malicious Payload Saved Safely"] --> DB[("Database")]
+  DB -->|"2. Later Read as Trusted"| Unsafe["3. Concatenated into Query / HTML -> Exploit"]
+```
 
 **Prompt Example:**
 
@@ -303,6 +326,13 @@ Audit all `window.postMessage` senders and listeners for origin bypasses: replac
 
 Multi-provider OAuth failure modes where omitting an opaque session-bound `state` parameter allows attackers to force a victim into an attacker-controlled account (Login CSRF), or failing to verify the `iss` response parameter (RFC 9207) lets a rogue IdP steal authorization codes intended for another provider (Mix-Up).
 
+```mermaid
+flowchart LR
+  Attacker["Attacker Starts OAuth Flow"] --> Link["Sends Callback URL to Victim"]
+  Link --> Victim["Victim Completes Callback"]
+  Victim -.->|"Missing state Check"| Bind["Victim Logged Into Attacker Account"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -383,6 +413,12 @@ Audit our JWT verification middleware for `jku`, `jwk`, `x5u`, and `kid` header 
 
 A business-logic concurrency failure where an attacker multiplexes dozens of HTTP/2 requests into a single TCP packet to eliminate network jitter and arrive simultaneously, bypassing non-atomic read-check-write guards on single-use coupons, account balances, MFA attempts, or rate limits.
 
+```mermaid
+flowchart LR
+  Attacker["Synchronized HTTP/2 Single-Packet Burst"] -->|"10 Parallel Requests Arrive Together"| App["Non-Atomic Check"]
+  App -.->|"All Pass Before Lock"| Overrun["Coupon Redeemed 10x"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -414,6 +450,15 @@ Audit our authenticated search and profile endpoints for Cross-Site Leaks (XS-Le
 ## DNS Rebinding & Time-of-Check IP Bypass
 
 An SSRF defense failure mode where an application validates a hostname's resolved IP against a private-network blocklist and then lets the HTTP client resolve the hostname a second time—allowing an attacker's TTL=0 DNS server to return a public IP during validation and `127.0.0.1` or `169.254.169.254` during connection.
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant DNS as Attacker DNS (TTL=0)
+  App->>DNS: 1. Validate Hostname -> 93.184.216.34 (Public OK)
+  App->>DNS: 2. Fetch Hostname -> 169.254.169.254 (Metadata IP!)
+  Note over App: Fix: Resolve once, validate IP, pin socket to IP
+```
 
 **Prompt Example:**
 

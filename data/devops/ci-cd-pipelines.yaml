@@ -89,6 +89,11 @@ terms:
       - release
     related:
       - feature-flags
+    diagram: |
+      flowchart LR
+        M1["main (c1)"] --> M2["main (c2)"] --> M3["main (c3)"] --> M4["main (c4)"]
+        M1 --> B1["short-lived branch"] --> M2
+        M2 --> B2["short-lived branch"] --> M3
     translations:
       en:
         name: Trunk-Based Development
@@ -138,6 +143,15 @@ terms:
       - ephemeral-ci-runner
       - supply-chain-action-pinning
       - short-lived-credentials
+    diagram: |
+      sequenceDiagram
+        participant CI as CI Runner
+        participant IdP as OIDC Provider
+        participant Cloud as Cloud IAM
+        CI->>IdP: Request Short-Lived JWT
+        IdP-->>CI: Signed OIDC Token
+        CI->>Cloud: Exchange JWT for Temp Creds
+        Cloud-->>CI: Ephemeral Access Token (No Static Keys)
     translations:
       en:
         name: OIDC Workload Identity Federation
@@ -164,6 +178,12 @@ terms:
       - image-digest-pinning
       - deployment-environment-gate
       - secrets-in-build-artifacts
+    diagram: |
+      flowchart LR
+        Commit["Git Commit"] --> Build["Build Immutable Artifact (SHA)"]
+        Build --> Dev["Deploy + Dev Config"]
+        Dev --> Stage["Promote + Staging Config"]
+        Stage --> Prod["Promote + Prod Config"]
     translations:
       en:
         name: Build-Once, Promote-Everywhere
@@ -265,6 +285,12 @@ terms:
       - oidc-workload-identity
       - automated-rollback
       - eval-gated-ci
+    diagram: |
+      flowchart LR
+        CI["Tests Pass"] --> Stage["Deploy Staging"]
+        Stage --> Gate{"Manual / Policy Approval"}
+        Gate -->|Approved| Prod["Deploy Production"]
+        Gate -->|Rejected| Halt["Stop Pipeline"]
     translations:
       en:
         name: Deployment Environment Approval Gate
@@ -288,6 +314,11 @@ terms:
       - build-optimization
     related:
       - path-filtered-triggers
+    diagram: |
+      flowchart LR
+        Change["Modified: packages/ui"] --> Graph["Dependency Graph"]
+        Graph --> Run1["Test: apps/web (Affected)"]
+        Graph -.-> Skip["Skip: apps/api (Unaffected)"]
     translations:
       en:
         name: Monorepo Affected-Target Execution
@@ -317,6 +348,11 @@ terms:
       - schema-contract-validation
       - eval-driven-development
       - narrow-integration-test
+    diagram: |
+      flowchart LR
+        IDE["Local / Pre-Commit"] --> PR["PR Checks (Lint, Unit, SAST)"]
+        PR --> Stage["Staging Integration"]
+        Stage --> Prod["Production"]
     translations:
       en:
         name: Shift-Left Pipeline Quality Gates
@@ -343,6 +379,11 @@ terms:
       - twelve-factor-env-config
       - immutable-infrastructure
       - secrets-in-build-artifacts
+    diagram: |
+      flowchart LR
+        Code["Code + Deps"] --> Build["1. Build Stage (Immutable Bundle)"]
+        Build --> Rel["2. Release Stage (Bundle + Env Config)"]
+        Rel --> Run["3. Run Stage (Stateless Process)"]
     translations:
       en:
         name: Strict Build, Release, Run Stage Separation

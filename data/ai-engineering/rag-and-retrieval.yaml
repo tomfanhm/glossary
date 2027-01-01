@@ -19,6 +19,13 @@ terms:
       - reciprocal-rank-fusion
       - cross-encoder-reranking
       - metadata-filtering
+    diagram: |
+      flowchart LR
+        Q["User Query"] --> BM25["Keyword Search (BM25)"]
+        Q --> Vec["Vector Search (Embeddings)"]
+        BM25 --> RRF["Reciprocal Rank Fusion"]
+        Vec --> RRF
+        RRF --> Top["Top Ranked Chunks"]
     translations:
       en:
         name: Hybrid Search
@@ -67,6 +74,11 @@ terms:
       - hybrid-search
       - reciprocal-rank-fusion
       - lost-in-the-middle
+    diagram: |
+      flowchart LR
+        Q["Query"] --> Ret["Fast Bi-Encoder (Top 50)"]
+        Ret --> Rerank["Cross-Encoder Reranker"]
+        Rerank --> Top["Precise Top 5 for LLM"]
     translations:
       en:
         name: Cross-Encoder Reranking
@@ -115,6 +127,11 @@ terms:
       - semantic-chunking
       - contextual-retrieval
       - token-budgeting
+    diagram: |
+      flowchart LR
+        Q["Query"] --> Small["Match Small Child Chunk"]
+        Small --> Lookup["Fetch Parent Section"]
+        Lookup --> LLM["LLM Gets Full Surrounding Context"]
     translations:
       en:
         name: Parent-Document Retrieval
@@ -161,6 +178,12 @@ terms:
     related:
       - query-expansion
       - hybrid-search
+    diagram: |
+      flowchart LR
+        Q["User Question"] --> LLM["Generate Hypothetical Answer"]
+        LLM --> Emb["Embed Hypothetical Answer"]
+        Emb --> VDB[("Vector Search")]
+        VDB --> Docs["Retrieve Real Matching Docs"]
     translations:
       en:
         name: Hypothetical Document Embeddings (HyDE)
@@ -306,6 +329,14 @@ terms:
       - query-expansion
       - hybrid-search
       - citation-grounding
+    diagram: |
+      flowchart TD
+        Q["Question"] --> Decide{"Need Retrieval?"}
+        Decide -->|Yes| Search["Query Knowledge Base"]
+        Search --> Grade{"Docs Sufficient?"}
+        Grade -->|No| Rewrite["Rewrite Query"] --> Search
+        Grade -->|Yes| Answer["Generate Grounded Answer"]
+        Decide -->|No| Answer
     translations:
       en:
         name: Agentic RAG
@@ -384,6 +415,11 @@ terms:
       - tenant-isolation
       - fail-closed-authorization
       - broken-function-level-authorization
+    diagram: |
+      flowchart LR
+        Req["User Query + User Roles"] --> Filter["Pre-Filter Index by ACL"]
+        Filter --> Search["Vector / Keyword Search"]
+        Search --> LLM["Only Authorized Chunks Reach LLM"]
     translations:
       en:
         name: ACL-Aware Retrieval

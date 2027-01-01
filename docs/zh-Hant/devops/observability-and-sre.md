@@ -52,6 +52,13 @@ tags:
 
 透過 W3C `traceparent` 標頭將單一使用者請求在 API 閘道、微服務、訊息佇列與資料庫間的完整路徑記錄為階層式 Span 樹狀結構，精準定位跨服務延遲瓶頸。
 
+```mermaid
+flowchart LR
+  GW["API Gateway (TraceID: t1, Span 1)"] --> Auth["Auth Service (Span 2)"]
+  GW --> Order["Order Service (Span 3)"]
+  Order --> DB["Database Query (Span 4)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -67,6 +74,16 @@ tags:
 ## 關聯 ID 傳遞 (Correlation ID Propagation)
 
 在系統邊緣產生或接收不可變的請求識別碼（如 `X-Request-ID` 或 `traceparent`），並沿所有外呼 HTTP 請求、非同步任務與日誌全程傳遞，快速串聯跨節點除錯脈絡。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: Request (X-Correlation-ID: req-99)
+  API->>Worker: Job Payload (correlationId: req-99)
+  Note over API,Worker: All logs tagged with req-99
+```
 
 **Prompt 範例:**
 
@@ -164,6 +181,14 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 
 從多個地理區域定期自動執行關鍵使用者流程（如登入、搜尋、結帳），即使在離峰零流量時段也能主動發現服務中斷、DNS 異常或 TLS 憑證過期。
 
+```mermaid
+flowchart LR
+  Probe["Scheduled Headless Probe"] -->|"Simulate Login & Checkout"| Prod["Production App"]
+  Prod --> Assert{"Assertions Pass?"}
+  Assert -->|Yes| Ok["Record Uptime"]
+  Assert -->|No| Alert["Alert Before Users Notice"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -179,6 +204,14 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 ## 失能開關告警（看門狗告警） (Dead Man's Switch (Watchdog Alert))
 
 由 Alertmanager 持續定期發送心跳訊號至獨立的外部接收端，一旦心跳中斷便立即觸發告警，用來偵測監控系統本身當機或排程備份靜默失敗的盲點。
+
+```mermaid
+flowchart LR
+  Job["Scheduled Cron / Monitor"] -->|"Periodic Heartbeat"| Watch["Watchdog Service"]
+  Watch --> Check{"Heartbeat Received in Window?"}
+  Check -->|Yes| Reset["Reset Timer"]
+  Check -->|No| Page["Fire Missing-Heartbeat Alert!"]
+```
 
 **Prompt 範例:**
 
@@ -211,6 +244,14 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 ## 自動化備份還原驗證（資料完整性演練） (Automated Backup Restore Verification (Data Integrity Drill))
 
 定期將正式環境快照與 WAL 歸檔自動還原至隔離的臨時環境並執行資料列數與雜湊校驗，持續驗證備份可還原性並監控復原時間目標（RTO）退化，徹底杜絕「有備份卻無法還原」的假性安全感。
+
+```mermaid
+flowchart LR
+  Backup[("Latest Backup")] --> Ephemeral["Restore to Ephemeral DB"]
+  Ephemeral --> Check["Run Row Count & Integrity Queries"]
+  Check -->|Pass| Destroy["Tear Down & Log Success"]
+  Check -->|Fail| Alert["Alert Ops Immediately"]
+```
 
 **Prompt 範例:**
 

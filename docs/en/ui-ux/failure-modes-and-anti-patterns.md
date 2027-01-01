@@ -44,6 +44,11 @@ tags:
 
 Opening a second modal dialog on top of an existing modal, which breaks Escape-key expectations, compounds backdrop dimming, corrupts focus restoration, and traps mobile users in nested scroll locks.
 
+```mermaid
+flowchart LR
+  Page["Page"] --> M1["Modal 1"] --> M2["Modal 2"] --> M3["Modal 3 (Lost Context!)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -124,6 +129,14 @@ Fix premature validation in the signup form using the 'reward early, punish late
 
 A navigation failure mode where users repeatedly bounce back and forth between a list page and detail pages because list items lack enough decision-making metadata, or because navigating back resets scroll position and active filters.
 
+```mermaid
+flowchart LR
+  List["Search Results"] -->|"Click Item 1"| D1["Detail 1 (Wrong)"]
+  D1 -->|"Back"| List
+  List -->|"Click Item 2"| D2["Detail 2 (Wrong)"]
+  D2 -->|"Back"| List
+```
+
 **Prompt Example:**
 
 ```text
@@ -171,6 +184,13 @@ Replace the auto-advancing hero carousel anti-pattern on the landing page with a
 ## Loading State Flicker (Flash of Spinner)
 
 Flashing a spinner or skeleton for 30–80ms on fast responses, which creates jarring visual noise and makes a fast app feel jittery; prevented by delaying the loader display (e.g., 150–250ms) and holding it for a brief minimum duration (~300ms) once shown.
+
+```mermaid
+flowchart LR
+  Req["Fast Request (60ms)"] --> Delay{"Took > 150ms?"}
+  Delay -->|No| Render["Show Content Directly (No Spinner Flash)"]
+  Delay -->|Yes| Spinner["Show Spinner (Min 300ms Display)"]
+```
 
 **Prompt Example:**
 
@@ -235,6 +255,14 @@ Harden the comment composer and Kanban drag-and-drop against optimistic rollback
 ## Unsaved Changes Loss (Dirty-State Guard)
 
 Losing substantial user edits when an accidental backdrop click, sidebar navigation, or browser refresh closes an explicit-save form without warning—while avoiding the opposite failure mode of prompting when the form is clean or already saved.
+
+```mermaid
+flowchart LR
+  Dirty["Form Has Unsaved Edits"] --> Nav["User Clicks Leave / Back"]
+  Nav --> Guard{"Dirty-State Guard"}
+  Guard -->|Stay| Dirty
+  Guard -->|Discard| Leave["Navigate Away"]
+```
 
 **Prompt Example:**
 

@@ -19,6 +19,16 @@ terms:
       - oidc-discovery
       - jwt-token-rotation
       - broadcast-channel-sync
+    diagram: |
+      sequenceDiagram
+        participant App
+        participant Auth as Auth Server
+        App->>App: Generate code_verifier & SHA256(code_challenge)
+        App->>Auth: Authorize Request + code_challenge
+        Auth-->>App: Authorization Code
+        App->>Auth: Token Request + Code + code_verifier
+        Auth->>Auth: Verify SHA256(verifier) == challenge
+        Auth-->>App: Access Token
     translations:
       en:
         name: PKCE (Proof Key for Code Exchange)
@@ -42,6 +52,10 @@ terms:
     related:
       - pkce
       - short-lived-credentials
+    diagram: |
+      flowchart LR
+        RT1["Refresh Token #1"] -->|"Exchange"| RT2["Issue New RT #2 + Invalidate RT #1"]
+        RT1 -.->|"Stolen Replay Detected!"| Revoke["Revoke Entire Token Family"]
     translations:
       en:
         name: Refresh Token Rotation & Reuse Detection
@@ -134,6 +148,14 @@ terms:
     related:
       - step-up-authentication
       - session-fixation-protection
+    diagram: |
+      sequenceDiagram
+        participant User as Device Authenticator
+        participant Server
+        Server-->>User: Random Challenge
+        User->>User: Biometric Unlock + Sign with Private Key
+        User-->>Server: Signed Assertion
+        Server->>Server: Verify with Stored Public Key
     translations:
       en:
         name: WebAuthn & Passkeys
@@ -158,6 +180,11 @@ terms:
       - pkce
       - fail-closed-authorization
       - clock-skew-and-cert-expiry-cliff
+    diagram: |
+      flowchart LR
+        App["Backend API"] -->|"Fetch /.well-known/openid-configuration"| IdP["Identity Provider"]
+        IdP --> JWKS["Public Keys (JWKS)"]
+        App --> Verify["Verify JWT Signature Locally"]
     translations:
       en:
         name: OIDC Discovery & JWKS Verification
@@ -211,6 +238,11 @@ terms:
       - destructive-confirmation
       - human-in-the-loop
       - contextual-permission-priming
+    diagram: |
+      flowchart LR
+        Req["Sensitive Action (e.g. Wire Transfer)"] --> Check{"Recent Strong Auth?"}
+        Check -->|Yes| Allow["Proceed"]
+        Check -->|No| Prompt["Require Passkey / MFA Re-Auth"] --> Allow
     translations:
       en:
         name: Step-Up Authentication
@@ -285,6 +317,16 @@ terms:
     related:
       - pkce
       - short-lived-credentials
+    diagram: |
+      sequenceDiagram
+        participant TV as CLI / Smart TV
+        participant Auth as Auth Server
+        participant Phone as User Browser
+        TV->>Auth: Request Device Code
+        Auth-->>TV: user_code + verification_uri
+        Phone->>Auth: User Enters user_code & Approves
+        TV->>Auth: Poll Token Endpoint
+        Auth-->>TV: Access Token
     translations:
       en:
         name: OAuth 2.0 Device Authorization Grant

@@ -60,6 +60,12 @@ Restructure the SaaS dashboard's information architecture before writing UI code
 
 Platform-agnostic named variables that store visual decisions—colors, spacing, radii, typography, and motion—as a single source of truth so themes and brand updates propagate consistently everywhere.
 
+```mermaid
+flowchart LR
+  Prim["Primitive: blue-600 (#2563eb)"] --> Sem["Semantic: color-action-primary"]
+  Sem --> Comp["Component: button-primary-bg"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -107,6 +113,13 @@ Strengthen wayfinding across the nested project settings: add a clickable breadc
 ## Hub-and-Spoke Navigation
 
 Routing users from a central overview screen (hub) into focused, distraction-free task views (spokes) and cleanly back to the hub, ideal when workflows are independent rather than cross-linked.
+
+```mermaid
+flowchart TD
+  Hub["Central Dashboard (Hub)"] <--> S1["Task A (Spoke)"]
+  Hub <--> S2["Task B (Spoke)"]
+  Hub <--> S3["Task C (Spoke)"]
+```
 
 **Prompt Example:**
 
@@ -171,6 +184,8 @@ Improve information scent on the documentation landing cards: replace generic 'L
 ## Thumb Zone Ergonomics
 
 Placing frequent mobile actions and primary navigation within natural one-handed bottom-center thumb reach while positioning destructive or rarely used controls in harder-to-reach top corners.
+
+![Thumb Zone Ergonomics](../../../assets/diagrams/thumb-zone-ergonomics.svg)
 
 **Prompt Example:**
 
@@ -283,6 +298,14 @@ Apply content choreography to the product detail page: on desktop show the purch
 ## Atomic Design Hierarchy
 
 Composing a UI system from five progressive layers—atoms (primitives), molecules (simple groups), organisms (distinct sections), templates (page wireframes), and pages (real-content instances)—for maximum reuse and clarity.
+
+```mermaid
+flowchart LR
+  A["Atoms (Button, Input)"] --> M["Molecules (Search Bar)"]
+  M --> O["Organisms (Header)"]
+  O --> T["Templates"]
+  T --> P["Pages"]
+```
 
 **Prompt Example:**
 

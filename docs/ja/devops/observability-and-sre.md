@@ -52,6 +52,13 @@ tags:
 
 W3C `traceparent` ヘッダーを用いてAPIゲートウェイ・マイクロサービス・メッセージキュー・DBをまたぐ1リクエストの経路をスパンツリーとして可視化し、サービス間の遅延ボトルネックを特定する手法。
 
+```mermaid
+flowchart LR
+  GW["API Gateway (TraceID: t1, Span 1)"] --> Auth["Auth Service (Span 2)"]
+  GW --> Order["Order Service (Span 3)"]
+  Order --> DB["Database Query (Span 4)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -67,6 +74,16 @@ HTTPハンドラ、Kafkaプロデューサー/コンシューマー、PostgreSQL
 ## 相関ID伝播 (Correlation ID Propagation)
 
 エッジで生成または受信した不変のリクエスト識別子（`X-Request-ID` / `traceparent`）を全アウトバウンドHTTP通信・非同期ジョブ・ログへ伝播させ、複数サービスをまたぐ障害調査を容易にするパターン。
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: Request (X-Correlation-ID: req-99)
+  API->>Worker: Job Payload (correlationId: req-99)
+  Note over API,Worker: All logs tagged with req-99
+```
 
 **プロンプト例:**
 
@@ -164,6 +181,14 @@ APIの健全性を一望できる4つのゴールデンシグナル（Four Golde
 
 複数の地理リージョンからログイン・検索・決済などの重要ユーザージャーニーを定期的に自動実行し、トラフィックの少ない時間帯でも障害やDNS異常・TLS証明書切れを即座に検知する手法。
 
+```mermaid
+flowchart LR
+  Probe["Scheduled Headless Probe"] -->|"Simulate Login & Checkout"| Prod["Production App"]
+  Prod --> Assert{"Assertions Pass?"}
+  Assert -->|Yes| Ok["Record Uptime"]
+  Assert -->|No| Alert["Alert Before Users Notice"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -179,6 +204,14 @@ APIの健全性を一望できる4つのゴールデンシグナル（Four Golde
 ## デッドマンズスイッチ（ウォッチドッグアラート） (Dead Man's Switch (Watchdog Alert))
 
 Alertmanagerから外部サービスへ常に発火し続けるハートビートを送信し、通知が途絶えた際にアラートを上げることで監視基盤自体のサイレント障害や定期バッチの未実行を検知する仕組み。
+
+```mermaid
+flowchart LR
+  Job["Scheduled Cron / Monitor"] -->|"Periodic Heartbeat"| Watch["Watchdog Service"]
+  Watch --> Check{"Heartbeat Received in Window?"}
+  Check -->|Yes| Reset["Reset Timer"]
+  Check -->|No| Page["Fire Missing-Heartbeat Alert!"]
+```
 
 **プロンプト例:**
 
@@ -211,6 +244,14 @@ Prometheusに `expr: vector(1)` のウォッチドッグ（Dead Man's Switch）�
 ## 自動バックアップリストア検証（データ整合性訓練） (Automated Backup Restore Verification (Data Integrity Drill))
 
 本番スナップショットとWALアーカイブを隔離された一時環境へ定期自動リストアし、レコード件数やチェックサムの不変条件とRTO（目標復旧時間）を継続検証することで、いざという時の復元失敗を防ぐSRE実践。
+
+```mermaid
+flowchart LR
+  Backup[("Latest Backup")] --> Ephemeral["Restore to Ephemeral DB"]
+  Ephemeral --> Check["Run Row Count & Integrity Queries"]
+  Check -->|Pass| Destroy["Tear Down & Log Success"]
+  Check -->|Fail| Alert["Alert Ops Immediately"]
+```
 
 **プロンプト例:**
 

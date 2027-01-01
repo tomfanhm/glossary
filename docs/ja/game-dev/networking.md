@@ -46,6 +46,16 @@ tags:
 
 サーバーからの応答を待たずにローカルでプレイヤーの移動・行動入力を即座に適用し、100ms超の遅延環境でも遅延を感じさせない操作感を実現する手法。
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Client: Apply Input #12 Locally (0ms Feel)
+  Client->>Server: Send Input #12
+  Server-->>Client: Authoritative State @ #12
+  Client->>Client: Confirm or Reconcile
+```
+
 **プロンプト例:**
 
 ```text
@@ -61,6 +71,14 @@ tags:
 ## サーバー調停（リコンシリエーション） (Server Reconciliation)
 
 サーバーから届いた権威スナップショットと同一入力シーケンス番号のローカル予測結果を比較し、ズレがあればサーバー状態へ戻して未確認入力を再実行する同期補正手法。
+
+```mermaid
+flowchart LR
+  Auth["Authoritative Server State (Tick N)"] --> Diff{"Matches Predicted Tick N?"}
+  Diff -->|Yes| Discard["Discard Old Inputs"]
+  Diff -->|No| Rewind["Snap to Server State"]
+  Rewind --> Replay["Replay Unacked Inputs N+1..Current"]
+```
 
 **プロンプト例:**
 
@@ -78,6 +96,13 @@ tags:
 
 リモートエンティティのスナップショットをバッファに保持し、わずかに過去（通常2送信間隔・約100ms前）の時刻で2状態間を補間描画することで、低送信レートやジッター下でも滑らかな動きを保つ手法。
 
+```mermaid
+flowchart LR
+  S1["Snapshot t=100ms"] --> Lerp["Interpolate Position at Render Time (t - 100ms)"]
+  S2["Snapshot t=150ms"] --> Lerp
+  Lerp --> Smooth["Smooth Remote Player Motion"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -94,6 +119,16 @@ tags:
 
 サーバー上に直近数百ミリ秒分のプレイヤー判定履歴を保持し、射撃パケット受信時に射撃者が見ていた過去時刻へ一時的に当たり判定を巻き戻して命中検証を行う仕組み。
 
+```mermaid
+sequenceDiagram
+  participant Shooter
+  participant Server
+  Shooter->>Server: Fire Shot (Client Time t - 80ms)
+  Server->>Server: Rewind Hitboxes to t - 80ms
+  Server->>Server: Raycast Hit Check -> Restore World
+  Server-->>Shooter: Hit Confirmed
+```
+
 **プロンプト例:**
 
 ```text
@@ -109,6 +144,14 @@ tags:
 ## ロールバックネットコード (Rollback Netcode)
 
 ローカル入力を即座に実行しつつ未着のリモート入力を予測し、実入力到着時に予測と食い違っていれば保存済みスナップショットへ戻って現在フレームまで高速再計算する同期方式。
+
+```mermaid
+flowchart LR
+  Pred["Predict Remote Input & Simulate"] --> Arr["Late Remote Input Arrives"]
+  Arr --> Match{"Matches Prediction?"}
+  Match -->|Yes| Continue["Continue Normally"]
+  Match -->|No| Rollback["Restore Snapshot -> Resimulate to Now"]
+```
 
 **プロンプト例:**
 
@@ -141,6 +184,14 @@ tags:
 ## 権威サーバーアーキテクチャ (Authoritative Server Architecture)
 
 正当なゲーム状態の更新・衝突判定・ダメージ計算・インベントリ操作をすべてサーバー側で実行し、クライアントを信頼しない入力・描画端末として扱うことでチートを根本防止する設計。
+
+```mermaid
+flowchart LR
+  C1["Client 1 (Inputs Only)"] --> Server["Authoritative Server (Simulates Truth)"]
+  C2["Client 2 (Inputs Only)"] --> Server
+  Server -->|"Validated Snapshots"| C1
+  Server -->|"Validated Snapshots"| C2
+```
 
 **プロンプト例:**
 
@@ -301,6 +352,14 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 ## NATトラバーサルとリレーフォールバック (NAT Punchthrough & Relay Fallback)
 
 シグナリング／STUNサーバーで同時UDP送信によるホールパンチング（P2P直接接続）を試み、対称型NATや厳格なファイアウォールで失敗した場合は自動的にリレーサーバーへ切り替える接続設計。
+
+```mermaid
+flowchart LR
+  P1["Peer A (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig["Signaling / STUN"]
+  P2["Peer B (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig
+  P1 <-->|"2. Direct P2P (If Open)"| P2
+  P1 -.->|"3. Fallback"| Relay["TURN Relay"] -.-> P2
+```
 
 **プロンプト例:**
 

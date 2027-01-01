@@ -171,6 +171,12 @@ terms:
       - idempotent-tool-design
       - circuit-breaker
       - deadline-propagation
+    diagram: |
+      flowchart LR
+        Call["Tool Call"] --> Err["Validation Error"]
+        Err --> Retry["LLM Retries Identical Call"]
+        Retry --> Err
+        Err -.->|Fix: Loop Guard| Break["Escalate / Abort"]
     translations:
       en:
         name: Agent Retry & Error Doom Loop

@@ -42,6 +42,12 @@ tags:
 
 The time it takes a user to make a decision increases logarithmically with the number and complexity of choices; simplify menus, onboarding steps, and action groups to speed up decisions.
 
+```mermaid
+flowchart LR
+  Many["12 Flat Unorganized Options -> Slow Decision"]
+  Grouped["3 Clear Categories -> Fast Progressive Choice"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -57,6 +63,8 @@ Apply Hick's Law to the top navigation bar: consolidate the 11 top-level links i
 ## Fitts's Law
 
 The time to acquire a target depends on its distance and size; make frequent primary controls generously sized and close to the user's cursor or thumb, while placing destructive actions farther away.
+
+![Fitts's Law](../../../assets/diagrams/fitts-law.svg)
 
 **Prompt Example:**
 
@@ -138,6 +146,8 @@ Keep interactions inside the Doherty Threshold (<400ms): show an immediate press
 
 Elements placed closer to one another are perceived as belonging to the same group; use tighter inner spacing (e.g., label-to-input 6px) and wider outer spacing (e.g., field-to-field 20px) to clarify relationships without borders.
 
+![Law of Proximity](../../../assets/diagrams/gestalt-proximity.svg)
+
 **Prompt Example:**
 
 ```text
@@ -153,6 +163,8 @@ Fix the form spacing using the Law of Proximity: tighten each label to 6px above
 ## Law of Common Region
 
 Elements sharing a clearly defined boundary—such as a card, tinted surface, or subtle container—are immediately perceived as a unified functional group even when multiple data types sit inside.
+
+![Law of Common Region](../../../assets/diagrams/gestalt-common-region.svg)
 
 **Prompt Example:**
 

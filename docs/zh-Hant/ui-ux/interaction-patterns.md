@@ -46,6 +46,11 @@ tags:
 
 先只顯示最核心的選項，等使用者需要時再展開進階設定或細節，避免一次呈現過多資訊造成負擔。
 
+```mermaid
+flowchart LR
+  Basic["Primary Screen: 80% Common Options"] -->|"Click Advanced"| Detail["Expanded Panel: 20% Power Settings"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -77,6 +82,8 @@ tags:
 ## 骨架屏 (Skeleton Screen)
 
 在內容載入期間顯示與最終排版相似的低保真佔位區塊，以降低等待感並避免版面跳動。
+
+![Skeleton Screen](../../../assets/diagrams/skeleton-screen.svg)
 
 **Prompt 範例:**
 
@@ -174,6 +181,13 @@ tags:
 
 專為不可逆且高風險動作設計的刻意阻力（如輸入資源名稱或長按確認），防止使用者因習慣性點擊而誤刪重要資料。
 
+```mermaid
+flowchart LR
+  Click["Delete Account"] --> Modal["Confirm Dialog: Explain Consequence + Type Name"]
+  Modal -->|Confirm| Delete["Execute Destructive Action"]
+  Modal -->|Cancel| Safe["Return Safely"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -189,6 +203,13 @@ tags:
 ## 可復原操作 (Undoable Action)
 
 對於可逆操作不跳出打斷流程的確認視窗，而是立即執行並搭配一個附帶限時「復原」按鈕的非阻斷提示條。
+
+```mermaid
+flowchart LR
+  Del["User Deletes Item"] --> Soft["Remove from UI + Show Undo Toast (5s)"]
+  Soft -->|"Clicks Undo"| Restore["Restore Immediately"]
+  Soft -->|"Timer Expires"| Commit["Commit Permanent Delete"]
+```
 
 **Prompt 範例:**
 
@@ -286,6 +307,16 @@ tags:
 
 在背景持續保存使用者修改，同時於介面清楚顯示即時狀態（「儲存中…」、「已儲存」或「離線重試中」），消除資料遺失的焦慮。
 
+```mermaid
+stateDiagram-v2
+  [*] --> Saved
+  Saved --> Unsaved: User Edits
+  Unsaved --> Saving: Debounce Fires
+  Saving --> Saved: 200 OK
+  Saving --> Error: Network Fail
+  Error --> Saving: Retry
+```
+
 **Prompt 範例:**
 
 ```text
@@ -302,6 +333,8 @@ tags:
 
 在畫面一側常駐可快速瀏覽的項目清單，另一側同步呈現所選項目的完整詳情，讓使用者不必反覆換頁或遺失捲動位置即可高效切換檢視。
 
+![Master-Detail Pattern](../../../assets/diagrams/master-detail.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -317,6 +350,13 @@ tags:
 ## 行內驗證 (Inline Validation)
 
 在表單欄位旁即時檢查輸入內容，遵循「早獎勵、晚懲罰」原則：於失焦或送出時提示明確錯誤，修正為合法值時則立即清除錯誤狀態。
+
+```mermaid
+flowchart LR
+  Type["User Types Field"] --> Blur["On Blur: Validate"]
+  Blur -->|Invalid| Err["Show Inline Error"]
+  Err -->|"User Fixes"| Reval["Clear Error Immediately on Keystroke"]
+```
 
 **Prompt 範例:**
 
@@ -397,6 +437,13 @@ tags:
 ## 情境式權限引導 (Contextual Permission Priming)
 
 將系統或瀏覽器權限請求（相機、通知、定位）延後至使用者實際觸發相關功能的當下，並先以簡短應用內說明清楚呈現好處與可拒絕選項，大幅提升授權率與信任感。
+
+```mermaid
+flowchart LR
+  Action["User Taps 'Take Photo'"] --> Prime["In-App Explainer: Why Camera Is Needed"]
+  Prime -->|"Continue"| OS["Trigger Native OS Permission Prompt"]
+  Prime -->|"Not Now"| Defer["Keep OS Prompt Unspent"]
+```
 
 **Prompt 範例:**
 

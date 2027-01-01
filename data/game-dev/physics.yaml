@@ -20,6 +20,12 @@ terms:
       - spring-damper-camera
       - request-animation-frame
       - fake-clock
+    diagram: |
+      flowchart LR
+        DT["Frame deltaTime (Clamped)"] --> Acc["accumulator += dt"]
+        Acc --> Loop{"accumulator >= fixedStep?"}
+        Loop -->|Yes| Step["PhysicsStep(fixedStep); acc -= fixedStep"] --> Loop
+        Loop -->|No| Render["Render(alpha = acc / fixedStep)"]
     translations:
       en:
         name: Fixed Timestep Accumulator
@@ -43,6 +49,7 @@ terms:
     related:
       - swept-aabb
       - raycast-and-shapecast
+    image: assets/diagrams/continuous-collision-detection.svg
     translations:
       en:
         name: Continuous Collision Detection (CCD)
@@ -67,6 +74,7 @@ terms:
     related:
       - quadtree-and-octree
       - bounding-volume-hierarchy
+    image: assets/diagrams/spatial-hash-grid.svg
     translations:
       en:
         name: Spatial Hash Grid
@@ -90,6 +98,7 @@ terms:
     related:
       - spatial-hash-grid
       - bounding-volume-hierarchy
+    image: assets/diagrams/quadtree-and-octree.svg
     translations:
       en:
         name: Quadtree & Octree
@@ -113,6 +122,7 @@ terms:
     related:
       - quadtree-and-octree
       - raycast-and-shapecast
+    image: assets/diagrams/bounding-volume-hierarchy.svg
     translations:
       en:
         name: Bounding Volume Hierarchy (BVH)
@@ -136,6 +146,7 @@ terms:
     related:
       - gjk-and-epa
       - swept-aabb
+    image: assets/diagrams/separating-axis-theorem.svg
     translations:
       en:
         name: Separating Axis Theorem (SAT)

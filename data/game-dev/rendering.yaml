@@ -43,6 +43,7 @@ terms:
       - bounding-volume-hierarchy
       - draw-call-batching
       - z-prepass
+    image: assets/diagrams/frustum-and-occlusion-culling.svg
     translations:
       en:
         name: Frustum & Occlusion Culling
@@ -66,6 +67,7 @@ terms:
     related:
       - draw-call-batching
       - frustum-and-occlusion-culling
+    image: assets/diagrams/level-of-detail.svg
     translations:
       en:
         name: Level of Detail (LOD)
@@ -89,6 +91,7 @@ terms:
     related:
       - draw-call-batching
       - mipmapping-and-anisotropic-filtering
+    image: assets/diagrams/texture-atlas.svg
     translations:
       en:
         name: Texture Atlas & Sprite Packing
@@ -134,6 +137,11 @@ terms:
       - shaders
     related:
       - z-prepass
+    diagram: |
+      flowchart LR
+        Geom["Geometry Pass"] --> GBuffer["G-Buffer (Albedo, Normal, Depth)"]
+        GBuffer --> Light["Lighting Pass (Screen-Space Lights)"]
+        Light --> Final["Final Lit Image"]
     translations:
       en:
         name: Forward+ & Deferred Shading
@@ -225,6 +233,10 @@ terms:
     related:
       - frustum-and-occlusion-culling
       - deferred-vs-forward-rendering
+    diagram: |
+      flowchart LR
+        Pass1["1. Depth-Only Pass (Cheap)"] --> ZBuf[("Depth Buffer Filled")]
+        ZBuf --> Pass2["2. Shading Pass (Early-Z Discards Hidden Pixels)"]
     translations:
       en:
         name: Depth Prepass (Early-Z)
@@ -297,6 +309,10 @@ terms:
       - frame-budget-profiling
       - fixed-timestep-accumulator
       - request-animation-frame
+    diagram: |
+      flowchart LR
+        GPU["GPU Renders Back Buffer"] --> Swap["VSync Swap"]
+        Swap --> Display["Front Buffer Shown on Monitor"]
     translations:
       en:
         name: Swapchain Buffering & Frame Pacing
@@ -321,6 +337,10 @@ terms:
       - entity-component-system
       - object-pooling
       - frame-budget-profiling
+    diagram: |
+      flowchart TD
+        AoS["Array of Structs: [Pos,Vel,HP], [Pos,Vel,HP] (Cache Misses)"]
+        SoA["Struct of Arrays: [Pos,Pos,Pos] | [Vel,Vel,Vel] (Cache-Line Friendly)"]
     translations:
       en:
         name: Structure of Arrays (SoA)
@@ -397,6 +417,13 @@ terms:
       - data-oriented-soa
       - memoization
       - derived-state
+    diagram: |
+      flowchart LR
+        Mut["Move Parent Transform"] --> Flag["Mark Children Dirty"]
+        Flag --> Read["Need World Matrix?"]
+        Read --> Check{"Is Dirty?"}
+        Check -->|Yes| Recalc["Recompute Once & Clear Flag"]
+        Check -->|No| Cached["Return Cached Matrix"]
     translations:
       en:
         name: Dirty Flag Pattern

@@ -19,6 +19,11 @@ terms:
       - constrained-decoding
       - token-budgeting
       - schema-contract-validation
+    diagram: |
+      flowchart LR
+        Prompt["Prompt + JSON Schema"] --> Decode["Constrained Decoding"]
+        Decode --> JSON["Guaranteed Valid JSON"]
+        JSON --> App["Typed Application Code"]
     translations:
       en:
         name: Structured Outputs
@@ -66,6 +71,11 @@ terms:
     related:
       - semantic-caching
       - token-budgeting
+    diagram: |
+      flowchart LR
+        Req["Request: Static Prefix + Dynamic Query"] --> Check{"Prefix in KV Cache?"}
+        Check -->|Hit| Fast["Reuse Cached Prefix (Low Cost & TTFT)"]
+        Check -->|Miss| Full["Compute Full Prefill & Store Prefix"]
     translations:
       en:
         name: Prompt Caching
@@ -92,6 +102,12 @@ terms:
       - model-routing
       - cache-aside
       - cache-stampede-prevention
+    diagram: |
+      flowchart LR
+        Q["User Query"] --> Emb["Embed Query"]
+        Emb --> VDB[("Semantic Cache")]
+        VDB -->|"Similarity >= 0.95"| Hit["Return Cached Answer"]
+        VDB -->|Miss| LLM["Call LLM & Store"]
     translations:
       en:
         name: Semantic Caching
@@ -116,6 +132,11 @@ terms:
     related:
       - llm-fallback-chain
       - semantic-caching
+    diagram: |
+      flowchart LR
+        Req["Incoming Prompt"] --> Router["Lightweight Classifier"]
+        Router -->|Simple FAQ| Fast["Small / Fast Model"]
+        Router -->|Complex Reasoning| Strong["Frontier Model"]
     translations:
       en:
         name: Model Routing
@@ -142,6 +163,11 @@ terms:
       - rate-limiting
       - exponential-backoff-jitter
       - graceful-degradation
+    diagram: |
+      flowchart LR
+        Req["Request"] --> Primary["Primary Provider"]
+        Primary -->|Timeout / 429| Secondary["Secondary Provider"]
+        Secondary -->|Failure| Local["Cached / Degraded Response"]
     translations:
       en:
         name: LLM Fallback Chain
@@ -190,6 +216,12 @@ terms:
     related:
       - token-budgeting
       - lost-in-the-middle
+    diagram: |
+      flowchart LR
+        Hist["Long Message History"] --> Check{"Near Token Limit?"}
+        Check -->|No| Send["Send Full Context"]
+        Check -->|Yes| Summ["Summarize Old Turns + Keep Recent"]
+        Summ --> Send
     translations:
       en:
         name: Context Compaction

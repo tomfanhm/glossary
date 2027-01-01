@@ -46,6 +46,11 @@ tags:
 
 Show only the essential options first and reveal advanced controls or details on demand so users are not overwhelmed.
 
+```mermaid
+flowchart LR
+  Basic["Primary Screen: 80% Common Options"] -->|"Click Advanced"| Detail["Expanded Panel: 20% Power Settings"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -77,6 +82,8 @@ Add an empty state to the projects list when there are no items: display a short
 ## Skeleton Screen
 
 A low-fidelity wireframe placeholder that mimics the final layout while content loads, reducing perceived wait time and layout shift.
+
+![Skeleton Screen](../../../assets/diagrams/skeleton-screen.svg)
 
 **Prompt Example:**
 
@@ -174,6 +181,13 @@ Add a contextual toolbar above selected text in the rich-text editor offering bo
 
 Intentional protective friction—such as typing a resource name or holding a button—reserved strictly for irreversible, high-impact actions so users never trigger them by reflex.
 
+```mermaid
+flowchart LR
+  Click["Delete Account"] --> Modal["Confirm Dialog: Explain Consequence + Type Name"]
+  Modal -->|Confirm| Delete["Execute Destructive Action"]
+  Modal -->|Cancel| Safe["Return Safely"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -189,6 +203,13 @@ Implement a destructive confirmation dialog for deleting a workspace: require th
 ## Undoable Action
 
 Execute reversible operations immediately without an annoying confirmation popup, paired with a non-blocking toast offering a timed Undo trigger.
+
+```mermaid
+flowchart LR
+  Del["User Deletes Item"] --> Soft["Remove from UI + Show Undo Toast (5s)"]
+  Soft -->|"Clicks Undo"| Restore["Restore Immediately"]
+  Soft -->|"Timer Expires"| Commit["Commit Permanent Delete"]
+```
 
 **Prompt Example:**
 
@@ -286,6 +307,16 @@ Replace the blocking welcome carousel with contextual onboarding: show a dismiss
 
 Persist changes continuously in the background while surfacing an unmistakable live status ('Saving...', 'Saved just now', or 'Offline — retrying') so users never worry about losing work.
 
+```mermaid
+stateDiagram-v2
+  [*] --> Saved
+  Saved --> Unsaved: User Edits
+  Unsaved --> Saving: Debounce Fires
+  Saving --> Saved: 200 OK
+  Saving --> Error: Network Fail
+  Error --> Saving: Retry
+```
+
 **Prompt Example:**
 
 ```text
@@ -302,6 +333,8 @@ Add autosave with a status indicator to the document editor header: save edits a
 
 Display a scannable list of items in a persistent side pane alongside the selected item's full detail view, allowing rapid inspection without full-page navigation or losing scroll position.
 
+![Master-Detail Pattern](../../../assets/diagrams/master-detail.svg)
+
 **Prompt Example:**
 
 ```text
@@ -317,6 +350,13 @@ Refactor the support ticket inbox into a master-detail layout: keep the filterab
 ## Inline Validation
 
 Validate individual form fields right where the user is typing—following 'reward early, punish late' by showing errors on blur or submit while clearing them immediately once corrected.
+
+```mermaid
+flowchart LR
+  Type["User Types Field"] --> Blur["On Blur: Validate"]
+  Blur -->|Invalid| Err["Show Inline Error"]
+  Err -->|"User Fixes"| Reval["Clear Error Immediately on Keystroke"]
+```
 
 **Prompt Example:**
 
@@ -397,6 +437,13 @@ Add spring-loaded navigation targets to the file manager sidebar: when a user dr
 ## Contextual Permission Priming
 
 Deferring OS or browser permission prompts (camera, notifications, location) until the exact moment the user invokes a dependent feature, preceded by a brief in-app rationale explaining the benefit and offering a graceful decline path.
+
+```mermaid
+flowchart LR
+  Action["User Taps 'Take Photo'"] --> Prime["In-App Explainer: Why Camera Is Needed"]
+  Prime -->|"Continue"| OS["Trigger Native OS Permission Prompt"]
+  Prime -->|"Not Now"| Defer["Keep OS Prompt Unspent"]
+```
 
 **Prompt Example:**
 

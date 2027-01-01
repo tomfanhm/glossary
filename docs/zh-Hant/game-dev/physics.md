@@ -46,6 +46,14 @@ tags:
 
 透過累加每幀耗時、以固定步長（如 1/60 秒）推進物理模擬，並以剩餘時間比例插值渲染位置，徹底解除物理行為對浮動幀率的依賴。
 
+```mermaid
+flowchart LR
+  DT["Frame deltaTime (Clamped)"] --> Acc["accumulator += dt"]
+  Acc --> Loop{"accumulator >= fixedStep?"}
+  Loop -->|Yes| Step["PhysicsStep(fixedStep); acc -= fixedStep"] --> Loop
+  Loop -->|No| Render["Render(alpha = acc / fixedStep)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -61,6 +69,8 @@ tags:
 ## 連續碰撞檢測（CCD） (Continuous Collision Detection (CCD))
 
 沿著物體在兩幀之間的移動軌跡掃描碰撞體以找出精確撞擊時間，防止高速子彈或衝刺角色直接穿透薄牆（穿模）。
+
+![Continuous Collision Detection (CCD)](../../../assets/diagrams/continuous-collision-detection.svg)
 
 **Prompt 範例:**
 
@@ -78,6 +88,8 @@ tags:
 
 將 2D 或 3D 世界劃分為均勻格網並以雜湊表索引，讓數千個動態實體的粗略碰撞篩選與鄰近查詢接近 O(1) 時間複雜度。
 
+![Spatial Hash Grid](../../../assets/diagrams/spatial-hash-grid.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -93,6 +105,8 @@ tags:
 ## 四叉樹與八叉樹 (Quadtree & Octree)
 
 僅在物件密集區域遞迴細分 2D（四象限）或 3D（八卦限）空間的階層樹狀結構，適合加速分布不均的大世界範圍查詢與視錐剔除。
+
+![Quadtree & Octree](../../../assets/diagrams/quadtree-and-octree.svg)
 
 **Prompt 範例:**
 
@@ -110,6 +124,8 @@ tags:
 
 將場景幾何組織為緊密嵌套的軸對齊包圍盒二元樹，讓射線檢測、粗略碰撞篩選與可見性測試能以對數時間快速剔除整個子樹。
 
+![Bounding Volume Hierarchy (BVH)](../../../assets/diagrams/bounding-volume-hierarchy.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -125,6 +141,8 @@ tags:
 ## 分離軸定理（SAT） (Separating Axis Theorem (SAT))
 
 將兩個凸多邊形或凸多面體投影到所有候選邊法線上檢查是否出現空隙；若無空隙則必定重疊，且最小重疊軸即為推出所需的最小平移向量（MTV）。
+
+![Separating Axis Theorem (SAT)](../../../assets/diagrams/separating-axis-theorem.svg)
 
 **Prompt 範例:**
 

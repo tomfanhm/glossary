@@ -22,6 +22,16 @@ terms:
       - etag-conditional-requests
       - cache-aside
       - network-interception-mock
+    diagram: |
+      sequenceDiagram
+        participant UI
+        participant Cache
+        participant API
+        UI->>Cache: Request Data
+        Cache-->>UI: Return Stale Data Instantly
+        Cache->>API: Background Revalidate
+        API-->>Cache: Fresh Data
+        Cache-->>UI: Silently Update UI
     translations:
       en:
         name: Stale-While-Revalidate (SWR)
@@ -46,6 +56,12 @@ terms:
       - stale-while-revalidate
       - request-waterfall-elimination
       - request-coalescing
+    diagram: |
+      flowchart LR
+        C1["Component A: GET /me"] --> Dedup["In-Flight Request Map"]
+        C2["Component B: GET /me"] --> Dedup
+        Dedup -->|"1 Network Call"| API["Backend API"]
+        API -->|"Broadcast Response"| Dedup
     translations:
       en:
         name: Request Deduplication
@@ -71,6 +87,14 @@ terms:
       - memory-leak-cleanup
       - structured-concurrency
       - deadline-propagation
+    diagram: |
+      sequenceDiagram
+        participant UI
+        participant API
+        UI->>API: Fetch("re") [Controller #1]
+        UI->>UI: User types "react" -> abort(#1)
+        UI->>API: Fetch("react") [Controller #2]
+        API-->>UI: Return "react" results (No stale overwrite)
     translations:
       en:
         name: Request Cancellation (AbortController)
@@ -145,6 +169,14 @@ terms:
       - state-machine
       - hierarchical-state-machine
       - pushdown-automaton
+    diagram: |
+      stateDiagram-v2
+        [*] --> idle
+        idle --> loading: SUBMIT
+        loading --> success: RESOLVE
+        loading --> error: REJECT
+        error --> loading: RETRY
+        success --> idle: RESET
     translations:
       en:
         name: UI State Machine
@@ -265,6 +297,10 @@ terms:
     related:
       - request-deduplication
       - speculative-prefetching
+    diagram: |
+      flowchart TD
+        Bad["Waterfall: Fetch User -> then Fetch Posts -> then Fetch Comments"]
+        Good["Parallel: Promise.all([Fetch User, Fetch Posts, Fetch Comments])"]
     translations:
       en:
         name: Request Waterfall Elimination
@@ -388,6 +424,11 @@ terms:
       - memory-leak-cleanup
       - pkce
       - postmessage-origin-bypass
+    diagram: |
+      flowchart LR
+        Tab1["Tab 1: User Logs Out"] --> BC["BroadcastChannel('auth')"]
+        BC --> Tab2["Tab 2: Clears Session"]
+        BC --> Tab3["Tab 3: Clears Session"]
     translations:
       en:
         name: Cross-Tab State Synchronization
@@ -438,6 +479,12 @@ terms:
       - autosave-with-status
       - network-interception-mock
       - idempotency-testing
+    diagram: |
+      flowchart LR
+        Action["User Saves Offline"] --> Queue[("IndexedDB Queue")]
+        Queue --> Online{"Back Online?"}
+        Online -->|Yes| Replay["Replay with Idempotency Keys"]
+        Replay --> Server["Backend API"]
     translations:
       en:
         name: Offline Mutation Queue
@@ -490,6 +537,12 @@ terms:
       - reliable-udp
       - partial-failure-ui
       - websocket-origin-and-cswsh-defense
+    diagram: |
+      stateDiagram-v2
+        [*] --> Connecting
+        Connecting --> Connected: Open
+        Connected --> BackoffWait: Disconnect / Missed Heartbeat
+        BackoffWait --> Connecting: Exponential Delay + Jitter
     translations:
       en:
         name: Resilient WebSocket Client

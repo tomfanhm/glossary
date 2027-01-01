@@ -44,6 +44,14 @@ tags:
 
 Persist domain state changes and outbound domain events in an `outbox_events` table within the same local database transaction, then relay them asynchronously to a message broker to eliminate dual-write inconsistency.
 
+```mermaid
+flowchart LR
+  Tx["Single DB Transaction"] --> Data[("Domain Table")]
+  Tx --> Outbox[("Outbox Table")]
+  Relay["Outbox Relay Worker"] -->|"Poll / CDC"| Outbox
+  Relay --> Broker[("Message Broker")]
+```
+
 **Prompt Example:**
 
 ```text
@@ -76,6 +84,15 @@ Add a transactional inbox to the billing event consumer: insert `(message_id, co
 
 Separate write models (commands enforcing business invariants on normalized tables) from read models (denormalized projections optimized for specific queries), allowing independent scaling and schema design.
 
+```mermaid
+flowchart LR
+  Client["Client"] -->|Commands| Write["Write Model"]
+  Write --> WDB[("Write DB")]
+  WDB -.->|Sync / Events| RDB[("Read View / Projection")]
+  Client -->|Queries| Read["Read Model"]
+  Read --> RDB
+```
+
 **Prompt Example:**
 
 ```text
@@ -91,6 +108,13 @@ Refactor the order service using CQRS: keep normalized write repositories for `P
 ## Event Sourcing
 
 Persist every state transition as an immutable sequence of domain events in an append-only event stream, deriving current state by replaying events (with periodic snapshots) and using expected stream versions for concurrency control.
+
+```mermaid
+flowchart LR
+  Cmd["Command"] --> Append["Append Immutable Event"]
+  Append --> Log[("Event Store: Created -> Paid -> Shipped")]
+  Log --> Replay["Fold / Project Current State"]
+```
 
 **Prompt Example:**
 
@@ -108,6 +132,15 @@ Implement an event-sourced `Subscription` aggregate backed by an `event_store(st
 
 A secondary queue where messages that repeatedly fail processing or exceed retry limits are routed with error metadata, preventing poison messages from blocking healthy traffic while enabling inspection and replay.
 
+```mermaid
+flowchart LR
+  Q[("Main Queue")] --> Worker["Consumer"]
+  Worker -->|Fail| Retry{"Retries Left?"}
+  Retry -->|Yes| Q
+  Retry -->|No| DLQ[("Dead-Letter Queue")]
+  DLQ --> Alert["Inspect & Replay"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -123,6 +156,14 @@ Configure the `order-events` consumer to route messages to `order-events.dlq` af
 ## Hexagonal Architecture (Ports & Adapters)
 
 Isolate core business logic from frameworks, databases, and external APIs by defining technology-agnostic Port interfaces in the domain layer and implementing swappable Adapters at the edges.
+
+```mermaid
+flowchart LR
+  HTTP["HTTP Adapter"] --> Core["Domain Core (Ports)"]
+  CLI["CLI Adapter"] --> Core
+  Core --> DB["DB Adapter"]
+  Core --> Email["Email Adapter"]
+```
 
 **Prompt Example:**
 
@@ -156,6 +197,18 @@ Model `Order` as a DDD Aggregate Root that encapsulates `OrderLine` mutations, e
 
 Application code checks the cache first, falls back to the database on a miss, populates the cache with a bounded TTL, and explicitly invalidates the cache key after database writes.
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Cache
+  participant DB
+  App->>Cache: GET key
+  Cache-->>App: Cache Miss
+  App->>DB: SELECT row
+  DB-->>App: Data
+  App->>Cache: SET key (with TTL)
+```
+
 **Prompt Example:**
 
 ```text
@@ -171,6 +224,12 @@ Implement cache-aside for `getProductById(id)` using Redis with a 5-minute TTL p
 ## Write-Through & Write-Behind Caching
 
 Two write-side caching strategies—Write-Through updates cache and database synchronously for immediate read consistency, while Write-Behind buffers hot writes in cache/memory and flushes batched updates asynchronously for high write throughput.
+
+```mermaid
+flowchart TD
+  WT["Write-Through: App -> Cache -> Sync DB Write"]
+  WB["Write-Behind: App -> Cache (Fast Ack) -.-> Async Batch DB Write"]
+```
 
 **Prompt Example:**
 
@@ -220,6 +279,14 @@ Organize `src/modules/{billing,inventory,orders}` as a modular monolith where cr
 
 Publish a domain event once to a topic so multiple independent subscribers (email, analytics, search indexing, webhooks) each receive their own isolated copy in parallel without coupling the producer to downstream consumers.
 
+```mermaid
+flowchart LR
+  Pub["Order Created Event"] --> Topic[("Pub/Sub Topic")]
+  Topic --> S1["Email Service"]
+  Topic --> S2["Inventory Service"]
+  Topic --> S3["Analytics Service"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -235,6 +302,13 @@ Decouple `OrderPaid` side effects using pub/sub fan-out: publish one versioned `
 ## Competing Consumers Pattern
 
 Run multiple stateless worker instances reading concurrently from the same queue or consumer group partition set so message throughput scales horizontally while each message is processed by only one worker at a time.
+
+```mermaid
+flowchart LR
+  Q[("Shared Work Queue")] --> W1["Worker 1 (Msg A)"]
+  Q --> W2["Worker 2 (Msg B)"]
+  Q --> W3["Worker 3 (Msg C)"]
+```
 
 **Prompt Example:**
 
@@ -284,6 +358,13 @@ Create an Anti-Corruption Layer in `integrations/erp/acl.ts` that validates and 
 
 Writing sequentially to two independent stateful systems (such as PostgreSQL + Kafka or DB + Elasticsearch) in application code without atomic coordination, so a crash or transient network failure between writes leaves the two stores permanently diverged.
 
+```mermaid
+flowchart LR
+  App["App Service"] -->|"1. Succeeds"| DB[("Database")]
+  App -.->|"2. Crash / Timeout!"| Broker[("Message Broker")]
+  DB ---|"Out of Sync!"| Broker
+```
+
 **Prompt Example:**
 
 ```text
@@ -332,6 +413,14 @@ Protect our order projection consumer from out-of-order event delivery and stale
 
 Store oversized message payloads in an external blob or object store and publish only a lightweight reference token (the claim check) through the message broker, preventing broker size-limit failures and consumer memory bloat.
 
+```mermaid
+flowchart LR
+  Prod["Producer"] -->|"1. Upload Large File"| Blob[("Object Storage")]
+  Prod -->|"2. Send Small Ref ID"| Q[("Message Queue")]
+  Q --> Cons["Consumer"]
+  Cons -->|"3. Fetch by Ref ID"| Blob
+```
+
 **Prompt Example:**
 
 ```text
@@ -347,6 +436,14 @@ Apply the claim-check pattern to our PDF invoice pipeline: upload the raw PDF to
 ## Pipes and Filters Pattern
 
 Decompose a complex multi-stage data processing workflow into independent, stateless filter stages connected by asynchronous pipes (queues or streams) so each stage can be scaled, reordered, retried, or replaced independently.
+
+```mermaid
+flowchart LR
+  In["Raw Input"] --> F1["Filter 1: Validate"]
+  F1 --> F2["Filter 2: Transform"]
+  F2 --> F3["Filter 3: Enrich"]
+  F3 --> Out["Final Output"]
+```
 
 **Prompt Example:**
 

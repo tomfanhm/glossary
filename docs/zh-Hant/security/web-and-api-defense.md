@@ -45,6 +45,13 @@ tags:
 
 透過 HTTP 回應標頭限制瀏覽器可執行的腳本與載入來源，並使用每次請求動態產生的加密 Nonce 取代 `unsafe-inline`，有效阻斷 XSS 攻擊。
 
+```mermaid
+flowchart LR
+  Server["Server Generates Random Nonce"] --> Header["CSP: script-src 'nonce-abc'"]
+  Header --> Browser["Browser Executes Only Nonced Scripts"]
+  Injected["Injected Inline Script (No Nonce)"] -.->|"Blocked!"| Browser
+```
+
 **Prompt 範例:**
 
 ```text
@@ -60,6 +67,15 @@ tags:
 ## CSRF 防護與 SameSite Cookie (CSRF Protection & SameSite Cookies)
 
 結合 `SameSite=Lax` 或 `Strict` Cookie、Origin／Fetch Metadata 標頭驗證與工作階段綁定的同步權杖，防範跨站請求偽造（CSRF）對狀態變更端點的攻擊。
+
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Server-->>Browser: Form + CSRF Token + SameSite Cookie
+  Browser->>Server: POST + Cookie + X-CSRF-Token Header
+  Server->>Server: Compare Token == Session Token
+```
 
 **Prompt 範例:**
 
@@ -77,6 +93,14 @@ tags:
 
 透過限制使用者提供網址僅能使用 HTTPS、連線前解析並封鎖內網／雲端中繼資料 IP 區段，以及禁止未驗證重新導向，防範伺服器端請求偽造（SSRF）。
 
+```mermaid
+flowchart LR
+  URL["User-Provided URL"] --> Parse["Parse & Resolve DNS"]
+  Parse --> Check{"Public IP & Allowlisted?"}
+  Check -->|No / Private IP| Block["Reject Request"]
+  Check -->|Yes| Fetch["Fetch Pinned IP (Disable Redirects)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -92,6 +116,13 @@ tags:
 ## BOLA／IDOR 越權存取防護 (BOLA / IDOR Prevention)
 
 在每次物件查詢與操作時皆強制以已驗證身分的擁有權或租戶範圍作為條件，絕不單憑客戶端傳入的資源 ID 直接存取，以防範物件層級授權失效（BOLA／IDOR）。
+
+```mermaid
+flowchart LR
+  Req["GET /invoices/42 (User A)"] --> Authz{"invoice.ownerId == user.id?"}
+  Authz -->|Yes| Allow["Return Invoice"]
+  Authz -->|No| Deny["403 Forbidden / 404"]
+```
 
 **Prompt 範例:**
 
@@ -141,6 +172,15 @@ tags:
 
 以精確比對的受信任來源清單驗證 `Origin` 標頭，絕不直接反射任意請求來源或將萬用字元搭配憑證傳送，防止跨來源敏感資料遭竊取。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant API
+  Browser->>API: OPTIONS Preflight (Origin: https://app.example.com)
+  API->>API: Check Exact Allowlist Match
+  API-->>Browser: Access-Control-Allow-Origin: https://app.example.com
+```
+
 **Prompt 範例:**
 
 ```text
@@ -156,6 +196,15 @@ tags:
 ## Webhook HMAC 簽章驗證與防重放 (Webhook HMAC Signature & Replay Protection)
 
 使用未經解析的原始請求本文與時間戳標頭計算 HMAC-SHA256，以常數時間比對簽章，並拒絕過期時間戳或重複事件 ID，確保 Webhook 來源真實且無法重放。
+
+```mermaid
+flowchart LR
+  Req["Webhook Payload + Timestamp + Signature"] --> Time{"Timestamp Fresh (<5m)?"}
+  Time -->|No| Reject["Reject Replay"]
+  Time -->|Yes| HMAC["Compute HMAC & Constant-Time Compare"]
+  HMAC -->|Match| Process["Process Event"]
+  HMAC -->|Mismatch| Reject
+```
 
 **Prompt 範例:**
 
@@ -332,6 +381,15 @@ tags:
 ## Fetch Metadata 資源隔離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))
 
 於伺服器中介軟體中檢查瀏覽器自動送出且前端腳本無法偽造的 `Sec-Fetch-Site`、`Sec-Fetch-Mode` 與 `Sec-Fetch-Dest` 標頭，在進入業務邏輯前直接攔截異常跨站請求，提供無狀態的 CSRF、XSSI 與 XS-Leaks 防護。
+
+```mermaid
+flowchart LR
+  Req["Incoming Request"] --> Check{"Sec-Fetch-Site == same-origin?"}
+  Check -->|Yes| Allow["Allow"]
+  Check -->|cross-site| Nav{"Safe GET Navigation?"}
+  Nav -->|Yes| Allow
+  Nav -->|No| Block["403 Reject Cross-Site Request"]
+```
 
 **Prompt 範例:**
 

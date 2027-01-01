@@ -89,6 +89,12 @@ tags:
 
 先查出 N 筆主資料後，在迴圈中對每筆資料再各發一次關聯子查詢的效能反模式；應改用單次 JOIN 或批次 `WHERE id IN (...)` 預載。
 
+```mermaid
+flowchart TD
+  Bad["N+1 Pattern: 1 Query for 50 Posts + 50 Queries for Authors = 51 Queries"]
+  Good["Batched Pattern: 1 Query for 50 Posts + 1 WHERE id IN (...) = 2 Queries"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -104,6 +110,19 @@ tags:
 ## 樂觀鎖 (Optimistic Locking)
 
 讀取時不鎖定資料列，而是在寫入時透過版本號條件 `UPDATE ... WHERE id = $1 AND version = $2` 檢查是否遭他人修改，若影響列數為 0 則重試或回報衝突。
+
+```mermaid
+sequenceDiagram
+  participant A as User A
+  participant B as User B
+  participant DB
+  A->>DB: Read Row (version = 1)
+  B->>DB: Read Row (version = 1)
+  A->>DB: UPDATE SET val=X, version=2 WHERE version=1
+  DB-->>A: 1 Row Updated (Success)
+  B->>DB: UPDATE SET val=Y, version=2 WHERE version=1
+  DB-->>B: 0 Rows Updated (Conflict -> Retry)
+```
 
 **Prompt 範例:**
 
@@ -152,6 +171,13 @@ tags:
 ## 擴展與收縮遷移 (Expand-and-Contract Migration)
 
 零停機資料庫結構變更策略：將破壞性修改拆成安全階段——先新增欄位並雙寫回填、再切換讀取來源，最後於後續部署移除舊欄位，確保滾動部署期間新舊版本相容。
+
+```mermaid
+flowchart LR
+  S1["1. Expand: Add new column"] --> S2["2. Dual-Write: Write old & new"]
+  S2 --> S3["3. Backfill & Switch Reads"]
+  S3 --> S4["4. Contract: Drop old column"]
+```
 
 **Prompt 範例:**
 
@@ -232,6 +258,14 @@ tags:
 ## 連線池管理 (Connection Pooling)
 
 在應用程式或代理層（如交易模式的 PgBouncer）重用固定上限的資料庫連線，避免高併發時耗盡資料庫連線數並消除重複建立連線與 TLS 交握的開銷。
+
+```mermaid
+flowchart LR
+  R1["Request 1"] --> Pool["Connection Pool (Fixed Size)"]
+  R2["Request 2"] --> Pool
+  R3["Request 3"] --> Pool
+  Pool -->|"Reuse Warm Conns"| DB[("Database")]
+```
 
 **Prompt 範例:**
 

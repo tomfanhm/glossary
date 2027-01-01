@@ -41,6 +41,15 @@ tags:
 
 意味的類似性を捉える密ベクトル検索と、型番・エラーコード・固有名詞を正確に一致させるBM25などの疎な字句検索を組み合わせ、検索リコールを大幅に高める手法。
 
+```mermaid
+flowchart LR
+  Q["User Query"] --> BM25["Keyword Search (BM25)"]
+  Q --> Vec["Vector Search (Embeddings)"]
+  BM25 --> RRF["Reciprocal Rank Fusion"]
+  Vec --> RRF
+  RRF --> Top["Top Ranked Chunks"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -72,6 +81,13 @@ BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位�
 ## クロスエンコーダー・リランキング (Cross-Encoder Reranking)
 
 クエリと各候補チャンクを同時にクロスアテンションで評価する2段階目のスコアリング手法で、上位候補に対するわずかな遅延と引き換えに上位精度を大幅に改善する。
+
+```mermaid
+flowchart LR
+  Q["Query"] --> Ret["Fast Bi-Encoder (Top 50)"]
+  Ret --> Rerank["Cross-Encoder Reranker"]
+  Rerank --> Top["Precise Top 5 for LLM"]
+```
 
 **プロンプト例:**
 
@@ -105,6 +121,13 @@ BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位�
 
 細かい子チャンクをインデックス化して高精度に一致させつつ、LLMへ渡す際はその親セクションや文書全体を返すことで、検索精度と文脈の完全性を両立する手法。
 
+```mermaid
+flowchart LR
+  Q["Query"] --> Small["Match Small Child Chunk"]
+  Small --> Lookup["Fetch Parent Section"]
+  Lookup --> LLM["LLM Gets Full Surrounding Context"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -136,6 +159,14 @@ BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位�
 ## 仮想ドキュメント埋め込み（HyDE） (Hypothetical Document Embeddings (HyDE))
 
 ユーザーの質問に対してLLMに仮想的な回答文を一度生成させ、その回答文を埋め込んで検索することで、短い質問文と本文の表現ギャップを埋める手法。
+
+```mermaid
+flowchart LR
+  Q["User Question"] --> LLM["Generate Hypothetical Answer"]
+  LLM --> Emb["Embed Hypothetical Answer"]
+  Emb --> VDB[("Vector Search")]
+  VDB --> Docs["Retrieve Real Matching Docs"]
+```
 
 **プロンプト例:**
 
@@ -233,6 +264,16 @@ LLM出力のすべての事実主張に検索元チャンクIDと該当箇所を
 
 固定の1回検索パイプラインを動的ループに置き換え、LLM自身が検索要否・検索先の選択・結果の充足度判定・クエリ再構成を自律的に行うアーキテクチャ。
 
+```mermaid
+flowchart TD
+  Q["Question"] --> Decide{"Need Retrieval?"}
+  Decide -->|Yes| Search["Query Knowledge Base"]
+  Search --> Grade{"Docs Sufficient?"}
+  Grade -->|No| Rewrite["Rewrite Query"] --> Search
+  Grade -->|Yes| Answer["Generate Grounded Answer"]
+  Decide -->|No| Answer
+```
+
 **プロンプト例:**
 
 ```text
@@ -280,6 +321,13 @@ HNSWやIVF-PQなどの専用ベクトルインデックス構造により、わ�
 ## 権限対応検索（ACL-Aware Retrieval） (ACL-Aware Retrieval)
 
 検索クエリ実行時にソース文書のアクセス制御リスト（ユーザー・グループ・テナント境界）を厳格に適用し、権限のない機密文書をLLMに一切渡さないセキュリティ設計。
+
+```mermaid
+flowchart LR
+  Req["User Query + User Roles"] --> Filter["Pre-Filter Index by ACL"]
+  Filter --> Search["Vector / Keyword Search"]
+  Search --> LLM["Only Authorized Chunks Reach LLM"]
+```
 
 **プロンプト例:**
 

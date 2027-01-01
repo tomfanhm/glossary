@@ -44,6 +44,14 @@ tags:
 
 在同一個本地資料庫交易中同時寫入業務狀態變更與 `outbox_events` 待發事件表，再由背景中繼程序非同步發布到訊息佇列，徹底消除資料庫與佇列雙寫不一致問題。
 
+```mermaid
+flowchart LR
+  Tx["Single DB Transaction"] --> Data[("Domain Table")]
+  Tx --> Outbox[("Outbox Table")]
+  Relay["Outbox Relay Worker"] -->|"Poll / CDC"| Outbox
+  Relay --> Broker[("Message Broker")]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -76,6 +84,15 @@ tags:
 
 將負責驗證業務不變量的寫入模型（Command）與針對查詢最佳化的反正規化讀取模型（Query）分離，讓讀寫兩端能獨立擴展並採用最適合的資料結構。
 
+```mermaid
+flowchart LR
+  Client["Client"] -->|Commands| Write["Write Model"]
+  Write --> WDB[("Write DB")]
+  WDB -.->|Sync / Events| RDB[("Read View / Projection")]
+  Client -->|Queries| Read["Read Model"]
+  Read --> RDB
+```
+
 **Prompt 範例:**
 
 ```text
@@ -91,6 +108,13 @@ tags:
 ## 事件溯源（Event Sourcing） (Event Sourcing)
 
 將每一次狀態變更以不可變的領域事件依序寫入僅追加事件流，透過重播事件（搭配定期快照）重建當前狀態，並以流版本號進行樂觀併發控制。
+
+```mermaid
+flowchart LR
+  Cmd["Command"] --> Append["Append Immutable Event"]
+  Append --> Log[("Event Store: Created -> Paid -> Shipped")]
+  Log --> Replay["Fold / Project Current State"]
+```
 
 **Prompt 範例:**
 
@@ -108,6 +132,15 @@ tags:
 
 用於承接反覆處理失敗或超過重試上限訊息的專屬佇列，附帶錯誤中繼資料，避免毒藥訊息阻塞正常消費流量，同時方便事後檢視與重新投遞。
 
+```mermaid
+flowchart LR
+  Q[("Main Queue")] --> Worker["Consumer"]
+  Worker -->|Fail| Retry{"Retries Left?"}
+  Retry -->|Yes| Q
+  Retry -->|No| DLQ[("Dead-Letter Queue")]
+  DLQ --> Alert["Inspect & Replay"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -123,6 +156,14 @@ tags:
 ## 六角形架構（埠與轉接器） (Hexagonal Architecture (Ports & Adapters))
 
 將核心商業邏輯與框架、資料庫及外部 API 徹底隔離：在領域層定義與技術無關的埠（Port）介面，於系統邊界實作可抽換的轉接器（Adapter）。
+
+```mermaid
+flowchart LR
+  HTTP["HTTP Adapter"] --> Core["Domain Core (Ports)"]
+  CLI["CLI Adapter"] --> Core
+  Core --> DB["DB Adapter"]
+  Core --> Email["Email Adapter"]
+```
 
 **Prompt 範例:**
 
@@ -156,6 +197,18 @@ tags:
 
 由應用程式先查快取，未命中時回源讀取資料庫並以有限 TTL 回填快取；資料寫入資料庫後則主動刪除對應快取鍵，確保快取故障時仍可降級運作。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Cache
+  participant DB
+  App->>Cache: GET key
+  Cache-->>App: Cache Miss
+  App->>DB: SELECT row
+  DB-->>App: Data
+  App->>Cache: SET key (with TTL)
+```
+
 **Prompt 範例:**
 
 ```text
@@ -171,6 +224,12 @@ tags:
 ## 直寫與回寫快取（Write-Through / Write-Behind） (Write-Through & Write-Behind Caching)
 
 兩種寫入側快取策略：直寫（Write-Through）同步更新快取與資料庫以確保立即一致；回寫（Write-Behind）先將高頻寫入緩衝於快取再非同步批次落盤，大幅提升寫入吞吐量。
+
+```mermaid
+flowchart TD
+  WT["Write-Through: App -> Cache -> Sync DB Write"]
+  WB["Write-Behind: App -> Cache (Fast Ack) -.-> Async Batch DB Write"]
+```
 
 **Prompt 範例:**
 
@@ -220,6 +279,14 @@ tags:
 
 將領域事件發布至單一主題（Topic），讓多個彼此獨立的訂閱者（寄信、分析、搜尋索引、Webhook）各自接收副本並平行處理，徹底解除生產者與下游服務的耦合。
 
+```mermaid
+flowchart LR
+  Pub["Order Created Event"] --> Topic[("Pub/Sub Topic")]
+  Topic --> S1["Email Service"]
+  Topic --> S2["Inventory Service"]
+  Topic --> S3["Analytics Service"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -235,6 +302,13 @@ tags:
 ## 競爭消費者模式（Competing Consumers） (Competing Consumers Pattern)
 
 讓多個無狀態工作者同時從同一條佇列或消費者群組拉取任務，使處理吞吐量能水平擴展，同時確保每則訊息同一時間僅由單一工作者處理。
+
+```mermaid
+flowchart LR
+  Q[("Shared Work Queue")] --> W1["Worker 1 (Msg A)"]
+  Q --> W2["Worker 2 (Msg B)"]
+  Q --> W3["Worker 3 (Msg C)"]
+```
 
 **Prompt 範例:**
 
@@ -284,6 +358,13 @@ tags:
 
 在應用程式碼中以非原子方式依序寫入兩個獨立的狀態系統（例如 PostgreSQL 與 Kafka，或資料庫與 Elasticsearch），一旦兩次寫入之間發生當機或網路中斷，兩邊資料便會永久不一致。
 
+```mermaid
+flowchart LR
+  App["App Service"] -->|"1. Succeeds"| DB[("Database")]
+  App -.->|"2. Crash / Timeout!"| Broker[("Message Broker")]
+  DB ---|"Out of Sync!"| Broker
+```
+
 **Prompt 範例:**
 
 ```text
@@ -332,6 +413,14 @@ tags:
 
 將過大的訊息負載先寫入外部物件儲存，僅透過訊息佇列傳遞輕量參照權杖（領取單），避免觸發訊息代理的大小上限並防止消費者記憶體暴漲。
 
+```mermaid
+flowchart LR
+  Prod["Producer"] -->|"1. Upload Large File"| Blob[("Object Storage")]
+  Prod -->|"2. Send Small Ref ID"| Q[("Message Queue")]
+  Q --> Cons["Consumer"]
+  Cons -->|"3. Fetch by Ref ID"| Blob
+```
+
 **Prompt 範例:**
 
 ```text
@@ -347,6 +436,14 @@ tags:
 ## 管線與過濾器模式（Pipes and Filters） (Pipes and Filters Pattern)
 
 將複雜的多階段資料處理流程拆解為獨立且無狀態的過濾器階段，彼此以非同步管線（佇列或串流）銜接，使每個階段都能獨立擴縮、重排、重試或替換。
+
+```mermaid
+flowchart LR
+  In["Raw Input"] --> F1["Filter 1: Validate"]
+  F1 --> F2["Filter 2: Transform"]
+  F2 --> F3["Filter 3: Enrich"]
+  F3 --> Out["Final Output"]
+```
 
 **Prompt 範例:**
 

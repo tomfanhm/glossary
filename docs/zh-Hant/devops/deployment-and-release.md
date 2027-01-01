@@ -37,6 +37,13 @@ tags:
 
 同時維護兩套完全相同的正式環境（藍環境服務中、綠環境待命），在綠環境驗證新版本無誤後再將負載平衡流量一次性切換，發生問題時可瞬間切回。
 
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Load Balancer / Router"]
+  LB -->|"100% Current"| Blue["Blue (v1)"]
+  LB -.->|"Instant Cutover"| Green["Green (v2 - Tested)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -52,6 +59,16 @@ tags:
 ## 金絲雀發佈 (Canary Release)
 
 先將極小比例的正式流量（如 5% → 25% → 100%）導入新版本並持續監控錯誤率與延遲，確認指標正常後再逐步放量，有效控制故障影響範圍。
+
+```mermaid
+flowchart LR
+  Users["Live Traffic"] --> LB["Traffic Router"]
+  LB -->|"95% Traffic"| Stable["Stable (v1)"]
+  LB -->|"5% Traffic"| Canary["Canary (v2)"]
+  Canary --> Metrics{"Metrics Healthy?"}
+  Metrics -->|Yes| Ramp["Ramp to 100%"]
+  Metrics -->|No| Rollback["Rollback to v1"]
+```
 
 **Prompt 範例:**
 
@@ -69,6 +86,13 @@ tags:
 
 透過受控的 `maxSurge` 與 `maxUnavailable` 配額分批以新版本實例取代舊實例，在維持服務總容量的同時平滑完成全體節點升級。
 
+```mermaid
+flowchart LR
+  S1["Batch 1: Replace Pod 1 -> v2"] --> S2["Health Check Pass"]
+  S2 --> S3["Batch 2: Replace Pod 2 -> v2"]
+  S3 --> S4["Batch 3: Replace Pod 3 -> v2"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -84,6 +108,13 @@ tags:
 ## 功能開關 (Feature Flags)
 
 將「程式碼部署」與「功能上線」解耦的執行期動態開關機制，無需重新部署即可即時啟用緊急停用鍵、按比例放量或針對特定使用者群組灰度測試。
+
+```mermaid
+flowchart LR
+  Deploy["Deploy Code to Prod"] --> Eval{"Flag Enabled for User?"}
+  Eval -->|Yes| New["New Feature Path"]
+  Eval -->|No| Old["Existing Path"]
+```
 
 **Prompt 範例:**
 
@@ -116,6 +147,14 @@ tags:
 ## 基礎設施漂移偵測 (Infrastructure Drift Detection)
 
 定期自動比對 IaC 宣告狀態與雲端實際資源的差異，及早揭露未經授權的手動主控台修改，避免隱性組態不一致導致部署失敗或事故。
+
+```mermaid
+flowchart LR
+  Code["IaC Desired State (Git)"] --> Diff{"Compare State"}
+  Live["Live Cloud Resources"] --> Diff
+  Diff -->|Match| Ok["In Sync"]
+  Diff -->|Mismatch| Alert["Flag Drift & Reconcile"]
+```
 
 **Prompt 範例:**
 
@@ -165,6 +204,14 @@ tags:
 
 當即時健康指標（如 5xx 錯誤率、p99 延遲或容器崩潰重啟）突破預設門檻時，系統無需人工介入即自動中止發佈並將流量切回上一個穩定版本。
 
+```mermaid
+flowchart LR
+  Release["Deploy v2"] --> Monitor["Watch Error Rate & Latency"]
+  Monitor --> Check{"SLO Breached?"}
+  Check -->|No| Keep["Keep v2"]
+  Check -->|Yes| Revert["Auto-Revert to v1"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -180,6 +227,14 @@ tags:
 ## 零停機部署 (Zero-Downtime Deployment)
 
 串聯就緒探針、連線優雅排空、向後相容資料庫遷移與滾動或藍綠切換的端到端發佈設計，確保系統升級全程不中斷且不丟失任何使用者請求。
+
+```mermaid
+flowchart LR
+  Start["Start New Instance"] --> Ready["Readiness Probe Passes"]
+  Ready --> Route["Shift Traffic to New"]
+  Route --> Drain["Drain Old Connections"]
+  Drain --> Stop["Terminate Old Instance"]
+```
 
 **Prompt 範例:**
 

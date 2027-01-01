@@ -89,6 +89,12 @@ Add a partial unique index `CREATE UNIQUE INDEX uniq_active_user_email ON users 
 
 A performance anti-pattern where fetching N parent records triggers N additional per-row queries for related child records instead of a single JOIN or batched `WHERE id IN (...)` query.
 
+```mermaid
+flowchart TD
+  Bad["N+1 Pattern: 1 Query for 50 Posts + 50 Queries for Authors = 51 Queries"]
+  Good["Batched Pattern: 1 Query for 50 Posts + 1 WHERE id IN (...) = 2 Queries"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -104,6 +110,19 @@ Audit `getOrderSummaries()` for N+1 queries and refactor the ORM calls to eager-
 ## Optimistic Locking
 
 Concurrency control without holding database locks during reads by checking a `version` column in the `UPDATE ... WHERE id = $1 AND version = $2` clause and retrying or rejecting on zero affected rows.
+
+```mermaid
+sequenceDiagram
+  participant A as User A
+  participant B as User B
+  participant DB
+  A->>DB: Read Row (version = 1)
+  B->>DB: Read Row (version = 1)
+  A->>DB: UPDATE SET val=X, version=2 WHERE version=1
+  DB-->>A: 1 Row Updated (Success)
+  B->>DB: UPDATE SET val=Y, version=2 WHERE version=1
+  DB-->>B: 0 Rows Updated (Conflict -> Retry)
+```
 
 **Prompt Example:**
 
@@ -152,6 +171,13 @@ Run the seat-reservation transaction at `SERIALIZABLE` isolation to prevent doub
 ## Expand-and-Contract Migration
 
 A zero-downtime schema migration strategy that splits breaking changes into safe phases—add the new column/table, dual-write and backfill, switch reads, then drop the legacy column in a later deploy.
+
+```mermaid
+flowchart LR
+  S1["1. Expand: Add new column"] --> S2["2. Dual-Write: Write old & new"]
+  S2 --> S3["3. Backfill & Switch Reads"]
+  S3 --> S4["4. Contract: Drop old column"]
+```
 
 **Prompt Example:**
 
@@ -232,6 +258,14 @@ Create a materialized view `daily_revenue_summary` with a unique index on `(tena
 ## Connection Pooling
 
 Reuse a bounded set of pre-established database connections across application workers (in-process or via a proxy like PgBouncer in transaction mode) to avoid connection exhaustion and TLS/handshake overhead.
+
+```mermaid
+flowchart LR
+  R1["Request 1"] --> Pool["Connection Pool (Fixed Size)"]
+  R2["Request 2"] --> Pool
+  R3["Request 3"] --> Pool
+  Pool -->|"Reuse Warm Conns"| DB[("Database")]
+```
 
 **Prompt Example:**
 

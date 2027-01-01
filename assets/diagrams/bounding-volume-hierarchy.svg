@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Bounding Volume Hierarchy">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Bounding Volume Hierarchy (BVH) — Nested AABB Pruning</text>
+    <!-- Root AABB -->
+    <rect x="36" y="56" width="268" height="196" rx="6" fill="#f8fafc" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="46" y="72" font-size="10" font-weight="700" fill="#0f172a">Root AABB</text>
+    <!-- Left AABB -->
+    <rect x="52" y="84" width="110" height="150" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="62" y="102" font-size="10" font-weight="700" fill="#1d4ed8">Node A</text>
+    <circle cx="88" cy="144" r="16" fill="#2563eb" opacity="0.8"/>
+    <rect x="104" y="176" width="38" height="36" rx="4" fill="#1d4ed8" opacity="0.8"/>
+    <!-- Right AABB -->
+    <rect x="178" y="84" width="112" height="150" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="188" y="102" font-size="10" font-weight="700" fill="#15803d">Node B</text>
+    <polygon points="234,122 260,164 208,164" fill="#16a34a" opacity="0.8"/>
+    <circle cx="236" cy="200" r="16" fill="#15803d" opacity="0.8"/>
+    <!-- Ray missing Node B -->
+    <line x1="20" y1="226" x2="146" y2="112" stroke="#dc2626" stroke-width="2.5"/>
+    <polygon points="142,108 154,104 148,118" fill="#dc2626"/>
+    <text x="336" y="96" font-size="12" font-weight="700" fill="#0f172a">Ray Query Traversal:</text>
+    <text x="336" y="122" font-size="11" fill="#1d4ed8">1. Hits Root AABB → test children</text>
+    <text x="336" y="146" font-size="11" fill="#dc2626">2. Hits Node A → test leaf shapes</text>
+    <text x="336" y="170" font-size="11" fill="#15803d">3. Misses Node B → PRUNE entire subtree!</text>
+    <text x="336" y="210" font-size="11" fill="#475569">Avoids testing individual triangles/shapes</text>
+    <text x="336" y="226" font-size="11" fill="#475569">inside missed bounding volumes.</text>
+  
+  </g>
+</svg>

@@ -41,6 +41,15 @@ tags:
 
 同時結合稠密向量語意檢索（捕捉概念意義）與稀疏詞法檢索如 BM25（精準命中型號、錯誤碼與專有名詞），顯著提升檢索召回率。
 
+```mermaid
+flowchart LR
+  Q["User Query"] --> BM25["Keyword Search (BM25)"]
+  Q --> Vec["Vector Search (Embeddings)"]
+  BM25 --> RRF["Reciprocal Rank Fusion"]
+  Vec --> RRF
+  RRF --> Top["Top Ranked Chunks"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -72,6 +81,13 @@ tags:
 ## 交叉編碼器重排序 (Cross-Encoder Reranking)
 
 在二階段檢索中將查詢與每個候選片段共同輸入交叉注意力模型評分，以些微延遲換取前幾名結果精準度的大幅躍升。
+
+```mermaid
+flowchart LR
+  Q["Query"] --> Ret["Fast Bi-Encoder (Top 50)"]
+  Ret --> Rerank["Cross-Encoder Reranker"]
+  Rerank --> Top["Precise Top 5 for LLM"]
+```
 
 **Prompt 範例:**
 
@@ -105,6 +121,13 @@ tags:
 
 建立索引時以精細的子片段進行高精準度向量比對，檢索命中後則回傳其所屬的較大父段落或完整章節給 LLM，兼顧精準匹配與完整脈絡。
 
+```mermaid
+flowchart LR
+  Q["Query"] --> Small["Match Small Child Chunk"]
+  Small --> Lookup["Fetch Parent Section"]
+  Lookup --> LLM["LLM Gets Full Surrounding Context"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -136,6 +159,14 @@ tags:
 ## 假設性文件嵌入（HyDE） (Hypothetical Document Embeddings (HyDE))
 
 先由 LLM 針對使用者問題草擬一段合理的假設答案，再將該草稿轉為向量去檢索知識庫，藉此彌合簡短問句與長篇文件之間的語彙落差。
+
+```mermaid
+flowchart LR
+  Q["User Question"] --> LLM["Generate Hypothetical Answer"]
+  LLM --> Emb["Embed Hypothetical Answer"]
+  Emb --> VDB[("Vector Search")]
+  VDB --> Docs["Retrieve Real Matching Docs"]
+```
 
 **Prompt 範例:**
 
@@ -233,6 +264,16 @@ tags:
 
 以動態檢索迴圈取代單次固定檢索管線，讓 LLM 自主判斷是否需要檢索、挑選知識來源、檢視檢索結果並在證據不足時改寫查詢重試。
 
+```mermaid
+flowchart TD
+  Q["Question"] --> Decide{"Need Retrieval?"}
+  Decide -->|Yes| Search["Query Knowledge Base"]
+  Search --> Grade{"Docs Sufficient?"}
+  Grade -->|No| Rewrite["Rewrite Query"] --> Search
+  Grade -->|Yes| Answer["Generate Grounded Answer"]
+  Decide -->|No| Answer
+```
+
 **Prompt 範例:**
 
 ```text
@@ -280,6 +321,13 @@ tags:
 ## 權限感知檢索（ACL-Aware Retrieval） (ACL-Aware Retrieval)
 
 在檢索查詢階段即嚴格套用來源系統的文件存取控制清單（使用者群組、角色與租戶邊界），確保 LLM 絕對不會讀到或洩漏請求者無權存取的機密文件。
+
+```mermaid
+flowchart LR
+  Req["User Query + User Roles"] --> Filter["Pre-Filter Index by ACL"]
+  Filter --> Search["Vector / Keyword Search"]
+  Search --> LLM["Only Authorized Chunks Reach LLM"]
+```
 
 **Prompt 範例:**
 

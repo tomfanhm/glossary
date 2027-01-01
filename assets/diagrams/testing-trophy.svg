@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Testing Trophy">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Testing Trophy — Prioritize Integration Tests for Confidence per Effort</text>
+    <!-- E2E top -->
+    <polygon points="154,60 226,60 212,96 168,96" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="190" y="83" font-size="11" font-weight="700" fill="#991b1b" text-anchor="middle">E2E</text>
+    <!-- Integration (widest) -->
+    <polygon points="94,102 286,102 256,166 124,166" fill="#dbeafe" stroke="#2563eb" stroke-width="2.2"/>
+    <text x="190" y="138" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">Integration</text>
+    <!-- Unit (stem) -->
+    <rect x="148" y="172" width="84" height="38" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="190" y="196" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">Unit</text>
+    <!-- Static (base) -->
+    <rect x="108" y="216" width="164" height="34" rx="6" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+    <text x="190" y="238" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">Static (Types &amp; Lint)</text>
+    <!-- Right explanations -->
+    <text x="322" y="82" font-size="11" font-weight="700" fill="#991b1b">Few critical user journeys (slowest, highest fidelity)</text>
+    <text x="322" y="132" font-size="12" font-weight="700" fill="#1e3a8a">Bulk of tests: real components/DB working together</text>
+    <text x="322" y="148" font-size="11" fill="#475569">Best ROI: catches wiring bugs without E2E flakiness</text>
+    <text x="322" y="195" font-size="11" font-weight="700" fill="#166534">Pure algorithms, parsers, and tricky edge cases</text>
+    <text x="322" y="237" font-size="11" font-weight="700" fill="#334155">Type checker &amp; linter catch typos instantly</text>
+  
+  </g>
+</svg>

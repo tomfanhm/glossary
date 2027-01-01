@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="F-Pattern and Z-Pattern Scanning">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Eye-Tracking Scanning Patterns</text>
+    <!-- F-Pattern -->
+    <rect x="28" y="52" width="276" height="204" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="44" y="74" font-size="12" font-weight="700" fill="#0f172a">F-Pattern (Text-Heavy Pages)</text>
+    <rect x="44" y="88" width="236" height="12" rx="4" fill="#e2e8f0"/>
+    <rect x="44" y="110" width="210" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="44" y="132" width="180" height="12" rx="4" fill="#e2e8f0"/>
+    <rect x="44" y="154" width="190" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="44" y="176" width="120" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="44" y="198" width="140" height="8" rx="4" fill="#f1f5f9"/>
+    <rect x="44" y="220" width="90" height="8" rx="4" fill="#f1f5f9"/>
+    <path d="M 48 94 L 270 94 M 48 94 L 48 232 M 48 138 L 210 138" stroke="#dc2626" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <circle cx="48" cy="94" r="6" fill="#dc2626"/>
+    <!-- Z-Pattern -->
+    <rect x="336" y="52" width="276" height="204" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="352" y="74" font-size="12" font-weight="700" fill="#0f172a">Z-Pattern (Landing Pages)</text>
+    <rect x="356" y="90" width="52" height="18" rx="4" fill="#dbeafe"/>
+    <text x="382" y="103" font-size="9" font-weight="700" fill="#1d4ed8" text-anchor="middle">LOGO</text>
+    <rect x="528" y="90" width="64" height="18" rx="4" fill="#e2e8f0"/>
+    <text x="560" y="103" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">NAV</text>
+    <rect x="356" y="216" width="84" height="22" rx="4" fill="#f1f5f9"/>
+    <text x="398" y="231" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">Value Prop</text>
+    <rect x="518" y="214" width="74" height="26" rx="6" fill="#2563eb"/>
+    <text x="555" y="231" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">CTA</text>
+    <path d="M 382 108 L 560 108 L 390 218 L 550 227" fill="none" stroke="#2563eb" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+    <circle cx="382" cy="108" r="5" fill="#2563eb"/>
+    <circle cx="555" cy="227" r="5" fill="#16a34a"/>
+  
+  </g>
+</svg>

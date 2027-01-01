@@ -43,6 +43,8 @@ tags:
 
 キャラクターが足場の端から離れた直後でも、わずかな猶予時間内であれば通常ジャンプを受け付けることで操作の納得感と快適さを高める技法。
 
+![Coyote Time](../../../assets/diagrams/coyote-time.svg)
+
 **プロンプト例:**
 
 ```text
@@ -58,6 +60,8 @@ tags:
 ## 先行入力 (Input Buffering)
 
 着地直前や硬直終了間際など少し早く押されたボタン入力を一定時間保持し、行動可能になった瞬間に自動発動させる仕組み。
+
+![Input Buffering](../../../assets/diagrams/input-buffering.svg)
 
 **プロンプト例:**
 
@@ -91,6 +95,13 @@ tags:
 
 弾丸やパーティクルなど頻繁に生成・破棄されるオブジェクトを事前に確保して再利用し、メモリ確保やGCスパイクによるフレーム落ちを防ぐ手法。
 
+```mermaid
+flowchart LR
+  Pool["Pre-Allocated Pool"] -->|"Acquire (No GC)"| Active["Active Bullet"]
+  Active -->|"On Hit / Expire"| Reset["Reset State"]
+  Reset -->|"Return"| Pool
+```
+
 **プロンプト例:**
 
 ```text
@@ -106,6 +117,17 @@ tags:
 ## ステートマシン (State Machine)
 
 キャラクターの振る舞いを排他的な状態（待機・走行・ジャンプ・落下など）と明確な遷移ルールに整理し、複雑な真偽値フラグの絡み合いを防ぐ設計パターン。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Run: Move Input
+  Run --> Idle: Stop
+  Idle --> Jump: Jump Input
+  Run --> Jump: Jump Input
+  Jump --> Fall: VelocityY < 0
+  Fall --> Idle: Landed
+```
 
 **プロンプト例:**
 
@@ -203,6 +225,8 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 
 攻撃判定（ヒットボックス）・被弾判定（ハートボックス）・地形移動用コライダーを分離し、アニメーションフレーム単位で制御することで公平で明快な戦闘判定を実現する設計。
 
+![Hitbox & Hurtbox Separation](../../../assets/diagrams/hurtbox-and-hitbox.svg)
+
 **プロンプト例:**
 
 ```text
@@ -218,6 +242,13 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 ## アニメーションキャンセル (Animation Canceling)
 
 攻撃の有効フレーム終了後の硬直（リカバリー）中に、回避・パリィ・コンボ入力でモーションを中断して次の行動へ移行できる応答性向上テクニック。
+
+```mermaid
+flowchart LR
+  Startup["Startup Frames"] --> Active["Active Hit Frames"]
+  Active --> Recovery["Recovery Frames"]
+  Recovery -->|"Dash / Guard Input"| Cancel["Cancel Into Next Action Early"]
+```
 
 **プロンプト例:**
 
@@ -235,6 +266,14 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 
 深いクラス継承の代わりに、軽量なエンティティID・純粋なデータコンポーネント・一括処理システムへ分離し、柔軟な構成とキャッシュ効率を両立するアーキテクチャ。
 
+```mermaid
+flowchart LR
+  E["Entity (ID #42)"] --> C1["Position Component"]
+  E --> C2["Velocity Component"]
+  Sys["Movement System"] -->|"Iterates Tightly Packed Arrays"| C1
+  Sys --> C2
+```
+
 **プロンプト例:**
 
 ```text
@@ -250,6 +289,14 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 ## ビヘイビアツリー (Behavior Tree)
 
 セレクター・シーケンス・デコレーターなどの制御ノードと、成功・失敗・実行中を返す葉ノードを階層的に組み合わせ、複雑なNPCのAIをモジュール化する設計手法。
+
+```mermaid
+flowchart TD
+  Root["Selector (?)"] --> Seq["Sequence (->): Attack"]
+  Root --> Patrol["Action: Patrol"]
+  Seq --> Check["Condition: Enemy In Range?"]
+  Seq --> Fire["Action: Shoot"]
+```
 
 **プロンプト例:**
 
@@ -314,6 +361,8 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 ## カメラデッドゾーンとルックアヘッド (Camera Deadzone & Lookahead)
 
 中央のデッドゾーン内の微小移動ではカメラを動かさず酔いを抑えつつ、進行方向へ視界を先読みオフセットして前方の障害物や敵を視認しやすくするカメラ設計。
+
+![Camera Deadzone & Lookahead](../../../assets/diagrams/camera-deadzone-and-lookahead.svg)
 
 **プロンプト例:**
 

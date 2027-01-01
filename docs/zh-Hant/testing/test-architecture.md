@@ -46,6 +46,8 @@ tags:
 
 將整合測試置於最大比例、搭配靜態分析、精準單元測試與少量端對端測試的測試組合策略，以最低維護成本換取最高信心。
 
+![Testing Trophy](../../../assets/diagrams/testing-trophy.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -62,6 +64,12 @@ tags:
 
 將測試明確劃分為準備前置狀態、執行單一受測行為與驗證結果三個階段的結構規範，讓失敗原因一目了然。
 
+```mermaid
+flowchart LR
+  A["1. Arrange: Set up inputs & state"] --> B["2. Act: Execute unit under test"]
+  B --> C["3. Assert: Verify expected outcome"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -77,6 +85,12 @@ tags:
 ## Given-When-Then 行為規格 (Given-When-Then)
 
 以領域通用語言描述前置條件（Given）、觸發事件（When）與可觀察業務結果（Then）的行為驅動規格格式，避免測試綁死實作細節。
+
+```mermaid
+flowchart LR
+  G["Given: Initial precondition"] --> W["When: User / system event"]
+  W --> T["Then: Observable behavior"]
+```
 
 **Prompt 範例:**
 
@@ -238,6 +252,14 @@ tags:
 
 完全自給自足、不依賴外部網路、共享測試環境、真實系統時間或本機環境狀態的測試，確保在本機與 CI 都能得到一致結果。
 
+```mermaid
+flowchart LR
+  Test["Hermetic Test"] --> LocalDB["Ephemeral Local DB"]
+  Test --> FakeClock["Fake Clock"]
+  Test --> LocalMock["Local HTTP Stub"]
+  Net["External Internet"] -.->|"Blocked / Isolated"| Test
+```
+
 **Prompt 範例:**
 
 ```text
@@ -286,6 +308,13 @@ tags:
 
 雙迴圈測試開發流程：先從使用者可見行為撰寫失敗的高階驗收測試，再向內以底層單元測試逐步驅動實作，直到外層驗收測試轉綠。
 
+```mermaid
+flowchart TD
+  E2E["1. Failing Acceptance Test (API / UI)"] --> Int["2. Failing Integration Test"]
+  Int --> Unit["3. Unit Tests Drive Implementation"]
+  Unit --> Green["4. Outer Acceptance Test Turns Green"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -302,6 +331,11 @@ tags:
 
 將難以測試的邊界元件（如 UI 框架、非同步排程或系統掛鉤）內所有條件分支與領域邏輯抽離至純粹的可測試協作者，只保留幾乎不含邏輯的薄包裝層。
 
+```mermaid
+flowchart LR
+  Hard["Humble Shell (UI / IO / Clock - Thin, No Logic)"] --> Pure["Pure Logic Core (100% Unit Testable)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -317,6 +351,13 @@ tags:
 ## 皮下測試 (Subcutaneous Test)
 
 直接在 UI 層正下方（透過 Presenter、Controller 或應用服務介面）執行的功能測試，既能驗證端對端業務流程，又能避開瀏覽器與畫面渲染的緩慢與脆弱性。
+
+```mermaid
+flowchart LR
+  UI["UI Presentation Layer (Bypassed)"] -.-> Service["Application Service Boundary"]
+  Test["Subcutaneous Test"] -->|"Calls Directly"| Service
+  Service --> Domain["Domain & Real DB"]
+```
 
 **Prompt 範例:**
 

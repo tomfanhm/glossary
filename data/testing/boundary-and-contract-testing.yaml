@@ -20,6 +20,10 @@ terms:
       - contract-first-api
       - problem-details
       - breaking-schema-evolution
+    diagram: |
+      flowchart LR
+        Spec["Shared OpenAPI / JSON Schema"] --> Prod["Provider Tests Verify Responses"]
+        Spec --> Cons["Consumer Tests Verify Requests"]
     translations:
       en:
         name: OpenAPI / Schema Contract Validation
@@ -46,6 +50,12 @@ terms:
       - state-machine-testing
       - deterministic-llm-offloading
       - explicit-euler-energy-blowup
+    diagram: |
+      flowchart LR
+        Gen["Generator: 100s of Random Inputs"] --> Run["Execute Function"]
+        Run --> Inv{"Invariant Holds?"}
+        Inv -->|Yes| Next["Next Input"]
+        Inv -->|No| Shrink["Shrink to Minimal Failing Case"]
     translations:
       en:
         name: Property-Based Testing (PBT)
@@ -69,6 +79,10 @@ terms:
     related:
       - property-based-testing
       - deterministic-prng-seed
+    diagram: |
+      flowchart LR
+        Fail["Failing Input: [941, -12, 0, 88, 7]"] --> S1["Try Smaller: [-12, 0]"]
+        S1 --> S2["Minimal Repro: [-1, 0]"]
     translations:
       en:
         name: Counterexample Shrinking
@@ -115,6 +129,12 @@ terms:
       - verification
     related:
       - boundary-value-analysis
+    diagram: |
+      flowchart LR
+        Src["Source Code"] --> Mut["Inject Small Fault (e.g. > to >=)"]
+        Mut --> Suite["Run Test Suite"]
+        Suite -->|Test Fails| Killed["Mutant Killed (Good!)"]
+        Suite -->|All Pass| Survived["Mutant Survived (Weak Test!)"]
     translations:
       en:
         name: Mutation Testing
@@ -139,6 +159,9 @@ terms:
       - equivalence-partitioning
       - table-driven-testing
       - mutation-testing
+    diagram: |
+      flowchart LR
+        Below["Min - 1 (Invalid)"] --- Min["Min (Valid)"] --- Mid["Normal"] --- Max["Max (Valid)"] --- Above["Max + 1 (Invalid)"]
     translations:
       en:
         name: Boundary Value Analysis (BVA)
@@ -214,6 +237,10 @@ terms:
       - trajectory-evaluation
       - state-machine
       - hierarchical-state-machine
+    diagram: |
+      flowchart LR
+        Model["Simplified Reference Model"] -->|"Apply Random Command"| Compare{"Model State == System State?"}
+        SUT["Real System Under Test"] -->|"Apply Same Command"| Compare
     translations:
       en:
         name: Model-Based / State Machine Testing
@@ -239,6 +266,12 @@ terms:
       - property-based-testing
       - characterization-test
       - pairwise-evaluation
+    diagram: |
+      flowchart LR
+        Input["Same Test Input"] --> Old["Reference / Legacy Impl"]
+        Input --> New["New / Optimized Impl"]
+        Old --> Diff{"Outputs Identical?"}
+        New --> Diff
     translations:
       en:
         name: Differential Testing
@@ -262,6 +295,12 @@ terms:
     related:
       - property-based-testing
       - boundary-value-analysis
+    diagram: |
+      flowchart LR
+        X["Original Data (x)"] --> Enc["Encode / Serialize"]
+        Enc --> Wire["Serialized Form"]
+        Wire --> Dec["Decode / Deserialize"]
+        Dec --> Check{"Result == x?"}
     translations:
       en:
         name: Round-Trip Property
@@ -340,6 +379,12 @@ terms:
       - component-state-matrix
       - edge-case-ui-stress-testing
       - loading-flicker
+    diagram: |
+      flowchart LR
+        Base["Baseline Screenshot"] --> Diff{"Pixel / Structural Diff"}
+        Curr["Current PR Screenshot"] --> Diff
+        Diff -->|Changed| Review["Flag Visual Diff for Approval"]
+        Diff -->|Identical| Pass["Pass"]
     translations:
       en:
         name: Visual Regression Testing

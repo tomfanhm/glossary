@@ -46,6 +46,15 @@ tags:
 
 テスト時に本番依存を置き換える代役の総称。ダミー・スタブ・スパイ・モック・フェイクを明確に使い分けることで脆いテストを防ぐ。
 
+```mermaid
+flowchart TD
+  TD["Test Double"] --> Dummy["Dummy (Unused arg)"]
+  TD --> Stub["Stub (Canned answer)"]
+  TD --> Spy["Spy (Records calls)"]
+  TD --> Mock["Mock (Asserts calls)"]
+  TD --> Fake["Fake (Working lightweight impl)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -126,6 +135,13 @@ tags:
 
 テスト対象の実装コードを書き換えずに振る舞いを差し替えられる構造上の境界（コンストラクタ注入・ポートインターフェース・関数引数など）。
 
+```mermaid
+flowchart LR
+  Prod["Production Caller"] --> Seam["Injected Interface / Port"]
+  Seam -->|Prod| Real["Real Payment Gateway"]
+  Seam -->|Test| Fake["In-Memory Fake Gateway"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -174,6 +190,12 @@ tags:
 
 `fetch` やHTTPクライアント関数を直接モックするのではなく、MSWやWireMockで通信境界を横取りし、シリアライズ・ヘッダー・リトライ処理まで実コードのまま検証する手法。
 
+```mermaid
+flowchart LR
+  App["App Code (Real fetch)"] --> Interceptor["Network Layer Interceptor"]
+  Interceptor -->|"Stubbed JSON / 500"| App
+```
+
 **プロンプト例:**
 
 ```text
@@ -190,6 +212,13 @@ tags:
 
 外部APIとの実HTTP通信を機密情報マスク付きでカセットファイルに録画し、CIではオフライン再生することでリアルなペイロードと高速・決定論的実行を両立する手法。
 
+```mermaid
+flowchart LR
+  Test["Test Run"] --> Mode{"Cassette Exists?"}
+  Mode -->|No: Record| Live["Call Real API & Save Fixture"]
+  Mode -->|Yes: Replay| Disk["Replay Saved HTTP Response Offline"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -205,6 +234,12 @@ GitHub GraphQL連携テストにレコード＆リプレイ（VCR）を導入し
 ## トランザクションロールバック分離 (Transactional Test Rollback)
 
 各DBテストをトランザクション（またはセーブポイント）で包み、終了時に無条件ロールバックすることで、実RDBMS上でミリ秒単位の高速な状態初期化と分離を実現する手法。
+
+```mermaid
+flowchart LR
+  Start["BEGIN TRANSACTION"] --> Run["Run Test Writes & Assertions"]
+  Run --> Rollback["ROLLBACK (Instant Clean DB)"]
+```
 
 **プロンプト例:**
 
@@ -285,6 +320,14 @@ CLIスキャフォルダーのテストを各ケース専用の `fs.mkdtemp` サ
 ## 非同期ポーリングアサーション (Async Polling Assertion (Awaitility))
 
 結果整合性や非同期イベントのテストで固定の `sleep()` を廃止し、上限付きポーリングで条件成立と同時に通過させ、タイムアウト時は最新状態を診断出力する検証手法。
+
+```mermaid
+flowchart LR
+  Check["Run Assertion"] --> Pass{"Passed?"}
+  Pass -->|Yes| Done["Test Passes Immediately"]
+  Pass -->|No & Before Timeout| Wait["Short Backoff"] --> Check
+  Pass -->|Timeout Reached| Fail["Fail with Last Error"]
+```
 
 **プロンプト例:**
 

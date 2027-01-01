@@ -42,6 +42,13 @@ tags:
 
 The client-side process of attaching event listeners and reconciling framework state onto server-rendered HTML without re-creating the DOM nodes or causing markup mismatches.
 
+```mermaid
+flowchart LR
+  SSR["1. Server Sends Static HTML"] --> Paint["2. Fast First Paint (Non-Interactive)"]
+  Paint --> JS["3. Download & Execute JS"]
+  JS --> Hydrate["4. Attach Listeners -> Interactive"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -58,6 +65,16 @@ Fix the hydration mismatch in `<Timestamp>` by rendering a deterministic ISO dat
 
 Flush the HTML document shell to the browser immediately over a chunked HTTP response and stream slow data-dependent sections out-of-order as their server promises resolve.
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /page
+  Server-->>Browser: Shell HTML + Fallback Skeletons (Immediate)
+  Server-->>Browser: Streamed Chunk: Product Details
+  Server-->>Browser: Streamed Chunk: Reviews
+```
+
 **Prompt Example:**
 
 ```text
@@ -73,6 +90,14 @@ Convert the product detail route to Streaming SSR: send the header, gallery, and
 ## Islands Architecture
 
 Render the majority of a page as zero-JavaScript static HTML while hydrating only discrete interactive widgets ('islands') on load, idle, or viewport visibility.
+
+```mermaid
+flowchart TD
+  Page["Static HTML Page (Zero JS)"] --> Header["Static Header"]
+  Page --> Article["Static Article Body"]
+  Page --> I1["Interactive Island: Search Bar (Hydrated)"]
+  Page --> I2["Interactive Island: Cart Button (Hydrated)"]
+```
 
 **Prompt Example:**
 
@@ -121,6 +146,14 @@ Render the table row action popover via a Portal into a dedicated `#overlay-root
 ## Error Boundary
 
 A containment wrapper that catches runtime rendering errors in its child component tree, logs telemetry, and renders a localized fallback UI with a retry action instead of crashing the whole app.
+
+```mermaid
+flowchart TD
+  App["App Root"] --> Nav["Sidebar (Stays Working)"]
+  App --> EB["Error Boundary"]
+  EB --> Widget["Broken Widget Throws"]
+  EB -.->|Catches Error| Fallback["Render Safe Fallback UI"]
+```
 
 **Prompt Example:**
 
@@ -314,6 +347,15 @@ Apply progressive hydration to the product page so the header and add-to-cart co
 
 Minimize the steps from HTML/CSS/JS bytes to first painted pixels by inlining above-the-fold critical CSS, qualifying non-critical stylesheets with `media` attributes, deferring parser-blocking scripts, and using `blocking="render"` only when strictly required.
 
+```mermaid
+flowchart LR
+  HTML["HTML -> DOM"] --> RT["Render Tree"]
+  CSS["CSS -> CSSOM"] --> RT
+  RT --> Layout["Layout (Geometry)"]
+  Layout --> Paint["Paint (Pixels)"]
+  Paint --> Comp["Composite (GPU)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -329,6 +371,14 @@ Optimize the document `<head>` for the Critical Rendering Path: inline critical 
 ## Service Worker Caching Strategies
 
 Match each request type to an explicit Cache Storage policy inside a Service Worker—Cache-First for content-hashed static bundles, Network-First with timeout fallback for HTML/APIs, and Stale-While-Revalidate for frequently updated media.
+
+```mermaid
+flowchart LR
+  Req["Fetch Request"] --> SW["Service Worker"]
+  SW -->|"Cache-First"| Cache[("Cache Storage")]
+  SW -->|"Network-First"| Net["Network API"]
+  Net -.->|"Offline Fallback"| Cache
+```
 
 **Prompt Example:**
 

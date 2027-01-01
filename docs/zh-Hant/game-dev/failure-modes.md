@@ -42,6 +42,13 @@ tags:
 
 在固定時間步長迴圈中，單次物理步進耗時超過步長本身，導致時間累加器無限膨脹並於每幀觸發越來越多子步進，最終使遊戲完全卡死的正回饋惡性循環。
 
+```mermaid
+flowchart LR
+  Slow["Slow Frame (High dt)"] --> Many["Many Catch-Up Physics Steps"]
+  Many --> Slower["Next Frame Even Slower"]
+  Slower --> Many
+```
+
 **Prompt 範例:**
 
 ```text

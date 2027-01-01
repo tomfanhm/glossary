@@ -54,6 +54,14 @@ Apply the Principle of Least Privilege to our worker service: replace `s3:*` and
 
 Layer independent security controls across network, application, database, and runtime boundaries so no single bug or misconfiguration results in full system compromise.
 
+```mermaid
+flowchart LR
+  Req["Request"] --> L1["1. Edge WAF & Rate Limit"]
+  L1 --> L2["2. Auth & RBAC"]
+  L2 --> L3["3. Input Validation"]
+  L3 --> L4["4. Parameterized DB & RLS"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -118,6 +126,13 @@ Audit all payload parsers and job queues for unsafe deserialization: replace Pyt
 
 Combine Static Application Security Testing (Semgrep/CodeQL on source code) with Dynamic Application Security Testing (OWASP ZAP/Nuclei against staging endpoints) in CI to catch both code-level flaws and runtime misconfigurations.
 
+```mermaid
+flowchart LR
+  Code["Source Code"] --> SAST["SAST (Static Code Analysis)"]
+  SAST --> Build["Build & Deploy Staging"]
+  Build --> DAST["DAST (Dynamic Running App Probing)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -133,6 +148,12 @@ Add a security CI workflow that runs Semgrep (with OWASP Top 10 and custom taint
 ## Tamper-Evident Audit Logging
 
 Record security-critical events (logins, permission changes, secret access, exports) in an append-only, hash-chained or WORM-locked store (`S3 Object Lock`) so even a compromised admin cannot silently alter history.
+
+```mermaid
+flowchart LR
+  E1["Entry 1 (Hash H1)"] --> E2["Entry 2 (Prev: H1 -> Hash H2)"]
+  E2 --> E3["Entry 3 (Prev: H2 -> Hash H3)"]
+```
 
 **Prompt Example:**
 
@@ -165,6 +186,12 @@ Configure default-deny egress rules for the production API subnet and Kubernetes
 ## Sandboxed Untrusted Code Execution
 
 Run user-supplied plugins, formulas, webhooks, or AI-generated code strictly inside hardware/VM-level isolation (Firecracker microVMs, gVisor, WebAssembly WASI, or isolated V8 isolates) with tight CPU, memory, timeout, and no-network limits—never Node.js `vm` or `eval`.
+
+```mermaid
+flowchart LR
+  Untrusted["Untrusted User Code"] --> Sandbox["Isolated MicroVM / Container (No Net, Low Mem, Timeout)"]
+  Sandbox -->|"Validated Stdout Only"| Host["Host App"]
+```
 
 **Prompt Example:**
 

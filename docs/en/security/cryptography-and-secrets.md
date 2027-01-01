@@ -72,6 +72,14 @@ Implement `encryptRecord` and `decryptRecord` using AES-256-GCM (AEAD) with a ra
 
 Encrypt data locally with a unique per-record or per-tenant Data Encryption Key (DEK), then wrap only the DEK using a cloud KMS Key Encryption Key (KEK), enabling fast local crypto and clean key rotation.
 
+```mermaid
+flowchart LR
+  Plain["Plaintext Data"] -->|"Encrypt with DEK"| Cipher["Ciphertext"]
+  DEK["Data Encryption Key"] -->|"Encrypt via KMS KEK"| EncDEK["Encrypted DEK"]
+  Cipher --> Store[("Store Together")]
+  EncDEK --> Store
+```
+
 **Prompt Example:**
 
 ```text
@@ -135,6 +143,13 @@ Use `crypto.hkdfSync('sha256', masterKey, salt, 'app:v1:session-encryption', 32)
 ## Zero-Downtime Secret Rotation
 
 Support multiple active key versions (`kid`) simultaneously—signing or encrypting with the newest key while accepting/decrypting with both current and previous keys—so secrets rotate cleanly without invalidating live sessions.
+
+```mermaid
+flowchart LR
+  S1["1. Generate Key v2"] --> S2["2. Accept v1 & v2 (Dual-Read)"]
+  S2 --> S3["3. Switch Signing/Writes to v2"]
+  S3 --> S4["4. Retire & Revoke v1"]
+```
 
 **Prompt Example:**
 
@@ -295,6 +310,16 @@ Refactor our encryption service for cryptographic agility: wrap every ciphertext
 ## k-Anonymity Breached Password Screening
 
 Reject known-compromised passwords during signup and password reset by hashing the candidate password locally with SHA-1, sending only the first 5 hex characters to a breached-password API (such as Have I Been Pwned), and matching the remaining hash suffix in memory.
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant API as Breach API
+  App->>App: SHA-1(password) -> Prefix (5 chars) + Suffix
+  App->>API: GET /range/{5-char-prefix}
+  API-->>App: List of Matching Hash Suffixes
+  App->>App: Check Suffix Locally (Password Never Sent)
+```
 
 **Prompt Example:**
 

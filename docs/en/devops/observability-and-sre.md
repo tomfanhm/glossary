@@ -52,6 +52,13 @@ Replace `console.log` calls with Pino structured logging in JSON format, automat
 
 Track a single user request as a tree of timed spans across API gateways, microservices, message queues, and databases using W3C `traceparent` headers to pinpoint cross-service latency bottlenecks.
 
+```mermaid
+flowchart LR
+  GW["API Gateway (TraceID: t1, Span 1)"] --> Auth["Auth Service (Span 2)"]
+  GW --> Order["Order Service (Span 3)"]
+  Order --> DB["Database Query (Span 4)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -67,6 +74,16 @@ Instrument our HTTP handlers, Kafka producers/consumers, and PostgreSQL queries 
 ## Correlation ID Propagation
 
 Generate or accept an immutable request identifier (`X-Request-ID` / `traceparent`) at the edge and forward it across every outbound HTTP call, async job payload, and log line to stitch multi-hop debugging together.
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: Request (X-Correlation-ID: req-99)
+  API->>Worker: Job Payload (correlationId: req-99)
+  Note over API,Worker: All logs tagged with req-99
+```
 
 **Prompt Example:**
 
@@ -164,6 +181,14 @@ Audit our Prometheus metrics for high-cardinality metric guardrails: normalize E
 
 Run scheduled headless probes from multiple geographic regions simulating critical user journeys (login, search, checkout) so outages, DNS failures, and expired TLS certs are detected even during zero-traffic hours.
 
+```mermaid
+flowchart LR
+  Probe["Scheduled Headless Probe"] -->|"Simulate Login & Checkout"| Prod["Production App"]
+  Prod --> Assert{"Assertions Pass?"}
+  Assert -->|Yes| Ok["Record Uptime"]
+  Assert -->|No| Alert["Alert Before Users Notice"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -179,6 +204,14 @@ Add a scheduled Playwright synthetic monitoring probe running every 5 minutes fr
 ## Dead Man's Switch (Watchdog Alert)
 
 An always-firing heartbeat alert sent from Alertmanager to an external dead-man's-switch receiver (e.g., Healthchecks.io or PagerDuty) that pages the team if the heartbeat stops—catching silent monitoring-stack failures.
+
+```mermaid
+flowchart LR
+  Job["Scheduled Cron / Monitor"] -->|"Periodic Heartbeat"| Watch["Watchdog Service"]
+  Watch --> Check{"Heartbeat Received in Window?"}
+  Check -->|Yes| Reset["Reset Timer"]
+  Check -->|No| Page["Fire Missing-Heartbeat Alert!"]
+```
 
 **Prompt Example:**
 
@@ -211,6 +244,14 @@ Audit our Prometheus alerting rules using symptom-based alerting: convert CPU an
 ## Automated Backup Restore Verification (Data Integrity Drill)
 
 Continuously prove backup recoverability by restoring production snapshots and WAL archives into isolated ephemeral environments on a schedule, verifying row-count/checksum invariants, and alerting on recovery time (RTO) or data integrity regressions.
+
+```mermaid
+flowchart LR
+  Backup[("Latest Backup")] --> Ephemeral["Restore to Ephemeral DB"]
+  Ephemeral --> Check["Run Row Count & Integrity Queries"]
+  Check -->|Pass| Destroy["Tear Down & Log Success"]
+  Check -->|Fail| Alert["Alert Ops Immediately"]
+```
 
 **Prompt Example:**
 

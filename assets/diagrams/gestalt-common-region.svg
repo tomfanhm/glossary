@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Law of Common Region">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Law of Common Region — Shared Boundaries Group Elements</text>
+    <rect x="36" y="64" width="252" height="184" rx="12" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+    <text x="54" y="90" font-size="12" font-weight="700" fill="#1e40af">Card Container A (Billing)</text>
+    <rect x="54" y="106" width="216" height="36" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="68" y="129" font-size="12" fill="#0f172a">Plan: Pro Monthly</text>
+    <rect x="54" y="152" width="216" height="36" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="68" y="175" font-size="12" fill="#0f172a">Card ending in 4242</text>
+    <text x="54" y="220" font-size="11" fill="#334155">Enclosed items feel related even with</text>
+    <text x="54" y="235" font-size="11" fill="#334155">internal whitespace.</text>
+
+    <rect x="336" y="64" width="268" height="184" rx="12" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+    <text x="354" y="90" font-size="12" font-weight="700" fill="#166534">Card Container B (Security)</text>
+    <rect x="354" y="106" width="232" height="36" rx="6" fill="#ffffff" stroke="#86efac"/>
+    <text x="368" y="129" font-size="12" fill="#0f172a">Two-Factor Auth: Enabled</text>
+    <rect x="354" y="152" width="232" height="36" rx="6" fill="#ffffff" stroke="#86efac"/>
+    <text x="368" y="175" font-size="12" fill="#0f172a">Active Sessions: 2 devices</text>
+    <text x="354" y="220" font-size="11" fill="#334155">Clear border/background separates</text>
+    <text x="354" y="235" font-size="11" fill="#334155">unrelated controls without extra text.</text>
+  
+  </g>
+</svg>

@@ -51,6 +51,14 @@ tags:
 
 將 `Tab` 與 `Shift+Tab` 鍵盤焦點限制在開啟中的對話框或抽屜內循環，避免鍵盤與螢幕閱讀器使用者意外切換至背後頁面元素。
 
+```mermaid
+flowchart LR
+  First["First Focusable Control"] --> Mid["Modal Inputs"]
+  Mid --> Last["Close / Confirm Button"]
+  Last -->|"Tab wraps"| First
+  First -->|"Shift+Tab wraps"| Last
+```
+
 **Prompt 範例:**
 
 ```text
@@ -66,6 +74,12 @@ tags:
 ## 流動 tabindex（Roving tabindex） (Roving tabindex)
 
 複合元件（工具列、分頁列、單選群組）的鍵盤模式：僅當前作用中項目設為 `tabindex="0"`，其餘設為 `tabindex="-1"`，以方向鍵在內部移動、按一次 `Tab` 即可離開整個元件。
+
+```mermaid
+flowchart LR
+  I1["Item 1 (tabindex=-1)"] <-->|"Arrow Keys"| I2["Active Item 2 (tabindex=0)"]
+  I2 <-->|"Arrow Keys"| I3["Item 3 (tabindex=-1)"]
+```
 
 **Prompt 範例:**
 
@@ -290,6 +304,12 @@ tags:
 ## 程式化焦點復原 (Programmatic Focus Restoration)
 
 在彈窗或選單關閉後將鍵盤焦點還原至原本的觸發按鈕，或在刪除清單項目後移至下一個合理項目，防止焦點掉回 `document.body` 導致使用者迷失位置。
+
+```mermaid
+flowchart LR
+  Trigger["Trigger Button"] -->|"Open Modal"| Modal["Focus Moves Inside Modal"]
+  Modal -->|"Close / Escape"| Restore["Focus Restored to Trigger Button"]
+```
 
 **Prompt 範例:**
 

@@ -42,6 +42,12 @@ tags:
 
 使用者做決策所需的時間會隨選項數量與複雜度呈對數增長；應精簡選單、引導步驟與操作群組以加快決策。
 
+```mermaid
+flowchart LR
+  Many["12 Flat Unorganized Options -> Slow Decision"]
+  Grouped["3 Clear Categories -> Fast Progressive Choice"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -57,6 +63,8 @@ tags:
 ## 費茨定律 (Fitts's Law)
 
 移動到目標並點擊所需的時間取決於目標距離與尺寸；高頻主要操作應面積夠大且靠近游標或拇指，破壞性操作則應拉開距離。
+
+![Fitts's Law](../../../assets/diagrams/fitts-law.svg)
 
 **Prompt 範例:**
 
@@ -138,6 +146,8 @@ tags:
 
 距離越接近的元素越容易被大腦視為同一群組；透過較緊密的組內間距（如標籤與輸入框 6px）與較寬的組間距（如欄位間 20px），不需邊框即可明確歸屬。
 
+![Law of Proximity](../../../assets/diagrams/gestalt-proximity.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -153,6 +163,8 @@ tags:
 ## 共同區域原則 (Law of Common Region)
 
 被包覆在相同明確邊界（如卡片、淺色底塊或細框容器）內的元素會被立即視為同一功能群組，即使內部包含多種資訊型態。
+
+![Law of Common Region](../../../assets/diagrams/gestalt-common-region.svg)
 
 **Prompt 範例:**
 

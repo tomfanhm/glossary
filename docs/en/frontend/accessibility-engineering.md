@@ -51,6 +51,14 @@ tags:
 
 Constrain `Tab` and `Shift+Tab` keyboard focus inside an active modal dialog or drawer so keyboard and screen-reader users cannot accidentally tab into background page elements.
 
+```mermaid
+flowchart LR
+  First["First Focusable Control"] --> Mid["Modal Inputs"]
+  Mid --> Last["Close / Confirm Button"]
+  Last -->|"Tab wraps"| First
+  First -->|"Shift+Tab wraps"| Last
+```
+
 **Prompt Example:**
 
 ```text
@@ -66,6 +74,12 @@ Implement a focus trap inside `<ConfirmDialog>` that moves initial focus to the 
 ## Roving tabindex
 
 A keyboard pattern for composite widgets (toolbars, tab lists, radio groups) where only the active item has `tabindex="0"` and siblings have `tabindex="-1"`, letting Arrow keys move focus while Tab exits the widget in one stop.
+
+```mermaid
+flowchart LR
+  I1["Item 1 (tabindex=-1)"] <-->|"Arrow Keys"| I2["Active Item 2 (tabindex=0)"]
+  I2 <-->|"Arrow Keys"| I3["Item 3 (tabindex=-1)"]
+```
 
 **Prompt Example:**
 
@@ -290,6 +304,12 @@ Migrate the custom confirmation modal to native `<dialog>` invoked with `showMod
 ## Programmatic Focus Restoration
 
 Return keyboard focus to the triggering control when a modal or menu closes—or to the next logical list item when a row is deleted—so keyboard users never lose their place and drop back to `document.body`.
+
+```mermaid
+flowchart LR
+  Trigger["Trigger Button"] -->|"Open Modal"| Modal["Focus Moves Inside Modal"]
+  Modal -->|"Close / Escape"| Restore["Focus Restored to Trigger Button"]
+```
 
 **Prompt Example:**
 

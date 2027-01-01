@@ -37,6 +37,13 @@ tags:
 
 事件監聽器、計時器、WebSocket 回呼或 Effect 捕獲了前一次渲染時的舊狀態或屬性參考，導致後續執行時靜默使用過期資料的缺陷。
 
+```mermaid
+flowchart LR
+  R1["Render #1 (count = 0)"] --> CB["Callback Captures count = 0"]
+  R2["Render #2 (count = 1)"] -.->|"Effect Not Updated"| CB
+  CB --> Bug["Reads Stale 0 Instead of 1"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -53,6 +60,13 @@ tags:
 
 當多個樂觀更新併發重疊且先發出的請求失敗時，若直接還原請求前的整份狀態快照，會意外覆蓋後續已成功的合法變更或殘留幽靈暫時 ID。
 
+```mermaid
+flowchart LR
+  M1["Mutation 1 (Optimistic)"] --> M2["Mutation 2 (Optimistic)"]
+  M1 -.->|"Fails Late"| Bad["Naive Snapshot Rollback Wipes M2!"]
+  M1 -.->|"Safe Fix"| Good["Re-derive State or Revalidate Query"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -68,6 +82,17 @@ tags:
 ## 重複提交競態（Double-Submit Race） (Double-Submit & Duplicate Mutation Race)
 
 快速連點、長按 Enter 鍵或不穩網路重試在非同步狀態尚未停用按鈕前就送出多筆非冪等請求，導致重複建立訂單或重複扣款的競態缺陷。
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant API
+  User->>UI: Click Submit (#1)
+  UI->>UI: Disable Button (inFlight = true)
+  User->>UI: Rapid Click (#2) -> Ignored
+  UI->>API: Single POST with Idempotency Key
+```
 
 **Prompt 範例:**
 

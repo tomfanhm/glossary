@@ -45,6 +45,13 @@ tags:
 
 ブラウザが実行・読み込みできるスクリプトやオリジンをHTTPヘッダーで制限し、`unsafe-inline` の代わりにリクエストごとの暗号学的Nonceを用いてXSSを無力化する仕組み。
 
+```mermaid
+flowchart LR
+  Server["Server Generates Random Nonce"] --> Header["CSP: script-src 'nonce-abc'"]
+  Header --> Browser["Browser Executes Only Nonced Scripts"]
+  Injected["Injected Inline Script (No Nonce)"] -.->|"Blocked!"| Browser
+```
+
 **プロンプト例:**
 
 ```text
@@ -60,6 +67,15 @@ tags:
 ## CSRF対策とSameSite Cookie (CSRF Protection & SameSite Cookies)
 
 `SameSite=Lax` または `Strict` 属性付きCookie、Origin／Fetch Metadataヘッダー検証、セッション紐付けの同期トークンを組み合わせてクロスサイトリクエストフォージェリを防ぐ対策。
+
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Server-->>Browser: Form + CSRF Token + SameSite Cookie
+  Browser->>Server: POST + Cookie + X-CSRF-Token Header
+  Server->>Server: Compare Token == Session Token
+```
 
 **プロンプト例:**
 
@@ -77,6 +93,14 @@ tags:
 
 ユーザー指定URLへのサーバー側リクエストをHTTPSのみに制限し、接続前にDNS解決してプライベートIPやクラウドメタデータIPを拒否し、安全なリダイレクト検証を行うことでSSRFを防ぐ手法。
 
+```mermaid
+flowchart LR
+  URL["User-Provided URL"] --> Parse["Parse & Resolve DNS"]
+  Parse --> Check{"Public IP & Allowlisted?"}
+  Check -->|No / Private IP| Block["Reject Request"]
+  Check -->|Yes| Fetch["Fetch Pinned IP (Disable Redirects)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -92,6 +116,13 @@ Webhook送信とURLプレビュー取得処理をSSRF対策で強化してくだ
 ## BOLA／IDOR（オブジェクトレベル認可不備）対策 (BOLA / IDOR Prevention)
 
 クライアント指定のリソースIDをそのまま信用せず、すべてのオブジェクト取得・更新クエリに認証済み主体の所有者・テナント条件を強制して越権アクセスを防ぐ対策。
+
+```mermaid
+flowchart LR
+  Req["GET /invoices/42 (User A)"] --> Authz{"invoice.ownerId == user.id?"}
+  Authz -->|Yes| Allow["Return Invoice"]
+  Authz -->|No| Deny["403 Forbidden / 404"]
+```
 
 **プロンプト例:**
 
@@ -141,6 +172,15 @@ Webhook送信とURLプレビュー取得処理をSSRF対策で強化してくだ
 
 `Origin` ヘッダーを任意の値で反射したりワイルドカードと認証情報許可を併用したりせず、信頼済みオリジンの完全一致リストで検証してクロスオリジン情報漏洩を防ぐ設定。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant API
+  Browser->>API: OPTIONS Preflight (Origin: https://app.example.com)
+  API->>API: Check Exact Allowlist Match
+  API-->>Browser: Access-Control-Allow-Origin: https://app.example.com
+```
+
 **プロンプト例:**
 
 ```text
@@ -156,6 +196,15 @@ CORSミドルウェアを厳格なオリジン許可リスト方式に修正し�
 ## Webhook HMAC署名検証とリプレイ防止 (Webhook HMAC Signature & Replay Protection)
 
 JSONパース前の生リクエストボディとタイムスタンプヘッダーからHMAC-SHA256を算出し、定数時間比較で検証したうえで古いタイムスタンプや重複イベントIDを拒否する防御手法。
+
+```mermaid
+flowchart LR
+  Req["Webhook Payload + Timestamp + Signature"] --> Time{"Timestamp Fresh (<5m)?"}
+  Time -->|No| Reject["Reject Replay"]
+  Time -->|Yes| HMAC["Compute HMAC & Constant-Time Compare"]
+  HMAC -->|Match| Process["Process Event"]
+  HMAC -->|Mismatch| Reject
+```
 
 **プロンプト例:**
 
@@ -332,6 +381,15 @@ WebアプリでTrusted Typesを有効化してください。CSPヘッダーに 
 ## Fetch Metadataリソース分離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))
 
 ブラウザが付与しJSから改ざん不可能な `Sec-Fetch-Site`・`Sec-Fetch-Mode`・`Sec-Fetch-Dest` ヘッダーをミドルウェアで検証し、想定外のクロスサイトリクエストをルーティング前に拒否してCSRF・XSSI・XS-Leaksをステートレスに防ぐ対策。
+
+```mermaid
+flowchart LR
+  Req["Incoming Request"] --> Check{"Sec-Fetch-Site == same-origin?"}
+  Check -->|Yes| Allow["Allow"]
+  Check -->|cross-site| Nav{"Safe GET Navigation?"}
+  Nav -->|Yes| Allow
+  Nav -->|No| Block["403 Reject Cross-Site Request"]
+```
 
 **プロンプト例:**
 

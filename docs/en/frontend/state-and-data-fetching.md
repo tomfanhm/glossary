@@ -43,6 +43,18 @@ tags:
 
 Serve cached remote data instantaneously on navigation or focus while silently revalidating in the background and seamlessly updating the UI if the payload changed.
 
+```mermaid
+sequenceDiagram
+  participant UI
+  participant Cache
+  participant API
+  UI->>Cache: Request Data
+  Cache-->>UI: Return Stale Data Instantly
+  Cache->>API: Background Revalidate
+  API-->>Cache: Fresh Data
+  Cache-->>UI: Silently Update UI
+```
+
 **Prompt Example:**
 
 ```text
@@ -59,6 +71,14 @@ Configure the workspace notifications query with a stale-while-revalidate policy
 
 Coalesce multiple simultaneous requests for the exact same resource key into a single in-flight network promise shared across all mounted subscribers.
 
+```mermaid
+flowchart LR
+  C1["Component A: GET /me"] --> Dedup["In-Flight Request Map"]
+  C2["Component B: GET /me"] --> Dedup
+  Dedup -->|"1 Network Call"| API["Backend API"]
+  API -->|"Broadcast Response"| Dedup
+```
+
 **Prompt Example:**
 
 ```text
@@ -74,6 +94,16 @@ Ensure `useCurrentUser()` performs request deduplication by query key so the nav
 ## Request Cancellation (AbortController)
 
 Pass an `AbortController.signal` to `fetch` and abort superseded requests when query params change or components unmount to eliminate out-of-order race conditions.
+
+```mermaid
+sequenceDiagram
+  participant UI
+  participant API
+  UI->>API: Fetch("re") [Controller #1]
+  UI->>UI: User types "react" -> abort(#1)
+  UI->>API: Fetch("react") [Controller #2]
+  API-->>UI: Return "react" results (No stale overwrite)
+```
 
 **Prompt Example:**
 
@@ -122,6 +152,16 @@ Remove the `filteredItems` state and `useEffect` synchronization; compute `filte
 ## UI State Machine
 
 Model multi-step flows (such as checkout, file uploads, or media players) as explicit finite states and guarded event transitions so impossible boolean combinations (`isLoading && isError`) cannot exist.
+
+```mermaid
+stateDiagram-v2
+  [*] --> idle
+  idle --> loading: SUBMIT
+  loading --> success: RESOLVE
+  loading --> error: REJECT
+  error --> loading: RETRY
+  success --> idle: RESET
+```
 
 **Prompt Example:**
 
@@ -203,6 +243,12 @@ Structure query keys with a factory (`taskKeys.list(projectId)`, `taskKeys.detai
 
 Avoid sequential parent-then-child data fetches by hoisting queries to route loaders, executing independent fetches in parallel (`Promise.all`), or preloading on navigation intent.
 
+```mermaid
+flowchart TD
+  Bad["Waterfall: Fetch User -> then Fetch Posts -> then Fetch Comments"]
+  Good["Parallel: Promise.all([Fetch User, Fetch Posts, Fetch Comments])"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -283,6 +329,13 @@ Update `<CartBadge>` to subscribe via a narrow selector `useCartStore((s) => s.t
 
 Use the `BroadcastChannel` API (or `window` `storage` events) to synchronize authentication logouts, theme changes, or shopping cart updates across all open browser tabs of the same origin.
 
+```mermaid
+flowchart LR
+  Tab1["Tab 1: User Logs Out"] --> BC["BroadcastChannel('auth')"]
+  BC --> Tab2["Tab 2: Clears Session"]
+  BC --> Tab3["Tab 3: Clears Session"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -315,6 +368,14 @@ Persist offline document drafts and image attachments in IndexedDB using an `onu
 
 Record user write operations with client-generated idempotency keys in persistent storage while offline, apply optimistic UI updates, and replay the queue in FIFO order with backoff once connectivity returns.
 
+```mermaid
+flowchart LR
+  Action["User Saves Offline"] --> Queue[("IndexedDB Queue")]
+  Queue --> Online{"Back Online?"}
+  Online -->|Yes| Replay["Replay with Idempotency Keys"]
+  Replay --> Server["Backend API"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -346,6 +407,14 @@ Implement a POST-compatible SSE streaming client using `fetch` + `ReadableStream
 ## Resilient WebSocket Client
 
 Wrap raw browser `WebSocket` connections with heartbeat ping/pong liveness detection, jittered exponential backoff reconnection, outbound buffering, and sequence-number gap resync.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Connecting
+  Connecting --> Connected: Open
+  Connected --> BackoffWait: Disconnect / Missed Heartbeat
+  BackoffWait --> Connecting: Exponential Delay + Jitter
+```
 
 **Prompt Example:**
 

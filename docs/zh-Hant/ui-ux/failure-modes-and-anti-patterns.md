@@ -44,6 +44,11 @@ tags:
 
 在既有彈窗上方再開啟第二層彈窗的做法，會破壞 Esc 鍵關閉預期、疊加遮罩黑幕、弄亂焦點還原，並讓行動端使用者陷入多層捲動鎖定。
 
+```mermaid
+flowchart LR
+  Page["Page"] --> M1["Modal 1"] --> M2["Modal 2"] --> M3["Modal 3 (Lost Context!)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -124,6 +129,14 @@ tags:
 
 列表項目缺乏足夠判斷資訊，或返回列表時捲動位置與篩選條件被重置，導致使用者不得不在列表頁與詳情頁之間反覆來回切換的導覽失效模式。
 
+```mermaid
+flowchart LR
+  List["Search Results"] -->|"Click Item 1"| D1["Detail 1 (Wrong)"]
+  D1 -->|"Back"| List
+  List -->|"Click Item 2"| D2["Detail 2 (Wrong)"]
+  D2 -->|"Back"| List
+```
+
 **Prompt 範例:**
 
 ```text
@@ -171,6 +184,13 @@ tags:
 ## 載入狀態閃爍（轉圈快閃） (Loading State Flicker (Flash of Spinner))
 
 在極快回應（30–80ms）時仍瞬間閃現轉圈或骨架屏，反而造成刺眼雜訊並讓介面顯得卡頓；應設定延遲顯示門檻（如 150–250ms），一旦顯示則維持最短停留時間（約 300ms）避免閃爍。
+
+```mermaid
+flowchart LR
+  Req["Fast Request (60ms)"] --> Delay{"Took > 150ms?"}
+  Delay -->|No| Render["Show Content Directly (No Spinner Flash)"]
+  Delay -->|Yes| Spinner["Show Spinner (Min 300ms Display)"]
+```
 
 **Prompt 範例:**
 
@@ -235,6 +255,14 @@ tags:
 ## 未儲存變更遺失（髒狀態防護） (Unsaved Changes Loss (Dirty-State Guard))
 
 在手動儲存的表單或編輯器中，因誤點遮罩背景、點擊側邊導覽或重新整理而直接遺失大量編輯內容；同時須精準追蹤實際變更，避免未修改或已儲存後仍誤跳警告。
+
+```mermaid
+flowchart LR
+  Dirty["Form Has Unsaved Edits"] --> Nav["User Clicks Leave / Back"]
+  Nav --> Guard{"Dirty-State Guard"}
+  Guard -->|Stay| Dirty
+  Guard -->|Discard| Leave["Navigate Away"]
+```
 
 **Prompt 範例:**
 

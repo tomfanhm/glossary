@@ -22,6 +22,12 @@ terms:
       - keyboard-flow-and-focus-visibility
       - accessibility-conformance-testing
       - sheet-detents
+    diagram: |
+      flowchart LR
+        First["First Focusable Control"] --> Mid["Modal Inputs"]
+        Mid --> Last["Close / Confirm Button"]
+        Last -->|"Tab wraps"| First
+        First -->|"Shift+Tab wraps"| Last
     translations:
       en:
         name: Focus Trap
@@ -45,6 +51,10 @@ terms:
     related:
       - aria-activedescendant
       - headless-component
+    diagram: |
+      flowchart LR
+        I1["Item 1 (tabindex=-1)"] <-->|"Arrow Keys"| I2["Active Item 2 (tabindex=0)"]
+        I2 <-->|"Arrow Keys"| I3["Item 3 (tabindex=-1)"]
     translations:
       en:
         name: Roving tabindex
@@ -384,6 +394,10 @@ terms:
       - focus-trap
       - popover-top-layer
       - keyboard-flow-and-focus-visibility
+    diagram: |
+      flowchart LR
+        Trigger["Trigger Button"] -->|"Open Modal"| Modal["Focus Moves Inside Modal"]
+        Modal -->|"Close / Escape"| Restore["Focus Restored to Trigger Button"]
     translations:
       en:
         name: Programmatic Focus Restoration

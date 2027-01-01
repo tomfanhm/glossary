@@ -86,6 +86,13 @@ tags:
 
 鼓勵每日將精簡、短生命週期的功能分支合併回 `main`，未完成功能以功能開關保護，大幅降低合併衝突並讓主幹隨時處於可發佈狀態。
 
+```mermaid
+flowchart LR
+  M1["main (c1)"] --> M2["main (c2)"] --> M3["main (c3)"] --> M4["main (c4)"]
+  M1 --> B1["short-lived branch"] --> M2
+  M2 --> B2["short-lived branch"] --> M3
+```
+
 **Prompt 範例:**
 
 ```text
@@ -118,6 +125,17 @@ tags:
 
 讓 CI/CD 管線透過限定特定儲存庫與分支/環境的短期 OIDC JWT 權杖向 AWS、GCP 或 Azure 驗證身分，徹底淘汰存放在 Secrets 中的靜態長期雲端金鑰。
 
+```mermaid
+sequenceDiagram
+  participant CI as CI Runner
+  participant IdP as OIDC Provider
+  participant Cloud as Cloud IAM
+  CI->>IdP: Request Short-Lived JWT
+  IdP-->>CI: Signed OIDC Token
+  CI->>Cloud: Exchange JWT for Temp Creds
+  Cloud-->>CI: Ephemeral Access Token (No Static Keys)
+```
+
 **Prompt 範例:**
 
 ```text
@@ -133,6 +151,14 @@ tags:
 ## 單次建置、跨環境晉升 (Build-Once, Promote-Everywhere)
 
 在 CI 僅建置並打包一次不可變產物（映像檔摘要或執行檔），後續透過執行期注入環境設定，將位元完全一致的同一份產物依序晉升至 dev、staging 與 production，杜絕跨環境重新建置造成的差異。
+
+```mermaid
+flowchart LR
+  Commit["Git Commit"] --> Build["Build Immutable Artifact (SHA)"]
+  Build --> Dev["Deploy + Dev Config"]
+  Dev --> Stage["Promote + Staging Config"]
+  Stage --> Prod["Promote + Prod Config"]
+```
 
 **Prompt 範例:**
 
@@ -198,6 +224,14 @@ tags:
 
 在 CD 管線將產物推進至正式環境等敏感目標前暫停流程，必須通過指定審查人員核准、冷卻等待計時或自動化合規檢查後方可放行，並同步綁定環境專屬密鑰。
 
+```mermaid
+flowchart LR
+  CI["Tests Pass"] --> Stage["Deploy Staging"]
+  Stage --> Gate{"Manual / Policy Approval"}
+  Gate -->|Approved| Prod["Deploy Production"]
+  Gate -->|Rejected| Halt["Stop Pipeline"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -213,6 +247,13 @@ tags:
 ## Monorepo 受影響目標執行 (Monorepo Affected-Target Execution)
 
 依據與 `origin/main` 的 Git 差異計算工作區相依圖，只對異動套件及其間接相依的受影響目標執行檢查、建置與測試，讓大型 Monorepo 維持分鐘級回饋速度。
+
+```mermaid
+flowchart LR
+  Change["Modified: packages/ui"] --> Graph["Dependency Graph"]
+  Graph --> Run1["Test: apps/web (Affected)"]
+  Graph -.-> Skip["Skip: apps/api (Unaffected)"]
+```
 
 **Prompt 範例:**
 
@@ -230,6 +271,13 @@ tags:
 
 在耗時的整合測試與部署之前，先於每個 PR 快速執行靜態檢查、型別檢查、密鑰掃描、IaC 合規檢查（Conftest/Checkov）與 SAST，讓問題在最低修復成本階段即被攔截。
 
+```mermaid
+flowchart LR
+  IDE["Local / Pre-Commit"] --> PR["PR Checks (Lint, Unit, SAST)"]
+  PR --> Stage["Staging Integration"]
+  Stage --> Prod["Production"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -245,6 +293,13 @@ tags:
 ## 建置、發布、執行階段嚴格分離 (Strict Build, Release, Run Stage Separation)
 
 在將原始碼編譯為建置產物（Build）、結合環境設定產生不可變版本編號的發布（Release）、以及啟動執行行程（Run）之間建立不可變邊界，嚴格禁止在執行階段修改程式碼或線上修補。
+
+```mermaid
+flowchart LR
+  Code["Code + Deps"] --> Build["1. Build Stage (Immutable Bundle)"]
+  Build --> Rel["2. Release Stage (Bundle + Env Config)"]
+  Rel --> Run["3. Run Stage (Stateless Process)"]
+```
 
 **Prompt 範例:**
 

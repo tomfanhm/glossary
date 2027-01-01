@@ -44,6 +44,14 @@ tags:
 
 業務データの更新と送信予定イベントの `outbox_events` テーブルへの記録を同一DBトランザクションで行い、別ワーカーが非同期にブローカーへ配信することで二重書き込み不整合を防ぐパターン。
 
+```mermaid
+flowchart LR
+  Tx["Single DB Transaction"] --> Data[("Domain Table")]
+  Tx --> Outbox[("Outbox Table")]
+  Relay["Outbox Relay Worker"] -->|"Poll / CDC"| Outbox
+  Relay --> Broker[("Message Broker")]
+```
+
 **プロンプト例:**
 
 ```text
@@ -76,6 +84,15 @@ tags:
 
 ビジネス不変条件を担保する書き込みモデル（Command）と検索・表示向けに非正規化した読み取りモデル（Query）を分離し、双方のスキーマ設計とスケール戦略を独立させるアーキテクチャ。
 
+```mermaid
+flowchart LR
+  Client["Client"] -->|Commands| Write["Write Model"]
+  Write --> WDB[("Write DB")]
+  WDB -.->|Sync / Events| RDB[("Read View / Projection")]
+  Client -->|Queries| Read["Read Model"]
+  Read --> RDB
+```
+
 **プロンプト例:**
 
 ```text
@@ -91,6 +108,13 @@ tags:
 ## イベントソーシング (Event Sourcing)
 
 すべての状態遷移を追記専用の不変ドメインイベント列として保存し、イベント再生（および定期スナップショット）で現在状態を復元するとともに、ストリームバージョンで楽観的同時実行制御を行う設計。
+
+```mermaid
+flowchart LR
+  Cmd["Command"] --> Append["Append Immutable Event"]
+  Append --> Log[("Event Store: Created -> Paid -> Shipped")]
+  Log --> Replay["Fold / Project Current State"]
+```
 
 **プロンプト例:**
 
@@ -108,6 +132,15 @@ tags:
 
 リトライ上限を超えた処理失敗メッセージをエラーメタデータ付きで隔離する専用キュー。異常メッセージによる詰まりを防ぎ、原因調査と安全な再処理（リプレイ）を可能にする。
 
+```mermaid
+flowchart LR
+  Q[("Main Queue")] --> Worker["Consumer"]
+  Worker -->|Fail| Retry{"Retries Left?"}
+  Retry -->|Yes| Q
+  Retry -->|No| DLQ[("Dead-Letter Queue")]
+  DLQ --> Alert["Inspect & Replay"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -123,6 +156,14 @@ tags:
 ## ヘキサゴナルアーキテクチャ（ポート＆アダプター） (Hexagonal Architecture (Ports & Adapters))
 
 コア業務ロジックをフレームワーク・DB・外部APIから隔離し、ドメイン層に技術非依存のポート（インターフェース）を定義して境界層で差し替え可能なアダプターを実装する設計。
+
+```mermaid
+flowchart LR
+  HTTP["HTTP Adapter"] --> Core["Domain Core (Ports)"]
+  CLI["CLI Adapter"] --> Core
+  Core --> DB["DB Adapter"]
+  Core --> Email["Email Adapter"]
+```
 
 **プロンプト例:**
 
@@ -156,6 +197,18 @@ tags:
 
 アプリが先にキャッシュを参照し、ミス時のみDBから取得してTTL付きで書き戻し、DB更新時には対象キーを明示的に無効化する最も汎用的なキャッシングパターン。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Cache
+  participant DB
+  App->>Cache: GET key
+  Cache-->>App: Cache Miss
+  App->>DB: SELECT row
+  DB-->>App: Data
+  App->>Cache: SET key (with TTL)
+```
+
 **プロンプト例:**
 
 ```text
@@ -171,6 +224,12 @@ tags:
 ## ライトスルー＆ライトビハインドキャッシュ (Write-Through & Write-Behind Caching)
 
 キャッシュとDBを同期更新して即時一貫性を保つライトスルーと、高頻度更新をキャッシュへ先行反映して非同期にバッチ永続化するライトビハインドの2つの書き込み戦略。
+
+```mermaid
+flowchart TD
+  WT["Write-Through: App -> Cache -> Sync DB Write"]
+  WB["Write-Behind: App -> Cache (Fast Ack) -.-> Async Batch DB Write"]
+```
 
 **プロンプト例:**
 
@@ -220,6 +279,14 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 
 1つのドメインイベントをトピックへ発行し、メール送信・分析・検索同期・Webhookなど複数の独立した購読者へ並列配信することで、生産者と下流処理を疎結合にするパターン。
 
+```mermaid
+flowchart LR
+  Pub["Order Created Event"] --> Topic[("Pub/Sub Topic")]
+  Topic --> S1["Email Service"]
+  Topic --> S2["Inventory Service"]
+  Topic --> S3["Analytics Service"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -235,6 +302,13 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 ## 競合コンシューマーパターン（Competing Consumers） (Competing Consumers Pattern)
 
 複数のステートレスワーカーが同一キューまたはコンシューマーグループから並列にメッセージを取得・処理することでスループットを水平拡張するメッセージングパターン。
+
+```mermaid
+flowchart LR
+  Q[("Shared Work Queue")] --> W1["Worker 1 (Msg A)"]
+  Q --> W2["Worker 2 (Msg B)"]
+  Q --> W3["Worker 3 (Msg C)"]
+```
 
 **プロンプト例:**
 
@@ -284,6 +358,13 @@ SQS/KafkaコンシューマーのAt-Least-Once安全性を監査し、DBコミ�
 
 PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストアへアプリコードから順番に書き込む設計。1つ目と2つ目の間でクラッシュや通信断が起きると、両ストアの整合性が永続的に壊れる。
 
+```mermaid
+flowchart LR
+  App["App Service"] -->|"1. Succeeds"| DB[("Database")]
+  App -.->|"2. Crash / Timeout!"| Broker[("Message Broker")]
+  DB ---|"Out of Sync!"| Broker
+```
+
 **プロンプト例:**
 
 ```text
@@ -332,6 +413,14 @@ PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストア�
 
 巨大なメッセージペイロードを外部オブジェクトストレージへ保存し、メッセージブローカーには軽量な参照トークン（引換券）のみを流すことで、ブローカーの容量制限エラーとコンシューマーのメモリ肥大化を防ぐパターン。
 
+```mermaid
+flowchart LR
+  Prod["Producer"] -->|"1. Upload Large File"| Blob[("Object Storage")]
+  Prod -->|"2. Send Small Ref ID"| Q[("Message Queue")]
+  Q --> Cons["Consumer"]
+  Cons -->|"3. Fetch by Ref ID"| Blob
+```
+
 **プロンプト例:**
 
 ```text
@@ -347,6 +436,14 @@ PDF請求書パイプラインにクレームチェックパターンを適用�
 ## パイプ＆フィルターパターン（Pipes and Filters） (Pipes and Filters Pattern)
 
 複雑な多段階データ処理を、非同期パイプ（キューやストリーム）で連結された独立・ステートレスなフィルター群へ分解し、各ステージを個別にスケール・並び替え・リトライ・差し替え可能にするパターン。
+
+```mermaid
+flowchart LR
+  In["Raw Input"] --> F1["Filter 1: Validate"]
+  F1 --> F2["Filter 2: Transform"]
+  F2 --> F3["Filter 3: Enrich"]
+  F3 --> Out["Final Output"]
+```
 
 **プロンプト例:**
 

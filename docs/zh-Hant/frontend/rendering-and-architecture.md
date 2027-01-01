@@ -42,6 +42,13 @@ tags:
 
 在瀏覽器端將事件監聽器與框架狀態接軌至伺服器預先渲染的 HTML 上，同時避免重建 DOM 或產生前後端標記不一致（hydration mismatch）。
 
+```mermaid
+flowchart LR
+  SSR["1. Server Sends Static HTML"] --> Paint["2. Fast First Paint (Non-Interactive)"]
+  Paint --> JS["3. Download & Execute JS"]
+  JS --> Hydrate["4. Attach Listeners -> Interactive"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -58,6 +65,16 @@ tags:
 
 透過分段 HTTP 回應先將頁面外殼 HTML 立即送達瀏覽器，待較慢的資料查詢完成後再非同步串流補上對應區塊，顯著降低 TTFB。
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /page
+  Server-->>Browser: Shell HTML + Fallback Skeletons (Immediate)
+  Server-->>Browser: Streamed Chunk: Product Details
+  Server-->>Browser: Streamed Chunk: Reviews
+```
+
 **Prompt 範例:**
 
 ```text
@@ -73,6 +90,14 @@ tags:
 ## 群島架構 (Islands Architecture)
 
 頁面主體以零 JavaScript 的靜態 HTML 輸出，僅針對個別互動元件（「島嶼」）依載入、閒置或進入可視範圍等條件獨立水合。
+
+```mermaid
+flowchart TD
+  Page["Static HTML Page (Zero JS)"] --> Header["Static Header"]
+  Page --> Article["Static Article Body"]
+  Page --> I1["Interactive Island: Search Bar (Hydrated)"]
+  Page --> I2["Interactive Island: Cart Button (Hydrated)"]
+```
 
 **Prompt 範例:**
 
@@ -121,6 +146,14 @@ tags:
 ## 錯誤邊界 (Error Boundary)
 
 攔截子元件樹在渲染階段拋出的執行期錯誤、上報遙測紀錄並顯示局部降級畫面與重試按鈕，防止單一模組崩潰導致整頁白屏。
+
+```mermaid
+flowchart TD
+  App["App Root"] --> Nav["Sidebar (Stays Working)"]
+  App --> EB["Error Boundary"]
+  EB --> Widget["Broken Widget Throws"]
+  EB -.->|Catches Error| Fallback["Render Safe Fallback UI"]
+```
 
 **Prompt 範例:**
 
@@ -314,6 +347,15 @@ tags:
 
 縮短瀏覽器將 HTML、CSS 與 JS 轉換為首批像素的鏈路：內嵌首屏關鍵 CSS、為非關鍵樣式表加上條件 `media` 屬性、延後阻塞解析的腳本，並僅在必要時謹慎使用 `blocking="render"`。
 
+```mermaid
+flowchart LR
+  HTML["HTML -> DOM"] --> RT["Render Tree"]
+  CSS["CSS -> CSSOM"] --> RT
+  RT --> Layout["Layout (Geometry)"]
+  Layout --> Paint["Paint (Pixels)"]
+  Paint --> Comp["Composite (GPU)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -329,6 +371,14 @@ tags:
 ## Service Worker 快取策略 (Service Worker Caching Strategies)
 
 在 Service Worker 中依資源特性指定明確的 Cache Storage 策略：帶雜湊值的靜態套件採 Cache-First、HTML 與 API 採含逾時備援的 Network-First，頭像或動態圖片則採 Stale-While-Revalidate。
+
+```mermaid
+flowchart LR
+  Req["Fetch Request"] --> SW["Service Worker"]
+  SW -->|"Cache-First"| Cache[("Cache Storage")]
+  SW -->|"Network-First"| Net["Network API"]
+  Net -.->|"Offline Fallback"| Cache
+```
 
 **Prompt 範例:**
 

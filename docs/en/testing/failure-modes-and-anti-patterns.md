@@ -383,6 +383,12 @@ Break apart the 140-line General Fixture in `beforeEach` of `orders.spec.ts`: mo
 
 An erratic-test anti-pattern where a test relies on state mutated or created by a preceding test in a fixed execution order, causing cascading failures whenever tests run singly, in parallel, or in randomized order.
 
+```mermaid
+flowchart LR
+  T1["Test 1: Create User"] -.->|"Mutates Shared State"| T2["Test 2: Update User"]
+  T1 -.->|"If T1 Fails or Reorders"| Boom["T2 Fails Cascadingly (Anti-Pattern)"]
+```
+
 **Prompt Example:**
 
 ```text

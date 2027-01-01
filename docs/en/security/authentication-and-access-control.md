@@ -39,6 +39,18 @@ tags:
 
 An OAuth 2.0 extension that binds an authorization code to a dynamically generated code verifier and SHA-256 challenge, preventing code interception attacks on public and confidential clients.
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Auth as Auth Server
+  App->>App: Generate code_verifier & SHA256(code_challenge)
+  App->>Auth: Authorize Request + code_challenge
+  Auth-->>App: Authorization Code
+  App->>Auth: Token Request + Code + code_verifier
+  Auth->>Auth: Verify SHA256(verifier) == challenge
+  Auth-->>App: Access Token
+```
+
 **Prompt Example:**
 
 ```text
@@ -54,6 +66,12 @@ Implement OAuth 2.0 login for the SPA using Authorization Code Flow with PKCE (S
 ## Refresh Token Rotation & Reuse Detection
 
 Issue a new refresh token on every refresh request and invalidate the previous one, revoking the entire token family immediately if a previously used token is replayed.
+
+```mermaid
+flowchart LR
+  RT1["Refresh Token #1"] -->|"Exchange"| RT2["Issue New RT #2 + Invalidate RT #1"]
+  RT1 -.->|"Stolen Replay Detected!"| Revoke["Revoke Entire Token Family"]
+```
 
 **Prompt Example:**
 
@@ -119,6 +137,16 @@ Add session fixation protection to the login and MFA verification handlers: dest
 
 Phishing-resistant, public-key cryptographic authentication bound to the exact relying-party origin, eliminating shared passwords and SMS/TOTP interception risks.
 
+```mermaid
+sequenceDiagram
+  participant User as Device Authenticator
+  participant Server
+  Server-->>User: Random Challenge
+  User->>User: Biometric Unlock + Sign with Private Key
+  User-->>Server: Signed Assertion
+  Server->>Server: Verify with Stored Public Key
+```
+
 **Prompt Example:**
 
 ```text
@@ -134,6 +162,13 @@ Implement WebAuthn Passkey registration and login endpoints that issue single-us
 ## OIDC Discovery & JWKS Verification
 
 Dynamically fetch issuer metadata and rotating public signing keys from `.well-known/openid-configuration` and JWKS endpoints while strictly validating `iss`, `aud`, `exp`, and allowed `alg` values.
+
+```mermaid
+flowchart LR
+  App["Backend API"] -->|"Fetch /.well-known/openid-configuration"| IdP["Identity Provider"]
+  IdP --> JWKS["Public Keys (JWKS)"]
+  App --> Verify["Verify JWT Signature Locally"]
+```
 
 **Prompt Example:**
 
@@ -166,6 +201,13 @@ Enable PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY`) on all tenant-
 ## Step-Up Authentication
 
 Require fresh, higher-assurance authentication (such as MFA or Passkey re-verification) before permitting sensitive actions like payout changes, API key creation, or account deletion.
+
+```mermaid
+flowchart LR
+  Req["Sensitive Action (e.g. Wire Transfer)"] --> Check{"Recent Strong Auth?"}
+  Check -->|Yes| Allow["Proceed"]
+  Check -->|No| Prompt["Require Passkey / MFA Re-Auth"] --> Allow
+```
 
 **Prompt Example:**
 
@@ -214,6 +256,18 @@ Enforce fail-closed authorization across all API routes: register a global middl
 ## OAuth 2.0 Device Authorization Grant
 
 A secure OAuth 2.0 flow (RFC 8628) for CLIs and input-constrained devices that delegates browser login to a secondary device via a short user code and rate-limited polling.
+
+```mermaid
+sequenceDiagram
+  participant TV as CLI / Smart TV
+  participant Auth as Auth Server
+  participant Phone as User Browser
+  TV->>Auth: Request Device Code
+  Auth-->>TV: user_code + verification_uri
+  Phone->>Auth: User Enters user_code & Approves
+  TV->>Auth: Poll Token Endpoint
+  Auth-->>TV: Access Token
+```
 
 **Prompt Example:**
 

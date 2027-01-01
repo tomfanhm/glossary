@@ -22,6 +22,9 @@ terms:
       - focus-restoration
       - popover-top-layer
       - inert-attribute
+    diagram: |
+      flowchart LR
+        Page["Page"] --> M1["Modal 1"] --> M2["Modal 2"] --> M3["Modal 3 (Lost Context!)"]
     translations:
       en:
         name: Modal Stacking (Modal-on-Modal)
@@ -152,6 +155,12 @@ terms:
       - url-as-state
       - bfcache-invalidation
       - accessible-feed-pattern
+    diagram: |
+      flowchart LR
+        List["Search Results"] -->|"Click Item 1"| D1["Detail 1 (Wrong)"]
+        D1 -->|"Back"| List
+        List -->|"Click Item 2"| D2["Detail 2 (Wrong)"]
+        D2 -->|"Back"| List
     translations:
       en:
         name: Pogo-Sticking
@@ -230,6 +239,11 @@ terms:
       - component-state-matrix
       - theme-and-auth-flicker
       - time-to-first-token
+    diagram: |
+      flowchart LR
+        Req["Fast Request (60ms)"] --> Delay{"Took > 150ms?"}
+        Delay -->|No| Render["Show Content Directly (No Spinner Flash)"]
+        Delay -->|Yes| Spinner["Show Spinner (Min 300ms Display)"]
     translations:
       en:
         name: Loading State Flicker (Flash of Spinner)
@@ -333,6 +347,12 @@ terms:
       - destructive-confirmation
       - poka-yoke
       - ui-state-machine
+    diagram: |
+      flowchart LR
+        Dirty["Form Has Unsaved Edits"] --> Nav["User Clicks Leave / Back"]
+        Nav --> Guard{"Dirty-State Guard"}
+        Guard -->|Stay| Dirty
+        Guard -->|Discard| Leave["Navigate Away"]
     translations:
       en:
         name: Unsaved Changes Loss (Dirty-State Guard)

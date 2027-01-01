@@ -45,6 +45,10 @@ terms:
       - modular-type-scale
       - vertical-rhythm
       - css-cascade-layers
+    diagram: |
+      flowchart LR
+        Prim["Primitive: blue-600 (#2563eb)"] --> Sem["Semantic: color-action-primary"]
+        Sem --> Comp["Component: button-primary-bg"]
     translations:
       en:
         name: Design Tokens
@@ -125,6 +129,11 @@ terms:
       - navigation-depth-balance
       - master-detail
       - pushdown-automaton
+    diagram: |
+      flowchart TD
+        Hub["Central Dashboard (Hub)"] <--> S1["Task A (Spoke)"]
+        Hub <--> S2["Task B (Spoke)"]
+        Hub <--> S3["Task C (Spoke)"]
     translations:
       en:
         name: Hub-and-Spoke Navigation
@@ -222,6 +231,7 @@ terms:
       - fitts-law
       - touch-target-sizing
       - responsive-reflow-priority
+    image: assets/diagrams/thumb-zone-ergonomics.svg
     translations:
       en:
         name: Thumb Zone Ergonomics
@@ -404,6 +414,12 @@ terms:
       - design-tokens
       - component-state-matrix
       - headless-component
+    diagram: |
+      flowchart LR
+        A["Atoms (Button, Input)"] --> M["Molecules (Search Bar)"]
+        M --> O["Organisms (Header)"]
+        O --> T["Templates"]
+        T --> P["Pages"]
     translations:
       en:
         name: Atomic Design Hierarchy

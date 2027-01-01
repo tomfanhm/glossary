@@ -114,6 +114,13 @@ Add governance against feature flag debt and combinatorial explosion: require an
 
 A deployment rollback crashes the previous release because the failed version already executed a destructive database migration or wrote cache/queue payloads in a new format that version N-1 cannot parse.
 
+```mermaid
+flowchart LR
+  V2["Deploy v2 + Destructive Column Drop"] --> Bug["v2 Fails in Prod"]
+  Bug --> Rollback["Rollback Code to v1"]
+  Rollback --> Crash["v1 Crashes: Missing Column!"]
+```
+
 **Prompt Example:**
 
 ```text

@@ -47,6 +47,19 @@ tags:
 
 Expose strictly typed external actions with JSON Schema parameter definitions and clear descriptions so an LLM can emit structured invocation requests that host code validates and executes safely.
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant LLM
+  participant Tool
+  App->>LLM: Prompt + Tool Schemas
+  LLM-->>App: tool_call(name, args)
+  App->>Tool: Execute with validated args
+  Tool-->>App: Structured result
+  App->>LLM: Append tool result
+  LLM-->>App: Final grounded answer
+```
+
 **Prompt Example:**
 
 ```text
@@ -62,6 +75,14 @@ Define strict tool-calling schemas for `get_order_status` and `issue_refund` usi
 ## Model Context Protocol (MCP)
 
 An open client-server protocol standardizing how AI applications and agents discover and invoke external tools, read structured resources, and consume reusable prompt templates across integrations.
+
+```mermaid
+flowchart LR
+  Host["AI Host / IDE"] --> Client["MCP Client"]
+  Client <-->|JSON-RPC| S1["MCP Server: DB"]
+  Client <-->|JSON-RPC| S2["MCP Server: Git"]
+  Client <-->|JSON-RPC| S3["MCP Server: Docs"]
+```
 
 **Prompt Example:**
 
@@ -79,6 +100,16 @@ Expose our internal Jira and PagerDuty read-only integrations as a TypeScript Mo
 
 An iterative agent control cycle that interleaves explicit Reasoning traces with external tool Actions and Observation feedback until the task reaches a verified terminal condition.
 
+```mermaid
+flowchart LR
+  Goal["User Goal"] --> Think["Reason (Thought)"]
+  Think --> Act["Act (Call Tool)"]
+  Act --> Obs["Observe (Tool Output)"]
+  Obs --> Check{"Goal Met?"}
+  Check -->|No| Think
+  Check -->|Yes| Final["Final Answer"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -94,6 +125,16 @@ Implement a bounded ReAct loop for the incident triage agent that alternates bet
 ## Plan-and-Execute Pattern
 
 Separate upfront multi-step planning (often by a strong reasoning model) from step-by-step execution (often by faster models or deterministic code), replanning only when a step fails or new facts emerge.
+
+```mermaid
+flowchart TD
+  Goal["Complex Task"] --> Planner["Planner LLM: Create Step List"]
+  Planner --> Exec["Executor: Run Next Step"]
+  Exec --> Replan{"Adjust Plan?"}
+  Replan -->|Yes| Planner
+  Replan -->|More Steps| Exec
+  Replan -->|Done| Result["Final Output"]
+```
 
 **Prompt Example:**
 
@@ -111,6 +152,15 @@ Refactor the migration agent to use a Plan-and-Execute pattern: generate a typed
 
 Pair a generator LLM with a separate evaluator (deterministic checks or a rubric-guided critic LLM) that scores outputs and feeds targeted revision feedback back to the generator until quality thresholds pass or max iterations hit.
 
+```mermaid
+flowchart LR
+  Task["Input Task"] --> Gen["Generator LLM"]
+  Gen --> Draft["Draft Output"]
+  Draft --> Eval["Evaluator LLM (Rubric)"]
+  Eval -->|Pass| Done["Accept Output"]
+  Eval -->|Fail + Critique| Gen
+```
+
 **Prompt Example:**
 
 ```text
@@ -126,6 +176,17 @@ Build an evaluator-optimizer loop for SQL report generation: the generator draft
 ## Orchestrator-Workers Pattern
 
 A central coordinator LLM dynamically decomposes a complex request into independent subtasks, fans them out to isolated specialist worker agents in parallel, and synthesizes their structured results.
+
+```mermaid
+flowchart TD
+  Req["User Request"] --> Orch["Orchestrator LLM"]
+  Orch --> W1["Worker 1: Research"]
+  Orch --> W2["Worker 2: Code"]
+  Orch --> W3["Worker 3: Tests"]
+  W1 --> Synth["Synthesize Results"]
+  W2 --> Synth
+  W3 --> Synth
+```
 
 **Prompt Example:**
 
@@ -143,6 +204,15 @@ Implement an orchestrator-workers workflow for PR review: the orchestrator parti
 
 Pause agent execution at an explicit interrupt checkpoint before high-impact or irreversible tool calls (such as payments, deletions, or external emails) so a human can approve, edit arguments, or reject the action.
 
+```mermaid
+flowchart LR
+  Agent["AI Agent"] --> Action["High-Risk Action"]
+  Action --> Gate{"Human Approval?"}
+  Gate -->|Approve| Exec["Execute Tool"]
+  Gate -->|Edit| Adjust["Modify Params"] --> Exec
+  Gate -->|Reject| Abort["Cancel & Inform Agent"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -158,6 +228,16 @@ Add a Human-in-the-Loop (HITL) interrupt gate before any tool marked `risk: 'hig
 ## Durable Agent Execution
 
 Persist every agent step, LLM response, and tool result as an append-only checkpoint so long-running or HITL-paused workflows survive process restarts and resume from the last completed step without replaying prior side effects.
+
+```mermaid
+flowchart LR
+  S1["Step 1: Plan"] --> CP1[("Checkpoint")]
+  CP1 --> S2["Step 2: Tool Call"]
+  S2 --> Crash["Crash / Restart"]
+  Crash -.->|Resume from Checkpoint| CP1
+  S2 --> CP2[("Checkpoint")]
+  CP2 --> S3["Step 3: Finish"]
+```
 
 **Prompt Example:**
 
@@ -223,6 +303,15 @@ Implement progressive tool disclosure for our 60-tool workspace assistant: start
 
 Explicitly transfer conversation ownership, scoped tool permissions, and a concise typed state payload from one specialized agent to another (e.g., from triage to billing specialist) without leaking irrelevant history.
 
+```mermaid
+flowchart LR
+  User["User"] --> Triage["Triage Agent"]
+  Triage -->|Billing| Bill["Billing Specialist"]
+  Triage -->|Tech Bug| Tech["Support Specialist"]
+  Bill --> User
+  Tech --> User
+```
+
 **Prompt Example:**
 
 ```text
@@ -271,6 +360,14 @@ Add a self-correction loop to the code-patch agent that runs `tsc --noEmit` and 
 
 Enforce hard caps on agent iterations, wall-clock duration, and total spend, paired with cycle detection that aborts or escalates when the agent repeats identical failing tool calls.
 
+```mermaid
+flowchart LR
+  Step["Agent Step"] --> Inc["Increment Counter"]
+  Inc --> Check{"Steps <= Max & No Repeat?"}
+  Check -->|Yes| Next["Continue Loop"] --> Step
+  Check -->|No| Stop["Halt & Return Fallback"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -303,6 +400,17 @@ Refactor all write tools (`create_ticket`, `send_slack_alert`, `update_subscript
 
 Execute multiple independent tool calls emitted in a single LLM turn concurrently (e.g., via `Promise.allSettled`) while preserving per-call result ordering and isolating individual tool failures.
 
+```mermaid
+flowchart LR
+  LLM["LLM emits 3 tool calls"] --> T1["Fetch Weather"]
+  LLM --> T2["Query DB"]
+  LLM --> T3["Search Docs"]
+  T1 --> Join["Wait All (Promise.all)"]
+  T2 --> Join
+  T3 --> Join
+  Join --> Next["Single Follow-up LLM Turn"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -318,6 +426,16 @@ Update the agent dispatcher to run read-only tool calls returned in the same ass
 ## Typed State Graph
 
 Model an agent workflow as an explicit finite state machine or directed graph with a schema-validated state object and deterministic transition edges, keeping control flow predictable instead of relying purely on open-ended prompts.
+
+```mermaid
+stateDiagram-v2
+  [*] --> GatherContext
+  GatherContext --> DraftPlan
+  DraftPlan --> ExecuteTool
+  ExecuteTool --> VerifyOutput
+  VerifyOutput --> DraftPlan: Needs Revision
+  VerifyOutput --> [*]: Approved
+```
 
 **Prompt Example:**
 

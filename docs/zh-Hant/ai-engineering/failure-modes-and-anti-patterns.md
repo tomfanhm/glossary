@@ -142,6 +142,14 @@ tags:
 
 代理因工具錯誤訊息缺乏可行的修正指引，不斷以相同或僅微調格式的參數重複呼叫失敗工具，或在兩個互相抵銷的動作間來回震盪，最終耗盡步數與 Token 預算的失效模式。
 
+```mermaid
+flowchart LR
+  Call["Tool Call"] --> Err["Validation Error"]
+  Err --> Retry["LLM Retries Identical Call"]
+  Retry --> Err
+  Err -.->|Fix: Loop Guard| Break["Escalate / Abort"]
+```
+
 **Prompt 範例:**
 
 ```text

@@ -41,6 +41,15 @@ tags:
 
 Combine dense vector similarity search (capturing semantic meaning) with sparse lexical search such as BM25 (capturing exact SKUs, error codes, and proper nouns) to dramatically improve retrieval recall.
 
+```mermaid
+flowchart LR
+  Q["User Query"] --> BM25["Keyword Search (BM25)"]
+  Q --> Vec["Vector Search (Embeddings)"]
+  BM25 --> RRF["Reciprocal Rank Fusion"]
+  Vec --> RRF
+  RRF --> Top["Top Ranked Chunks"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -72,6 +81,13 @@ Merge the top-50 BM25 results and top-50 dense vector results using Reciprocal R
 ## Cross-Encoder Reranking
 
 A second-stage scoring model that jointly encodes the query and each candidate chunk with full cross-attention, trading slightly higher latency on top-K candidates for a large jump in top-5 precision.
+
+```mermaid
+flowchart LR
+  Q["Query"] --> Ret["Fast Bi-Encoder (Top 50)"]
+  Ret --> Rerank["Cross-Encoder Reranker"]
+  Rerank --> Top["Precise Top 5 for LLM"]
+```
 
 **Prompt Example:**
 
@@ -105,6 +121,13 @@ Replace the fixed 500-character splitter in the ingestion worker with semantic c
 
 Index small, focused child chunks for sharp embedding similarity matching, but return their surrounding larger parent section or document to the LLM so generation has full context.
 
+```mermaid
+flowchart LR
+  Q["Query"] --> Small["Match Small Child Chunk"]
+  Small --> Lookup["Fetch Parent Section"]
+  Lookup --> LLM["LLM Gets Full Surrounding Context"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -136,6 +159,14 @@ Upgrade the offline indexing pipeline to use Contextual Retrieval: cache the ful
 ## Hypothetical Document Embeddings (HyDE)
 
 Prompt an LLM to draft a plausible hypothetical answer to the user's question, then embed that draft instead of the raw short query to bridge the vocabulary gap between questions and dense corpus passages.
+
+```mermaid
+flowchart LR
+  Q["User Question"] --> LLM["Generate Hypothetical Answer"]
+  LLM --> Emb["Embed Hypothetical Answer"]
+  Emb --> VDB[("Vector Search")]
+  VDB --> Docs["Retrieve Real Matching Docs"]
+```
 
 **Prompt Example:**
 
@@ -233,6 +264,16 @@ Enforce citation grounding in our research assistant by tagging each retrieved c
 
 Replace a rigid single-shot retrieve-then-generate pipeline with a retrieval loop where an LLM decides whether retrieval is needed, chooses which knowledge source to query, inspects results, and reformulates queries until evidence is sufficient.
 
+```mermaid
+flowchart TD
+  Q["Question"] --> Decide{"Need Retrieval?"}
+  Decide -->|Yes| Search["Query Knowledge Base"]
+  Search --> Grade{"Docs Sufficient?"}
+  Grade -->|No| Rewrite["Rewrite Query"] --> Search
+  Grade -->|Yes| Answer["Generate Grounded Answer"]
+  Decide -->|No| Answer
+```
+
 **Prompt Example:**
 
 ```text
@@ -280,6 +321,13 @@ Create a pgvector HNSW ANN index on `document_chunks.embedding` with `m = 16` an
 ## ACL-Aware Retrieval
 
 Enforce source-system document permissions (user groups, roles, tenant boundaries) directly inside the retrieval query so an LLM never sees or leaks confidential documents the requesting user lacks access to.
+
+```mermaid
+flowchart LR
+  Req["User Query + User Roles"] --> Filter["Pre-Filter Index by ACL"]
+  Filter --> Search["Vector / Keyword Search"]
+  Search --> LLM["Only Authorized Chunks Reach LLM"]
+```
 
 **Prompt Example:**
 

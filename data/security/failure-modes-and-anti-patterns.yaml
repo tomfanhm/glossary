@@ -21,6 +21,10 @@ terms:
       - principle-of-least-privilege
       - bola-idor-prevention
       - confused-deputy-agent
+    diagram: |
+      flowchart LR
+        Attacker["Low-Privilege Caller"] -->|"Crafts Request"| Deputy["Privileged Service"]
+        Deputy -->|"Uses Own High Privileges"| Target["Protected Resource"]
     translations:
       en:
         name: Confused Deputy Problem
@@ -48,6 +52,15 @@ terms:
       - idempotency
       - write-skew-anomaly
       - deterministic-concurrency-testing
+    diagram: |
+      sequenceDiagram
+        participant T1 as Request 1
+        participant T2 as Request 2
+        participant DB
+        T1->>DB: Check Balance ($100 >= $80)
+        T2->>DB: Check Balance ($100 >= $80)
+        T1->>DB: Deduct $80
+        T2->>DB: Deduct $80 (Overdraft Bug!)
     translations:
       en:
         name: TOCTOU (Time-of-Check to Time-of-Use) Race Condition
@@ -120,6 +133,10 @@ terms:
       - output-encoding-sanitization
       - defense-in-depth
       - indirect-prompt-injection
+    diagram: |
+      flowchart LR
+        Input["1. Malicious Payload Saved Safely"] --> DB[("Database")]
+        DB -->|"2. Later Read as Trusted"| Unsafe["3. Concatenated into Query / HTML -> Exploit"]
     translations:
       en:
         name: Second-Order Injection
@@ -422,6 +439,11 @@ terms:
       - open-redirect-prevention
       - oidc-discovery
       - csrf-synchronizer-token
+    diagram: |
+      flowchart LR
+        Attacker["Attacker Starts OAuth Flow"] --> Link["Sends Callback URL to Victim"]
+        Link --> Victim["Victim Completes Callback"]
+        Victim -.->|"Missing state Check"| Bind["Victim Logged Into Attacker Account"]
     translations:
       en:
         name: OAuth Mix-Up & Login CSRF
@@ -552,6 +574,10 @@ terms:
       - optimistic-locking
       - pessimistic-locking
       - idempotency
+    diagram: |
+      flowchart LR
+        Attacker["Synchronized HTTP/2 Single-Packet Burst"] -->|"10 Parallel Requests Arrive Together"| App["Non-Atomic Check"]
+        App -.->|"All Pass Before Lock"| Overrun["Coupon Redeemed 10x"]
     translations:
       en:
         name: Single-Packet Limit-Overrun Race Condition
@@ -604,6 +630,13 @@ terms:
       - toctou-race-condition
       - egress-filtering
       - webhook
+    diagram: |
+      sequenceDiagram
+        participant App
+        participant DNS as Attacker DNS (TTL=0)
+        App->>DNS: 1. Validate Hostname -> 93.184.216.34 (Public OK)
+        App->>DNS: 2. Fetch Hostname -> 169.254.169.254 (Metadata IP!)
+        Note over App: Fix: Resolve once, validate IP, pin socket to IP
     translations:
       en:
         name: DNS Rebinding & Time-of-Check IP Bypass

@@ -22,6 +22,11 @@ terms:
       - frame-rate-dependent-logic
       - event-loop-starvation
       - load-shedding
+    diagram: |
+      flowchart LR
+        Slow["Slow Frame (High dt)"] --> Many["Many Catch-Up Physics Steps"]
+        Many --> Slower["Next Frame Even Slower"]
+        Slower --> Many
     translations:
       en:
         name: Spiral of Death (Simulation Catch-Up Collapse)

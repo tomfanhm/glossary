@@ -43,6 +43,18 @@ tags:
 
 在頁面切換或視窗重新聚焦時先立即顯示快取資料，同時在背景靜默重新請求最新資料，若有異動再無縫更新畫面。
 
+```mermaid
+sequenceDiagram
+  participant UI
+  participant Cache
+  participant API
+  UI->>Cache: Request Data
+  Cache-->>UI: Return Stale Data Instantly
+  Cache->>API: Background Revalidate
+  API-->>Cache: Fresh Data
+  Cache-->>UI: Silently Update UI
+```
+
 **Prompt 範例:**
 
 ```text
@@ -59,6 +71,14 @@ tags:
 
 當多個同時掛載的元件對同一個資源鍵發起相同請求時，合併為單一進行中的網路 Promise 並共享回傳結果，避免重複打 API。
 
+```mermaid
+flowchart LR
+  C1["Component A: GET /me"] --> Dedup["In-Flight Request Map"]
+  C2["Component B: GET /me"] --> Dedup
+  Dedup -->|"1 Network Call"| API["Backend API"]
+  API -->|"Broadcast Response"| Dedup
+```
+
 **Prompt 範例:**
 
 ```text
@@ -74,6 +94,16 @@ tags:
 ## 請求取消（AbortController） (Request Cancellation (AbortController))
 
 將 `AbortController.signal` 傳入 `fetch`，在查詢條件變更或元件卸載時中止前一次請求，徹底避免慢速舊回應覆蓋新結果的競態條件。
+
+```mermaid
+sequenceDiagram
+  participant UI
+  participant API
+  UI->>API: Fetch("re") [Controller #1]
+  UI->>UI: User types "react" -> abort(#1)
+  UI->>API: Fetch("react") [Controller #2]
+  API-->>UI: Return "react" results (No stale overwrite)
+```
 
 **Prompt 範例:**
 
@@ -122,6 +152,16 @@ tags:
 ## UI 狀態機 (UI State Machine)
 
 將多步驟流程（如結帳、檔案上傳或播放器）建模為明確的有限狀態與受控事件轉換，從根本消除 `isLoading && isError` 等不可能的布林旗標組合。
+
+```mermaid
+stateDiagram-v2
+  [*] --> idle
+  idle --> loading: SUBMIT
+  loading --> success: RESOLVE
+  loading --> error: REJECT
+  error --> loading: RETRY
+  success --> idle: RESET
+```
 
 **Prompt 範例:**
 
@@ -203,6 +243,12 @@ tags:
 
 透過將查詢提升至路由載入器、以 `Promise.all` 並行發送獨立請求或在導覽意圖階段預載，避免父元件載完才輪到子元件發請求的串行等待。
 
+```mermaid
+flowchart TD
+  Bad["Waterfall: Fetch User -> then Fetch Posts -> then Fetch Comments"]
+  Good["Parallel: Promise.all([Fetch User, Fetch Posts, Fetch Comments])"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -283,6 +329,13 @@ tags:
 
 透過 `BroadcastChannel` API（或 `storage` 事件）在同源的多個瀏覽器分頁之間即時同步登出狀態、主題切換或購物車異動，避免分頁資料分裂。
 
+```mermaid
+flowchart LR
+  Tab1["Tab 1: User Logs Out"] --> BC["BroadcastChannel('auth')"]
+  BC --> Tab2["Tab 2: Clears Session"]
+  BC --> Tab3["Tab 3: Clears Session"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -315,6 +368,14 @@ tags:
 
 在離線期間將使用者的寫入操作連同客戶端產生的冪等鍵存入本地持久化空間並搭配樂觀 UI，待網路恢復後依先進先出（FIFO）順序搭配退避策略重送。
 
+```mermaid
+flowchart LR
+  Action["User Saves Offline"] --> Queue[("IndexedDB Queue")]
+  Queue --> Online{"Back Online?"}
+  Online -->|Yes| Replay["Replay with Idempotency Keys"]
+  Replay --> Server["Backend API"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -346,6 +407,14 @@ tags:
 ## 高韌性 WebSocket 客戶端 (Resilient WebSocket Client)
 
 封裝原生 `WebSocket`，補齊心跳檢測（ping/pong）、含隨機抖動的指數退避重連、斷線期間訊息緩衝，以及重連後的序號缺口補齊機制。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Connecting
+  Connecting --> Connected: Open
+  Connected --> BackoffWait: Disconnect / Missed Heartbeat
+  BackoffWait --> Connecting: Exponential Delay + Jitter
+```
 
 **Prompt 範例:**
 

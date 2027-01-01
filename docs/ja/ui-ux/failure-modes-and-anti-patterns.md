@@ -44,6 +44,11 @@ tags:
 
 既存のモーダルの上にさらにモーダルを開くアンチパターン。Escキーの挙動破綻、背景の二重暗転、フォーカス復帰の崩壊、モバイルでのスクロールロック競合を引き起こす。
 
+```mermaid
+flowchart LR
+  Page["Page"] --> M1["Modal 1"] --> M2["Modal 2"] --> M3["Modal 3 (Lost Context!)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -124,6 +129,14 @@ tags:
 
 一覧カードに判断材料が足りない、あるいは戻る操作でスクロール位置や絞り込み条件がリセットされるため、ユーザーが一覧と詳細ページを何度も往復してしまうナビゲーション失敗モード。
 
+```mermaid
+flowchart LR
+  List["Search Results"] -->|"Click Item 1"| D1["Detail 1 (Wrong)"]
+  D1 -->|"Back"| List
+  List -->|"Click Item 2"| D2["Detail 2 (Wrong)"]
+  D2 -->|"Back"| List
+```
+
 **プロンプト例:**
 
 ```text
@@ -171,6 +184,13 @@ tags:
 ## ローディングフリッカー（スピナーのちらつき） (Loading State Flicker (Flash of Spinner))
 
 30〜80msで終わる高速応答でも即座にスピナーやスケルトンを一瞬表示してしまい、かえってガタついて遅く感じさせる失敗モード。表示遅延（150〜250ms）と一度出た後の最小表示時間（約300ms）で防ぐ。
+
+```mermaid
+flowchart LR
+  Req["Fast Request (60ms)"] --> Delay{"Took > 150ms?"}
+  Delay -->|No| Render["Show Content Directly (No Spinner Flash)"]
+  Delay -->|Yes| Spinner["Show Spinner (Min 300ms Display)"]
+```
 
 **プロンプト例:**
 
@@ -235,6 +255,14 @@ tags:
 ## 未保存変更の喪失（ダーティステート保護） (Unsaved Changes Loss (Dirty-State Guard))
 
 明示的保存が必要なフォームで、背景クリックやメニュー遷移、リロードにより入力内容が警告なく消えてしまう失敗モード。変更有無を正確に追跡し、未変更時や保存済みの誤警告も防ぐ。
+
+```mermaid
+flowchart LR
+  Dirty["Form Has Unsaved Edits"] --> Nav["User Clicks Leave / Back"]
+  Nav --> Guard{"Dirty-State Guard"}
+  Guard -->|Stay| Dirty
+  Guard -->|Discard| Leave["Navigate Away"]
+```
 
 **プロンプト例:**
 

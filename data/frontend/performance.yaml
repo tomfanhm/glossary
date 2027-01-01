@@ -23,6 +23,20 @@ terms:
       - optimistic-locking
       - client-side-prediction
       - state-synchronization-hybrid
+    diagram: |
+      sequenceDiagram
+        participant User
+        participant UI
+        participant Server
+        User->>UI: Click "Like"
+        UI-->>User: Immediately show Liked (Optimistic)
+        UI->>Server: POST /like
+        alt Success
+          Server-->>UI: 200 OK (Confirm state)
+        else Failure
+          Server-->>UI: 500 Error
+          UI-->>User: Rollback UI + Show Error Toast
+        end
     translations:
       en:
         name: Optimistic UI
@@ -48,6 +62,12 @@ terms:
       - throttle
       - virtual-scrolling
       - autosave-with-status
+    diagram: |
+      flowchart LR
+        E1["Keystroke 1"] --> T1["Reset 300ms Timer"]
+        E2["Keystroke 2 (100ms later)"] --> T2["Reset 300ms Timer"]
+        E3["User Stops Typing"] --> Wait["300ms Quiet Period"]
+        Wait --> Fire["Execute Search Once"]
     translations:
       en:
         name: Debounce
@@ -73,6 +93,7 @@ terms:
       - memoization
       - content-visibility
       - interest-management
+    image: assets/diagrams/virtual-scrolling.svg
     translations:
       en:
         name: Virtual Scrolling
@@ -99,6 +120,11 @@ terms:
       - tree-shaking
       - asset-streaming
       - secrets-in-build-artifacts
+    diagram: |
+      flowchart LR
+        Entry["Initial Bundle (Core UI)"] --> RouteA["Lazy Chunk: /dashboard"]
+        Entry --> RouteB["Lazy Chunk: /settings"]
+        Entry --> Modal["Lazy Chunk: Chart Library"]
     translations:
       en:
         name: Code Splitting
@@ -123,6 +149,11 @@ terms:
       - virtual-scrolling
       - code-splitting
       - dirty-flag-pattern
+    diagram: |
+      flowchart LR
+        Call["fn(args)"] --> Check{"Args in Cache?"}
+        Check -->|Hit| Return["Return Cached Result"]
+        Check -->|Miss| Compute["Compute -> Save -> Return"]
     translations:
       en:
         name: Memoization
@@ -146,6 +177,11 @@ terms:
     related:
       - debounce
       - request-animation-frame
+    diagram: |
+      flowchart LR
+        E1["Scroll Event 0ms"] --> Fire1["Run Immediately"]
+        E2["Events 10ms–90ms"] --> Drop["Ignore During Cooldown"]
+        E3["Event 100ms"] --> Fire2["Run Again"]
     translations:
       en:
         name: Throttle
@@ -169,6 +205,11 @@ terms:
     related:
       - request-animation-frame
       - gpu-composited-animations
+    diagram: |
+      flowchart LR
+        Loop["For each DOM item"] --> Write["Write Style (Invalidates Layout)"]
+        Write --> Read["Read offsetHeight (Forces Reflow)"]
+        Read --> Loop
     translations:
       en:
         name: Layout Thrashing
@@ -265,6 +306,14 @@ terms:
       - request-idle-callback
       - event-loop-starvation
       - cross-origin-isolation-headers
+    diagram: |
+      sequenceDiagram
+        participant Main as Main Thread (UI 60fps)
+        participant Worker as Web Worker
+        Main->>Worker: postMessage(heavyData)
+        Note over Main: UI stays smooth & responsive
+        Worker->>Worker: Compute / Parse
+        Worker-->>Main: postMessage(result)
     translations:
       en:
         name: Web Worker Offloading
@@ -512,6 +561,11 @@ terms:
       - web-worker-offloading
       - long-animation-frames-api
       - doherty-threshold
+    diagram: |
+      flowchart LR
+        T1["Chunk 1 (15ms)"] --> Yield["await scheduler.yield()"]
+        Yield --> Paint["Browser Handles Input & Paint"]
+        Paint --> T2["Chunk 2 (15ms)"]
     translations:
       en:
         name: "Main-Thread Yielding (`scheduler.yield()`)"

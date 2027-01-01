@@ -54,6 +54,14 @@ tags:
 
 ネットワーク・アプリケーション・データベース・ランタイムの各境界に独立したセキュリティ制御を重層配置し、単一のバグや設定ミスによる全面侵害を防ぐ設計思想。
 
+```mermaid
+flowchart LR
+  Req["Request"] --> L1["1. Edge WAF & Rate Limit"]
+  L1 --> L2["2. Auth & RBAC"]
+  L2 --> L3["3. Input Validation"]
+  L3 --> L4["4. Parameterized DB & RLS"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -118,6 +126,13 @@ Kubernetes Deploymentの全コンテナの `securityContext` を強化してく�
 
 ソースコードを解析するSAST（Semgrep/CodeQL）と、稼働中ステージング環境を検証するDAST（OWASP ZAP/Nuclei）をCIへ統合し、実装バグと実行時設定ミスの双方を自動検知する仕組み。
 
+```mermaid
+flowchart LR
+  Code["Source Code"] --> SAST["SAST (Static Code Analysis)"]
+  SAST --> Build["Build & Deploy Staging"]
+  Build --> DAST["DAST (Dynamic Running App Probing)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -133,6 +148,12 @@ PRのブロッキングチェックとしてSemgrep（OWASP Top 10およびカ�
 ## 改ざん検知可能な監査ログ（Tamper-Evident Audit Logging） (Tamper-Evident Audit Logging)
 
 ログイン・権限変更・シークレット参照・データ出力などの重要イベントを追記専用かつハッシュチェーン化またはWORM（`S3 Object Lock`）保護されたストアへ保存し、侵害後の証跡隠滅を防ぐ仕組み。
+
+```mermaid
+flowchart LR
+  E1["Entry 1 (Hash H1)"] --> E2["Entry 2 (Prev: H1 -> Hash H2)"]
+  E2 --> E3["Entry 3 (Prev: H2 -> Hash H3)"]
+```
 
 **プロンプト例:**
 
@@ -165,6 +186,12 @@ PRのブロッキングチェックとしてSemgrep（OWASP Top 10およびカ�
 ## 信頼できないコードのサンドボックス実行 (Sandboxed Untrusted Code Execution)
 
 ユーザー定義プラグインやAI生成コードをNode.jsの `vm` や `eval` ではなく、Firecracker・gVisor・WebAssembly（WASI）・独立V8 Isolateなどの強固な隔離環境でCPU/メモリ/時間制限・無ネットワークで実行する手法。
+
+```mermaid
+flowchart LR
+  Untrusted["Untrusted User Code"] --> Sandbox["Isolated MicroVM / Container (No Net, Low Mem, Timeout)"]
+  Sandbox -->|"Validated Stdout Only"| Host["Host App"]
+```
 
 **プロンプト例:**
 

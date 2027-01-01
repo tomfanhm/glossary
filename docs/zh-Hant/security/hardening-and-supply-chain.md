@@ -54,6 +54,14 @@ tags:
 
 在網路、應用程式、資料庫與執行期邊界堆疊多層彼此獨立的安全控制措施，確保任何單一漏洞或設定失誤都不會導致整個系統淪陷。
 
+```mermaid
+flowchart LR
+  Req["Request"] --> L1["1. Edge WAF & Rate Limit"]
+  L1 --> L2["2. Auth & RBAC"]
+  L2 --> L3["3. Input Validation"]
+  L3 --> L4["4. Parameterized DB & RLS"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -118,6 +126,13 @@ tags:
 
 在 CI 流程中結合靜態應用程式安全測試（以 Semgrep／CodeQL 掃描原始碼）與動態安全測試（以 OWASP ZAP／Nuclei 掃描預備環境），同時攔截程式碼漏洞與執行期設定疏失。
 
+```mermaid
+flowchart LR
+  Code["Source Code"] --> SAST["SAST (Static Code Analysis)"]
+  SAST --> Build["Build & Deploy Staging"]
+  Build --> DAST["DAST (Dynamic Running App Probing)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -133,6 +148,12 @@ tags:
 ## 防竄改稽核日誌（Tamper-Evident Audit Logging） (Tamper-Evident Audit Logging)
 
 將安全關鍵事件（登入、權限變更、機密存取、資料匯出）寫入僅能附加、具雜湊鏈結或 WORM 唯寫鎖定（如 `S3 Object Lock`）的儲存區，確保即使管理員帳號淪陷也無法無聲抹除歷史紀錄。
+
+```mermaid
+flowchart LR
+  E1["Entry 1 (Hash H1)"] --> E2["Entry 2 (Prev: H1 -> Hash H2)"]
+  E2 --> E3["Entry 3 (Prev: H2 -> Hash H3)"]
+```
 
 **Prompt 範例:**
 
@@ -165,6 +186,12 @@ tags:
 ## 不可信程式碼沙箱執行（Sandboxed Code Execution） (Sandboxed Untrusted Code Execution)
 
 將使用者外掛、自訂腳本或 AI 產生的程式碼嚴格隔離於硬體／微虛擬機層級沙箱（Firecracker、gVisor、WebAssembly WASI 或獨立 V8 Isolate）中，強制限制 CPU、記憶體、逾時與斷網，絕不使用 Node.js `vm` 或 `eval`。
+
+```mermaid
+flowchart LR
+  Untrusted["Untrusted User Code"] --> Sandbox["Isolated MicroVM / Container (No Net, Low Mem, Timeout)"]
+  Sandbox -->|"Validated Stdout Only"| Host["Host App"]
+```
 
 **Prompt 範例:**
 

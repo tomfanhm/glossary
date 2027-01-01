@@ -41,6 +41,15 @@ tags:
 
 下流サービスごとにコネクションプール・スレッドプール・並列実行枠を分離し、1つの外部API遅延や障害が共有リソースを枯渇させて無関係な機能まで巻き込むのを防ぐ設計。
 
+```mermaid
+flowchart TD
+  App["Application"] --> P1["Pool A: Payments (10 slots)"]
+  App --> P2["Pool B: Search (20 slots)"]
+  App --> P3["Pool C: Analytics (5 slots)"]
+  P3 -.->|"Exhausted"| Fail["Analytics Degrades Only"]
+  P1 --> Ok["Payments Stay Healthy"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -56,6 +65,15 @@ tags:
 ## ジッター付き指数バックオフ (Exponential Backoff with Jitter)
 
 一時障害のリトライ間隔を指数関数的に伸ばしつつランダムな揺らぎ（ジッター）を加えることで、復旧直後の下流サービスに同時リトライの波（サンダリングハード）が殺到するのを防ぐ手法。
+
+```mermaid
+flowchart LR
+  Fail1["Attempt 1 Fails"] --> W1["Wait 1s + random jitter"]
+  W1 --> Fail2["Attempt 2 Fails"]
+  Fail2 --> W2["Wait 2s + random jitter"]
+  W2 --> Fail3["Attempt 3 Fails"]
+  Fail3 --> W3["Wait 4s + random jitter"]
+```
 
 **プロンプト例:**
 
@@ -73,6 +91,13 @@ tags:
 
 有界バッファやプル型ストリーム、一時停止シグナルで下流の処理限界を上流へ伝え、生産者の速度を抑えることでメモリ無制限増加やOOMクラッシュを防ぐフロー制御。
 
+```mermaid
+flowchart LR
+  Prod["Fast Producer"] -->|"Data"| Q["Bounded Buffer (Full)"]
+  Q -.->|"Slow Down / Pause Signal"| Prod
+  Q --> Cons["Slower Consumer"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -89,6 +114,14 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 `SIGTERM`/`SIGINT` 受信時にReadinessを失敗状態へ切り替え、新規受付を停止して処理中リクエストを期限内に完了させてからDB・ブローカー接続を安全に閉じる終了処理。
 
+```mermaid
+flowchart LR
+  Sig["SIGTERM Received"] --> Stop["Stop Accepting New Requests"]
+  Stop --> Drain["Wait for In-Flight Requests"]
+  Drain --> Close["Close DB & Queue Connections"]
+  Close --> Exit["Exit Code 0"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -104,6 +137,14 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 ## ロードシェディング（負荷制限・間引き） (Load Shedding)
 
 飽和しきい値を超えた際にサーバー入口で余剰または低優先度リクエストを意図的に早期拒否（HTTP 503）し、重要トラフィックの健全なレイテンシと生存性を守る過負荷対策。
+
+```mermaid
+flowchart LR
+  Traffic["Traffic Spike"] --> Check{"Queue / CPU Overloaded?"}
+  Check -->|Normal| Serve["Process Normally"]
+  Check -->|Overloaded| Shed["Drop Low-Priority Requests (503)"]
+  Check -->|Critical Path| Serve
+```
 
 **プロンプト例:**
 
@@ -296,6 +337,13 @@ Node.js APIのイベントループ枯渇を監査してください。PDF生成
 ## キューベース負荷平準化パターン（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)
 
 バースト的なトラフィックを発生させるプロデューサーと固定容量のバックエンドの間に永続キューを緩衝材として挟み、ワーカーが安定した持続可能な速度で処理することで下流DBの過負荷を防ぐパターン。
+
+```mermaid
+flowchart LR
+  Spike["Spiky Producers"] --> Q[("Message Queue")]
+  Q -->|"Steady Rate"| Worker["Backend Workers"]
+  Worker --> DB[("Database")]
+```
 
 **プロンプト例:**
 

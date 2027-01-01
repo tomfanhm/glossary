@@ -114,6 +114,13 @@ tags:
 
 當新版本已執行破壞性資料庫遷移，或在快取／佇列寫入舊版無法解析的新格式資料時，執行自動回滾反而會讓前一個版本（N-1）啟動即崩潰。
 
+```mermaid
+flowchart LR
+  V2["Deploy v2 + Destructive Column Drop"] --> Bug["v2 Fails in Prod"]
+  Bug --> Rollback["Rollback Code to v1"]
+  Rollback --> Crash["v1 Crashes: Missing Column!"]
+```
+
 **Prompt 範例:**
 
 ```text

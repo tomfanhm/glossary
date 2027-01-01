@@ -5,6 +5,7 @@ import {
   DOMAINS,
   LANGUAGES,
   LANGUAGE_LABELS,
+  ROOT_DIR,
   VAULT_DIR,
   buildTermIndex,
   loadGlossaryFiles,
@@ -42,6 +43,17 @@ function renderAtomicNote(termEntry, termMap) {
   ].join('\n');
 
   const lines = [frontmatter, '', `# ${termEntry.term}`, ''];
+
+  if (termEntry.diagram?.trim()) {
+    lines.push('```mermaid');
+    lines.push(termEntry.diagram.trim());
+    lines.push('```', '');
+  }
+
+  if (termEntry.image?.trim()) {
+    const normalizedImage = termEntry.image.trim().replace(/\\/g, '/').replace(/^\/+/, '');
+    lines.push(`![${termEntry.term}](../${normalizedImage})`, '');
+  }
 
   for (const lang of LANGUAGES) {
     const tr = termEntry.translations[lang];
@@ -116,6 +128,15 @@ function buildObsidianVault() {
 
   fs.rmSync(VAULT_DIR, { recursive: true, force: true });
   fs.mkdirSync(VAULT_DIR, { recursive: true });
+
+  const hasImages = [...termMap.values()].some((t) => Boolean(t.image?.trim()));
+  if (hasImages) {
+    const srcDiagramsDir = path.join(ROOT_DIR, 'assets', 'diagrams');
+    const destDiagramsDir = path.join(VAULT_DIR, 'assets', 'diagrams');
+    if (fs.existsSync(srcDiagramsDir)) {
+      fs.cpSync(srcDiagramsDir, destDiagramsDir, { recursive: true });
+    }
+  }
 
   let noteCount = 0;
 

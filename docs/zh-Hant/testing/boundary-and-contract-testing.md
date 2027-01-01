@@ -39,6 +39,12 @@ tags:
 
 在整合測試中將真實 HTTP 請求回應（或訊息事件）自動對照權威 OpenAPI、JSON Schema 或 Protobuf 規格驗證，確保文件與實作永不脫節。
 
+```mermaid
+flowchart LR
+  Spec["Shared OpenAPI / JSON Schema"] --> Prod["Provider Tests Verify Responses"]
+  Spec --> Cons["Consumer Tests Verify Requests"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -55,6 +61,14 @@ tags:
 
 使用生成式測試框架（如 fast-check、Hypothesis、proptest）自動產生數百組隨機輸入來驗證普適領域不變量，而非只測少數手挑範例，能揪出罕見編碼與溢位錯誤。
 
+```mermaid
+flowchart LR
+  Gen["Generator: 100s of Random Inputs"] --> Run["Execute Function"]
+  Run --> Inv{"Invariant Holds?"}
+  Inv -->|Yes| Next["Next Input"]
+  Inv -->|No| Shrink["Shrink to Minimal Failing Case"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -70,6 +84,12 @@ tags:
 ## 反例縮減 (Counterexample Shrinking)
 
 性質導向測試在發現失敗輸入後，自動將龐大雜亂的輸入逐步化簡為仍能觸發該錯誤的最小反例，方便直接轉為回歸測試。
+
+```mermaid
+flowchart LR
+  Fail["Failing Input: [941, -12, 0, 88, 7]"] --> S1["Try Smaller: [-12, 0]"]
+  S1 --> S2["Minimal Repro: [-1, 0]"]
+```
 
 **Prompt 範例:**
 
@@ -103,6 +123,14 @@ tags:
 
 透過 Stryker 或 PITest 等工具自動在程式碼中注入微小人造缺陷（如將 `<` 改為 `<=`、反轉條件或刪除敘述），驗證測試套件在邏輯被破壞時是否真的會失敗。
 
+```mermaid
+flowchart LR
+  Src["Source Code"] --> Mut["Inject Small Fault (e.g. > to >=)"]
+  Mut --> Suite["Run Test Suite"]
+  Suite -->|Test Fails| Killed["Mutant Killed (Good!)"]
+  Suite -->|All Pass| Survived["Mutant Survived (Weak Test!)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -118,6 +146,11 @@ tags:
 ## 邊界值分析（BVA） (Boundary Value Analysis (BVA))
 
 系統性針對臨界邊緣（`min - 1`、`min`、`min + 1`、`max - 1`、`max`、`max + 1`、空值與單一元素）設計測資，精準捕捉差一錯誤與開閉區間漏洞。
+
+```mermaid
+flowchart LR
+  Below["Min - 1 (Invalid)"] --- Min["Min (Valid)"] --- Mid["Normal"] --- Max["Max (Valid)"] --- Above["Max + 1 (Invalid)"]
+```
 
 **Prompt 範例:**
 
@@ -167,6 +200,12 @@ tags:
 
 隨機產生一連串具狀態的操作指令（建立、修改、取消、退款），同步在真實系統與簡化參考模型上執行並比對狀態，專抓非法狀態轉移與複雜順序漏洞。
 
+```mermaid
+flowchart LR
+  Model["Simplified Reference Model"] -->|"Apply Random Command"| Compare{"Model State == System State?"}
+  SUT["Real System Under Test"] -->|"Apply Same Command"| Compare
+```
+
 **Prompt 範例:**
 
 ```text
@@ -183,6 +222,14 @@ tags:
 
 將完全相同的輸入同時送入兩個獨立實作（如舊版引擎與新版引擎、直覺參考演算法與最佳化版本），只要輸出出現任何差異即標記為潛在缺陷。
 
+```mermaid
+flowchart LR
+  Input["Same Test Input"] --> Old["Reference / Legacy Impl"]
+  Input --> New["New / Optimized Impl"]
+  Old --> Diff{"Outputs Identical?"}
+  New --> Diff
+```
+
 **Prompt 範例:**
 
 ```text
@@ -198,6 +245,14 @@ tags:
 ## 往返不變性 (Round-Trip Property)
 
 驗證互為反運算的轉換配對（如 `decode(encode(x)) === x`、`parse(format(ast))` 或序列化／反序列化）在任意輸入下都能無損還原原始資料的代數測試性質。
+
+```mermaid
+flowchart LR
+  X["Original Data (x)"] --> Enc["Encode / Serialize"]
+  Enc --> Wire["Serialized Form"]
+  Wire --> Dec["Decode / Deserialize"]
+  Dec --> Check{"Result == x?"}
+```
 
 **Prompt 範例:**
 
@@ -246,6 +301,14 @@ tags:
 ## 視覺回歸測試 (Visual Regression Testing)
 
 在確定性瀏覽器環境中針對不同視窗尺寸與佈景主題擷取畫面截圖，並進行像素或感知差異比對，專門捕捉 CSS 排版跑版、截斷與元件重疊問題。
+
+```mermaid
+flowchart LR
+  Base["Baseline Screenshot"] --> Diff{"Pixel / Structural Diff"}
+  Curr["Current PR Screenshot"] --> Diff
+  Diff -->|Changed| Review["Flag Visual Diff for Approval"]
+  Diff -->|Identical| Pass["Pass"]
+```
 
 **Prompt 範例:**
 

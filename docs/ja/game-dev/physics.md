@@ -46,6 +46,14 @@ tags:
 
 経過時間を蓄積して一定間隔（例：1/60秒）で物理更新を回し、余剰時間の割合で描画座標を補間することで、可変フレームレートでも安定した物理挙動を保つループ設計。
 
+```mermaid
+flowchart LR
+  DT["Frame deltaTime (Clamped)"] --> Acc["accumulator += dt"]
+  Acc --> Loop{"accumulator >= fixedStep?"}
+  Loop -->|Yes| Step["PhysicsStep(fixedStep); acc -= fixedStep"] --> Loop
+  Loop -->|No| Render["Render(alpha = acc / fixedStep)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -61,6 +69,8 @@ tags:
 ## 連続衝突判定（CCD） (Continuous Collision Detection (CCD))
 
 フレーム間の移動軌跡に沿ってコライダーをスイープして正確な衝突時刻を求めることで、高速な弾丸やダッシュ中のキャラが薄い壁をすり抜けるトンネリングを防ぐ手法。
+
+![Continuous Collision Detection (CCD)](../../../assets/diagrams/continuous-collision-detection.svg)
 
 **プロンプト例:**
 
@@ -78,6 +88,8 @@ tags:
 
 2D/3D空間を均等なセルに分割してハッシュテーブルで管理し、多数の動的エンティティに対する広域衝突判定や近傍探索をほぼO(1)で処理するデータ構造。
 
+![Spatial Hash Grid](../../../assets/diagrams/spatial-hash-grid.svg)
+
 **プロンプト例:**
 
 ```text
@@ -93,6 +105,8 @@ O(n²)の敵同士の総当たり衝突ループを2D空間ハッシュグリッ
 ## 四分木・八分木 (Quadtree & Octree)
 
 オブジェクトが集中する領域だけを2Dなら4分割、3Dなら8分割で再帰的に細分化し、密度に偏りがある広大なワールドの範囲検索やカリングを高速化する木構造。
+
+![Quadtree & Octree](../../../assets/diagrams/quadtree-and-octree.svg)
 
 **プロンプト例:**
 
@@ -110,6 +124,8 @@ O(n²)の敵同士の総当たり衝突ループを2D空間ハッシュグリッ
 
 シーン内のオブジェクトを入れ子の境界ボックス（AABB）二分木として整理し、レイキャストや広域衝突判定で不要な部分木を対数時間で枝刈りする空間構造。
 
+![Bounding Volume Hierarchy (BVH)](../../../assets/diagrams/bounding-volume-hierarchy.svg)
+
 **プロンプト例:**
 
 ```text
@@ -125,6 +141,8 @@ O(n²)の敵同士の総当たり衝突ループを2D空間ハッシュグリッ
 ## 分離軸定理（SAT） (Separating Axis Theorem (SAT))
 
 2つの凸多角形・凸多面体を各辺の法線軸へ射影し、隙間がある軸が1つでもあれば非衝突、なければ最小重なり軸から最小移動ベクトル（MTV）を算出する衝突判定法。
+
+![Separating Axis Theorem (SAT)](../../../assets/diagrams/separating-axis-theorem.svg)
 
 **プロンプト例:**
 

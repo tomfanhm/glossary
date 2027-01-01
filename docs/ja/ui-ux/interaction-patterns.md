@@ -46,6 +46,11 @@ tags:
 
 最初は必要最小限の選択肢だけを表示し、詳細や高度な設定はユーザーの操作に応じて展開することで認知負荷を下げる手法。
 
+```mermaid
+flowchart LR
+  Basic["Primary Screen: 80% Common Options"] -->|"Click Advanced"| Detail["Expanded Panel: 20% Power Settings"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -77,6 +82,8 @@ tags:
 ## スケルトンスクリーン (Skeleton Screen)
 
 コンテンツ読み込み中に最終レイアウトを模したプレースホルダーを表示し、体感待ち時間とレイアウトシフトを抑えるパターン。
+
+![Skeleton Screen](../../../assets/diagrams/skeleton-screen.svg)
 
 **プロンプト例:**
 
@@ -174,6 +181,13 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 取り消し不可能な重大操作に対して、リソース名の入力や長押しなどの意図的な摩擦を設け、反射的な誤操作を防ぐパターン。
 
+```mermaid
+flowchart LR
+  Click["Delete Account"] --> Modal["Confirm Dialog: Explain Consequence + Type Name"]
+  Modal -->|Confirm| Delete["Execute Destructive Action"]
+  Modal -->|Cancel| Safe["Return Safely"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -189,6 +203,13 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 ## 取り消し可能なアクション (Undoable Action)
 
 元に戻せる操作では煩わしい確認ダイアログを出さず即座に実行し、一定時間内に操作を取り消せる「元に戻す」付きトーストを提示するパターン。
+
+```mermaid
+flowchart LR
+  Del["User Deletes Item"] --> Soft["Remove from UI + Show Undo Toast (5s)"]
+  Soft -->|"Clicks Undo"| Restore["Restore Immediately"]
+  Soft -->|"Timer Expires"| Commit["Commit Permanent Delete"]
+```
 
 **プロンプト例:**
 
@@ -286,6 +307,16 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 
 編集内容をバックグラウンドで継続的に保存しつつ、「保存中…」「保存済み」「オフライン再試行中」などの状態を明示し、作業消失への不安をなくすパターン。
 
+```mermaid
+stateDiagram-v2
+  [*] --> Saved
+  Saved --> Unsaved: User Edits
+  Unsaved --> Saving: Debounce Fires
+  Saving --> Saved: 200 OK
+  Saving --> Error: Network Fail
+  Error --> Saving: Retry
+```
+
 **プロンプト例:**
 
 ```text
@@ -302,6 +333,8 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 
 一覧リストと選択項目の詳細ビューを並べて表示し、画面遷移やスクロール位置の喪失なしに複数の項目を素早く確認・切り替えられるレイアウトパターン。
 
+![Master-Detail Pattern](../../../assets/diagrams/master-detail.svg)
+
 **プロンプト例:**
 
 ```text
@@ -317,6 +350,13 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 ## インラインバリデーション (Inline Validation)
 
 フォームの各入力欄のすぐそばで検証結果を表示する手法。「早めの成功表示・遅めのエラー表示」に従い、フォーカス離脱時にエラーを出し、修正された瞬間に解消する。
+
+```mermaid
+flowchart LR
+  Type["User Types Field"] --> Blur["On Blur: Validate"]
+  Blur -->|Invalid| Err["Show Inline Error"]
+  Err -->|"User Fixes"| Reval["Clear Error Immediately on Keystroke"]
+```
 
 **プロンプト例:**
 
@@ -397,6 +437,13 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 ## コンテキスト型パーミッション・プライミング (Contextual Permission Priming)
 
 カメラ・通知・位置情報などのOS／ブラウザ権限リクエストを起動直後に求めず、依存機能を使う瞬間に短い事前説明カードで利点と保留選択肢を提示してから正式プロンプトを出す手法。
+
+```mermaid
+flowchart LR
+  Action["User Taps 'Take Photo'"] --> Prime["In-App Explainer: Why Camera Is Needed"]
+  Prime -->|"Continue"| OS["Trigger Native OS Permission Prompt"]
+  Prime -->|"Not Now"| Defer["Keep OS Prompt Unspent"]
+```
 
 **プロンプト例:**
 

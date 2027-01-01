@@ -25,6 +25,9 @@ terms:
       - accessible-treeview-pattern
       - import-on-interaction
       - just-in-time-context-retrieval
+    diagram: |
+      flowchart LR
+        Basic["Primary Screen: 80% Common Options"] -->|"Click Advanced"| Detail["Expanded Panel: 20% Power Settings"]
     translations:
       en:
         name: Progressive Disclosure
@@ -75,6 +78,7 @@ terms:
       - cumulative-layout-shift
       - accessible-feed-pattern
       - third-party-facade
+    image: assets/diagrams/skeleton-screen.svg
     translations:
       en:
         name: Skeleton Screen
@@ -227,6 +231,11 @@ terms:
       - step-up-authentication
       - human-in-the-loop
       - accessible-alert-dialog
+    diagram: |
+      flowchart LR
+        Click["Delete Account"] --> Modal["Confirm Dialog: Explain Consequence + Type Name"]
+        Modal -->|Confirm| Delete["Execute Destructive Action"]
+        Modal -->|Cancel| Safe["Return Safely"]
     translations:
       en:
         name: Destructive Confirmation
@@ -252,6 +261,11 @@ terms:
       - optimistic-ui
       - micro-interaction
       - command-pattern-input
+    diagram: |
+      flowchart LR
+        Del["User Deletes Item"] --> Soft["Remove from UI + Show Undo Toast (5s)"]
+        Soft -->|"Clicks Undo"| Restore["Restore Immediately"]
+        Soft -->|"Timer Expires"| Commit["Commit Permanent Delete"]
     translations:
       en:
         name: Undoable Action
@@ -399,6 +413,14 @@ terms:
       - actionable-error-state
       - debounce
       - offline-mutation-queue
+    diagram: |
+      stateDiagram-v2
+        [*] --> Saved
+        Saved --> Unsaved: User Edits
+        Unsaved --> Saving: Debounce Fires
+        Saving --> Saved: 200 OK
+        Saving --> Error: Network Fail
+        Error --> Saving: Retry
     translations:
       en:
         name: Autosave with Status Indicator
@@ -423,6 +445,7 @@ terms:
       - spatial-continuity
       - bulk-actions
       - url-as-state
+    image: assets/diagrams/master-detail.svg
     translations:
       en:
         name: Master-Detail Pattern
@@ -448,6 +471,11 @@ terms:
       - actionable-error-state
       - form-schema-validation
       - aria-describedby-errors
+    diagram: |
+      flowchart LR
+        Type["User Types Field"] --> Blur["On Blur: Validate"]
+        Blur -->|Invalid| Err["Show Inline Error"]
+        Err -->|"User Fixes"| Reval["Clear Error Immediately on Keystroke"]
     translations:
       en:
         name: Inline Validation
@@ -577,6 +605,11 @@ terms:
       - ux-microcopy
       - anti-dark-pattern-design
       - step-up-authentication
+    diagram: |
+      flowchart LR
+        Action["User Taps 'Take Photo'"] --> Prime["In-App Explainer: Why Camera Is Needed"]
+        Prime -->|"Continue"| OS["Trigger Native OS Permission Prompt"]
+        Prime -->|"Not Now"| Defer["Keep OS Prompt Unspent"]
     translations:
       en:
         name: Contextual Permission Priming

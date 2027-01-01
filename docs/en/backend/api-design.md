@@ -44,6 +44,21 @@ tags:
 
 Guarantee that repeating the same API request multiple times produces the same server state as executing it once, preventing duplicate side effects on retries.
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Store as Idempotency Store
+  Client->>API: POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Miss)
+  API->>API: Process Charge
+  API->>Store: Save Response for abc-123
+  API-->>Client: 200 OK (Charge #1)
+  Client->>API: Retry POST /charges (Key: abc-123)
+  API->>Store: Check Key abc-123 (Hit)
+  API-->>Client: 200 OK (Cached Charge #1, No Re-Charge)
+```
+
 **Prompt Example:**
 
 ```text
@@ -59,6 +74,13 @@ Make `POST /v1/charges` idempotent by requiring an `Idempotency-Key` header, sto
 ## Rate Limiting
 
 Cap how many requests a client or token can make within a time window to protect backend services from abuse and traffic spikes.
+
+```mermaid
+flowchart LR
+  Req["Client Request"] --> Limiter{"Tokens Available?"}
+  Limiter -->|Yes| Allow["Consume Token -> Forward to API"]
+  Limiter -->|No| Deny["Reject 429 + Retry-After"]
+```
 
 **Prompt Example:**
 
@@ -92,6 +114,18 @@ Replace offset pagination on `GET /v1/events` with cursor pagination using an op
 
 An HTTP callback triggered automatically by one system to push real-time event notifications to another system's URL, eliminating constant polling.
 
+```mermaid
+sequenceDiagram
+  participant Provider
+  participant YourAPI
+  participant Queue
+  Provider->>YourAPI: POST /webhook (Signed Payload)
+  YourAPI->>YourAPI: Verify HMAC Signature
+  YourAPI->>Queue: Enqueue Event
+  YourAPI-->>Provider: 200 OK (Fast Ack)
+  Queue->>YourAPI: Async Worker Processes Event
+```
+
 **Prompt Example:**
 
 ```text
@@ -107,6 +141,15 @@ Implement a webhook receiver endpoint at `POST /webhooks/stripe` that verifies t
 ## Circuit Breaker
 
 A fault-tolerance wrapper that temporarily stops calling a failing downstream dependency so the system can fail fast and recover instead of cascading outages.
+
+```mermaid
+stateDiagram-v2
+  [*] --> Closed
+  Closed --> Open: Failure Threshold Exceeded
+  Open --> HalfOpen: Cooldown Timer Expires
+  HalfOpen --> Closed: Probe Succeeds
+  HalfOpen --> Open: Probe Fails
+```
 
 **Prompt Example:**
 
@@ -140,6 +183,16 @@ Standardize all API error responses using RFC 9457 Problem Details (`application
 
 Use resource version validators (`ETag`) with `If-None-Match` for bandwidth-saving 304 caching and `If-Match` for preventing lost updates via HTTP optimistic concurrency.
 
+```mermaid
+sequenceDiagram
+  participant Client
+  participant Server
+  Client->>Server: GET /items/1
+  Server-->>Client: 200 OK + ETag: "v4"
+  Client->>Server: GET /items/1 (If-None-Match: "v4")
+  Server-->>Client: 304 Not Modified (Empty Body)
+```
+
 **Prompt Example:**
 
 ```text
@@ -156,6 +209,16 @@ Add `ETag` headers to `GET /v1/documents/:id` supporting `If-None-Match` (return
 
 A standard unidirectional HTTP streaming protocol (`text/event-stream`) where servers push incremental events over a persistent connection with built-in browser reconnection and `Last-Event-ID` resumption.
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Browser->>Server: GET /events (Accept: text/event-stream)
+  Server-->>Browser: data: event 1
+  Server-->>Browser: data: event 2
+  Server-->>Browser: data: event 3 (One-way HTTP stream)
+```
+
 **Prompt Example:**
 
 ```text
@@ -171,6 +234,20 @@ Implement `GET /v1/runs/:id/stream` using Server-Sent Events (`text/event-stream
 ## Asynchronous Request-Reply (HTTP 202)
 
 Decouple long-running operations from HTTP timeouts by immediately returning `202 Accepted` with a `Location` header pointing to a pollable job status resource.
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Worker
+  Client->>API: POST /reports
+  API->>Worker: Enqueue Job #42
+  API-->>Client: 202 Accepted (Location: /jobs/42)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: processing)
+  Client->>API: GET /jobs/42
+  API-->>Client: 200 OK (status: done, result_url)
+```
 
 **Prompt Example:**
 
@@ -235,6 +312,15 @@ Support allowlisted sparse fieldsets on `GET /v1/products?fields=id,sku,price` t
 ## Request Coalescing (Singleflight)
 
 Deduplicate concurrent identical in-flight requests for the same key so only one upstream/database call executes while all other callers share its resolved result.
+
+```mermaid
+flowchart LR
+  R1["Request 1 (Key X)"] --> SF["Singleflight Group"]
+  R2["Request 2 (Key X)"] --> SF
+  R3["Request 3 (Key X)"] --> SF
+  SF -->|"1 Upstream Call"| DB[("Database")]
+  DB -->|"Shared Result"| SF
+```
 
 **Prompt Example:**
 
@@ -347,6 +433,16 @@ Design `POST /v1/invoices:batch` with explicit partial-failure batch semantics: 
 ## Valet Key Pattern
 
 Issue a short-lived, narrowly scoped pre-signed URL or token so clients upload or download large binary objects directly to and from cloud object storage, keeping heavy payload I/O off application servers.
+
+```mermaid
+sequenceDiagram
+  participant Client
+  participant API
+  participant Storage as Object Storage
+  Client->>API: Request Upload Permission
+  API-->>Client: Short-Lived Presigned URL
+  Client->>Storage: Direct PUT File (Bypasses API)
+```
 
 **Prompt Example:**
 

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Frustum and Occlusion Culling">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Frustum &amp; Occlusion Culling — Skip Drawing Invisible Objects</text>
+    <!-- Camera -->
+    <polygon points="48,156 88,136 88,176" fill="#0f172a"/>
+    <text x="66" y="196" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Camera</text>
+    <!-- Frustum cone -->
+    <polygon points="88,156 540,56 540,256" fill="#dbeafe" opacity="0.55" stroke="#2563eb" stroke-width="2"/>
+    <!-- Rendered object -->
+    <rect x="210" y="138" width="38" height="38" rx="4" fill="#16a34a"/>
+    <text x="229" y="192" font-size="10" font-weight="700" fill="#15803d" text-anchor="middle">Drawn</text>
+    <!-- Occluder wall -->
+    <rect x="316" y="114" width="20" height="92" rx="3" fill="#334155"/>
+    <text x="326" y="222" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">Wall</text>
+    <!-- Occluded shadow -->
+    <polygon points="336,114 540,80 540,236 336,206" fill="#94a3b8" opacity="0.3"/>
+    <!-- Occluded object -->
+    <rect x="424" y="142" width="36" height="36" rx="4" fill="#cbd5e1" stroke="#64748b" stroke-dasharray="3 3"/>
+    <text x="442" y="196" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">Occlusion Culled</text>
+    <!-- Outside frustum -->
+    <circle cx="240" cy="72" r="14" fill="#fee2e2" stroke="#dc2626" stroke-dasharray="3 3"/>
+    <text x="240" y="102" font-size="10" font-weight="700" fill="#b91c1c" text-anchor="middle">Frustum Culled</text>
+  
+  </g>
+</svg>

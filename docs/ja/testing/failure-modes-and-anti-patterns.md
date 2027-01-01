@@ -383,6 +383,12 @@ UI文言の微調整のたびに壊れる `checkout.spec.ts` の脆いテスト�
 
 前のテストが残した状態変更やレコードに後続テストが依存するアンチパターン。単独実行・並列実行・順序ランダム化を行うと連鎖的に失敗する。
 
+```mermaid
+flowchart LR
+  T1["Test 1: Create User"] -.->|"Mutates Shared State"| T2["Test 2: Update User"]
+  T1 -.->|"If T1 Fails or Reorders"| Boom["T2 Fails Cascadingly (Anti-Pattern)"]
+```
+
 **プロンプト例:**
 
 ```text

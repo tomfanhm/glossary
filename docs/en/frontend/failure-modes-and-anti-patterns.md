@@ -37,6 +37,13 @@ tags:
 
 A bug where an event listener, timer, WebSocket callback, or effect captures an outdated lexical binding of state or props from an earlier render and silently executes against stale values.
 
+```mermaid
+flowchart LR
+  R1["Render #1 (count = 0)"] --> CB["Callback Captures count = 0"]
+  R2["Render #2 (count = 1)"] -.->|"Effect Not Updated"| CB
+  CB --> Bug["Reads Stale 0 Instead of 1"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -53,6 +60,13 @@ Audit `useAutoSave` for stale closures: replace the `setInterval` callback's dir
 
 A failure mode where overlapping concurrent optimistic mutations restore an outdated whole-state snapshot on error, clobbering newer valid mutations or leaving orphaned temporary IDs behind.
 
+```mermaid
+flowchart LR
+  M1["Mutation 1 (Optimistic)"] --> M2["Mutation 2 (Optimistic)"]
+  M1 -.->|"Fails Late"| Bad["Naive Snapshot Rollback Wipes M2!"]
+  M1 -.->|"Safe Fix"| Good["Re-derive State or Revalidate Query"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -68,6 +82,17 @@ Fix the optimistic rollback desync in `useToggleBookmark`: track mutations per i
 ## Double-Submit & Duplicate Mutation Race
 
 A race condition where rapid double-clicks, held Enter keys, or flaky retries fire duplicate non-idempotent requests before async UI state disables the trigger, creating duplicate orders or charges.
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant API
+  User->>UI: Click Submit (#1)
+  UI->>UI: Disable Button (inFlight = true)
+  User->>UI: Rapid Click (#2) -> Ignored
+  UI->>API: Single POST with Idempotency Key
+```
 
 **Prompt Example:**
 

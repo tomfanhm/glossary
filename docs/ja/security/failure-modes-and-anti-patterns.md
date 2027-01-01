@@ -47,6 +47,12 @@ tags:
 
 低権限の呼び出し元が高権限サービスを騙し、サービス自身が持つ環境権限を使って本来アクセスできないリソースへ操作を行わせてしまう権限悪用の障害モード。
 
+```mermaid
+flowchart LR
+  Attacker["Low-Privilege Caller"] -->|"Crafts Request"| Deputy["Privileged Service"]
+  Deputy -->|"Uses Own High Privileges"| Target["Protected Resource"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -62,6 +68,17 @@ tags:
 ## TOCTOU（検査と使用の時間差）競合状態 (TOCTOU (Time-of-Check to Time-of-Use) Race Condition)
 
 残高・クォータ・権限・パスなどのセキュリティ検証と後続の状態変更がアトミックでないため、並行リクエストやシンボリックリンク差し替えで検証をすり抜けられる脆弱性。
+
+```mermaid
+sequenceDiagram
+  participant T1 as Request 1
+  participant T2 as Request 2
+  participant DB
+  T1->>DB: Check Balance ($100 >= $80)
+  T2->>DB: Check Balance ($100 >= $80)
+  T1->>DB: Deduct $80
+  T2->>DB: Deduct $80 (Overdraft Bug!)
+```
 
 **プロンプト例:**
 
@@ -110,6 +127,12 @@ JWT検証ミドルウェアをJWTアルゴリズム混同から保護してく�
 ## 二次インジェクション（Second-Order Injection） (Second-Order Injection)
 
 保存時はパラメータ化クエリ等で安全に格納された外部入力を、後からDBより読み出した際に「信頼済みデータ」と誤認して動的SQLやシェルコマンド、HTMLメールへ直接埋め込んでしまう脆弱性。
+
+```mermaid
+flowchart LR
+  Input["1. Malicious Payload Saved Safely"] --> DB[("Database")]
+  DB -->|"2. Later Read as Trusted"| Unsafe["3. Concatenated into Query / HTML -> Exploit"]
+```
 
 **プロンプト例:**
 
@@ -303,6 +326,13 @@ Webキャッシュポイズニングとキャッシュデセプション対策�
 
 セッションに紐づく不透明な `state` の欠如で被害者を攻撃者アカウントへ強制ログインさせるログインCSRFと、複数IdP環境で `iss` パラメータ（RFC 9207）を未検証なため別IdP宛ての認可コードを不正IdPへ送信してしまうミックスアップ攻撃。
 
+```mermaid
+flowchart LR
+  Attacker["Attacker Starts OAuth Flow"] --> Link["Sends Callback URL to Victim"]
+  Link --> Victim["Victim Completes Callback"]
+  Victim -.->|"Missing state Check"| Bind["Victim Logged Into Attacker Account"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -383,6 +413,12 @@ JWT検証ミドルウェアの `jku`・`jwk`・`x5u`・`kid` インジェクシ�
 
 攻撃者がHTTP/2多重化で多数のリクエストを単一TCPパケットに詰めてネットワークジッターを排除し同時到達させることで、使い切りクーポン・残高・MFA試行回数・レート制限の非アトミックな読込→検証→更新ガードを突破するビジネスロジック障害。
 
+```mermaid
+flowchart LR
+  Attacker["Synchronized HTTP/2 Single-Packet Burst"] -->|"10 Parallel Requests Arrive Together"| App["Non-Atomic Check"]
+  App -.->|"All Pass Before Lock"| Overrun["Coupon Redeemed 10x"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -414,6 +450,15 @@ JWT検証ミドルウェアの `jku`・`jwk`・`x5u`・`kid` インジェクシ�
 ## DNSリバインディングと検証時IPバイパス (DNS Rebinding & Time-of-Check IP Bypass)
 
 URL検証時にDNS解決したIPをプライベート網ブロックリストで確認した後、HTTPクライアントに再度DNS解決させてしまうSSRF防御の欠陥。TTL=0の攻撃者DNSが検証時はパブリックIP、接続時は `127.0.0.1` や `169.254.169.254` を返して突破する。
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant DNS as Attacker DNS (TTL=0)
+  App->>DNS: 1. Validate Hostname -> 93.184.216.34 (Public OK)
+  App->>DNS: 2. Fetch Hostname -> 169.254.169.254 (Metadata IP!)
+  Note over App: Fix: Resolve once, validate IP, pin socket to IP
+```
 
 **プロンプト例:**
 

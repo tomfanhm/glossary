@@ -150,6 +150,11 @@ terms:
       - zero-downtime-deployment
       - canary-release
       - breaking-schema-evolution
+    diagram: |
+      flowchart LR
+        V2["Deploy v2 + Destructive Column Drop"] --> Bug["v2 Fails in Prod"]
+        Bug --> Rollback["Rollback Code to v1"]
+        Rollback --> Crash["v1 Crashes: Missing Column!"]
     translations:
       en:
         name: Non-Backward-Compatible Rollback (Schema & Version Skew)

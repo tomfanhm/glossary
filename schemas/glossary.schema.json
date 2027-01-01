@@ -104,6 +104,16 @@
             "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
           }
         },
+        "diagram": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional raw Mermaid diagram syntax (without triple-backtick fences)."
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Optional repo-relative path to a diagram image file (e.g., assets/diagrams/coyote-time.svg)."
+        },
         "translations": {
           "type": "object",
           "additionalProperties": false,

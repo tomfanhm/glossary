@@ -39,6 +39,18 @@ tags:
 
 動的に生成したコードベリファイアとSHA-256チャレンジで認可コードを元のクライアントに紐付け、認可コード横取り攻撃を防ぐOAuth 2.0拡張仕様。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant Auth as Auth Server
+  App->>App: Generate code_verifier & SHA256(code_challenge)
+  App->>Auth: Authorize Request + code_challenge
+  Auth-->>App: Authorization Code
+  App->>Auth: Token Request + Code + code_verifier
+  Auth->>Auth: Verify SHA256(verifier) == challenge
+  Auth-->>App: Access Token
+```
+
 **プロンプト例:**
 
 ```text
@@ -54,6 +66,12 @@ SPA向けにPKCE（S256）を用いたOAuth 2.0認可コードフローを実装
 ## リフレッシュトークンローテーションと再利用検知 (Refresh Token Rotation & Reuse Detection)
 
 更新リクエストのたびに新しいリフレッシュトークンを発行して旧トークンを無効化し、使用済みトークンの再送信を検知した場合はトークンファミリー全体を即座に失効させる手法。
+
+```mermaid
+flowchart LR
+  RT1["Refresh Token #1"] -->|"Exchange"| RT2["Issue New RT #2 + Invalidate RT #1"]
+  RT1 -.->|"Stolen Replay Detected!"| Revoke["Revoke Entire Token Family"]
+```
 
 **プロンプト例:**
 
@@ -119,6 +137,16 @@ SPA向けにPKCE（S256）を用いたOAuth 2.0認可コードフローを実装
 
 公開鍵暗号とリライングパーティのオリジン束縛によりフィッシング耐性を備えた認証方式。パスワード漏洩やSMS・TOTPの中間者攻撃リスクを根本から排除する。
 
+```mermaid
+sequenceDiagram
+  participant User as Device Authenticator
+  participant Server
+  Server-->>User: Random Challenge
+  User->>User: Biometric Unlock + Sign with Private Key
+  User-->>Server: Signed Assertion
+  Server->>Server: Verify with Stored Public Key
+```
+
 **プロンプト例:**
 
 ```text
@@ -134,6 +162,13 @@ WebAuthnパスキーの登録・ログインエンドポイントを実装して
 ## OIDCディスカバリとJWKS検証 (OIDC Discovery & JWKS Verification)
 
 `.well-known/openid-configuration` とJWKSエンドポイントから発行者メタデータとローテーション中の公開鍵を動的に取得し、`iss`・`aud`・`exp`・許可アルゴリズムを厳格に検証する仕組み。
+
+```mermaid
+flowchart LR
+  App["Backend API"] -->|"Fetch /.well-known/openid-configuration"| IdP["Identity Provider"]
+  IdP --> JWKS["Public Keys (JWKS)"]
+  App --> Verify["Verify JWT Signature Locally"]
+```
 
 **プロンプト例:**
 
@@ -166,6 +201,13 @@ OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション
 ## ステップアップ認証 (Step-Up Authentication)
 
 送金先変更・APIキー発行・アカウント削除などの高リスク操作の直前に、MFAやパスキーによる再認証を追加要求してセッション乗っ取り被害を抑える仕組み。
+
+```mermaid
+flowchart LR
+  Req["Sensitive Action (e.g. Wire Transfer)"] --> Check{"Recent Strong Auth?"}
+  Check -->|Yes| Allow["Proceed"]
+  Check -->|No| Prompt["Require Passkey / MFA Re-Auth"] --> Allow
+```
 
 **プロンプト例:**
 
@@ -214,6 +256,18 @@ OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション
 ## OAuth 2.0 デバイス認可グラント (OAuth 2.0 Device Authorization Grant)
 
 CLIや入力制限デバイス向けに、短いユーザーコードを使って別端末のブラウザで認証し、レート制御されたポーリングでトークンを取得するOAuth 2.0フロー（RFC 8628）。
+
+```mermaid
+sequenceDiagram
+  participant TV as CLI / Smart TV
+  participant Auth as Auth Server
+  participant Phone as User Browser
+  TV->>Auth: Request Device Code
+  Auth-->>TV: user_code + verification_uri
+  Phone->>Auth: User Enters user_code & Approves
+  TV->>Auth: Poll Token Endpoint
+  Auth-->>TV: Access Token
+```
 
 **プロンプト例:**
 

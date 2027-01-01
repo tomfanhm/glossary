@@ -39,6 +39,12 @@ tags:
 
 統合テスト中の実HTTPリクエスト／レスポンスやイベントをOpenAPI・JSON Schema・Protobuf仕様に対して自動検証し、ドキュメントと実装の乖離を機械的に防ぐ手法。
 
+```mermaid
+flowchart LR
+  Spec["Shared OpenAPI / JSON Schema"] --> Prod["Provider Tests Verify Responses"]
+  Spec --> Cons["Consumer Tests Verify Requests"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -55,6 +61,14 @@ HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract
 
 手動の例示ではなく、fast-check・Hypothesis・proptest等で数百件のランダム入力を自動生成して普遍的な不変条件（インバリアント）を検証し、想定外の境界バグを発見する手法。
 
+```mermaid
+flowchart LR
+  Gen["Generator: 100s of Random Inputs"] --> Run["Execute Function"]
+  Run --> Inv{"Invariant Holds?"}
+  Inv -->|Yes| Next["Next Input"]
+  Inv -->|No| Shrink["Shrink to Minimal Failing Case"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -70,6 +84,12 @@ HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract
 ## 反例の縮小（シュリンキング） (Counterexample Shrinking)
 
 プロパティベーステストで失敗入力が見つかった際、同じバグを再現する最小・最単純な入力まで自動簡約化し、そのまま回帰テスト化できるようにする仕組み。
+
+```mermaid
+flowchart LR
+  Fail["Failing Input: [941, -12, 0, 88, 7]"] --> S1["Try Smaller: [-12, 0]"]
+  S1 --> S2["Minimal Repro: [-1, 0]"]
+```
 
 **プロンプト例:**
 
@@ -103,6 +123,14 @@ ASTノードのカスタム `Arbitrary` 生成器を `.filter()` に頼らず合
 
 StrykerやPITest等で `<` を `<=` に変える・条件を反転するなど微小な人工バグ（ミュータント）を自動注入し、テストスイートが実際に失敗して検知できるかを測定する手法。
 
+```mermaid
+flowchart LR
+  Src["Source Code"] --> Mut["Inject Small Fault (e.g. > to >=)"]
+  Mut --> Suite["Run Test Suite"]
+  Suite -->|Test Fails| Killed["Mutant Killed (Good!)"]
+  Suite -->|All Pass| Survived["Mutant Survived (Weak Test!)"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -118,6 +146,11 @@ StrykerやPITest等で `<` を `<=` に変える・条件を反転するなど�
 ## 境界値分析（BVA） (Boundary Value Analysis (BVA))
 
 `min-1`・`min`・`min+1`・`max-1`・`max`・`max+1` や空・1件など、オフバイワンや不等号ミスが集中する境界付近を体系的に狙い撃ちするブラックボックステスト設計技法。
+
+```mermaid
+flowchart LR
+  Below["Min - 1 (Invalid)"] --- Min["Min (Valid)"] --- Mid["Normal"] --- Max["Max (Valid)"] --- Above["Max + 1 (Invalid)"]
+```
 
 **プロンプト例:**
 
@@ -167,6 +200,12 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 
 状態を持つコマンド列（作成・更新・キャンセル・返金など）をランダム生成して実システムと単純な参照モデルの両方で実行・比較し、不正な状態遷移や順序依存バグを発見する手法。
 
+```mermaid
+flowchart LR
+  Model["Simplified Reference Model"] -->|"Apply Random Command"| Compare{"Model State == System State?"}
+  SUT["Real System Under Test"] -->|"Apply Same Command"| Compare
+```
+
 **プロンプト例:**
 
 ```text
@@ -183,6 +222,14 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 
 旧実装と新実装、あるいは単純な参照実装と最適化実装の2つに同一入力を与え、出力の不一致をバグとして検出する検証手法。リプレイスや最適化の安全検証に極めて有効。
 
+```mermaid
+flowchart LR
+  Input["Same Test Input"] --> Old["Reference / Legacy Impl"]
+  Input --> New["New / Optimized Impl"]
+  Old --> Diff{"Outputs Identical?"}
+  New --> Diff
+```
+
 **プロンプト例:**
 
 ```text
@@ -198,6 +245,14 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 ## ラウンドトリップ特性 (Round-Trip Property)
 
 `decode(encode(x)) === x` や `parse(format(ast))` のように互いに逆変換となる処理の往復で情報が欠損・変質しないことを任意入力で検証する代数的テスト不変条件。
+
+```mermaid
+flowchart LR
+  X["Original Data (x)"] --> Enc["Encode / Serialize"]
+  Enc --> Wire["Serialized Form"]
+  Wire --> Dec["Decode / Deserialize"]
+  Dec --> Check{"Result == x?"}
+```
 
 **プロンプト例:**
 
@@ -246,6 +301,14 @@ AST・生成SQL・エラー構造・限定DOMサブツリーなどの小さく�
 ## ビジュアルリグレッションテスト (Visual Regression Testing)
 
 決定論的なブラウザ環境で各ビューポート・テーマのスクリーンショットを取得し、ピクセル／知覚差分でCSSレイアウト崩れ・見切れ・重なりを自動検知する手法。
+
+```mermaid
+flowchart LR
+  Base["Baseline Screenshot"] --> Diff{"Pixel / Structural Diff"}
+  Curr["Current PR Screenshot"] --> Diff
+  Diff -->|Changed| Review["Flag Visual Diff for Approval"]
+  Diff -->|Identical| Pass["Pass"]
+```
 
 **プロンプト例:**
 

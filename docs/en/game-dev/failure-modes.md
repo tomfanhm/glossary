@@ -42,6 +42,13 @@ tags:
 
 A positive feedback loop in a fixed-timestep game loop where each physics step takes longer than the fixed step duration, causing the time accumulator to grow unboundedly and trigger ever more sub-steps per frame until the game freezes.
 
+```mermaid
+flowchart LR
+  Slow["Slow Frame (High dt)"] --> Many["Many Catch-Up Physics Steps"]
+  Many --> Slower["Next Frame Even Slower"]
+  Slower --> Many
+```
+
 **Prompt Example:**
 
 ```text

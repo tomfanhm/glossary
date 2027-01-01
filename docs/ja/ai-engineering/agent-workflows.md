@@ -47,6 +47,19 @@ tags:
 
 JSON Schemaによる厳密な引数定義と明確な説明を添えて外部アクションを公開し、LLMが出力した構造化リクエストをホスト側で検証・安全実行する仕組み。
 
+```mermaid
+sequenceDiagram
+  participant App
+  participant LLM
+  participant Tool
+  App->>LLM: Prompt + Tool Schemas
+  LLM-->>App: tool_call(name, args)
+  App->>Tool: Execute with validated args
+  Tool-->>App: Structured result
+  App->>LLM: Append tool result
+  LLM-->>App: Final grounded answer
+```
+
 **プロンプト例:**
 
 ```text
@@ -62,6 +75,14 @@ JSON Schemaによる厳密な引数定義と明確な説明を添えて外部ア
 ## モデルコンテキストプロトコル（MCP） (Model Context Protocol (MCP))
 
 AIアプリやエージェントが外部ツールの発見・実行、構造化リソースの参照、プロンプトテンプレートの取得を標準化された方式で行うオープンなクライアント・サーバープロトコル。
+
+```mermaid
+flowchart LR
+  Host["AI Host / IDE"] --> Client["MCP Client"]
+  Client <-->|JSON-RPC| S1["MCP Server: DB"]
+  Client <-->|JSON-RPC| S2["MCP Server: Git"]
+  Client <-->|JSON-RPC| S3["MCP Server: Docs"]
+```
 
 **プロンプト例:**
 
@@ -79,6 +100,16 @@ AIアプリやエージェントが外部ツールの発見・実行、構造化
 
 推論（Reasoning）・ツール実行（Acting）・結果観察（Observation）を交互に繰り返し、検証済みの終了条件に達するまで自律的に進めるエージェント制御ループ。
 
+```mermaid
+flowchart LR
+  Goal["User Goal"] --> Think["Reason (Thought)"]
+  Think --> Act["Act (Call Tool)"]
+  Act --> Obs["Observe (Tool Output)"]
+  Obs --> Check{"Goal Met?"}
+  Check -->|No| Think
+  Check -->|Yes| Final["Final Answer"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -94,6 +125,16 @@ AIアプリやエージェントが外部ツールの発見・実行、構造化
 ## Plan-and-Executeパターン (Plan-and-Execute Pattern)
 
 高性能モデルによる事前の多段階計画立案と、高速モデルや決定的コードによる個別ステップ実行を分離し、失敗や新事実判明時のみ再計画するエージェント設計。
+
+```mermaid
+flowchart TD
+  Goal["Complex Task"] --> Planner["Planner LLM: Create Step List"]
+  Planner --> Exec["Executor: Run Next Step"]
+  Exec --> Replan{"Adjust Plan?"}
+  Replan -->|Yes| Planner
+  Replan -->|More Steps| Exec
+  Replan -->|Done| Result["Final Output"]
+```
 
 **プロンプト例:**
 
@@ -111,6 +152,15 @@ AIアプリやエージェントが外部ツールの発見・実行、構造化
 
 生成LLMと独立した評価者（決定的検証またはルーブリック付き批評LLM）を対にし、品質基準を満たすか最大反復回数に達するまで具体的な修正フィードバックで改善を繰り返すパターン。
 
+```mermaid
+flowchart LR
+  Task["Input Task"] --> Gen["Generator LLM"]
+  Gen --> Draft["Draft Output"]
+  Draft --> Eval["Evaluator LLM (Rubric)"]
+  Eval -->|Pass| Done["Accept Output"]
+  Eval -->|Fail + Critique| Gen
+```
+
 **プロンプト例:**
 
 ```text
@@ -126,6 +176,17 @@ SQLレポート生成にEvaluator-Optimizerループを実装してください�
 ## オーケストレーター・ワーカーパターン (Orchestrator-Workers Pattern)
 
 中央のオーケストレーターLLMが複雑な要求を独立したサブタスクへ動的に分解し、隔離された専門ワーカーエージェントへ並列委譲して構造化結果を統合する設計。
+
+```mermaid
+flowchart TD
+  Req["User Request"] --> Orch["Orchestrator LLM"]
+  Orch --> W1["Worker 1: Research"]
+  Orch --> W2["Worker 2: Code"]
+  Orch --> W3["Worker 3: Tests"]
+  W1 --> Synth["Synthesize Results"]
+  W2 --> Synth
+  W3 --> Synth
+```
 
 **プロンプト例:**
 
@@ -143,6 +204,15 @@ PRレビューにオーケストレーター・ワーカーパターンを実装
 
 決済・データ削除・外部メール送信などの高リスクまたは不可逆なツール実行の直前でエージェントを中断し、人間が承認・引数修正・却下を行えるようにする仕組み。
 
+```mermaid
+flowchart LR
+  Agent["AI Agent"] --> Action["High-Risk Action"]
+  Action --> Gate{"Human Approval?"}
+  Gate -->|Approve| Exec["Execute Tool"]
+  Gate -->|Edit| Adjust["Modify Params"] --> Exec
+  Gate -->|Reject| Abort["Cancel & Inform Agent"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -158,6 +228,16 @@ PRレビューにオーケストレーター・ワーカーパターンを実装
 ## 永続エージェント実行（Durable Execution） (Durable Agent Execution)
 
 各ステップの状態・LLM応答・ツール結果を追記型チェックポイントとして永続化し、プロセス再起動やHITL待機後も完了済みステップを再実行せず安全に再開できる仕組み。
+
+```mermaid
+flowchart LR
+  S1["Step 1: Plan"] --> CP1[("Checkpoint")]
+  CP1 --> S2["Step 2: Tool Call"]
+  S2 --> Crash["Crash / Restart"]
+  Crash -.->|Resume from Checkpoint| CP1
+  S2 --> CP2[("Checkpoint")]
+  CP2 --> S3["Step 3: Finish"]
+```
 
 **プロンプト例:**
 
@@ -223,6 +303,15 @@ PRレビューにオーケストレーター・ワーカーパターンを実装
 
 会話の主導権・限定されたツール権限・型付きの要約状態ペイロードを、専門エージェント間（トリアージから請求担当など）で明示的に引き継ぐ仕組み。
 
+```mermaid
+flowchart LR
+  User["User"] --> Triage["Triage Agent"]
+  Triage -->|Billing| Bill["Billing Specialist"]
+  Triage -->|Tech Bug| Tech["Support Specialist"]
+  Bill --> User
+  Tech --> User
+```
+
 **プロンプト例:**
 
 ```text
@@ -271,6 +360,14 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 エージェントの最大反復回数・実行時間・総コストに厳格な上限を設け、同一の失敗ツール呼び出しが繰り返された際に検知して中断またはエスカレーションする安全装置。
 
+```mermaid
+flowchart LR
+  Step["Agent Step"] --> Inc["Increment Counter"]
+  Inc --> Check{"Steps <= Max & No Repeat?"}
+  Check -->|Yes| Next["Continue Loop"] --> Step
+  Check -->|No| Stop["Halt & Return Fallback"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -303,6 +400,17 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 1回のLLMターンで発行された複数の独立ツール呼び出しを `Promise.allSettled` 等で並列実行し、個別ツールの失敗を隔離しながら各 `tool_call_id` へ結果を正しく対応づける手法。
 
+```mermaid
+flowchart LR
+  LLM["LLM emits 3 tool calls"] --> T1["Fetch Weather"]
+  LLM --> T2["Query DB"]
+  LLM --> T3["Search Docs"]
+  T1 --> Join["Wait All (Promise.all)"]
+  T2 --> Join
+  T3 --> Join
+  Join --> Next["Single Follow-up LLM Turn"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -318,6 +426,16 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 ## 型付きステートグラフ (Typed State Graph)
 
 スキーマ検証された状態オブジェクトと決定的な遷移エッジを持つ有限状態機械・有向グラフとしてエージェントワークフローを定義し、自由なプロンプト任せにせず制御フローを予測可能にする設計。
+
+```mermaid
+stateDiagram-v2
+  [*] --> GatherContext
+  GatherContext --> DraftPlan
+  DraftPlan --> ExecuteTool
+  ExecuteTool --> VerifyOutput
+  VerifyOutput --> DraftPlan: Needs Revision
+  VerifyOutput --> [*]: Approved
+```
 
 **プロンプト例:**
 

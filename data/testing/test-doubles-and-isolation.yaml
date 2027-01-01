@@ -20,6 +20,13 @@ terms:
       - test-stub
       - test-spy
       - mock-object
+    diagram: |
+      flowchart TD
+        TD["Test Double"] --> Dummy["Dummy (Unused arg)"]
+        TD --> Stub["Stub (Canned answer)"]
+        TD --> Spy["Spy (Records calls)"]
+        TD --> Mock["Mock (Asserts calls)"]
+        TD --> Fake["Fake (Working lightweight impl)"]
     translations:
       en:
         name: Test Double
@@ -141,6 +148,11 @@ terms:
       - hermetic-test
       - hexagonal-architecture
       - service-locator-null-service
+    diagram: |
+      flowchart LR
+        Prod["Production Caller"] --> Seam["Injected Interface / Port"]
+        Seam -->|Prod| Real["Real Payment Gateway"]
+        Seam -->|Test| Fake["In-Memory Fake Gateway"]
     translations:
       en:
         name: Test Seam
@@ -216,6 +228,10 @@ terms:
       - hermetic-test
       - stale-while-revalidate
       - offline-mutation-queue
+    diagram: |
+      flowchart LR
+        App["App Code (Real fetch)"] --> Interceptor["Network Layer Interceptor"]
+        Interceptor -->|"Stubbed JSON / 500"| App
     translations:
       en:
         name: Network Interception Mocking
@@ -240,6 +256,11 @@ terms:
       - network-interception-mock
       - mock-drift
       - hermetic-test
+    diagram: |
+      flowchart LR
+        Test["Test Run"] --> Mode{"Cassette Exists?"}
+        Mode -->|No: Record| Live["Call Real API & Save Fixture"]
+        Mode -->|Yes: Replay| Disk["Replay Saved HTTP Response Offline"]
     translations:
       en:
         name: Record-and-Replay (VCR)
@@ -263,6 +284,10 @@ terms:
     related:
       - test-fixture-isolation
       - transaction-isolation-levels
+    diagram: |
+      flowchart LR
+        Start["BEGIN TRANSACTION"] --> Run["Run Test Writes & Assertions"]
+        Run --> Rollback["ROLLBACK (Instant Clean DB)"]
     translations:
       en:
         name: Transactional Test Rollback
@@ -380,6 +405,12 @@ terms:
     related:
       - fake-clock
       - hermetic-test
+    diagram: |
+      flowchart LR
+        Check["Run Assertion"] --> Pass{"Passed?"}
+        Pass -->|Yes| Done["Test Passes Immediately"]
+        Pass -->|No & Before Timeout| Wait["Short Backoff"] --> Check
+        Pass -->|Timeout Reached| Fail["Fail with Last Error"]
     translations:
       en:
         name: Async Polling Assertion (Awaitility)

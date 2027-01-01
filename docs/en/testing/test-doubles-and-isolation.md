@@ -46,6 +46,15 @@ tags:
 
 The umbrella term for any stand-in replacing a production dependency in tests—distinguishing dummies, stubs, spies, mocks, and fakes so you pick the least brittle substitute.
 
+```mermaid
+flowchart TD
+  TD["Test Double"] --> Dummy["Dummy (Unused arg)"]
+  TD --> Stub["Stub (Canned answer)"]
+  TD --> Spy["Spy (Records calls)"]
+  TD --> Mock["Mock (Asserts calls)"]
+  TD --> Fake["Fake (Working lightweight impl)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -126,6 +135,13 @@ Use a mock object strictly at the outbound `EmailSender` boundary to verify `sen
 
 A clean structural boundary (via constructor injection, port interfaces, or function parameters) where production behavior can be substituted in tests without modifying the code under test.
 
+```mermaid
+flowchart LR
+  Prod["Production Caller"] --> Seam["Injected Interface / Port"]
+  Seam -->|Prod| Real["Real Payment Gateway"]
+  Seam -->|Test| Fake["In-Memory Fake Gateway"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -174,6 +190,12 @@ Inject a seeded PRNG into the backoff jitter and A/B bucket allocator, log the s
 
 Intercepting outbound HTTP requests at the transport layer (using MSW, WireMock, or nock) instead of monkey-patching `fetch` or HTTP client methods, keeping serialization, headers, and retry middleware exercised.
 
+```mermaid
+flowchart LR
+  App["App Code (Real fetch)"] --> Interceptor["Network Layer Interceptor"]
+  Interceptor -->|"Stubbed JSON / 500"| App
+```
+
 **Prompt Example:**
 
 ```text
@@ -190,6 +212,13 @@ Replace the mocked `axios.get` calls with MSW (Mock Service Worker) network inte
 
 Capturing real third-party HTTP interactions into sanitized cassette files once and replaying them deterministically in CI, combining realistic payloads with offline speed.
 
+```mermaid
+flowchart LR
+  Test["Test Run"] --> Mode{"Cassette Exists?"}
+  Mode -->|No: Record| Live["Call Real API & Save Fixture"]
+  Mode -->|Yes: Replay| Disk["Replay Saved HTTP Response Offline"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -205,6 +234,12 @@ Set up VCR record-and-replay cassettes for the GitHub GraphQL integration tests,
 ## Transactional Test Rollback
 
 Wrapping each database test inside a transaction (or savepoint) that unconditionally rolls back on teardown, delivering millisecond-fast fixture cleanup against a real RDBMS.
+
+```mermaid
+flowchart LR
+  Start["BEGIN TRANSACTION"] --> Run["Run Test Writes & Assertions"]
+  Run --> Rollback["ROLLBACK (Instant Clean DB)"]
+```
 
 **Prompt Example:**
 
@@ -285,6 +320,14 @@ Refactor the CLI scaffolder tests to run inside a fresh `fs.mkdtemp` sandbox dir
 ## Async Polling Assertion (Awaitility)
 
 Replacing arbitrary `sleep()` delays in eventually-consistent or event-driven tests with bounded retry-until-true polling helpers that pass immediately once the condition holds and fail with diagnostics on timeout.
+
+```mermaid
+flowchart LR
+  Check["Run Assertion"] --> Pass{"Passed?"}
+  Pass -->|Yes| Done["Test Passes Immediately"]
+  Pass -->|No & Before Timeout| Wait["Short Backoff"] --> Check
+  Pass -->|Timeout Reached| Fail["Fail with Last Error"]
+```
 
 **Prompt Example:**
 

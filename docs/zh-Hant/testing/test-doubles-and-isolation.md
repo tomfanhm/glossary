@@ -46,6 +46,15 @@ tags:
 
 測試中用來取代正式相依元件的總稱，細分為啞物件（Dummy）、樁（Stub）、間諜（Spy）、模擬物件（Mock）與假物件（Fake），有助於選擇最不脆弱的替代方案。
 
+```mermaid
+flowchart TD
+  TD["Test Double"] --> Dummy["Dummy (Unused arg)"]
+  TD --> Stub["Stub (Canned answer)"]
+  TD --> Spy["Spy (Records calls)"]
+  TD --> Mock["Mock (Asserts calls)"]
+  TD --> Fake["Fake (Working lightweight impl)"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -126,6 +135,13 @@ tags:
 
 透過建構子注入、介面埠或函式參數建立的乾淨邊界，讓測試無需修改受測程式碼或硬修模組即可替換底層相依行為。
 
+```mermaid
+flowchart LR
+  Prod["Production Caller"] --> Seam["Injected Interface / Port"]
+  Seam -->|Prod| Real["Real Payment Gateway"]
+  Seam -->|Test| Fake["In-Memory Fake Gateway"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -174,6 +190,12 @@ tags:
 
 在傳輸層（如 MSW、WireMock 或 nock）攔截對外 HTTP 請求，而非直接模擬 `fetch` 或客戶端方法，確保序列化、標頭與重試中介層都能真實執行。
 
+```mermaid
+flowchart LR
+  App["App Code (Real fetch)"] --> Interceptor["Network Layer Interceptor"]
+  Interceptor -->|"Stubbed JSON / 500"| App
+```
+
 **Prompt 範例:**
 
 ```text
@@ -190,6 +212,13 @@ tags:
 
 將真實第三方 API 的 HTTP 往返經過敏化處理後錄製為卡帶檔案，在 CI 中離線重播，兼顧真實回應結構與快速確定性執行。
 
+```mermaid
+flowchart LR
+  Test["Test Run"] --> Mode{"Cassette Exists?"}
+  Mode -->|No: Record| Live["Call Real API & Save Fixture"]
+  Mode -->|Yes: Replay| Disk["Replay Saved HTTP Response Offline"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -205,6 +234,12 @@ tags:
 ## 交易回滾測試隔離 (Transactional Test Rollback)
 
 將每筆資料庫測試包覆在交易或儲存點中，並於測試結束時無條件回滾，在真實關聯式資料庫上實現毫秒級的狀態復原與隔離。
+
+```mermaid
+flowchart LR
+  Start["BEGIN TRANSACTION"] --> Run["Run Test Writes & Assertions"]
+  Run --> Rollback["ROLLBACK (Instant Clean DB)"]
+```
 
 **Prompt 範例:**
 
@@ -285,6 +320,14 @@ tags:
 ## 非同步輪詢斷言 (Async Polling Assertion (Awaitility))
 
 在最終一致性或事件驅動測試中，以有上限的條件輪詢輔助函式取代武斷的 `sleep()` 等待：條件達成立即通過，逾時則輸出清楚診斷資訊。
+
+```mermaid
+flowchart LR
+  Check["Run Assertion"] --> Pass{"Passed?"}
+  Pass -->|Yes| Done["Test Passes Immediately"]
+  Pass -->|No & Before Timeout| Wait["Short Backoff"] --> Check
+  Pass -->|Timeout Reached| Fail["Fail with Last Error"]
+```
 
 **Prompt 範例:**
 

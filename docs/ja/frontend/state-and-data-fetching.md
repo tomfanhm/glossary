@@ -43,6 +43,18 @@ tags:
 
 画面遷移やフォーカス復帰時にキャッシュ済みデータを即座に表示しつつ、バックグラウンドで最新データを再検証し、差分があれば滑らかにUIを更新するキャッシュ戦略。
 
+```mermaid
+sequenceDiagram
+  participant UI
+  participant Cache
+  participant API
+  UI->>Cache: Request Data
+  Cache-->>UI: Return Stale Data Instantly
+  Cache->>API: Background Revalidate
+  API-->>Cache: Fresh Data
+  Cache-->>UI: Silently Update UI
+```
+
 **プロンプト例:**
 
 ```text
@@ -59,6 +71,14 @@ tags:
 
 同時にマウントされた複数コンポーネントが同一キーのリソースを要求した際、進行中の1つのネットワークPromiseを共有して重複API呼び出しを防ぐ仕組み。
 
+```mermaid
+flowchart LR
+  C1["Component A: GET /me"] --> Dedup["In-Flight Request Map"]
+  C2["Component B: GET /me"] --> Dedup
+  Dedup -->|"1 Network Call"| API["Backend API"]
+  API -->|"Broadcast Response"| Dedup
+```
+
 **プロンプト例:**
 
 ```text
@@ -74,6 +94,16 @@ tags:
 ## リクエストキャンセル（AbortController） (Request Cancellation (AbortController))
 
 `fetch` に `AbortController.signal` を渡し、検索条件の変更やアンマウント時に古いリクエストを中断することで、レスポンス順序逆転による競合状態を防ぐ手法。
+
+```mermaid
+sequenceDiagram
+  participant UI
+  participant API
+  UI->>API: Fetch("re") [Controller #1]
+  UI->>UI: User types "react" -> abort(#1)
+  UI->>API: Fetch("react") [Controller #2]
+  API-->>UI: Return "react" results (No stale overwrite)
+```
 
 **プロンプト例:**
 
@@ -122,6 +152,16 @@ tags:
 ## UIステートマシン (UI State Machine)
 
 決済・ファイルアップロード・メディア再生などの多段階UIを明示的な有限状態とイベント遷移で表現し、`isLoading && isError` のようなあり得ない真偽値の組み合わせを構造的に排除する手法。
+
+```mermaid
+stateDiagram-v2
+  [*] --> idle
+  idle --> loading: SUBMIT
+  loading --> success: RESOLVE
+  loading --> error: REJECT
+  error --> loading: RETRY
+  success --> idle: RESET
+```
 
 **プロンプト例:**
 
@@ -203,6 +243,12 @@ tags:
 
 親の取得完了後に子がフェッチする直列連鎖を避け、ルートローダーへのクエリ引き上げ・`Promise.all` による並列取得・遷移前プリロードで待ち時間を短縮する手法。
 
+```mermaid
+flowchart TD
+  Bad["Waterfall: Fetch User -> then Fetch Posts -> then Fetch Comments"]
+  Good["Parallel: Promise.all([Fetch User, Fetch Posts, Fetch Comments])"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -283,6 +329,13 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 `BroadcastChannel` API（または `storage` イベント）を使い、同一オリジンで開かれた複数タブ間でログアウト・テーマ変更・カート更新などを即座に同期する仕組み。
 
+```mermaid
+flowchart LR
+  Tab1["Tab 1: User Logs Out"] --> BC["BroadcastChannel('auth')"]
+  BC --> Tab2["Tab 2: Clears Session"]
+  BC --> Tab3["Tab 3: Clears Session"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -315,6 +368,14 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 オフライン中の書き込み操作をクライアント生成の冪等性キー付きで永続ストレージへ積み、楽観的UIで即時反映しつつ、オンライン復帰時にFIFO順とバックオフで再送する仕組み。
 
+```mermaid
+flowchart LR
+  Action["User Saves Offline"] --> Queue[("IndexedDB Queue")]
+  Queue --> Online{"Back Online?"}
+  Online -->|Yes| Replay["Replay with Idempotency Keys"]
+  Replay --> Server["Backend API"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -346,6 +407,14 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 ## 耐障害WebSocketクライアント (Resilient WebSocket Client)
 
 ネイティブ `WebSocket` をラップし、ハートビートによる死活監視、ジッター付き指数バックオフ再接続、送信バッファリング、再接続時のシーケンス欠損リカバリを備える設計。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Connecting
+  Connecting --> Connected: Open
+  Connected --> BackoffWait: Disconnect / Missed Heartbeat
+  BackoffWait --> Connecting: Exponential Delay + Jitter
+```
 
 **プロンプト例:**
 

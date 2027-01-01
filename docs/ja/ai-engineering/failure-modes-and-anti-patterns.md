@@ -142,6 +142,14 @@ MCP連携のツール定義の肥大化（Tool Definition Bloat）を解消し�
 
 ツールのエラー応答に具体的な回復ヒントが欠けているため、同一または微修正した引数で失敗呼び出しを繰り返す、あるいは互いに打ち消し合う操作を往復してステップ予算を浪費する障害モード。
 
+```mermaid
+flowchart LR
+  Call["Tool Call"] --> Err["Validation Error"]
+  Err --> Retry["LLM Retries Identical Call"]
+  Retry --> Err
+  Err -.->|Fix: Loop Guard| Break["Escalate / Abort"]
+```
+
 **プロンプト例:**
 
 ```text

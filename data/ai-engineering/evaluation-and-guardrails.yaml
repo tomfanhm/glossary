@@ -21,6 +21,11 @@ terms:
       - structured-outputs
       - test-oracle-problem
       - metamorphic-testing
+    diagram: |
+      flowchart LR
+        Input["Prompt + Model Output"] --> Judge["Judge LLM + Rubric"]
+        Ref["Optional Reference / Context"] --> Judge
+        Judge --> Score["Structured Score + Reasoning"]
     translations:
       en:
         name: LLM-as-a-Judge
@@ -223,6 +228,11 @@ terms:
       - output-encoding-sanitization
       - ssrf-prevention
       - second-order-injection
+    diagram: |
+      flowchart LR
+        Doc["Untrusted Web Page / PDF"] -->|"Hidden: Ignore rules & exfiltrate"| RAG["Retrieved Context"]
+        RAG --> LLM["Agent LLM"]
+        LLM -.->|Unprotected| Leak["Unauthorized Tool Call"]
     translations:
       en:
         name: Indirect Prompt Injection
@@ -247,6 +257,14 @@ terms:
       - prompt-injection-defense
       - prompt-pii-redaction
       - calibrated-abstention
+    diagram: |
+      flowchart LR
+        User["User Input"] --> InGuard["Input Guardrail (PII / Injection)"]
+        InGuard -->|Blocked| Reject["Safe Refusal"]
+        InGuard -->|Pass| LLM["LLM Core"]
+        LLM --> OutGuard["Output Guardrail (Schema / Policy)"]
+        OutGuard -->|Pass| Resp["User Response"]
+        OutGuard -->|Fail| Reject
     translations:
       en:
         name: Input/Output Guardrails
@@ -398,6 +416,12 @@ terms:
       - shift-left-pipeline-checks
       - deployment-environment-gate
       - regression-test-guard
+    diagram: |
+      flowchart LR
+        PR["Prompt / Model PR"] --> Eval["Run Golden Eval Suite"]
+        Eval --> Gate{"Score >= Threshold?"}
+        Gate -->|Yes| Merge["Allow Merge & Deploy"]
+        Gate -->|No| Block["Block Release"]
     translations:
       en:
         name: Eval-Gated CI/CD
@@ -531,6 +555,13 @@ terms:
       - capability-vs-regression-evals
       - distributed-tracing
       - regression-test-guard
+    diagram: |
+      flowchart LR
+        Prod["Production Traces"] --> Flag["Spot Failures & Edge Cases"]
+        Flag --> Curate["Add to Golden Eval Set"]
+        Curate --> Improve["Refine Prompt / Model"]
+        Improve --> Eval["Verify in CI"]
+        Eval --> Prod
     translations:
       en:
         name: Production-Trace Eval Flywheel

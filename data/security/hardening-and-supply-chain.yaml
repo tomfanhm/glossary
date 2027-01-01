@@ -51,6 +51,12 @@ terms:
       - content-security-policy
       - prompt-injection-defense
       - system-prompt-leakage
+    diagram: |
+      flowchart LR
+        Req["Request"] --> L1["1. Edge WAF & Rate Limit"]
+        L1 --> L2["2. Auth & RBAC"]
+        L2 --> L3["3. Input Validation"]
+        L3 --> L4["4. Parameterized DB & RLS"]
     translations:
       en:
         name: Defense in Depth
@@ -152,6 +158,11 @@ terms:
       - secret-scanning-precommit
       - shift-left-pipeline-checks
       - red-teaming-llm
+    diagram: |
+      flowchart LR
+        Code["Source Code"] --> SAST["SAST (Static Code Analysis)"]
+        SAST --> Build["Build & Deploy Staging"]
+        Build --> DAST["DAST (Dynamic Running App Probing)"]
     translations:
       en:
         name: SAST & DAST Security Gates
@@ -178,6 +189,10 @@ terms:
       - audit-log-table
       - double-entry-ledger
       - log-stream-stdout-decoupling
+    diagram: |
+      flowchart LR
+        E1["Entry 1 (Hash H1)"] --> E2["Entry 2 (Prev: H1 -> Hash H2)"]
+        E2 --> E3["Entry 3 (Prev: H2 -> Hash H3)"]
     translations:
       en:
         name: Tamper-Evident Audit Logging
@@ -229,6 +244,10 @@ terms:
       - tool-sandboxing
       - programmatic-tool-calling
       - gameplay-bytecode-vm
+    diagram: |
+      flowchart LR
+        Untrusted["Untrusted User Code"] --> Sandbox["Isolated MicroVM / Container (No Net, Low Mem, Timeout)"]
+        Sandbox -->|"Validated Stdout Only"| Host["Host App"]
     translations:
       en:
         name: Sandboxed Untrusted Code Execution

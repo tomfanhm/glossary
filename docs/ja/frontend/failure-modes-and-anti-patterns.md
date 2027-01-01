@@ -37,6 +37,13 @@ tags:
 
 イベントリスナーやタイマー、WebSocketコールバック、Effectが過去レンダー時の古いstateやpropsをクロージャに閉じ込め、気づかないうちに古い値で処理を実行してしまう不具合。
 
+```mermaid
+flowchart LR
+  R1["Render #1 (count = 0)"] --> CB["Callback Captures count = 0"]
+  R2["Render #2 (count = 1)"] -.->|"Effect Not Updated"| CB
+  CB --> Bug["Reads Stale 0 Instead of 1"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -53,6 +60,13 @@ tags:
 
 複数の楽観的ミューテーションが並行して重なった際、先の失敗時に古い全体スナップショットを丸ごと復元してしまい、後続の正常な更新を上書きしたり仮IDの孤立レコードを残したりする障害モード。
 
+```mermaid
+flowchart LR
+  M1["Mutation 1 (Optimistic)"] --> M2["Mutation 2 (Optimistic)"]
+  M1 -.->|"Fails Late"| Bad["Naive Snapshot Rollback Wipes M2!"]
+  M1 -.->|"Safe Fix"| Good["Re-derive State or Revalidate Query"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -68,6 +82,17 @@ tags:
 ## 二重送信レース（Double-Submit Race） (Double-Submit & Duplicate Mutation Race)
 
 素早い連打やEnter長押し、不安定な回線での再試行により、非同期UI状態がボタンを無効化する前に非冪等なリクエストが重複送信され、二重注文や二重課金を招く競合状態。
+
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant API
+  User->>UI: Click Submit (#1)
+  UI->>UI: Disable Button (inFlight = true)
+  User->>UI: Rapid Click (#2) -> Ignored
+  UI->>API: Single POST with Idempotency Key
+```
 
 **プロンプト例:**
 

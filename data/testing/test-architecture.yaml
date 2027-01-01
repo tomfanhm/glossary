@@ -20,6 +20,7 @@ terms:
       - vertical-slice-testing
       - hermetic-test
       - tiered-eval-graders
+    image: assets/diagrams/testing-trophy.svg
     translations:
       en:
         name: Testing Trophy
@@ -43,6 +44,10 @@ terms:
     related:
       - given-when-then
       - test-data-builder
+    diagram: |
+      flowchart LR
+        A["1. Arrange: Set up inputs & state"] --> B["2. Act: Execute unit under test"]
+        B --> C["3. Assert: Verify expected outcome"]
     translations:
       en:
         name: Arrange-Act-Assert (AAA)
@@ -66,6 +71,10 @@ terms:
     related:
       - arrange-act-assert
       - outside-in-testing
+    diagram: |
+      flowchart LR
+        G["Given: Initial precondition"] --> W["When: User / system event"]
+        W --> T["Then: Observable behavior"]
     translations:
       en:
         name: Given-When-Then
@@ -303,6 +312,12 @@ terms:
       - test-fixture-isolation
       - testing-trophy
       - ephemeral-ci-runner
+    diagram: |
+      flowchart LR
+        Test["Hermetic Test"] --> LocalDB["Ephemeral Local DB"]
+        Test --> FakeClock["Fake Clock"]
+        Test --> LocalMock["Local HTTP Stub"]
+        Net["External Internet"] -.->|"Blocked / Isolated"| Test
     translations:
       en:
         name: Hermetic Test
@@ -374,6 +389,11 @@ terms:
     related:
       - given-when-then
       - vertical-slice-testing
+    diagram: |
+      flowchart TD
+        E2E["1. Failing Acceptance Test (API / UI)"] --> Int["2. Failing Integration Test"]
+        Int --> Unit["3. Unit Tests Drive Implementation"]
+        Unit --> Green["4. Outer Acceptance Test Turns Green"]
     translations:
       en:
         name: Outside-In Testing
@@ -400,6 +420,9 @@ terms:
       - subcutaneous-test
       - hexagonal-architecture
       - headless-component
+    diagram: |
+      flowchart LR
+        Hard["Humble Shell (UI / IO / Clock - Thin, No Logic)"] --> Pure["Pure Logic Core (100% Unit Testable)"]
     translations:
       en:
         name: Humble Object Pattern
@@ -427,6 +450,11 @@ terms:
       - page-object-model
       - hexagonal-architecture
       - headless-component
+    diagram: |
+      flowchart LR
+        UI["UI Presentation Layer (Bypassed)"] -.-> Service["Application Service Boundary"]
+        Test["Subcutaneous Test"] -->|"Calls Directly"| Service
+        Service --> Domain["Domain & Real DB"]
     translations:
       en:
         name: Subcutaneous Test

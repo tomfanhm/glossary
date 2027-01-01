@@ -137,6 +137,18 @@ function renderTopicPage(file, lang, termMap) {
     lines.push('---', '');
     lines.push(`## ${heading}`, '');
     lines.push(tr.summary, '');
+
+    if (term.diagram?.trim()) {
+      lines.push('```mermaid');
+      lines.push(term.diagram.trim());
+      lines.push('```', '');
+    }
+
+    if (term.image?.trim()) {
+      const normalizedImage = term.image.trim().replace(/\\/g, '/').replace(/^\/+/, '');
+      lines.push(`![${term.term}](../../../${normalizedImage})`, '');
+    }
+
     lines.push(`**${ui.promptExample}:**`, '');
     lines.push('```text');
     lines.push(tr.prompt_example);

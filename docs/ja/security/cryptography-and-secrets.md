@@ -72,6 +72,14 @@ AES-256-GCM（AEAD）で `encryptRecord` と `decryptRecord` を実装してく�
 
 レコード・テナントごとのデータ暗号化鍵（DEK）でローカル暗号化し、DEK自体のみをクラウドKMSの鍵暗号化鍵（KEK）でラップすることで、高速な処理と安全な鍵ローテーションを両立する方式。
 
+```mermaid
+flowchart LR
+  Plain["Plaintext Data"] -->|"Encrypt with DEK"| Cipher["Ciphertext"]
+  DEK["Data Encryption Key"] -->|"Encrypt via KMS KEK"| EncDEK["Encrypted DEK"]
+  Cipher --> Store[("Store Together")]
+  EncDEK --> Store
+```
+
 **プロンプト例:**
 
 ```text
@@ -135,6 +143,13 @@ APIキー・CSRFトークン・Webhook署名の `===` 比較をすべて `safeEq
 ## ゼロダウンタイムシークレットローテーション (Zero-Downtime Secret Rotation)
 
 複数の鍵バージョン（`kid`）を同時保持し、新規署名・暗号化は最新鍵で行いつつ検証・復号は旧鍵も一定期間受け入れることで、稼働中セッションを切断せずに鍵をローテーションする設計。
+
+```mermaid
+flowchart LR
+  S1["1. Generate Key v2"] --> S2["2. Accept v1 & v2 (Dual-Read)"]
+  S2 --> S3["3. Switch Signing/Writes to v2"]
+  S3 --> S4["4. Retire & Revoke v1"]
+```
 
 **プロンプト例:**
 
@@ -295,6 +310,16 @@ Pino構造化ロガーに厳格な `redact` パス（`req.headers.authorization`
 ## k-匿名性による漏洩パスワード検査 (k-Anonymity Breached Password Screening)
 
 会員登録やパスワード変更時に候補パスワードのSHA-1ハッシュをローカル計算し、先頭5文字だけを漏洩データベースAPI（HIBP等）へ送信して残り接尾辞をメモリ内で照合することで、平文や完全ハッシュを送らずに侵害済みパスワードを拒否する手法。
+
+```mermaid
+sequenceDiagram
+  participant App
+  participant API as Breach API
+  App->>App: SHA-1(password) -> Prefix (5 chars) + Suffix
+  App->>API: GET /range/{5-char-prefix}
+  API-->>App: List of Matching Hash Suffixes
+  App->>App: Check Suffix Locally (Password Never Sent)
+```
 
 **プロンプト例:**
 

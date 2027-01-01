@@ -45,6 +45,13 @@ tags:
 
 An HTTP response header that restricts which scripts, styles, frames, and origins a browser may execute or load, using per-request cryptographic nonces instead of `unsafe-inline` to neutralize XSS.
 
+```mermaid
+flowchart LR
+  Server["Server Generates Random Nonce"] --> Header["CSP: script-src 'nonce-abc'"]
+  Header --> Browser["Browser Executes Only Nonced Scripts"]
+  Injected["Injected Inline Script (No Nonce)"] -.->|"Blocked!"| Browser
+```
+
 **Prompt Example:**
 
 ```text
@@ -60,6 +67,15 @@ Add strict nonce-based Content Security Policy middleware: generate a fresh 128-
 ## CSRF Protection & SameSite Cookies
 
 Defend state-changing browser endpoints against Cross-Site Request Forgery by combining `SameSite=Lax` or `Strict` cookies with verified Origin/Fetch-Metadata headers and per-session CSRF synchronizer tokens.
+
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant Server
+  Server-->>Browser: Form + CSRF Token + SameSite Cookie
+  Browser->>Server: POST + Cookie + X-CSRF-Token Header
+  Server->>Server: Compare Token == Session Token
+```
 
 **Prompt Example:**
 
@@ -77,6 +93,14 @@ Protect all state-changing routes (`POST`, `PUT`, `PATCH`, `DELETE`) against CSR
 
 Block Server-Side Request Forgery by restricting outbound user-supplied URLs to HTTPS allowlisted hosts, resolving DNS before connecting, rejecting private/link-local/metadata IP ranges, and disabling unsafe redirects.
 
+```mermaid
+flowchart LR
+  URL["User-Provided URL"] --> Parse["Parse & Resolve DNS"]
+  Parse --> Check{"Public IP & Allowlisted?"}
+  Check -->|No / Private IP| Block["Reject Request"]
+  Check -->|Yes| Fetch["Fetch Pinned IP (Disable Redirects)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -92,6 +116,13 @@ Harden the webhook delivery and URL preview fetcher against SSRF: allow only `ht
 ## BOLA / IDOR Prevention
 
 Prevent Broken Object Level Authorization (IDOR) by scoping every object lookup directly to the authenticated principal's ownership or tenant context rather than trusting client-supplied resource IDs.
+
+```mermaid
+flowchart LR
+  Req["GET /invoices/42 (User A)"] --> Authz{"invoice.ownerId == user.id?"}
+  Authz -->|Yes| Allow["Return Invoice"]
+  Authz -->|No| Deny["403 Forbidden / 404"]
+```
 
 **Prompt Example:**
 
@@ -141,6 +172,15 @@ Audit all raw database queries in `src/repositories/`: convert every string-inte
 
 Validate the `Origin` header against an exact list of trusted origins rather than reflecting arbitrary origins or combining `*` with `Access-Control-Allow-Credentials: true`, preventing cross-origin data theft.
 
+```mermaid
+sequenceDiagram
+  participant Browser
+  participant API
+  Browser->>API: OPTIONS Preflight (Origin: https://app.example.com)
+  API->>API: Check Exact Allowlist Match
+  API-->>Browser: Access-Control-Allow-Origin: https://app.example.com
+```
+
 **Prompt Example:**
 
 ```text
@@ -156,6 +196,15 @@ Fix the CORS middleware to enforce strict origin allowlisting: compare `req.head
 ## Webhook HMAC Signature & Replay Protection
 
 Authenticate inbound webhooks by computing an HMAC-SHA256 over the raw unparsed request body and timestamp header, verifying it in constant time, and rejecting stale timestamps or replayed event IDs.
+
+```mermaid
+flowchart LR
+  Req["Webhook Payload + Timestamp + Signature"] --> Time{"Timestamp Fresh (<5m)?"}
+  Time -->|No| Reject["Reject Replay"]
+  Time -->|Yes| HMAC["Compute HMAC & Constant-Time Compare"]
+  HMAC -->|Match| Process["Process Event"]
+  HMAC -->|Mismatch| Reject
+```
 
 **Prompt Example:**
 
@@ -332,6 +381,15 @@ Rename our session and CSRF cookies to `__Host-session` and `__Host-csrf`: enfor
 ## Fetch Metadata Resource Isolation (`Sec-Fetch-*`)
 
 Inspect browser-controlled, JavaScript-immutable `Sec-Fetch-Site`, `Sec-Fetch-Mode`, and `Sec-Fetch-Dest` headers in server middleware to reject unexpected cross-site requests before reaching application logic, defending statelessly against CSRF, XSSI, and XS-Leaks.
+
+```mermaid
+flowchart LR
+  Req["Incoming Request"] --> Check{"Sec-Fetch-Site == same-origin?"}
+  Check -->|Yes| Allow["Allow"]
+  Check -->|cross-site| Nav{"Safe GET Navigation?"}
+  Nav -->|Yes| Allow
+  Nav -->|No| Block["403 Reject Cross-Site Request"]
+```
 
 **Prompt Example:**
 

@@ -45,6 +45,13 @@ tags:
 
 明確な採点ルーブリック・少数ショット基準例・二値または狭い尺度を与えた高性能LLMで自由記述出力を大規模評価し、人手評価との一致率を定期検証する手法。
 
+```mermaid
+flowchart LR
+  Input["Prompt + Model Output"] --> Judge["Judge LLM + Rubric"]
+  Ref["Optional Reference / Context"] --> Judge
+  Judge --> Score["Structured Score + Reasoning"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -173,6 +180,13 @@ RAGベンチマークを検索指標と生成指標に分離し、正解チャ�
 
 Webページ・メール・PDF・チケットなどエージェントが取得する外部データ内に悪意ある指示を埋め込み、機密情報の持ち出しや不正ツール実行を誘発する攻撃手法。
 
+```mermaid
+flowchart LR
+  Doc["Untrusted Web Page / PDF"] -->|"Hidden: Ignore rules & exfiltrate"| RAG["Retrieved Context"]
+  RAG --> LLM["Agent LLM"]
+  LLM -.->|Unprotected| Leak["Unauthorized Tool Call"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -188,6 +202,16 @@ Webページ・メール・PDF・チケットなどエージェントが取得�
 ## 入出力ガードレール (Input/Output Guardrails)
 
 メインLLMと並列または前後で動作する低遅延の決定的チェックと軽量分類器により、話題制限・ポリシー準拠・有害表現防止・スキーマ整合性をユーザー到達前に強制する仕組み。
+
+```mermaid
+flowchart LR
+  User["User Input"] --> InGuard["Input Guardrail (PII / Injection)"]
+  InGuard -->|Blocked| Reject["Safe Refusal"]
+  InGuard -->|Pass| LLM["LLM Core"]
+  LLM --> OutGuard["Output Guardrail (Schema / Policy)"]
+  OutGuard -->|Pass| Resp["User Response"]
+  OutGuard -->|Fail| Reject
+```
 
 **プロンプト例:**
 
@@ -285,6 +309,14 @@ RAGおよびエージェントパイプラインにOpenTelemetry GenAIセマン�
 
 プロンプト・検索設定・ツールスキーマ・モデルバージョンの変更時にPRチェックとしてオフライン評価を自動実行し、精度・忠実性・遅延が許容範囲を超えて悪化した場合はマージを阻止する運用。
 
+```mermaid
+flowchart LR
+  PR["Prompt / Model PR"] --> Eval["Run Golden Eval Suite"]
+  Eval --> Gate{"Score >= Threshold?"}
+  Gate -->|Yes| Merge["Allow Merge & Deploy"]
+  Gate -->|No| Block["Block Release"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -364,6 +396,15 @@ SQLエージェント向けに階層型評価グレーダー（Tiered Eval Grade
 ## 本番トレース評価フライホイール（Production-Trace Eval Flywheel） (Production-Trace Eval Flywheel)
 
 本番環境で発生した失敗・低評価・エッジケースのLLMトレースを継続的に収集し、PII除去と期待値ラベル付けを経て回帰評価スイートへ還元することで、実運用の不具合を再発防止する循環設計。
+
+```mermaid
+flowchart LR
+  Prod["Production Traces"] --> Flag["Spot Failures & Edge Cases"]
+  Flag --> Curate["Add to Golden Eval Set"]
+  Curate --> Improve["Refine Prompt / Model"]
+  Improve --> Eval["Verify in CI"]
+  Eval --> Prod
+```
 
 **プロンプト例:**
 

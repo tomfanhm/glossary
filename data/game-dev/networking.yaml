@@ -20,6 +20,14 @@ terms:
       - authoritative-server
       - command-pattern-input
       - optimistic-ui
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant Server
+        Client->>Client: Apply Input #12 Locally (0ms Feel)
+        Client->>Server: Send Input #12
+        Server-->>Client: Authoritative State @ #12
+        Client->>Client: Confirm or Reconcile
     translations:
       en:
         name: Client-Side Prediction
@@ -44,6 +52,12 @@ terms:
       - client-side-prediction
       - authoritative-server
       - optimistic-rollback-desync
+    diagram: |
+      flowchart LR
+        Auth["Authoritative Server State (Tick N)"] --> Diff{"Matches Predicted Tick N?"}
+        Diff -->|Yes| Discard["Discard Old Inputs"]
+        Diff -->|No| Rewind["Snap to Server State"]
+        Rewind --> Replay["Replay Unacked Inputs N+1..Current"]
     translations:
       en:
         name: Server Reconciliation
@@ -68,6 +82,11 @@ terms:
       - client-side-extrapolation
       - tick-rate-and-send-rate
       - network-jitter-buffer
+    diagram: |
+      flowchart LR
+        S1["Snapshot t=100ms"] --> Lerp["Interpolate Position at Render Time (t - 100ms)"]
+        S2["Snapshot t=150ms"] --> Lerp
+        Lerp --> Smooth["Smooth Remote Player Motion"]
     translations:
       en:
         name: Entity Interpolation
@@ -92,6 +111,14 @@ terms:
       - authoritative-server
       - entity-interpolation
       - hurtbox-and-hitbox
+    diagram: |
+      sequenceDiagram
+        participant Shooter
+        participant Server
+        Shooter->>Server: Fire Shot (Client Time t - 80ms)
+        Server->>Server: Rewind Hitboxes to t - 80ms
+        Server->>Server: Raycast Hit Check -> Restore World
+        Server-->>Shooter: Hit Confirmed
     translations:
       en:
         name: Lag Compensation (Server Rewind)
@@ -116,6 +143,12 @@ terms:
       - deterministic-lockstep-physics
       - input-delay-netcode
       - command-pattern-input
+    diagram: |
+      flowchart LR
+        Pred["Predict Remote Input & Simulate"] --> Arr["Late Remote Input Arrives"]
+        Arr --> Match{"Matches Prediction?"}
+        Match -->|Yes| Continue["Continue Normally"]
+        Match -->|No| Rollback["Restore Snapshot -> Resimulate to Now"]
     translations:
       en:
         name: Rollback Netcode
@@ -165,6 +198,12 @@ terms:
       - server-reconciliation
       - lag-compensation
       - bola-idor-prevention
+    diagram: |
+      flowchart LR
+        C1["Client 1 (Inputs Only)"] --> Server["Authoritative Server (Simulates Truth)"]
+        C2["Client 2 (Inputs Only)"] --> Server
+        Server -->|"Validated Snapshots"| C1
+        Server -->|"Validated Snapshots"| C2
     translations:
       en:
         name: Authoritative Server Architecture
@@ -401,6 +440,12 @@ terms:
     related:
       - reliable-udp
       - host-migration
+    diagram: |
+      flowchart LR
+        P1["Peer A (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig["Signaling / STUN"]
+        P2["Peer B (Behind NAT)"] <-->|"1. Exchange Endpoints"| Sig
+        P1 <-->|"2. Direct P2P (If Open)"| P2
+        P1 -.->|"3. Fallback"| Relay["TURN Relay"] -.-> P2
     translations:
       en:
         name: NAT Punchthrough & Relay Fallback

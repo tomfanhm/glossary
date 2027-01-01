@@ -46,6 +46,8 @@ tags:
 
 A test-portfolio strategy that prioritizes integration tests at the widest layer—backed by static analysis, targeted unit tests, and minimal E2E checks—to maximize confidence per maintenance cost.
 
+![Testing Trophy](../../../assets/diagrams/testing-trophy.svg)
+
 **Prompt Example:**
 
 ```text
@@ -62,6 +64,12 @@ Structure the test suite following the Testing Trophy: rely on TypeScript static
 
 A three-phase test layout that strictly separates fixture setup, the single action under test, and outcome verification so failures pinpoint the exact broken behavior.
 
+```mermaid
+flowchart LR
+  A["1. Arrange: Set up inputs & state"] --> B["2. Act: Execute unit under test"]
+  B --> C["3. Assert: Verify expected outcome"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -77,6 +85,12 @@ Refactor these invoice calculation tests to follow strict Arrange-Act-Assert (AA
 ## Given-When-Then
 
 A behavior-driven specification format expressing preconditions, a domain trigger, and observable business outcomes in ubiquitous language rather than implementation jargon.
+
+```mermaid
+flowchart LR
+  G["Given: Initial precondition"] --> W["When: User / system event"]
+  W --> T["Then: Observable behavior"]
+```
 
 **Prompt Example:**
 
@@ -238,6 +252,14 @@ Build a reusable `AppTestHarness` that boots the HTTP server on an ephemeral por
 
 A completely self-contained test that depends on zero external networks, shared staging environments, wall-clock time, or host machine state, guaranteeing identical results locally and in CI.
 
+```mermaid
+flowchart LR
+  Test["Hermetic Test"] --> LocalDB["Ephemeral Local DB"]
+  Test --> FakeClock["Fake Clock"]
+  Test --> LocalMock["Local HTTP Stub"]
+  Net["External Internet"] -.->|"Blocked / Isolated"| Test
+```
+
 **Prompt Example:**
 
 ```text
@@ -286,6 +308,13 @@ Write vertical slice tests for `POST /v1/orders` that hit the real Fastify route
 
 A double-loop workflow that begins with a failing high-level acceptance test for the user-visible behavior, then drills inward with lower-level tests until the outer acceptance test turns green.
 
+```mermaid
+flowchart TD
+  E2E["1. Failing Acceptance Test (API / UI)"] --> Int["2. Failing Integration Test"]
+  Int --> Unit["3. Unit Tests Drive Implementation"]
+  Unit --> Green["4. Outer Acceptance Test Turns Green"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -302,6 +331,11 @@ Develop the password-reset flow using Outside-In Testing: first write a failing 
 
 Extracting all branching and domain logic out of hard-to-test boundaries (UI frameworks, async runtimes, or OS hooks) into a pure testable collaborator, leaving a thin logic-free wrapper that needs no unit tests.
 
+```mermaid
+flowchart LR
+  Hard["Humble Shell (UI / IO / Clock - Thin, No Logic)"] --> Pure["Pure Logic Core (100% Unit Testable)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -317,6 +351,13 @@ Refactor `CheckoutController` using the Humble Object pattern: move all discount
 ## Subcutaneous Test
 
 A functional test operating just beneath the user interface—invoking presenters, controllers, or application service endpoints directly—to verify end-to-end workflows without browser flakiness or UI rendering overhead.
+
+```mermaid
+flowchart LR
+  UI["UI Presentation Layer (Bypassed)"] -.-> Service["Application Service Boundary"]
+  Test["Subcutaneous Test"] -->|"Calls Directly"| Service
+  Service --> Domain["Domain & Real DB"]
+```
 
 **Prompt Example:**
 

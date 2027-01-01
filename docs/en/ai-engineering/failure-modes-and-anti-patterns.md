@@ -142,6 +142,14 @@ Refactor our MCP integration to eliminate tool definition bloat: consolidate 28 
 
 A failure mode where an agent repeatedly invokes the same failing tool call with identical or cosmetically altered arguments—or oscillates between two mutually undoing actions—burning its step budget because errors lack actionable recovery hints.
 
+```mermaid
+flowchart LR
+  Call["Tool Call"] --> Err["Validation Error"]
+  Err --> Retry["LLM Retries Identical Call"]
+  Retry --> Err
+  Err -.->|Fix: Loop Guard| Break["Escalate / Abort"]
+```
+
 **Prompt Example:**
 
 ```text

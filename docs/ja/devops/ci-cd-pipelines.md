@@ -86,6 +86,13 @@ GoとDockerのパイプラインを再現可能ビルド（Reproducible Build）
 
 小さく短命なブランチを毎日 `main` へマージし、未完成機能はフィーチャーフラグで保護することで、マージ競合を最小化し `main` を常にリリース可能に保つ開発モデル。
 
+```mermaid
+flowchart LR
+  M1["main (c1)"] --> M2["main (c2)"] --> M3["main (c3)"] --> M4["main (c4)"]
+  M1 --> B1["short-lived branch"] --> M2
+  M2 --> B2["short-lived branch"] --> M3
+```
+
 **プロンプト例:**
 
 ```text
@@ -118,6 +125,17 @@ GoとDockerのパイプラインを再現可能ビルド（Reproducible Build）
 
 リポジトリ・ブランチ・環境にスコープされた短命なOIDC JWTでCI/CDからAWS/GCP/Azureへ認証し、シークレット内の静的な長期クラウドアクセスキーを撤廃するセキュリティパターン。
 
+```mermaid
+sequenceDiagram
+  participant CI as CI Runner
+  participant IdP as OIDC Provider
+  participant Cloud as Cloud IAM
+  CI->>IdP: Request Short-Lived JWT
+  IdP-->>CI: Signed OIDC Token
+  CI->>Cloud: Exchange JWT for Temp Creds
+  Cloud-->>CI: Ephemeral Access Token (No Static Keys)
+```
+
 **プロンプト例:**
 
 ```text
@@ -133,6 +151,14 @@ GoとDockerのパイプラインを再現可能ビルド（Reproducible Build）
 ## ビルドワン・デプロイエブリウェア（成果物昇格） (Build-Once, Promote-Everywhere)
 
 CIで不変な成果物（コンテナダイジェストやバイナリ）を一度だけビルドし、環境固有の設定は実行時にのみ注入することで、ビット単位で同一の成果物をdev→staging→productionへ昇格させるCD原則。
+
+```mermaid
+flowchart LR
+  Commit["Git Commit"] --> Build["Build Immutable Artifact (SHA)"]
+  Build --> Dev["Deploy + Dev Config"]
+  Dev --> Stage["Promote + Staging Config"]
+  Stage --> Prod["Promote + Prod Config"]
+```
 
 **プロンプト例:**
 
@@ -198,6 +224,14 @@ GitHub Actionsにパイプライン同時実行制御（Pipeline Concurrency Con
 
 本番など重要環境への昇格前にCDパイプラインを一時停止し、必須レビューアの承認・待機タイマー・自動ポリシー検証を通過した場合のみ実行を許可するガバナンス機構。
 
+```mermaid
+flowchart LR
+  CI["Tests Pass"] --> Stage["Deploy Staging"]
+  Stage --> Gate{"Manual / Policy Approval"}
+  Gate -->|Approved| Prod["Deploy Production"]
+  Gate -->|Rejected| Halt["Stop Pipeline"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -213,6 +247,13 @@ CDワークフローを `deploy-staging` と `deploy-production` に分離し、
 ## モノレポ影響範囲実行 (Monorepo Affected-Target Execution)
 
 `origin/main` とのGit差分からワークスペース依存グラフを解析し、変更されたパッケージとその推移的依存先のみにlint・ビルド・テストを実行してモノレポCIを高速化する手法。
+
+```mermaid
+flowchart LR
+  Change["Modified: packages/ui"] --> Graph["Dependency Graph"]
+  Graph --> Run1["Test: apps/web (Affected)"]
+  Graph -.-> Skip["Skip: apps/api (Unaffected)"]
+```
 
 **プロンプト例:**
 
@@ -230,6 +271,13 @@ CIにTurborepoのモノレポ影響範囲実行（Monorepo Affected-Target Execu
 
 時間のかかる統合テストやデプロイの前に、lint・型チェック・シークレットスキャン・IaCポリシー検証（Checkov等）・SASTをPR段階で高速実行し、欠陥を早期に遮断するCI設計。
 
+```mermaid
+flowchart LR
+  IDE["Local / Pre-Commit"] --> PR["PR Checks (Lint, Unit, SAST)"]
+  PR --> Stage["Staging Integration"]
+  Stage --> Prod["Production"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -245,6 +293,13 @@ PR用CIにシフトレフト品質ゲート（Shift-Left Pipeline Quality Gates�
 ## ビルド・リリース・実行ステージの厳格分離 (Strict Build, Release, Run Stage Separation)
 
 ソースからビルド成果物を作る「ビルド」、環境設定と結合して一意の不変バージョンを作る「リリース」、プロセスを起動する「実行」の3段階を厳格に分離し、実行時のコード変更やホットパッチを禁止するTwelve-Factor原則。
+
+```mermaid
+flowchart LR
+  Code["Code + Deps"] --> Build["1. Build Stage (Immutable Bundle)"]
+  Build --> Rel["2. Release Stage (Bundle + Env Config)"]
+  Rel --> Run["3. Run Stage (Stateless Process)"]
+```
 
 **プロンプト例:**
 

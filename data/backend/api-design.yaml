@@ -25,6 +25,19 @@ terms:
       - idempotent-tool-design
       - double-submit-race
       - single-packet-limit-overrun
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant API
+        participant Store as Idempotency Store
+        Client->>API: POST /charges (Key: abc-123)
+        API->>Store: Check Key abc-123 (Miss)
+        API->>API: Process Charge
+        API->>Store: Save Response for abc-123
+        API-->>Client: 200 OK (Charge #1)
+        Client->>API: Retry POST /charges (Key: abc-123)
+        API->>Store: Check Key abc-123 (Hit)
+        API-->>Client: 200 OK (Cached Charge #1, No Re-Charge)
     translations:
       en:
         name: Idempotency
@@ -56,6 +69,11 @@ terms:
       - ip-spoofing-proxy-header-trust
       - credential-stuffing-and-bot-mitigation
       - denial-of-wallet
+    diagram: |
+      flowchart LR
+        Req["Client Request"] --> Limiter{"Tokens Available?"}
+        Limiter -->|Yes| Allow["Consume Token -> Forward to API"]
+        Limiter -->|No| Deny["Reject 429 + Retry-After"]
     translations:
       en:
         name: Rate Limiting
@@ -106,6 +124,16 @@ terms:
       - async-request-reply
       - webhook-signature-verification
       - dns-rebinding-ssrf-bypass
+    diagram: |
+      sequenceDiagram
+        participant Provider
+        participant YourAPI
+        participant Queue
+        Provider->>YourAPI: POST /webhook (Signed Payload)
+        YourAPI->>YourAPI: Verify HMAC Signature
+        YourAPI->>Queue: Enqueue Event
+        YourAPI-->>Provider: 200 OK (Fast Ack)
+        Queue->>YourAPI: Async Worker Processes Event
     translations:
       en:
         name: Webhook
@@ -132,6 +160,13 @@ terms:
       - automated-rollback
       - fault-injection-stub
       - llm-fallback-chain
+    diagram: |
+      stateDiagram-v2
+        [*] --> Closed
+        Closed --> Open: Failure Threshold Exceeded
+        Open --> HalfOpen: Cooldown Timer Expires
+        HalfOpen --> Closed: Probe Succeeds
+        HalfOpen --> Open: Probe Fails
     translations:
       en:
         name: Circuit Breaker
@@ -187,6 +222,14 @@ terms:
       - snapshot-delta-compression
       - http-early-hints
       - service-worker-caching-strategies
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant Server
+        Client->>Server: GET /items/1
+        Server-->>Client: 200 OK + ETag: "v4"
+        Client->>Server: GET /items/1 (If-None-Match: "v4")
+        Server-->>Client: 304 Not Modified (Empty Body)
     translations:
       en:
         name: ETag & Conditional Requests
@@ -211,6 +254,14 @@ terms:
       - async-request-reply
       - sse-streaming-client
       - token-streaming
+    diagram: |
+      sequenceDiagram
+        participant Browser
+        participant Server
+        Browser->>Server: GET /events (Accept: text/event-stream)
+        Server-->>Browser: data: event 1
+        Server-->>Browser: data: event 2
+        Server-->>Browser: data: event 3 (One-way HTTP stream)
     translations:
       en:
         name: Server-Sent Events (SSE)
@@ -236,6 +287,18 @@ terms:
       - webhook
       - server-sent-events
       - batch-inference
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant API
+        participant Worker
+        Client->>API: POST /reports
+        API->>Worker: Enqueue Job #42
+        API-->>Client: 202 Accepted (Location: /jobs/42)
+        Client->>API: GET /jobs/42
+        API-->>Client: 200 OK (status: processing)
+        Client->>API: GET /jobs/42
+        API-->>Client: 200 OK (status: done, result_url)
     translations:
       en:
         name: Asynchronous Request-Reply (HTTP 202)
@@ -335,6 +398,13 @@ terms:
     related:
       - etag-conditional-requests
       - request-deduplication
+    diagram: |
+      flowchart LR
+        R1["Request 1 (Key X)"] --> SF["Singleflight Group"]
+        R2["Request 2 (Key X)"] --> SF
+        R3["Request 3 (Key X)"] --> SF
+        SF -->|"1 Upstream Call"| DB[("Database")]
+        DB -->|"Shared Result"| SF
     translations:
       en:
         name: Request Coalescing (Singleflight)
@@ -518,6 +588,14 @@ terms:
       - api-key-scoping
       - short-lived-credentials
       - artifact-pass-by-reference
+    diagram: |
+      sequenceDiagram
+        participant Client
+        participant API
+        participant Storage as Object Storage
+        Client->>API: Request Upload Permission
+        API-->>Client: Short-Lived Presigned URL
+        Client->>Storage: Direct PUT File (Bypasses API)
     translations:
       en:
         name: Valet Key Pattern

@@ -41,6 +41,15 @@ tags:
 
 為每個下游相依服務劃分獨立的連線池、執行緒池或併發信號量，防止單一緩慢或故障的外部 API 耗盡共用資源而拖垮其他正常端點。
 
+```mermaid
+flowchart TD
+  App["Application"] --> P1["Pool A: Payments (10 slots)"]
+  App --> P2["Pool B: Search (20 slots)"]
+  App --> P3["Pool C: Analytics (5 slots)"]
+  P3 -.->|"Exhausted"| Fail["Analytics Degrades Only"]
+  P1 --> Ok["Payments Stay Healthy"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -56,6 +65,15 @@ tags:
 ## 指數退避與隨機抖動 (Exponential Backoff with Jitter)
 
 遇到暫時性錯誤時以指數倍數拉長重試間隔並加入隨機抖動（Full Jitter），避免大量客戶端在同一瞬間同步重試而對剛恢復的下游造成驚群衝擊。
+
+```mermaid
+flowchart LR
+  Fail1["Attempt 1 Fails"] --> W1["Wait 1s + random jitter"]
+  W1 --> Fail2["Attempt 2 Fails"]
+  Fail2 --> W2["Wait 2s + random jitter"]
+  W2 --> Fail3["Attempt 3 Fails"]
+  Fail3 --> W3["Wait 4s + random jitter"]
+```
 
 **Prompt 範例:**
 
@@ -73,6 +91,13 @@ tags:
 
 透過有界緩衝區、拉取式串流或暫停／恢復訊號，將下游處理瓶頸往上傳遞給上游生產者，迫使其降速而非讓佇列無限膨脹導致記憶體耗盡當機。
 
+```mermaid
+flowchart LR
+  Prod["Fast Producer"] -->|"Data"| Q["Bounded Buffer (Full)"]
+  Q -.->|"Slow Down / Pause Signal"| Prod
+  Q --> Cons["Slower Consumer"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -89,6 +114,14 @@ tags:
 
 收到 `SIGTERM`／`SIGINT` 時先將就緒探針切換為不健康、停止接收新請求與新任務、在硬期限內等待進行中工作完成，最後安全關閉資料庫與佇列連線再結束程序。
 
+```mermaid
+flowchart LR
+  Sig["SIGTERM Received"] --> Stop["Stop Accepting New Requests"]
+  Stop --> Drain["Wait for In-Flight Requests"]
+  Drain --> Close["Close DB & Queue Connections"]
+  Close --> Exit["Exit Code 0"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -104,6 +137,14 @@ tags:
 ## 負載卸載（Load Shedding） (Load Shedding)
 
 當系統接近飽和閾值時，在入口層主動提早拒絕多餘或低優先權請求（回傳 `503 Service Unavailable`），以保全核心業務流量維持健康延遲而不致全面雪崩。
+
+```mermaid
+flowchart LR
+  Traffic["Traffic Spike"] --> Check{"Queue / CPU Overloaded?"}
+  Check -->|Normal| Serve["Process Normally"]
+  Check -->|Overloaded| Shed["Drop Low-Priority Requests (503)"]
+  Check -->|Critical Path| Serve
+```
 
 **Prompt 範例:**
 
@@ -296,6 +337,13 @@ tags:
 ## 佇列負載平滑模式（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)
 
 在突發流量生產者與固定容量的後端服務之間插入持久化訊息佇列作為緩衝，讓背景消費者以穩定且可承受的速率消化工作，避免尖峰流量直接壓垮下游資料庫。
+
+```mermaid
+flowchart LR
+  Spike["Spiky Producers"] --> Q[("Message Queue")]
+  Q -->|"Steady Rate"| Worker["Backend Workers"]
+  Worker --> DB[("Database")]
+```
 
 **Prompt 範例:**
 

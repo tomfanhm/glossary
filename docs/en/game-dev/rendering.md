@@ -56,6 +56,8 @@ Convert the 3,000 grass and tree props from individual mesh draw calls to GPU in
 
 Discarding objects whose bounding volumes lie outside the camera's six frustum planes or are completely hidden behind opaque walls (via Hi-Z buffers or portals) before submitting them for shading.
 
+![Frustum & Occlusion Culling](../../../assets/diagrams/frustum-and-occlusion-culling.svg)
+
 **Prompt Example:**
 
 ```text
@@ -72,6 +74,8 @@ Add CPU frustum culling against the camera's 6 extracted clip planes using each 
 
 Automatically swapping high-polygon meshes and expensive shaders for simplified lower-poly versions or billboard impostors based on screen-space coverage or camera distance, with hysteresis to prevent popping.
 
+![Level of Detail (LOD)](../../../assets/diagrams/level-of-detail.svg)
+
 **Prompt Example:**
 
 ```text
@@ -87,6 +91,8 @@ Add a 3-tier LOD system (`LOD0` < 25m, `LOD1` < 75m, billboard impostor >= 75m) 
 ## Texture Atlas & Sprite Packing
 
 Packing multiple sprites, tiles, or UI icons into a single texture sheet with extruded border padding so hundreds of elements render in one batched draw call without texture-bleeding seams.
+
+![Texture Atlas & Sprite Packing](../../../assets/diagrams/texture-atlas.svg)
 
 **Prompt Example:**
 
@@ -119,6 +125,13 @@ Replace bitmap HUD font rendering with an MSDF (Multi-channel Signed Distance Fi
 ## Forward+ & Deferred Shading
 
 Choosing between G-buffer Deferred Shading (decoupling geometry from lighting passes) or tiled/clustered Forward+ (culling lights into screen-space tiles before shading) to render dozens of dynamic lights without overdraw collapse or losing MSAA/transparency support.
+
+```mermaid
+flowchart LR
+  Geom["Geometry Pass"] --> GBuffer["G-Buffer (Albedo, Normal, Depth)"]
+  GBuffer --> Light["Lighting Pass (Screen-Space Lights)"]
+  Light --> Final["Final Lit Image"]
+```
 
 **Prompt Example:**
 
@@ -184,6 +197,12 @@ Add a shader prewarming step during the loading screen that compiles and binds a
 
 Rendering opaque scene geometry to the depth buffer first with color writes disabled so the GPU's Early-Z hardware rejects occluded fragments before expensive PBR lighting shaders execute.
 
+```mermaid
+flowchart LR
+  Pass1["1. Depth-Only Pass (Cheap)"] --> ZBuf[("Depth Buffer Filled")]
+  ZBuf --> Pass2["2. Shading Pass (Early-Z Discards Hidden Pixels)"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -232,6 +251,12 @@ Implement a Temporal Anti-Aliasing (TAA) resolve pass: jitter the projection mat
 
 Coordinating front and back framebuffers (FIFO VSync, Mailbox triple buffering, or frame-latency waitable handles) to eliminate screen tearing while capping queued frames so input-to-photon latency stays minimal.
 
+```mermaid
+flowchart LR
+  GPU["GPU Renders Back Buffer"] --> Swap["VSync Swap"]
+  Swap --> Display["Front Buffer Shown on Monitor"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -247,6 +272,12 @@ Configure the swapchain with mailbox triple buffering when available (falling ba
 ## Structure of Arrays (SoA)
 
 Storing hot entity fields in separate contiguous typed arrays (`posX[]`, `posY[]`, `velX[]`, `velY[]`) instead of an Array of Structures (AoS), maximizing CPU L1 cache line utilization and enabling SIMD vectorization.
+
+```mermaid
+flowchart TD
+  AoS["Array of Structs: [Pos,Vel,HP], [Pos,Vel,HP] (Cache Misses)"]
+  SoA["Struct of Arrays: [Pos,Pos,Pos] | [Vel,Vel,Vel] (Cache-Line Friendly)"]
+```
 
 **Prompt Example:**
 
@@ -295,6 +326,15 @@ Implement a distance-based chunk asset streamer that prefetches adjacent world c
 ## Dirty Flag Pattern
 
 Marking a derived value (such as a scene-graph world transform matrix or UI layout rect) as dirty when an input mutates and deferring recomputation until the value is actually read, avoiding redundant work every frame.
+
+```mermaid
+flowchart LR
+  Mut["Move Parent Transform"] --> Flag["Mark Children Dirty"]
+  Flag --> Read["Need World Matrix?"]
+  Read --> Check{"Is Dirty?"}
+  Check -->|Yes| Recalc["Recompute Once & Clear Flag"]
+  Check -->|No| Cached["Return Cached Matrix"]
+```
 
 **Prompt Example:**
 

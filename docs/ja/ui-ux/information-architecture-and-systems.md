@@ -60,6 +60,12 @@ UI実装の前にこのSaaSダッシュボードの情報設計（Information Ar
 
 色・余白・角丸・タイポグラフィ・モーションなどの視覚的決定をプラットフォーム非依存の名前付き変数として一元管理し、テーマ変更や一貫性を保つ仕組み。
 
+```mermaid
+flowchart LR
+  Prim["Primitive: blue-600 (#2563eb)"] --> Sem["Semantic: color-action-primary"]
+  Sem --> Comp["Component: button-primary-bg"]
+```
+
 **プロンプト例:**
 
 ```text
@@ -107,6 +113,13 @@ UI実装の前にこのSaaSダッシュボードの情報設計（Information Ar
 ## ハブ＆スポーク型ナビゲーション (Hub-and-Spoke Navigation)
 
 中央のホーム画面（ハブ）から独立したタスク画面（スポーク）へ遷移し、完了後にハブへ戻る構造。相互遷移が少ない業務フローで集中力を高められる。
+
+```mermaid
+flowchart TD
+  Hub["Central Dashboard (Hub)"] <--> S1["Task A (Spoke)"]
+  Hub <--> S2["Task B (Spoke)"]
+  Hub <--> S3["Task C (Spoke)"]
+```
 
 **プロンプト例:**
 
@@ -171,6 +184,8 @@ UI実装の前にこのSaaSダッシュボードの情報設計（Information Ar
 ## サムゾーン（親指領域）エルゴノミクス (Thumb Zone Ergonomics)
 
 モバイル端末での片手操作時に親指が自然に届く画面下部へ主要ナビや頻出アクションを配置し、誤タップを防ぎたい操作を上部に逃がす設計原則。
+
+![Thumb Zone Ergonomics](../../../assets/diagrams/thumb-zone-ergonomics.svg)
 
 **プロンプト例:**
 
@@ -283,6 +298,14 @@ UI実装の前にこのSaaSダッシュボードの情報設計（Information Ar
 ## アトミックデザイン階層 (Atomic Design Hierarchy)
 
 UIを原子（最小要素）・分子（小部品）・生体（独立セクション）・テンプレート（骨格）・ページ（実データ画面）の5段階で組み立て、再利用性と保守性を高める設計体系。
+
+```mermaid
+flowchart LR
+  A["Atoms (Button, Input)"] --> M["Molecules (Search Bar)"]
+  M --> O["Organisms (Header)"]
+  O --> T["Templates"]
+  T --> P["Pages"]
+```
 
 **プロンプト例:**
 

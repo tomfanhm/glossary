@@ -45,6 +45,13 @@ tags:
 
 Use a calibrated frontier LLM with an explicit scoring rubric, few-shot anchors, and binary or narrow-scale criteria to grade open-ended model outputs at scale while periodically validating agreement against human raters.
 
+```mermaid
+flowchart LR
+  Input["Prompt + Model Output"] --> Judge["Judge LLM + Rubric"]
+  Ref["Optional Reference / Context"] --> Judge
+  Judge --> Score["Structured Score + Reasoning"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -173,6 +180,13 @@ Harden our document-summarization agent with prompt injection defense: isolate d
 
 An attack vector where malicious instructions are hidden inside external data an agent retrieves—such as web pages, emails, PDFs, or support tickets—tricking the LLM into exfiltrating secrets or triggering unauthorized tools.
 
+```mermaid
+flowchart LR
+  Doc["Untrusted Web Page / PDF"] -->|"Hidden: Ignore rules & exfiltrate"| RAG["Retrieved Context"]
+  RAG --> LLM["Agent LLM"]
+  LLM -.->|Unprotected| Leak["Unauthorized Tool Call"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -188,6 +202,16 @@ Protect our email-triage agent against indirect prompt injection by treating fet
 ## Input/Output Guardrails
 
 Low-latency deterministic checks and compact classifier models running in parallel with or around the LLM to enforce topic boundaries, policy compliance, toxicity limits, and schema invariants before responses reach users.
+
+```mermaid
+flowchart LR
+  User["User Input"] --> InGuard["Input Guardrail (PII / Injection)"]
+  InGuard -->|Blocked| Reject["Safe Refusal"]
+  InGuard -->|Pass| LLM["LLM Core"]
+  LLM --> OutGuard["Output Guardrail (Schema / Policy)"]
+  OutGuard -->|Pass| Resp["User Response"]
+  OutGuard -->|Fail| Reject
+```
 
 **Prompt Example:**
 
@@ -285,6 +309,14 @@ Integrate an automated red-teaming suite (e.g., Promptfoo redteam) into our pre-
 
 Run automated offline evaluations as a required pull-request check whenever prompts, retrieval config, tool schemas, or model versions change, blocking merges if key accuracy, faithfulness, or latency metrics regress beyond tolerance.
 
+```mermaid
+flowchart LR
+  PR["Prompt / Model PR"] --> Eval["Run Golden Eval Suite"]
+  Eval --> Gate{"Score >= Threshold?"}
+  Gate -->|Yes| Merge["Allow Merge & Deploy"]
+  Gate -->|No| Block["Block Release"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -364,6 +396,15 @@ Before rewriting the ticket-routing prompt, apply Eval-Driven Development: creat
 ## Production-Trace Eval Flywheel
 
 Continuously harvest failed, thumbs-down, or edge-case production LLM traces, scrub PII, label expected behavior, and promote them into regression eval suites so live failure modes permanently harden future releases.
+
+```mermaid
+flowchart LR
+  Prod["Production Traces"] --> Flag["Spot Failures & Edge Cases"]
+  Flag --> Curate["Add to Golden Eval Set"]
+  Curate --> Improve["Refine Prompt / Model"]
+  Improve --> Eval["Verify in CI"]
+  Eval --> Prod
+```
 
 **Prompt Example:**
 

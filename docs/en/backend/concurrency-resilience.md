@@ -41,6 +41,15 @@ tags:
 
 Partition connection pools, thread pools, or concurrency semaphores per downstream dependency so one slow or failing third-party API cannot exhaust shared resources and sink unrelated endpoints.
 
+```mermaid
+flowchart TD
+  App["Application"] --> P1["Pool A: Payments (10 slots)"]
+  App --> P2["Pool B: Search (20 slots)"]
+  App --> P3["Pool C: Analytics (5 slots)"]
+  P3 -.->|"Exhausted"| Fail["Analytics Degrades Only"]
+  P1 --> Ok["Payments Stay Healthy"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -56,6 +65,15 @@ Apply the bulkhead pattern to our outbound HTTP clients: give the PDF renderer, 
 ## Exponential Backoff with Jitter
 
 Space out retries of transient failures by exponentially increasing wait intervals plus random jitter (e.g., full jitter) so recovering downstream services are not hit by synchronized thundering-herd retry waves.
+
+```mermaid
+flowchart LR
+  Fail1["Attempt 1 Fails"] --> W1["Wait 1s + random jitter"]
+  W1 --> Fail2["Attempt 2 Fails"]
+  Fail2 --> W2["Wait 2s + random jitter"]
+  W2 --> Fail3["Attempt 3 Fails"]
+  Fail3 --> W3["Wait 4s + random jitter"]
+```
 
 **Prompt Example:**
 
@@ -73,6 +91,13 @@ Implement a retry helper for transient 5xx/network errors using exponential back
 
 Propagate downstream capacity limits upstream via bounded buffers, pull-based streams, or explicit pause/resume signals so fast producers slow down instead of causing unbounded memory growth and OOM crashes.
 
+```mermaid
+flowchart LR
+  Prod["Fast Producer"] -->|"Data"| Q["Bounded Buffer (Full)"]
+  Q -.->|"Slow Down / Pause Signal"| Prod
+  Q --> Cons["Slower Consumer"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -89,6 +114,14 @@ Refactor the webhook ingestion pipeline to enforce backpressure using a bounded 
 
 Handle `SIGTERM`/`SIGINT` by flipping readiness probes to unhealthy, stopping new request/job intake, draining in-flight work up to a hard deadline, and cleanly closing database and broker connections before exiting.
 
+```mermaid
+flowchart LR
+  Sig["SIGTERM Received"] --> Stop["Stop Accepting New Requests"]
+  Stop --> Drain["Wait for In-Flight Requests"]
+  Drain --> Close["Close DB & Queue Connections"]
+  Close --> Exit["Exit Code 0"]
+```
+
 **Prompt Example:**
 
 ```text
@@ -104,6 +137,14 @@ Add graceful shutdown on `SIGTERM` and `SIGINT`: mark `/readyz` unhealthy, stop 
 ## Load Shedding
 
 Deliberately reject excess or low-priority requests early at the server edge (returning `503 Service Unavailable`) when saturation thresholds are crossed so the system keeps serving critical traffic at healthy latency.
+
+```mermaid
+flowchart LR
+  Traffic["Traffic Spike"] --> Check{"Queue / CPU Overloaded?"}
+  Check -->|Normal| Serve["Process Normally"]
+  Check -->|Overloaded| Shed["Drop Low-Priority Requests (503)"]
+  Check -->|Critical Path| Serve
+```
 
 **Prompt Example:**
 
@@ -296,6 +337,13 @@ Audit our Node.js API for event loop starvation: offload PDF generation, `zlib` 
 ## Queue-Based Load Leveling Pattern
 
 Place a durable message queue as a shock-absorbing buffer between bursty producers and fixed-capacity backend services so workers consume jobs at a steady, sustainable rate without overwhelming downstream datastores.
+
+```mermaid
+flowchart LR
+  Spike["Spiky Producers"] --> Q[("Message Queue")]
+  Q -->|"Steady Rate"| Worker["Backend Workers"]
+  Worker --> DB[("Database")]
+```
 
 **Prompt Example:**
 

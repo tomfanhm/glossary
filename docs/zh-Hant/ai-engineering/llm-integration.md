@@ -41,6 +41,13 @@ tags:
 
 在模型生成階段強制要求 LLM 回應嚴格符合指定的 JSON Schema 或型別定義，徹底消除脆弱的正規表示式擷取與臨時 JSON 解析錯誤。
 
+```mermaid
+flowchart LR
+  Prompt["Prompt + JSON Schema"] --> Decode["Constrained Decoding"]
+  Decode --> JSON["Guaranteed Valid JSON"]
+  JSON --> App["Typed Application Code"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -73,6 +80,13 @@ tags:
 
 跨請求重用靜態提示前綴（例如冗長的系統指令、工具結構定義或參考文件）已計算完成的 KV 注意力狀態，以大幅降低首字延遲與輸入詞元成本。
 
+```mermaid
+flowchart LR
+  Req["Request: Static Prefix + Dynamic Query"] --> Check{"Prefix in KV Cache?"}
+  Check -->|Hit| Fast["Reuse Cached Prefix (Low Cost & TTFT)"]
+  Check -->|Miss| Full["Compute Full Prefill & Store Prefix"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -88,6 +102,14 @@ tags:
 ## 語意快取 (Semantic Caching)
 
 以使用者查詢的向量嵌入作為鍵值快取 LLM 回應，讓未來語意相近的查詢直接命中快取，無須再次呼叫大型語言模型。
+
+```mermaid
+flowchart LR
+  Q["User Query"] --> Emb["Embed Query"]
+  Emb --> VDB[("Semantic Cache")]
+  VDB -->|"Similarity >= 0.95"| Hit["Return Cached Answer"]
+  VDB -->|Miss| LLM["Call LLM & Store"]
+```
 
 **Prompt 範例:**
 
@@ -105,6 +127,13 @@ tags:
 
 依據任務複雜度、延遲預算或意圖分類，動態將每個請求分派至最具成本效益的模型層級（例如輕量高速模型或旗艦推理模型）。
 
+```mermaid
+flowchart LR
+  Req["Incoming Prompt"] --> Router["Lightweight Classifier"]
+  Router -->|Simple FAQ| Fast["Small / Fast Model"]
+  Router -->|Complex Reasoning| Strong["Frontier Model"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -120,6 +149,13 @@ tags:
 ## LLM 容錯備援鏈 (LLM Fallback Chain)
 
 預先定義依序接手的備援模型或供應商清單，當主供應商遇到 HTTP 429 限流、5xx 故障或逾時時自動切換，確保服務高可用性。
+
+```mermaid
+flowchart LR
+  Req["Request"] --> Primary["Primary Provider"]
+  Primary -->|Timeout / 429| Secondary["Secondary Provider"]
+  Secondary -->|Failure| Local["Cached / Degraded Response"]
+```
 
 **Prompt 範例:**
 
@@ -152,6 +188,14 @@ tags:
 ## 上下文壓縮 (Context Compaction)
 
 定期將較舊的對話輪次或冗長的工具輸出濃縮為精簡狀態摘要，讓長時間運行的工作階段維持高準確率且不超出上下文視窗限制。
+
+```mermaid
+flowchart LR
+  Hist["Long Message History"] --> Check{"Near Token Limit?"}
+  Check -->|No| Send["Send Full Context"]
+  Check -->|Yes| Summ["Summarize Old Turns + Keep Recent"]
+  Summ --> Send
+```
 
 **Prompt 範例:**
 

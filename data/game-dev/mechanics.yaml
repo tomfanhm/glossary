@@ -18,6 +18,7 @@ terms:
     related:
       - input-buffering
       - state-machine
+    image: assets/diagrams/coyote-time.svg
     translations:
       en:
         name: Coyote Time
@@ -41,6 +42,7 @@ terms:
     related:
       - coyote-time
       - state-machine
+    image: assets/diagrams/input-buffering.svg
     translations:
       en:
         name: Input Buffering
@@ -89,6 +91,11 @@ terms:
       - memoization
       - memory-leak-cleanup
       - connection-pooling
+    diagram: |
+      flowchart LR
+        Pool["Pre-Allocated Pool"] -->|"Acquire (No GC)"| Active["Active Bullet"]
+        Active -->|"On Hit / Expire"| Reset["Reset State"]
+        Reset -->|"Return"| Pool
     translations:
       en:
         name: Object Pooling
@@ -115,6 +122,15 @@ terms:
       - ui-state-machine
       - state-machine-testing
       - structured-agent-state
+    diagram: |
+      stateDiagram-v2
+        [*] --> Idle
+        Idle --> Run: Move Input
+        Run --> Idle: Stop
+        Idle --> Jump: Jump Input
+        Run --> Jump: Jump Input
+        Jump --> Fall: VelocityY < 0
+        Fall --> Idle: Landed
     translations:
       en:
         name: State Machine
@@ -257,6 +273,7 @@ terms:
       - invincibility-frames
       - hitstop
       - animation-canceling
+    image: assets/diagrams/hurtbox-and-hitbox.svg
     translations:
       en:
         name: Hitbox & Hurtbox Separation
@@ -281,6 +298,11 @@ terms:
       - hurtbox-and-hitbox
       - input-buffering
       - state-machine
+    diagram: |
+      flowchart LR
+        Startup["Startup Frames"] --> Active["Active Hit Frames"]
+        Active --> Recovery["Recovery Frames"]
+        Recovery -->|"Dash / Guard Input"| Cancel["Cancel Into Next Action Early"]
     translations:
       en:
         name: Animation Canceling
@@ -304,6 +326,12 @@ terms:
     related:
       - object-pooling
       - state-machine
+    diagram: |
+      flowchart LR
+        E["Entity (ID #42)"] --> C1["Position Component"]
+        E --> C2["Velocity Component"]
+        Sys["Movement System"] -->|"Iterates Tightly Packed Arrays"| C1
+        Sys --> C2
     translations:
       en:
         name: Entity-Component-System (ECS)
@@ -327,6 +355,12 @@ terms:
     related:
       - state-machine
       - utility-ai
+    diagram: |
+      flowchart TD
+        Root["Selector (?)"] --> Seq["Sequence (->): Attack"]
+        Root --> Patrol["Action: Patrol"]
+        Seq --> Check["Condition: Enemy In Range?"]
+        Seq --> Fire["Action: Shoot"]
     translations:
       en:
         name: Behavior Tree
@@ -421,6 +455,7 @@ terms:
     related:
       - spring-damper-camera
       - screen-shake-trauma
+    image: assets/diagrams/camera-deadzone-and-lookahead.svg
     translations:
       en:
         name: Camera Deadzone & Lookahead

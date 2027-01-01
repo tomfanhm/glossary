@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 280" role="img" aria-label="Quadtree Spatial Subdivision">
+  <rect x="1" y="1" width="638" height="278" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+
+    <text x="28" y="34" font-size="14" font-weight="700" fill="#0f172a">Quadtree — Adaptive Recursive Spatial Subdivision</text>
+    <!-- 2D Grid -->
+    <rect x="44" y="54" width="200" height="200" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+    <!-- Level 1 split -->
+    <line x1="144" y1="54" x2="144" y2="254" stroke="#2563eb" stroke-width="1.8"/>
+    <line x1="44" y1="154" x2="244" y2="154" stroke="#2563eb" stroke-width="1.8"/>
+    <!-- Level 2 split in NE quadrant -->
+    <line x1="194" y1="54" x2="194" y2="154" stroke="#7c3aed" stroke-width="1.4"/>
+    <line x1="144" y1="104" x2="244" y2="104" stroke="#7c3aed" stroke-width="1.4"/>
+    <!-- Points -->
+    <circle cx="84" cy="96" r="5" fill="#0f172a"/>
+    <circle cx="96" cy="206" r="5" fill="#0f172a"/>
+    <circle cx="196" cy="204" r="5" fill="#0f172a"/>
+    <circle cx="164" cy="76" r="5" fill="#dc2626"/>
+    <circle cx="216" cy="78" r="5" fill="#dc2626"/>
+    <circle cx="170" cy="126" r="5" fill="#dc2626"/>
+    <circle cx="220" cy="132" r="5" fill="#dc2626"/>
+    <!-- Tree representation -->
+    <rect x="410" y="64" width="76" height="28" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+    <text x="448" y="82" font-size="11" font-weight="700" fill="#1e3a8a" text-anchor="middle">Root</text>
+    <line x1="448" y1="92" x2="334" y2="132" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="448" y1="92" x2="410" y2="132" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="448" y1="92" x2="486" y2="132" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="448" y1="92" x2="562" y2="132" stroke="#64748b" stroke-width="1.5"/>
+    <rect x="306" y="132" width="56" height="26" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="334" y="149" font-size="10" fill="#334155" text-anchor="middle">NW (1)</text>
+    <rect x="382" y="132" width="56" height="26" rx="5" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="410" y="149" font-size="10" font-weight="700" fill="#6b21a8" text-anchor="middle">NE (4)</text>
+    <rect x="458" y="132" width="56" height="26" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="486" y="149" font-size="10" fill="#334155" text-anchor="middle">SW (1)</text>
+    <rect x="534" y="132" width="56" height="26" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+    <text x="562" y="149" font-size="10" fill="#334155" text-anchor="middle">SE (1)</text>
+    <!-- NE children -->
+    <line x1="410" y1="158" x2="344" y2="196" stroke="#7c3aed" stroke-width="1.2"/>
+    <line x1="410" y1="158" x2="388" y2="196" stroke="#7c3aed" stroke-width="1.2"/>
+    <line x1="410" y1="158" x2="432" y2="196" stroke="#7c3aed" stroke-width="1.2"/>
+    <line x1="410" y1="158" x2="476" y2="196" stroke="#7c3aed" stroke-width="1.2"/>
+    <circle cx="344" cy="204" r="10" fill="#fee2e2" stroke="#dc2626"/>
+    <circle cx="388" cy="204" r="10" fill="#fee2e2" stroke="#dc2626"/>
+    <circle cx="432" cy="204" r="10" fill="#fee2e2" stroke="#dc2626"/>
+    <circle cx="476" cy="204" r="10" fill="#fee2e2" stroke="#dc2626"/>
+    <text x="448" y="242" font-size="11" fill="#475569" text-anchor="middle">Only dense regions subdivide deeper</text>
+  
+  </g>
+</svg>

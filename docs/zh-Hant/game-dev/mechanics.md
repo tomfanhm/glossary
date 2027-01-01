@@ -43,6 +43,8 @@ tags:
 
 角色離開平台邊緣後的極短寬限時間，在此期間按下跳躍仍會判定為有效起跳，讓平台跳躍手感更順手且公平。
 
+![Coyote Time](../../../assets/diagrams/coyote-time.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -58,6 +60,8 @@ tags:
 ## 輸入緩衝 (Input Buffering)
 
 將玩家稍微提早按下的指令（例如快著地前的跳躍或攻擊）短暫保留，待角色一進入可操作狀態就立刻自動觸發。
+
+![Input Buffering](../../../assets/diagrams/input-buffering.svg)
 
 **Prompt 範例:**
 
@@ -91,6 +95,13 @@ tags:
 
 預先建立並重複使用高頻生成的物件（如子彈、粒子或敵人），避免不斷建立與銷毀造成的記憶體配置與垃圾回收卡頓。
 
+```mermaid
+flowchart LR
+  Pool["Pre-Allocated Pool"] -->|"Acquire (No GC)"| Active["Active Bullet"]
+  Active -->|"On Hit / Expire"| Reset["Reset State"]
+  Reset -->|"Return"| Pool
+```
+
 **Prompt 範例:**
 
 ```text
@@ -106,6 +117,17 @@ tags:
 ## 狀態機 (State Machine)
 
 將實體行為拆分為互斥的離散狀態（如待機、奔跑、跳躍、下落）與明確的轉換規則，避免大量布林旗標交錯導致的狀態錯誤。
+
+```mermaid
+stateDiagram-v2
+  [*] --> Idle
+  Idle --> Run: Move Input
+  Run --> Idle: Stop
+  Idle --> Jump: Jump Input
+  Run --> Jump: Jump Input
+  Jump --> Fall: VelocityY < 0
+  Fall --> Idle: Landed
+```
 
 **Prompt 範例:**
 
@@ -203,6 +225,8 @@ tags:
 
 將主動造成傷害的攻擊框（Hitbox）、承受傷害的受擊框（Hurtbox）與移動碰撞體解耦，依動畫幀精確開關判定，讓戰鬥距離感公平且易於判讀。
 
+![Hitbox & Hurtbox Separation](../../../assets/diagrams/hurtbox-and-hitbox.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -218,6 +242,13 @@ tags:
 ## 動畫取消 (Animation Canceling)
 
 在攻擊有效幀結束後的收招硬直期間，允許透過閃避、格擋或連段指令提前中斷剩餘動畫，使戰鬥手感更靈敏且具操作深度。
+
+```mermaid
+flowchart LR
+  Startup["Startup Frames"] --> Active["Active Hit Frames"]
+  Active --> Recovery["Recovery Frames"]
+  Recovery -->|"Dash / Guard Input"| Cancel["Cancel Into Next Action Early"]
+```
 
 **Prompt 範例:**
 
@@ -235,6 +266,14 @@ tags:
 
 以輕量實體 ID、純資料組件與批次處理系統取代深層類別繼承的遊戲架構模式，兼顧功能組合彈性與記憶體快取區域性。
 
+```mermaid
+flowchart LR
+  E["Entity (ID #42)"] --> C1["Position Component"]
+  E --> C2["Velocity Component"]
+  Sys["Movement System"] -->|"Iterates Tightly Packed Arrays"| C1
+  Sys --> C2
+```
+
 **Prompt 範例:**
 
 ```text
@@ -250,6 +289,14 @@ tags:
 ## 行為樹 (Behavior Tree)
 
 由控制節點（選擇器、序列、裝飾器）與回傳成功／失敗／執行中的葉節點組成的階層式 AI 決策架構，讓複雜 NPC 行為模組化且易於除錯。
+
+```mermaid
+flowchart TD
+  Root["Selector (?)"] --> Seq["Sequence (->): Attack"]
+  Root --> Patrol["Action: Patrol"]
+  Seq --> Check["Condition: Enemy In Range?"]
+  Seq --> Fire["Action: Shoot"]
+```
 
 **Prompt 範例:**
 
@@ -314,6 +361,8 @@ tags:
 ## 鏡頭死區與前瞻偏移 (Camera Deadzone & Lookahead)
 
 玩家在畫面中央死區內微調移動時維持鏡頭穩定，並依移動方向或速度將視野向前偏移，讓玩家能提前看清前方地形與威脅。
+
+![Camera Deadzone & Lookahead](../../../assets/diagrams/camera-deadzone-and-lookahead.svg)
 
 **Prompt 範例:**
 

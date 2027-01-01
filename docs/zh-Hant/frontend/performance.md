@@ -51,6 +51,22 @@ tags:
 
 在使用者執行操作後先假設後端請求會成功並立即更新畫面，若請求失敗再平順回滾並提示錯誤。
 
+```mermaid
+sequenceDiagram
+  participant User
+  participant UI
+  participant Server
+  User->>UI: Click "Like"
+  UI-->>User: Immediately show Liked (Optimistic)
+  UI->>Server: POST /like
+  alt Success
+    Server-->>UI: 200 OK (Confirm state)
+  else Failure
+    Server-->>UI: 500 Error
+    UI-->>User: Rollback UI + Show Error Toast
+  end
+```
+
 **Prompt 範例:**
 
 ```text
@@ -66,6 +82,14 @@ tags:
 ## 防抖 (Debounce)
 
 在連續快速觸發事件（如輸入文字或縮放視窗）時延後執行函式，直到停止觸發並超過指定時間後才真正執行一次。
+
+```mermaid
+flowchart LR
+  E1["Keystroke 1"] --> T1["Reset 300ms Timer"]
+  E2["Keystroke 2 (100ms later)"] --> T2["Reset 300ms Timer"]
+  E3["User Stops Typing"] --> Wait["300ms Quiet Period"]
+  Wait --> Fire["Execute Search Once"]
+```
 
 **Prompt 範例:**
 
@@ -83,6 +107,8 @@ tags:
 
 只渲染目前出現在可視捲動範圍內的項目（加上少量緩衝區），避免一次掛載數千個 DOM 節點導致畫面卡頓。
 
+![Virtual Scrolling](../../../assets/diagrams/virtual-scrolling.svg)
+
 **Prompt 範例:**
 
 ```text
@@ -98,6 +124,13 @@ tags:
 ## 程式碼分割 (Code Splitting)
 
 將 JavaScript 打包檔依路由或大型元件拆分為較小的區塊並按需載入，以縮短初次載入時間。
+
+```mermaid
+flowchart LR
+  Entry["Initial Bundle (Core UI)"] --> RouteA["Lazy Chunk: /dashboard"]
+  Entry --> RouteB["Lazy Chunk: /settings"]
+  Entry --> Modal["Lazy Chunk: Chart Library"]
+```
 
 **Prompt 範例:**
 
@@ -115,6 +148,13 @@ tags:
 
 快取耗時計算或元件渲染的結果，當輸入參數沒有變化時直接重用快取結果，避免不必要的重複運算。
 
+```mermaid
+flowchart LR
+  Call["fn(args)"] --> Check{"Args in Cache?"}
+  Check -->|Hit| Return["Return Cached Result"]
+  Check -->|Miss| Compute["Compute -> Save -> Return"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -131,6 +171,13 @@ tags:
 
 在捲動或游標移動等高頻率連續事件中，限制函式在每個固定時間區間內最多只執行一次，降低主執行緒負擔。
 
+```mermaid
+flowchart LR
+  E1["Scroll Event 0ms"] --> Fire1["Run Immediately"]
+  E2["Events 10ms–90ms"] --> Drop["Ignore During Cooldown"]
+  E3["Event 100ms"] --> Fire2["Run Again"]
+```
+
 **Prompt 範例:**
 
 ```text
@@ -146,6 +193,13 @@ tags:
 ## 排版抖動 (Layout Thrashing)
 
 在迴圈或單一影格中交替執行 DOM 樣式寫入與幾何屬性讀取（如 `offsetHeight`、`getBoundingClientRect`），迫使瀏覽器反覆同步重排的效能瓶頸。
+
+```mermaid
+flowchart LR
+  Loop["For each DOM item"] --> Write["Write Style (Invalidates Layout)"]
+  Write --> Read["Read offsetHeight (Forces Reflow)"]
+  Read --> Loop
+```
 
 **Prompt 範例:**
 
@@ -210,6 +264,16 @@ tags:
 ## Web Worker 分流 (Web Worker Offloading)
 
 將耗費 CPU 的運算（如大型 CSV 解析、影像壓縮或全文檢索索引）移至背景 Web Worker 並搭配 Transferable Objects，避免阻塞 UI 主執行緒。
+
+```mermaid
+sequenceDiagram
+  participant Main as Main Thread (UI 60fps)
+  participant Worker as Web Worker
+  Main->>Worker: postMessage(heavyData)
+  Note over Main: UI stays smooth & responsive
+  Worker->>Worker: Compute / Parse
+  Worker-->>Main: postMessage(result)
+```
 
 **Prompt 範例:**
 
@@ -370,6 +434,13 @@ tags:
 ## 主執行緒讓出（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))
 
 透過 `await scheduler.yield()`（搭配 `setTimeout(0)` 備援）將長任務切分為小區塊，讓瀏覽器能優先處理使用者輸入與畫面繪製，同時保留後續任務的佇列優先權而不被擠到隊尾。
+
+```mermaid
+flowchart LR
+  T1["Chunk 1 (15ms)"] --> Yield["await scheduler.yield()"]
+  Yield --> Paint["Browser Handles Input & Paint"]
+  Paint --> T2["Chunk 2 (15ms)"]
+```
 
 **Prompt 範例:**
 

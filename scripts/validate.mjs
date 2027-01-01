@@ -1,8 +1,10 @@
 import fs from 'node:fs';
+import path from 'node:path';
 import Ajv2020 from 'ajv/dist/2020.js';
 import {
   DATA_DIR,
   LANGUAGES,
+  ROOT_DIR,
   SCHEMA_PATH,
   loadGlossaryFiles,
 } from './lib/glossary.mjs';
@@ -86,6 +88,40 @@ function validateGlossary() {
 
       if (!term.term.trim()) {
         errors.push(`${relPath} (${term.id}): "term" must be non-empty.`);
+      }
+
+      if (term.diagram !== undefined) {
+        if (typeof term.diagram !== 'string' || !term.diagram.trim()) {
+          errors.push(
+            `${relPath} (${term.id}): "diagram" must be a non-empty string.`
+          );
+        } else if (/```/i.test(term.diagram)) {
+          errors.push(
+            `${relPath} (${term.id}): "diagram" must contain raw Mermaid syntax without triple-backtick fences.`
+          );
+        }
+      }
+
+      if (term.image !== undefined) {
+        if (typeof term.image !== 'string' || !term.image.trim()) {
+          errors.push(
+            `${relPath} (${term.id}): "image" must be a non-empty string.`
+          );
+        } else {
+          const normalizedImage = term.image.trim().replace(/\\/g, '/');
+          if (!/\.(svg|png)$/i.test(normalizedImage)) {
+            errors.push(
+              `${relPath} (${term.id}): "image" ("${term.image}") must end with .svg or .png.`
+            );
+          } else {
+            const fullImagePath = path.resolve(ROOT_DIR, normalizedImage);
+            if (!fs.existsSync(fullImagePath) || !fs.statSync(fullImagePath).isFile()) {
+              errors.push(
+                `${relPath} (${term.id}): referenced image file "${term.image}" does not exist on disk.`
+              );
+            }
+          }
+        }
       }
 
       for (const lang of LANGUAGES) {
