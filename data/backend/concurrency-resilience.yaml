@@ -588,3 +588,111 @@ terms:
         name: イベントループ枯渇と非同期スレッドのブロッキング
         summary: Node.js・Python `asyncio`・Tokio などの協調的非同期ランタイム上で同期I/O・巨大JSON解析・CPU集約的な暗号化や圧縮を直接実行し、同一ワーカー上の全リクエストやタイマー、ヘルスプローブを凍結させるアンチパターン。
         prompt_example: "Node.js APIのイベントループ枯渇を監査してください。PDF生成・`zlib` 圧縮・bcryptハッシュ化を上限付き `worker_threads` プールへオフロードし、`monitorEventLoopDelay` のp99遅延をPrometheusメトリクスとして公開してください。"
+
+  - id: queue-based-load-leveling
+    term: Queue-Based Load Leveling Pattern
+    tags:
+      - backend
+      - resilience
+      - event-driven
+      - scalability
+    related:
+      - backpressure
+      - competing-consumers
+      - load-shedding
+      - bulkhead-pattern
+      - priority-queue-pattern
+    translations:
+      en:
+        name: Queue-Based Load Leveling Pattern
+        summary: Place a durable message queue as a shock-absorbing buffer between bursty producers and fixed-capacity backend services so workers consume jobs at a steady, sustainable rate without overwhelming downstream datastores.
+        prompt_example: "Decouple our webhook ingestion endpoint from the Postgres writer using queue-based load leveling: enqueue validated payloads into SQS and return HTTP 202 immediately, letting a rate-capped consumer pool drain the queue at 200 writes/sec."
+      zh-Hant:
+        name: 佇列負載平滑模式（Queue-Based Load Leveling）
+        summary: 在突發流量生產者與固定容量的後端服務之間插入持久化訊息佇列作為緩衝，讓背景消費者以穩定且可承受的速率消化工作，避免尖峰流量直接壓垮下游資料庫。
+        prompt_example: "請以佇列負載平滑模式解耦 Webhook 接收端點與 Postgres 寫入層：驗證負載後立即寫入 SQS 並回傳 HTTP 202，由限速消費者池以每秒 200 筆的穩定速率消化寫入。"
+      ja:
+        name: キューベース負荷平準化パターン（Queue-Based Load Leveling）
+        summary: バースト的なトラフィックを発生させるプロデューサーと固定容量のバックエンドの間に永続キューを緩衝材として挟み、ワーカーが安定した持続可能な速度で処理することで下流DBの過負荷を防ぐパターン。
+        prompt_example: "キューベース負荷平準化でWebhook受信エンドポイントとPostgres書き込みを疎結合化してください。検証済みペイロードをSQSへ投入して即座にHTTP 202を返し、秒間200件に制限したワーカープールで安定消化してください。"
+
+  - id: priority-queue-pattern
+    term: Priority Queue Pattern
+    tags:
+      - backend
+      - concurrency
+      - resilience
+      - event-driven
+    related:
+      - queue-based-load-leveling
+      - competing-consumers
+      - head-of-line-blocking
+      - load-shedding
+      - bulkhead-pattern
+    translations:
+      en:
+        name: Priority Queue Pattern
+        summary: Route latency-sensitive or higher-SLA jobs ahead of low-priority background work using separate priority queues or weighted consumer polling, while enforcing aging or reserved capacity so low-priority tasks do not starve.
+        prompt_example: "Split our single notification queue using the priority queue pattern: route OTP and fraud alerts to `notifications-high` and marketing digests to `notifications-low`, with weighted worker polling (80/20) to guarantee SLA delivery without starving batch jobs."
+      zh-Hant:
+        name: 優先權佇列模式（Priority Queue）
+        summary: 透過分層優先佇列或加權消費者輪詢，讓高 SLA 或延遲敏感任務優先於低優先批次作業執行，同時保留最低配額或老化提升機制以防止低優先任務飢餓。
+        prompt_example: "請以優先權佇列模式拆分單一通知佇列：將 OTP 驗證碼與異常警示路由至 `notifications-high`、行銷摘要路由至 `notifications-low`，並設定 80/20 加權輪詢以確保高優先 SLA 且避免批次任務飢餓。"
+      ja:
+        name: 優先度キューパターン（Priority Queue）
+        summary: 優先度別の複数キューや重み付きポーリングを用いて高SLA・低遅延要件のジョブを低優先バッチ処理より先に実行し、最低枠確保やエイジングで低優先タスクの飢餓も防ぐパターン。
+        prompt_example: "単一の通知キューを優先度キューパターンで分割してください。OTPや不正検知アラートを `notifications-high`、マーケティング要約を `notifications-low` へ振り分け、80/20の重み付きポーリングで飢餓を防ぎつつSLAを守ってください。"
+
+  - id: sequential-convoy
+    term: Sequential Convoy Pattern
+    tags:
+      - backend
+      - concurrency
+      - event-driven
+      - distributed-systems
+    related:
+      - competing-consumers
+      - out-of-order-event-delivery
+      - head-of-line-blocking
+      - hot-partition-skew
+      - idempotent-background-jobs
+    translations:
+      en:
+        name: Sequential Convoy Pattern
+        summary: Partition queued messages by entity or session key so related events are processed strictly in FIFO order by one consumer at a time, while unrelated keys scale horizontally in parallel across competing consumers.
+        prompt_example: "Implement the sequential convoy pattern for account ledger events: partition Kafka messages by `account_id` and process each partition sequentially per consumer instance so balance transitions stay ordered per account without blocking other accounts."
+      zh-Hant:
+        name: 循序車隊模式（Sequential Convoy）
+        summary: 依實體鍵或工作階段鍵對佇列訊息進行分區，確保同一群組的關聯事件嚴格按先進先出（FIFO）順序單一處理，同時讓不同群組的訊息可在多個競爭消費者間水平並行處理。
+        prompt_example: "請為帳戶帳本事件實作循序車隊模式（Sequential Convoy）：以 `account_id` 作為 Kafka 分區鍵，讓單一消費者實例對各分區嚴格依序處理餘額變動，同時不阻塞其他帳戶的並行處理。"
+      ja:
+        name: シーケンシャルコンボイパターン（Sequential Convoy）
+        summary: エンティティIDやセッションキー単位でキューをパーティショニングし、関連メッセージ群は厳密なFIFO順序で直列処理しつつ、無関係なキー同士は競合コンシューマー間で水平並列処理するパターン。
+        prompt_example: "口座元帳イベントにシーケンシャルコンボイパターンを実装してください。Kafkaメッセージを `account_id` でパーティショニングし、同一口座内の残高遷移は厳密に順序保証しつつ他口座の処理をブロックしないようにしてください。"
+
+  - id: scheduler-agent-supervisor
+    term: Scheduler Agent Supervisor Pattern
+    tags:
+      - backend
+      - resilience
+      - distributed-systems
+      - architecture
+    related:
+      - saga-pattern
+      - exponential-backoff-jitter
+      - idempotent-background-jobs
+      - dead-letter-queue
+      - deadline-propagation
+    translations:
+      en:
+        name: Scheduler Agent Supervisor Pattern
+        summary: Coordinate multi-step actions across unreliable remote services by separating a stateful Scheduler that dispatches steps, stateless Agents that execute and retry remote calls, and a Supervisor that detects stalled workflows and triggers recovery or compensation.
+        prompt_example: "Refactor our multi-vendor provisioning workflow with the scheduler-agent-supervisor pattern: persist step states in a Scheduler table, run idempotent worker Agents with bounded retries, and add a Supervisor cron that re-queues timed-out steps or triggers rollback."
+      zh-Hant:
+        name: 排程器－代理－監督者模式（Scheduler Agent Supervisor）
+        summary: 將跨不可靠遠端服務的多步驟流程拆分為三個職責：持久化狀態並派發步驟的排程器（Scheduler）、執行並重試遠端呼叫的代理（Agent），以及偵測逾時停滯並觸發恢復或補償的監督者（Supervisor）。
+        prompt_example: "請以排程器－代理－監督者模式重構跨供應商佈建流程：由排程器在資料表持久化各步驟狀態、由具冪等性的代理 worker 執行有上限重試，並由監督者定時掃描逾時步驟以重新派發或觸發補償。"
+      ja:
+        name: スケジューラー・エージェント・スーパーバイザーパターン
+        summary: 不安定なリモートサービスを跨ぐ複数ステップ処理を、状態管理と手順発行を担うスケジューラー、リトライ付きで実行するエージェント、停滞・タイムアウトを検知し復旧や補償を起動するスーパーバイザーの3役割へ分離するパターン。
+        prompt_example: "複数ベンダー連携のプロビジョニング処理をスケジューラー・エージェント・スーパーバイザーパターンで再設計してください。スケジューラーでステップ状態を永続化し、べき等なエージェントが上限付きリトライを実行し、スーパーバイザーがタイムアウト検知時に再投入またはロールバックを起動してください。"

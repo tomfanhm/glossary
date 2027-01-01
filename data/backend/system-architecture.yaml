@@ -578,3 +578,268 @@ terms:
         name: 順序逆転イベント配信と古い状態の上書き
         summary: リトライ・通信遅延・並列コンシューマーにより古い状態変更イベントが新しいイベントより後に到着する境界ケース。単調増加バージョン比較（`WHERE version < :event_version`）を入れずに単純適用すると最新状態が古いデータで上書きされる。
         prompt_example: "注文プロジェクションのコンシューマーを順序逆転イベントによる古い状態の上書きから保護してください。全イベントに単調増加の `aggregate_version` を付与し、`WHERE last_applied_version < $event_version` 条件付きでSQL更新してください。"
+
+  - id: ambassador-pattern
+    term: Ambassador Pattern
+    tags:
+      - backend
+      - architecture
+      - resilience
+      - distributed-systems
+    related:
+      - sidecar-pattern
+      - circuit-breaker
+      - exponential-backoff-jitter
+      - gateway-offloading
+      - anti-corruption-layer
+    translations:
+      en:
+        name: Ambassador Pattern
+        summary: Offload outbound network concerns—such as retries, circuit breaking, mTLS, service discovery, and telemetry—into a co-located out-of-process proxy helper so legacy or polyglot services gain consistent resilience without language-specific SDKs.
+        prompt_example: "Add an Envoy ambassador proxy alongside our legacy PHP billing worker so all outbound calls to the payment API automatically get mTLS, exponential backoff retries on 503s, and OpenTelemetry tracing without modifying PHP code."
+      zh-Hant:
+        name: 大使模式（Ambassador Pattern）
+        summary: 將重試、斷路器、mTLS、服務探索與遙測等對外網路職責卸載至與應用同機部署的獨立代理進程，讓舊系統或多語言服務無需各別實作 SDK 即可獲得一致的網路韌性。
+        prompt_example: "請在舊版 PHP 計費 worker 旁部署 Envoy 大使代理（Ambassador），讓所有連往金流 API 的外部呼叫自動具備 mTLS、針對 503 的指數退避重試與 OpenTelemetry 追蹤，無需修改 PHP 程式碼。"
+      ja:
+        name: アンバサダーパターン（Ambassador Pattern）
+        summary: リトライ・サーキットブレーカー・mTLS・サービスディスカバリ・テレメトリといったアウトバウンド通信の関心事を同一ホスト上の別プロセスプロキシへ委譲し、レガシーや多言語サービスに一貫した耐障害性を付与するパターン。
+        prompt_example: "レガシーなPHP課金ワーカーの横にEnvoyアンバサダープロキシを配置し、PHPコードを変更せずに決済API向け通信へmTLS・503時の指数バックオフリトライ・OpenTelemetryトレースを自動適用してください。"
+
+  - id: claim-check-pattern
+    term: Claim-Check Pattern
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - performance
+    related:
+      - valet-key-pattern
+      - event-driven-fanout
+      - competing-consumers
+      - queue-based-load-leveling
+      - unbounded-response-payload
+    translations:
+      en:
+        name: Claim-Check Pattern
+        summary: Store oversized message payloads in an external blob or object store and publish only a lightweight reference token (the claim check) through the message broker, preventing broker size-limit failures and consumer memory bloat.
+        prompt_example: "Apply the claim-check pattern to our PDF invoice pipeline: upload the raw PDF to S3 first, publish only `{ invoiceId, s3Uri, sha256 }` to Kafka, and have downstream workers fetch the blob on demand and delete expired artifacts via lifecycle rules."
+      zh-Hant:
+        name: 領取單模式（Claim-Check Pattern）
+        summary: 將過大的訊息負載先寫入外部物件儲存，僅透過訊息佇列傳遞輕量參照權杖（領取單），避免觸發訊息代理的大小上限並防止消費者記憶體暴漲。
+        prompt_example: "請在 PDF 發票處理管線套用領取單模式（Claim-Check）：先將原始 PDF 上傳至 S3，只在 Kafka 發布 `{ invoiceId, s3Uri, sha256 }`，讓下游 worker 按需讀取並透過生命週期規則清理過期檔案。"
+      ja:
+        name: クレームチェックパターン（Claim-Check Pattern）
+        summary: 巨大なメッセージペイロードを外部オブジェクトストレージへ保存し、メッセージブローカーには軽量な参照トークン（引換券）のみを流すことで、ブローカーの容量制限エラーとコンシューマーのメモリ肥大化を防ぐパターン。
+        prompt_example: "PDF請求書パイプラインにクレームチェックパターンを適用してください。原本PDFをS3へ先に保存し、Kafkaには `{ invoiceId, s3Uri, sha256 }` のみを配信して下流ワーカーが必要時に取得し、ライフサイクルルールで自動削除してください。"
+
+  - id: compensating-transaction
+    term: Compensating Transaction Pattern
+    tags:
+      - backend
+      - architecture
+      - distributed-systems
+      - reliability
+    related:
+      - saga-pattern
+      - scheduler-agent-supervisor
+      - idempotency
+      - audit-log-table
+      - double-entry-ledger
+    translations:
+      en:
+        name: Compensating Transaction Pattern
+        summary: Undo previously committed steps of an eventually consistent distributed operation by executing explicit, idempotent inverse business actions rather than relying on ACID rollbacks, while preserving an immutable audit trail of both the original and reversal steps.
+        prompt_example: "Implement idempotent compensating transactions for our flight-and-hotel booking workflow: if hotel confirmation fails after flight ticketing succeeds, record a `REFUND_REVERSAL` ledger entry and call the airline cancellation API with the original `booking_id`."
+      zh-Hant:
+        name: 補償交易模式（Compensating Transaction）
+        summary: 在最終一致性的分散式流程中，不依賴 ACID 回滾，而是透過明確且具冪等性的反向業務操作來撤銷先前已提交的步驟，同時完整保留原始操作與沖銷紀錄的稽核軌跡。
+        prompt_example: "請為機加酒預訂流程實作具冪等性的補償交易：若機票開立成功但飯店確認失敗，先寫入 `REFUND_REVERSAL` 帳本沖銷紀錄，再以原 `booking_id` 呼叫航空退票 API。"
+      ja:
+        name: 補償トランザクションパターン（Compensating Transaction）
+        summary: 結果整合性の分散処理で途中失敗した際、ACIDロールバックに頼らず明示的かつべき等な逆方向の業務処理で既コミット済みの影響を打ち消し、元の操作と取消履歴を不変の監査ログとして残すパターン。
+        prompt_example: "航空券＋ホテル予約フローにべき等な補償トランザクションを実装してください。発券成功後にホテル確定が失敗した場合、`REFUND_REVERSAL` 仕訳を記録した上で元の `booking_id` を使い航空キャンセルAPIを呼び出してください。"
+
+  - id: compute-resource-consolidation
+    term: Compute Resource Consolidation Pattern
+    tags:
+      - backend
+      - architecture
+      - performance
+    related:
+      - modular-monolith
+      - distributed-monolith
+      - bulkhead-pattern
+      - bounded-worker-pool
+    translations:
+      en:
+        name: Compute Resource Consolidation Pattern
+        summary: Co-locate multiple low-utilization or complementary background tasks within a single compute unit or process to cut idle infrastructure costs, cold-start overhead, and network serialization while isolating failure domains with internal worker pools.
+        prompt_example: "Apply compute resource consolidation to our five low-volume cron microservices: merge them into a single worker deployment with separate bounded concurrency pools and per-job Prometheus metrics so we cut idle pod overhead without losing fault isolation."
+      zh-Hant:
+        name: 運算資源整合模式（Compute Resource Consolidation）
+        summary: 將多個低使用率或互補的背景任務合併部署於同一個運算單元或進程中，以減少閒置基礎設施成本、冷啟動與網路序列化開銷，同時透過內部 worker 池維持故障隔離。
+        prompt_example: "請對五個低流量的排程微服務套用運算資源整合模式：將它們整併為單一 worker 部署，內部以獨立的有上限併發池與個別作業 Prometheus 指標維持隔離，藉此大幅降低閒置 Pod 成本。"
+      ja:
+        name: コンピューティングリソース統合パターン
+        summary: 稼働率の低い複数のバックグラウンド処理や補完的なタスクを単一の計算ユニットへ同居させ、内部ワーカープールで障害分離を維持しつつアイドルコスト・コールドスタート・ネットワーク直列化 overhead を削減するパターン。
+        prompt_example: "低トラフィックな5つの定期実行マイクロサービスにコンピューティングリソース統合を適用してください。1つのワーカーデプロイメントへ統合しつつ、ジョブ別の並列数上限プールとPrometheusメトリクスで障害分離を維持してください。"
+
+  - id: deployment-stamps
+    term: Deployment Stamps Pattern
+    tags:
+      - backend
+      - architecture
+      - scalability
+      - distributed-systems
+    related:
+      - tenant-isolation
+      - database-sharding
+      - geode-pattern
+      - bulkhead-pattern
+      - gateway-routing
+    translations:
+      en:
+        name: Deployment Stamps Pattern
+        summary: Replicate independent, self-contained copies (stamps or cells) of an entire application stack—each serving a bounded subset of tenants or regions—to scale horizontally past single-cluster limits, satisfy data residency, and cap blast radius.
+        prompt_example: "Design a deployment stamps (cell-based) architecture for our B2B SaaS: provision each stamp with its own API cluster, queue, and Postgres instance capped at 500 tenants, fronted by a global tenant-to-stamp routing table."
+      zh-Hant:
+        name: 部署印記模式（Deployment Stamps／單元架構）
+        summary: 複製多組彼此獨立、自給自足的完整應用堆疊（Stamp 或 Cell），每組僅服務固定上限的租戶或特定區域，藉此突破單一叢集擴展瓶頸、滿足資料落地合規並將故障爆炸半徑限制在單一單元內。
+        prompt_example: "請為 B2B SaaS 設計部署印記（Deployment Stamps／單元式）架構：每個印記包含獨立的 API 叢集、佇列與 Postgres 實例並限制承載 500 個租戶，前端由全域租戶對印記路由表導流。"
+      ja:
+        name: デプロイスタンプパターン（セルベースアーキテクチャ）
+        summary: アプリケーションスタック一式の独立した複製（スタンプ／セル）を複数展開し、それぞれが上限付きのテナント群や特定リージョンを担当することで、単一クラスタの限界突破・データレジデンシ対応・障害影響範囲の局所化を実現するパターン。
+        prompt_example: "B2B SaaS向けにデプロイスタンプ（セルベース）構成を設計してください。各スタンプに独立したAPIクラスタ・キュー・Postgresを配置して上限500テナントに制限し、前段のグローバルなテナント対スタンプルーティング表で振り分けてください。"
+
+  - id: external-configuration-store
+    term: External Configuration Store Pattern
+    tags:
+      - backend
+      - architecture
+      - reliability
+    related:
+      - feature-flags
+      - secrets-manager-injection
+      - snowflake-server
+      - zero-downtime-deployment
+    translations:
+      en:
+        name: External Configuration Store Pattern
+        summary: Move non-secret runtime configuration out of application deployment packages into a centralized, versioned configuration store with local caching and live reload so settings update across fleets without rebuilding or redeploying binaries.
+        prompt_example: "Migrate hardcoded timeout and rate-limit thresholds to an external configuration store: load versioned JSON config at startup, watch for push/poll updates every 30s with schema validation, and fall back to the last-known-good local cache if the store is unreachable."
+      zh-Hant:
+        name: 外部組態存放區模式（External Configuration Store）
+        summary: 將非機密的執行期組態從應用部署套件抽離至集中式且具版本控制的組態存放區，搭配本地快取與動態重載機制，讓跨節點設定調整無需重新建置或重新部署。
+        prompt_example: "請將寫死的逾時與限流門檻遷移至外部組態存放區：啟動時載入具版本號的 JSON 組態，每 30 秒輪詢或接收推送更新並做結構驗證；若組態服務不可達則回退至最近一次有效的本地快取。"
+      ja:
+        name: 外部構成ストアパターン（External Configuration Store）
+        summary: 非シークレットの実行時設定をデプロイパッケージから切り離し、バージョン管理された中央構成ストアへ外出ししてローカルキャッシュと動的リロードを組み合わせることで、再ビルド・再デプロイなしに全インスタンスへ設定反映するパターン。
+        prompt_example: "ハードコードされたタイムアウトやレート制限閾値を外部構成ストアへ移行してください。起動時にバージョン付きJSON設定を読み込み、30秒ごとにスキーマ検証付きで動的更新しつつ、ストア障害時は直前の正常キャッシュへフォールバックしてください。"
+
+  - id: geode-pattern
+    term: Geode Pattern
+    tags:
+      - backend
+      - architecture
+      - distributed-systems
+      - scalability
+    related:
+      - deployment-stamps
+      - database-sharding
+      - read-replica-routing
+      - gateway-routing
+    translations:
+      en:
+        name: Geode Pattern
+        summary: Deploy stateless backend services into geographically distributed active-active nodes (geodes) backed by a globally replicated data store so every user request is served from the nearest region with low latency and zero single-region failover downtime.
+        prompt_example: "Design an active-active geode architecture across `us-east`, `eu-west`, and `ap-northeast`: route users via Anycast/GeoDNS to the nearest stateless API geode backed by a multi-region replicated database with explicit conflict-resolution rules."
+      zh-Hant:
+        name: 晶洞模式（Geode Pattern／全球雙活架構）
+        summary: 將無狀態後端服務部署於遍布全球的多個雙活地理節點（Geode），底層搭配全球複寫資料庫，使每位使用者的請求皆由最近區域就近服務，達成低延遲且單一區域故障零切換停機。
+        prompt_example: "請設計橫跨 `us-east`、`eu-west` 與 `ap-northeast` 的晶洞（Geode）全球多活架構：透過 Anycast/GeoDNS 將請求導向最近的無狀態 API 節點，底層使用多區域複寫資料庫並定義明確的寫入衝突解決規則。"
+      ja:
+        name: ジオードパターン（Geode Pattern）
+        summary: ステートレスなバックエンドを地理的に分散した複数のアクティブ-アクティブノード（ジオード）へ配置し、グローバルレプリケーションDBで支えることで、全ユーザーを最寄りリージョンから低遅延で処理し単一リージョン障害時も無停止を維持するパターン。
+        prompt_example: "`us-east`・`eu-west`・`ap-northeast` に跨るアクティブ-アクティブのジオード構成を設計してください。Anycast/GeoDNSで最寄りのステートレスAPIジオードへ誘導し、明示的な競合解決ルールを持つマルチリージョンDBで永続化してください。"
+
+  - id: messaging-bridge
+    term: Messaging Bridge Pattern
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - distributed-systems
+    related:
+      - anti-corruption-layer
+      - strangler-fig-pattern
+      - transactional-outbox
+      - at-least-once-delivery
+      - event-driven-fanout
+    translations:
+      en:
+        name: Messaging Bridge Pattern
+        summary: Connect disparate systems running on incompatible message brokers (such as legacy JMS and cloud Kafka or SQS) using a dedicated bridge component that translates envelopes, schemas, and acknowledgment semantics while preserving idempotency and loop prevention.
+        prompt_example: "Build a messaging bridge between our legacy RabbitMQ order exchange and Kafka `orders.v2`: translate headers and Avro schemas, commit RabbitMQ acks only after Kafka producer confirmation, and stamp a `x-bridge-origin` header to prevent echo loops."
+      zh-Hant:
+        name: 訊息橋接器模式（Messaging Bridge）
+        summary: 透過專屬橋接元件連接採用不同訊息代理（如舊版 JMS 與雲端 Kafka 或 SQS）的異質系統，負責轉換訊息封包、結構與確認語意，同時確保冪等性與防迴圈機制。
+        prompt_example: "請在舊版 RabbitMQ 訂單交換器與 Kafka `orders.v2` 之間建立訊息橋接器：轉換標頭與 Avro 結構、僅在 Kafka 寫入確認後才提交 RabbitMQ ack，並加上 `x-bridge-origin` 標頭防止訊息回聲迴圈。"
+      ja:
+        name: メッセージングブリッジパターン（Messaging Bridge）
+        summary: 互換性のないメッセージブローカー（レガシーJMSとクラウドKafka/SQSなど）間を専用ブリッジで接続し、エンベロープ・スキーマ・ACKセマンティクスを変換しつつべき等性とループ防止を担保するパターン。
+        prompt_example: "レガシーなRabbitMQ注文ExchangeとKafkaの `orders.v2` を繋ぐメッセージングブリッジを実装してください。ヘッダーとAvroスキーマを変換し、Kafkaの送信確定後にのみRabbitMQへACKを返し、`x-bridge-origin` ヘッダーでループを防止してください。"
+
+  - id: pipes-and-filters
+    term: Pipes and Filters Pattern
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - scalability
+    related:
+      - competing-consumers
+      - queue-based-load-leveling
+      - backpressure
+      - dead-letter-queue
+      - claim-check-pattern
+    translations:
+      en:
+        name: Pipes and Filters Pattern
+        summary: Decompose a complex multi-stage data processing workflow into independent, stateless filter stages connected by asynchronous pipes (queues or streams) so each stage can be scaled, reordered, retried, or replaced independently.
+        prompt_example: "Refactor our monolithic media ingestion job into a pipes-and-filters pipeline: split into stateless `validate -> transcode -> watermark -> publish` filter workers linked by durable queues so CPU-heavy transcode workers scale independently."
+      zh-Hant:
+        name: 管線與過濾器模式（Pipes and Filters）
+        summary: 將複雜的多階段資料處理流程拆解為獨立且無狀態的過濾器階段，彼此以非同步管線（佇列或串流）銜接，使每個階段都能獨立擴縮、重排、重試或替換。
+        prompt_example: "請將單體影音匯入作業重構為管線與過濾器架構：拆分為由持久化佇列串接的無狀態 `validate -> transcode -> watermark -> publish` 過濾器 worker，讓高 CPU 耗用的轉檔階段能獨立水平擴展。"
+      ja:
+        name: パイプ＆フィルターパターン（Pipes and Filters）
+        summary: 複雑な多段階データ処理を、非同期パイプ（キューやストリーム）で連結された独立・ステートレスなフィルター群へ分解し、各ステージを個別にスケール・並び替え・リトライ・差し替え可能にするパターン。
+        prompt_example: "モノリシックなメディア取り込みジョブをパイプ＆フィルター構成へリファクタリングしてください。永続キューで繋ぐステートレスな `validate -> transcode -> watermark -> publish` ワーカーへ分割し、CPU負荷の高い変換ステージだけ独立スケールできるようにしてください。"
+
+  - id: quarantine-pattern
+    term: Quarantine Pattern
+    tags:
+      - backend
+      - architecture
+      - security
+      - reliability
+    related:
+      - file-upload-validation
+      - sandboxed-code-execution
+      - valet-key-pattern
+      - defense-in-depth
+      - pipes-and-filters
+    translations:
+      en:
+        name: Quarantine Pattern
+        summary: Route untrusted external artifacts—such as user uploads, third-party datasets, or imported packages—into an isolated staging zone for asynchronous malware scanning, schema verification, and policy checks before promoting vetted items into trusted production stores.
+        prompt_example: "Implement the quarantine pattern for user document uploads: land pre-signed uploads in an isolated `uploads-quarantine` bucket with zero public read access, run an async antivirus and MIME-sniffer worker, and atomically move only clean files to `uploads-verified`."
+      zh-Hant:
+        name: 隔離檢疫模式（Quarantine Pattern）
+        summary: 將來自外部的不可信成品（如使用者上傳檔、第三方資料集或外部套件）先導向完全隔離的暫存檢疫區，經非同步惡意程式掃描、結構驗證與合規檢查通過後，才移轉至受信任的正式存放區。
+        prompt_example: "請為使用者文件上傳實作隔離檢疫模式（Quarantine）：讓預簽章上傳先落入禁止公開讀取的 `uploads-quarantine` 儲存桶，由非同步防毒與 MIME 檢測 worker 掃描通過後，再原子性移轉至 `uploads-verified`。"
+      ja:
+        name: 検疫パターン（Quarantine Pattern）
+        summary: ユーザーアップロード・外部データセット・サードパーティパッケージなどの非信頼アーティファクトを隔離ステージング領域へ一時収容し、非同期のマルウェア検査・スキーマ検証・ポリシー審査を通過したものだけを信頼済み本番ストレージへ昇格させるパターン。
+        prompt_example: "ユーザー文書アップロードに検疫パターンを実装してください。署名付きアップロード先を公開読み取り不可の `uploads-quarantine` バケットに限定し、非同期のウイルス検査・MIME検証ワーカーを通過したファイルのみを `uploads-verified` へ移動してください。"

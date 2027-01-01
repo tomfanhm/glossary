@@ -576,3 +576,164 @@ terms:
         name: バッチAPIの部分失敗セマンティクス
         summary: 一括処理APIで一部項目が成功し一部が失敗する境界ケース。`200 OK` では失敗が隠蔽され `500` では確定済み更新が見えず安全に再送できないため、全件アトミック実行か項目別ステータス（`207 Multi-Status`）＋項目別べき等キーの明示設計が不可欠。
         prompt_example: "`POST /v1/invoices:batch` に明確な部分失敗セマンティクスを設計してください。HTTP `207 Multi-Status` で項目ごとの `{ index, idempotencyKey, status, problem }` を返し、失敗項目のみ安全にリトライできるようにしてください。"
+
+  - id: gateway-aggregation
+    term: Gateway Aggregation Pattern
+    tags:
+      - backend
+      - api
+      - architecture
+      - performance
+    related:
+      - backend-for-frontend
+      - circuit-breaker
+      - deadline-propagation
+      - graceful-degradation
+      - gateway-routing
+      - gateway-offloading
+    translations:
+      en:
+        name: Gateway Aggregation Pattern
+        summary: Use an API gateway to accept a single coarse-grained client request, fan it out concurrently to multiple backend services, and aggregate the responses to eliminate chatty client-to-service round trips over high-latency networks.
+        prompt_example: "Implement a gateway aggregation endpoint `GET /v1/dashboard` that fans out in parallel to the profile, billing, and notifications services with a 400ms per-upstream timeout, returning partial fallback data if notifications fail."
+      zh-Hant:
+        name: 閘道聚合模式（Gateway Aggregation）
+        summary: 透過 API 閘道接收單一粗粒度請求，在內部並行向多個後端服務扇出查詢並彙整回應，消除高延遲網路下客戶端與微服務間頻繁往返的通訊開銷。
+        prompt_example: "請實作閘道聚合端點 `GET /v1/dashboard`，並行查詢會員、帳單與通知三個後端服務並為各上游設定 400ms 逾時；若通知服務失敗則回傳降級預設值，不阻塞主要回應。"
+      ja:
+        name: ゲートウェイ集約パターン（Gateway Aggregation）
+        summary: APIゲートウェイがクライアントからの1回のリクエストを受け、複数のバックエンドサービスへ並列ファンアウトして結果を統合返却することで、高遅延ネットワーク上の頻繁な往復通信を削減するパターン。
+        prompt_example: "ゲートウェイ集約エンドポイント `GET /v1/dashboard` を実装してください。プロフィール・請求・通知の各サービスへ400msの個別タイムアウト付きで並列リクエストし、通知取得が失敗しても部分的なフォールバックで応答を返してください。"
+
+  - id: gateway-offloading
+    term: Gateway Offloading Pattern
+    tags:
+      - backend
+      - api
+      - architecture
+      - security
+    related:
+      - rate-limiting
+      - cors-strict-origin
+      - gateway-routing
+      - gateway-aggregation
+      - gatekeeper-pattern
+    translations:
+      en:
+        name: Gateway Offloading Pattern
+        summary: Centralize shared cross-cutting concerns—such as TLS termination, JWT verification, response compression, CORS headers, and rate limiting—at the API gateway so individual backend services remain focused on domain logic.
+        prompt_example: "Apply gateway offloading in our Envoy/Nginx API gateway: move TLS termination, OIDC JWT signature validation, gzip/brotli compression, and per-tenant rate limiting to the edge, and forward verified identity claims via stripped internal headers."
+      zh-Hant:
+        name: 閘道卸載模式（Gateway Offloading）
+        summary: 將 TLS 終止、JWT 驗證、回應壓縮、CORS 標頭與速率限制等跨服務共通功能集中至 API 閘道處理，讓各後端服務專注於核心業務邏輯並維持一致的邊界策略。
+        prompt_example: "請套用閘道卸載模式（Gateway Offloading）於 API 閘道層：將 TLS 終止、OIDC JWT 驗簽、gzip/brotli 壓縮與租戶速率限制統一移至閘道，並先清除外部偽造標頭後再轉發已驗證的身份聲明給內部服務。"
+      ja:
+        name: ゲートウェイオフロードパターン（Gateway Offloading）
+        summary: TLS終端・JWT検証・レスポンス圧縮・CORS制御・レート制限などの横断的関心事をAPIゲートウェイへ集約し、各バックエンドサービスをドメインロジックに専念させるパターン。
+        prompt_example: "APIゲートウェイにゲートウェイオフロードを適用してください。TLS終端・OIDC JWT署名検証・gzip/brotli圧縮・テナント別レート制限をエッジへ集約し、外部からのなりすましヘッダーを除去した上で検証済みクレームを内部転送してください。"
+
+  - id: gateway-routing
+    term: Gateway Routing Pattern
+    tags:
+      - backend
+      - api
+      - architecture
+    related:
+      - api-deprecation-sunset
+      - canary-release
+      - gateway-offloading
+      - gateway-aggregation
+      - strangler-fig-pattern
+    translations:
+      en:
+        name: Gateway Routing Pattern
+        summary: Expose a single public endpoint that uses Layer 7 rules (path prefixes, hostnames, or version headers) to route requests to multiple backend services, decoupling clients from internal service topology and enabling zero-downtime migrations.
+        prompt_example: "Configure gateway routing at our edge proxy so `/v2/orders/*` routes to the new Go order service while `/v1/orders/*` stays on the legacy monolith, with header-based canary routing (`X-Canary: true`) for internal QA."
+      zh-Hant:
+        name: 閘道路由模式（Gateway Routing）
+        summary: 透過單一公開端點依據第七層規則（路徑前綴、主機名稱或版本標頭）將請求分流至多個後端服務，使客戶端與內部服務拓撲解耦並支援無縫版本遷移。
+        prompt_example: "請在邊界代理設定閘道路由規則：將 `/v2/orders/*` 導向新的 Go 訂單服務、`/v1/orders/*` 維持導向舊單體，並支援依 `X-Canary: true` 標頭將內部測試流量分流至金絲雀實例。"
+      ja:
+        name: ゲートウェイルーティングパターン（Gateway Routing）
+        summary: 単一の公開エンドポイントでパス・ホスト・ヘッダーなどのL7ルールに基づき複数バックエンドサービスへリクエストを振り分け、クライアントを内部トポロジから疎結合化して無停止移行を可能にするパターン。
+        prompt_example: "エッジプロキシにゲートウェイルーティングを設定してください。`/v2/orders/*` は新しいGo注文サービスへ、`/v1/orders/*` は既存モノリスへ振り分け、`X-Canary: true` ヘッダー付きリクエストはカナリア環境へルーティングしてください。"
+
+  - id: valet-key-pattern
+    term: Valet Key Pattern
+    tags:
+      - backend
+      - api
+      - security
+      - performance
+    related:
+      - file-upload-validation
+      - principle-of-least-privilege
+      - constant-memory-streaming
+      - api-key-scoping
+    translations:
+      en:
+        name: Valet Key Pattern
+        summary: Issue a short-lived, narrowly scoped pre-signed URL or token so clients upload or download large binary objects directly to and from cloud object storage, keeping heavy payload I/O off application servers.
+        prompt_example: "Refactor `POST /v1/videos/upload` to use the valet key pattern: authenticate the user, return a 5-minute S3 pre-signed PUT URL restricted to `Content-Type: video/mp4` and max 500 MB, and verify completion via an object-created webhook."
+      zh-Hant:
+        name: 代客泊車金鑰模式（Valet Key）
+        summary: 由後端核發短效且權限嚴格受限的預簽章 URL 或權杖，讓客戶端直接對雲端物件儲存進行大型檔案上傳或下載，避免大量二進位串流佔滿應用伺服器的記憶體與頻寬。
+        prompt_example: "請將 `POST /v1/videos/upload` 重構為代客泊車金鑰模式（Valet Key）：驗證使用者權限後回傳 5 分鐘有效的 S3 預簽章 PUT URL，嚴格限制 `Content-Type: video/mp4` 與 500 MB 上限，並透過物件建立事件確認上傳完成。"
+      ja:
+        name: バレーキーパターン（Valet Key）
+        summary: 短命かつ最小権限に限定した署名付きURLやトークンを発行し、クライアントがオブジェクトストレージへ直接大容量ファイルを送受信できるようにして、アプリサーバーのI/O負荷を回避するパターン。
+        prompt_example: "`POST /v1/videos/upload` をバレーキーパターンにリファクタリングしてください。認証後に有効期限5分・`Content-Type: video/mp4`・最大500MBに制限したS3署名付きPUT URLを発行し、オブジェクト作成イベントで完了を検証してください。"
+
+  - id: health-endpoint-monitoring
+    term: Health Endpoint Monitoring Pattern
+    tags:
+      - backend
+      - api
+      - observability
+      - reliability
+    related:
+      - liveness-probe
+      - readiness-probe
+      - synthetic-monitoring
+      - graceful-degradation
+      - circuit-breaker
+    translations:
+      en:
+        name: Health Endpoint Monitoring Pattern
+        summary: Expose lightweight, structured functional health endpoints (such as `/health/live` and `/health/ready`) that verify critical dependencies with strict timeouts and cached probe results so load balancers and monitors detect degraded instances without amplifying load.
+        prompt_example: "Implement health endpoint monitoring in our API service: separate a zero-dependency `/health/live` endpoint from a `/health/ready` endpoint that checks Postgres and Redis with a 500ms timeout and caches results for 5 seconds to prevent probe storms."
+      zh-Hant:
+        name: 健康端點監控模式（Health Endpoint Monitoring）
+        summary: 透過輕量且結構化的功能性健康端點（如 `/health/live` 與 `/health/ready`），以嚴格逾時與短暫快取檢查關鍵相依服務，讓負載平衡器與監控系統能及早偵測異常節點而不引發探測風暴。
+        prompt_example: "請為 API 服務實作健康端點監控模式：將不依賴外部元件的 `/health/live` 與檢查 Postgres、Redis 的 `/health/ready` 分離，並為相依探測設定 500ms 逾時與 5 秒結果快取以避免探測風暴。"
+      ja:
+        name: 正常性エンドポイント監視パターン（Health Endpoint Monitoring）
+        summary: "`/health/live` や `/health/ready` のような軽量・構造化されたヘルスチェックエンドポイントを公開し、厳格なタイムアウトと結果キャッシュ付きで依存先を検証することで、プローブ負荷を増幅させず異常インスタンスを検知するパターン。"
+        prompt_example: "APIサービスに正常性エンドポイント監視を実装してください。外部依存を持たない `/health/live` と、PostgresおよびRedisを500msタイムアウト＋5秒キャッシュ付きで検証する `/health/ready` を分離してください。"
+
+  - id: gatekeeper-pattern
+    term: Gatekeeper Pattern
+    tags:
+      - backend
+      - api
+      - security
+      - architecture
+    related:
+      - defense-in-depth
+      - principle-of-least-privilege
+      - gateway-offloading
+      - ssrf-prevention
+      - rate-limiting
+    translations:
+      en:
+        name: Gatekeeper Pattern
+        summary: Place a dedicated, minimally privileged edge service in front of trusted internal hosts to validate, sanitize, and reject malformed or untrusted requests before forwarding only vetted payloads over a private network.
+        prompt_example: "Introduce a gatekeeper service in front of our privileged internal billing processor: run the gatekeeper with zero database credentials, enforce strict JSON schema validation and payload size caps, and forward only sanitized commands over an internal mTLS channel."
+      zh-Hant:
+        name: 守門人模式（Gatekeeper）
+        summary: 在具高權限的內部服務前端部署專屬且最小權限的邊界守門服務，負責驗證、淨化並攔截異常或不可信的請求，僅透過內部私有網路轉發通過檢查的安全負載。
+        prompt_example: "請在高權限內部計費服務前加入守門人服務（Gatekeeper）：讓守門人完全不持有資料庫憑證，強制執行嚴格的 JSON Schema 驗證與負載大小上限，僅將淨化後的指令透過內部 mTLS 通道轉發。"
+      ja:
+        name: ゲートキーパーパターン（Gatekeeper）
+        summary: 高権限な内部ホストの前段に最小権限の専用エッジサービスを配置し、不正なリクエストを検証・サニタイズして遮断した上で、安全が確認されたペイロードのみを内部ネットワーク経由で転送するセキュリティパターン。
+        prompt_example: "高権限な内部課金サービスの前段にゲートキーパーサービスを配置してください。ゲートキーパーにはDB認証情報を一切持たせず、厳格なJSONスキーマ検証とサイズ制限を通過した正規化コマンドのみを内部mTLS経由で転送してください。"

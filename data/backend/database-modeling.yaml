@@ -577,3 +577,54 @@ terms:
         name: コネクションプール枯渇とネスト取得デッドロック
         summary: 遅い外部I/O中にDB接続を保持し続ける、例外時に返却漏れする、あるいは進行中トランザクション内で同じプールから2本目の接続をネスト取得することでプールが枯渇し、並列数がプール上限に達した瞬間に必ずデッドロックするアンチパターン。
         prompt_example: "`OrderService` のコネクションプール枯渇とネスト取得デッドロックを監査してください。ヘルパーRepositoryへ既存の `tx` ハンドルを引き渡し、プール取得タイムアウトを2秒に設定し、`finally` で確実に解放してください。"
+
+  - id: database-sharding
+    term: Horizontal Sharding Pattern
+    tags:
+      - backend
+      - database
+      - scalability
+      - distributed-systems
+    related:
+      - table-partitioning
+      - hot-partition-skew
+      - read-replica-routing
+      - connection-pooling
+    translations:
+      en:
+        name: Horizontal Sharding Pattern
+        summary: Distribute a dataset horizontally across multiple independent database instances (shards) using a shard key and lookup, range, or hash routing strategy to scale write throughput and storage beyond a single node.
+        prompt_example: "Design a horizontal sharding layer for `tenant_events` using a lookup shard map keyed by `tenant_id`, routing single-tenant queries directly to the owning shard and rejecting cross-shard joins at the repository layer."
+      zh-Hant:
+        name: 水平分片模式（Horizontal Sharding）
+        summary: 依據分片鍵與查表、範圍或雜湊路由策略，將資料水平切分至多個獨立資料庫執行個體（Shard），藉此突破單節點的寫入吞吐量與儲存容量上限。
+        prompt_example: "請為 `tenant_events` 設計水平分片（Horizontal Sharding）層：以 `tenant_id` 建立查表式分片對照表，將單一租戶查詢直接路由至所屬分片，並在 repository 層禁止跨分片 JOIN。"
+      ja:
+        name: 水平シャーディングパターン
+        summary: シャードキーとルックアップ・レンジ・ハッシュのいずれかのルーティング戦略を用いてデータを複数の独立したDBインスタンス（シャード）へ水平分割し、単一ノードの書き込み性能と容量限界を超える設計パターン。
+        prompt_example: "`tenant_events` 向けに `tenant_id` をキーとしたルックアップ型シャードマップの水平シャーディング層を設計し、単一テナントのクエリを担当シャードへ直接ルーティングしつつRepository層でクロスシャードJOINを禁止してください。"
+
+  - id: index-table-pattern
+    term: Index Table Pattern
+    tags:
+      - backend
+      - database
+      - performance
+    related:
+      - materialized-view
+      - covering-index
+      - cqrs
+      - database-sharding
+    translations:
+      en:
+        name: Index Table Pattern
+        summary: Maintain dedicated secondary lookup tables keyed by alternate query attributes when using key-value, wide-column, or sharded stores that lack native secondary indexes, trading write amplification for predictable O(1) reads.
+        prompt_example: "Implement the index table pattern for our DynamoDB `orders` table: maintain an `orders_by_customer_status` lookup table updated via DynamoDB Streams so support queries by `(customer_id, status)` avoid full-table scans."
+      zh-Hant:
+        name: 索引表模式（Index Table）
+        summary: 在缺乏原生二級索引的鍵值型、寬欄式或分片資料庫中，針對常見查詢欄位額外維護專屬的次要查表，以可控的寫入放大換取可預期的 O(1) 查詢效能。
+        prompt_example: "請為 DynamoDB 的 `orders` 資料表實作索引表模式（Index Table）：透過 DynamoDB Streams 同步維護 `orders_by_customer_status` 查詢表，讓客服依 `(customer_id, status)` 查詢時完全避免全表掃描。"
+      ja:
+        name: インデックステーブルパターン
+        summary: ネイティブなセカンダリインデックスを持たないKVS・ワイドカラム・シャードDBにおいて、代替検索キーごとの専用ルックアップテーブルを別途維持し、書き込み増幅と引き換えに予測可能なO(1)読み取りを実現する手法。
+        prompt_example: "DynamoDBの `orders` テーブルにインデックステーブルパターンを実装してください。DynamoDB Streams経由で `orders_by_customer_status` ルックアップテーブルを同期維持し、`(customer_id, status)` 検索でのフルスキャンをなくしてください。"
