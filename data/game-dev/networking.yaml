@@ -1,0 +1,438 @@
+domain: game-dev
+topic: networking
+title:
+  en: Multiplayer Networking & Synchronization
+  zh-Hant: 多人連線架構與狀態同步
+  ja: マルチプレイヤー通信と状態同期
+description:
+  en: Netcode architectures, latency-hiding techniques, bandwidth optimizations, and transport patterns for responsive, cheat-resistant online games.
+  zh-Hant: 打造低延遲手感、節省頻寬且防作弊的線上遊戲網路同步架構、延遲隱藏技術與傳輸設計模式。
+  ja: 低遅延な操作感・帯域最適化・チート耐性を実現するオンラインゲーム向けネットコード設計、遅延隠蔽技術、トランスポートパターン。
+terms:
+  - id: client-side-prediction
+    term: Client-Side Prediction
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - server-reconciliation
+      - authoritative-server
+      - command-pattern-input
+      - optimistic-ui
+    translations:
+      en:
+        name: Client-Side Prediction
+        summary: Applying the local player's movement and action inputs immediately on the client without waiting for a server round-trip so controls feel instant even at 100ms+ latency.
+        prompt_example: "Implement client-side prediction for player movement: run the shared deterministic movement function locally on every input tick, store each `{ seq, input, predictedPos }` in a ring buffer, and send the input packet to the server."
+      zh-Hant:
+        name: 客戶端預測
+        summary: 在收到伺服器確認前，先於本地端立即執行玩家輸入的移動與動作，讓即使在 100ms 以上延遲環境中操作手感依然即時零遲滯。
+        prompt_example: "請為玩家移動實作客戶端預測（Client-Side Prediction）：每個輸入 tick 先在本地執行共用的確定性移動函式，將 `{ seq, input, predictedPos }` 存入環形緩衝區，再將輸入封包送給伺服器。"
+      ja:
+        name: クライアント側予測
+        summary: サーバーからの応答を待たずにローカルでプレイヤーの移動・行動入力を即座に適用し、100ms超の遅延環境でも遅延を感じさせない操作感を実現する手法。
+        prompt_example: "プレイヤー移動にクライアント側予測（Client-Side Prediction）を実装してください。各入力tickで共有の決定論的移動関数をローカル実行し、`{ seq, input, predictedPos }` をリングバッファへ保存してからサーバーへ送信してください。"
+
+  - id: server-reconciliation
+    term: Server Reconciliation
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - client-side-prediction
+      - authoritative-server
+    translations:
+      en:
+        name: Server Reconciliation
+        summary: Comparing an authoritative server state snapshot against the client's stored prediction for the same input sequence number; if they diverge, snapping to the server state and replaying all unacknowledged inputs in order.
+        prompt_example: "Add server reconciliation on top of client-side prediction: when snapshot `lastProcessedSeq` arrives, discard older buffered inputs, compare positions, and if error exceeds `0.05m`, reset to the server state and replay remaining inputs with exponential visual smoothing."
+      zh-Hant:
+        name: 伺服器校正（重播對帳）
+        summary: 將伺服器權威快照與客戶端相同序號的預測歷史比對；若出現偏差則回退至伺服器狀態並依序重播所有尚未確認的本地輸入，平順修正不同步。
+        prompt_example: "請在客戶端預測之上實作伺服器校正（Server Reconciliation）：收到含 `lastProcessedSeq` 的快照後清除舊輸入，若位置誤差超過 `0.05m`，則重設為伺服器座標並重播剩餘未確認輸入，同時以視覺平滑消除瞬移感。"
+      ja:
+        name: サーバー調停（リコンシリエーション）
+        summary: サーバーから届いた権威スナップショットと同一入力シーケンス番号のローカル予測結果を比較し、ズレがあればサーバー状態へ戻して未確認入力を再実行する同期補正手法。
+        prompt_example: "クライアント側予測の上にサーバー調停（Server Reconciliation）を追加してください。`lastProcessedSeq` 付きスナップショットを受信したら古い入力を破棄し、誤差が `0.05m` を超えた場合はサーバー座標へ戻して残余入力を再シミュレーションしてください。"
+
+  - id: entity-interpolation
+    term: Entity Interpolation
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - client-side-extrapolation
+      - tick-rate-and-send-rate
+      - network-jitter-buffer
+    translations:
+      en:
+        name: Entity Interpolation
+        summary: Buffering incoming authoritative snapshots for remote entities and rendering them slightly in the past (typically 2 snapshot intervals, ~100ms) so remote players glide smoothly despite low send rates and packet jitter.
+        prompt_example: "Implement entity interpolation for remote players using a 100ms render delay buffer: find the two surrounding snapshots `t0 <= renderTime <= t1`, linearly interpolate position, and slerp quaternion orientation."
+      zh-Hant:
+        name: 實體插值
+        summary: 將遠端實體的權威快照暫存於緩衝區，並刻意以略微延遲的時間點（通常為 2 個快照間隔，約 100ms）插值繪製，使其他玩家在低頻率發包與網路抖動下依然移動平順。
+        prompt_example: "請為遠端玩家實作 100ms 渲染延遲的實體插值（Entity Interpolation）：在快照緩衝區中找出包夾 `renderTime` 的兩筆快照 `t0` 與 `t1`，對位置做線性插值並對旋轉四元數做球面線性插值（slerp）。"
+      ja:
+        name: エンティティ補間
+        summary: リモートエンティティのスナップショットをバッファに保持し、わずかに過去（通常2送信間隔・約100ms前）の時刻で2状態間を補間描画することで、低送信レートやジッター下でも滑らかな動きを保つ手法。
+        prompt_example: "リモートプレイヤー用に100ms遅延バッファによるエンティティ補間（Entity Interpolation）を実装してください。`t0 <= renderTime <= t1` となる2つのスナップショットから位置を線形補間し、回転はクォータニオンのslerpで補間してください。"
+
+  - id: lag-compensation
+    term: Lag Compensation (Server Rewind)
+    tags:
+      - game-dev
+      - networking
+      - combat
+    related:
+      - authoritative-server
+      - entity-interpolation
+      - hurtbox-and-hitbox
+    translations:
+      en:
+        name: Lag Compensation (Server Rewind)
+        summary: Recording a short rolling history (e.g., 250ms) of player hitbox transforms on the server so when a shot arrives, the server temporarily rewinds targets to the shooter's perceived timestamp to validate hits fairly.
+        prompt_example: "Implement server-side lag compensation for hitscan weapons: retain a 300ms ring buffer of player hurtbox transforms per tick, rewind targets to `shotTick - interpDelay` (clamped to `250ms` max) during raycast validation, and restore transforms afterward."
+      zh-Hant:
+        name: 延遲補償（伺服器回溯）
+        summary: 在伺服器保留一段簡短的玩家受擊框歷史紀錄（如 250ms），當收到開火請求時暫時將目標回溯至開槍者當下所見的時間點進行命中判定，讓瞄準體感公平準確。
+        prompt_example: "請為即時命中武器實作伺服器端延遲補償（Lag Compensation）：保留 300ms 的每 tick 受擊框歷史環形緩衝區，驗證射擊時將目標回溯至 `shotTick - interpDelay`（上限 `250ms`）執行射線檢測，完成後立即還原。"
+      ja:
+        name: ラグ補償（サーバー巻き戻し）
+        summary: サーバー上に直近数百ミリ秒分のプレイヤー判定履歴を保持し、射撃パケット受信時に射撃者が見ていた過去時刻へ一時的に当たり判定を巻き戻して命中検証を行う仕組み。
+        prompt_example: "ヒットスキャン武器向けにサーバー側ラグ補償（Lag Compensation）を実装してください。300ms分のハートボックス履歴をリングバッファで保持し、射撃検証時に `shotTick - interpDelay`（最大250ms）へ巻き戻してレイキャスト後に復元してください。"
+
+  - id: rollback-netcode
+    term: Rollback Netcode
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - deterministic-lockstep-physics
+      - input-delay-netcode
+      - command-pattern-input
+    translations:
+      en:
+        name: Rollback Netcode
+        summary: Executing local inputs immediately while predicting missing remote inputs (usually repeating the last known input); when actual remote inputs arrive and differ, restoring a saved snapshot and fast-forwarding simulation to the current frame.
+        prompt_example: "Implement a rollback netcode loop with a 10-frame state snapshot ring buffer: predict missing remote inputs by repeating the last confirmed input, and on misprediction restore the earliest diverged frame and re-simulate silently up to the current tick."
+      zh-Hant:
+        name: 回滾網路代碼（Rollback Netcode）
+        summary: 立即執行本地輸入並預測尚未抵達的遠端輸入（通常沿用上一幀）；當實際遠端輸入抵達且與預測不符時，還原歷史快照並高速重演模擬至當前幀，廣泛用於格鬥與高速動作遊戲。
+        prompt_example: "請實作具備 10 幀狀態快照環形緩衝區的回滾網路代碼（Rollback Netcode）：缺席的遠端輸入先沿用最後確認值預測，若預測錯誤則還原至最早分歧幀並靜默重算至當前 tick。"
+      ja:
+        name: ロールバックネットコード
+        summary: ローカル入力を即座に実行しつつ未着のリモート入力を予測し、実入力到着時に予測と食い違っていれば保存済みスナップショットへ戻って現在フレームまで高速再計算する同期方式。
+        prompt_example: "10フレーム分の状態スナップショット用リングバッファを持つロールバックネットコードを実装してください。未着のリモート入力は直前入力の継続と予測し、不一致時は最古の分岐フレームから現在tickまで描画なしで再シミュレーションしてください。"
+
+  - id: deterministic-lockstep
+    term: Deterministic Lockstep
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - deterministic-lockstep-physics
+      - rollback-netcode
+      - command-pattern-input
+    translations:
+      en:
+        name: Deterministic Lockstep
+        summary: Synchronizing multiplayer simulations by broadcasting only compact player commands per turn/tick and advancing the simulation only after every peer's commands arrive, enabling RTS games with thousands of units on minimal bandwidth.
+        prompt_example: "Build a deterministic lockstep turn manager with a 2-turn command buffer: collect each player's hashed command bundle for turn `N + 2`, verify per-turn state checksums across peers to catch desyncs early, and step the simulation only when all bundles arrive."
+      zh-Hant:
+        name: 確定性鎖步同步
+        summary: 僅在每個邏輯回合廣播精簡的玩家指令而非全場景狀態，待所有節點指令集齊後再同步推進確定性模擬，讓上千單位的即時戰略遊戲僅需極低頻寬。
+        prompt_example: "請建立具 2 回合指令緩衝的確定性鎖步（Deterministic Lockstep）管理器：收集每位玩家第 `N + 2` 回合的指令包、每回合比對各節點狀態校驗碼以早期偵測不同步，並僅在全員指令到齊時推進模擬。"
+      ja:
+        name: 決定論的ロックステップ
+        summary: ワールド状態ではなく各ターンの軽量なプレイヤーコマンドのみを全端末へ共有し、全員分が揃ってから決定論的シミュレーションを進めることで数千ユニットのRTSを低帯域で同期する方式。
+        prompt_example: "2ターン先行のコマンドバッファを持つ決定論的ロックステップ管理機構を実装してください。ターン `N + 2` の全プレイヤーコマンドが揃った時点でシミュレーションを進め、状態チェックサム照合で非同期を即検知できるようにしてください。"
+
+  - id: authoritative-server
+    term: Authoritative Server Architecture
+    tags:
+      - game-dev
+      - networking
+      - security
+    related:
+      - client-side-prediction
+      - server-reconciliation
+      - lag-compensation
+      - bola-idor-prevention
+    translations:
+      en:
+        name: Authoritative Server Architecture
+        summary: Running the canonical game simulation, collision checks, damage calculation, and inventory mutations exclusively on the server while treating clients as untrusted input senders and visual renderers to prevent cheating.
+        prompt_example: "Refactor combat and currency pickups to an authoritative server model: clients send only action intents (`useSkill`, `moveInput`), while the server validates cooldowns, line of sight, and damage before broadcasting authoritative state deltas."
+      zh-Hant:
+        name: 權威伺服器架構
+        summary: 將唯一的遊戲真相、碰撞判定、傷害計算與經濟背包異動完全置於伺服器端執行，將客戶端視為不可信的輸入與渲染終端，從架構層面杜絕外掛篡改。
+        prompt_example: "請將戰鬥與金幣拾取重構為權威伺服器架構（Authoritative Server）：客戶端僅傳送操作意圖（`useSkill`、`moveInput`），由伺服器驗證冷卻、視線與傷害後再廣播權威狀態差異。"
+      ja:
+        name: 権威サーバーアーキテクチャ
+        summary: 正当なゲーム状態の更新・衝突判定・ダメージ計算・インベントリ操作をすべてサーバー側で実行し、クライアントを信頼しない入力・描画端末として扱うことでチートを根本防止する設計。
+        prompt_example: "戦闘とアイテム取得を権威サーバー構成へリファクタリングしてください。クライアントは操作意図（`useSkill`・`moveInput`）のみを送り、クールダウン・視線・ダメージをサーバーで検証したうえで状態差分を配信してください。"
+
+  - id: snapshot-delta-compression
+    term: Snapshot Delta Compression
+    tags:
+      - game-dev
+      - networking
+      - performance
+    related:
+      - bit-packing-and-quantization
+      - interest-management
+      - etag-conditional-requests
+    translations:
+      en:
+        name: Snapshot Delta Compression
+        summary: Encoding and transmitting only the entities and fields that changed relative to each client's last acknowledged baseline snapshot, dramatically cutting outbound server bandwidth.
+        prompt_example: "Implement snapshot delta compression per connection: track each client's `lastAckedSnapshotId`, diff current entity fields against that baseline using a field-dirty bitmask, and fall back to a full keyframe if the baseline expired."
+      zh-Hant:
+        name: 快照差異壓縮
+        summary: 僅針對每位客戶端最後確認的基準快照進行比對，只編碼並傳送發生變動的實體與欄位，大幅降低伺服器對外同步頻寬消耗。
+        prompt_example: "請為每條連線實作快照差異壓縮（Snapshot Delta Compression）：記錄各客戶端的 `lastAckedSnapshotId`，以欄位變動位元遮罩僅傳送與基準快照不同的欄位，基準過期時則自動回退傳送完整關鍵幀。"
+      ja:
+        name: スナップショット差分圧縮
+        summary: 各クライアントが最後にACKした基準スナップショットと現在状態を比較し、変化したエンティティとフィールドだけをビットマスク付きで送信してサーバー帯域を大幅に削減する手法。
+        prompt_example: "接続ごとにスナップショット差分圧縮を実装してください。各クライアントの `lastAckedSnapshotId` を追跡し、フィールド変更ビットマスクで差分のみを送信しつつ、基準が期限切れの場合はフルキーフレームへフォールバックしてください。"
+
+  - id: interest-management
+    term: Interest Management & Relevancy
+    tags:
+      - game-dev
+      - networking
+      - performance
+    related:
+      - spatial-hash-grid
+      - snapshot-delta-compression
+      - sparse-fieldsets
+      - virtual-scrolling
+    translations:
+      en:
+        name: Interest Management & Relevancy
+        summary: Filtering which world entities are replicated to each client based on spatial proximity, visibility/fog-of-war, or update priority so server bandwidth and anti-cheat exposure scale cleanly with player count.
+        prompt_example: "Add grid-based interest management to the replication server: query each client's AOI (Area of Interest) radius via a spatial hash grid, suppress enemy positions hidden by fog-of-war, and throttle distant entities to 5 Hz."
+      zh-Hant:
+        name: 興趣管理與相關性過濾（AOI）
+        summary: 依據空間距離、戰爭迷霧可見性或更新優先級，篩選每個客戶端應接收同步的實體清單，同時解決大規模多人頻寬瓶頸與透視外掛洩資問題。
+        prompt_example: "請在同步伺服器加入基於格網的興趣管理（Interest Management）：透過空間雜湊網格查詢每位玩家的興趣範圍（AOI），對戰爭迷霧遮蔽的敵人不傳送座標，並將遠處實體的更新頻率降為 5 Hz。"
+      ja:
+        name: インタレスト管理と関連性フィルタリング（AOI）
+        summary: 空間距離・視界（戦場の霧）・優先度に応じて各クライアントへ同期するエンティティを絞り込み、大規模マルチプレイの帯域拡張性とウォールハック対策を両立する仕組み。
+        prompt_example: "レプリケーションサーバーに空間ハッシュグリッドベースのインタレスト管理（AOI）を追加してください。戦場の霧で隠れた敵の座標は送信せず、遠距離エンティティの同期頻度は5Hzへ間引いてください。"
+
+  - id: bit-packing-and-quantization
+    term: Bit Packing & Quantization
+    tags:
+      - game-dev
+      - networking
+      - performance
+    related:
+      - snapshot-delta-compression
+      - reliable-udp
+    translations:
+      en:
+        name: Bit Packing & Quantization
+        summary: Writing booleans, bounded integers, range-quantized floats, and smallest-three quaternions at exact bit widths into a bitstream instead of byte-aligned JSON or structs, shrinking packet payloads to fit under the ~1200-byte MTU.
+        prompt_example: "Implement a `BitWriter`/`BitReader` serializer that quantizes world coordinates within `[-512, 512]` to 1cm precision (17 bits per axis), packs quaternions with smallest-three encoding (29 bits), and caps UDP packets at 1200 bytes."
+      zh-Hant:
+        name: 位元打包與數值量化
+        summary: 將布林值、有界整數、定點量化浮點數與最小三元四元數依精確位元寬度寫入位元流，取代位元組對齊的 JSON 或結構體，將封包體積壓縮至 1200 位元組 MTU 之內。
+        prompt_example: "請實作 `BitWriter`/`BitReader` 位元流序列化器：將 `[-512, 512]` 範圍的世界座標量化至 1cm 精度（每軸 17 bits），以最小三元法（Smallest-Three）編碼四元數（29 bits），並將單一 UDP 封包上限控制在 1200 bytes。"
+      ja:
+        name: ビットパッキングと量子化
+        summary: 真偽値・範囲付き整数・量子化浮動小数点数・Smallest-Threeクォータニオンを最小ビット幅でビットストリームへ詰め込み、UDPパケットをMTU（約1200バイト）未満に収める最適化。
+        prompt_example: "`BitWriter`/`BitReader` を実装してください。`[-512, 512]` のワールド座標を1cm精度（各軸17bit）へ量子化し、クォータニオンはSmallest-Three法（29bit）で圧縮して、UDPパケットを1200バイト以下に収めてください。"
+
+  - id: reliable-udp
+    term: Reliable UDP (Custom Reliability Layer)
+    tags:
+      - game-dev
+      - networking
+      - transport
+    related:
+      - bit-packing-and-quantization
+      - rpc-vs-state-replication
+      - network-jitter-buffer
+      - websocket-reconnection
+    translations:
+      en:
+        name: Reliable UDP (Custom Reliability Layer)
+        summary: Layering selective reliability, sequence numbers, ACK bitfields, and separate ordered/unreliable channels over UDP so real-time state snapshots drop stale packets freely without suffering TCP's head-of-line blocking.
+        prompt_example: "Build a UDP transport wrapper supporting three channels—`UnreliableSequenced` (for movement snapshots), `ReliableOrdered` (for chat/inventory), and `ReliableUnordered` (for combat events)—using a 32-bit ACK bitfield in every packet header."
+      zh-Hant:
+        name: 可靠 UDP（自訂可靠性傳輸層）
+        summary: 在 UDP 之上實作選擇性重傳、序號、ACK 位元欄與多通道（可靠有序／不可靠最新），讓即時狀態快照可自由丟棄過時封包，徹底避開 TCP 隊頭阻塞。
+        prompt_example: "請在 UDP 之上封裝支援三種通道的傳輸層：`UnreliableSequenced`（移動快照）、`ReliableOrdered`（聊天與背包）與 `ReliableUnordered`（戰鬥事件），並在每個封包標頭內附帶 32 位元 ACK 位元欄。"
+      ja:
+        name: リライアブルUDP（カスタム信頼性レイヤー）
+        summary: UDP上にシーケンス番号・ACKビットフィールド・複数チャネル（信頼あり順序保証／信頼なし最新優先）を構築し、TCPのヘッドオブラインブロッキングを回避するゲーム通信層。
+        prompt_example: "全パケットヘッダに32ビットACKビットフィールドを含め、`UnreliableSequenced`（移動スナップショット）・`ReliableOrdered`（チャット／インベントリ）・`ReliableUnordered`（戦闘イベント）の3チャネルを持つUDPラッパーを実装してください。"
+
+  - id: tick-rate-and-send-rate
+    term: Server Tick Rate & Snapshot Send Rate
+    tags:
+      - game-dev
+      - networking
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - entity-interpolation
+    translations:
+      en:
+        name: Server Tick Rate & Snapshot Send Rate
+        summary: Decoupling the server's internal fixed simulation frequency (e.g., 60 Hz for crisp physics and hit detection) from its outbound network broadcast cadence (e.g., 20–30 Hz) to balance gameplay precision with CPU and bandwidth budgets.
+        prompt_example: "Configure the dedicated server loop to step physics and combat at `60 Hz` (`16.67ms` tick) while serializing and broadcasting delta snapshots to clients every 3rd tick (`20 Hz` send rate)."
+      zh-Hant:
+        name: 伺服器模擬頻率與快照發送率
+        summary: 將伺服器內部固定模擬頻率（如 60 Hz 以維持精準物理與命中判定）與對外網路廣播頻率（如 20–30 Hz）解耦，在手感精度與頻寬成本間取得最佳平衡。
+        prompt_example: "請將專屬伺服器主迴圈設定為 `60 Hz`（`16.67ms` tick）執行物理與戰鬥模擬，並每 3 個 tick（即 `20 Hz` 發送率）對客戶端序列化與廣播一次差異快照。"
+      ja:
+        name: サーバーティックレートと送信レート
+        summary: 物理や当たり判定の精度を保つサーバー内部の固定シミュレーション周波数（例：60Hz）と、クライアントへのネットワーク送信頻度（例：20〜30Hz）を分離して精度と帯域を両立する設計。
+        prompt_example: "専用サーバーループの物理・戦闘シミュレーションを `60 Hz`（`16.67ms` tick）で回しつつ、クライアントへの差分スナップショット送信は3 tickごと（`20 Hz`）に分離してください。"
+
+  - id: client-side-extrapolation
+    term: Dead Reckoning & Extrapolation
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - entity-interpolation
+      - network-jitter-buffer
+    translations:
+      en:
+        name: Dead Reckoning & Extrapolation
+        summary: Predicting a remote entity's forward position using its last known velocity and acceleration when snapshots arrive late or drop, then smoothly blending toward the corrected trajectory once fresh packets resume.
+        prompt_example: "Add bounded dead-reckoning extrapolation to remote vehicle sync: if the interpolation buffer runs dry, extrapolate position using velocity and angular velocity for up to `250ms` max, then blend corrections with a cubic Hermite spline."
+      zh-Hant:
+        name: 航位推算與客戶端外推
+        summary: 當遠端實體快照延遲或遺失導致插值緩衝耗盡時，依據最後已知速度與加速度向前推算位置，並於新封包恢復後平滑混合修正軌跡。
+        prompt_example: "請為遠端載具同步加入有界航位推算外推（Dead Reckoning）：當插值緩衝耗盡時，依速度與角速度向前外推最多 `250ms`，恢復收到封包後以三次 Hermite 樣條平滑修正位置。"
+      ja:
+        name: デッドレコニングと外挿補間
+        summary: パケット遅延や損失で補間バッファが枯渇した際、直前の速度・加速度からリモートエンティティの未来位置を予測し、通信回復時に滑らかに軌道修正する手法。
+        prompt_example: "リモート車両同期に上限付きデッドレコニング外挿を追加してください。補間バッファが空になったら速度と角速度で最大 `250ms` まで外挿し、新パケット到着後は3次エルミートスプラインで滑らかに補正してください。"
+
+  - id: input-delay-netcode
+    term: Adaptive Input Delay
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - rollback-netcode
+      - network-jitter-buffer
+    translations:
+      en:
+        name: Adaptive Input Delay
+        summary: Intentionally delaying local input execution by a small, configurable frame count (typically 1–3 frames) tuned to current RTT so remote inputs arrive in time, dramatically reducing visual rollback snaps in fighting and action games.
+        prompt_example: "Add configurable input delay (0–4 frames) to the rollback engine: recommend `ceil(oneWayLatencyMs / 16.67) - 1` capped at `2` frames by default so local feel stays crisp while cutting visual rollback frequency in half."
+      zh-Hant:
+        name: 自適應輸入延遲
+        summary: 依當前網路往返延遲（RTT）主動將本地輸入延後極少數幀（通常 1–3 幀）執行，爭取遠端輸入即時抵達的時間，大幅減少回滾網路代碼造成的畫面跳變。
+        prompt_example: "請在回滾引擎中加入可調式輸入延遲（0–4 幀）：預設依 `ceil(oneWayLatencyMs / 16.67) - 1` 計算並上限設為 `2` 幀，在維持俐落操作感的同時將視覺回滾頻率減半。"
+      ja:
+        name: 適応型入力遅延
+        summary: 現在のRTTに応じてローカル入力の適用を意図的に1〜3フレーム遅らせることでリモート入力の到着猶予を確保し、ロールバック時の視覚的なワープを大幅に減らす調整手法。
+        prompt_example: "ロールバックエンジンに0〜4フレームの設定可能な入力遅延を追加してください。デフォルトでは `ceil(oneWayLatencyMs / 16.67) - 1`（上限2フレーム）を適用し、操作感を保ちながら視覚ロールバックの発生率を抑えてください。"
+
+  - id: rpc-vs-state-replication
+    term: RPCs vs. State Replication
+    tags:
+      - game-dev
+      - networking
+      - architecture
+    related:
+      - authoritative-server
+      - reliable-udp
+    translations:
+      en:
+        name: RPCs vs. State Replication
+        summary: Modeling persistent world state (health, open doors, equipped weapon) as replicated properties rather than fire-and-forget Remote Procedure Calls (RPCs), reserving RPCs strictly for transient one-off effects so late-joining players always reconstruct the exact world state.
+        prompt_example: "Audit the multiplayer door and buff systems: convert persistent state (`isDoorOpen`, `activeBuffs`) from multicast RPCs into replicated properties so late-joining and reconnecting clients automatically receive the current state, keeping RPCs only for transient sound/VFX triggers."
+      zh-Hant:
+        name: RPC 與狀態複製分工
+        summary: 將持久性的世界狀態（血量、門扇開關、裝備武器）設計為可複製屬性，僅將一次性視覺與音效事件留給遠端程序呼叫（RPC），確保中途加入或斷線重連的玩家能還原正確場景。
+        prompt_example: "請檢視多人門扇與增益系統：將持久狀態（`isDoorOpen`、`activeBuffs`）從廣播 RPC 改為狀態複製屬性，確保中途加入與重連客戶端自動同步最新狀態，僅保留 RPC 用於一次性音效與粒子觸發。"
+      ja:
+        name: RPCと状態レプリケーションの使い分け
+        summary: HP・扉の開閉・装備状態などの持続的な状態はレプリケーションプロパティとして同期し、RPCは一回限りの演出イベントに限定することで、途中参加や再接続クライアントでも常に正しい世界状態を復元できる設計原則。
+        prompt_example: "マルチプレイの扉とバフ機構を見直し、持続状態（`isDoorOpen`・`activeBuffs`）をマルチキャストRPCから状態レプリケーションへ移行してください。途中参加クライアントにも自動同期されるようにし、RPCは一時的なSE・VFXトリガーのみに限定してください。"
+
+  - id: host-migration
+    term: Host Migration
+    tags:
+      - game-dev
+      - networking
+      - multiplayer
+    related:
+      - authoritative-server
+      - nat-punchthrough-and-relay
+    translations:
+      en:
+        name: Host Migration
+        summary: Periodically replicating authoritative session state snapshots to backup peers so if the current listen-server host disconnects, the lowest-latency peer is deterministically elected as the new host and resumes the match seamlessly.
+        prompt_example: "Implement listen-server host migration: elect the next host by lowest average RTT and highest uptime from the lobby roster, pause gameplay for up to `5s` during handoff, and re-seed simulation state from the latest replicated checkpoint."
+      zh-Hant:
+        name: 主機遷移（Host Migration）
+        summary: 定期將權威戰局狀態同步給備援節點，當目前的玩家主機（Listen Server）斷線時，確定性選出延遲最低的節點接手成為新主機並無縫續戰。
+        prompt_example: "請實作 Listen Server 主機遷移（Host Migration）：依最低平均 RTT 與最長在線時間從大廳名單選出新主機，交接期間暫停戰局最多 `5s`，並以最新同步的檢查點狀態恢復模擬。"
+      ja:
+        name: ホストマイグレーション
+        summary: リッスンサーバー方式で権威セッション状態を定期的にバックアップピアへ複製しておき、現ホスト切断時に最低遅延ピアを新ホストへ昇格させて試合を継続する仕組み。
+        prompt_example: "リッスンサーバーのホストマイグレーションを実装してください。ロビー名簿から平均RTT最小・稼働時間最長のピアを次期ホストに選出し、最大5秒の引き継ぎポーズ後に最新チェックポイントから試合を再開してください。"
+
+  - id: nat-punchthrough-and-relay
+    term: NAT Punchthrough & Relay Fallback
+    tags:
+      - game-dev
+      - networking
+      - transport
+    related:
+      - reliable-udp
+      - host-migration
+    translations:
+      en:
+        name: NAT Punchthrough & Relay Fallback
+        summary: Using a lightweight signaling/STUN server to coordinate simultaneous outbound UDP packets (hole punching) for direct peer-to-peer connections, automatically falling back to a TURN/packet relay when symmetric NATs or strict firewalls block direct traffic.
+        prompt_example: "Implement a P2P connection bootstrapper that exchanges public ICE/STUN candidates via the matchmaking signaling server, attempts UDP NAT punchthrough for `2s`, and seamlessly falls back to a regional packet relay if direct packets time out."
+      zh-Hant:
+        name: NAT 穿透與中繼備援
+        summary: 透過輕量信令與 STUN 伺服器協調雙方同時發送對外 UDP 封包進行打洞（Hole Punching）以建立 P2P 直連，並在遇到對稱型 NAT 或嚴格防火牆時自動降級至中繼伺服器（Relay）。
+        prompt_example: "請實作 P2P 連線引導模組：透過配對信令伺服器交換公網 ICE/STUN 候選位址，嘗試 `2s` UDP NAT 打洞直連，若逾時則無縫降級改走區域封包中繼伺服器（Relay）。"
+      ja:
+        name: NATトラバーサルとリレーフォールバック
+        summary: シグナリング／STUNサーバーで同時UDP送信によるホールパンチング（P2P直接接続）を試み、対称型NATや厳格なファイアウォールで失敗した場合は自動的にリレーサーバーへ切り替える接続設計。
+        prompt_example: "マッチメイキングのシグナリングサーバー経由でICE/STUN候補を交換し、2秒間UDP NATホールパンチングを試行したうえで、タイムアウト時は自動的にリージョンリレーサーバーへフォールバックするP2P接続層を実装してください。"
+
+  - id: network-jitter-buffer
+    term: Adaptive Jitter Buffer
+    tags:
+      - game-dev
+      - networking
+      - transport
+    related:
+      - entity-interpolation
+      - client-side-extrapolation
+      - reliable-udp
+    translations:
+      en:
+        name: Adaptive Jitter Buffer
+        summary: Dynamically sizing the incoming packet queue based on rolling inter-arrival variance (jitter) and packet loss, subtly speeding up or slowing down playback clock rate to absorb Wi-Fi spikes without permanent latency inflation.
+        prompt_example: "Implement an adaptive jitter buffer for incoming server snapshots: compute rolling arrival jitter (`EWMA`), target a buffer depth of `1.5x` jitter + 1 tick, and gently adjust client simulation time scale by `±2%` to drain or refill the buffer without stutter."
+      zh-Hant:
+        name: 自適應抖動緩衝區
+        summary: 依封包抵達時間間隔的變異度（Jitter）動態調整接收佇列深度，並微調客戶端時鐘速率以吸收 Wi-Fi 延遲尖峰，避免畫面頓挫或延遲永久膨脹。
+        prompt_example: "請為伺服器快照接收端實作自適應抖動緩衝區（Adaptive Jitter Buffer）：以指數移動平均（EWMA）估算抵達抖動，將目標緩衝深度設為 `1.5x` 抖動加 1 個 tick，並以 `±2%` 微調客戶端時間流速平順消化或補充佇列。"
+      ja:
+        name: 適応型ジッターバッファ
+        summary: パケット到着間隔のばらつき（ジッター）に応じて受信バッファ深度を動的調整し、クライアント時刻進行を微小に伸縮させることで、Wi-Fi遅延スパイクによるカクつきと恒常的な遅延増大を防ぐ仕組み。
+        prompt_example: "サーバースナップショット受信用の適応型ジッターバッファを実装してください。EWMAで到着ジッターを算出し、目標バッファ長を `1.5x` ジッター + 1 tickに設定したうえで、クライアント時間倍率を `±2%` 微調整して滑らかに追従させてください。"

@@ -1,0 +1,475 @@
+domain: backend
+topic: concurrency-resilience
+title:
+  en: Concurrency, Resilience & Fault Tolerance
+  zh-Hant: 併發控制、系統韌性與容錯
+  ja: 同時実行制御・レジリエンス・耐障害性
+description:
+  en: High-leverage concurrency, flow-control, failure-isolation, and graceful-recovery patterns for keeping backend services fast and stable under load and partial outages.
+  zh-Hant: 在高負載與局部故障情境下維持後端服務穩定與低延遲的併發控制、流量調節、故障隔離與優雅復原模式。
+  ja: 高負荷や部分障害のもとでバックエンドサービスの安定性と低レイテンシを維持するための同時実行制御・フロー制御・障害分離パターン。
+terms:
+  - id: bulkhead-pattern
+    term: Bulkhead Isolation Pattern
+    tags:
+      - backend
+      - resilience
+      - concurrency
+    related:
+      - circuit-breaker
+      - bounded-worker-pool
+      - connection-pooling
+    translations:
+      en:
+        name: Bulkhead Isolation Pattern
+        summary: Partition connection pools, thread pools, or concurrency semaphores per downstream dependency so one slow or failing third-party API cannot exhaust shared resources and sink unrelated endpoints.
+        prompt_example: "Apply the bulkhead pattern to our outbound HTTP clients: give the PDF renderer, Stripe API, and email provider separate connection pools and max-concurrency semaphores so a slow renderer never starves checkout."
+      zh-Hant:
+        name: 艙壁隔離模式（Bulkhead）
+        summary: 為每個下游相依服務劃分獨立的連線池、執行緒池或併發信號量，防止單一緩慢或故障的外部 API 耗盡共用資源而拖垮其他正常端點。
+        prompt_example: "請對外呼 HTTP 客戶端套用艙壁隔離模式（Bulkhead）：為 PDF 轉檔、Stripe 金流與寄信服務配置各自獨立的連線池與最大併發信號量，避免轉檔變慢拖垮結帳 API。"
+      ja:
+        name: バルクヘッド分離パターン（Bulkhead）
+        summary: 下流サービスごとにコネクションプール・スレッドプール・並列実行枠を分離し、1つの外部API遅延や障害が共有リソースを枯渇させて無関係な機能まで巻き込むのを防ぐ設計。
+        prompt_example: "外部HTTPクライアントにバルクヘッド分離を適用し、PDF生成・Stripe・メール送信ごとに独立したコネクションプールと並列数セマフォを設けて、PDF遅延が決済APIを圧迫しないようにしてください。"
+
+  - id: exponential-backoff-jitter
+    term: Exponential Backoff with Jitter
+    tags:
+      - backend
+      - resilience
+      - distributed-systems
+    related:
+      - retry-budget
+      - circuit-breaker
+      - idempotency
+      - websocket-reconnection
+      - fault-injection-stub
+      - llm-fallback-chain
+    translations:
+      en:
+        name: Exponential Backoff with Jitter
+        summary: Space out retries of transient failures by exponentially increasing wait intervals plus random jitter (e.g., full jitter) so recovering downstream services are not hit by synchronized thundering-herd retry waves.
+        prompt_example: "Implement a retry helper for transient 5xx/network errors using exponential backoff with full jitter (base 200ms, cap 10s, max 4 attempts), respecting `Retry-After` headers and skipping non-retryable 4xx errors."
+      zh-Hant:
+        name: 指數退避與隨機抖動
+        summary: 遇到暫時性錯誤時以指數倍數拉長重試間隔並加入隨機抖動（Full Jitter），避免大量客戶端在同一瞬間同步重試而對剛恢復的下游造成驚群衝擊。
+        prompt_example: "請實作針對暫時性 5xx 與網路錯誤的重試工具：採用指數退避加全隨機抖動（Exponential Backoff with Full Jitter，基準 200ms、上限 10 秒、最多 4 次），優先尊重 `Retry-After` 標頭且不重試 4xx。"
+      ja:
+        name: ジッター付き指数バックオフ
+        summary: 一時障害のリトライ間隔を指数関数的に伸ばしつつランダムな揺らぎ（ジッター）を加えることで、復旧直後の下流サービスに同時リトライの波（サンダリングハード）が殺到するのを防ぐ手法。
+        prompt_example: "一時的な5xx・ネットワークエラー向けにフルジッター付き指数バックオフ（初期200ms、上限10秒、最大4回）のリトライヘルパーを実装し、`Retry-After` を尊重して4xxは即失敗させてください。"
+
+  - id: backpressure
+    term: Backpressure
+    tags:
+      - backend
+      - concurrency
+      - streaming
+      - resilience
+    related:
+      - constant-memory-streaming
+      - bounded-worker-pool
+      - load-shedding
+      - use-metrics
+      - horizontal-pod-autoscaler
+      - spike-load-testing
+    translations:
+      en:
+        name: Backpressure
+        summary: Propagate downstream capacity limits upstream via bounded buffers, pull-based streams, or explicit pause/resume signals so fast producers slow down instead of causing unbounded memory growth and OOM crashes.
+        prompt_example: "Refactor the webhook ingestion pipeline to enforce backpressure using a bounded in-memory channel (capacity 500) that pauses socket reads or returns HTTP 503 when downstream DB writers fall behind."
+      zh-Hant:
+        name: 背壓控制（Backpressure）
+        summary: 透過有界緩衝區、拉取式串流或暫停／恢復訊號，將下游處理瓶頸往上傳遞給上游生產者，迫使其降速而非讓佇列無限膨脹導致記憶體耗盡當機。
+        prompt_example: "請重構 Webhook 接收管線以落實背壓控制（Backpressure）：使用上限 500 筆的有界通道，當下游資料庫寫入落後時暫停讀取串流或回傳 HTTP 503。"
+      ja:
+        name: バックプレッシャー
+        summary: 有界バッファやプル型ストリーム、一時停止シグナルで下流の処理限界を上流へ伝え、生産者の速度を抑えることでメモリ無制限増加やOOMクラッシュを防ぐフロー制御。
+        prompt_example: "Webhook取り込みパイプラインに上限500件の有界チャネルによるバックプレッシャーを導入し、DB書き込みが追いつかない場合はストリーム読み取りを一時停止するかHTTP 503を返すようにしてください。"
+
+  - id: graceful-shutdown
+    term: Graceful Shutdown
+    tags:
+      - backend
+      - resilience
+      - lifecycle
+    related:
+      - structured-concurrency
+      - connection-pooling
+      - competing-consumers
+      - readiness-probe
+      - pod-disruption-budget
+      - rolling-update
+      - zero-downtime-deployment
+    translations:
+      en:
+        name: Graceful Shutdown
+        summary: Handle `SIGTERM`/`SIGINT` by flipping readiness probes to unhealthy, stopping new request/job intake, draining in-flight work up to a hard deadline, and cleanly closing database and broker connections before exiting.
+        prompt_example: "Add graceful shutdown on `SIGTERM` and `SIGINT`: mark `/readyz` unhealthy, stop accepting new HTTP connections and queue jobs, wait up to 25 seconds for active requests to finish, then close Postgres and Redis pools."
+      zh-Hant:
+        name: 優雅關機（Graceful Shutdown）
+        summary: 收到 `SIGTERM`／`SIGINT` 時先將就緒探針切換為不健康、停止接收新請求與新任務、在硬期限內等待進行中工作完成，最後安全關閉資料庫與佇列連線再結束程序。
+        prompt_example: "請為服務加上 `SIGTERM` 與 `SIGINT` 優雅關機（Graceful Shutdown）：立即讓 `/readyz` 回傳不健康、停止接收新 HTTP 連線與佇列任務、最多等待 25 秒讓進行中請求完成，最後關閉 Postgres 與 Redis 連線池。"
+      ja:
+        name: グレースフルシャットダウン
+        summary: "`SIGTERM`/`SIGINT` 受信時にReadinessを失敗状態へ切り替え、新規受付を停止して処理中リクエストを期限内に完了させてからDB・ブローカー接続を安全に閉じる終了処理。"
+        prompt_example: "`SIGTERM`/`SIGINT` のグレースフルシャットダウンを実装してください。`/readyz` を即座に異常状態にし、新規HTTP接続とキュー取得を停止して最大25秒間インフライト処理の完了を待ってからPostgresとRedisプールを閉じてください。"
+
+  - id: load-shedding
+    term: Load Shedding
+    tags:
+      - backend
+      - resilience
+      - scalability
+    related:
+      - adaptive-concurrency-limiting
+      - rate-limiting
+      - backpressure
+      - horizontal-pod-autoscaler
+      - golden-signals
+      - spike-load-testing
+    translations:
+      en:
+        name: Load Shedding
+        summary: Deliberately reject excess or low-priority requests early at the server edge (returning `503 Service Unavailable`) when saturation thresholds are crossed so the system keeps serving critical traffic at healthy latency.
+        prompt_example: "Add priority-aware load shedding middleware that monitors event-loop lag and active concurrency, rejecting low-priority analytics/search requests with HTTP 503 while preserving capacity for checkout endpoints."
+      zh-Hant:
+        name: 負載卸載（Load Shedding）
+        summary: 當系統接近飽和閾值時，在入口層主動提早拒絕多餘或低優先權請求（回傳 `503 Service Unavailable`），以保全核心業務流量維持健康延遲而不致全面雪崩。
+        prompt_example: "請加入具優先權意識的負載卸載（Load Shedding）中介軟體：監控事件迴圈延遲與活躍併發數，當超載時優先以 HTTP 503 拒絕低優先權的分析與搜尋請求，保留資源給結帳端點。"
+      ja:
+        name: ロードシェディング（負荷制限・間引き）
+        summary: 飽和しきい値を超えた際にサーバー入口で余剰または低優先度リクエストを意図的に早期拒否（HTTP 503）し、重要トラフィックの健全なレイテンシと生存性を守る過負荷対策。
+        prompt_example: "イベントループ遅延と同時実行数を監視する優先度付きロードシェディングミドルウェアを追加し、過負荷時は低優先度の分析・検索リクエストをHTTP 503で早期拒否して決済エンドポイントの余力を守ってください。"
+
+  - id: distributed-lock
+    term: Distributed Lock & Fencing Tokens
+    tags:
+      - backend
+      - concurrency
+      - distributed-systems
+    related:
+      - leader-election
+      - optimistic-locking
+      - pessimistic-locking
+    translations:
+      en:
+        name: Distributed Lock & Fencing Tokens
+        summary: Coordinate mutually exclusive access across multiple service replicas using a TTL-leased lock paired with a monotonically increasing fencing token checked by the storage layer to block stale lock holders after GC pauses.
+        prompt_example: "Guard the monthly billing run with a distributed lock (PostgreSQL advisory lock or Redis lease with unique owner token and renewal) and pass a monotonic fencing token to the ledger writer to reject stale holders."
+      zh-Hant:
+        name: 分散式鎖與隔離權杖（Fencing Token）
+        summary: 在多個服務副本間透過具 TTL 租約的鎖協調互斥存取，並搭配單調遞增的隔離權杖（Fencing Token）由儲存層驗證，防止因 GC 停頓而過期的舊持鎖者寫入髒資料。
+        prompt_example: "請以分散式鎖（Postgres advisory lock 或具唯一持有者識別與續約機制的 Redis 租約）保護月結帳單任務，並將單調遞增的 Fencing Token 傳入總帳寫入層以拒絕過期持鎖者的寫入。"
+      ja:
+        name: 分散ロックとフェンシングトークン
+        summary: 複数レプリカ間の排他制御をTTL付きリースロックで行いつつ、単調増加するフェンシングトークンをストレージ側で検証してGC停止後の期限切れ保持者による不正更新を防ぐ手法。
+        prompt_example: "月次請求バッチを分散ロック（所有者トークンと自動延長付きリース）で保護し、単調増加するフェンシングトークンを台帳書き込み層で検証して古いロック保持者の更新を拒否してください。"
+
+  - id: structured-concurrency
+    term: Structured Concurrency
+    tags:
+      - backend
+      - concurrency
+      - reliability
+    related:
+      - deadline-propagation
+      - graceful-shutdown
+      - bounded-worker-pool
+      - abort-controller-cancellation
+      - parallel-tool-execution
+    translations:
+      en:
+        name: Structured Concurrency
+        summary: Tie the lifetime of spawned concurrent tasks to an explicit lexical scope (`AbortController`, Go `errgroup`, Java `StructuredTaskScope`) so sibling tasks are automatically cancelled on first failure and no orphaned background work leaks.
+        prompt_example: "Refactor `hydrateDashboard()` to use structured concurrency: pass a shared `AbortSignal` into all parallel sub-fetches so if any critical call fails or times out, all sibling HTTP/DB requests abort immediately."
+      zh-Hant:
+        name: 結構化併發（Structured Concurrency）
+        summary: 將所有派生的併發任務生命週期綁定於明確的程式作用域（如 `AbortController`、Go `errgroup`），任一關鍵子任務失敗或逾時即自動取消其餘兄弟任務，杜絕孤兒任務與資源洩漏。
+        prompt_example: "請以結構化併發（Structured Concurrency）重構 `hydrateDashboard()`：將共用的 `AbortSignal` 傳入所有平行子查詢，任一關鍵呼叫失敗或逾時時立即中止其他所有進行中的 HTTP 與資料庫請求。"
+      ja:
+        name: 構造化同時実行（Structured Concurrency）
+        summary: 生成した並列タスクの寿命を明確なスコープ（`AbortController`・Go `errgroup` 等）に束縛し、失敗やタイムアウト時に兄弟タスクを自動キャンセルして孤立タスクやリソースリークを防ぐ設計。
+        prompt_example: "`hydrateDashboard()` を構造化同時実行でリファクタリングし、共通の `AbortSignal` を全並列取得へ渡して重要な呼び出しが失敗・タイムアウトしたら即座に他のHTTP/DB要求を中断してください。"
+
+  - id: deadline-propagation
+    term: Timeout & Deadline Propagation
+    tags:
+      - backend
+      - resilience
+      - distributed-systems
+    related:
+      - structured-concurrency
+      - circuit-breaker
+      - retry-budget
+      - abort-controller-cancellation
+      - distributed-tracing
+      - correlation-id
+    translations:
+      en:
+        name: Timeout & Deadline Propagation
+        summary: Compute an absolute request deadline at the ingress edge and propagate the remaining time budget across every downstream RPC, HTTP call, and SQL `statement_timeout` so services never waste work after the caller has already timed out.
+        prompt_example: "Add deadline propagation middleware that attaches an absolute deadline to request context, forwards remaining budget via `grpc-timeout` / `X-Request-Deadline` headers, and sets Postgres `SET LOCAL statement_timeout` per query."
+      zh-Hant:
+        name: 逾時與截止時間傳遞
+        summary: 在入口層計算請求的絕對截止時間（Deadline），並將剩餘時間預算一路傳遞至所有下游 RPC、HTTP 呼叫與 SQL `statement_timeout`，避免呼叫端早已逾時卻仍在浪費運算資源。
+        prompt_example: "請實作截止時間傳遞（Deadline Propagation）中介軟體：在請求上下文記錄絕對截止時間、透過 `X-Request-Deadline`／`grpc-timeout` 傳遞剩餘預算給下游，並動態設定 Postgres 的 `SET LOCAL statement_timeout`。"
+      ja:
+        name: タイムアウトとデッドライン伝播
+        summary: 入口でリクエストの絶対期限（デッドライン）を決め、残り時間予算を全下流RPC・HTTP呼び出し・SQLの `statement_timeout` へ伝播させることで、呼び出し元が諦めた後の無駄な処理を防ぐ設計。
+        prompt_example: "デッドライン伝播ミドルウェアを実装し、リクエストコンテキストに絶対期限を保持して下流へ `X-Request-Deadline`/`grpc-timeout` で残り予算を転送し、Postgresには `SET LOCAL statement_timeout` を適用してください。"
+
+  - id: retry-budget
+    term: Retry Budget
+    tags:
+      - backend
+      - resilience
+      - distributed-systems
+    related:
+      - exponential-backoff-jitter
+      - circuit-breaker
+      - load-shedding
+    translations:
+      en:
+        name: Retry Budget
+        summary: Cap retries globally as a small percentage (e.g., 10–20%) of active traffic over a sliding window instead of blindly multiplying load across every client, preventing retry storms from turning minor degradation into total collapse.
+        prompt_example: "Add a sliding-window retry budget to our service-to-service HTTP client that allows retries only when retry ratio stays below 15% of recent requests (plus a small minimum allowance for low traffic)."
+      zh-Hant:
+        name: 重試預算（Retry Budget）
+        summary: 在滑動時間視窗內將全域重試比例限制為正常流量的一小部分（例如 10%–20%），防止所有客戶端無節制重試而引發放大效應，避免輕微降級演變成全站崩潰的重試風暴。
+        prompt_example: "請在服務間 HTTP 客戶端加入滑動視窗重試預算（Retry Budget）：僅在近期重試比例低於總請求量 15%（另保留低流量時的基礎配額）時才允許重試，超過則直接快速失敗。"
+      ja:
+        name: リトライバジェット（Retry Budget）
+        summary: スライディングウィンドウ内の全体リクエストに対するリトライ割合を上限（例：10〜20%）で制限し、全クライアントの同時リトライによる負荷増幅（リトライストーム）を防ぐ制御。
+        prompt_example: "サービス間HTTPクライアントにスライディングウィンドウ方式のリトライバジェットを追加し、直近リクエストの15%（低トラフィック時の最低枠を除く）を超えたらリトライを停止して即失敗させてください。"
+
+  - id: hedged-requests
+    term: Hedged Requests
+    tags:
+      - backend
+      - resilience
+      - performance
+      - distributed-systems
+    related:
+      - idempotency
+      - retry-budget
+      - structured-concurrency
+    translations:
+      en:
+        name: Hedged Requests
+        summary: Cut p99 tail latency on idempotent read operations by firing a secondary backup request to another replica if the primary has not responded within the p95 latency threshold, returning whichever finishes first and cancelling the other.
+        prompt_example: "Implement hedged requests for our read-only search replica client: if the first replica does not answer within 80ms (p95), dispatch a second hedged request to another replica, return the first winner, and cancel the slower call."
+      zh-Hant:
+        name: 對沖請求（Hedged Requests）
+        summary: 針對冪等的唯讀查詢，若主請求超過 p95 延遲門檻仍未回應，即向另一個副本發出備援請求，取最先完成者並取消另一筆，藉此大幅壓低 p99 長尾延遲。
+        prompt_example: "請為唯讀搜尋副本客戶端實作對沖請求（Hedged Requests）：若第一個副本在 80ms（p95）內未回應，即向另一副本發出第二筆請求、回傳先完成者並取消較慢的請求，同時受重試預算限制。"
+      ja:
+        name: ヘッジリクエスト（Hedged Requests）
+        summary: べき等な参照処理で最初のリクエストがp95レイテンシ閾値内に返らない場合、別レプリカへ予備リクエストを追加送信して先着結果を採用・他方をキャンセルし、p99テールレイテンシを劇的に削減する手法。
+        prompt_example: "読み取り専用検索クライアントにヘッジリクエストを実装してください。80ms（p95）以内に応答がなければ別レプリカへ予備リクエストを送り、先着レスポンスを返して遅い方をキャンセルしてください。"
+
+  - id: bounded-worker-pool
+    term: Bounded Worker Pool (Semaphore Concurrency)
+    tags:
+      - backend
+      - concurrency
+      - performance
+    related:
+      - bulkhead-pattern
+      - backpressure
+      - structured-concurrency
+      - parallel-tool-execution
+    translations:
+      en:
+        name: Bounded Worker Pool (Semaphore Concurrency)
+        summary: Limit the maximum number of simultaneous async I/O operations (instead of unbounded `Promise.all` or goroutine fan-out) using a semaphore or fixed worker pool to protect CPU, memory, file descriptors, and downstream rate limits.
+        prompt_example: "Replace the unbounded `Promise.all(urls.map(fetchMetadata))` in the batch importer with a bounded worker pool capped at concurrency 10 that preserves error reporting and supports `AbortSignal` cancellation."
+      zh-Hant:
+        name: 有界工作者池（信號量併發上限）
+        summary: 使用固定大小的工作者池或信號量限制同時執行的非同步 I/O 數量（取代無上限的 `Promise.all` 或 goroutine 扇出），避免瞬間耗盡記憶體、檔案描述符或觸發下游限流。
+        prompt_example: "請將批次匯入器中無上限的 `Promise.all(urls.map(fetchMetadata))` 改為最大併發數 10 的有界工作者池（Bounded Worker Pool），保留完整錯誤回報並支援 `AbortSignal` 取消。"
+      ja:
+        name: 有界ワーカープール（セマフォ並列制御）
+        summary: 無制限の `Promise.all` やゴルーチン乱発を避け、固定数のワーカープールやセマフォで同時I/O数に上限を設けてメモリ・FD枯渇や外部レート制限超過を防ぐ同時実行パターン。
+        prompt_example: "バッチインポーターの無制限 `Promise.all(urls.map(fetchMetadata))` を、最大並列数10・エラー集計対応・`AbortSignal` キャンセル対応の有界ワーカープールに置き換えてください。"
+
+  - id: graceful-degradation
+    term: Graceful Degradation & Fallback
+    tags:
+      - backend
+      - resilience
+      - architecture
+    related:
+      - circuit-breaker
+      - backend-for-frontend
+      - cache-aside
+      - feature-flags
+      - chaos-engineering
+      - llm-fallback-chain
+    translations:
+      en:
+        name: Graceful Degradation & Fallback
+        summary: Keep core user journeys working during partial dependency outages by serving stale-cached data, static defaults, or omitting non-critical sections instead of failing the entire request with HTTP 500.
+        prompt_example: "Implement graceful degradation on `GET /v1/product/:id`: if the recommendations or reviews service times out or its circuit is open, return the core product payload with `recommendations: []` and a `degraded_features` metadata field."
+      zh-Hant:
+        name: 優雅降級與回退策略
+        summary: 當非核心下游服務發生局部故障時，改回傳過期快取、靜態預設值或省略次要區塊，確保主流程持續可用而非整頁回傳 HTTP 500。
+        prompt_example: "請在 `GET /v1/product/:id` 實作優雅降級（Graceful Degradation）：若推薦或評論服務逾時或斷路器開啟，仍正常回傳核心商品資料，將次要區塊回退為空陣列並於回應附上 `degraded_features` 標記。"
+      ja:
+        name: グレースフルデグラデーション（段階的機能縮退）
+        summary: 一部の下流サービス障害時に全体をHTTP 500で失敗させるのではなく、古いキャッシュや既定値の返却・非重要セクションの省略によって主要導線を維持する耐障害設計。
+        prompt_example: "`GET /v1/product/:id` にグレースフルデグラデーションを実装し、レコメンドやレビューサービスがタイムアウト・サーキットオープン時は商品本体を正常返却しつつ `degraded_features` に縮退項目を記録してください。"
+
+  - id: leader-election
+    term: Leader Election
+    tags:
+      - backend
+      - distributed-systems
+      - concurrency
+    related:
+      - distributed-lock
+      - competing-consumers
+      - pod-anti-affinity
+      - declarative-reconciliation
+    translations:
+      en:
+        name: Leader Election
+        summary: Elect a single active coordinator among multiple stateless backend replicas using TTL-renewed leases (via Kubernetes Leases, etcd, Redis, or Postgres) so singleton schedulers or partition assigners never run duplicated work.
+        prompt_example: "Add leader election to the billing scheduler service using a PostgreSQL lease table with 15-second TTL and 5-second heartbeat renewal so only one replica runs cron jobs and another automatically takes over on crash."
+      zh-Hant:
+        name: 領導者選舉（Leader Election）
+        summary: 透過具 TTL 續約機制的租約（Kubernetes Lease、etcd、Redis 或 Postgres）在多個無狀態副本中選出唯一活躍主節點，確保排程任務或單例協調器不會重複執行且能自動故障轉移。
+        prompt_example: "請為帳務排程服務實作領導者選舉（Leader Election）：以 PostgreSQL 租約表搭配 15 秒 TTL 與每 5 秒心跳續約，確保僅有單一副本執行排程，主節點當機時其他副本能自動接手。"
+      ja:
+        name: リーダー選出（Leader Election）
+        summary: 複数レプリカ間でTTL更新付きリース（Kubernetes Lease・etcd・Redis・Postgres等）により単一のアクティブリーダーを選出し、定期バッチの重複実行防止と自動フェイルオーバーを実現する仕組み。
+        prompt_example: "請求スケジューラサービスにPostgreSQLリーステーブル（TTL 15秒、5秒ごとハートビート更新）を用いたリーダー選出を実装し、単一レプリカのみがジョブ実行し障害時は自動引き継ぎされるようにしてください。"
+
+  - id: adaptive-concurrency-limiting
+    term: Adaptive Concurrency Limiting
+    tags:
+      - backend
+      - resilience
+      - performance
+    related:
+      - load-shedding
+      - rate-limiting
+      - backpressure
+    translations:
+      en:
+        name: Adaptive Concurrency Limiting
+        summary: Dynamically adjust the server's in-flight request limit using real-time latency signals (such as AIMD, Vegas, or Gradient algorithms derived from Little's Law) instead of fragile static rate limits that fail when downstream latency shifts.
+        prompt_example: "Implement an AIMD/Gradient adaptive concurrency limiter middleware that tracks minimum RTT vs current RTT, smoothly scales max in-flight requests up when healthy, and backs off rapidly when queueing latency spikes."
+      zh-Hant:
+        name: 自適應併發限制
+        summary: 依據即時延遲訊號（如源自利特爾法則的 AIMD、Vegas 或 Gradient 演算法）動態調整伺服器允許的進行中請求上限，取代在下游延遲波動時容易失效的靜態限流值。
+        prompt_example: "請實作 AIMD／Gradient 自適應併發限制（Adaptive Concurrency Limiting）中介軟體：追蹤基準最小 RTT 與即時 RTT，系統健康時緩步提高並發上限，排隊延遲飆升時迅速收縮並回傳 503。"
+      ja:
+        name: 適応型同時実行数制限（Adaptive Concurrency Limiting）
+        summary: 静的なレート上限ではなく、リトルの法則に基づくAIMD・Vegas・Gradientアルゴリズムでリアルタイムのレイテンシ変化から最大同時実行数を動的調整し、過負荷を防ぐ制御手法。
+        prompt_example: "最小RTTと現在RTTを比較するAIMD/Gradient方式の適応型同時実行数制限ミドルウェアを実装し、健全時は上限を緩やかに引き上げ、キュー遅延急増時は急速に引き下げて503を返すようにしてください。"
+
+  - id: poison-pill-handling
+    term: Poison Pill Handling
+    tags:
+      - backend
+      - messaging
+      - resilience
+    related:
+      - dead-letter-queue
+      - at-least-once-delivery
+      - exponential-backoff-jitter
+      - fault-injection-stub
+    translations:
+      en:
+        name: Poison Pill Handling
+        summary: Detect malformed, schema-incompatible, or permanently failing queue messages immediately (distinguishing non-retryable deserialization/validation errors from transient faults) and quarantine them to a DLQ without burning retries or halting partition progress.
+        prompt_example: "Add poison pill handling to the Kafka consumer: wrap deserialization and Zod validation in a non-retryable error class that immediately publishes raw bytes + error diagnostics to the DLQ and commits the offset."
+      zh-Hant:
+        name: 毒藥訊息處理（Poison Pill Handling）
+        summary: 區分不可重試的格式錯誤／結構不符訊息與暫時性故障，立即攔截會導致消費者反覆崩潰的毒藥訊息並隔離至死信佇列（DLQ），避免消耗重試配額或阻塞整個分區消費。
+        prompt_example: "請為 Kafka 消費者加入毒藥訊息處理（Poison Pill Handling）：將反序列化與 Zod 驗證失敗歸類為不可重試錯誤，立即將原始位元組與錯誤診斷送往 DLQ 並提交 offset。"
+      ja:
+        name: ポイズンピル対策（Poison Pill Handling）
+        summary: 形式不正やスキーマ不整合など再試行しても必ず失敗するメッセージを一時障害と明確に区別し、リトライを浪費したりパーティション全体を詰まらせたりせず即座にDLQへ隔離する設計。
+        prompt_example: "Kafkaコンシューマーにポイズンピル対策を導入し、デシリアライズやZod検証失敗を非リトライ例外として捕捉して生バイト列と診断情報を即座にDLQへ送り、オフセットをコミットしてください。"
+
+  - id: idempotent-background-jobs
+    term: Idempotent Background Jobs & Checkpointing
+    tags:
+      - backend
+      - concurrency
+      - reliability
+      - async
+    related:
+      - idempotency
+      - async-request-reply
+      - transactional-inbox
+      - idempotent-tool-design
+      - durable-agent-execution
+    translations:
+      en:
+        name: Idempotent Background Jobs & Checkpointing
+        summary: Design background workers with deterministic deduplication keys and persisted step checkpoints so jobs retried after worker crashes resume safely without sending duplicate emails, double-charging, or restarting hours of work from scratch.
+        prompt_example: "Make the invoice-generation background job idempotent with a unique job key `invoice:{tenantId}:{billingPeriod}` and persist per-step checkpoints (`calculated`, `pdf_uploaded`, `email_sent`) so crash retries resume from the last completed step."
+      zh-Hant:
+        name: 冪等背景任務與檢查點續跑
+        summary: 為背景任務設計確定性去重鍵並持久化各步驟檢查點（Checkpoint），確保 worker 當機重試時能從上次完成的步驟安全續跑，避免重複寄信、重複扣款或從頭重算。
+        prompt_example: "請讓帳單產製背景任務具備冪等性與檢查點（Checkpointing）：使用唯一任務鍵 `invoice:{tenantId}:{billingPeriod}`，並持久化 `calculated`、`pdf_uploaded`、`email_sent` 狀態，確保崩潰重試時從上次完成處續跑。"
+      ja:
+        name: べき等バックグラウンドジョブとチェックポイント再開
+        summary: 決定的な重複排除キーと永続化チェックポイントを備え、ワーカー障害後のリトライでも二重課金・二重メール送信や最初からやり直しを防ぎ、完了済みステップの次から安全に再開できるジョブ設計。
+        prompt_example: "請求書生成ジョブに一意キー `invoice:{tenantId}:{billingPeriod}` とステップ別チェックポイント（`calculated`・`pdf_uploaded`・`email_sent`）を永続化し、クラッシュ再実行時に未完了ステップから安全に再開できるようにしてください。"
+
+  - id: constant-memory-streaming
+    term: Constant-Memory Streaming I/O
+    tags:
+      - backend
+      - performance
+      - streaming
+      - concurrency
+    related:
+      - backpressure
+      - cursor-pagination
+      - streaming-ssr
+      - file-upload-validation
+    translations:
+      en:
+        name: Constant-Memory Streaming I/O
+        summary: Process large files, database exports, or HTTP uploads chunk-by-chunk via streaming pipelines (`Readable`/`Transform`/`Writable` or DB cursors) so heap usage stays O(1) regardless of payload size.
+        prompt_example: "Rewrite the CSV export endpoint `GET /v1/exports/transactions.csv` to use constant-memory streaming: pipe a PostgreSQL query cursor through a streaming CSV serializer directly to the HTTP response with proper `pipeline()` error and abort handling."
+      zh-Hant:
+        name: 常數記憶體串流 I/O
+        summary: 透過串流管線（`Readable`／`Transform`／`Writable` 或資料庫游標）逐塊處理大型檔案、匯出報表或上傳資料，使堆積記憶體用量維持 O(1) 而不隨資料量暴增導致 OOM。
+        prompt_example: "請將 `GET /v1/exports/transactions.csv` 改寫為常數記憶體串流（Constant-Memory Streaming）：使用 PostgreSQL 游標串接串流 CSV 轉換器直接輸出至 HTTP 回應，並透過 `stream.pipeline()` 正確處理錯誤與斷線中止。"
+      ja:
+        name: 定数メモリ・ストリーミングI/O
+        summary: 大容量ファイル・DBエクスポート・アップロードを全件メモリ展開せず、ストリームパイプラインやDBカーソルでチャンク単位処理することでデータ量に関わらずメモリ使用量をO(1)に保つ実装手法。
+        prompt_example: "`GET /v1/exports/transactions.csv` を定数メモリのストリーミングI/Oに書き換え、PostgreSQLカーソルからCSV変換ストリーム経由でHTTPレスポンスへ `stream.pipeline()` で直接流し、エラー・切断時の解放処理を入れてください。"
+
+  - id: deadlock-prevention
+    term: Deadlock Prevention & Canonical Lock Ordering
+    tags:
+      - backend
+      - concurrency
+      - database
+      - reliability
+    related:
+      - pessimistic-locking
+      - transaction-isolation-levels
+      - double-entry-ledger
+      - deterministic-concurrency-testing
+    translations:
+      en:
+        name: Deadlock Prevention & Canonical Lock Ordering
+        summary: Prevent circular lock waits across concurrent transactions or mutexes by acquiring locks in a deterministic global order (e.g., sorting account IDs ascending before `SELECT ... FOR UPDATE`), setting `lock_timeout`, and retrying deadlock error `40P01`.
+        prompt_example: "Fix deadlocks in `transferFunds(fromAccountId, toAccountId)` by sorting the two account IDs lexicographically before locking both rows with `SELECT ... FOR UPDATE`, setting `SET LOCAL lock_timeout = '3s'`, and retrying on Postgres `SQLSTATE 40P01`."
+      zh-Hant:
+        name: 死鎖預防與一致加鎖順序
+        summary: 透過決定性的全域順序取得多筆鎖定（例如先將帳號 ID 由小到大排序再執行 `SELECT ... FOR UPDATE`）、設定 `lock_timeout`，並針對死鎖錯誤（`40P01`）重試，徹底消除環狀互鎖。
+        prompt_example: "請修正 `transferFunds(fromAccountId, toAccountId)` 的死鎖風險：在 `SELECT ... FOR UPDATE` 鎖定兩筆帳戶前先依 ID 升冪排序，設定 `SET LOCAL lock_timeout = '3s'`，並對 Postgres `SQLSTATE 40P01` 實作有上限重試。"
+      ja:
+        name: デッドロック防止と正規ロック順序
+        summary: 複数リソースをロックする際に決定的な順序（例：アカウントID昇順ソート後に `SELECT ... FOR UPDATE`）を強制し、`lock_timeout` 設定とデッドロックエラー（`40P01`）のリトライを組み合わせて循環待ちを防ぐ設計。
+        prompt_example: "`transferFunds(fromAccountId, toAccountId)` のデッドロックを防ぐため、2つのアカウントIDを昇順ソートしてから `SELECT ... FOR UPDATE` でロックし、`SET LOCAL lock_timeout = '3s'` とPostgres `SQLSTATE 40P01` のリトライを実装してください。"

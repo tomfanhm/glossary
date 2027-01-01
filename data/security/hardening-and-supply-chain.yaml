@@ -1,0 +1,437 @@
+domain: security
+topic: hardening-and-supply-chain
+title:
+  en: Hardening & Supply Chain Security
+  zh-Hant: 系統強化與供應鏈安全
+  ja: ハードニングとサプライチェーンセキュリティ
+description:
+  en: Runtime isolation, container and network hardening, software supply-chain integrity, and proactive threat modeling patterns for production systems.
+  zh-Hant: 涵蓋執行期隔離、容器與網路強化、軟體供應鏈完整性與主動威脅建模的正式環境防護實踐。
+  ja: 本番システム向けのランタイム隔離、コンテナ・ネットワーク強化、ソフトウェアサプライチェーン完全性、プロアクティブな脅威モデリングの実践パターン。
+terms:
+  - id: principle-of-least-privilege
+    term: Principle of Least Privilege
+    tags:
+      - security
+      - architecture
+      - iam
+    related:
+      - rbac
+      - fail-closed-authorization
+      - defense-in-depth
+      - distroless-image
+      - non-root-container
+      - prompt-injection-defense
+      - model-context-protocol
+    translations:
+      en:
+        name: Principle of Least Privilege
+        summary: "Grant every service, database role, IAM identity, and container the absolute minimum permissions required for its specific task—never wildcards (`*`) or superuser roles—to contain breach impact."
+        prompt_example: "Apply the Principle of Least Privilege to our worker service: replace `s3:*` and `rds:*` IAM policies with exact bucket/prefix ARNs and `s3:GetObject`/`s3:PutObject`, and create a dedicated Postgres role with `SELECT`/`INSERT` only on the required tables (no `DDL` or `SUPERUSER`)."
+      zh-Hant:
+        name: 最小權限原則（Principle of Least Privilege）
+        summary: "僅授予每個服務、資料庫角色、IAM 身分與容器執行其任務所需的絕對最小權限——嚴禁使用萬用字元（`*`）或超級管理員角色——以限縮入侵後的爆炸半徑。"
+        prompt_example: "請對背景工作服務落實最小權限原則（Principle of Least Privilege）：將 `s3:*` 與 `rds:*` 的 IAM 政策縮小為指定儲存桶前綴 ARN 與 `s3:GetObject`/`s3:PutObject`，並建立專用 PostgreSQL 角色僅授予必要資料表的 `SELECT`/`INSERT`（禁用 `DDL` 與 `SUPERUSER`）。"
+      ja:
+        name: 最小権限の原則（Principle of Least Privilege）
+        summary: "すべてのサービス・DBロール・IAMアイデンティティ・コンテナに業務遂行上の必要最小限の権限のみを付与し、ワイルドカード（`*`）やスーパーユーザー権限を排除して侵害時の影響範囲を限定する原則。"
+        prompt_example: "ワーカーサービスに最小権限の原則（Principle of Least Privilege）を適用してください。`s3:*` を特定バケット・プレフィックスARNの `s3:GetObject`/`s3:PutObject` に絞り、PostgreSQLも必要テーブルへの `SELECT`/`INSERT` のみを持つ専用ロールを作成してください。"
+
+  - id: defense-in-depth
+    term: Defense in Depth
+    tags:
+      - security
+      - architecture
+      - hardening
+    related:
+      - principle-of-least-privilege
+      - row-level-security
+      - content-security-policy
+      - prompt-injection-defense
+    translations:
+      en:
+        name: Defense in Depth
+        summary: "Layer independent security controls across network, application, database, and runtime boundaries so no single bug or misconfiguration results in full system compromise."
+        prompt_example: "Design multi-tenant data protection with Defense in Depth: enforce JWT tenant authorization in the API middleware, scope every repository query by `tenant_id`, enable PostgreSQL Row-Level Security as a database backstop, and encrypt sensitive columns with per-tenant KMS keys."
+      zh-Hant:
+        name: 縱深防禦（Defense in Depth）
+        summary: "在網路、應用程式、資料庫與執行期邊界堆疊多層彼此獨立的安全控制措施，確保任何單一漏洞或設定失誤都不會導致整個系統淪陷。"
+        prompt_example: "請以縱深防禦（Defense in Depth）設計多租戶資料保護：API 中介軟體強制驗證 JWT 租戶授權、Repository 查詢一律加上 `tenant_id` 條件、資料庫層啟用 PostgreSQL RLS 作為最後防線，並對敏感欄位套用每租戶專屬 KMS 加密。"
+      ja:
+        name: 多層防御（Defense in Depth）
+        summary: "ネットワーク・アプリケーション・データベース・ランタイムの各境界に独立したセキュリティ制御を重層配置し、単一のバグや設定ミスによる全面侵害を防ぐ設計思想。"
+        prompt_example: "多層防御（Defense in Depth）でマルチテナントデータ保護を設計してください。APIミドルウェアでのJWTテナント認可、全リポジトリクエリの `tenant_id` 絞り込み、DB層でのPostgreSQL RLS、機密カラムのテナント別KMS暗号化を組み合わせてください。"
+
+  - id: sbom
+    term: Software Bill of Materials (SBOM)
+    tags:
+      - security
+      - supply-chain
+      - compliance
+    related:
+      - dependency-pinning-lockfile
+      - binary-authorization-admission
+      - sast-dast-pipeline
+      - image-digest-pinning
+      - shift-left-pipeline-checks
+    translations:
+      en:
+        name: Software Bill of Materials (SBOM)
+        summary: "Generate a machine-readable inventory (CycloneDX or SPDX) of every direct and transitive package, OS library, and exact version in a build artifact so zero-day vulnerabilities can be triaged in seconds."
+        prompt_example: "Add SBOM generation to our release CI workflow using Syft to emit a CycloneDX JSON SBOM for both the Node.js application and Docker image, attach it as a release artifact, and scan it with Grype to fail builds on critical CVEs."
+      zh-Hant:
+        name: 軟體物料清單（SBOM）
+        summary: "為每次建置產出機器可讀的 CycloneDX 或 SPDX 清單，完整記錄所有直接與間接相依套件、作業系統函式庫與精確版本，讓零日漏洞發生時能在數秒內完成盤點。"
+        prompt_example: "請在發佈 CI 流程中加入 Syft，為 Node.js 應用程式與 Docker 映像檔產生 CycloneDX JSON 格式的軟體物料清單（SBOM），隨發佈成品一併封存，並使用 Grype 掃描以在出現 Critical CVE 時中斷建置。"
+      ja:
+        name: ソフトウェア部品表（SBOM）
+        summary: "ビルド成果物に含まれる直接・間接依存パッケージやOSライブラリと厳密なバージョンをCycloneDX/SPDX形式で出力し、ゼロデイ脆弱性発生時の影響調査を即座に行えるようにする仕組み。"
+        prompt_example: "リリースCIにSyftを組み込み、Node.jsアプリとDockerイメージのCycloneDX JSON形式SBOMを生成してリリース成果物に添付し、GrypeでスキャンしてCritical CVE検出時にビルドを失敗させてください。"
+
+  - id: dependency-pinning-lockfile
+    term: Strict Lockfile & Hash Pinning
+    tags:
+      - security
+      - supply-chain
+      - ci-cd
+    related:
+      - sbom
+      - dependency-confusion-defense
+      - supply-chain-action-pinning
+      - hermetic-build
+      - pipeline-artifact-caching
+      - shift-left-pipeline-checks
+    translations:
+      en:
+        name: Strict Lockfile & Hash Pinning
+        summary: "Install dependencies in CI strictly from committed lockfiles with cryptographic integrity hashes (`npm ci`, `pnpm --frozen-lockfile`, `pip --require-hashes`) and disable untrusted lifecycle scripts (`--ignore-scripts`) to block supply-chain trojans."
+        prompt_example: "Harden dependency installation in Dockerfiles and CI: enforce `npm ci --ignore-scripts` (or `pnpm install --frozen-lockfile --ignore-scripts`), verify lockfile integrity hashes, and run an explicit allowlisted post-install step only for vetted native binaries."
+      zh-Hant:
+        name: 嚴格鎖定檔與雜湊釘選
+        summary: "在 CI 與建置環境強制依據提交的鎖定檔與加密完整性雜湊安裝套件（如 `npm ci`、`pnpm --frozen-lockfile`、`pip --require-hashes`），並停用未審查的安裝生命週期腳本（`--ignore-scripts`）以防供應鏈木馬。"
+        prompt_example: "請強化 Dockerfile 與 CI 的套件安裝安全性：全面改用 `npm ci --ignore-scripts`（或 `pnpm install --frozen-lockfile --ignore-scripts`）驗證鎖定檔雜湊，且僅對經審查的原生二進位套件明確執行白名單建置步驟。"
+      ja:
+        name: 厳格なロックファイルとハッシュ固定
+        summary: "CIやビルドで暗号学的完全性ハッシュ付きロックファイル（`npm ci`・`pnpm --frozen-lockfile`・`pip --require-hashes`）を強制し、`--ignore-scripts` で不正なライフサイクルスクリプト実行を遮断する対策。"
+        prompt_example: "DockerfileとCIの依存関係インストールを強化してください。`npm ci --ignore-scripts`（または `pnpm install --frozen-lockfile --ignore-scripts`）でロックファイルハッシュを検証し、審査済みネイティブバイナリのみ明示的にビルドしてください。"
+
+  - id: seccomp-apparmor
+    term: Seccomp & Linux Capabilities Dropping
+    tags:
+      - security
+      - containers
+      - kernel
+    related:
+      - distroless-image
+      - sandboxed-code-execution
+      - principle-of-least-privilege
+      - non-root-container
+      - tool-sandboxing
+    translations:
+      en:
+        name: Seccomp & Linux Capabilities Dropping
+        summary: "Drop all Linux kernel capabilities (`ALL`), disable privilege escalation (`allowPrivilegeEscalation: false`), and apply a `RuntimeDefault` or custom Seccomp syscall filter to prevent container escape."
+        prompt_example: "Harden the Kubernetes Deployment `securityContext`: set `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, `capabilities.drop: ['ALL']`, and `seccompProfile.type: RuntimeDefault` on every container."
+      zh-Hant:
+        name: Seccomp 系統呼叫過濾與 Linux 權能移除
+        summary: "在容器執行期移除所有 Linux 核心權能（`drop: ALL`）、禁止提權（`allowPrivilegeEscalation: false`）並套用 `RuntimeDefault` 或自訂 Seccomp 系統呼叫過濾器，防範容器逃逸。"
+        prompt_example: "請強化 Kubernetes Deployment 的 `securityContext`：為所有容器設定 `runAsNonRoot: true`、`allowPrivilegeEscalation: false`、`capabilities.drop: ['ALL']` 以及 `seccompProfile.type: RuntimeDefault`。"
+      ja:
+        name: SeccompとLinuxケーパビリティ削除
+        summary: "コンテナからすべてのLinuxケーパビリティ（`ALL`）を削除し、`allowPrivilegeEscalation: false` と `RuntimeDefault` 等のSeccompシステムコールフィルタを適用してコンテナ脱出を防ぐ対策。"
+        prompt_example: "Kubernetes Deploymentの全コンテナの `securityContext` を強化してください。`runAsNonRoot: true`、`allowPrivilegeEscalation: false`、`capabilities.drop: ['ALL']`、`seccompProfile.type: RuntimeDefault` を設定してください。"
+
+  - id: memory-safe-deserialization
+    term: Safe Deserialization & Format Hardening
+    tags:
+      - security
+      - hardening
+      - parsing
+    related:
+      - prototype-pollution-defense
+      - mass-assignment-protection
+      - sandboxed-code-execution
+    translations:
+      en:
+        name: Safe Deserialization & Format Hardening
+        summary: "Never deserialize untrusted data with executable object serializers (`pickle`, `yaml.load`, Java `ObjectInputStream`, PHP `unserialize`); use data-only formats (JSON, Protobuf) with strict schema validation and nesting/size caps."
+        prompt_example: "Audit all payload parsers and job queues for unsafe deserialization: replace Python `pickle` and `yaml.load` with `json` or `yaml.safe_load`, enforce strict schema validation and max nesting depth (16), and reject unexpected polymorphic type tags."
+      zh-Hant:
+        name: 安全反序列化與格式強化
+        summary: "絕不對不可信資料使用可執行物件反序列化器（如 `pickle`、`yaml.load`、Java `ObjectInputStream`）；改用純資料格式（JSON、Protobuf）並搭配嚴格結構驗證與巢狀深度／大小上限。"
+        prompt_example: "請稽核所有載荷解析器與任務佇列的不安全反序列化風險：將 Python `pickle` 與 `yaml.load` 替換為 `json` 或 `yaml.safe_load`，強制套用嚴格結構驗證與最大巢狀深度（16），並拒絕未預期的多型類型標籤。"
+      ja:
+        name: 安全なデシリアライズとフォーマット強化
+        summary: "信頼できないデータに対して実行可能なオブジェクトデシリアライザ（`pickle`・`yaml.load`・Java `ObjectInputStream` 等）を一切使わず、JSON/Protobuf等のデータ専用形式と厳格なスキーマ・深度制限を適用する対策。"
+        prompt_example: "全ペイロードパーサーとジョブキューの安全でないデシリアライズを監査してください。`pickle` や `yaml.load` を `json` や `yaml.safe_load` へ置き換え、厳格なスキーマ検証と最大ネスト深度（16）制限を強制してください。"
+
+  - id: binary-authorization-admission
+    term: Binary Authorization & Admission Control
+    tags:
+      - security
+      - supply-chain
+      - zero-trust
+    related:
+      - sbom
+      - digital-signature-ed25519
+      - supply-chain-action-pinning
+      - artifact-signing
+    translations:
+      en:
+        name: Binary Authorization & Admission Control
+        summary: "Enforce cryptographic deployment gates at cluster admission time (via Kyverno, OPA Gatekeeper, or cloud Binary Authorization) so only attested, vulnerability-scanned, digest-pinned artifacts can ever run in production."
+        prompt_example: "Write a Kyverno `ClusterPolicy` enforcing Binary Authorization in production namespaces: require container images to be pinned by `@sha256:` digest, verify their keyless Sigstore Cosign signature against our GitHub OIDC issuer, and block any image lacking a passing CVE attestation."
+      zh-Hant:
+        name: 二進位授權與准入控制（Binary Authorization）
+        summary: "在叢集准入階段透過 Kyverno、OPA Gatekeeper 或雲端 Binary Authorization 實施加密驗證關卡，確保只有經過簽章證明、漏洞掃描通過且以摘要釘選的成品才能在正式環境執行。"
+        prompt_example: "請撰寫一套用於正式環境命名空間的 Kyverno `ClusterPolicy` 落實二進位授權（Binary Authorization）：要求容器映像檔必須以 `@sha256:` 摘要釘選、針對我們的 GitHub OIDC 發行者驗證無金鑰 Sigstore Cosign 簽章，並阻擋缺少 CVE 掃描證明的映像檔。"
+      ja:
+        name: バイナリ認可とアドミッション制御
+        summary: "クラスタへのデプロイ時点（Kyverno・OPA Gatekeeper・Binary Authorization）で暗号署名・脆弱性スキャン証明・ダイジェスト固定を強制検証し、未検証の成果物が本番起動するのを防ぐ制御。"
+        prompt_example: "本番名前空間向けにバイナリ認可（Binary Authorization）を強制するKyverno `ClusterPolicy` を作成してください。`@sha256:` ダイジェスト固定と自社GitHub OIDC発行者に対するキーレスSigstore Cosign署名を必須とし、CVEスキャン証明のないイメージを拒否してください。"
+
+  - id: sast-dast-pipeline
+    term: SAST & DAST Security Gates
+    tags:
+      - security
+      - devsecops
+      - ci-cd
+    related:
+      - sbom
+      - secret-scanning-precommit
+      - threat-modeling-stride
+      - shift-left-pipeline-checks
+      - red-teaming-llm
+    translations:
+      en:
+        name: SAST & DAST Security Gates
+        summary: "Combine Static Application Security Testing (Semgrep/CodeQL on source code) with Dynamic Application Security Testing (OWASP ZAP/Nuclei against staging endpoints) in CI to catch both code-level flaws and runtime misconfigurations."
+        prompt_example: "Add a security CI workflow that runs Semgrep (with OWASP Top 10 and custom taint-tracking rules) plus CodeQL as blocking PR checks, and runs an authenticated OWASP ZAP baseline DAST scan against ephemeral staging preview environments."
+      zh-Hant:
+        name: SAST 與 DAST 安全品質關卡
+        summary: "在 CI 流程中結合靜態應用程式安全測試（以 Semgrep／CodeQL 掃描原始碼）與動態安全測試（以 OWASP ZAP／Nuclei 掃描預備環境），同時攔截程式碼漏洞與執行期設定疏失。"
+        prompt_example: "請建立安全 CI 工作流程：在 PR 階段以 Semgrep（含 OWASP Top 10 與自訂汙點追蹤規則）與 CodeQL 作為阻斷式 SAST 檢查，並針對臨時預覽環境執行具登入態的 OWASP ZAP 基準 DAST 掃描。"
+      ja:
+        name: SAST・DASTセキュリティゲート
+        summary: "ソースコードを解析するSAST（Semgrep/CodeQL）と、稼働中ステージング環境を検証するDAST（OWASP ZAP/Nuclei）をCIへ統合し、実装バグと実行時設定ミスの双方を自動検知する仕組み。"
+        prompt_example: "PRのブロッキングチェックとしてSemgrep（OWASP Top 10およびカスタムテイントルール）とCodeQLによるSASTを実行し、エフェメラルなプレビュー環境へ認証付きOWASP ZAPベースラインDASTを走らせるCIワークフローを構築してください。"
+
+  - id: tamper-evident-audit-log
+    term: Tamper-Evident Audit Logging
+    tags:
+      - security
+      - auditing
+      - compliance
+    related:
+      - impersonation-audit-trail
+      - pii-redaction-logging
+      - audit-log-table
+      - double-entry-ledger
+    translations:
+      en:
+        name: Tamper-Evident Audit Logging
+        summary: "Record security-critical events (logins, permission changes, secret access, exports) in an append-only, hash-chained or WORM-locked store (`S3 Object Lock`) so even a compromised admin cannot silently alter history."
+        prompt_example: "Implement an append-only audit log service capturing `{ timestamp, actorId, tenantId, action, resourceId, ip, outcome, prevHash, entryHash }` where each record chains SHA-256 over the previous entry, and stream logs to an S3 bucket with Compliance-mode Object Lock."
+      zh-Hant:
+        name: 防竄改稽核日誌（Tamper-Evident Audit Logging）
+        summary: "將安全關鍵事件（登入、權限變更、機密存取、資料匯出）寫入僅能附加、具雜湊鏈結或 WORM 唯寫鎖定（如 `S3 Object Lock`）的儲存區，確保即使管理員帳號淪陷也無法無聲抹除歷史紀錄。"
+        prompt_example: "請實作僅可附加的防竄改稽核日誌服務，記錄 `{ timestamp, actorId, tenantId, action, resourceId, ip, outcome, prevHash, entryHash }` 並以 SHA-256 鏈結前一筆摘要，同時串流寫入啟用合規模式 Object Lock 的 S3 儲存桶。"
+      ja:
+        name: 改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）
+        summary: "ログイン・権限変更・シークレット参照・データ出力などの重要イベントを追記専用かつハッシュチェーン化またはWORM（`S3 Object Lock`）保護されたストアへ保存し、侵害後の証跡隠滅を防ぐ仕組み。"
+        prompt_example: "`{ timestamp, actorId, tenantId, action, resourceId, ip, outcome, prevHash, entryHash }` をSHA-256ハッシュチェーンで連結する追記専用監査ログサービスを実装し、ComplianceモードのS3 Object Lockバケットへアーカイブしてください。"
+
+  - id: zero-trust-networking
+    term: Zero-Trust Service-to-Service Networking
+    tags:
+      - security
+      - network
+      - zero-trust
+    related:
+      - mtls
+      - egress-filtering
+      - defense-in-depth
+      - kubernetes-network-policy
+      - sidecar-pattern
+    translations:
+      en:
+        name: Zero-Trust Service-to-Service Networking
+        summary: "Never trust traffic simply because it originates inside the VPC or cluster; authenticate and authorize every internal service call using mTLS/SPIFFE identities and explicit default-deny network policies."
+        prompt_example: "Enforce Zero-Trust networking in our Kubernetes namespace: apply a default-deny `NetworkPolicy` for all ingress and egress, add explicit pod-selector allow rules only for documented service dependencies, and require strict mTLS via service mesh `PeerAuthentication`."
+      zh-Hant:
+        name: 零信任服務間網路（Zero-Trust Networking）
+        summary: "絕不因流量來自內部 VPC 或叢集而預設信任；透過 mTLS／SPIFFE 身分驗證與預設拒絕的網路政策，對每一次微服務間呼叫進行明確的身分驗證與授權。"
+        prompt_example: "請在 Kubernetes 命名空間落實零信任服務間網路（Zero-Trust Networking）：套用預設拒絕所有入站與出站流量的 `NetworkPolicy`，僅為已文件化的服務相依關係建立明確的 Pod 選擇器白名單，並透過服務網格 `PeerAuthentication` 強制嚴格 mTLS。"
+      ja:
+        name: ゼロトラストサービス間ネットワーキング
+        summary: "VPCやクラスタ内部の通信であっても暗黙に信頼せず、mTLS/SPIFFEによるワークロードID検証とデフォルト拒否のネットワークポリシーで全サービス間呼び出しを明示的に認証・認可する設計。"
+        prompt_example: "Kubernetes名前空間にゼロトラストネットワーキングを適用してください。全Ingress/Egressをデフォルト拒否する `NetworkPolicy` を配置し、文書化された依存関係のみPodセレクタで許可し、サービスメッシュの `PeerAuthentication` で厳格mTLSを強制してください。"
+
+  - id: egress-filtering
+    term: Network Egress Filtering
+    tags:
+      - security
+      - network
+      - hardening
+    related:
+      - zero-trust-networking
+      - ssrf-prevention
+      - kubernetes-network-policy
+      - ephemeral-ci-runner
+      - tool-sandboxing
+    translations:
+      en:
+        name: Network Egress Filtering
+        summary: "Restrict outbound internet access from application servers and CI runners to an explicit allowlist of required domains and IPs so compromised workloads cannot exfiltrate data or reach attacker C2 servers."
+        prompt_example: "Configure default-deny egress rules for the production API subnet and Kubernetes pods, allowing outbound TCP 443 traffic exclusively to our database VPC endpoint, KMS, and an explicit egress proxy allowlist (`api.stripe.com`, `api.sendgrid.com`)."
+      zh-Hant:
+        name: 網路出站過濾（Network Egress Filtering）
+        summary: "限制應用程式伺服器與 CI 執行器的對外連線僅能存取明確白名單中的必要網域與 IP，防止遭入侵的工作負載向外滲透資料或回連攻擊者控制伺服器（C2）。"
+        prompt_example: "請為正式環境 API 子網路與 Kubernetes Pod 設定預設拒絕的出站過濾規則（Network Egress Filtering），僅允許對外 TCP 443 流量連線至資料庫 VPC 端點、KMS 與明確白名單（`api.stripe.com`、`api.sendgrid.com`）的出站代理。"
+      ja:
+        name: ネットワークエグレスフィルタリング
+        summary: "アプリサーバーやCIランナーからの外部送信通信を必要なドメイン・IPの許可リストのみに制限し、侵害時のデータ持ち出しやC2サーバーへのコールバックを遮断する対策。"
+        prompt_example: "本番APIサブネットとKubernetes Podにデフォルト拒否のエグレスフィルタリングを設定し、DB VPCエンドポイント・KMS・明示的許可リスト（`api.stripe.com`、`api.sendgrid.com`）経由のエグレスプロキシへのTCP 443のみを許可してください。"
+
+  - id: sandboxed-code-execution
+    term: Sandboxed Untrusted Code Execution
+    tags:
+      - security
+      - isolation
+      - runtime
+    related:
+      - seccomp-apparmor
+      - egress-filtering
+      - principle-of-least-privilege
+      - tool-sandboxing
+    translations:
+      en:
+        name: Sandboxed Untrusted Code Execution
+        summary: "Run user-supplied plugins, formulas, webhooks, or AI-generated code strictly inside hardware/VM-level isolation (Firecracker microVMs, gVisor, WebAssembly WASI, or isolated V8 isolates) with tight CPU, memory, timeout, and no-network limits—never Node.js `vm` or `eval`."
+        prompt_example: "Replace Node.js `vm.runInNewContext` in our user-script runner with a sandboxed WebAssembly (WASI) or `isolated-vm` + gVisor worker: enforce a 50 ms CPU timeout, 32 MB memory cap, zero filesystem/network access, and pass only JSON-serialized data across the boundary."
+      zh-Hant:
+        name: 不可信程式碼沙箱執行（Sandboxed Code Execution）
+        summary: "將使用者外掛、自訂腳本或 AI 產生的程式碼嚴格隔離於硬體／微虛擬機層級沙箱（Firecracker、gVisor、WebAssembly WASI 或獨立 V8 Isolate）中，強制限制 CPU、記憶體、逾時與斷網，絕不使用 Node.js `vm` 或 `eval`。"
+        prompt_example: "請將使用者腳本執行器中的 Node.js `vm.runInNewContext` 替換為沙箱化的 WebAssembly（WASI）或 `isolated-vm` 搭配 gVisor 工作節點：強制 50 ms CPU 逾時、32 MB 記憶體上限、完全禁止檔案系統與網路存取，跨邊界僅傳遞 JSON 序列化資料。"
+      ja:
+        name: 信頼できないコードのサンドボックス実行
+        summary: "ユーザー定義プラグインやAI生成コードをNode.jsの `vm` や `eval` ではなく、Firecracker・gVisor・WebAssembly（WASI）・独立V8 Isolateなどの強固な隔離環境でCPU/メモリ/時間制限・無ネットワークで実行する手法。"
+        prompt_example: "ユーザースクリプト実行基盤のNode.js `vm.runInNewContext` を廃止し、WebAssembly（WASI）またはgVisor上の隔離ワーカーへ置き換えてください。CPU 50ms制限・メモリ32MB上限・FS/ネットワーク遮断を強制し、境界間はJSONデータのみ受け渡してください。"
+
+  - id: threat-modeling-stride
+    term: STRIDE Threat Modeling
+    tags:
+      - security
+      - architecture
+      - threat-modeling
+    related:
+      - defense-in-depth
+      - sast-dast-pipeline
+      - red-teaming-llm
+    translations:
+      en:
+        name: STRIDE Threat Modeling
+        summary: "Systematically analyze trust boundaries and data-flow diagrams against Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege before writing code."
+        prompt_example: "Before implementing our webhook and billing architecture, perform a STRIDE threat model across every trust boundary (browser -> API, API -> Postgres, API -> Stripe, worker -> user webhook URL) and list concrete mitigations and regression test cases for each identified threat."
+      zh-Hant:
+        name: STRIDE 威脅建模（Threat Modeling）
+        summary: "在動手寫程式前，針對系統資料流圖與信任邊界逐一盤點偽冒（Spoofing）、竄改（Tampering）、否認（Repudiation）、資訊洩漏、阻斷服務與權限提升六大威脅並規劃具體緩解措施。"
+        prompt_example: "請在實作 Webhook 與帳務架構前，針對每條信任邊界（瀏覽器→API、API→Postgres、API→Stripe、背景工作→使用者 Webhook URL）執行 STRIDE 威脅建模，並為每項威脅列出具體防禦實作與回歸測試案例。"
+      ja:
+        name: STRIDE脅威モデリング
+        summary: "実装着手前にデータフロー図と信頼境界に対して、なりすまし・改ざん・否認・情報漏洩・サービス拒否・権限昇格の6分類で体系的に脅威を洗い出し対策を設計する手法。"
+        prompt_example: "Webhookおよび課金アーキテクチャの実装前に、すべての信頼境界（ブラウザ→API、API→Postgres、API→Stripe、ワーカー→外部Webhook URL）でSTRIDE脅威モデリングを実施し、各脅威への具体的対策と回帰テスト要件を洗い出してください。"
+
+  - id: security-txt-responsible-disclosure
+    term: Vulnerability Disclosure & security.txt
+    tags:
+      - security
+      - governance
+      - web
+    related:
+      - http-security-headers
+      - tamper-evident-audit-log
+    translations:
+      en:
+        name: Vulnerability Disclosure & security.txt
+        summary: "Publish a standardized RFC 9116 `/.well-known/security.txt` file with security contact info, PGP encryption key, safe-harbor policy link, and expiration date so researchers can report vulnerabilities safely and rapidly."
+        prompt_example: "Add an RFC 9116 compliant `/.well-known/security.txt` route served over HTTPS with `Content-Type: text/plain; charset=utf-8`, including `Contact`, `Encryption` (PGP key URL), `Policy`, `Preferred-Languages`, `Canonical`, and an `Expires` date monitored by CI."
+      zh-Hant:
+        name: 漏洞揭露政策與 security.txt
+        summary: "依 RFC 9116 標準於 `/.well-known/security.txt` 發佈資安聯絡方式、PGP 加密公鑰、安全港政策連結與效期，讓資安研究人員能安全、快速地通報潛在漏洞。"
+        prompt_example: "請新增符合 RFC 9116 標準的 `/.well-known/security.txt` 路由，以 HTTPS 與 `Content-Type: text/plain; charset=utf-8` 提供，包含 `Contact`、`Encryption`（PGP 公鑰網址）、`Policy`、`Preferred-Languages`、`Canonical` 以及由 CI 監控提醒的 `Expires` 日期。"
+      ja:
+        name: 脆弱性開示ポリシーとsecurity.txt
+        summary: "RFC 9116に準拠した `/.well-known/security.txt` でセキュリティ連絡先・PGP鍵・開示ポリシー・有効期限を公開し、研究者が安全かつ迅速に脆弱性を報告できる窓口を整備する慣行。"
+        prompt_example: "RFC 9116準拠の `/.well-known/security.txt` をHTTPS・`Content-Type: text/plain; charset=utf-8` で配信するルートを追加してください。`Contact`・`Encryption`・`Policy`・`Preferred-Languages`・`Canonical` と、CIで期限監視する `Expires` を含めてください。"
+
+  - id: dependency-confusion-defense
+    term: Dependency Confusion Defense
+    tags:
+      - security
+      - supply-chain
+      - packages
+    related:
+      - dependency-pinning-lockfile
+      - sbom
+    translations:
+      en:
+        name: Dependency Confusion Defense
+        summary: "Prevent attackers from hijacking internal package names on public registries (npm, PyPI) by using claimed organization scopes (`@myorg/`), explicit scoped registry mappings in `.npmrc`, and strict lockfile verification."
+        prompt_example: "Protect our monorepo against dependency confusion: rename all internal packages under our claimed `@acme/` scope, configure `.npmrc` to route `@acme:registry` exclusively to our private Artifact Registry with auth required, and add a CI lint rule rejecting unscoped internal package references."
+      zh-Hant:
+        name: 相依性混淆防禦（Dependency Confusion Defense）
+        summary: "透過已註冊的組織命名空間（如 `@myorg/`）、在 `.npmrc` 明確指定私有套件庫路由，並搭配嚴格鎖定檔驗證，防止攻擊者在公開套件庫搶註內部套件名稱以注入惡意程式碼。"
+        prompt_example: "請為 Monorepo 加入相依性混淆防禦（Dependency Confusion Defense）：將所有內部套件改為已註冊的 `@acme/` 命名空間，於 `.npmrc` 設定 `@acme:registry` 僅指向需驗證的私有套件庫，並加入 CI 檢查拒絕未加前綴的內部套件參照。"
+      ja:
+        name: 依存関係混乱（Dependency Confusion）対策
+        summary: "取得済みの組織スコープ（`@myorg/` 等）の利用、`.npmrc` でのスコープ別プライベートレジストリ固定、厳格なロックファイル検証により、公開レジストリ上の同名パッケージ乗っ取りを防ぐ対策。"
+        prompt_example: "モノレポに依存関係混乱（Dependency Confusion）対策を適用してください。全内部パッケージを所有済み `@acme/` スコープ配下に統一し、`.npmrc` で `@acme:registry` を認証必須のプライベートレジストリへ固定し、スコープなし内部参照をCIで禁止してください。"
+
+  - id: redos-prevention
+    term: ReDoS Prevention & Bounded Regex
+    tags:
+      - security
+      - api
+      - denial-of-service
+    related:
+      - rate-limiting
+      - graphql-query-depth-limiting
+    translations:
+      en:
+        name: ReDoS Prevention & Bounded Regex
+        summary: "Eliminate Regular Expression Denial of Service (catastrophic backtracking) by avoiding nested quantifiers, capping input length before regex evaluation, or using linear-time engines like RE2 for any user-controlled input."
+        prompt_example: "Audit all regular expressions in `src/validators/` for ReDoS: enforce strict maximum string lengths before matching, eliminate nested quantifiers like `(a+)+`, replace complex email/URL regexes with `re2` or standard `URL` parsers, and add a benchmark test with adversarial 50 KB inputs."
+      zh-Hant:
+        name: 正規表示式阻斷服務（ReDoS）防護
+        summary: "透過避免巢狀量詞導致的災難性回溯、在比對前限制輸入字串長度，或改用線性時間引擎（如 RE2）處理使用者輸入，徹底消除正規表示式阻斷服務（ReDoS）漏洞。"
+        prompt_example: "請稽核 `src/validators/` 中所有正規表示式的 ReDoS 風險：比對前強制限制最大字串長度、移除 `(a+)+` 類型的巢狀量詞、將複雜的 Email／URL 正規表示式改用 `re2` 或標準 `URL` 解析器，並加上 50 KB 惡意輸入的效能回歸測試。"
+      ja:
+        name: ReDoS対策と有界正規表現
+        summary: "入れ子量指定子による指数関数的バックトラック（ReDoS）を防ぐため、入力長上限の事前検証、非バックトラック表現への書き換え、あるいはRE2等の線形時間正規表現エンジンの採用を徹底する手法。"
+        prompt_example: "`src/validators/` の全正規表現をReDoS観点で監査してください。マッチ前に入力長上限を強制し、`(a+)+` のような入れ子量指定子を排除し、複雑なメール・URL検証は `re2` や標準 `URL` パーサーへ置き換え、50KBの悪意入力テストを追加してください。"
+
+  - id: supply-chain-action-pinning
+    term: CI/CD Action SHA Pinning & OIDC Federation
+    tags:
+      - security
+      - ci-cd
+      - supply-chain
+    related:
+      - binary-authorization-admission
+      - short-lived-credentials
+      - principle-of-least-privilege
+      - oidc-workload-identity
+    translations:
+      en:
+        name: CI/CD Action SHA Pinning & OIDC Federation
+        summary: "Pin every third-party CI/CD action to an immutable full 40-character commit SHA instead of mutable tags (`@v4`), set `permissions: read-all` or `{}` at workflow root, and use OIDC federation instead of long-lived cloud secrets."
+        prompt_example: "Harden `.github/workflows/*.yml`: pin every third-party action to its full 40-char commit SHA with a version comment, set top-level `permissions: {}` and grant minimal job-level permissions, prevent `${{ github.event.* }}` script injection by passing values via `env:`, and replace static cloud keys with OIDC."
+      zh-Hant:
+        name: CI/CD Action SHA 釘選與 OIDC 聯邦驗證
+        summary: "將所有第三方 CI/CD Action 釘選至不可變的 40 碼完整提交 SHA（而非可變標籤 `@v4`），在工作流程頂層最小化 `permissions`，並以 OIDC 聯邦驗證取代長期靜態雲端金鑰。"
+        prompt_example: "請強化 `.github/workflows/*.yml`：將所有第三方 Action 釘選為完整 40 碼 Commit SHA 並加上版本註解、頂層設定 `permissions: {}` 僅於各 Job 授予最小權限、將 `${{ github.event.* }}` 改透過 `env:` 傳遞以防腳本注入，並以 OIDC 取代靜態雲端金鑰。"
+      ja:
+        name: CI/CDアクションのSHA固定とOIDCフェデレーション
+        summary: "サードパーティCI/CDアクションを可変タグ（`@v4`）ではなく不変の40文字コミットSHAに固定し、トップレベル `permissions: {}` で最小権限化し、静的クラウド鍵をOIDCフェデレーションへ置き換える対策。"
+        prompt_example: "`.github/workflows/*.yml` をハードニングしてください。全サードパーティアクションを40文字の完全コミットSHAで固定し、トップレベルに `permissions: {}` を設定し、`${{ github.event.* }}` は `env:` 経由で渡してインジェクションを防ぎ、静的クラウド鍵をOIDCへ移行してください。"

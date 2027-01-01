@@ -1,0 +1,307 @@
+---
+title: "データベースモデリングとトランザクション"
+domain: backend
+topic: database-modeling
+lang: ja
+tags:
+  - backend
+  - database-modeling
+---
+
+[← 用語集インデックスへ戻る](../README.md) · [English](../../en/backend/database-modeling.md) | [繁體中文](../../zh-Hant/backend/database-modeling.md) | **日本語**
+
+# データベースモデリングとトランザクション
+
+> **バックエンド** — 本番バックエンド向けの高度なデータモデリング、インデックス設計、トランザクション同時実行制御、無停止マイグレーションのパターン。
+
+## このページの用語
+
+- [複合インデックス（左端一致の原則） (Composite Index (Leftmost Prefix))](#複合インデックス左端一致の原則-composite-index-leftmost-prefix)
+- [カバリングインデックス（Index-Only Scan） (Covering Index (Index-Only Scan))](#カバリングインデックスindex-only-scan-covering-index-index-only-scan)
+- [部分インデックス（Partial Index） (Partial Index)](#部分インデックスpartial-index-partial-index)
+- [N+1クエリ問題 (N+1 Query Problem)](#n1クエリ問題-n1-query-problem)
+- [楽観的ロック (Optimistic Locking)](#楽観的ロック-optimistic-locking)
+- [悲観的ロック（FOR UPDATE / SKIP LOCKED） (Pessimistic Locking (FOR UPDATE / SKIP LOCKED))](#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked)
+- [トランザクション分離レベル (Transaction Isolation Levels)](#トランザクション分離レベル-transaction-isolation-levels)
+- [拡張・縮小マイグレーション（Expand-and-Contract） (Expand-and-Contract Migration)](#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
+- [論理削除（ソフトデリート） (Soft Delete)](#論理削除ソフトデリート-soft-delete)
+- [追記専用監査ログテーブル (Append-Only Audit Log)](#追記専用監査ログテーブル-append-only-audit-log)
+- [テーブルパーティショニング (Table Partitioning)](#テーブルパーティショニング-table-partitioning)
+- [マテリアライズドビュー (Materialized View)](#マテリアライズドビュー-materialized-view)
+- [コネクションプーリング (Connection Pooling)](#コネクションプーリング-connection-pooling)
+- [原子的Upsert（ON CONFLICT / MERGE） (Atomic Upsert (ON CONFLICT / MERGE))](#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge)
+- [リードレプリカルーティングと遅延対策 (Read Replica Routing & Lag Handling)](#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
+- [リレーショナル×JSONBハイブリッドスキーマ (Hybrid Relational-JSONB Schema)](#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
+- [複式簿記レジャーモデリング (Double-Entry Ledger Modeling)](#複式簿記レジャーモデリング-double-entry-ledger-modeling)
+
+---
+
+## 複合インデックス（左端一致の原則） (Composite Index (Leftmost Prefix))
+
+複数カラムで構成されるB-treeインデックス。左端一致の原則に従い、等価条件カラムを先頭、範囲・ソート条件カラムを後方に配置することで効率的な探索が可能になる。
+
+**プロンプト例:**
+
+```text
+左端一致の原則（等価条件を先、範囲・ソート条件を後）に従い、`orders(tenant_id, status, created_at DESC)` に複合インデックスを追加し、ダッシュボード絞り込みとカーソルページネーションのソートコストを排除してください。
+```
+
+**タグ:** `backend` `database` `indexing` `performance`
+
+**関連用語:** [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan) · [部分インデックス（Partial Index）](./database-modeling.md#部分インデックスpartial-index-partial-index) · [カーソルページネーション](./api-design.md#カーソルページネーション-cursor-pagination) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [暗号化フィールドのブラインドインデックス](../security/cryptography-and-secrets.md#暗号化フィールドのブラインドインデックス-blind-indexing-for-encrypted-fields) · [メタデータ事前フィルタリング](../ai-engineering/rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering)
+
+---
+
+## カバリングインデックス（Index-Only Scan） (Covering Index (Index-Only Scan))
+
+クエリが参照する全カラムをインデックス（`INCLUDE` 句など）に含め、テーブル本体（ヒープ）へのアクセスなしにインデックスだけで結果を返す高速化手法。
+
+**プロンプト例:**
+
+```text
+`CREATE INDEX idx_invoices_lookup ON invoices (account_id, issued_at DESC) INCLUDE (total_cents, status)` のカバリングインデックスを作成し、`EXPLAIN ANALYZE` でIndex Only Scanになることを確認してください。
+```
+
+**タグ:** `backend` `database` `indexing` `performance`
+
+**関連用語:** [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [部分インデックス（Partial Index）](./database-modeling.md#部分インデックスpartial-index-partial-index) · [スパースフィールドセット](./api-design.md#スパースフィールドセット-sparse-fieldsets)
+
+---
+
+## 部分インデックス（Partial Index） (Partial Index)
+
+`WHERE` 条件を満たす行（アクティブ行や未処理行など）だけを対象に構築するインデックス。サイズと更新負荷を大幅に削減し、条件付きユニーク制約にも活用できる。
+
+**プロンプト例:**
+
+```text
+部分ユニークインデックス `CREATE UNIQUE INDEX uniq_active_user_email ON users (email) WHERE deleted_at IS NULL` を追加し、論理削除済みユーザーが再登録を阻害しないようにしてください。
+```
+
+**タグ:** `backend` `database` `indexing` `performance`
+
+**関連用語:** [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan) · [論理削除（ソフトデリート）](./database-modeling.md#論理削除ソフトデリート-soft-delete) · [メタデータ事前フィルタリング](../ai-engineering/rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering)
+
+---
+
+## N+1クエリ問題 (N+1 Query Problem)
+
+親レコードをN件取得した後、関連する子レコードをループ内で1件ずつN回クエリしてしまう性能アンチパターン。JOINや一括 `IN` 取得で解消する。
+
+**プロンプト例:**
+
+```text
+`getOrderSummaries()` のN+1クエリ問題を解消し、`lineItems` と `customer` を最大2回のバッチSQLでEager Loadするようリファクタリングし、統合テストにクエリ回数アサーションを追加してください。
+```
+
+**タグ:** `backend` `database` `orm` `performance`
+
+**関連用語:** [DataLoaderバッチング](./api-design.md#dataloaderバッチング-dataloader-batching) · [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan)
+
+---
+
+## 楽観的ロック (Optimistic Locking)
+
+読み取り時にロックを保持せず、更新時に `UPDATE ... WHERE id = $1 AND version = $2` のようにバージョン列を照合し、更新件数0件なら競合としてリトライまたは拒否する排他制御。
+
+**プロンプト例:**
+
+```text
+`inventory_items` に `version` カラムを追加し、`WHERE id = $1 AND version = $2` でバージョンをインクリメントする楽観的ロックを実装してください。更新行数が0件ならHTTP 409 Conflictを返してください。
+```
+
+**タグ:** `backend` `database` `concurrency`
+
+**関連用語:** [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [ETagと条件付きリクエスト](./api-design.md#etagと条件付きリクエスト-etag-conditional-requests) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [決定論的並行テスト](../testing/reliability-and-test-quality.md#決定論的並行テスト-deterministic-concurrency-testing)
+
+---
+
+## 悲観的ロック（FOR UPDATE / SKIP LOCKED） (Pessimistic Locking (FOR UPDATE / SKIP LOCKED))
+
+読み取り時に `SELECT ... FOR UPDATE` で排他行ロックを取得して競合更新を直列化する制御。`SKIP LOCKED` を併用すれば複数ワーカーが重複なくジョブ行を安全に取得できる。
+
+**プロンプト例:**
+
+```text
+トランザクション内で `SELECT id, payload FROM jobs WHERE status = 'pending' ORDER BY run_at LIMIT 10 FOR UPDATE SKIP LOCKED` を使い、並列ワーカーが同じジョブを重複取得しないようにしてください。
+```
+
+**タグ:** `backend` `database` `concurrency`
+
+**関連用語:** [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling)
+
+---
+
+## トランザクション分離レベル (Transaction Isolation Levels)
+
+`READ COMMITTED`・`REPEATABLE READ`・`SERIALIZABLE` を適切に選択してライトスキューなどの不整合を防ぎ、直列化失敗（`SQLSTATE 40001`）時のリトライループと組み合わせて運用する設計。
+
+**プロンプト例:**
+
+```text
+座席予約トランザクションを `SERIALIZABLE` 分離レベルで実行してライトスキューによる二重予約を防ぎ、PostgreSQLの `SQLSTATE 40001` 発生時のみ有限回リトライするヘルパーでラップしてください。
+```
+
+**タグ:** `backend` `database` `transactions` `concurrency`
+
+**関連用語:** [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [トランザクションロールバック分離](../testing/test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback)
+
+---
+
+## 拡張・縮小マイグレーション（Expand-and-Contract） (Expand-and-Contract Migration)
+
+破壊的なスキーマ変更を「新列追加→二重書き込みとバックフィル→読み取り切替→旧列削除」の段階に分け、ローリングデプロイ中も新旧アプリが共存できる無停止マイグレーション手法。
+
+**プロンプト例:**
+
+```text
+`users.full_name` を `first_name` と `last_name` に無停止で分割するため、拡張・縮小マイグレーション（Expand-and-Contract）で第1段階の追加DDL、二重書き込み実装、バッチバックフィル、第2段階の削除DDLを作成してください。
+```
+
+**タグ:** `backend` `database` `migrations` `reliability`
+
+**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [原子的Upsert（ON CONFLICT / MERGE）](./database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers)
+
+---
+
+## 論理削除（ソフトデリート） (Soft Delete)
+
+物理削除の代わりに `deleted_at` タイムスタンプで削除済みを示す設計。参照整合性や復元性を保てる反面、部分ユニークインデックスと標準の抽出スコープ設計が不可欠になる。
+
+**プロンプト例:**
+
+```text
+`projects` テーブルに `deleted_at TIMESTAMPTZ` による論理削除を導入し、ユニーク制約を `WHERE deleted_at IS NULL` の部分インデックスに変更し、リポジトリ層でデフォルト除外フィルタを適用してください。
+```
+
+**タグ:** `backend` `database` `modeling`
+
+**関連用語:** [部分インデックス（Partial Index）](./database-modeling.md#部分インデックスpartial-index-partial-index) · [追記専用監査ログテーブル](./database-modeling.md#追記専用監査ログテーブル-append-only-audit-log)
+
+---
+
+## 追記専用監査ログテーブル (Append-Only Audit Log)
+
+誰がいつ何をどう変更したか（変更前後の差分を含む）を、状態更新と同一トランザクション内で不変テーブルに追記保存し、追跡性とコンプライアンスを担保する設計。
+
+**プロンプト例:**
+
+```text
+`(id, tenant_id, actor_id, entity_type, entity_id, action, before_json, after_json, created_at)` を持つ追記専用の `audit_logs` テーブルを設計し、権限変更と同一トランザクション内で原子的に記録してください。
+```
+
+**タグ:** `backend` `database` `compliance` `modeling`
+
+**関連用語:** [論理削除（ソフトデリート）](./database-modeling.md#論理削除ソフトデリート-soft-delete) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging) · [スコープ限定なりすましと監査証跡](../security/authentication-and-access-control.md#スコープ限定なりすましと監査証跡-scoped-impersonation-audit-trail)
+
+---
+
+## テーブルパーティショニング (Table Partitioning)
+
+大規模テーブルを範囲・ハッシュ・リストで物理分割し、パーティションプルーニングによる検索高速化と、古い期間の `DROP TABLE` による高速なデータ保持期間管理を実現する手法。
+
+**プロンプト例:**
+
+```text
+`telemetry_events` を `occurred_at` による月次レンジパーティションテーブルに変更し、主キーに `occurred_at` を含め、翌月分の事前作成と90日超パーティション削除のメンテナンススクリプトを作成してください。
+```
+
+**タグ:** `backend` `database` `scalability` `performance`
+
+**関連用語:** [追記専用監査ログテーブル](./database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view)
+
+---
+
+## マテリアライズドビュー (Materialized View)
+
+重い集計や複数テーブル結合の結果をインデックス付きで物理保存し、`REFRESH MATERIALIZED VIEW CONCURRENTLY` で非同期更新することで読み取りレイテンシを安定させるDB機能。
+
+**プロンプト例:**
+
+```text
+`(tenant_id, day)` にユニークインデックスを持つマテリアライズドビュー `daily_revenue_summary` を作成し、5分ごとに `REFRESH MATERIALIZED VIEW CONCURRENTLY` で読み取りをブロックせず更新するジョブを組んでください。
+```
+
+**タグ:** `backend` `database` `performance` `analytics`
+
+**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
+
+---
+
+## コネクションプーリング (Connection Pooling)
+
+確立済みのDB接続を上限付きで再利用し（アプリ内プールやPgBouncerのトランザクションモード）、接続数枯渇や接続確立オーバーヘッドを防ぐ基盤パターン。
+
+**プロンプト例:**
+
+```text
+DBコネクションプールの `max`・`idleTimeoutMillis`・`connectionTimeoutMillis` を明示設定し、PgBouncerのトランザクションプーリングと互換性を保つようセッション依存状態を排除してください。
+```
+
+**タグ:** `backend` `database` `scalability` `reliability`
+
+**関連用語:** [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits) · [オブジェクトプール](../game-dev/mechanics.md#オブジェクトプール-object-pooling)
+
+---
+
+## 原子的Upsert（ON CONFLICT / MERGE） (Atomic Upsert (ON CONFLICT / MERGE))
+
+存在確認してから挿入する非安全な処理の代わりに、`INSERT ... ON CONFLICT DO UPDATE` や `MERGE` で1文の原子的操作として実行し、同時実行時の競合エラーを防ぐ手法。
+
+**プロンプト例:**
+
+```text
+`syncExternalCustomer()` の事前SELECT＋INSERTを、`INSERT ... ON CONFLICT (external_id) DO UPDATE SET ... WHERE customers.updated_at < EXCLUDED.updated_at` の原子的Upsertに置き換えてください。
+```
+
+**タグ:** `backend` `database` `concurrency`
+
+**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [決定論的並行テスト](../testing/reliability-and-test-quality.md#決定論的並行テスト-deterministic-concurrency-testing)
+
+---
+
+## リードレプリカルーティングと遅延対策 (Read Replica Routing & Lag Handling)
+
+参照負荷を非同期リードレプリカへ逃がしつつ、直後の自己書き込み読み取り（Read-Your-Own-Writes）はプライマリへ戻すかLSNを追跡してレプリケーション遅延による不整合を防ぐ設計。
+
+**プロンプト例:**
+
+```text
+DBクライアントにプライマリ/レプリカルーティングを導入し、一覧・分析クエリはリードレプリカへ振り分けつつ、ユーザーの更新直後5秒間はプライマリ固定にして自己書き込みの一貫性を保証してください。
+```
+
+**タグ:** `backend` `database` `scalability`
+
+**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view)
+
+---
+
+## リレーショナル×JSONBハイブリッドスキーマ (Hybrid Relational-JSONB Schema)
+
+主キー・外部キー・高頻度検索列は型付きSQLカラムに保持しつつ、可変・疎な属性をバリデーション付き `JSONB` とGIN/式インデックスで扱う実践的モデリング。
+
+**プロンプト例:**
+
+```text
+`catalog_items` を `(id, tenant_id, sku, price_cents)` の型付きカラムと、`jsonb_path_ops` のGINインデックスおよびCHECK制約を備えた `attributes JSONB` 列のハイブリッド構造で設計してください。
+```
+
+**タグ:** `backend` `database` `modeling` `indexing`
+
+**関連用語:** [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [構造化クエリフィルタリング＆ソート](./api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting)
+
+---
+
+## 複式簿記レジャーモデリング (Double-Entry Ledger Modeling)
+
+残高カラムを直接書き換えるのではなく、トランザクションごとに借方・貸方の合計が必ずゼロになる不変の仕訳レコードとして金銭・ポイント・在庫の増減を記録する設計。
+
+**プロンプト例:**
+
+```text
+ウォレット送金を複式簿記レジャー（`ledger_transactions` と最小通貨単位の整数金額を持つ不変 `ledger_entries`）でモデリングし、1トランザクション内の借方・貸方合計が必ず0になる制約を入れてください。
+```
+
+**タグ:** `backend` `database` `modeling` `fintech`
+
+**関連用語:** [追記専用監査ログテーブル](./database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [べき等性](./api-design.md#べき等性-idempotency) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging)

@@ -1,0 +1,482 @@
+domain: frontend
+topic: rendering-and-architecture
+title:
+  en: Rendering & Frontend Architecture
+  zh-Hant: 渲染機制與前端架構
+  ja: レンダリングとフロントエンドアーキテクチャ
+description:
+  en: High-leverage browser rendering models, hydration strategies, component composition patterns, and modern CSS/DOM isolation primitives.
+  zh-Hant: 決定前端可維護性與渲染效能的現代渲染模型、水合策略、元件組合模式，以及 CSS 與 DOM 隔離機制。
+  ja: フロントエンドの保守性と描画性能を左右するモダンなレンダリングモデル、ハイドレーション戦略、コンポーネント設計パターン、CSS/DOM隔離プリミティブ。
+terms:
+  - id: hydration
+    term: Hydration
+    tags:
+      - frontend
+      - ssr
+      - rendering
+    related:
+      - selective-hydration
+      - streaming-ssr
+      - islands-architecture
+      - content-security-policy
+    translations:
+      en:
+        name: Hydration
+        summary: "The client-side process of attaching event listeners and reconciling framework state onto server-rendered HTML without re-creating the DOM nodes or causing markup mismatches."
+        prompt_example: "Fix the hydration mismatch in `<Timestamp>` by rendering a deterministic ISO date on the server and formatting to the user's local timezone only after mount, without suppressing warnings globally."
+      zh-Hant:
+        name: 水合
+        summary: "在瀏覽器端將事件監聽器與框架狀態接軌至伺服器預先渲染的 HTML 上，同時避免重建 DOM 或產生前後端標記不一致（hydration mismatch）。"
+        prompt_example: "請修復 `<Timestamp>` 的水合不一致（Hydration mismatch）：伺服器端先渲染固定的 ISO 日期，待客戶端掛載完成後再轉成使用者本地時區，不要全域關閉警告。"
+      ja:
+        name: ハイドレーション
+        summary: "サーバーで事前レンダリングされたHTMLに対し、DOMを再生成せずイベントリスナーやクライアント状態を結びつける処理。サーバーとクライアントの出力不一致を避ける設計が重要。"
+        prompt_example: "`<Timestamp>` のハイドレーション不一致を修正してください。サーバーでは決定的なISO日付を描画し、マウント後にのみユーザーのローカルタイムゾーンへ変換し、警告の抑制は使わないでください。"
+
+  - id: selective-hydration
+    term: Selective Hydration
+    tags:
+      - frontend
+      - ssr
+      - concurrency
+    related:
+      - hydration
+      - streaming-ssr
+      - suspense-boundary
+    translations:
+      en:
+        name: Selective Hydration
+        summary: "Hydrate independent Suspense-wrapped subtrees non-blockingly and automatically reprioritize whichever subtree the user clicks or interacts with first."
+        prompt_example: "Wrap the interactive comments drawer and related-articles rail in separate `<Suspense>` boundaries so selective hydration lets users interact with the navbar before heavy widgets finish hydrating."
+      zh-Hant:
+        name: 選擇性水合
+        summary: "將包裹在 Suspense 邊界內的獨立子樹以非阻塞方式分段水合，並在使用者點擊特定區域時自動優先水合該子樹。"
+        prompt_example: "請將互動留言抽屜與相關文章側欄分別包裹在獨立的 `<Suspense>` 邊界中，讓選擇性水合（Selective Hydration）確保使用者在重型元件完成前就能操作導覽列。"
+      ja:
+        name: 選択的ハイドレーション
+        summary: "Suspenseで囲んだサブツリーを非ブロッキングに分割ハイドレーションし、ユーザーが先にクリック・操作した領域のハイドレーションを自動的に最優先する仕組み。"
+        prompt_example: "コメントドロワーと関連記事レールを別々の `<Suspense>` 境界で囲み、重いウィジェットの完了を待たずにナビゲーションバーを操作できるよう選択的ハイドレーションを有効にしてください。"
+
+  - id: streaming-ssr
+    term: Streaming SSR
+    tags:
+      - frontend
+      - ssr
+      - loading
+    related:
+      - hydration
+      - selective-hydration
+      - suspense-boundary
+      - perceived-performance
+      - constant-memory-streaming
+    translations:
+      en:
+        name: Streaming SSR
+        summary: "Flush the HTML document shell to the browser immediately over a chunked HTTP response and stream slow data-dependent sections out-of-order as their server promises resolve."
+        prompt_example: "Convert the product detail route to Streaming SSR: send the header, gallery, and price immediately, and stream the personalized recommendations section inside a `<Suspense>` fallback."
+      zh-Hant:
+        name: 串流伺服器端渲染（Streaming SSR）
+        summary: "透過分段 HTTP 回應先將頁面外殼 HTML 立即送達瀏覽器，待較慢的資料查詢完成後再非同步串流補上對應區塊，顯著降低 TTFB。"
+        prompt_example: "請將商品詳情頁改為串流 SSR（Streaming SSR）：先立即輸出頁首、商品圖集與價格，並將個人化推薦區塊放進 `<Suspense>` 內串流載入。"
+      ja:
+        name: ストリーミングSSR
+        summary: "チャンク転送でHTMLシェルを即座にブラウザへ送出し、時間のかかるデータ依存セクションはサーバー側の解決順にストリーム送信してTTFBを大幅に短縮する手法。"
+        prompt_example: "商品詳細ルートをストリーミングSSRへ移行してください。ヘッダー・画像ギャラリー・価格は即座に返却し、パーソナライズ推薦セクションは `<Suspense>` 経由でストリーム描画してください。"
+
+  - id: islands-architecture
+    term: Islands Architecture
+    tags:
+      - frontend
+      - architecture
+      - performance
+    related:
+      - hydration
+      - code-splitting
+    translations:
+      en:
+        name: Islands Architecture
+        summary: "Render the majority of a page as zero-JavaScript static HTML while hydrating only discrete interactive widgets ('islands') on load, idle, or viewport visibility."
+        prompt_example: "Design the marketing documentation site with islands architecture: keep all prose and layout as static HTML and hydrate only the interactive pricing calculator when it enters the viewport."
+      zh-Hant:
+        name: 群島架構
+        summary: "頁面主體以零 JavaScript 的靜態 HTML 輸出，僅針對個別互動元件（「島嶼」）依載入、閒置或進入可視範圍等條件獨立水合。"
+        prompt_example: "請以群島架構（Islands Architecture）規劃文件站：正文與版面維持純靜態 HTML，只針對互動式定價計算器在進入可視範圍時進行水合。"
+      ja:
+        name: アイランドアーキテクチャ
+        summary: "ページの大部分をJavaScriptゼロの静的HTMLとして出力し、インタラクティブな部分（「島」）だけをロード時・アイドル時・画面表示時に個別ハイドレーションする設計。"
+        prompt_example: "ドキュメントサイトをアイランドアーキテクチャで設計し、本文とレイアウトは静的HTMLに保ったまま、料金シミュレーターの島だけをビューポート進入時にハイドレーションしてください。"
+
+  - id: react-server-components
+    term: Server Components
+    tags:
+      - frontend
+      - architecture
+      - bundling
+    related:
+      - streaming-ssr
+      - code-splitting
+      - suspense-boundary
+      - backend-for-frontend
+    translations:
+      en:
+        name: Server Components
+        summary: "Components that execute exclusively on the server—accessing databases or heavy parsers directly—and stream serialized UI trees to the client without shipping their dependencies in the JS bundle."
+        prompt_example: "Keep the Markdown renderer and syntax highlighter inside a Server Component and push the `'use client'` boundary down to only the copy-to-clipboard button so zero highlighter JS ships to the browser."
+      zh-Hant:
+        name: 伺服器元件（Server Components）
+        summary: "僅在伺服器端執行的元件，可直接存取資料庫或大型解析器，並將序列化後的 UI 樹傳給瀏覽器，而不將其相依套件打包進前端 JS。"
+        prompt_example: "請將 Markdown 解析器與語法高亮留在伺服器元件（Server Component）內，並把 `'use client'` 邊界下推到僅包含「複製程式碼」按鈕，避免把高亮套件打包給瀏覽器。"
+      ja:
+        name: サーバーコンポーネント
+        summary: "サーバー上でのみ実行され、DBアクセスや重いライブラリを直接利用しながら、シリアライズ済みUIツリーだけをクライアントへ送ることでJSバンドルを増やさないコンポーネントモデル。"
+        prompt_example: "Markdownレンダラーとシンタックスハイライターをサーバーコンポーネントに留め、`'use client'` 境界をコピーボタンだけに押し下げてクライアントバンドルへハイライターを含めないようにしてください。"
+
+  - id: reconciliation
+    term: Reconciliation & Keyed Diffing
+    tags:
+      - frontend
+      - rendering
+      - state-management
+    related:
+      - memoization
+      - virtual-scrolling
+      - snapshot-testing
+    translations:
+      en:
+        name: Reconciliation & Keyed Diffing
+        summary: "The virtual DOM diffing algorithm that matches elements across renders using stable `key` props to preserve DOM focus and local component state—or intentionally reset state when a key changes."
+        prompt_example: "Replace array index keys with stable `item.id` keys in the reorderable checklist so dragging items preserves input focus, and key the edit form by `selectedUserId` to reset draft state cleanly on switch."
+      zh-Hant:
+        name: 協調與鍵值比對（Reconciliation）
+        summary: "框架透過穩定的 `key` 屬性在前後次渲染間比對節點，以保留 DOM 焦點與元件內部狀態，或在需要時藉由變更 `key` 乾淨重設整個子樹狀態。"
+        prompt_example: "請將可拖曳排序清單中的陣列索引 key 換成穩定的 `item.id` 以保留輸入框焦點，並為編輯表單加上 `key={selectedUserId}` 讓切換對象時自動重設草稿狀態。"
+      ja:
+        name: リコンシリエーションとキー付き差分更新
+        summary: "安定した `key` を用いて前後の描画ツリーを照合し、DOMフォーカスや内部状態を正しく維持する仕組み。逆に `key` を変えることでサブツリーの状態を明示的にリセットする用途にも使う。"
+        prompt_example: "並び替え可能なチェックリストの配列インデックスkeyを安定した `item.id` に変更してフォーカスを維持し、編集フォームには `key={selectedUserId}` を付けて対象切替時に下書き状態を確実にリセットしてください。"
+
+  - id: portal-rendering
+    term: Portal Rendering
+    tags:
+      - frontend
+      - dom
+      - layout
+    related:
+      - stacking-context
+    translations:
+      en:
+        name: Portal Rendering
+        summary: "Mount a component's DOM subtree into an external container (such as `document.body`) to escape ancestor `overflow: hidden` clipping or stacking contexts while preserving framework context and event bubbling."
+        prompt_example: "Render the table row action popover via a Portal into a dedicated `#overlay-root` node so it is never clipped by the scrollable table's `overflow: hidden` container."
+      zh-Hant:
+        name: 傳送門渲染（Portal）
+        summary: "將元件的 DOM 子樹掛載到外部容器（如 `document.body`），藉此脫離父層 `overflow: hidden` 裁切或堆疊上下文限制，同時保留框架的 Context 與事件傳遞。"
+        prompt_example: "請透過 Portal 將表格列的操作選單渲染到專屬的 `#overlay-root` 容器中，避免被可捲動表格的 `overflow: hidden` 裁切。"
+      ja:
+        name: ポータルレンダリング
+        summary: "コンポーネントのDOM出力を `document.body` などの外部コンテナへマウントし、親要素の `overflow: hidden` やスタッキングコンテキストによる切り抜きを回避しつつコンテキスト継承を保つ手法。"
+        prompt_example: "テーブル行のアクションポップオーバーを専用の `#overlay-root` へPortalで描画し、スクロール可能なテーブルの `overflow: hidden` に切り抜かれないようにしてください。"
+
+  - id: error-boundary
+    term: Error Boundary
+    tags:
+      - frontend
+      - resilience
+      - architecture
+    related:
+      - suspense-boundary
+      - actionable-error-state
+    translations:
+      en:
+        name: Error Boundary
+        summary: "A containment wrapper that catches runtime rendering errors in its child component tree, logs telemetry, and renders a localized fallback UI with a retry action instead of crashing the whole app."
+        prompt_example: "Isolate each dashboard widget in its own Error Boundary with a compact retry card and structured error reporting so a malformed chart payload never white-screens the entire dashboard."
+      zh-Hant:
+        name: 錯誤邊界
+        summary: "攔截子元件樹在渲染階段拋出的執行期錯誤、上報遙測紀錄並顯示局部降級畫面與重試按鈕，防止單一模組崩潰導致整頁白屏。"
+        prompt_example: "請為儀表板中的每個卡片小工具包上獨立的錯誤邊界（Error Boundary），提供精簡的重試卡片與錯誤上報，確保單一圖表資料異常不會讓整個儀表板白屏。"
+      ja:
+        name: エラーバウンダリ
+        summary: "配下のコンポーネントツリーで発生した描画時エラーを捕捉し、ログ送信と局所的なフォールバックUI・再試行ボタンを表示することでアプリ全体のクラッシュを防ぐ仕組み。"
+        prompt_example: "ダッシュボードの各ウィジェットを個別のエラーバウンダリ（Error Boundary）で隔離し、チャートデータが壊れていても画面全体が真っ白にならず再試行カードを表示するようにしてください。"
+
+  - id: suspense-boundary
+    term: Suspense Boundary
+    tags:
+      - frontend
+      - async-ui
+      - rendering
+    related:
+      - streaming-ssr
+      - selective-hydration
+      - error-boundary
+      - skeleton-screen
+    translations:
+      en:
+        name: Suspense Boundary
+        summary: "A declarative boundary that coordinates loading fallbacks for async code-split modules or data fetches, preventing fragmented spinner pop-in by revealing coherent UI sections together."
+        prompt_example: "Group the profile header and bio under one `<Suspense>` boundary with a skeleton fallback, and place the activity feed in a second boundary so the profile appears immediately without waiting for feed queries."
+      zh-Hant:
+        name: Suspense 邊界
+        summary: "以宣告式協調非同步程式碼分割模組或資料請求的載入過渡畫面，將相關區塊一併呈現，避免畫面上同時出現零散跳動的載入圖示。"
+        prompt_example: "請將個人資料頁首與簡介放在同一個 `<Suspense>` 邊界搭配骨架屏，動態消息則放在獨立的邊界內，讓基本資料無需等待動態查詢就能立即顯示。"
+      ja:
+        name: Suspense境界
+        summary: "コード分割されたモジュールや非同期データ取得のローディング表示を宣言的に統制し、関連UIをまとまり単位で表示することでスピナーの乱立を防ぐ仕組み。"
+        prompt_example: "プロフィールヘッダーと自己紹介をスケルトン付きの1つの `<Suspense>` 境界にまとめ、アクティビティフィードは別の境界に分けてプロフィールが即座に表示されるようにしてください。"
+
+  - id: compound-components
+    term: Compound Components
+    tags:
+      - frontend
+      - component-design
+      - architecture
+    related:
+      - headless-component
+    translations:
+      en:
+        name: Compound Components
+        summary: "A component composition pattern where a parent container shares implicit state via Context with composable subcomponents (`<Tabs.List>`, `<Tabs.Trigger>`, `<Tabs.Panel>`) instead of prop-drilling giant config objects."
+        prompt_example: "Refactor the `<Accordion>` API from a `items` config prop into compound components (`<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, `<Accordion.Content>`) sharing state via Context."
+      zh-Hant:
+        name: 複合元件模式
+        summary: "由父容器透過 Context 隱含共享狀態給多個可自由組合的子元件（如 `<Tabs.List>`、`<Tabs.Trigger>`、`<Tabs.Panel>`），取代龐大且僵化的設定 props。"
+        prompt_example: "請將 `<Accordion>` 從傳入 `items` 設定陣列重構為複合元件模式（`<Accordion>`、`<Accordion.Item>`、`<Accordion.Trigger>`、`<Accordion.Content>`），並以 Context 共享展開狀態。"
+      ja:
+        name: コンパウンドコンポーネント
+        summary: "親コンポーネントがContext経由で状態を暗黙共有し、`<Tabs.List>` や `<Tabs.Panel>` のような子コンポーネントを柔軟に組み合わせられるようにする設計パターン。"
+        prompt_example: "`<Accordion>` のAPIを `items` 設定プロップから、Contextで状態を共有するコンパウンドコンポーネント（`<Accordion>`・`<Accordion.Item>`・`<Accordion.Trigger>`・`<Accordion.Content>`）へリファクタリングしてください。"
+
+  - id: headless-component
+    term: Headless Component Pattern
+    tags:
+      - frontend
+      - component-design
+      - accessibility
+    related:
+      - compound-components
+    translations:
+      en:
+        name: Headless Component Pattern
+        summary: "Decouple complex UI state machines, keyboard navigation, and ARIA attributes into unstyled hooks or primitives so consumers have complete control over markup and visual styling."
+        prompt_example: "Extract the combobox's filtering, keyboard selection, and ARIA prop getters into a headless `useCombobox` hook so both the search bar and command palette can render completely different markup."
+      zh-Hant:
+        name: 無頭元件模式
+        summary: "將複雜的 UI 狀態管理、鍵盤導覽與 ARIA 屬性抽離成不綁定樣式的 Hook 或基礎元件，讓使用端能完全掌控 HTML 結構與視覺風格。"
+        prompt_example: "請將下拉搜尋框的篩選邏輯、鍵盤選取與 ARIA 屬性產生器抽離為無頭 Hook `useCombobox`，讓頂部搜尋列與指令面板能各自渲染完全不同的外觀。"
+      ja:
+        name: ヘッドレスコンポーネントパターン
+        summary: "複雑なUI状態管理・キーボード操作・ARIA属性をスタイル非依存のHookやプリミティブに分離し、呼び出し側がマークアップとデザインを完全に制御できるようにするパターン。"
+        prompt_example: "コンボボックスの絞り込み・キーボード選択・ARIAプロップ生成をヘッドレスな `useCombobox` Hookへ抽出し、検索バーとコマンドパレットで全く異なるマークアップを描画できるようにしてください。"
+
+  - id: shadow-dom-encapsulation
+    term: Shadow DOM Encapsulation
+    tags:
+      - frontend
+      - web-components
+      - isolation
+    related:
+      - css-cascade-layers
+      - stacking-context
+    translations:
+      en:
+        name: Shadow DOM Encapsulation
+        summary: "Attach an isolated shadow tree to a custom element so host page CSS cannot leak in and widget styles cannot collide with the host application."
+        prompt_example: "Package the embeddable support chat widget as a Web Component using open Shadow DOM encapsulation and adopted stylesheets so host site resets never break its layout."
+      zh-Hant:
+        name: Shadow DOM 封裝
+        summary: "將隔離的影子 DOM 樹掛載到自訂元素上，阻隔宿主頁面的全域 CSS 滲透，同時防止嵌入式小工具的樣式汙染宿主網站。"
+        prompt_example: "請將可嵌入的客服聊天小工具封裝為 Web Component，使用 open Shadow DOM 與 `adoptedStyleSheets`，確保宿主網站的 CSS reset 絕不會破壞小工具版面。"
+      ja:
+        name: Shadow DOMカプセル化
+        summary: "カスタム要素に隔離されたシャドウツリーを付与し、ホストページのグローバルCSSの干渉やウィジェット側スタイルの漏洩を防ぐブラウザ標準のカプセル化機構。"
+        prompt_example: "埋め込み型サポートチャットウィジェットをopen Shadow DOMと `adoptedStyleSheets` を用いたWeb Componentとして実装し、ホストサイトのCSSリセットでレイアウトが崩れないようにしてください。"
+
+  - id: stacking-context
+    term: Stacking Context Isolation
+    tags:
+      - frontend
+      - css
+      - layout
+    related:
+      - portal-rendering
+      - css-containment
+    translations:
+      en:
+        name: Stacking Context Isolation
+        summary: "Create a clean, predictable z-index boundary using `isolation: isolate` so internal layered elements cannot accidentally bleed above external modals, popovers, or sticky headers."
+        prompt_example: "Add `isolation: isolate` to the `<Card>` root wrapper so its internal badge (`z-index: 10`) stays scoped inside the card and never overlaps the global sticky navigation bar."
+      zh-Hant:
+        name: 堆疊上下文隔離
+        summary: "利用 `isolation: isolate` 建立獨立且可預測的 `z-index` 邊界，防止元件內部圖層意外穿透並覆蓋外部的彈窗、浮層或黏性導覽列。"
+        prompt_example: "請在 `<Card>` 根容器加上 `isolation: isolate`，確保內部的徽章（`z-index: 10`）作用域僅限卡片內，不會蓋過全域黏性導覽列。"
+      ja:
+        name: スタッキングコンテキスト隔離
+        summary: "`isolation: isolate` を用いて明示的かつ予測可能な `z-index` 境界を作り、内部要素が外部のモーダルや固定ヘッダーの上へ意図せず重なるのを防ぐ手法。"
+        prompt_example: "`<Card>` のルート要素に `isolation: isolate` を設定し、内部バッジの `z-index: 10` がカード内に閉じてグローバル固定ナビゲーションと重ならないようにしてください。"
+
+  - id: css-containment
+    term: CSS Containment
+    tags:
+      - frontend
+      - css
+      - browser-engine
+    related:
+      - content-visibility
+      - stacking-context
+      - layout-thrashing
+    translations:
+      en:
+        name: CSS Containment
+        summary: "Use the CSS `contain` property (`layout`, `paint`, `style`, `size`) to guarantee to the browser that changes inside a subtree cannot affect the geometry or styling of the rest of the page."
+        prompt_example: "Apply `contain: layout paint` to each live stock ticker tile so frequent price text updates only repaint that single tile instead of invalidating the entire grid."
+      zh-Hant:
+        name: CSS 侷限化（Containment）
+        summary: "透過 CSS `contain` 屬性（`layout`、`paint`、`style`、`size`）向瀏覽器保證子樹內部變動不會影響頁面其他區域，縮小重排與重繪範圍。"
+        prompt_example: "請為每個即時股價資訊卡片加上 `contain: layout paint`，讓高頻率的價格文字更新只重繪單一卡片，不會觸發整張網格的版面重算。"
+      ja:
+        name: CSS Containment
+        summary: "CSSの `contain` プロパティ（`layout`・`paint`・`style`・`size`）でサブツリー内の変更が外部に影響しないことをブラウザへ保証し、再計算と再描画の範囲を限定する手法。"
+        prompt_example: "リアルタイム株価タイルの各要素に `contain: layout paint` を設定し、頻繁な価格テキスト更新がグリッド全体ではなく該当タイルのみの再描画で済むようにしてください。"
+
+  - id: container-queries
+    term: Container Queries
+    tags:
+      - frontend
+      - css
+      - responsive-design
+    related:
+      - css-containment
+      - responsive-reflow-priority
+      - bento-grid
+    translations:
+      en:
+        name: Container Queries
+        summary: "Style a component based on the dimensions of its nearest `container-type: inline-size` ancestor via `@container` rules rather than global viewport media queries, making components truly portable."
+        prompt_example: "Refactor `<ProductCard>` to use CSS Container Queries (`container-type: inline-size` and `@container (min-width: 360px)`) so it switches between stacked and horizontal layouts whether placed in a sidebar or main grid."
+      zh-Hant:
+        name: 容器查詢（Container Queries）
+        summary: "以 `@container` 依據元件最近 `container-type: inline-size` 父容器的尺寸調整樣式，而非依賴整個視窗寬度，讓元件能跨版面真正複用。"
+        prompt_example: "請用 CSS 容器查詢（`container-type: inline-size` 與 `@container (min-width: 360px)`）重構 `<ProductCard>`，讓它在側欄或主網格中都能依容器寬度自動切換直式與橫式排版。"
+      ja:
+        name: コンテナクエリ
+        summary: "ビューポート幅ではなく、`container-type: inline-size` を持つ直近の親コンテナ寸法に応じて `@container` でスタイルを切り替え、真に再利用可能なコンポーネントを作るCSS機能。"
+        prompt_example: "`<ProductCard>` をCSSコンテナクエリ（`container-type: inline-size` と `@container (min-width: 360px)`）で書き換え、サイドバーでもメイングリッドでも親幅に応じて縦横レイアウトが切り替わるようにしてください。"
+
+  - id: css-cascade-layers
+    term: CSS Cascade Layers
+    tags:
+      - frontend
+      - css
+      - architecture
+    related:
+      - shadow-dom-encapsulation
+      - design-tokens
+    translations:
+      en:
+        name: CSS Cascade Layers
+        summary: "Organize stylesheets into explicit priority tiers with `@layer reset, tokens, base, components, utilities;` so override order is deterministic without resorting to `!important` or selector specificity hacks."
+        prompt_example: "Structure the global CSS entry point with `@layer reset, third-party, base, components, utilities;` and wrap legacy vendor styles inside `@layer third-party` so design-system utilities always win cleanly."
+      zh-Hant:
+        name: CSS 層疊圖層（Cascade Layers）
+        summary: "透過 `@layer reset, tokens, base, components, utilities;` 明確宣告樣式優先階層，無需仰賴 `!important` 或權重疊加即可確保覆寫順序一致。"
+        prompt_example: "請在全域 CSS 入口使用 `@layer reset, third-party, base, components, utilities;` 分層，並將第三方套件樣式包進 `@layer third-party`，確保設計系統的 utility 類別能穩定覆寫。"
+      ja:
+        name: CSSカスケードレイヤー
+        summary: "`@layer reset, tokens, base, components, utilities;` でスタイルの優先階層を明示し、`!important` や詳細度ハックに頼らず決定的な上書き順序を実現する仕組み。"
+        prompt_example: "グローバルCSSのエントリポイントを `@layer reset, third-party, base, components, utilities;` で構成し、外部ライブラリCSSを `@layer third-party` に収めてユーティリティクラスが確実に優先されるようにしてください。"
+
+  - id: view-transitions-api
+    term: View Transitions API
+    tags:
+      - frontend
+      - animation
+      - browser-api
+    related:
+      - gpu-composited-animations
+      - micro-interaction
+      - spatial-continuity
+    translations:
+      en:
+        name: View Transitions API
+        summary: "A native browser API (`document.startViewTransition()`) that captures before/after DOM snapshots and smoothly morphs shared elements across state changes or page navigations."
+        prompt_example: "Enhance the gallery-to-detail route change with the View Transitions API, assigning a matching `view-transition-name` to the clicked thumbnail and hero image with a graceful fallback when unsupported."
+      zh-Hant:
+        name: View Transitions API
+        summary: "瀏覽器原生的 `document.startViewTransition()` API，能擷取 DOM 變更前後快照，在狀態切換或頁面導覽時流暢過渡共享元素。"
+        prompt_example: "請以 View Transitions API 強化圖庫進入詳情頁的轉場：為點擊的縮圖與詳情主圖指定相同的 `view-transition-name`，並在瀏覽器不支援時優雅降級為直接切換。"
+      ja:
+        name: View Transitions API
+        summary: "`document.startViewTransition()` によりDOM変更前後のスナップショットを取得し、状態変化やページ遷移の間で共有要素を滑らかにモーフィングさせるブラウザ標準API。"
+        prompt_example: "ギャラリーから詳細画面への遷移にView Transitions APIを導入し、クリックしたサムネイルと詳細ヒーロー画像に同一の `view-transition-name` を付与しつつ、非対応ブラウザ向けのフォールバックを用意してください。"
+
+  - id: intersection-observer
+    term: Intersection Observer
+    tags:
+      - frontend
+      - browser-api
+      - performance
+    related:
+      - virtual-scrolling
+      - speculative-prefetching
+      - memory-leak-cleanup
+    translations:
+      en:
+        name: Intersection Observer
+        summary: "An asynchronous browser API that notifies your code when an element enters or exits the viewport (or an ancestor scroll container) without main-thread scroll event polling."
+        prompt_example: "Use an `IntersectionObserver` with `rootMargin: '200px 0px'` on a bottom sentinel element to trigger the next cursor page fetch before the user reaches the end of the feed, and disconnect it on unmount."
+      zh-Hant:
+        name: Intersection Observer
+        summary: "非同步偵測元素進出視窗或指定捲動容器的瀏覽器原生 API，無需在主執行緒輪詢 `scroll` 事件與幾何屬性，適用於無限捲動、延遲載入與曝光追蹤。"
+        prompt_example: "請在清單底部的哨兵元素上使用 `IntersectionObserver`（設定 `rootMargin: '200px 0px'`），在使用者滑到底前預先載入下一頁游標資料，並在卸載時呼叫 `disconnect()`。"
+      ja:
+        name: Intersection Observer
+        summary: "メインスレッドでスクロールイベントを監視することなく、要素がビューポートやスクロール領域に出入りしたタイミングを非同期で検知できるブラウザ標準API。"
+        prompt_example: "フィード末尾のセンチネル要素に `rootMargin: '200px 0px'` の `IntersectionObserver` を設定し、終端到達前に次ページを先読みして、アンマウント時に `disconnect()` してください。"
+
+  - id: resize-observer
+    term: Resize Observer
+    tags:
+      - frontend
+      - browser-api
+      - layout
+    related:
+      - layout-thrashing
+      - memory-leak-cleanup
+    translations:
+      en:
+        name: Resize Observer
+        summary: "A browser API that reports content-box or border-box dimension changes on individual DOM elements—even when triggered by sidebar toggles or dynamic content rather than window resizes."
+        prompt_example: "Attach a `ResizeObserver` to the canvas wrapper so the chart resizes accurately when the collapsible sidebar toggles, reading `entry.contentRect` instead of calling `getBoundingClientRect()`."
+      zh-Hant:
+        name: Resize Observer
+        summary: "監聽單一 DOM 元素尺寸變化的瀏覽器 API，即使尺寸變動來自側欄收合或動態內容（而非視窗縮放）也能精準通知，避免強制重排。"
+        prompt_example: "請在圖表外層容器掛載 `ResizeObserver`，當側欄收合導致寬度改變時直接讀取 `entry.contentRect` 重設畫布尺寸，不要呼叫 `getBoundingClientRect()`。"
+      ja:
+        name: Resize Observer
+        summary: "ウィンドウリサイズだけでなくサイドバー開閉や動的コンテンツによる個別DOM要素のサイズ変化を検知し、強制リフローを避けながら寸法を取得できるブラウザAPI。"
+        prompt_example: "キャンバスのラッパー要素に `ResizeObserver` を設定し、サイドバー開閉時に `getBoundingClientRect()` を呼ばず `entry.contentRect` を参照してチャートをリサイズしてください。"
+
+  - id: mutation-observer
+    term: Mutation Observer
+    tags:
+      - frontend
+      - browser-api
+      - dom
+    related:
+      - memory-leak-cleanup
+      - shadow-dom-encapsulation
+    translations:
+      en:
+        name: Mutation Observer
+        summary: "A microtask-batched browser API for watching attribute, child-list, or text changes in a DOM subtree—useful when integrating with third-party scripts or rich-text editors you do not directly control."
+        prompt_example: "Use a scoped `MutationObserver` watching `attributes: true` with `attributeFilter: ['data-theme']` on `document.documentElement` to sync the embedded canvas chart's palette with host theme switches."
+      zh-Hant:
+        name: Mutation Observer
+        summary: "以微任務批次監聽 DOM 子樹的屬性、子節點或文字變動的瀏覽器 API，常用於整合無法直接控制的第三方腳本、主題切換或富文本編輯器。"
+        prompt_example: "請在 `document.documentElement` 上建立精確範圍的 `MutationObserver`（僅監聽 `attributes: true` 與 `attributeFilter: ['data-theme']`），在宿主切換主題時同步更新嵌入式圖表配色。"
+      ja:
+        name: Mutation Observer
+        summary: "DOMサブツリーの属性・子要素・テキスト変更をマイクロタスク単位でバッチ監視するブラウザAPI。外部スクリプトやリッチテキストエディタとの連携に有用。"
+        prompt_example: "`document.documentElement` に `attributes: true`・`attributeFilter: ['data-theme']` で範囲を絞った `MutationObserver` を設定し、ホストのテーマ切替に連動して埋め込みチャートの配色を更新してください。"

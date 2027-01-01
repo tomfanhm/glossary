@@ -1,0 +1,435 @@
+domain: game-dev
+topic: rendering
+title:
+  en: Rendering, Shaders & Frame-Time Optimization
+  zh-Hant: 渲染管線、著色器與幀率優化
+  ja: レンダリング・シェーダー・フレーム最適化
+description:
+  en: GPU pipeline techniques, culling strategies, memory layouts, and profiling practices that eliminate draw-call bottlenecks and hit rock-solid frame budgets.
+  zh-Hant: 消除繪製呼叫瓶頸、穩定幀時間預算的 GPU 渲染管線技術、剔除策略、記憶體佈局與效能剖析實務。
+  ja: ドローコール負荷を削減し安定したフレーム予算を達成するためのGPUパイプライン技術、カリング戦略、メモリ配置、プロファイリング手法。
+terms:
+  - id: draw-call-batching
+    term: Draw Call Batching & GPU Instancing
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - texture-atlas
+      - frustum-and-occlusion-culling
+      - level-of-detail
+    translations:
+      en:
+        name: Draw Call Batching & GPU Instancing
+        summary: Merging static meshes that share a material or submitting thousands of repeated meshes (foliage, debris, bullets) in a single instanced draw call using a per-instance transform buffer to eliminate CPU driver overhead.
+        prompt_example: "Convert the 3,000 grass and tree props from individual mesh draw calls to GPU instancing (`drawElementsInstanced`): upload per-instance model matrices and tint colors in a single vertex buffer updated only when chunks load."
+      zh-Hant:
+        name: 繪製呼叫批次處理與 GPU 實例化
+        summary: 合併共用材質的靜態網格，或透過逐實例緩衝區以單次 GPU Instancing 繪製數千個重複物件（如草木、碎屑、子彈），大幅降低 CPU 驅動層開銷。
+        prompt_example: "請將 3,000 個草木場景物件從逐一繪製改為 GPU 實例化（`drawElementsInstanced`）：將各實例的變換矩陣與色偏打包進單一頂點緩衝區，並僅在區塊載入時上傳更新。"
+      ja:
+        name: ドローコールバッチングとGPUインスタンシング
+        summary: 同一マテリアルの静的メッシュを結合したり、草木や弾丸などの大量の同一メッシュをインスタンス用バッファ経由の単一ドローコールで描画し、CPUドライバ負荷を激減させる手法。
+        prompt_example: "3,000個の草木プロップの個別描画をGPUインスタンシング（`drawElementsInstanced`）へ移行してください。各インスタンスの変換行列と色味を単一の頂点バッファへまとめ、チャンク読み込み時のみ更新してください。"
+
+  - id: frustum-and-occlusion-culling
+    term: Frustum & Occlusion Culling
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - bounding-volume-hierarchy
+      - draw-call-batching
+      - z-prepass
+    translations:
+      en:
+        name: Frustum & Occlusion Culling
+        summary: Discarding objects whose bounding volumes lie outside the camera's six frustum planes or are completely hidden behind opaque walls (via Hi-Z buffers or portals) before submitting them for shading.
+        prompt_example: "Add CPU frustum culling against the camera's 6 extracted clip planes using each mesh's world-space AABB before building the render queue, and sort remaining opaque draw calls front-to-back."
+      zh-Hant:
+        name: 視錐剔除與遮擋剔除
+        summary: 在提交著色前，先剔除包圍體位於相機六個視錐平面之外的物件，並透過階層深度緩衝（Hi-Z）或傳送門剔除完全被不透明牆體遮擋的物件。
+        prompt_example: "請在建立渲染佇列前加入 CPU 視錐剔除（Frustum Culling）：以相機擷取出的 6 個裁剪平面測試每個網格的世界空間 AABB，並將保留的不透明繪製呼叫由近到遠排序。"
+      ja:
+        name: フラスタムカリングとオクルージョンカリング
+        summary: カメラの6つの視錐台平面の外にあるオブジェクトや、不透明な壁の背後に完全に隠れたオブジェクト（Hi-Zやポータル利用）をシェーディング前に描画対象から除外する最適化。
+        prompt_example: "レンダーキュー構築前に、カメラの6つのクリップ平面と各メッシュのワールドAABBを用いたCPUフラスタムカリングを追加し、残った不透明ドローコールを手前から奥へソートしてください。"
+
+  - id: level-of-detail
+    term: Level of Detail (LOD)
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - draw-call-batching
+      - frustum-and-occlusion-culling
+    translations:
+      en:
+        name: Level of Detail (LOD)
+        summary: Automatically swapping high-polygon meshes and expensive shaders for simplified lower-poly versions or billboard impostors based on screen-space coverage or camera distance, with hysteresis to prevent popping.
+        prompt_example: "Add a 3-tier LOD system (`LOD0` < 25m, `LOD1` < 75m, billboard impostor >= 75m) with a `3m` hysteresis band or dithered cross-fade so meshes never flicker when the camera hovers on a threshold."
+      zh-Hant:
+        name: 多層次細節（LOD）
+        summary: 依據物件在螢幕上的占比或與相機距離，自動將高面數模型與複雜著色器切換為簡化網格或看板替身（Impostor），並加入遲滯區間避免來回閃爍。
+        prompt_example: "請為場景模型加入 3 階 LOD 系統（`LOD0` < 25m、`LOD1` < 75m、>= 75m 切換為看板替身），並設定 `3m` 遲滯緩衝或抖動淡入淡出，避免相機停在門檻邊緣時畫面突變閃爍。"
+      ja:
+        name: レベルオブディテール（LOD）
+        summary: 画面占有率やカメラ距離に応じて高ポリゴンモデルを低ポリゴン版やビルボード・インポスターへ自動切替し、ヒステリシスやディザフェードで切り替わり時のポッピングを抑える手法。
+        prompt_example: "3段階のLODシステム（`LOD0` < 25m、`LOD1` < 75m、75m以上はビルボード・インポスター）を実装してください。境界付近でのチラつきを防ぐため `3m` のヒステリシス帯またはディザクロスフェードを入れてください。"
+
+  - id: texture-atlas
+    term: Texture Atlas & Sprite Packing
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - draw-call-batching
+      - mipmapping-and-anisotropic-filtering
+    translations:
+      en:
+        name: Texture Atlas & Sprite Packing
+        summary: Packing multiple sprites, tiles, or UI icons into a single texture sheet with extruded border padding so hundreds of elements render in one batched draw call without texture-bleeding seams.
+        prompt_example: "Pack all tilemap and HUD sprites into a single 2048x2048 texture atlas with 2px edge-extruded padding per sprite, and map UV coordinates from the generated JSON manifest to eliminate seam bleeding under bilinear filtering."
+      zh-Hant:
+        name: 貼圖圖集與精靈打包
+        summary: 將多張精靈圖、地塊或 UI 圖示合併進單張大貼圖並加上邊緣外擴填充，讓數百個元素能合併為單次繪製且在雙線性過濾下不產生接縫滲色。
+        prompt_example: "請將所有瓦片地圖與 HUD 精靈打包為單張 2048x2048 貼圖圖集（Texture Atlas），每個圖塊外擴 2px 邊緣填充，並依產生的 JSON 清單對應 UV 座標以消除雙線性過濾造成的接縫滲色。"
+      ja:
+        name: テクスチャアトラスとスプライトパッキング
+        summary: 複数のスプライトやUIアイコンをエッジパディング付きで1枚のテクスチャへ統合し、テクスチャ切替を減らしてバッチ描画を可能にしつつ境界のにじみを防ぐ技法。
+        prompt_example: "タイルマップとHUDの全スプライトを2pxのエッジ押し出しパディング付きで1枚の2048x2048テクスチャアトラスへ統合し、生成したJSONマニフェストからUV座標を参照してバイリニア補間時の継ぎ目にじみを防いでください。"
+
+  - id: signed-distance-field
+    term: Signed Distance Field (SDF)
+    tags:
+      - game-dev
+      - rendering
+      - shaders
+    related:
+      - texture-atlas
+      - screen-space-post-processing
+    translations:
+      en:
+        name: Signed Distance Field (SDF)
+        summary: Encoding the signed distance to the nearest shape boundary in a texture or analytical function so fonts, crisp UI vectors, outlines, drop shadows, and soft glow effects scale sharply at any zoom level.
+        prompt_example: "Replace bitmap HUD font rendering with an MSDF (Multi-channel Signed Distance Field) fragment shader that uses `fwidth` screen-space derivatives for anti-aliased edges and supports configurable outline thickness and drop shadow in one pass."
+      zh-Hant:
+        name: 有號距離場（SDF）
+        summary: 在貼圖或解析函式中儲存每個點到形狀邊界的有號距離，讓字體、向量 UI、描邊與外發光在任意縮放倍率下都保持銳利清晰。
+        prompt_example: "請將點陣 HUD 字體改為 MSDF（多通道有號距離場）片元著色器，利用 `fwidth` 螢幕空間導數計算抗鋸齒邊緣，並在單一 Pass 中同時支援可調式描邊寬度與陰影。"
+      ja:
+        name: 符号付き距離場（SDF）
+        summary: 形状境界までの符号付き距離をテクスチャや数式で保持し、任意の拡大率でも輪郭が滲まないフォント描画・UIベクター・アウトライン・発光エフェクトを実現する技術。
+        prompt_example: "ビットマップHUDフォントをMSDF（マルチチャネル符号付き距離場）フラグメントシェーダーへ置き換えてください。`fwidth` によるスクリーン空間微分でアンチエイリアスを行い、1パスでアウトライン幅とドロップシャドウを制御できるようにしてください。"
+
+  - id: deferred-vs-forward-rendering
+    term: Forward+ & Deferred Shading
+    tags:
+      - game-dev
+      - rendering
+      - shaders
+    related:
+      - z-prepass
+      - render-graph
+    translations:
+      en:
+        name: Forward+ & Deferred Shading
+        summary: Choosing between G-buffer Deferred Shading (decoupling geometry from lighting passes) or tiled/clustered Forward+ (culling lights into screen-space tiles before shading) to render dozens of dynamic lights without overdraw collapse or losing MSAA/transparency support.
+        prompt_example: "Upgrade the renderer from naive forward lighting to clustered Forward+: run a depth prepass, bin point and spot lights into 16x16 screen tiles via a compute shader, and loop only over each pixel's tile light list in the fragment shader."
+      zh-Hant:
+        name: Forward+ 與延遲著色
+        summary: 在延遲著色（以 G-Buffer 分離幾何與光照）與分塊／分簇 Forward+（先將光源剔除至螢幕格塊再著色）間做取捨，以支援數十盞動態光源同時兼顧透明材質與 MSAA。
+        prompt_example: "請將基礎前向光照升級為分塊 Forward+ 管線：先執行深度預渲染，再以 Compute Shader 將點光源與聚光燈分配到 16x16 螢幕區塊，片元著色器僅遍歷所屬區塊的光源清單。"
+      ja:
+        name: Forward+とディファードシェーディング
+        summary: Gバッファでジオメトリとライティングを分離するディファード方式か、画面タイル単位で光源をカリングするForward+方式を選択し、多数の動的ライトを破綻なく描画する設計。
+        prompt_example: "単純なフォワードライティングをタイル型Forward+へアップグレードしてください。デプスプリパス後にコンピュートシェーダーで点光源・スポットライトを16x16タイルへ振り分け、フラグメントシェーダーでは該当タイルのライト一覧のみを評価してください。"
+
+  - id: screen-space-post-processing
+    term: Post-Processing Stack & Render Targets
+    tags:
+      - game-dev
+      - rendering
+      - shaders
+    related:
+      - render-graph
+      - temporal-anti-aliasing
+    translations:
+      en:
+        name: Post-Processing Stack & Render Targets
+        summary: Rendering the 3D/2D scene into an HDR offscreen framebuffer and chaining fullscreen passes—such as dual-kawase bloom, ACES tone mapping, and vignette—using ping-pong render targets before final gamma output.
+        prompt_example: "Implement an HDR post-processing pipeline using `RGBA16F` ping-pong framebuffers: extract bright pixels above `1.0` luminance, run a 5-level dual-Kawase bloom downsample/upsample chain, and apply ACES filmic tone mapping in the final composite pass."
+      zh-Hant:
+        name: 後製管線與離屏渲染目標
+        summary: 先將場景渲染至 HDR 離屏幀緩衝區，再透過雙緩衝（Ping-Pong）渲染目標串聯輝光（Bloom）、ACES 色調映射與暗角等全螢幕著色器，最後輸出至螢幕。
+        prompt_example: "請使用 `RGBA16F` Ping-Pong 幀緩衝區實作 HDR 後製管線：擷取亮度高於 `1.0` 的像素執行 5 層 Dual-Kawase Bloom 降採樣／升採樣，並在最終合成 Pass 套用 ACES 電影級色調映射。"
+      ja:
+        name: ポストプロセススタックとレンダーターゲット
+        summary: シーンをHDRオフスクリーンフレームバッファへ描画し、ピンポン方式のレンダーターゲットでブルーム・ACESトーンマッピング・ビネットなどの全画面パスを連結する描画構成。
+        prompt_example: "`RGBA16F` のピンポンフレームバッファでHDRポストプロセスを実装してください。輝度 `1.0` 超のピクセルを抽出して5段階のDual-Kawaseブルームを掛け、最終合成パスでACESフィルミックトーンマッピングを適用してください。"
+
+  - id: mipmapping-and-anisotropic-filtering
+    term: Mipmapping & Anisotropic Filtering
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - texture-atlas
+      - temporal-anti-aliasing
+    translations:
+      en:
+        name: Mipmapping & Anisotropic Filtering
+        summary: Generating pre-filtered, progressively halved texture pyramids (mipmaps) paired with anisotropic sampling at grazing angles to eliminate distant texture shimmering while boosting GPU texture cache hit rates.
+        prompt_example: "Generate mipmaps for all world textures, set `LINEAR_MIPMAP_LINEAR` minification filtering with `8x` anisotropic filtering where supported, and disable mipmaps on pixel-art UI sprites to keep crisp nearest-neighbor edges."
+      zh-Hant:
+        name: 多級漸遠貼圖與非等向性過濾
+        summary: 預先生成逐級縮小過濾的貼圖金字塔（Mipmap）並搭配斜角非等向性過濾，同時消除遠景貼圖閃爍鋸齒並大幅提升 GPU 貼圖快取命中率。
+        prompt_example: "請為所有 3D 場景貼圖產生 Mipmap，啟用 `LINEAR_MIPMAP_LINEAR` 縮放過濾與最高 `8x` 非等向性過濾；同時關閉像素風 UI 精靈的 Mipmap 並保留最近鄰採樣以維持銳利邊緣。"
+      ja:
+        name: ミップマップと異方性フィルタリング
+        summary: 事前フィルタ済みの縮小テクスチャ階層（ミップマップ）と斜め視点向けの異方性フィルタリングを組み合わせ、遠景のちらつきを防ぎつつGPUテクスチャキャッシュ効率を高める手法。
+        prompt_example: "全ワールドテクスチャにミップマップを生成し、`LINEAR_MIPMAP_LINEAR` と最大 `8x` の異方性フィルタリングを有効化してください。ドット絵UIスプライトではミップマップを無効にしてニアレスト補間を維持してください。"
+
+  - id: shader-variant-stripping
+    term: Shader Variant Stripping & PSO Prewarming
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - frame-budget-profiling
+      - asset-streaming
+    translations:
+      en:
+        name: Shader Variant Stripping & PSO Prewarming
+        summary: Pruning unused preprocessor keyword permutations at build time and pre-compiling Pipeline State Objects (PSOs) during loading screens so players never experience sudden mid-gameplay shader compilation stutters.
+        prompt_example: "Add a shader prewarming step during the loading screen that compiles and binds all active material/render-pass Pipeline State Objects (PSOs) offscreen, and strip unused fog and shadow-cascade shader variants from the build manifest."
+      zh-Hant:
+        name: 著色器變體裁剪與 PSO 預熱
+        summary: 在建置期裁剪未使用的著色器巨集排列組合，並於載入畫面預先編譯管線狀態物件（PSO），徹底消除遊玩過程中首度遇見特效時的編譯卡頓。
+        prompt_example: "請在載入畫面加入著色器預熱步驟，離屏預編譯所有使用中的材質與渲染 Pass 管線狀態物件（PSO），並在建置清單中裁剪未使用的霧效與陰影級聯變體。"
+      ja:
+        name: シェーダーバリアント削減とPSOプリウォーム
+        summary: ビルド時に未使用のシェーダーキーワード組み合わせを削除し、ロード画面でパイプラインステートオブジェクト（PSO）を事前コンパイルしてプレイ中のシェーダーコンパイル引っかかりを防ぐ手法。
+        prompt_example: "ロード画面にシェーダープリウォーム工程を追加し、使用中の全マテリアル・レンダーパスのPSOをオフスクリーンで事前コンパイルしてください。また未使用のフォグやシャドウカスケードのバリアントをビルドから除外してください。"
+
+  - id: z-prepass
+    term: Depth Prepass (Early-Z)
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - frustum-and-occlusion-culling
+      - deferred-vs-forward-rendering
+    translations:
+      en:
+        name: Depth Prepass (Early-Z)
+        summary: Rendering opaque scene geometry to the depth buffer first with color writes disabled so the GPU's Early-Z hardware rejects occluded fragments before expensive PBR lighting shaders execute.
+        prompt_example: "Insert a depth-only Z-prepass (`colorMask = false`, `depthWrite = true`, `depthFunc = LESS`) for opaque meshes before the PBR lighting pass, then switch the main pass to `depthWrite = false` and `depthFunc = EQUAL`."
+      zh-Hant:
+        name: 深度預渲染（Z-Prepass / Early-Z）
+        summary: 先關閉色彩寫入僅將不透明幾何繪製到深度緩衝區，讓主著色階段能藉由硬體 Early-Z 提前捨棄被遮擋像素，避免昂貴的 PBR 光照計算白白浪費。
+        prompt_example: "請在 PBR 光照 Pass 之前加入純深度 Z-Prepass（`colorMask = false`、`depthWrite = true`、`depthFunc = LESS`），接著在主渲染 Pass 切換為 `depthWrite = false` 與 `depthFunc = EQUAL`。"
+      ja:
+        name: デプスプリパス（Early-Z）
+        summary: カラー書き込みを無効にして不透明ジオメトリを先に深度バッファへ描画し、メインパスではGPUのEarly-Zで遮蔽ピクセルを破棄して高負荷なPBRフラグメントシェーダー実行を省く手法。
+        prompt_example: "PBRライティングパスの前に不透明メッシュ専用のZプリパス（`colorMask = false`・`depthWrite = true`・`depthFunc = LESS`）を追加し、メインパスは `depthWrite = false`・`depthFunc = EQUAL` で描画してください。"
+
+  - id: gpu-particle-system
+    term: GPU Compute Particles
+    tags:
+      - game-dev
+      - rendering
+      - shaders
+      - performance
+    related:
+      - draw-call-batching
+      - object-pooling
+    translations:
+      en:
+        name: GPU Compute Particles
+        summary: Storing particle state in GPU storage buffers and advancing physics, curl-noise turbulence, and emission entirely inside compute shaders rendered via indirect instanced draw calls without CPU-to-GPU readbacks.
+        prompt_example: "Move the 100k-particle weather and explosion system to a GPU compute pipeline: maintain a dead-index append buffer and alive-index buffer in SSBOs, update positions in a compute shader, and render via `drawIndirect`."
+      zh-Hant:
+        name: GPU 計算粒子系統
+        summary: 將粒子狀態存放於 GPU 儲存緩衝區，完全在 Compute Shader 內更新物理、擾流與發射，並以間接繪製（Indirect Draw）輸出數十萬粒子而無須 CPU 回讀。
+        prompt_example: "請將 10 萬顆粒子的天氣與爆炸系統移至 GPU Compute 管線：在 SSBO 中維護閒置與存活索引緩衝區，於 Compute Shader 更新粒子狀態並以 `drawIndirect` 直接繪製。"
+      ja:
+        name: GPUコンピュートパーティクル
+        summary: パーティクル状態をGPUストレージバッファに保持し、放出・物理更新・乱流計算をコンピュートシェーダー内で完結させ、CPU読み戻しなしに間接描画で数十万粒子を描く手法。
+        prompt_example: "10万粒子の天候・爆発エフェクトをGPUコンピュートパイプラインへ移行してください。SSBO上に未使用・生存インデックスバッファを持ち、コンピュートシェーダーで更新して `drawIndirect` で描画してください。"
+
+  - id: render-graph
+    term: Render Graph (Frame Graph)
+    tags:
+      - game-dev
+      - rendering
+      - architecture
+    related:
+      - screen-space-post-processing
+      - deferred-vs-forward-rendering
+    translations:
+      en:
+        name: Render Graph (Frame Graph)
+        summary: Declaring every frame's render passes and their texture/buffer read-write dependencies as a Directed Acyclic Graph (DAG) so the engine automatically culls unused passes, inserts synchronization barriers, and aliases transient GPU memory.
+        prompt_example: "Structure the renderer around a declarative Render Graph where each pass (`ShadowPass`, `ZPrepass`, `LightingPass`, `BloomPass`) declares its input/output attachments, allowing the compiler to cull dead passes and reuse transient render targets."
+      zh-Hant:
+        name: 渲染圖（Render Graph / Frame Graph）
+        summary: 將每幀所有渲染 Pass 及其貼圖／緩衝區讀寫依賴宣告為有向無環圖（DAG），讓引擎自動剔除無效 Pass、插入同步屏障並複用暫態 GPU 記憶體。
+        prompt_example: "請以宣告式渲染圖（Render Graph）重組渲染器，讓 `ShadowPass`、`ZPrepass`、`LightingPass` 與 `BloomPass` 各自宣告輸入輸出資源，由圖編譯器自動剔除未使用 Pass 並複用暫態渲染目標。"
+      ja:
+        name: レンダーグラフ（フレームグラフ）
+        summary: 各レンダーパスとテクスチャ／バッファの読み書き依存を有向非巡回グラフ（DAG）として宣言し、不要パスの自動除外・同期バリア挿入・一時GPUメモリの再利用を自動化する設計。
+        prompt_example: "宣言的レンダーグラフを中心にレンダラーを構築してください。`ShadowPass`・`ZPrepass`・`LightingPass`・`BloomPass` が入出力リソースを宣言し、未使用パスの削除と一時レンダーターゲットのエイリアシングを自動化してください。"
+
+  - id: temporal-anti-aliasing
+    term: Temporal Anti-Aliasing (TAA)
+    tags:
+      - game-dev
+      - rendering
+      - shaders
+    related:
+      - screen-space-post-processing
+      - mipmapping-and-anisotropic-filtering
+    translations:
+      en:
+        name: Temporal Anti-Aliasing (TAA)
+        summary: Applying sub-pixel Halton jitter to the camera projection matrix each frame and blending reprojected history samples via screen-space motion vectors with neighborhood clamping to eliminate jagged edges and specular shimmer at low cost.
+        prompt_example: "Implement a Temporal Anti-Aliasing (TAA) resolve pass: jitter the projection matrix with an 8-sample Halton sequence, reproject the previous frame using per-pixel velocity buffers, and clamp history color to the current 3x3 YCoCg neighborhood to prevent ghosting."
+      zh-Hant:
+        name: 時間性抗鋸齒（TAA）
+        summary: 每幀對相機投影矩陣施加子像素 Halton 抖動，並透過螢幕速度緩衝重投影歷史畫面且以鄰域色彩裁切防鬼影，以極低效能成本消除鋸齒與高光閃爍。
+        prompt_example: "請實作時間性抗鋸齒（TAA）解析 Pass：以 8 點 Halton 序列抖動投影矩陣，利用逐像素速度緩衝重投影上一幀，並將歷史色彩裁切至當前 3x3 YCoCg 鄰域範圍以消除移動鬼影。"
+      ja:
+        name: テンポラルアンチエイリアシング（TAA）
+        summary: 毎フレーム投影行列をサブピクセル単位でジッターさせ、モーションベクトルで前フレームを再投影しつつ近傍クランプで残像を抑えて低負荷にジャギーとちらつきを消す手法。
+        prompt_example: "テンポラルアンチエイリアシング（TAA）リゾルブパスを実装してください。8サンプルのHalton列で投影行列をジッターし、速度バッファで前フレームを再投影したうえで3x3 YCoCg近傍クランプによりゴーストを防止してください。"
+
+  - id: double-and-triple-buffering
+    term: Swapchain Buffering & Frame Pacing
+    tags:
+      - game-dev
+      - rendering
+      - performance
+    related:
+      - frame-budget-profiling
+      - fixed-timestep-accumulator
+    translations:
+      en:
+        name: Swapchain Buffering & Frame Pacing
+        summary: Coordinating front and back framebuffers (FIFO VSync, Mailbox triple buffering, or frame-latency waitable handles) to eliminate screen tearing while capping queued frames so input-to-photon latency stays minimal.
+        prompt_example: "Configure the swapchain with mailbox triple buffering when available (falling back to FIFO VSync) and limit max frames-in-flight to `2` using fences so input latency never balloons on GPU-bound scenes."
+      zh-Hant:
+        name: 交換鏈緩衝與幀節奏控制
+        summary: 協調前後幀緩衝區（如 FIFO 垂直同步、Mailbox 三重緩衝與最大並行幀數上限），在消除畫面撕裂的同時防止 GPU 佇列積壓導致操作輸入延遲飆升。
+        prompt_example: "請優先將交換鏈設定為 Mailbox 三重緩衝（不支援時降級為 FIFO VSync），並以同步柵欄（Fence）將最大並行幀數（max frames-in-flight）限制為 `2`，避免 GPU 滿載時輸入延遲暴增。"
+      ja:
+        name: スワップチェーンバッファリングとフレームペーシング
+        summary: FIFO VSyncやメールボックス型トリプルバッファリング、同時進行フレーム数制限を適切に制御し、ティアリングを防ぎつつ入力から表示までの遅延を最小限に抑える手法。
+        prompt_example: "利用可能ならメールボックス型トリプルバッファリング（非対応時はFIFO VSync）でスワップチェーンを構成し、フェンスで max frames-in-flight を `2` に制限してGPU律速時の入力遅延増大を防いでください。"
+
+  - id: data-oriented-soa
+    term: Structure of Arrays (SoA)
+    tags:
+      - game-dev
+      - performance
+      - memory
+    related:
+      - entity-component-system
+      - object-pooling
+      - frame-budget-profiling
+    translations:
+      en:
+        name: Structure of Arrays (SoA)
+        summary: Storing hot entity fields in separate contiguous typed arrays (`posX[]`, `posY[]`, `velX[]`, `velY[]`) instead of an Array of Structures (AoS), maximizing CPU L1 cache line utilization and enabling SIMD vectorization.
+        prompt_example: "Refactor the particle and projectile storage from an array of entity objects (AoS) into a Structure of Arrays (SoA) using pre-allocated `Float32Array` buffers for `x`, `y`, `vx`, `vy`, and `ttl` so the update loop streams linearly through cache."
+      zh-Hant:
+        name: 陣列結構佈局（SoA）
+        summary: 將高頻存取的實體欄位拆分存放於各自連續的型別陣列（如 `posX[]`、`posY[]`、`velX[]`），取代傳統物件陣列（AoS），大幅提升 CPU L1 快取命中率並利於 SIMD 向量化。
+        prompt_example: "請將粒子與投射物資料從物件陣列（AoS）重構為陣列結構（SoA），使用預先配置的 `Float32Array` 分別儲存 `x`、`y`、`vx`、`vy` 與 `ttl`，讓更新迴圈能連續線性掃描快取。"
+      ja:
+        name: 配列の構造体（SoA）
+        summary: ホットなエンティティ属性をオブジェクト配列（AoS）ではなく個別の連続配列（`posX[]`・`velX[]` 等）として配置し、CPU L1キャッシュ効率とSIMDベクトル化を最大化するデータ指向レイアウト。
+        prompt_example: "パーティクルと弾丸の保持構造をオブジェクト配列（AoS）から配列の構造体（SoA）へリファクタリングしてください。事前確保した `Float32Array` で `x`・`y`・`vx`・`vy`・`ttl` を保持し、更新ループがキャッシュを線形走査するようにしてください。"
+
+  - id: frame-budget-profiling
+    term: Frame Budget & Flamegraph Profiling
+    tags:
+      - game-dev
+      - performance
+      - tooling
+    related:
+      - data-oriented-soa
+      - double-and-triple-buffering
+      - shader-variant-stripping
+      - interaction-to-next-paint
+      - gpu-composited-animations
+    translations:
+      en:
+        name: Frame Budget & Flamegraph Profiling
+        summary: Allocating strict millisecond budgets per subsystem (physics, AI, culling, rendering) within 16.6ms (60 FPS) or 8.3ms (120 FPS) and tracking 99th-percentile frame times with scoped profiler markers to eliminate micro-stutters.
+        prompt_example: "Add lightweight scoped CPU/GPU profiler markers (`Physics`, `AI`, `Culling`, `Render`, `GC`) and a debug overlay displaying rolling average, P99 frame time, and draw-call count against a 16.6ms budget line."
+      zh-Hant:
+        name: 幀時間預算與火焰圖剖析
+        summary: 在 16.6ms（60 FPS）或 8.3ms（120 FPS）總預算內為物理、AI、剔除與渲染劃分嚴格毫秒額度，並透過區段剖析標記監控 P99 幀時間以消滅微卡頓。
+        prompt_example: "請加入輕量級 CPU／GPU 區段效能標記（`Physics`、`AI`、`Culling`、`Render`、`GC`），並在除錯疊加層中顯示相對於 16.6ms 預算線的平均幀時、P99 幀時與繪製呼叫次數。"
+      ja:
+        name: フレーム予算とフレームグラフプロファイリング
+        summary: 16.6ms（60 FPS）や8.3ms（120 FPS）の枠内で物理・AI・カリング・描画に厳密なミリ秒予算を割り当て、スコープ付きマーカーでP99フレーム時間を監視してマイクロスタッターを根絶する実務。
+        prompt_example: "`Physics`・`AI`・`Culling`・`Render`・`GC` の軽量なスコープ付きCPU/GPUプロファイラマーカーを追加し、16.6ms予算線に対する移動平均・P99フレーム時間・ドローコール数をデバッグオーバーレイに表示してください。"
+
+  - id: asset-streaming
+    term: Asynchronous Asset Streaming
+    tags:
+      - game-dev
+      - performance
+      - memory
+    related:
+      - level-of-detail
+      - shader-variant-stripping
+      - code-splitting
+      - speculative-prefetching
+    translations:
+      en:
+        name: Asynchronous Asset Streaming
+        summary: Loading and unloading world chunks, high-res textures, and audio banks asynchronously on background worker threads with reference counting and memory budgets so large worlds traverse seamlessly without loading hitches.
+        prompt_example: "Implement a distance-based chunk asset streamer that prefetches adjacent world cells asynchronously in a worker thread, uploads decoded textures incrementally across frames (max 2ms/frame), and evicts unreferenced chunks via LRU."
+      zh-Hant:
+        name: 非同步資源串流
+        summary: 依玩家位置在背景執行緒非同步載入與卸載世界區塊、高解析貼圖與音效庫，並搭配參考計數與記憶體上限，讓大世界無縫探索且不觸發載入卡頓。
+        prompt_example: "請實作基於距離的區塊資源串流器（Asset Streamer）：在背景執行緒非同步預取鄰近世界區塊、每幀限額（最多 2ms/幀）分批上傳已解碼貼圖，並以 LRU 策略卸載無參考區塊。"
+      ja:
+        name: 非同期アセットストリーミング
+        summary: ワールドチャンク・高解像度テクスチャ・音声バンクをバックグラウンドスレッドで非同期に読み込み／解放し、参照カウントとメモリ上限で管理してシームレスな探索を実現する仕組み。
+        prompt_example: "距離ベースのチャンクアセットストリーマーを実装してください。隣接セルをワーカースレッドで非同期先読みし、デコード済みテクスチャを1フレーム最大2msで分割アップロードしつつ、未参照チャンクをLRUで解放してください。"
+
+  - id: dirty-flag-pattern
+    term: Dirty Flag Pattern
+    tags:
+      - game-dev
+      - architecture
+      - performance
+    related:
+      - data-oriented-soa
+      - render-graph
+      - memoization
+      - derived-state
+    translations:
+      en:
+        name: Dirty Flag Pattern
+        summary: Marking a derived value (such as a scene-graph world transform matrix or UI layout rect) as dirty when an input mutates and deferring recomputation until the value is actually read, avoiding redundant work every frame.
+        prompt_example: "Add a `dirty` boolean flag to scene-graph `Transform` nodes: mark a node and its descendants dirty only when local position, rotation, or scale changes, and lazily recompute world matrices once per render pass."
+      zh-Hant:
+        name: 髒旗標模式（Dirty Flag）
+        summary: 當父節點或屬性變動時僅標記衍生資料（如場景圖世界變換矩陣或 UI 排版）為已過期，並延遲到實際讀取時才重新計算，避免靜止物件每幀白白重算。
+        prompt_example: "請為場景圖的 `Transform` 節點加入 `dirty` 髒旗標：僅在局部位置、旋轉或縮放變動時標記自身與子孫節點為髒，並於渲染前延遲重算世界變換矩陣。"
+      ja:
+        name: ダーティフラグパターン
+        summary: 入力が変化した際だけ派生値（シーングラフのワールド変換行列やUIレイアウト等）にダーティフラグを立て、実際に参照されるまで再計算を遅延して毎フレームの無駄な計算を省くパターン。
+        prompt_example: "シーングラフの `Transform` ノードに `dirty` フラグを追加してください。ローカルの位置・回転・スケールが変化したときだけ自身と子孫をダーティにし、描画パス時に遅延でワールド行列を再計算してください。"

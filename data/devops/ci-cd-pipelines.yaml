@@ -1,0 +1,442 @@
+domain: devops
+topic: ci-cd-pipelines
+title:
+  en: CI/CD Pipelines & Build Engineering
+  zh-Hant: CI/CD 管線與建置工程
+  ja: CI/CDパイプラインとビルドエンジニアリング
+description:
+  en: High-velocity, reproducible, and supply-chain-hardened continuous integration and delivery pipeline patterns for modern repositories.
+  zh-Hant: 打造高速、可重現且具軟體供應鏈防護的現代化持續整合與持續交付管線模式。
+  ja: 高速・再現性・サプライチェーン保護を両立するモダンな継続的インテグレーションおよび継続的デリバリーパイプラインの設計パターン。
+terms:
+  - id: build-matrix
+    term: Build Matrix
+    tags:
+      - devops
+      - ci-cd
+      - testing
+      - automation
+    related:
+      - pipeline-artifact-caching
+      - path-filtered-triggers
+      - parallel-test-sharding
+    translations:
+      en:
+        name: Build Matrix
+        summary: "Fan out a single CI job definition across combinations of runtime versions, operating systems, or architectures in parallel while configuring `fail-fast: false` to collect complete compatibility diagnostics."
+        prompt_example: "Add a GitHub Actions build matrix testing Node 20 and 22 across `ubuntu-latest` and `macos-latest` with `fail-fast: false` and an explicit `exclude` entry for unsupported combinations."
+      zh-Hant:
+        name: 建置矩陣
+        summary: "將單一 CI 工作定義自動展開為多組執行環境版本、作業系統或架構的平行組合，通常搭配 `fail-fast: false` 以一次收集完整的跨環境相容性報告。"
+        prompt_example: "請在 GitHub Actions 加入建置矩陣（Build Matrix），平行測試 Node 20 與 22 在 `ubuntu-latest` 和 `macos-latest` 上的表現，設定 `fail-fast: false` 並用 `exclude` 排除不支援的組合。"
+      ja:
+        name: ビルドマトリックス
+        summary: "単一のCIジョブ定義をランタイムバージョン・OS・CPUアーキテクチャの複数組み合わせへ並列展開し、`fail-fast: false` で互換性診断を網羅的に収集する手法。"
+        prompt_example: "Node 20・22と `ubuntu-latest`・`macos-latest` を並列検証するGitHub Actionsのビルドマトリックス（Build Matrix）を作成し、`fail-fast: false` と不要な組み合わせの `exclude` を設定してください。"
+
+  - id: pipeline-artifact-caching
+    term: Pipeline Artifact & Dependency Caching
+    tags:
+      - devops
+      - ci-cd
+      - performance
+      - caching
+    related:
+      - docker-layer-caching
+      - remote-build-cache
+      - dependency-pinning-lockfile
+    translations:
+      en:
+        name: Pipeline Artifact & Dependency Caching
+        summary: Cache package manager stores and compiler outputs keyed on lockfile hashes (`hashFiles('**/pnpm-lock.yaml')`) with fallback `restore-keys` to slash CI run times without leaking stale artifacts.
+        prompt_example: "Configure pipeline artifact and dependency caching in GitHub Actions using `actions/cache@v4` keyed by `${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}` and cache `.next/cache` between builds."
+      zh-Hant:
+        name: 管線產物與相依快取
+        summary: 以鎖定檔雜湊值（如 `hashFiles('**/pnpm-lock.yaml')`）作為快取鍵值並搭配 `restore-keys` 備援前綴，在避免快取污染的前提下大幅縮短 CI 相依安裝與編譯時間。
+        prompt_example: "請在 GitHub Actions 設定管線產物與相依快取（Pipeline Artifact & Dependency Caching）：以 `${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}` 作為 `actions/cache@v4` 鍵值，並同時快取 `.next/cache`。"
+      ja:
+        name: パイプラインキャッシュ戦略
+        summary: ロックファイルのハッシュ値をキャッシュキーとし、`restore-keys` のフォールバックを併用してパッケージストアやビルド中間生成物を再利用することでCI実行時間を大幅に短縮する手法。
+        prompt_example: "GitHub Actionsで `actions/cache@v4` を使ったパイプラインキャッシュ（Pipeline Artifact & Dependency Caching）を構成し、`${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}` をキーにpnpmストアと `.next/cache` をキャッシュしてください。"
+
+  - id: hermetic-build
+    term: Hermetic Build
+    tags:
+      - devops
+      - ci-cd
+      - build-engineering
+      - reproducibility
+    related:
+      - reproducible-build
+      - dependency-pinning-lockfile
+      - remote-build-cache
+      - hermetic-test
+    translations:
+      en:
+        name: Hermetic Build
+        summary: A sandboxed build process that declares every compiler, toolchain, and dependency explicitly and blocks undeclared host files or network access, eliminating "works on my machine" failures.
+        prompt_example: "Make our Bazel/Nix build hermetic by pinning the C++ toolchain and Go SDK versions in `MODULE.bazel`, disabling network access inside build actions, and removing implicit host `$PATH` lookups."
+      zh-Hant:
+        name: 密封式建置
+        summary: 在沙盒環境中明確宣告所有編譯器、工具鏈與相依套件，完全阻斷未宣告的主機檔案與外部網路存取，徹底根除「在我電腦上可以跑」的建置差異。
+        prompt_example: "請將專案改為密封式建置（Hermetic Build）：在 `MODULE.bazel` 鎖定 C++ 工具鏈與 Go SDK 版本、在建置動作中停用網路存取，並移除所有對主機 `$PATH` 的隱性依賴。"
+      ja:
+        name: ハーメティックビルド
+        summary: すべてのコンパイラ・ツールチェーン・依存関係を明示的に宣言し、未宣言のホストファイルや外部ネットワークへのアクセスを遮断することで環境依存の不具合を排除するサンドボックス型ビルド。
+        prompt_example: "`MODULE.bazel` でC++ツールチェーンとGo SDKのバージョンを固定し、ビルドアクション内のネットワークアクセスとホスト `$PATH` への暗黙参照を排除してハーメティックビルド（Hermetic Build）を実現してください。"
+
+  - id: reproducible-build
+    term: Reproducible Build
+    tags:
+      - devops
+      - ci-cd
+      - supply-chain
+      - reproducibility
+    related:
+      - hermetic-build
+      - image-digest-pinning
+      - build-once-deploy-many
+    translations:
+      en:
+        name: Reproducible Build
+        summary: A build pipeline engineered to produce bit-for-bit identical output artifacts from the same source commit by stripping embedded timestamps (`SOURCE_DATE_EPOCH`), sorting file inputs, and normalizing build paths.
+        prompt_example: "Configure our Go and Docker build pipeline for reproducible builds: pass `-trimpath` and `-buildvcs=false`, set `SOURCE_DATE_EPOCH` from the Git commit timestamp, and enable `rewrite-timestamp=true` in BuildKit."
+      zh-Hant:
+        name: 可重現建置
+        summary: 透過固定時間戳（`SOURCE_DATE_EPOCH`）、排序檔案輸入與正規化建置路徑，確保相同原始碼提交無論何時何地建置都能產出位元層級完全一致的產物，強化供應鏈驗證能力。
+        prompt_example: "請調整 Go 與 Docker 管線以達成可重現建置（Reproducible Build）：編譯時加上 `-trimpath` 與 `-buildvcs=false`，以 Git 提交時間設定 `SOURCE_DATE_EPOCH`，並在 BuildKit 啟用 `rewrite-timestamp=true`。"
+      ja:
+        name: 再現可能ビルド
+        summary: タイムスタンプの固定（`SOURCE_DATE_EPOCH`）・入力ファイル順のソート・ビルドパスの正規化により、同一コミットからビット単位で完全に同一の成果物を生成できるようにするビルド設計。
+        prompt_example: "GoとDockerのパイプラインを再現可能ビルド（Reproducible Build）対応にしてください。`-trimpath` と `-buildvcs=false` を指定し、Gitコミット時刻を `SOURCE_DATE_EPOCH` に設定してBuildKitで `rewrite-timestamp=true` を有効にしてください。"
+
+  - id: trunk-based-development
+    term: Trunk-Based Development
+    tags:
+      - devops
+      - ci-cd
+      - git-workflow
+      - release
+    related:
+      - merge-queue
+      - feature-flags
+      - flaky-test-quarantine
+    translations:
+      en:
+        name: Trunk-Based Development
+        summary: Merge small, short-lived feature branches into `main` daily—guarding incomplete work behind feature flags—so integration conflicts stay tiny and `main` remains continuously releasable.
+        prompt_example: "Set up GitHub branch protection and CI rules for trunk-based development: require linear history, short-lived PR checks, automated feature-flag linting, and continuous deployment from `main` to staging."
+      zh-Hant:
+        name: 主幹開發模式
+        summary: 鼓勵每日將精簡、短生命週期的功能分支合併回 `main`，未完成功能以功能開關保護，大幅降低合併衝突並讓主幹隨時處於可發佈狀態。
+        prompt_example: "請為儲存庫設定符合主幹開發模式（Trunk-Based Development）的分支保護與 CI 規則：要求線性提交歷史、快速 PR 驗證檢查，並在每次合併至 `main` 後自動持續部署至 staging。"
+      ja:
+        name: トランクベース開発
+        summary: 小さく短命なブランチを毎日 `main` へマージし、未完成機能はフィーチャーフラグで保護することで、マージ競合を最小化し `main` を常にリリース可能に保つ開発モデル。
+        prompt_example: "トランクベース開発（Trunk-Based Development）に合わせてGitHubブランチ保護とCIを構成してください。線形履歴の強制、高速なPRチェック、および `main` マージごとのstaging自動デプロイを設定してください。"
+
+  - id: merge-queue
+    term: Merge Queue
+    tags:
+      - devops
+      - ci-cd
+      - git-workflow
+      - reliability
+    related:
+      - trunk-based-development
+      - pipeline-concurrency-control
+      - flaky-test-quarantine
+    translations:
+      en:
+        name: Merge Queue
+        summary: An automated CI gate that speculatively rebases and tests approved pull requests against the latest `main` plus queued predecessors before merging, preventing logical conflicts from breaking the main branch.
+        prompt_example: "Update our GitHub Actions CI workflow to trigger on `merge_group` in addition to `pull_request` so GitHub Merge Queue validates combined PR batches against `main` before merging."
+      zh-Hant:
+        name: 合併佇列
+        summary: 在已核准的 PR 正式合入前，自動將其與最新 `main` 及前方排隊 PR 合併並執行完整 CI 測試的閘道機制，防止個別通過檢查但互相衝突的變更弄壞主幹分支。
+        prompt_example: "請更新 GitHub Actions 工作流程，除了 `pull_request` 外也監聽 `merge_group` 事件，讓 GitHub 合併佇列（Merge Queue）在正式合入前批次驗證多個 PR 與最新 `main` 的整合結果。"
+      ja:
+        name: マージキュー
+        summary: 承認済みPRを最新の `main` および先行待機PRと結合した状態で投機的にCIテストしてからマージすることで、論理的な競合による `main` ブランチの破損を防ぐゲート機構。
+        prompt_example: "GitHub ActionsのCIワークフローに `pull_request` に加えて `merge_group` トリガーを追加し、GitHubマージキュー（Merge Queue）が複数PRの結合バッチを事前検証してからマージするようにしてください。"
+
+  - id: path-filtered-triggers
+    term: Path-Filtered Triggers
+    tags:
+      - devops
+      - ci-cd
+      - monorepo
+      - optimization
+    related:
+      - monorepo-affected-graph
+      - build-matrix
+      - test-impact-analysis
+    translations:
+      en:
+        name: Path-Filtered Triggers
+        summary: Scope CI workflows to execute only when relevant directories change (while always reporting a lightweight pass status for required checks) to avoid burning runner minutes on doc or unrelated service edits.
+        prompt_example: "Add path-filtered triggers to our monorepo workflows using `dorny/paths-filter` so `services/billing` tests only run when `services/billing/**` or `packages/shared/**` change, while keeping required status checks green."
+      zh-Hant:
+        name: 路徑過濾觸發器
+        summary: 依據異動的檔案路徑決定是否執行特定服務的 CI 工作（同時維持必要狀態檢查回報成功），避免修改文件或其他微服務時浪費大量建置資源與等待時間。
+        prompt_example: "請在 Monorepo 工作流程加入路徑過濾觸發器（Path-Filtered Triggers），使用 `dorny/paths-filter` 僅在 `services/billing/**` 或 `packages/shared/**` 異動時執行帳務測試，且確保分支保護所需的狀態檢查仍會通過。"
+      ja:
+        name: パスフィルタートリガー
+        summary: 変更されたディレクトリに応じて必要なCIワークフローだけを起動し（必須ステータスチェックは軽量パスを維持）、ドキュメント修正や無関係なサービス変更でのCI浪費を防ぐ手法。
+        prompt_example: "モノレポのワークフローに `dorny/paths-filter` を用いたパスフィルタートリガー（Path-Filtered Triggers）を導入し、`services/billing/**` または `packages/shared/**` の変更時のみ課金テストを実行しつつ必須チェックが通るようにしてください。"
+
+  - id: oidc-workload-identity
+    term: OIDC Workload Identity Federation
+    tags:
+      - devops
+      - ci-cd
+      - security
+      - cloud
+    related:
+      - ephemeral-ci-runner
+      - artifact-signing
+      - supply-chain-action-pinning
+      - short-lived-credentials
+    translations:
+      en:
+        name: OIDC Workload Identity Federation
+        summary: Authenticate CI/CD pipelines to AWS, GCP, or Azure using short-lived, cryptographically signed OIDC JWTs scoped to a specific repo and branch/environment, eliminating static long-lived cloud access keys in secrets.
+        prompt_example: "Replace static `AWS_ACCESS_KEY_ID` secrets in our deploy workflow with OIDC workload identity federation: grant `id-token: write`, assume an IAM role via `aws-actions/configure-aws-credentials@v4`, and restrict the trust policy to `repo:org/app:environment:production`."
+      zh-Hant:
+        name: OIDC 工作負載身分聯合
+        summary: 讓 CI/CD 管線透過限定特定儲存庫與分支/環境的短期 OIDC JWT 權杖向 AWS、GCP 或 Azure 驗證身分，徹底淘汰存放在 Secrets 中的靜態長期雲端金鑰。
+        prompt_example: "請以 OIDC 工作負載身分聯合（OIDC Workload Identity Federation）取代靜態 `AWS_ACCESS_KEY_ID`：在工作流程宣告 `id-token: write`，透過 `aws-actions/configure-aws-credentials@v4` 扮演 IAM Role，並將信任原則限縮至 `repo:org/app:environment:production`。"
+      ja:
+        name: OIDCワークロードID連携
+        summary: リポジトリ・ブランチ・環境にスコープされた短命なOIDC JWTでCI/CDからAWS/GCP/Azureへ認証し、シークレット内の静的な長期クラウドアクセスキーを撤廃するセキュリティパターン。
+        prompt_example: "デプロイワークフローの静的 `AWS_ACCESS_KEY_ID` をOIDCワークロードID連携（OIDC Workload Identity Federation）に置き換えてください。`id-token: write` を付与し、`aws-actions/configure-aws-credentials@v4` で `repo:org/app:environment:production` に限定したIAMロールを引き受ける構成にしてください。"
+
+  - id: artifact-signing
+    term: Artifact Signing
+    tags:
+      - devops
+      - ci-cd
+      - supply-chain
+      - security
+    related:
+      - oidc-workload-identity
+      - build-once-deploy-many
+      - image-digest-pinning
+      - binary-authorization-admission
+      - digital-signature-ed25519
+    translations:
+      en:
+        name: Artifact Signing
+        summary: Cryptographically sign container images and release binaries during CI (e.g., keyless Sigstore Cosign via OIDC) and verify signatures at Kubernetes admission time to block tampered or unauthorized artifacts.
+        prompt_example: "Add keyless artifact signing to our release workflow using `sigstore/cosign-installer` and `cosign sign --yes` against the pushed image digest, plus a Kyverno `ClusterPolicy` that verifies the signature before pods start."
+      zh-Hant:
+        name: 產物數位簽章
+        summary: 在 CI 建置階段以加密方式簽署容器映像檔與發佈執行檔（如透過 OIDC 進行無金鑰 Sigstore Cosign 簽署），並在 Kubernetes 准入控制時驗證簽章，阻擋遭竄改或未經授權的產物上線。
+        prompt_example: "請在發佈流程加入無金鑰產物數位簽章（Artifact Signing）：使用 `sigstore/cosign-installer` 對推送的映像檔摘要執行 `cosign sign --yes`，並撰寫 Kyverno `ClusterPolicy` 在 Pod 啟動前驗證簽章。"
+      ja:
+        name: アーティファクト署名
+        summary: CIビルド時にコンテナイメージやバイナリへ暗号署名（OIDCによるキーレスSigstore Cosignなど）を付与し、Kubernetesのアドミッション制御で検証することで改ざん・未承認の成果物実行を阻止する仕組み。
+        prompt_example: "リリースワークフローに `sigstore/cosign-installer` を使ったキーレスのアーティファクト署名（Artifact Signing）を追加し、イメージダイジェストへ署名したうえでPod起動前に検証するKyverno `ClusterPolicy` を作成してください。"
+
+  - id: build-once-deploy-many
+    term: Build-Once, Promote-Everywhere
+    tags:
+      - devops
+      - ci-cd
+      - deployment
+      - reproducibility
+    related:
+      - artifact-signing
+      - reproducible-build
+      - image-digest-pinning
+      - deployment-environment-gate
+    translations:
+      en:
+        name: Build-Once, Promote-Everywhere
+        summary: "Compile and package an immutable artifact (container digest or binary) once on CI, then promote that exact byte-identical artifact across dev, staging, and production by injecting environment configuration only at runtime."
+        prompt_example: "Refactor our CD pipeline to follow build-once, promote-everywhere: build and push one immutable container image digest on merge to `main`, and promote that exact `@sha256` digest from staging to production using runtime env vars instead of rebuilding per environment."
+      zh-Hant:
+        name: 單次建置、跨環境晉升
+        summary: "在 CI 僅建置並打包一次不可變產物（映像檔摘要或執行檔），後續透過執行期注入環境設定，將位元完全一致的同一份產物依序晉升至 dev、staging 與 production，杜絕跨環境重新建置造成的差異。"
+        prompt_example: "請重構 CD 管線落實單次建置、跨環境晉升（Build-Once, Promote-Everywhere）：合併至 `main` 時僅建置並推送一次不可變映像檔摘要，後續以執行期環境變數將同一個 `@sha256` 摘要從 staging 晉升至 production，不再針對各環境重新編譯。"
+      ja:
+        name: ビルドワン・デプロイエブリウェア（成果物昇格）
+        summary: "CIで不変な成果物（コンテナダイジェストやバイナリ）を一度だけビルドし、環境固有の設定は実行時にのみ注入することで、ビット単位で同一の成果物をdev→staging→productionへ昇格させるCD原則。"
+        prompt_example: "CDパイプラインをビルドワン・デプロイエブリウェア（Build-Once, Promote-Everywhere）へリファクタリングしてください。`main` マージ時に一度だけ不変イメージダイジェストをビルドし、環境ごとの再ビルドを廃して同一 `@sha256` をstagingからproductionへ昇格させてください。"
+
+  - id: semantic-release
+    term: Semantic Release Automation
+    tags:
+      - devops
+      - ci-cd
+      - release
+      - versioning
+    related:
+      - trunk-based-development
+      - deployment-environment-gate
+    translations:
+      en:
+        name: Semantic Release Automation
+        summary: Automatically calculate the next SemVer bump, generate changelogs, create Git tags/releases, and publish packages based on Conventional Commit messages without manual version editing.
+        prompt_example: "Configure `release-please` (or `semantic-release`) in GitHub Actions to parse Conventional Commits on `main`, maintain an automated release PR with `CHANGELOG.md`, and publish tagged packages upon merge."
+      zh-Hant:
+        name: 語意化自動發佈
+        summary: 依據約定式提交（Conventional Commits）訊息自動計算下一個 SemVer 版本號、產生變更日誌、建立 Git 標籤與發佈套件，完全消除人工改版號的失誤。
+        prompt_example: "請在 GitHub Actions 設定語意化自動發佈（Semantic Release Automation，如 `release-please`）：解析 `main` 上的約定式提交訊息、自動維護含 `CHANGELOG.md` 的發佈 PR，並在合併時自動打標籤與發佈套件。"
+      ja:
+        name: セマンティックリリース自動化
+        summary: Conventional Commitsの履歴から次のSemVerバージョンを自動算出し、CHANGELOG生成・Gitタグ作成・パッケージ公開までを人手なしで完結させるリリース自動化手法。
+        prompt_example: "GitHub Actionsに `release-please` を用いたセマンティックリリース自動化（Semantic Release Automation）を導入し、`main` のConventional Commitsから `CHANGELOG.md` 付きリリースPRを自動生成してマージ時にパッケージ公開まで行ってください。"
+
+  - id: ephemeral-ci-runner
+    term: Ephemeral CI Runner
+    tags:
+      - devops
+      - ci-cd
+      - security
+      - infrastructure
+    related:
+      - oidc-workload-identity
+      - immutable-infrastructure
+      - short-lived-credentials
+      - egress-filtering
+      - hermetic-test
+    translations:
+      en:
+        name: Ephemeral CI Runner
+        summary: Provision a clean, single-use runner instance (VM or Kubernetes pod) for each CI job and destroy it immediately upon completion, preventing cross-job credential leakage, disk pollution, and persistent runner compromise.
+        prompt_example: "Deploy GitHub Actions Runner Controller (ARC) on Kubernetes using `AutoscalingRunnerSet` so every CI job runs on an isolated ephemeral CI runner pod that is destroyed immediately after job exit."
+      zh-Hant:
+        name: 一次性 CI 執行器
+        summary: 為每個 CI 工作動態建立乾淨且僅使用一次的執行器（VM 或 Kubernetes Pod），任務結束後立即銷毀，徹底防範跨工作憑證殘留、磁碟空間污染與持久化惡意植入。
+        prompt_example: "請在 Kubernetes 上以 `AutoscalingRunnerSet` 部署 GitHub Actions Runner Controller（ARC），讓每個 CI 任務都在隔離的一次性 CI 執行器（Ephemeral CI Runner）Pod 中執行，結束後立即銷毀。"
+      ja:
+        name: エフェメラルCIランナー
+        summary: CIジョブごとにクリーンな使い捨てランナー（VMまたはKubernetes Pod）を起動し、完了と同時に破棄することで、ジョブ間の認証情報漏洩やディスク汚染、永続的な侵害を防ぐ構成。
+        prompt_example: "Kubernetes上でGitHub Actions Runner Controller（ARC）の `AutoscalingRunnerSet` を構成し、すべてのCIジョブが終了と同時に破棄される独立したエフェメラルCIランナー（Ephemeral CI Runner）で実行されるようにしてください。"
+
+  - id: pipeline-concurrency-control
+    term: Pipeline Concurrency Control
+    tags:
+      - devops
+      - ci-cd
+      - deployment
+      - reliability
+    related:
+      - merge-queue
+      - remote-state-locking
+    translations:
+      en:
+        name: Pipeline Concurrency Control
+        summary: "Guard CI/CD workflows with concurrency groups—canceling superseded in-progress PR runs (`cancel-in-progress: true`) while serializing production deployments (`cancel-in-progress: false`) to prevent race conditions."
+        prompt_example: "Add pipeline concurrency control to our GitHub Actions workflows: cancel stale PR runs per branch (`cancel-in-progress: true`), but queue production deploy jobs sequentially (`group: deploy-prod`, `cancel-in-progress: false`)."
+      zh-Hant:
+        name: 管線併發控制
+        summary: "透過併發群組精準管理管線執行：對同分支的 PR 測試啟用自動取消舊任務（`cancel-in-progress: true`）以節省算力，對正式環境部署則改為循序排隊（`cancel-in-progress: false`）避免競態條件。"
+        prompt_example: "請為 GitHub Actions 工作流程加上管線併發控制（Pipeline Concurrency Control）：PR 測試依分支自動取消過時執行（`cancel-in-progress: true`），但正式環境部署固定為 `group: deploy-prod` 且 `cancel-in-progress: false` 循序執行。"
+      ja:
+        name: パイプライン同時実行制御
+        summary: "ワークフローに同時実行グループを設定し、PR検証では古い実行を自動キャンセル（`cancel-in-progress: true`）してコストを抑えつつ、本番デプロイは直列化（`cancel-in-progress: false`）して競合を防ぐ仕組み。"
+        prompt_example: "GitHub Actionsにパイプライン同時実行制御（Pipeline Concurrency Control）を設定してください。PRテストはブランチ単位で古い実行をキャンセルし、本番デプロイは `group: deploy-prod`・`cancel-in-progress: false` で直列実行させてください。"
+
+  - id: deployment-environment-gate
+    term: Deployment Environment Approval Gate
+    tags:
+      - devops
+      - ci-cd
+      - governance
+      - deployment
+    related:
+      - oidc-workload-identity
+      - automated-rollback
+      - eval-gated-ci
+    translations:
+      en:
+        name: Deployment Environment Approval Gate
+        summary: Pause a CD pipeline before promoting artifacts to sensitive environments (like production) until required human reviewers, wait timers, or automated policy checks approve the promotion.
+        prompt_example: "Split our CD workflow into `deploy-staging` and `deploy-production` jobs using GitHub Environments (`environment: production`), requiring manual reviewer approval, scoped production secrets, and branch restriction to `main`."
+      zh-Hant:
+        name: 部署環境核准閘道
+        summary: 在 CD 管線將產物推進至正式環境等敏感目標前暫停流程，必須通過指定審查人員核准、冷卻等待計時或自動化合規檢查後方可放行，並同步綁定環境專屬密鑰。
+        prompt_example: "請將 CD 工作流程拆分為 `deploy-staging` 與 `deploy-production`，為正式環境啟用部署環境核准閘道（Deployment Environment Approval Gate），強制人工審核、限縮正式環境密鑰並僅允許 `main` 分支觸發。"
+      ja:
+        name: デプロイ環境承認ゲート
+        summary: 本番など重要環境への昇格前にCDパイプラインを一時停止し、必須レビューアの承認・待機タイマー・自動ポリシー検証を通過した場合のみ実行を許可するガバナンス機構。
+        prompt_example: "CDワークフローを `deploy-staging` と `deploy-production` に分離し、GitHub Environmentsのデプロイ環境承認ゲート（`environment: production`）を設定して手動承認・本番限定シークレット・`main` ブランチ制限を強制してください。"
+
+  - id: monorepo-affected-graph
+    term: Monorepo Affected-Target Execution
+    tags:
+      - devops
+      - ci-cd
+      - monorepo
+      - build-optimization
+    related:
+      - path-filtered-triggers
+      - remote-build-cache
+      - test-impact-analysis
+    translations:
+      en:
+        name: Monorepo Affected-Target Execution
+        summary: Compute the workspace dependency graph from the Git diff against `origin/main` and run lint, build, and test tasks only for changed packages and their transitive dependents.
+        prompt_example: "Configure Turborepo in CI for monorepo affected-target execution using `turbo run lint test build --filter=...[origin/main...HEAD]` with full Git history (`fetch-depth: 0`) so unaffected packages are skipped."
+      zh-Hant:
+        name: Monorepo 受影響目標執行
+        summary: 依據與 `origin/main` 的 Git 差異計算工作區相依圖，只對異動套件及其間接相依的受影響目標執行檢查、建置與測試，讓大型 Monorepo 維持分鐘級回饋速度。
+        prompt_example: "請在 CI 設定 Turborepo 的 Monorepo 受影響目標執行（Monorepo Affected-Target Execution）：搭配 `fetch-depth: 0` 並執行 `turbo run lint test build --filter=...[origin/main...HEAD]`，跳過未受影響的套件。"
+      ja:
+        name: モノレポ影響範囲実行
+        summary: "`origin/main` とのGit差分からワークスペース依存グラフを解析し、変更されたパッケージとその推移的依存先のみにlint・ビルド・テストを実行してモノレポCIを高速化する手法。"
+        prompt_example: "CIにTurborepoのモノレポ影響範囲実行（Monorepo Affected-Target Execution）を導入してください。`fetch-depth: 0` で履歴を取得し、`turbo run lint test build --filter=...[origin/main...HEAD]` で未影響パッケージをスキップさせてください。"
+
+  - id: remote-build-cache
+    term: Remote Build Cache
+    tags:
+      - devops
+      - ci-cd
+      - monorepo
+      - caching
+    related:
+      - monorepo-affected-graph
+      - pipeline-artifact-caching
+      - hermetic-build
+    translations:
+      en:
+        name: Remote Build Cache
+        summary: Share content-addressed build and test outputs across CI runners and developer machines via a remote cache server (e.g., Turborepo, Nx, or Bazel remote cache) so identical inputs are never rebuilt twice.
+        prompt_example: "Enable a self-hosted S3-backed remote build cache for Turborepo in CI with read-write tokens on `main` and read-only cache access on untrusted fork PRs to prevent cache poisoning."
+      zh-Hant:
+        name: 遠端建置快取
+        summary: 透過內容定址的遠端快取伺服器（如 Turborepo、Nx 或 Bazel Remote Cache）在所有 CI 執行器與開發者本機間共享編譯與測試產物，相同輸入絕不重複建置。
+        prompt_example: "請為 CI 中的 Turborepo 啟用基於 S3 的遠端建置快取（Remote Build Cache）：`main` 分支使用可讀寫權杖，未受信任的外部 Fork PR 則僅限唯讀存取以防止快取投毒。"
+      ja:
+        name: リモートビルドキャッシュ
+        summary: コンテンツアドレス指定のキャッシュサーバー（Turborepo・Nx・Bazelなど）を介してCIランナーや開発者間でビルド・テスト成果物を共有し、同一入力の再ビルドを完全に省く仕組み。
+        prompt_example: "CIのTurborepo向けにS3バックエンドのリモートビルドキャッシュ（Remote Build Cache）を構成してください。`main` では読み書き権限を使い、外部フォークPRではキャッシュ汚染防止のため読み取り専用に制限してください。"
+
+  - id: shift-left-pipeline-checks
+    term: Shift-Left Pipeline Quality Gates
+    tags:
+      - devops
+      - ci-cd
+      - quality
+      - security
+    related:
+      - dependency-pinning-lockfile
+      - sbom
+      - sast-dast-pipeline
+      - secret-scanning-precommit
+      - eval-gated-ci
+    translations:
+      en:
+        name: Shift-Left Pipeline Quality Gates
+        summary: Run fast, deterministic static checks—linting, type-checking, secret scanning, IaC policy checks (Conftest/Checkov), and SAST—on every pull request before expensive integration tests or deployments.
+        prompt_example: "Structure our PR CI pipeline with shift-left pipeline quality gates: run `gitleaks`, `tflint`, `checkov`, and TypeScript type-checking in a fast parallel preflight job (< 2 min) that blocks downstream Docker builds on failure."
+      zh-Hant:
+        name: 左移管線品質閘道
+        summary: 在耗時的整合測試與部署之前，先於每個 PR 快速執行靜態檢查、型別檢查、密鑰掃描、IaC 合規檢查（Conftest/Checkov）與 SAST，讓問題在最低修復成本階段即被攔截。
+        prompt_example: "請為 PR CI 管線設計左移管線品質閘道（Shift-Left Pipeline Quality Gates）：在 2 分鐘內平行執行 `gitleaks`、`tflint`、`checkov` 與 TypeScript 型別檢查作為前置關卡，任一失敗即阻擋後續 Docker 建置。"
+      ja:
+        name: シフトレフト品質ゲート
+        summary: 時間のかかる統合テストやデプロイの前に、lint・型チェック・シークレットスキャン・IaCポリシー検証（Checkov等）・SASTをPR段階で高速実行し、欠陥を早期に遮断するCI設計。
+        prompt_example: "PR用CIにシフトレフト品質ゲート（Shift-Left Pipeline Quality Gates）を組み込んでください。`gitleaks`・`tflint`・`checkov`・TypeScript型チェックを2分以内の並列プリフライトジョブで実行し、失敗時は後続のDockerビルドをブロックしてください。"

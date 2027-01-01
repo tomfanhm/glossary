@@ -1,0 +1,479 @@
+domain: ui-ux
+topic: information-architecture-and-systems
+title:
+  en: Information Architecture & Design Systems
+  zh-Hant: 資訊架構與設計系統
+  ja: 情報設計とデザインシステム
+description:
+  en: Structural, ergonomic, and systems-level UX concepts for organizing navigation, scaling design systems, crafting clear microcopy, and building inclusive interfaces.
+  zh-Hant: 涵蓋導覽結構、設計系統擴展、介面微文案與包容性體驗的系統層級 UI/UX 核心概念。
+  ja: ナビゲーション設計、デザインシステム運用、マイクロコピー、インクルーシブな操作性を支える構造的UI/UX概念。
+terms:
+  - id: information-architecture
+    term: Information Architecture
+    tags:
+      - information-architecture
+      - navigation
+      - structure
+    related:
+      - mental-model-alignment
+      - wayfinding
+      - navigation-depth-balance
+    translations:
+      en:
+        name: Information Architecture
+        summary: The deliberate organization, grouping, and labeling of content and features across an application so users can predict where information lives without hunting.
+        prompt_example: "Restructure the SaaS dashboard's information architecture before writing UI code: propose a clear sitemap grouping 'Workspace', 'Operations', 'Analytics', and 'Settings' with mutually exclusive labels."
+      zh-Hant:
+        name: 資訊架構
+        summary: 有系統地組織、分類與命名應用程式中的內容與功能層級，讓使用者不必四處摸索就能準確預期資訊所在的位置。
+        prompt_example: "在動手寫介面程式碼前，請先重構這個 SaaS 後台的資訊架構（Information Architecture）：規劃清楚的網站地圖，將功能歸類至互不重疊的「工作區」、「營運」、「分析」與「設定」分類下。"
+      ja:
+        name: 情報設計（IA）
+        summary: アプリ内のコンテンツや機能を体系的に分類・構造化・ラベリングし、ユーザーが迷わず目的の情報へ到達できるようにする設計。
+        prompt_example: "UI実装の前にこのSaaSダッシュボードの情報設計（Information Architecture）を整理してください。「ワークスペース」「運用」「分析」「設定」の重複しない明確なサイトマップを提案してください。"
+
+  - id: design-tokens
+    term: Design Tokens
+    tags:
+      - design-system
+      - consistency
+      - theming
+    related:
+      - semantic-color-system
+      - modular-type-scale
+      - vertical-rhythm
+      - css-cascade-layers
+    translations:
+      en:
+        name: Design Tokens
+        summary: Platform-agnostic named variables that store visual decisions—colors, spacing, radii, typography, and motion—as a single source of truth so themes and brand updates propagate consistently everywhere.
+        prompt_example: "Define a layered set of design tokens (primitive -> semantic -> component) covering color, spacing, border radius, and elevation before styling the component library so light and dark themes stay in sync."
+      zh-Hant:
+        name: 設計代幣（設計變數）
+        summary: 跨平台儲存視覺決策（色彩、間距、圓角、字體與動態）的具名變數作為單一真實來源，確保主題切換與品牌更新在所有元件一致生效。
+        prompt_example: "在撰寫元件樣式前，請先建立分層的設計代幣（Design Tokens：基礎層 → 語意層 → 元件層），涵蓋色彩、間距、圓角與陰影高度，確保深淺色主題完全同步。"
+      ja:
+        name: デザイントークン
+        summary: 色・余白・角丸・タイポグラフィ・モーションなどの視覚的決定をプラットフォーム非依存の名前付き変数として一元管理し、テーマ変更や一貫性を保つ仕組み。
+        prompt_example: "コンポーネントのスタイリング前に、色・余白・角丸・エレベーションを網羅した階層型デザイントークン（Design Tokens：プリミティブ→セマンティック→コンポーネント）を定義してください。"
+
+  - id: component-state-matrix
+    term: Component State Matrix
+    tags:
+      - design-system
+      - states
+      - edge-cases
+    related:
+      - empty-state
+      - skeleton-screen
+      - actionable-error-state
+      - ui-state-machine
+      - discriminated-union-state
+      - visual-regression-testing
+    translations:
+      en:
+        name: Component State Matrix
+        summary: Systematically designing every interactive and data state of a component—default, hover, focus, active, disabled, loading, empty, and error—so no half-finished transitions leak into production.
+        prompt_example: "Build the payment submit button and card list against a full component state matrix: explicitly design default, hover, keyboard-focus, loading, disabled, empty, and inline-error states."
+      zh-Hant:
+        name: 元件狀態矩陣
+        summary: 系統性地規劃每個元件的所有互動與資料狀態（預設、懸停、聚焦、按壓、停用、載入、空值與錯誤），避免未定義的破綻流向正式環境。
+        prompt_example: "請依完整的元件狀態矩陣（Component State Matrix）實作付款送出按鈕與卡片清單：明確設計預設、懸停、鍵盤聚焦、載入中、停用、空狀態與行內錯誤等全部狀態。"
+      ja:
+        name: コンポーネント状態マトリクス
+        summary: 通常・ホバー・フォーカス・押下・無効・読み込み・空・エラーといったすべての状態を網羅的に設計し、本番環境での表示崩れや状態漏れを防ぐ手法。
+        prompt_example: "決済ボタンとカード一覧を完全なコンポーネント状態マトリクス（Component State Matrix）に沿って設計し、通常・ホバー・フォーカス・読み込み中・無効・空状態・エラーをすべて明示してください。"
+
+  - id: wayfinding
+    term: Wayfinding
+    tags:
+      - navigation
+      - information-architecture
+      - orientation
+    related:
+      - information-architecture
+      - scent-of-information
+      - master-detail
+    translations:
+      en:
+        name: Wayfinding
+        summary: Environmental orientation cues—breadcrumbs, active navigation highlights, clear page titles, and step indicators—that continuously answer 'Where am I?', 'How did I get here?', and 'Where can I go next?'.
+        prompt_example: "Strengthen wayfinding across the nested project settings: add a clickable breadcrumb trail, highlight both the parent section and active child in the sidebar, and keep the current project switcher visible in the header."
+      zh-Hant:
+        name: 尋路引導
+        summary: 透過麵包屑導覽、當前選單高亮、清晰頁標題與步驟指示等空間線索，持續回答使用者「我在哪裡」、「我怎麼來的」以及「下一步能去哪」。
+        prompt_example: "請強化多層專案設定頁的尋路引導（Wayfinding）：加入可點擊的麵包屑路徑、在側邊欄同時高亮父層與當前子項目，並於標頭常駐目前專案切換器。"
+      ja:
+        name: ウェイファインディング（現在地案内）
+        summary: パンくずリスト・アクティブなナビゲーション強調・明確なページタイトルなどにより、「今どこにいるか」「どこへ戻れるか」を常に把握させる設計。
+        prompt_example: "階層が深いプロジェクト設定画面のウェイファインディング（Wayfinding）を改善してください。パンくずリストを追加し、サイドバーで親と子の両方をハイライトし、現在のプロジェクト名をヘッダーに常時表示してください。"
+
+  - id: hub-and-spoke-navigation
+    term: Hub-and-Spoke Navigation
+    tags:
+      - navigation
+      - information-architecture
+      - mobile
+    related:
+      - wayfinding
+      - navigation-depth-balance
+      - master-detail
+    translations:
+      en:
+        name: Hub-and-Spoke Navigation
+        summary: Routing users from a central overview screen (hub) into focused, distraction-free task views (spokes) and cleanly back to the hub, ideal when workflows are independent rather than cross-linked.
+        prompt_example: "Use hub-and-spoke navigation for the mobile banking app: make the home overview the central hub with clear cards for Transfers, Cards, and Statements, where each spoke opens a focused flow with a clear back-to-home return."
+      zh-Hant:
+        name: 輻射式導覽
+        summary: 讓使用者從中央總覽畫面（樞紐）進入專注無干擾的獨立任務頁面（輻條），完成後再俐落返回中央總覽，特別適合各任務彼此獨立的應用。
+        prompt_example: "請為行動銀行應用採用輻射式導覽（Hub-and-Spoke Navigation）：以首頁總覽為樞紐呈現轉帳、卡片與帳單入口，每個子功能開啟專注流程並提供明確的返回首頁動線。"
+      ja:
+        name: ハブ＆スポーク型ナビゲーション
+        summary: 中央のホーム画面（ハブ）から独立したタスク画面（スポーク）へ遷移し、完了後にハブへ戻る構造。相互遷移が少ない業務フローで集中力を高められる。
+        prompt_example: "モバイルバンキングアプリにハブ＆スポーク型ナビゲーション（Hub-and-Spoke Navigation）を採用してください。ホームをハブとし、振込・カード・明細の各スポークを集中できる単一フローで設計してください。"
+
+  - id: navigation-depth-balance
+    term: Navigation Depth Balance
+    tags:
+      - information-architecture
+      - navigation
+      - usability
+    related:
+      - information-architecture
+      - hicks-law
+      - wayfinding
+    translations:
+      en:
+        name: Navigation Depth Balance
+        summary: Balancing top-level menu breadth against nested click depth so primary tasks stay reachable within 2–3 interactions without creating either an overwhelming flat mega-list or a labyrinth of submenus.
+        prompt_example: "Rebalance navigation depth in the admin console: flatten 5-level nested settings into a 2-level sidebar with tabbed detail pages so every core configuration is at most 2 clicks away."
+      zh-Hant:
+        name: 導覽深度平衡
+        summary: 在頂層選單廣度與巢狀點擊深度之間取得平衡，讓核心任務維持在 2–3 步內可達，既不把所有連結攤平成壓迫長清單，也不埋進迷宮般的多層子選單。
+        prompt_example: "請重新調整管理後台的導覽深度平衡（Navigation Depth Balance）：將 5 層巢狀設定壓平為 2 層側邊欄搭配分頁詳情，確保所有核心設定最多 2 次點擊即可抵達。"
+      ja:
+        name: ナビゲーション深度の最適化
+        summary: トップレベルの広さと階層の深さのバランスを取り、巨大すぎるメニューにも迷路のような深いサブメニューにもせず、主要機能へ2〜3クリックで到達させる設計。
+        prompt_example: "管理画面のナビゲーション深度の最適化（Navigation Depth Balance）を行ってください。5階層の設定を2階層サイドバー＋タブ構成に整理し、主要設定へ最大2クリックで到達できるようにしてください。"
+
+  - id: ux-microcopy
+    term: UX Microcopy
+    tags:
+      - content-design
+      - ux
+      - clarity
+    related:
+      - actionable-error-state
+      - destructive-confirmation
+      - scent-of-information
+    translations:
+      en:
+        name: UX Microcopy
+        summary: Short, concrete interface text—button verbs, helper hints, empty-state lines, and error messages—written in active user language to remove ambiguity and prevent hesitation at decision points.
+        prompt_example: "Rewrite the dialog's UX microcopy: replace vague 'OK / Cancel' buttons with specific verb-noun labels ('Discard Draft' / 'Keep Editing') and add a one-line helper note explaining that discarded drafts cannot be recovered."
+      zh-Hant:
+        name: UX 微文案
+        summary: 介面中簡短而精準的文字（按鈕動詞、欄位提示、空狀態與錯誤訊息），以使用者視角與明確動作撰寫，消除決策瞬間的猶豫與歧義。
+        prompt_example: "請重寫這個確認視窗的 UX 微文案（UX Microcopy）：將模糊的「確定 / 取消」改為具體動詞標籤「捨棄草稿 / 繼續編輯」，並加上一行提示說明捨棄後將無法復原。"
+      ja:
+        name: UXマイクロコピー
+        summary: ボタン文言・補足ヒント・エラー文などの短いUIテキストを具体的かつユーザー目線の動詞で書き、操作時の迷いや誤解を取り除くライティング手法。
+        prompt_example: "この確認ダイアログのUXマイクロコピー（UX Microcopy）を改善してください。曖昧な「OK / キャンセル」を「下書きを破棄 / 編集を続ける」に改め、復元不可である旨を1行で明記してください。"
+
+  - id: scent-of-information
+    term: Information Scent
+    tags:
+      - information-architecture
+      - navigation
+      - content-design
+    related:
+      - ux-microcopy
+      - wayfinding
+      - recognition-over-recall
+      - citation-grounding
+    translations:
+      en:
+        name: Information Scent
+        summary: Designing links, navigation labels, and card previews with strong predictive cues—accurate titles, metadata snippets, and counts—so users know what awaits behind a click instead of pogo-sticking between pages.
+        prompt_example: "Improve information scent on the documentation landing cards: replace generic 'Learn More' links with descriptive titles, a 1-sentence outcome summary, and estimated reading time."
+      zh-Hant:
+        name: 資訊氣味
+        summary: 透過精準的連結標題、摘要片段、分類標記與筆數預覽，讓使用者點擊前就能清楚預期目標頁內容，避免盲目點擊與反覆返回。
+        prompt_example: "請強化說明文件首頁卡片的資訊氣味（Information Scent）：移除籠統的「了解更多」連結，改用描述性標題、一句話成果摘要與預估閱讀時間。"
+      ja:
+        name: 情報の匂い（インフォメーションセント）
+        summary: リンク文言・ラベル・カード要約に明確な手がかりを含めることで、クリック前に遷移先の内容を予測でき、無駄な行き来（ポゴスティッキング）を防ぐ概念。
+        prompt_example: "ドキュメント一覧カードの情報の匂い（Information Scent）を強めてください。曖昧な「詳しく見る」をやめ、具体的な見出し・1文の要約・読了目安時間を表示してください。"
+
+  - id: thumb-zone-ergonomics
+    term: Thumb Zone Ergonomics
+    tags:
+      - mobile
+      - ergonomics
+      - layout
+    related:
+      - fitts-law
+      - touch-target-sizing
+      - responsive-reflow-priority
+    translations:
+      en:
+        name: Thumb Zone Ergonomics
+        summary: Placing frequent mobile actions and primary navigation within natural one-handed bottom-center thumb reach while positioning destructive or rarely used controls in harder-to-reach top corners.
+        prompt_example: "Redesign the mobile layout for thumb zone ergonomics: move the primary navigation and 'New Post' action to a bottom bar, use bottom sheets instead of top dropdowns, and keep 'Log Out' tucked inside Settings."
+      zh-Hant:
+        name: 拇指熱區人因設計
+        summary: 將行動裝置的高頻操作與主要導覽置於單手拇指自然觸及的螢幕中下方區域，並把破壞性或低頻設定移至不易誤觸的頂部角落。
+        prompt_example: "請依拇指熱區人因設計（Thumb Zone Ergonomics）重構行動版介面：將主要導覽與「新增貼文」置於底部工具列、以底部抽屜取代頂部下拉選單，並將「登出」收納在設定頁內。"
+      ja:
+        name: サムゾーン（親指領域）エルゴノミクス
+        summary: モバイル端末での片手操作時に親指が自然に届く画面下部へ主要ナビや頻出アクションを配置し、誤タップを防ぎたい操作を上部に逃がす設計原則。
+        prompt_example: "モバイル画面をサムゾーン・エルゴノミクス（Thumb Zone Ergonomics）に沿って再設計してください。主要ナビと「新規投稿」を下部バーに配置し、上部ドロップダウンの代わりにボトムシートを使ってください。"
+
+  - id: color-independent-signifiers
+    term: Color-Independent Signifiers
+    tags:
+      - accessibility
+      - visual-design
+      - inclusive-design
+    related:
+      - semantic-color-system
+      - affordance
+      - inline-validation
+      - forced-colors-mode
+      - accessibility-conformance-testing
+    translations:
+      en:
+        name: Color-Independent Signifiers
+        summary: Never relying on color hue alone to communicate status, errors, or chart series; always pair color with distinct icons, text labels, shapes, or patterns so color-blind and monochrome users get full meaning.
+        prompt_example: "Make the status badges and line chart use color-independent signifiers: pair red/amber/green pills with distinct icons and explicit status labels, and differentiate chart lines with dashed/dotted patterns and direct labels."
+      zh-Hant:
+        name: 非色彩依賴標示
+        summary: 絕不單獨仰賴色相來傳達狀態、錯誤或圖表分類；務必將色彩搭配不同圖示、文字標籤、形狀或線條紋理，確保色覺障礙者與低對比環境下也能完整辨識。
+        prompt_example: "請為狀態徽章與折線圖加入非色彩依賴標示（Color-Independent Signifiers）：紅黃綠狀態標籤需搭配專屬圖示與明確文字，折線圖則同時以實線、虛線與點線區分資料序列。"
+      ja:
+        name: 色に依存しないシグニファイア
+        summary: ステータス・エラー・グラフ系列を色だけで表現せず、アイコン・テキスト・形状・線のパターンを併用して色覚多様性のあるユーザーにも確実に情報を伝える設計。
+        prompt_example: "ステータスバッジと折れ線グラフに色に依存しないシグニファイア（Color-Independent Signifiers）を導入してください。赤・黄・緑のバッジに固有アイコンとラベルを併記し、グラフも実線・破線・点線で区別してください。"
+
+  - id: keyboard-flow-and-focus-visibility
+    term: Keyboard Flow & Focus Visibility
+    tags:
+      - accessibility
+      - keyboard-navigation
+      - usability
+    related:
+      - command-palette
+      - component-state-matrix
+      - affordance
+      - focus-visible-styling
+      - focus-restoration
+      - focus-trap
+    translations:
+      en:
+        name: Keyboard Flow & Focus Visibility
+        summary: Designing a predictable visual tab order, unmistakable high-contrast focus rings, and logical focus return when closing overlays so keyboard-only and power users never lose track of where they are.
+        prompt_example: "Audit the filter drawer for keyboard flow and focus visibility: ensure every interactive control displays a high-contrast focus ring on keyboard navigation, moves focus into the drawer on open, and returns focus to the trigger button on Escape."
+      zh-Hant:
+        name: 鍵盤動線與焦點可見性
+        summary: 設計符合視覺閱讀順序的 Tab 移動路徑、高對比的焦點外框，以及關閉彈窗後的合理焦點歸位，讓純鍵盤與效率使用者始終清楚當前操作位置。
+        prompt_example: "請檢視篩選抽屜的鍵盤動線與焦點可見性（Keyboard Flow & Focus Visibility）：確保所有互動控制項在鍵盤導覽時都有高對比焦點外框、開啟抽屜時自動聚焦內部，按 Escape 關閉後焦點回到原觸發按鈕。"
+      ja:
+        name: キーボード動線とフォーカス可視性
+        summary: 視覚順に一致する自然なTab移動、視認性の高いフォーカスリング、モーダル終了時の適切なフォーカス復帰を設計し、キーボード操作でも現在地を見失わないようにする原則。
+        prompt_example: "フィルタドロワーのキーボード動線とフォーカス可視性（Keyboard Flow & Focus Visibility）を整えてください。高コントラストなフォーカス表示を保証し、開いたときに内部へ移動し、Escapeで閉じた際にトリガーボタンへフォーカスを戻してください。"
+
+  - id: touch-target-sizing
+    term: Touch Target Sizing
+    tags:
+      - accessibility
+      - mobile
+      - ergonomics
+    related:
+      - thumb-zone-ergonomics
+      - fitts-law
+      - accessibility-conformance-testing
+    translations:
+      en:
+        name: Touch Target Sizing
+        summary: Ensuring every interactive tap area meets ergonomic minimums (at least 44x44pt / 48x48dp) with sufficient spacing between adjacent targets—even when the visible icon itself is smaller—to eliminate mis-taps.
+        prompt_example: "Fix touch target sizing on the mobile toolbar and table row actions: keep icons crisp at 20px visually, but expand each button's interactive hit area to at least 44x44px with an 8px minimum gap between neighbors."
+      zh-Hant:
+        name: 觸控目標尺寸
+        summary: 確保每個可點擊區域符合人因最小標準（至少 44x44pt 或 48x48dp）並與相鄰按鈕保持適當間距，即使視覺圖示較小也應擴大實際感應範圍以防止誤觸。
+        prompt_example: "請修正行動版工具列與表格列動作的觸控目標尺寸（Touch Target Sizing）：視覺圖示維持俐落的 20px，但每個按鈕的可點擊感應區至少擴大至 44x44px，相鄰目標間至少保留 8px 間距。"
+      ja:
+        name: タッチターゲットサイズ
+        summary: 見た目のアイコンが小さくても、タップ可能なヒット領域を人間工学的な最小基準（44x44pt / 48x48dp以上）に保ち、隣接要素との余白を確保して誤タップを防ぐ設計。
+        prompt_example: "モバイルツールバーと行アクションのタッチターゲットサイズ（Touch Target Sizing）を改善してください。アイコンの見た目は20pxのまま、ヒット領域を44x44px以上、隣接間隔を8px以上に広げてしてください。"
+
+  - id: motion-choreography
+    term: Motion Choreography
+    tags:
+      - animation
+      - design-system
+      - ux
+    related:
+      - micro-interaction
+      - spatial-continuity
+      - design-tokens
+      - prefers-reduced-motion
+      - gpu-composited-animations
+      - spring-damper-camera
+    translations:
+      en:
+        name: Motion Choreography
+        summary: Coordinating entrance, exit, and state transitions with purposeful duration tiers, natural easing curves, directional continuity, and reduced-motion alternatives so animations clarify state changes instead of slowing users down.
+        prompt_example: "Define a motion choreography spec for the app: use fast 150ms ease-out for micro-interactions, 250ms transitions for drawers and modals, slightly faster exits than entrances, and instant cross-fades when reduced motion is enabled."
+      zh-Hant:
+        name: 動態編排
+        summary: 以有目的的時長分級、自然緩動曲線、方向連貫性與減少動態替代方案協調進出場與狀態轉換，讓動畫成為釐清介面變化的工具而非拖慢操作的裝飾。
+        prompt_example: "請為應用程式制定動態編排（Motion Choreography）規範：微互動採用 150ms ease-out、抽屜與彈窗採用 250ms、退場略快於進場，並在開啟減少動態設定時切換為即時淡入淡出。"
+      ja:
+        name: モーションコレオグラフィ（動きの設計）
+        summary: 目的別の時間階層・自然なイージング・方向の一貫性・視差効果削減時の代替表現を体系化し、操作を邪魔せず状態変化を直感的に伝えるアニメーション設計。
+        prompt_example: "アプリのモーションコレオグラフィ（Motion Choreography）規約を定義してください。マイクロインタラクションは150ms、ドロワーやモーダルは250ms、退場は入場よりやや速くし、動きを減らす設定時は即時フェードに切り替えてください。"
+
+  - id: adaptive-density-modes
+    term: Density Modes
+    tags:
+      - design-system
+      - layout
+      - personalization
+    related:
+      - information-density
+      - vertical-rhythm
+      - design-tokens
+    translations:
+      en:
+        name: Density Modes
+        summary: Offering structured spacing presets (such as Compact, Comfortable, and Spacious) driven by spacing tokens so power users can view more rows on desktop while touch users enjoy relaxed breathing room.
+        prompt_example: "Support Compact and Comfortable density modes in the issue tracker via spacing tokens: switch table row height, cell padding, and font scale cleanly from a single user preference without breaking alignment."
+      zh-Hant:
+        name: 介面密度模式
+        summary: 透過間距變數提供結構化的排版密度預設（如緊湊、舒適、寬鬆），讓桌面重度使用者能一次瀏覽更多資料列，觸控使用者則享有寬裕點擊空間。
+        prompt_example: "請透過間距代幣為議題追蹤系統支援「緊湊」與「舒適」兩種介面密度模式（Density Modes）：從單一偏好設定即可同步切換列高、儲存格內距與字級比例，且不破壞對齊。"
+      ja:
+        name: 密度モード（デンシティモード）
+        summary: スペーシングトークンを用いて「コンパクト」「標準」「ゆったり」などの表示密度を切り替え可能にし、業務効率重視とタッチ操作重視の両ニーズを満たす設計。
+        prompt_example: "課題管理ツールにスペーシングトークン駆動の密度モード（Density Modes：コンパクト／標準）を実装してください。単一の設定切替でテーブル行高・セル余白・文字スケールを整列を崩さず変更できるようにしてください。"
+
+  - id: content-choreography
+    term: Content Choreography
+    tags:
+      - responsive-design
+      - layout
+      - information-architecture
+    related:
+      - responsive-reflow-priority
+      - visual-hierarchy
+      - above-the-fold
+    translations:
+      en:
+        name: Content Choreography
+        summary: Intentionally reordering, merging, or transforming content blocks across breakpoints so the narrative and task priority stay optimal on every screen size rather than blindly stacking columns top-to-bottom.
+        prompt_example: "Apply content choreography to the product detail page: on desktop show the purchase box in the right sticky column, and on mobile place the price and sticky 'Add to Cart' bar above secondary specs rather than burying it below 10 reviews."
+      zh-Hant:
+        name: 內容編舞
+        summary: 跨螢幕斷點時刻意重排、整併或轉換內容區塊順序，確保敘事脈絡與任務優先級在各種裝置上都維持最佳狀態，而非機械式地把多欄直接由上往下堆疊。
+        prompt_example: "請為商品詳情頁套用內容編舞（Content Choreography）：桌面版將購買框置於右側固定欄；行動版則把價格與固定「加入購物車」按鈕拉到次要規格之前，避免被埋在長串評論下方。"
+      ja:
+        name: コンテンツコレオグラフィ
+        summary: ブレイクポイント間でカラムを単純に縦積みするのではなく、各画面サイズで最適なストーリーと操作優先順位になるようブロックの順序や見せ方を意図的に再構成する手法。
+        prompt_example: "商品詳細ページにコンテンツコレオグラフィ（Content Choreography）を適用してください。デスクトップでは右固定カラムに購入ボックスを置き、モバイルではレビュー群の下に埋もれないよう価格と購入バーを優先配置してください。"
+
+  - id: atomic-design-hierarchy
+    term: Atomic Design Hierarchy
+    tags:
+      - design-system
+      - architecture
+      - reusability
+    related:
+      - design-tokens
+      - component-state-matrix
+    translations:
+      en:
+        name: Atomic Design Hierarchy
+        summary: Composing a UI system from five progressive layers—atoms (primitives), molecules (simple groups), organisms (distinct sections), templates (page wireframes), and pages (real-content instances)—for maximum reuse and clarity.
+        prompt_example: "Structure the new UI kit using an atomic design hierarchy: build primitive Badge and Input atoms first, compose SearchBar molecules, assemble Header and FilterPanel organisms, and verify them inside a Dashboard template with realistic data."
+      zh-Hant:
+        name: 原子設計層級
+        summary: 將介面系統依序拆解為原子（基礎元素）、分子（簡易組合）、組織（完整區塊）、範本（版面骨架）與頁面（真實內容實例）五個層次，最大化元件重用性與一致性。
+        prompt_example: "請以原子設計層級（Atomic Design Hierarchy）規劃這套新介面元件庫：先建立 Badge 與 Input 原子、組合成 SearchBar 分子、裝配 Header 與 FilterPanel 組織，最後套入真實資料於 Dashboard 範本中驗證。"
+      ja:
+        name: アトミックデザイン階層
+        summary: UIを原子（最小要素）・分子（小部品）・生体（独立セクション）・テンプレート（骨格）・ページ（実データ画面）の5段階で組み立て、再利用性と保守性を高める設計体系。
+        prompt_example: "新しいUIキットをアトミックデザイン階層（Atomic Design Hierarchy）で設計してください。BadgeやInputの原子からSearchBar分子、Header・FilterPanel生体へと組み立て、実データ入りのテンプレートで検証してください。"
+
+  - id: heuristic-evaluation
+    term: Heuristic Evaluation
+    tags:
+      - usability
+      - critique
+      - ux
+    related:
+      - recognition-over-recall
+      - poka-yoke
+      - actionable-error-state
+    translations:
+      en:
+        name: Heuristic Evaluation
+        summary: Systematically auditing an interface against proven usability heuristics—such as system status visibility, user control and freedom, consistency, and error prevention—to uncover high-impact UX flaws early.
+        prompt_example: "Perform a heuristic evaluation of this checkout flow against Nielsen's 10 usability heuristics: list the top 5 violations by severity, explain the user impact of each, and propose concrete UI fixes."
+      zh-Hant:
+        name: 啟發式評估
+        summary: 依據經驗證的可用性原則（如尼爾森十大可用性原則：系統狀態可見性、使用者控制與自由、一致性、錯誤預防等）系統化檢核介面，在開發早期找出關鍵體驗缺陷。
+        prompt_example: "請依尼爾森十大可用性原則對這個結帳流程進行啟發式評估（Heuristic Evaluation）：按嚴重程度列出前 5 項違規問題、說明對使用者的影響，並提出具體介面修正方案。"
+      ja:
+        name: ヒューリスティック評価
+        summary: ニールセンの10原則（システム状態の視認性、ユーザーの主導権と自由、一貫性、エラー防止など）に照らしてUIを体系的に点検し、重大なUX課題を早期に洗い出す手法。
+        prompt_example: "このチェックアウトフローをニールセンの10原則でヒューリスティック評価（Heuristic Evaluation）してください。重大度順に上位5つの課題を挙げ、ユーザー影響と具体的なUI改善案を提示してください。"
+
+  - id: edge-case-ui-stress-testing
+    term: Edge-Case UI Stress Testing
+    tags:
+      - resilience
+      - usability
+      - design-system
+    related:
+      - component-state-matrix
+      - empty-state
+      - tabular-numerals
+      - visual-regression-testing
+    translations:
+      en:
+        name: Edge-Case UI Stress Testing
+        summary: Deliberately testing layouts against extreme real-world data—80-character names, zero/billion counts, missing avatars, slow networks, and long localized strings (German/Japanese)—so designs never shatter outside happy-path mockups.
+        prompt_example: "Apply edge-case UI stress testing to the team member card: verify graceful truncation with tooltips for 60-character names and emails, crisp initials fallbacks for missing avatars, and zero overflow when translated into verbose German."
+      zh-Hant:
+        name: 極端邊界介面壓力測試
+        summary: 刻意以真實世界的極端資料（如超長姓名、零值或十億級數字、缺圖頭像、慢速網路與多語系長字串）檢驗版面，確保設計離開理想假資料後依然穩固不破版。
+        prompt_example: "請對團隊成員卡片進行極端邊界介面壓力測試（Edge-Case UI Stress Testing）：確認 60 字元長姓名與信箱能優雅截斷並附帶懸停提示、頭像缺圖時顯示清晰縮寫，且切換為較長語系文案時不發生溢出破版。"
+      ja:
+        name: エッジケースUIストレステスト
+        summary: 極端に長い名前、0件や10億件の数値、画像欠損、低速回線、長文になりやすい多言語テキストなど現実の極端データでレイアウトを検証し、理想モック外での崩れを防ぐ手法。
+        prompt_example: "チームメンバーカードにエッジケースUIストレステスト（Edge-Case UI Stress Testing）を行ってください。60文字の名前やメールの省略＋ツールチップ、画像欠損時のイニシャル代替、多言語化時の折り返し崩れがないか検証してください。"
+
+  - id: anti-dark-pattern-design
+    term: Anti-Dark-Pattern Design
+    tags:
+      - ethics
+      - trust
+      - ux
+    related:
+      - ux-microcopy
+      - destructive-confirmation
+      - aesthetic-usability-effect
+    translations:
+      en:
+        name: Anti-Dark-Pattern Design
+        summary: Building transparent, respectful user flows that reject manipulative tactics—like confirmshaming, hidden pre-checked opt-ins, or hard-to-find cancellation links—to earn long-term user trust and regulatory compliance.
+        prompt_example: "Audit the subscription cancellation and cookie consent modals for anti-dark-pattern design: give 'Accept' and 'Reject' equal visual weight, remove guilt-tripping copy, and allow one-click self-serve cancellation without hidden detours."
+      zh-Hant:
+        name: 反暗黑模式設計
+        summary: 打造透明且尊重使用者的互動流程，拒絕情緒勒索文案、預設勾選加購或刻意隱藏退訂入口等操弄手法，以建立長期品牌信任並符合法規要求。
+        prompt_example: "請以反暗黑模式設計（Anti-Dark-Pattern Design）檢視訂閱取消與 Cookie 同意彈窗：給予「接受」與「拒絕」同等視覺權重、移除情緒勒索文案，並提供清晰透明的一鍵自助取消流程。"
+      ja:
+        name: アンチ・ダークパターン設計
+        summary: 罪悪感を煽る文言・事前チェックされた同意欄・見つけにくい解約導線といった欺瞞的UIを排除し、透明で対等な選択肢によって長期的な信頼を築く倫理的UX設計。
+        prompt_example: "解約フローとCookie同意モーダルをアンチ・ダークパターン設計（Anti-Dark-Pattern Design）の観点で見直してください。「同意」「拒否」を対等な視覚重みにし、罪悪感を煽る表現を排し、迷わず解約できる導線にしてください。"

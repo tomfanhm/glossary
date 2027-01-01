@@ -87,6 +87,8 @@ terms:
     related:
       - state-machine
       - memoization
+      - memory-leak-cleanup
+      - connection-pooling
     translations:
       en:
         name: Object Pooling
@@ -110,6 +112,9 @@ terms:
     related:
       - coyote-time
       - input-buffering
+      - ui-state-machine
+      - state-machine-testing
+      - structured-agent-state
     translations:
       en:
         name: State Machine
@@ -123,3 +128,354 @@ terms:
         name: ステートマシン
         summary: キャラクターの振る舞いを排他的な状態（待機・走行・ジャンプ・落下など）と明確な遷移ルールに整理し、複雑な真偽値フラグの絡み合いを防ぐ設計パターン。
         prompt_example: "プレイヤー移動スクリプトのネストした真偽値フラグ（`isJumping`、`isDashing`、`isWallSliding`）を有限ステートマシン（State Machine）にリファクタリングし、各状態に `enter`・`update`・`exit` フックを持たせてください。"
+
+  - id: variable-jump-height
+    term: Variable Jump Height
+    tags:
+      - game-dev
+      - game-feel
+      - platformer
+    related:
+      - coyote-time
+      - input-buffering
+      - apex-gravity-modifier
+    translations:
+      en:
+        name: Variable Jump Height
+        summary: Attenuating upward velocity (often by multiplying vertical speed or boosting gravity) when the player releases the jump button early, allowing precise short hops and full arcs.
+        prompt_example: "Implement variable jump height in the player controller: if the jump button is released while ascending (`velocity.y > 0`), multiply `velocity.y` by `0.5` once per jump to cut the arc cleanly."
+      zh-Hant:
+        name: 可變跳躍高度
+        summary: 玩家提早放開跳躍鍵時立即衰減上升速度或提高重力，讓短跳與大跳都能精準掌控，提升平台跳躍的可控性。
+        prompt_example: "請在玩家控制器中實作可變跳躍高度（Variable Jump Height）：若角色仍在上升階段（`velocity.y > 0`）時玩家放開跳躍鍵，將 `velocity.y` 乘以 `0.5` 以俐落截斷跳躍弧線。"
+      ja:
+        name: 可変ジャンプ高度
+        summary: ジャンプボタンを早く離した際に上昇速度を減衰または重力を強めることで、小ジャンプと大ジャンプを自在に制御できるようにする手法。
+        prompt_example: "プレイヤーコントローラーに可変ジャンプ高度（Variable Jump Height）を実装してください。上昇中（`velocity.y > 0`）にジャンプボタンを離したら、`velocity.y` に `0.5` を掛けて軌道をシャープに切り上げてくだい。"
+
+  - id: apex-gravity-modifier
+    term: Apex Gravity Modifier
+    tags:
+      - game-dev
+      - game-feel
+      - platformer
+    related:
+      - variable-jump-height
+      - coyote-time
+    translations:
+      en:
+        name: Apex Gravity Modifier
+        summary: Lowering gravity briefly near the peak of a jump for extra hang time and air control, then increasing fall gravity so descents feel snappy rather than floaty.
+        prompt_example: "Add an apex gravity modifier to the character physics: when `abs(velocity.y) < apexThreshold`, apply `0.6x` gravity and `1.2x` horizontal acceleration, and use `1.6x` gravity while falling."
+      zh-Hant:
+        name: 跳躍頂點重力調整
+        summary: 在跳躍最高點附近短暫降低重力以增加滯空與微調空間，並在下落階段提高重力，讓跳躍兼具可控性與俐落的下墜感。
+        prompt_example: "請為角色物理加入跳躍頂點重力調整（Apex Gravity Modifier）：當 `abs(velocity.y) < apexThreshold` 時套用 `0.6x` 重力與 `1.2x` 水平加速度，進入下落階段時則改為 `1.6x` 重力。"
+      ja:
+        name: ジャンプ頂点重力補正
+        summary: ジャンプの頂点付近だけ重力を弱めて滞空感と空中制御を高め、落下時は重力を強めて浮遊感を抑えるプラットフォーム向け調整技法。
+        prompt_example: "キャラクター物理にジャンプ頂点重力補正（Apex Gravity Modifier）を追加してください。`abs(velocity.y) < apexThreshold` の間は重力を `0.6x`・水平加速度を `1.2x` にし、落下中は重力を `1.6x` にしてください。"
+
+  - id: corner-correction
+    term: Corner Correction
+    tags:
+      - game-dev
+      - game-feel
+      - platformer
+    related:
+      - coyote-time
+      - variable-jump-height
+    translations:
+      en:
+        name: Corner Correction
+        summary: Nudging an ascending player horizontally around the outer edge of an overhead ceiling tile when only a few pixels overlap, preventing frustrating head-bonks on tight jumps.
+        prompt_example: "Add ceiling corner correction to the jump controller: if only the outer 6 pixels of the player's top collider hit a ledge while rising, nudge the player horizontally past the corner instead of zeroing vertical velocity."
+      zh-Hant:
+        name: 邊角修正
+        summary: 角色起跳上升時若頭頂僅擦到上方平台邊緣的少數像素，自動將角色橫向微移繞過轉角，避免細微誤差導致撞頭中斷跳躍。
+        prompt_example: "請在跳躍控制器中加入頭頂邊角修正（Corner Correction）：當上升時僅有碰撞體頂部外側 6 像素撞到牆角，將角色橫向微調滑過邊緣，而非直接歸零垂直速度。"
+      ja:
+        name: コーナー補正
+        summary: ジャンプ上昇時に頭部の端数ピクセルだけが天井角に引っかかった場合、水平方向にわずかにずらして引っかかりを防ぐ操作補助技法。
+        prompt_example: "ジャンプコントローラーに天井のコーナー補正（Corner Correction）を追加してください。上昇中にコライダー上端の外側6ピクセルだけが角に当たった場合、垂直速度を0にせず横へスライドさせてください。"
+
+  - id: screen-shake-trauma
+    term: Trauma-Based Screen Shake
+    tags:
+      - game-dev
+      - game-feel
+      - camera
+    related:
+      - hitstop
+      - spring-damper-camera
+    translations:
+      en:
+        name: Trauma-Based Screen Shake
+        summary: Driving camera shake amplitude from a decaying `[0, 1]` trauma scalar raised to a power (typically `trauma²` or `trauma³`) sampled with smooth noise, so layered impacts stack naturally without jarring jitter.
+        prompt_example: "Implement a trauma-based screen shake module where impacts call `addTrauma(amount)` clamped to `[0, 1]`, trauma decays linearly over time, and camera offset/rotation uses `trauma * trauma` multiplied by Perlin noise."
+      zh-Hant:
+        name: 創傷值鏡頭震動
+        summary: 以會隨時間衰減的 `[0, 1]` 創傷值（Trauma）平方或立方搭配平滑雜訊驅動鏡頭位移與旋轉，讓多次衝擊能自然疊加且震動收尾平順。
+        prompt_example: "請實作創傷值鏡頭震動（Trauma-Based Screen Shake）模組：衝擊事件呼叫 `addTrauma(amount)` 並限制在 `[0, 1]`，創傷值隨時間線性衰減，鏡頭位移與旋轉則以 `trauma * trauma` 乘上 Perlin 雜訊計算。"
+      ja:
+        name: トラウマベース・カメラシェイク
+        summary: 時間経過で減衰する `[0, 1]` のトラウマ値の2乗・3乗とパーリンノイズでカメラの揺れ幅を制御し、連続ヒット時も破綻なく自然な振動を重ねる手法。
+        prompt_example: "トラウマベース・カメラシェイク（Trauma-Based Screen Shake）を実装してください。衝撃時に `addTrauma(amount)` で `[0, 1]` に加算し、線形減衰させながら `trauma * trauma` とパーリンノイズでオフセットと回転を算出してください。"
+
+  - id: invincibility-frames
+    term: Invincibility Frames
+    tags:
+      - game-dev
+      - game-feel
+      - combat
+    related:
+      - hurtbox-and-hitbox
+      - hitstop
+      - state-machine
+    translations:
+      en:
+        name: Invincibility Frames
+        summary: A brief window of damage immunity—typically paired with sprite blinking or a dodge roll—that prevents instant stunlocks on hit and rewards well-timed evasions.
+        prompt_example: "Add invincibility frames (i-frames) to the health and dodge systems: grant 0.35s of i-frames during the active roll frames and 1.0s of post-hit i-frames with a 12Hz sprite flash while ignoring incoming damage triggers."
+      zh-Hant:
+        name: 無敵幀
+        summary: 在翻滾閃避或受擊後給予的短暫免疫傷害時間，通常搭配閃爍或半透明視覺提示，防止玩家遭連續硬直秒殺並獎勵精準閃避。
+        prompt_example: "請在生命與閃避系統中加入無敵幀（Invincibility Frames）：翻滾有效幀期間提供 0.35 秒無敵，受擊後提供 1.0 秒無敵並以 12Hz 閃爍角色貼圖，期間忽略所有傷害觸發。"
+      ja:
+        name: 無敵フレーム
+        summary: 回避アクション中や被弾直後に一定時間ダメージ判定を無効化し、連続ヒットによるハメ防止とタイミング回避の爽快感を両立させる仕組み。
+        prompt_example: "HPと回避システムに無敵フレーム（Invincibility Frames）を追加してください。回避の有効フレーム中は0.35秒、被弾後は1.0秒の無敵時間を設け、12Hzの点滅表示中はダメージ判定を無視してください。"
+
+  - id: hurtbox-and-hitbox
+    term: Hitbox & Hurtbox Separation
+    tags:
+      - game-dev
+      - combat
+      - collision
+    related:
+      - invincibility-frames
+      - hitstop
+      - animation-canceling
+    translations:
+      en:
+        name: Hitbox & Hurtbox Separation
+        summary: Decoupling offensive damage-dealing volumes (hitboxes) from defensive vulnerable volumes (hurtboxes) and movement colliders so combat spacing feels fair and readable per animation frame.
+        prompt_example: "Refactor melee combat to separate movement colliders, hurtboxes, and frame-driven hitboxes: enable weapon hitboxes only during active attack frames and track hit entity IDs per swing to prevent multi-hitting the same target."
+      zh-Hant:
+        name: 攻擊框與受擊框分離
+        summary: 將主動造成傷害的攻擊框（Hitbox）、承受傷害的受擊框（Hurtbox）與移動碰撞體解耦，依動畫幀精確開關判定，讓戰鬥距離感公平且易於判讀。
+        prompt_example: "請重構近戰系統，將移動碰撞體、受擊框（Hurtbox）與由動畫幀驅動的攻擊框（Hitbox）分離：僅在攻擊有效幀開啟武器 Hitbox，並記錄每次揮擊已命中的實體 ID 以避免重複扣血。"
+      ja:
+        name: ヒットボックスとハートボックスの分離
+        summary: 攻撃判定（ヒットボックス）・被弾判定（ハートボックス）・地形移動用コライダーを分離し、アニメーションフレーム単位で制御することで公平で明快な戦闘判定を実現する設計。
+        prompt_example: "近接戦闘をリファクタリングし、移動コライダー・ハートボックス・フレーム駆動のヒットボックスを分離してください。攻撃の有効フレーム中のみ武器のヒットボックスを有効化し、1回の振りにつき同一対象への多重ヒットを防いでください。"
+
+  - id: animation-canceling
+    term: Animation Canceling
+    tags:
+      - game-dev
+      - combat
+      - game-feel
+    related:
+      - hurtbox-and-hitbox
+      - input-buffering
+      - state-machine
+    translations:
+      en:
+        name: Animation Canceling
+        summary: Allowing specific high-priority actions—such as dodging, parrying, or chaining a combo—to interrupt an attack's recovery frames once its active frames finish, making combat feel responsive and expressive.
+        prompt_example: "Split each attack animation into `startup`, `active`, and `recovery` windows, and allow buffered dodge or combo inputs to cancel out of `recovery` frames immediately."
+      zh-Hant:
+        name: 動畫取消
+        summary: 在攻擊有效幀結束後的收招硬直期間，允許透過閃避、格擋或連段指令提前中斷剩餘動畫，使戰鬥手感更靈敏且具操作深度。
+        prompt_example: "請將每個攻擊動畫拆分為前搖（`startup`）、有效（`active`）與後搖（`recovery`）區間，並允許輸入緩衝中的閃避或連段指令在後搖期間立即觸發動畫取消（Animation Canceling）。"
+      ja:
+        name: アニメーションキャンセル
+        summary: 攻撃の有効フレーム終了後の硬直（リカバリー）中に、回避・パリィ・コンボ入力でモーションを中断して次の行動へ移行できる応答性向上テクニック。
+        prompt_example: "各攻撃アニメーションを発生（`startup`）・持続（`active`）・硬直（`recovery`）の3区間に分け、先行入力された回避やコンボ入力で硬直フレームを即座にアニメーションキャンセルできるようにしてください。"
+
+  - id: entity-component-system
+    term: Entity-Component-System (ECS)
+    tags:
+      - game-dev
+      - architecture
+      - performance
+    related:
+      - object-pooling
+      - state-machine
+    translations:
+      en:
+        name: Entity-Component-System (ECS)
+        summary: An architectural pattern that models game objects as lightweight entity IDs composed of pure data components processed in tight loops by stateless systems, replacing brittle inheritance hierarchies.
+        prompt_example: "Design the simulation layer using an Entity-Component-System (ECS) architecture: store `Position`, `Velocity`, and `Health` as plain data components in dense arrays and run `MovementSystem` and `DamageSystem` over matching archetypes."
+      zh-Hant:
+        name: 實體組件系統（ECS）
+        summary: 以輕量實體 ID、純資料組件與批次處理系統取代深層類別繼承的遊戲架構模式，兼顧功能組合彈性與記憶體快取區域性。
+        prompt_example: "請採用實體組件系統（ECS）設計模擬層：將 `Position`、`Velocity` 與 `Health` 存為連續陣列中的純資料組件，並由 `MovementSystem` 與 `DamageSystem` 針對符合的原型批次更新。"
+      ja:
+        name: エンティティ・コンポーネント・システム（ECS）
+        summary: 深いクラス継承の代わりに、軽量なエンティティID・純粋なデータコンポーネント・一括処理システムへ分離し、柔軟な構成とキャッシュ効率を両立するアーキテクチャ。
+        prompt_example: "シミュレーション層をエンティティ・コンポーネント・システム（ECS）で設計してください。`Position`・`Velocity`・`Health` を密な配列の純データとして保持し、`MovementSystem` と `DamageSystem` で対象アーキタイプを一括更新してください。"
+
+  - id: behavior-tree
+    term: Behavior Tree
+    tags:
+      - game-dev
+      - ai
+      - architecture
+    related:
+      - state-machine
+      - utility-ai
+    translations:
+      en:
+        name: Behavior Tree
+        summary: A hierarchical AI decision structure composed of control nodes (Selector, Sequence, Decorator) and action/condition leaf nodes returning `Success`, `Failure`, or `Running`, making complex NPC logic modular and debuggable.
+        prompt_example: "Implement a lightweight Behavior Tree with `Selector`, `Sequence`, `Cooldown` decorator, and `Blackboard` memory for enemy patrol, chase, line-of-sight attack, and retreat behaviors."
+      zh-Hant:
+        name: 行為樹
+        summary: 由控制節點（選擇器、序列、裝飾器）與回傳成功／失敗／執行中的葉節點組成的階層式 AI 決策架構，讓複雜 NPC 行為模組化且易於除錯。
+        prompt_example: "請實作輕量級行為樹（Behavior Tree），包含 `Selector`、`Sequence`、`Cooldown` 裝飾器與 `Blackboard` 黑板記憶體，用於驅動敵人的巡邏、追擊、視線攻擊與撤退行為。"
+      ja:
+        name: ビヘイビアツリー
+        summary: セレクター・シーケンス・デコレーターなどの制御ノードと、成功・失敗・実行中を返す葉ノードを階層的に組み合わせ、複雑なNPCのAIをモジュール化する設計手法。
+        prompt_example: "敵の巡回・追跡・視線判定付き攻撃・撤退を制御するため、`Selector`・`Sequence`・`Cooldown` デコレーターおよび `Blackboard` を備えた軽量なビヘイビアツリー（Behavior Tree）を実装してください。"
+
+  - id: utility-ai
+    term: Utility AI
+    tags:
+      - game-dev
+      - ai
+      - architecture
+    related:
+      - behavior-tree
+      - director-ai
+    translations:
+      en:
+        name: Utility AI
+        summary: An AI decision model that scores every candidate action using normalized response curves over world inputs (distance, health, ammo) and picks the highest-utility action for organic, context-aware NPCs.
+        prompt_example: "Replace the boss's hardcoded phase branches with a Utility AI scorer: evaluate `MeleeSlash`, `GapCloser`, `Heal`, and `Retreat` via normalized `[0, 1]` response curves with hysteresis to avoid rapid action oscillation."
+      zh-Hant:
+        name: 效用 AI
+        summary: 透過標準化的響應曲線評估距離、血量、彈藥等環境因子，為每個候選行動計算效用分數並擇優執行，讓 NPC 決策更自然且具情境感。
+        prompt_example: "請將頭目的寫死條件分支改寫為效用 AI（Utility AI）評分器：以 `[0, 1]` 標準化響應曲線評估 `MeleeSlash`、`GapCloser`、`Heal` 與 `Retreat`，並加入遲滯加權防止行動頻繁抖動。"
+      ja:
+        name: ユーティリティAI
+        summary: 距離・HP・残弾などの状況変数を正規化した応答曲線で各行動候補のスコアを算出し、最も効用の高い行動を選ぶことで自然で状況適応的なNPC判断を実現する手法。
+        prompt_example: "ボスの固定分岐をユーティリティAI（Utility AI）に置き換えてください。`MeleeSlash`・`GapCloser`・`Heal`・`Retreat` を `[0, 1]` の応答曲線で評価し、行動の頻繁な切り替わりを防ぐヒステリシスも加えてください。"
+
+  - id: director-ai
+    term: AI Director
+    tags:
+      - game-dev
+      - ai
+      - pacing
+    related:
+      - utility-ai
+      - procedural-loot-table
+    translations:
+      en:
+        name: AI Director
+        summary: A meta-controller that monitors player stress telemetry (health, kill rate, resource scarcity) and dynamically adjusts enemy wave intensity, spawn timing, and recovery drops to maintain compelling tension-and-release pacing.
+        prompt_example: "Build an AI Director state machine with `BuildUp`, `Peak`, and `Relax` phases that tracks player intensity score and throttles enemy spawn budgets and health pack drop rates accordingly."
+      zh-Hant:
+        name: AI 導演系統
+        summary: 持續監測玩家壓力指標（血量、擊殺節奏、資源存量）並動態調整敵人波次、生成時機與補給掉落的總控系統，藉此維持張弛有度的遊戲節奏。
+        prompt_example: "請建立包含 `BuildUp`、`Peak` 與 `Relax` 階段的 AI 導演系統（AI Director），根據玩家即時壓力分數動態調節敵人生成預算與補血道具的出現頻率。"
+      ja:
+        name: AIディレクター
+        summary: プレイヤーのHP・撃破ペース・資源残量などの負荷指標を監視し、敵の出現強度や回復アイテムの供給を動的制御して緩急あるゲーム展開を維持するメタ制御システム。
+        prompt_example: "`BuildUp`・`Peak`・`Relax` のフェーズを持つAIディレクター（AI Director）を実装してください。プレイヤーの緊張度スコアに応じて敵スポーン予算と回復ドロップ率を動的に調整してください。"
+
+  - id: command-pattern-input
+    term: Command Pattern for Input & Replays
+    tags:
+      - game-dev
+      - architecture
+      - controls
+    related:
+      - input-buffering
+      - state-machine
+      - undoable-action
+      - event-sourcing
+    translations:
+      en:
+        name: Command Pattern for Input & Replays
+        summary: Encapsulating player actions as timestamped, serializable command objects decoupled from physical keys, enabling runtime key remapping, undo, AI-driven actors, and deterministic replay playback.
+        prompt_example: "Refactor player controls to emit immutable `InputCommand` records (tick, action ID, axis vector) into a command queue so the same simulation loop supports live play, key remapping, and deterministic replay playback."
+      zh-Hant:
+        name: 指令模式輸入與重播
+        summary: 將玩家操作封裝為與實體按鍵解耦、具時間戳且可序列化的指令物件，一次支援自訂按鍵、復原操作、AI 控制與確定性重播。
+        prompt_example: "請重構玩家輸入層，將操作封裝為不可變的 `InputCommand` 記錄（包含 tick、動作 ID 與方向向量）送入指令佇列，讓同一套模擬迴圈同時支援即時遊玩、按鍵重設與確定性重播。"
+      ja:
+        name: 入力・リプレイ向けコマンドパターン
+        summary: プレイヤー操作を物理キーから分離したシリアライズ可能なコマンドオブジェクトとして表現し、キーコンフィグ・アンドゥ・AI制御・決定論的リプレイを統一的に実現する設計。
+        prompt_example: "プレイヤー入力をリファクタリングし、tick・アクションID・方向ベクトルを持つ不変の `InputCommand` をコマンドキューへ送る構造にして、通常操作・キー変更・決定論的リプレイを同一ループで扱えるようにしてください。"
+
+  - id: camera-deadzone-and-lookahead
+    term: Camera Deadzone & Lookahead
+    tags:
+      - game-dev
+      - camera
+      - game-feel
+    related:
+      - spring-damper-camera
+      - screen-shake-trauma
+    translations:
+      en:
+        name: Camera Deadzone & Lookahead
+        summary: Keeping the camera stationary while the player moves inside a central deadzone rectangle, while biasing the framing ahead of the player's facing or velocity direction so upcoming hazards stay visible.
+        prompt_example: "Implement a 2D follow camera with a configurable center deadzone box and velocity-based horizontal lookahead that smoothly shifts framing in the player's travel direction without snapping on quick turnarounds."
+      zh-Hant:
+        name: 鏡頭死區與前瞻偏移
+        summary: 玩家在畫面中央死區內微調移動時維持鏡頭穩定，並依移動方向或速度將視野向前偏移，讓玩家能提前看清前方地形與威脅。
+        prompt_example: "請實作 2D 跟隨鏡頭，加入可設定尺寸的中央死區（Deadzone）與依速度計算的水平前瞻偏移（Lookahead），讓鏡頭平滑朝行進方向偏移且快速轉身時不生硬跳動。"
+      ja:
+        name: カメラデッドゾーンとルックアヘッド
+        summary: 中央のデッドゾーン内の微小移動ではカメラを動かさず酔いを抑えつつ、進行方向へ視界を先読みオフセットして前方の障害物や敵を視認しやすくするカメラ設計。
+        prompt_example: "設定可能な中央デッドゾーンと速度ベースの前方ルックアヘッドを備えた2D追従カメラを実装してください。急な切り返しでもカメラが跳ねないように滑らかに視界をシフトさせてください。"
+
+  - id: spring-damper-camera
+    term: Spring-Damper Smoothing
+    tags:
+      - game-dev
+      - camera
+      - game-feel
+    related:
+      - camera-deadzone-and-lookahead
+      - screen-shake-trauma
+      - motion-choreography
+    translations:
+      en:
+        name: Spring-Damper Smoothing
+        summary: Using critically damped or underdamped harmonic spring equations instead of raw `lerp(a, b, 0.1)` to produce frame-rate-independent, velocity-preserving motion for cameras, reticles, and HUD elements.
+        prompt_example: "Replace the frame-rate-dependent `lerp(camPos, targetPos, 0.1)` call with a critically damped spring-damper function (`smoothDamp`) that preserves camera velocity and behaves identically at 30, 60, and 144 FPS."
+      zh-Hant:
+        name: 彈簧阻尼平滑
+        summary: 以臨界阻尼或欠阻尼彈簧方程式取代依賴幀率的固定係數 `lerp`，為鏡頭跟隨、準星與 UI 動態提供與幀率無關且保留慣性的平滑運動。
+        prompt_example: "請將依賴幀率的 `lerp(camPos, targetPos, 0.1)` 替換為臨界阻尼彈簧函式（`smoothDamp`），保留鏡頭移動速度並確保在 30、60 與 144 FPS 下手感完全一致。"
+      ja:
+        name: スプリングダンパー補間
+        summary: フレームレート依存の単純な `lerp` ではなく臨界減衰・不足減衰のバネ方程式を用いることで、速度の連続性を保ちつつどのFPSでも同一のカメラ・UI追従挙動を実現する手法。
+        prompt_example: "フレームレート依存の `lerp(camPos, targetPos, 0.1)` を臨界減衰スプリングダンパー関数（`smoothDamp`）に置き換え、30・60・144 FPSのいずれでも同じ追従感になるようにしてください。"
+
+  - id: procedural-loot-table
+    term: Weighted Loot Table & Pity System
+    tags:
+      - game-dev
+      - economy
+      - progression
+    related:
+      - director-ai
+    translations:
+      en:
+        name: Weighted Loot Table & Pity System
+        summary: Selecting drops via cumulative weight tables paired with a bad-luck protection counter that progressively boosts rare item odds until a drop occurs, preventing frustrating RNG droughts.
+        prompt_example: "Implement a data-driven weighted loot table with a persisted pity counter: increase the legendary drop weight by `+10%` after 5 consecutive misses, guarantee a drop at 10 misses, and reset the counter on success."
+      zh-Hant:
+        name: 權重掉落表與保底機制
+        summary: 透過累積權重表決定道具掉落，並搭配隨未中獎次數遞增稀有機率的保底計數器，在保留隨機驚喜的同時避免極端非酋體驗。
+        prompt_example: "請實作資料驅動的權重掉落表與持久化保底計數器（Pity System）：連續 5 次未抽中傳說道具後每次提升 `+10%` 權重，滿 10 次必定掉落並在成功後歸零計數。"
+      ja:
+        name: 重み付きルートテーブルと天井システム
+        summary: 累積重みテーブルによる抽選に、連続ハズレ回数に応じてレア確率を段階的に引き上げる救済カウンター（天井）を組み合わせ、極端な下振れ体験を防ぐ設計。
+        prompt_example: "データ駆動の重み付きルートテーブルと永続化された天井カウンター（Pity System）を実装してください。レジェンダリーが5回連続で外れたら毎回重みを `+10%` 増加させ、10回目で確定ドロップしてカウンターをリセットしてください。"

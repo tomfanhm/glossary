@@ -21,6 +21,21 @@ tags:
 - [Skeleton Screen](#skeleton-screen)
 - [Affordance](#affordance)
 - [Micro-interaction](#micro-interaction)
+- [Command Palette](#command-palette)
+- [Inline Editing](#inline-editing)
+- [Contextual Toolbar](#contextual-toolbar)
+- [Destructive Confirmation](#destructive-confirmation)
+- [Undoable Action](#undoable-action)
+- [Direct Manipulation](#direct-manipulation)
+- [Smart Defaults](#smart-defaults)
+- [Faceted Search](#faceted-search)
+- [Bulk Actions](#bulk-actions)
+- [Contextual Onboarding](#contextual-onboarding)
+- [Autosave with Status Indicator](#autosave-with-status-indicator)
+- [Master-Detail Pattern](#master-detail-pattern)
+- [Inline Validation](#inline-validation)
+- [Actionable Error State](#actionable-error-state)
+- [Spatial Continuity](#spatial-continuity)
 
 ---
 
@@ -36,7 +51,7 @@ Refactor the settings form using progressive disclosure: show only the 3 basic f
 
 **Tags:** `ux` `information-architecture` `forms`
 
-**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Empty State](./interaction-patterns.md#empty-state)
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Empty State](./interaction-patterns.md#empty-state) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Disclosure & Accordion Semantics](../frontend/accessibility-engineering.md#disclosure-accordion-semantics) · [Progressive Tool Disclosure](../ai-engineering/agent-workflows.md#progressive-tool-disclosure)
 
 ---
 
@@ -52,7 +67,7 @@ Add an empty state to the projects list when there are no items: display a short
 
 **Tags:** `ux` `onboarding` `feedback`
 
-**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding)
 
 ---
 
@@ -68,7 +83,7 @@ Replace the full-page loading spinner on the user profile page with a skeleton s
 
 **Tags:** `ux` `loading` `perceived-performance`
 
-**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state)
+**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Suspense Boundary](../frontend/rendering-and-architecture.md#suspense-boundary)
 
 ---
 
@@ -84,7 +99,7 @@ Improve the affordance of the draggable Kanban cards by adding a subtle grip ico
 
 **Tags:** `ux` `visual-design` `usability`
 
-**Related Terms:** [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+**Related Terms:** [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation)
 
 ---
 
@@ -100,4 +115,244 @@ Add a subtle micro-interaction to the 'Copy API Key' button: briefly morph the c
 
 **Tags:** `ux` `animation` `feedback`
 
-**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Optimistic UI](../frontend/performance.md#optimistic-ui)
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [Hitstop](../game-dev/mechanics.md#hitstop)
+
+---
+
+## Command Palette
+
+A keyboard-triggered universal search and action overlay (typically Cmd+K / Ctrl+K) that lets power users jump to pages or run commands without touching the mouse.
+
+**Prompt Example:**
+
+```text
+Design a Cmd+K command palette that supports fuzzy search across navigation routes, recent documents, and quick actions, with arrow-key selection and keyboard shortcut hints.
+```
+
+**Tags:** `ux` `keyboard-navigation` `productivity`
+
+**Related Terms:** [Faceted Search](./interaction-patterns.md#faceted-search) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Scoped Keyboard Shortcuts](../frontend/accessibility-engineering.md#scoped-keyboard-shortcuts) · [`aria-activedescendant` Virtual Focus](../frontend/accessibility-engineering.md#aria-activedescendant-virtual-focus)
+
+---
+
+## Inline Editing
+
+Allow users to click and modify content directly in its viewing context instead of opening a separate edit page or modal dialog.
+
+**Prompt Example:**
+
+```text
+Enable inline editing for task titles and due dates on the issue detail view: clicking the title turns it into a focused input, Enter commits, and Escape cancels.
+```
+
+**Tags:** `ux` `forms` `productivity`
+
+**Related Terms:** [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Affordance](./interaction-patterns.md#affordance)
+
+---
+
+## Contextual Toolbar
+
+A floating set of controls that appears adjacent to a user's active selection and disappears when nothing is selected, keeping the workspace uncluttered.
+
+**Prompt Example:**
+
+```text
+Add a contextual toolbar above selected text in the rich-text editor offering bold, italic, link, and comment actions, positioned cleanly without clipping the viewport edges.
+```
+
+**Tags:** `ux` `editing` `progressive-disclosure`
+
+**Related Terms:** [Bulk Actions](./interaction-patterns.md#bulk-actions) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Destructive Confirmation
+
+Intentional protective friction—such as typing a resource name or holding a button—reserved strictly for irreversible, high-impact actions so users never trigger them by reflex.
+
+**Prompt Example:**
+
+```text
+Implement a destructive confirmation dialog for deleting a workspace: require the user to type the workspace slug before enabling the red 'Delete Workspace' button, and clearly list what data will be permanently lost.
+```
+
+**Tags:** `ux` `safety` `friction`
+
+**Related Terms:** [Undoable Action](./interaction-patterns.md#undoable-action) · [Actionable Error State](./interaction-patterns.md#actionable-error-state) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Human-in-the-Loop (HITL) Approval](../ai-engineering/agent-workflows.md#human-in-the-loop-hitl-approval)
+
+---
+
+## Undoable Action
+
+Execute reversible operations immediately without an annoying confirmation popup, paired with a non-blocking toast offering a timed Undo trigger.
+
+**Prompt Example:**
+
+```text
+Replace the archive confirmation modal with an undoable action: archive the conversation immediately and display a 6-second bottom toast with an 'Undo' button that restores it in place.
+```
+
+**Tags:** `ux` `feedback` `safety`
+
+**Related Terms:** [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Command Pattern for Input & Replays](../game-dev/mechanics.md#command-pattern-for-input-replays)
+
+---
+
+## Direct Manipulation
+
+Let users interact with visual representations of objects directly—dragging, resizing, scrubbing, or reordering—with continuous real-time feedback instead of filling out indirect forms.
+
+**Prompt Example:**
+
+```text
+Upgrade the calendar scheduler with direct manipulation so users can drag event blocks to reschedule and pull bottom handles to resize duration in 15-minute snaps with live time previews.
+```
+
+**Tags:** `ux` `interaction` `usability`
+
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Spatial Continuity](./interaction-patterns.md#spatial-continuity)
+
+---
+
+## Smart Defaults
+
+Pre-populate form fields, filters, and settings with the most probable context-aware values so users can finish common tasks with minimal typing.
+
+**Prompt Example:**
+
+```text
+Apply smart defaults to the invoice creation form: auto-detect the user's currency and timezone, default the due date to Net 30, and pre-fill the next sequential invoice number.
+```
+
+**Tags:** `ux` `forms` `onboarding`
+
+**Related Terms:** [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Inline Validation](./interaction-patterns.md#inline-validation)
+
+---
+
+## Faceted Search
+
+Combine keyword search with multi-dimensional, combinable filters that show live result counts per facet and active filter chips for one-click removal.
+
+**Prompt Example:**
+
+```text
+Build a faceted search sidebar for the catalog with multi-select category, price range, and availability facets, displaying live item counts next to each option and removable filter pills above the results.
+```
+
+**Tags:** `ux` `search` `filtering`
+
+**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Empty State](./interaction-patterns.md#empty-state) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Structured Query Filtering & Sorting](../backend/api-design.md#structured-query-filtering-sorting)
+
+---
+
+## Bulk Actions
+
+Enable multi-row selection (including Shift-click range select) paired with a floating action bar so users can batch-update, tag, or delete many items at once.
+
+**Prompt Example:**
+
+```text
+Add bulk actions to the notifications table: support checkbox selection with Shift-click ranges, show a sticky bottom action bar with the selected count, and offer 'Mark Read', 'Assign', and 'Archive' controls.
+```
+
+**Tags:** `ux` `tables` `productivity`
+
+**Related Terms:** [Contextual Toolbar](./interaction-patterns.md#contextual-toolbar) · [Undoable Action](./interaction-patterns.md#undoable-action)
+
+---
+
+## Contextual Onboarding
+
+Deliver lightweight, just-in-time tips or checklists triggered at the moment a user encounters a feature, instead of forcing them through a front-loaded 8-step modal tour.
+
+**Prompt Example:**
+
+```text
+Replace the blocking welcome carousel with contextual onboarding: show a dismissible inline checklist on the dashboard and trigger a one-line coach mark the first time the user opens the automation builder.
+```
+
+**Tags:** `ux` `onboarding` `guidance`
+
+**Related Terms:** [Empty State](./interaction-patterns.md#empty-state) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Autosave with Status Indicator
+
+Persist changes continuously in the background while surfacing an unmistakable live status ('Saving...', 'Saved just now', or 'Offline — retrying') so users never worry about losing work.
+
+**Prompt Example:**
+
+```text
+Add autosave with a status indicator to the document editor header: save edits after a brief pause, transition smoothly between 'Saving...', 'Saved', and 'Save failed — Retry', and warn before closing only when unsynced edits exist.
+```
+
+**Tags:** `ux` `forms` `feedback`
+
+**Related Terms:** [Inline Editing](./interaction-patterns.md#inline-editing) · [Actionable Error State](./interaction-patterns.md#actionable-error-state) · [Debounce](../frontend/performance.md#debounce) · [Offline Mutation Queue](../frontend/state-and-data-fetching.md#offline-mutation-queue)
+
+---
+
+## Master-Detail Pattern
+
+Display a scannable list of items in a persistent side pane alongside the selected item's full detail view, allowing rapid inspection without full-page navigation or losing scroll position.
+
+**Prompt Example:**
+
+```text
+Refactor the support ticket inbox into a master-detail layout: keep the filterable ticket list on the left with clear active-row highlighting and render the conversation thread in the right pane, collapsing to a stacked drill-down on mobile.
+```
+
+**Tags:** `ux` `navigation` `layout`
+
+**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Bulk Actions](./interaction-patterns.md#bulk-actions) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state)
+
+---
+
+## Inline Validation
+
+Validate individual form fields right where the user is typing—following 'reward early, punish late' by showing errors on blur or submit while clearing them immediately once corrected.
+
+**Prompt Example:**
+
+```text
+Implement inline validation on the signup form: validate email and password rules on blur (never while typing the first character), show specific fix guidance below the field, and clear the error state the instant the input becomes valid.
+```
+
+**Tags:** `ux` `forms` `feedback`
+
+**Related Terms:** [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Actionable Error State](./interaction-patterns.md#actionable-error-state) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation) · [Programmatic Error Association](../frontend/accessibility-engineering.md#programmatic-error-association)
+
+---
+
+## Actionable Error State
+
+An error presentation that explains what went wrong in plain human language, preserves the user's unsaved input, and provides a direct next step such as Retry, Edit, or Contact Support.
+
+**Prompt Example:**
+
+```text
+Replace the generic 'Something went wrong (500)' alert on checkout with an actionable error state that preserves the entered shipping address, explains that the card was not charged, and offers a one-click 'Retry Payment' button.
+```
+
+**Tags:** `ux` `feedback` `resilience`
+
+**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Empty State](./interaction-patterns.md#empty-state) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Error Boundary](../frontend/rendering-and-architecture.md#error-boundary) · [ARIA Live Regions](../frontend/accessibility-engineering.md#aria-live-regions)
+
+---
+
+## Spatial Continuity
+
+Maintain a coherent visual connection—such as morphing a clicked card into its detail header—so users understand where a new view came from and how to return.
+
+**Prompt Example:**
+
+```text
+Use spatial continuity when opening a photo gallery item: smoothly expand the thumbnail from its grid position into the lightbox view and collapse it back to the exact slot on close, honoring reduced-motion preferences.
+```
+
+**Tags:** `ux` `animation` `navigation`
+
+**Related Terms:** [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)

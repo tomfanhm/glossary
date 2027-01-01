@@ -1,0 +1,439 @@
+domain: security
+topic: web-and-api-defense
+title:
+  en: Web & API Defense
+  zh-Hant: Web 與 API 防禦
+  ja: WebおよびAPI防御
+description:
+  en: Concrete browser, HTTP, and API hardening mechanisms that prevent injection, access bypass, request forgery, and abuse in production applications.
+  zh-Hant: 防範注入攻擊、越權存取、請求偽造與介面濫用的瀏覽器、HTTP 與 API 實戰防禦機制。
+  ja: インジェクション、認可バイパス、リクエスト偽造、API悪用を防ぐための実践的なブラウザ・HTTP・API防御メカニズム。
+terms:
+  - id: content-security-policy
+    term: Content Security Policy (CSP) with Nonces
+    tags:
+      - security
+      - web
+      - xss
+    related:
+      - output-encoding-sanitization
+      - http-security-headers
+      - subresource-integrity
+      - hydration
+    translations:
+      en:
+        name: Content Security Policy (CSP) with Nonces
+        summary: "An HTTP response header that restricts which scripts, styles, frames, and origins a browser may execute or load, using per-request cryptographic nonces instead of `unsafe-inline` to neutralize XSS."
+        prompt_example: "Add strict nonce-based Content Security Policy middleware: generate a fresh 128-bit base64 nonce per request, set `script-src 'strict-dynamic' 'nonce-<val>'`, disallow `unsafe-inline` and `unsafe-eval`, set `object-src 'none'` and `frame-ancestors 'none'`, and pass the nonce into SSR script tags."
+      zh-Hant:
+        name: 搭配 Nonce 的內容安全政策（CSP）
+        summary: "透過 HTTP 回應標頭限制瀏覽器可執行的腳本與載入來源，並使用每次請求動態產生的加密 Nonce 取代 `unsafe-inline`，有效阻斷 XSS 攻擊。"
+        prompt_example: "請實作嚴格的 Nonce 型內容安全政策（CSP）中介軟體：每次請求產生 128 位元 base64 Nonce、設定 `script-src 'strict-dynamic' 'nonce-<val>'`、禁用 `unsafe-inline` 與 `unsafe-eval`、設定 `object-src 'none'` 與 `frame-ancestors 'none'`，並將 Nonce 注入 SSR `<script>` 標籤。"
+      ja:
+        name: Nonceを用いたコンテンツセキュリティポリシー（CSP）
+        summary: "ブラウザが実行・読み込みできるスクリプトやオリジンをHTTPヘッダーで制限し、`unsafe-inline` の代わりにリクエストごとの暗号学的Nonceを用いてXSSを無力化する仕組み。"
+        prompt_example: "厳格なNonceベースのCSPミドルウェアを実装してください。リクエストごとに128ビットのbase64 Nonceを生成し、`script-src 'strict-dynamic' 'nonce-<val>'`、`object-src 'none'`、`frame-ancestors 'none'` を設定して `unsafe-inline`/`unsafe-eval` を禁止し、SSRのscriptタグへNonceを渡してください。"
+
+  - id: csrf-synchronizer-token
+    term: CSRF Protection & SameSite Cookies
+    tags:
+      - security
+      - web
+      - cookies
+    related:
+      - session-fixation-protection
+      - cors-strict-origin
+      - http-security-headers
+    translations:
+      en:
+        name: CSRF Protection & SameSite Cookies
+        summary: "Defend state-changing browser endpoints against Cross-Site Request Forgery by combining `SameSite=Lax` or `Strict` cookies with verified Origin/Fetch-Metadata headers and per-session CSRF synchronizer tokens."
+        prompt_example: "Protect all state-changing routes (`POST`, `PUT`, `PATCH`, `DELETE`) against CSRF: verify `Sec-Fetch-Site` and `Origin` headers against our allowlist, enforce `SameSite=Lax` on session cookies, and require an HMAC-signed CSRF synchronizer token bound to the session."
+      zh-Hant:
+        name: CSRF 防護與 SameSite Cookie
+        summary: "結合 `SameSite=Lax` 或 `Strict` Cookie、Origin／Fetch Metadata 標頭驗證與工作階段綁定的同步權杖，防範跨站請求偽造（CSRF）對狀態變更端點的攻擊。"
+        prompt_example: "請為所有狀態變更路由（`POST`、`PUT`、`PATCH`、`DELETE`）加上 CSRF 防護：核對 `Sec-Fetch-Site` 與 `Origin` 白名單、工作階段 Cookie 強制設定 `SameSite=Lax`，並驗證綁定至當前工作階段的 HMAC 簽章 CSRF 同步權杖。"
+      ja:
+        name: CSRF対策とSameSite Cookie
+        summary: "`SameSite=Lax` または `Strict` 属性付きCookie、Origin／Fetch Metadataヘッダー検証、セッション紐付けの同期トークンを組み合わせてクロスサイトリクエストフォージェリを防ぐ対策。"
+        prompt_example: "状態変更を伴う全ルート（`POST`/`PUT`/`PATCH`/`DELETE`）にCSRF対策を追加してください。`Sec-Fetch-Site` と `Origin` を許可リストで検証し、セッションCookieに `SameSite=Lax` を強制したうえで、セッションに紐づくHMAC署名付きCSRF同期トークンを必須にしてください。"
+
+  - id: ssrf-prevention
+    term: SSRF Prevention & Egress Allowlisting
+    tags:
+      - security
+      - api
+      - network
+    related:
+      - webhook-signature-verification
+      - open-redirect-prevention
+      - indirect-prompt-injection
+    translations:
+      en:
+        name: SSRF Prevention & Egress Allowlisting
+        summary: "Block Server-Side Request Forgery by restricting outbound user-supplied URLs to HTTPS allowlisted hosts, resolving DNS before connecting, rejecting private/link-local/metadata IP ranges, and disabling unsafe redirects."
+        prompt_example: "Harden the webhook delivery and URL preview fetcher against SSRF: allow only `https://`, resolve DNS and reject loopback (`127.0.0.0/8`, `::1`), RFC 1918 private networks, and cloud metadata (`169.254.169.254`), pin the resolved IP to prevent DNS rebinding, and re-validate every redirect hop."
+      zh-Hant:
+        name: SSRF 防護與對外連線白名單
+        summary: "透過限制使用者提供網址僅能使用 HTTPS、連線前解析並封鎖內網／雲端中繼資料 IP 區段，以及禁止未驗證重新導向，防範伺服器端請求偽造（SSRF）。"
+        prompt_example: "請強化 Webhook 派送與網址預覽擷取器的 SSRF 防護：僅允許 `https://`，連線前解析 DNS 並拒絕迴路（`127.0.0.0/8`、`::1`）、RFC 1918 私有網段與雲端中繼資料 IP（`169.254.169.254`），鎖定已解析 IP 防範 DNS 重綁定，並重新驗證每次重新導向。"
+      ja:
+        name: SSRF対策と送信先許可リスト
+        summary: "ユーザー指定URLへのサーバー側リクエストをHTTPSのみに制限し、接続前にDNS解決してプライベートIPやクラウドメタデータIPを拒否し、安全なリダイレクト検証を行うことでSSRFを防ぐ手法。"
+        prompt_example: "Webhook送信とURLプレビュー取得処理をSSRF対策で強化してください。`https://` のみ許可し、DNS解決後にループバック・RFC 1918プライベート網・メタデータIP（`169.254.169.254`）を拒否し、DNSリバインディング防止のため解決済みIPへ固定接続し、リダイレクト先も毎回再検証してください。"
+
+  - id: bola-idor-prevention
+    term: BOLA / IDOR Prevention
+    tags:
+      - security
+      - api
+      - authorization
+    related:
+      - tenant-isolation
+      - row-level-security
+      - fail-closed-authorization
+      - authoritative-server
+    translations:
+      en:
+        name: BOLA / IDOR Prevention
+        summary: "Prevent Broken Object Level Authorization (IDOR) by scoping every object lookup directly to the authenticated principal's ownership or tenant context rather than trusting client-supplied resource IDs."
+        prompt_example: "Eliminate BOLA/IDOR across `/v1/invoices/:id` and `/v1/projects/:id`: query records with `WHERE id = $1 AND tenant_id = $2` using `req.auth.tenantId`, replace sequential integer IDs with UUIDv7, and return 404 (not 403) when a record belongs to another tenant."
+      zh-Hant:
+        name: BOLA／IDOR 越權存取防護
+        summary: "在每次物件查詢與操作時皆強制以已驗證身分的擁有權或租戶範圍作為條件，絕不單憑客戶端傳入的資源 ID 直接存取，以防範物件層級授權失效（BOLA／IDOR）。"
+        prompt_example: "請消除 `/v1/invoices/:id` 與 `/v1/projects/:id` 的 BOLA／IDOR 風險：所有查詢必須帶入 `WHERE id = $1 AND tenant_id = $2`（取自 `req.auth.tenantId`），改用 UUIDv7 取代遞增整數 ID，存取他租戶資源時統一回傳 404 以避免暴露存在性。"
+      ja:
+        name: BOLA／IDOR（オブジェクトレベル認可不備）対策
+        summary: "クライアント指定のリソースIDをそのまま信用せず、すべてのオブジェクト取得・更新クエリに認証済み主体の所有者・テナント条件を強制して越権アクセスを防ぐ対策。"
+        prompt_example: "`/v1/invoices/:id` と `/v1/projects/:id` のBOLA/IDORを排除してください。`req.auth.tenantId` を用いて常に `WHERE id = $1 AND tenant_id = $2` で検索し、連番IDをUUIDv7へ置き換え、他テナントのIDには存在秘匿のため404を返してください。"
+
+  - id: mass-assignment-protection
+    term: Mass Assignment Protection
+    tags:
+      - security
+      - api
+      - validation
+    related:
+      - bola-idor-prevention
+      - prototype-pollution-defense
+      - contract-first-api
+    translations:
+      en:
+        name: Mass Assignment Protection
+        summary: "Bind incoming request payloads only through strict schema allowlists (DTOs) so attackers cannot overwrite sensitive fields like `role`, `isAdmin`, `tenantId`, or `subscriptionStatus` by injecting extra JSON keys."
+        prompt_example: "Add mass assignment protection to `PATCH /v1/users/me`: validate the request body with a strict Zod schema (`z.object({ displayName, timezone }).strict()`), explicitly pick allowed columns when updating the ORM model, and reject unexpected properties."
+      zh-Hant:
+        name: 大量指派防護（Mass Assignment Protection）
+        summary: "透過嚴格的結構描述白名單（DTO）過濾輸入欄位，避免直接將請求本文傳入 ORM 更新方法而讓攻擊者竄改 `role`、`isAdmin` 或 `tenantId` 等敏感屬性。"
+        prompt_example: "請為 `PATCH /v1/users/me` 加上大量指派防護（Mass Assignment Protection）：使用嚴格的 Zod schema（`z.object({ displayName, timezone }).strict()`）驗證請求本文，更新 ORM 時明確挑選允許欄位並拒絕未定義屬性。"
+      ja:
+        name: マスアサインメント対策
+        summary: "厳格なスキーマ許可リスト（DTO）を通してのみ入力をバインドし、余分なJSONキーを注入して `role`・`isAdmin`・`tenantId` などの機密フィールドを不正上書きされる脆弱性を防ぐ対策。"
+        prompt_example: "`PATCH /v1/users/me` にマスアサインメント対策（Mass Assignment Protection）を導入してください。`z.object({ displayName, timezone }).strict()` のような厳格なZodスキーマで検証し、ORM更新時は許可カラムのみ明示的にマッピングして未知プロパティを拒否してください。"
+
+  - id: parameterized-queries
+    term: Parameterized Queries & SQL Injection Defense
+    tags:
+      - security
+      - database
+      - injection
+    related:
+      - row-level-security
+      - output-encoding-sanitization
+      - structured-query-filtering
+    translations:
+      en:
+        name: Parameterized Queries & SQL Injection Defense
+        summary: "Separate SQL structure from untrusted data using bound parameters and strict identifier allowlists for dynamic `ORDER BY` or table names, eliminating SQL injection even in complex search queries."
+        prompt_example: "Audit all raw database queries in `src/repositories/`: convert every string-interpolated filter into bound parameterized queries (`$1`, `$2`), and validate dynamic `sortBy` and `sortDir` parameters against an explicit `Map` allowlist of column names."
+      zh-Hant:
+        name: 參數化查詢與 SQL 注入防禦
+        summary: "使用綁定參數嚴格分離 SQL 語法結構與不可信資料，並對動態排序欄位（`ORDER BY`）套用明確白名單，徹底根除 SQL 注入漏洞。"
+        prompt_example: "請稽核 `src/repositories/` 中的所有原生 SQL 查詢：將字串拼接的過濾條件全數改為參數化查詢（`$1`、`$2`），並針對動態 `sortBy` 與 `sortDir` 參數建立明確的欄位白名單 `Map` 驗證。"
+      ja:
+        name: パラメータ化クエリとSQLインジェクション対策
+        summary: "バインドパラメータによってSQL構文と信頼できない入力データを完全に分離し、動的な `ORDER BY` 句や識別子には厳格な許可リストを適用してSQLインジェクションを根絶する手法。"
+        prompt_example: "`src/repositories/` 内の生SQLクエリをすべて監査してください。文字列結合の条件句をバインドパラメータ（`$1`、`$2`）へ変換し、動的な `sortBy`・`sortDir` パラメータは明示的なカラム許可リスト `Map` で検証してください。"
+
+  - id: cors-strict-origin
+    term: Strict CORS Origin Allowlisting
+    tags:
+      - security
+      - web
+      - api
+    related:
+      - csrf-synchronizer-token
+      - http-security-headers
+    translations:
+      en:
+        name: Strict CORS Origin Allowlisting
+        summary: "Validate the `Origin` header against an exact list of trusted origins rather than reflecting arbitrary origins or combining `*` with `Access-Control-Allow-Credentials: true`, preventing cross-origin data theft."
+        prompt_example: "Fix the CORS middleware to enforce strict origin allowlisting: compare `req.headers.origin` by exact string equality against `ALLOWED_ORIGINS`, never reflect unknown origins or `null`, set `Vary: Origin`, and only enable `credentials: true` for explicitly trusted first-party origins."
+      zh-Hant:
+        name: 嚴格 CORS 來源白名單
+        summary: "以精確比對的受信任來源清單驗證 `Origin` 標頭，絕不直接反射任意請求來源或將萬用字元搭配憑證傳送，防止跨來源敏感資料遭竊取。"
+        prompt_example: "請修正 CORS 中介軟體以落實嚴格來源白名單（Strict CORS Origin Allowlisting）：以精確字串比對 `req.headers.origin` 是否在 `ALLOWED_ORIGINS` 中，絕不反射未知來源或 `null`，加上 `Vary: Origin`，且僅對明確信任的第一方來源啟用 `credentials: true`。"
+      ja:
+        name: 厳格なCORSオリジン許可リスト
+        summary: "`Origin` ヘッダーを任意の値で反射したりワイルドカードと認証情報許可を併用したりせず、信頼済みオリジンの完全一致リストで検証してクロスオリジン情報漏洩を防ぐ設定。"
+        prompt_example: "CORSミドルウェアを厳格なオリジン許可リスト方式に修正してください。`req.headers.origin` を `ALLOWED_ORIGINS` と完全一致比較し、未知オリジンや `null` の反射を禁止し、`Vary: Origin` を付与して信頼済みファーストパーティのみ `credentials: true` を許可してください。"
+
+  - id: webhook-signature-verification
+    term: Webhook HMAC Signature & Replay Protection
+    tags:
+      - security
+      - api
+      - webhooks
+    related:
+      - webhook
+      - idempotency
+      - ssrf-prevention
+    translations:
+      en:
+        name: Webhook HMAC Signature & Replay Protection
+        summary: "Authenticate inbound webhooks by computing an HMAC-SHA256 over the raw unparsed request body and timestamp header, verifying it in constant time, and rejecting stale timestamps or replayed event IDs."
+        prompt_example: "Harden `POST /webhooks/payments` with HMAC signature and replay protection: capture the raw body buffer before JSON parsing, verify `HMAC-SHA256(secret, timestamp + '.' + rawBody)` using `crypto.timingSafeEqual`, reject timestamps older than 5 minutes, and deduplicate event IDs."
+      zh-Hant:
+        name: Webhook HMAC 簽章驗證與防重放
+        summary: "使用未經解析的原始請求本文與時間戳標頭計算 HMAC-SHA256，以常數時間比對簽章，並拒絕過期時間戳或重複事件 ID，確保 Webhook 來源真實且無法重放。"
+        prompt_example: "請強化 `POST /webhooks/payments` 的 Webhook 簽章與防重放機制：在 JSON 解析前保留原始 Buffer，使用 `crypto.timingSafeEqual` 驗證 `HMAC-SHA256(secret, timestamp + '.' + rawBody)`，拒絕超過 5 分鐘的時間戳並對事件 ID 去重。"
+      ja:
+        name: Webhook HMAC署名検証とリプレイ防止
+        summary: "JSONパース前の生リクエストボディとタイムスタンプヘッダーからHMAC-SHA256を算出し、定数時間比較で検証したうえで古いタイムスタンプや重複イベントIDを拒否する防御手法。"
+        prompt_example: "`POST /webhooks/payments` にHMAC署名検証とリプレイ防止を実装してください。JSONパース前の生バッファに対して `HMAC-SHA256(secret, timestamp + '.' + rawBody)` を `crypto.timingSafeEqual` で検証し、5分以上古いタイムスタンプと重複イベントIDを拒否してください。"
+
+  - id: http-security-headers
+    term: HTTP Security Headers Hardening
+    tags:
+      - security
+      - web
+      - headers
+    related:
+      - content-security-policy
+      - cors-strict-origin
+      - subresource-integrity
+    translations:
+      en:
+        name: HTTP Security Headers Hardening
+        summary: "Configure defensive response headers (`Strict-Transport-Security`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`) to lock down browser behaviors against downgrade, MIME sniffing, and clickjacking attacks."
+        prompt_example: "Add a security headers middleware applying `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Cross-Origin-Opener-Policy: same-origin`, and a minimal `Permissions-Policy`."
+      zh-Hant:
+        name: HTTP 安全標頭強化
+        summary: "設定 `Strict-Transport-Security`、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`Permissions-Policy` 與 `Cross-Origin-Opener-Policy` 等防禦標頭，防止降級攻擊、MIME 嗅探與點擊劫持。"
+        prompt_example: "請新增安全標頭中介軟體，統一套用 `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Cross-Origin-Opener-Policy: same-origin` 與最小化 `Permissions-Policy`。"
+      ja:
+        name: HTTPセキュリティヘッダー強化
+        summary: "`Strict-Transport-Security`、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`Permissions-Policy`、`Cross-Origin-Opener-Policy` などを設定し、ダウングレード・MIMEスニッフィング・クリックジャッキングを防ぐ対策。"
+        prompt_example: "`Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`、`X-Content-Type-Options: nosniff`、`Referrer-Policy: strict-origin-when-cross-origin`、`Cross-Origin-Opener-Policy: same-origin` および最小権限の `Permissions-Policy` を付与するミドルウェアを追加してください。"
+
+  - id: output-encoding-sanitization
+    term: Context-Aware Output Encoding & HTML Sanitization
+    tags:
+      - security
+      - web
+      - xss
+    related:
+      - content-security-policy
+      - parameterized-queries
+      - form-schema-validation
+      - indirect-prompt-injection
+    translations:
+      en:
+        name: Context-Aware Output Encoding & HTML Sanitization
+        summary: "Encode untrusted strings according to the exact output context (HTML body, attribute, URL, JS) and sanitize rich HTML through a strict allowlist parser like DOMPurify to eliminate stored and DOM-based XSS."
+        prompt_example: "Replace raw `dangerouslySetInnerHTML` in the markdown preview with strict HTML sanitization using DOMPurify configured with an explicit tag/attribute allowlist, forbid `javascript:` and `data:` URL schemes, and enforce `rel=\"noopener noreferrer\"` on links."
+      zh-Hant:
+        name: 情境感知輸出編碼與 HTML 淨化
+        summary: "依據實際輸出情境（HTML 內容、屬性、URL、JS）執行對應編碼，並透過 DOMPurify 等嚴格白名單解析器淨化富文本 HTML，根除儲存型與 DOM 型 XSS。"
+        prompt_example: "請移除 Markdown 預覽中未過濾的 `dangerouslySetInnerHTML`，改用設定明確標籤與屬性白名單的 DOMPurify 進行嚴格 HTML 淨化，封鎖 `javascript:` 與 `data:` 協定網址，並為連結強制加上 `rel=\"noopener noreferrer\"`。"
+      ja:
+        name: コンテキスト対応出力エンコードとHTMLサニタイズ
+        summary: "HTML本文・属性・URL・JSなど出力先の文脈に応じてエスケープを行い、リッチHTMLはDOMPurify等の厳格な許可リスト方式でサニタイズして蓄積型・DOMベースXSSを防ぐ手法。"
+        prompt_example: "Markdownプレビューの生 `dangerouslySetInnerHTML` を廃止し、許可タグ・属性を明示したDOMPurifyで厳格にサニタイズし、`javascript:` や `data:` スキームURLを拒否したうえでリンクに `rel=\"noopener noreferrer\"` を付与してください。"
+
+  - id: prototype-pollution-defense
+    term: Prototype Pollution Defense
+    tags:
+      - security
+      - javascript
+      - api
+    related:
+      - mass-assignment-protection
+      - output-encoding-sanitization
+    translations:
+      en:
+        name: Prototype Pollution Defense
+        summary: "Prevent JavaScript attackers from injecting `__proto__`, `constructor`, or `prototype` keys during deep object merges or path-based assignments, which can lead to auth bypass or remote code execution."
+        prompt_example: "Harden the `deepMerge` and config-patch utilities against prototype pollution: reject `__proto__`, `constructor`, and `prototype` keys at every nesting level, use `Object.create(null)` for dynamic lookup dictionaries, and iterate only `Object.hasOwn` properties."
+      zh-Hant:
+        name: 原型鏈汙染防禦（Prototype Pollution Defense）
+        summary: "防止攻擊者在 JavaScript 深層物件合併或動態屬性指派時注入 `__proto__`、`constructor` 或 `prototype` 鍵值，避免全域物件遭竄改進而引發權限繞過或遠端程式執行。"
+        prompt_example: "請強化 `deepMerge` 與設定檔修補工具的原型鏈汙染防禦（Prototype Pollution Defense）：在每一層巢狀結構中拒絕 `__proto__`、`constructor` 與 `prototype` 鍵，動態查表改用 `Object.create(null)`，且僅遍歷 `Object.hasOwn` 屬性。"
+      ja:
+        name: プロトタイプ汚染対策
+        summary: "JavaScriptのディープマージや動的キー代入で `__proto__`・`constructor`・`prototype` キーが注入されるのを防ぎ、認可バイパスやRCEにつながる原型汚染を遮断する対策。"
+        prompt_example: "`deepMerge` と設定パッチユーティリティにプロトタイプ汚染対策（Prototype Pollution Defense）を実装してください。すべてのネスト階層で `__proto__`・`constructor`・`prototype` を拒否し、動的辞書には `Object.create(null)` と `Object.hasOwn` を使用してください。"
+
+  - id: path-traversal-prevention
+    term: Path Traversal Prevention & Canonicalization
+    tags:
+      - security
+      - filesystem
+      - api
+    related:
+      - file-upload-validation
+      - bola-idor-prevention
+    translations:
+      en:
+        name: Path Traversal Prevention & Canonicalization
+        summary: "Resolve and canonicalize file paths with `path.resolve` / `realpath`, then verify the final path strictly resides inside the intended base directory to block `../` and symlink escape attacks."
+        prompt_example: "Harden the static export download handler against path traversal: generate storage keys server-side (never use raw user filenames), resolve the target path with `fs.realpathSync`, and assert `resolvedPath.startsWith(baseDir + path.sep)` before opening the file."
+      zh-Hant:
+        name: 路徑遍歷防護與路徑正規化
+        summary: "使用 `path.resolve` 或 `realpath` 解析並正規化最終檔案路徑，再嚴格驗證其位於預期的基準目錄之內，阻斷 `../` 跳脫與符號連結越權讀取攻擊。"
+        prompt_example: "請強化匯出檔案下載處理器的路徑遍歷防護（Path Traversal Prevention）：由伺服器端產生儲存鍵名（絕不直接使用使用者檔名），以 `fs.realpathSync` 正規化路徑，並在開檔前斷言 `resolvedPath.startsWith(baseDir + path.sep)`。"
+      ja:
+        name: パストラバーサル対策とパス正規化
+        summary: "`path.resolve` や `realpath` でファイルパスを正規化したうえで想定ベースディレクトリ配下にあることを厳密に検証し、`../` やシンボリックリンクによるディレクトリ脱出を防ぐ対策。"
+        prompt_example: "エクスポートダウンロード処理にパストラバーサル対策を実装してください。ユーザー入力のファイル名をそのまま使わずサーバー側でストレージキーを生成し、`fs.realpathSync` で正規化後に `resolvedPath.startsWith(baseDir + path.sep)` を検証してください。"
+
+  - id: graphql-query-depth-limiting
+    term: GraphQL Depth & Complexity Limiting
+    tags:
+      - security
+      - graphql
+      - api
+    related:
+      - rate-limiting
+      - bola-idor-prevention
+      - dataloader-batching
+    translations:
+      en:
+        name: GraphQL Depth & Complexity Limiting
+        summary: "Enforce maximum query nesting depth, weighted field complexity budgets, alias limits, and persisted queries so attackers cannot trigger exponential database load with a single crafted GraphQL request."
+        prompt_example: "Add GraphQL query protection plugins before execution: cap query depth at 6, enforce a cost-analysis complexity budget of 500 points per query, limit batched operations to 5, disable schema introspection in production, and support persisted query allowlists."
+      zh-Hant:
+        name: GraphQL 查詢深度與複雜度限制
+        summary: "在執行 GraphQL 查詢前強制限制最大巢狀深度、欄位權重複雜度預算與別名數量，並搭配持久化查詢白名單，防止攻擊者以單一惡意查詢耗盡資料庫資源。"
+        prompt_example: "請在 GraphQL 執行前加入防護外掛：限制最大查詢深度為 6、設定單次查詢複雜度預算上限 500 點、批次操作上限 5 筆、正式環境關閉 Schema Introspection，並支援持久化查詢（Persisted Queries）白名單。"
+      ja:
+        name: GraphQLクエリ深度・複雑度制限
+        summary: "クエリの最大ネスト深度、フィールド重み付け複雑度上限、エイリアス数制限、永続クエリ許可リストを強制し、1リクエストでDB負荷を爆発させるDoS攻撃を防ぐ仕組み。"
+        prompt_example: "GraphQL実行前プラグインでクエリ保護を追加してください。最大深度を6、コスト分析の複雑度上限を500ポイント、バッチ操作を最大5件に制限し、本番環境でIntrospectionを無効化して永続クエリ許可リストに対応してください。"
+
+  - id: open-redirect-prevention
+    term: Open Redirect Prevention
+    tags:
+      - security
+      - web
+      - authentication
+    related:
+      - ssrf-prevention
+      - pkce
+    translations:
+      en:
+        name: Open Redirect Prevention
+        summary: "Restrict post-login `returnUrl` or `next` redirect parameters to validated relative paths (rejecting `//evil.com` and scheme prefixes) or an exact host allowlist to stop phishing and token-leak chains."
+        prompt_example: "Sanitize the `next` query parameter in `/auth/callback` against open redirects: accept only relative paths starting with a single `/` (rejecting `//`, `\\`, and protocol prefixes like `https:`), or fall back safely to `/dashboard`."
+      zh-Hant:
+        name: 開放重新導向防護（Open Redirect Prevention）
+        summary: "限制登入後的 `returnUrl` 或 `next` 跳轉參數僅能為已驗證的相對路徑（拒絕 `//evil.com` 與外部協定前綴）或精確主機白名單，防止釣魚跳轉與權杖外洩鏈。"
+        prompt_example: "請強化 `/auth/callback` 中 `next` 查詢參數的開放重新導向防護（Open Redirect Prevention）：僅允許以單一 `/` 開頭的相對路徑（拒絕 `//`、`\\` 與 `https:` 等協定前綴），驗證失敗時一律安全導回 `/dashboard`。"
+      ja:
+        name: オープンリダイレクト対策
+        summary: "ログイン後の `returnUrl` や `next` パラメータを検証済みの相対パス（`//evil.com` やスキーム付きURLを拒否）または厳密なホスト許可リストのみに限定し、フィッシングやトークン漏洩を防ぐ対策。"
+        prompt_example: "`/auth/callback` の `next` クエリパラメータにオープンリダイレクト対策を実装してください。単一の `/` で始まる相対パスのみ許可し（`//`・`\\`・`https:` 等を拒否）、不正な値は安全に `/dashboard` へフォールバックしてください。"
+
+  - id: request-smuggling-mitigation
+    term: HTTP Request Smuggling Mitigation
+    tags:
+      - security
+      - http
+      - reverse-proxy
+    related:
+      - http-security-headers
+      - cors-strict-origin
+    translations:
+      en:
+        name: HTTP Request Smuggling Mitigation
+        summary: "Eliminate framing desynchronization between reverse proxies and backend servers by enforcing HTTP/2 end-to-end or strictly rejecting ambiguous `Content-Length` + `Transfer-Encoding` headers."
+        prompt_example: "Harden the reverse proxy and Node.js HTTP server against HTTP request smuggling: enable strict header parsing (`insecureHTTPParser: false`), reject any request containing both `Content-Length` and `Transfer-Encoding` or duplicate `Content-Length` headers, and disable HTTP/1.1 connection reuse on untrusted upstreams."
+      zh-Hant:
+        name: HTTP 請求走私防禦（Request Smuggling Mitigation）
+        summary: "透過端對端 HTTP/2 或嚴格拒絕同時包含 `Content-Length` 與 `Transfer-Encoding` 的模糊請求，消除反向代理與後端伺服器之間的封包邊界解析不一致問題。"
+        prompt_example: "請強化反向代理與 Node.js HTTP 伺服器的請求走私防禦（HTTP Request Smuggling Mitigation）：啟用嚴格標頭解析（`insecureHTTPParser: false`）、直接拒絕同時帶有 `Content-Length` 與 `Transfer-Encoding` 或重複 `Content-Length` 的請求，並停用不可信上游的 HTTP/1.1 連線重用。"
+      ja:
+        name: HTTPリクエストスマグリング対策
+        summary: "リバースプロキシとバックエンド間のフレーム境界解釈のズレをなくすため、エンドツーエンドHTTP/2の採用や `Content-Length` と `Transfer-Encoding` 併用リクエストの厳格拒否を行う対策。"
+        prompt_example: "リバースプロキシとNode.js HTTPサーバーにHTTPリクエストスマグリング対策を適用してください。厳格なヘッダーパース（`insecureHTTPParser: false`）を有効にし、`Content-Length` と `Transfer-Encoding` の同時指定や重複 `Content-Length` を即座に拒否してください。"
+
+  - id: account-enumeration-defense
+    term: Account Enumeration Defense
+    tags:
+      - security
+      - authentication
+      - api
+    related:
+      - rate-limiting
+      - step-up-authentication
+    translations:
+      en:
+        name: Account Enumeration Defense
+        summary: "Return identical status codes, generic messages, and normalized response timings on login, registration, and password-reset endpoints so attackers cannot probe which email addresses exist in the system."
+        prompt_example: "Eliminate account enumeration in `POST /auth/login` and `POST /auth/forgot-password`: always return generic messages (`Invalid credentials` / `If the account exists, an email was sent`), run a dummy password hash verification when a user is not found to equalize timing, and apply per-IP and per-identifier rate limits."
+      zh-Hant:
+        name: 帳號列舉防禦（Account Enumeration Defense）
+        summary: "在登入、註冊與忘記密碼端點回傳一致的狀態碼、通用錯誤訊息與均衡的回應時間，防止攻擊者探測特定電子郵件是否已於系統註冊。"
+        prompt_example: "請消除 `POST /auth/login` 與 `POST /auth/forgot-password` 的帳號列舉漏洞（Account Enumeration Defense）：統一回傳通用訊息、查無使用者時仍執行虛擬密碼雜湊驗證以拉齊回應時間，並加上依 IP 與帳號識別碼的速率限制。"
+      ja:
+        name: アカウント列挙対策
+        summary: "ログイン・登録・パスワードリセットの各エンドポイントで同一のステータスコード・汎用メッセージ・均一な応答時間を返し、メールアドレスの登録有無を推測させない対策。"
+        prompt_example: "`POST /auth/login` と `POST /auth/forgot-password` のアカウント列挙対策を実装してください。汎用エラーメッセージを統一し、ユーザー不在時もダミーのパスワードハッシュ検証を実行して応答時間を均一化し、IP・識別子ごとのレート制限を適用してください。"
+
+  - id: file-upload-validation
+    term: Secure File Upload Validation & Sandboxing
+    tags:
+      - security
+      - web
+      - storage
+    related:
+      - path-traversal-prevention
+      - content-security-policy
+      - constant-memory-streaming
+    translations:
+      en:
+        name: Secure File Upload Validation & Sandboxing
+        summary: "Validate uploaded files by magic bytes rather than MIME headers or extensions, enforce strict size limits, re-encode images to strip embedded payloads/EXIF, and serve user uploads from an isolated sandboxed domain with `Content-Disposition: attachment`."
+        prompt_example: "Harden the avatar and attachment upload pipeline: enforce a 5 MB max stream limit, sniff actual file magic bytes against an allowlist (`image/png`, `image/jpeg`, `image/webp`), re-encode images with `sharp` to strip EXIF and polyglot payloads, store under a random UUID key, and serve from a separate cookie-less CDN domain."
+      zh-Hant:
+        name: 安全檔案上傳驗證與沙箱隔離
+        summary: "以檔案魔數（Magic Bytes）而非副檔名或 MIME 標頭驗證類型、強制限制檔案大小、重新編碼圖片以剝離夾帶載荷與 EXIF，並從獨立無 Cookie 沙箱網域搭配 `Content-Disposition: attachment` 提供下載。"
+        prompt_example: "請強化頭像與附件上傳流程：串流限制最大 5 MB、透過檔案魔數驗證白名單（`image/png`、`image/jpeg`、`image/webp`）、使用 `sharp` 重新編碼以移除 EXIF 與複合檔載荷、以隨機 UUID 命名儲存，並從獨立的無 Cookie CDN 網域提供檔案。"
+      ja:
+        name: 安全なファイルアップロード検証とサンドボックス化
+        summary: "拡張子やMIMEヘッダーではなくマジックバイトでファイル種別を検証し、サイズ制限・画像再エンコードによるEXIFや埋め込みペイロード除去を行い、Cookie分離された専用ドメインから配信する手法。"
+        prompt_example: "アバター・添付ファイルアップロードを強化してください。ストリームで最大5MBに制限し、マジックバイトで許可種別（PNG/JPEG/WebP）を検証し、`sharp` で再エンコードしてEXIFとポリグロットを除去し、ランダムUUIDキーで保存して別ドメインから配信してください。"
+
+  - id: subresource-integrity
+    term: Subresource Integrity (SRI)
+    tags:
+      - security
+      - web
+      - supply-chain
+    related:
+      - content-security-policy
+      - http-security-headers
+      - resource-hints
+    translations:
+      en:
+        name: Subresource Integrity (SRI)
+        summary: "Attach cryptographic SHA-384/SHA-512 `integrity` hashes and `crossorigin=\"anonymous\"` to externally hosted `<script>` and `<link>` assets so browsers refuse execution if a CDN is compromised."
+        prompt_example: "Configure our Vite/Webpack build to automatically generate SHA-384 Subresource Integrity (`integrity`) attributes and `crossorigin=\"anonymous\"` on all external CDN `<script>` and stylesheet `<link>` tags, and add a CI check rejecting external assets without SRI."
+      zh-Hant:
+        name: 子資源完整性（SRI）
+        summary: "為外部 CDN 載入的 `<script>` 與 `<link>` 資源加上 SHA-384／SHA-512 `integrity` 雜湊值與 `crossorigin=\"anonymous\"`，一旦 CDN 遭竄改時瀏覽器會立即拒絶執行。"
+        prompt_example: "請設定建置流程為所有外部 CDN 的 `<script>` 與樣式表 `<link>` 標籤自動產生 SHA-384 子資源完整性（SRI）`integrity` 屬性與 `crossorigin=\"anonymous\"`，並加入 CI 檢查拒絕缺少 SRI 的外部資源。"
+      ja:
+        name: サブリソース完全性（SRI）
+        summary: "外部CDNから読み込む `<script>` や `<link>` にSHA-384/SHA-512の `integrity` ハッシュと `crossorigin=\"anonymous\"` を付与し、CDN改ざん時にブラウザが実行を拒否するようにする仕組み。"
+        prompt_example: "ビルドパイプラインで外部CDNの `<script>`・`<link>` タグすべてにSHA-384のSRI（`integrity` 属性）と `crossorigin=\"anonymous\"` を自動付与し、SRI未設定の外部アセットを拒否するCIチェックを追加してください。"

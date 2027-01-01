@@ -1,0 +1,464 @@
+domain: ui-ux
+topic: ux-psychology
+title:
+  en: UX Psychology & Cognitive Laws
+  zh-Hant: UX 心理學與認知法則
+  ja: UX心理学と認知法則
+description:
+  en: Evidence-based cognitive psychology principles and UX laws that help AI agents design lower-friction flows, clearer choices, and higher-trust experiences.
+  zh-Hant: 基於認知心理學與經典 UX 法則的設計原則，協助 AI 打造低阻力流程、清晰選擇與高信任度的產品體驗。
+  ja: 認知心理学と定番のUX法則に基づく設計原則。摩擦の少ないフロー、迷わない選択肢、信頼感の高い体験をAIに設計させるための語彙。
+terms:
+  - id: hicks-law
+    term: Hick's Law
+    tags:
+      - ux-psychology
+      - decision-making
+      - navigation
+    related:
+      - progressive-disclosure
+      - choice-overload
+      - cognitive-load
+    translations:
+      en:
+        name: Hick's Law
+        summary: The time it takes a user to make a decision increases logarithmically with the number and complexity of choices; simplify menus, onboarding steps, and action groups to speed up decisions.
+        prompt_example: "Apply Hick's Law to the top navigation bar: consolidate the 11 top-level links into 5 clear categories and surface only the 1 primary CTA button in the header."
+      zh-Hant:
+        name: 希克定律
+        summary: 使用者做決策所需的時間會隨選項數量與複雜度呈對數增長；應精簡選單、引導步驟與操作群組以加快決策。
+        prompt_example: "請以希克定律（Hick's Law）精簡頂部導覽列：將 11 個頂層連結整併為 5 個清楚分類，並只在標頭保留 1 個主要行動呼籲按鈕。"
+      ja:
+        name: ヒックの法則
+        summary: 選択肢の数と複雑さが増えるほど意思決定にかかる時間は対数的に増加する法則。メニューや操作を整理して迷いを減らす。
+        prompt_example: "ヒックの法則（Hick's Law）に基づいてグローバルナビゲーションを見直してください。11個のトップレベルリンクを5つの明確なカテゴリに集約し、ヘッダーの主要CTAは1つだけに絞ってください。"
+
+  - id: fitts-law
+    term: Fitts's Law
+    tags:
+      - ux-psychology
+      - ergonomics
+      - interaction
+    related:
+      - affordance
+      - direct-manipulation
+      - destructive-confirmation
+    translations:
+      en:
+        name: Fitts's Law
+        summary: The time to acquire a target depends on its distance and size; make frequent primary controls generously sized and close to the user's cursor or thumb, while placing destructive actions farther away.
+        prompt_example: "Apply Fitts's Law to the modal footer and mobile toolbar: expand the primary 'Save Changes' button hit target, keep it anchored in easy reach, and separate the 'Delete' button to the opposite edge."
+      zh-Hant:
+        name: 費茨定律
+        summary: 移動到目標並點擊所需的時間取決於目標距離與尺寸；高頻主要操作應面積夠大且靠近游標或拇指，破壞性操作則應拉開距離。
+        prompt_example: "請依據費茨定律（Fitts's Law）調整彈窗底部與行動版工具列：放大主要「儲存變更」按鈕的可點擊區域並置於順手處，同時將「刪除」按鈕移至對側邊緣拉開距離。"
+      ja:
+        name: フィッツの法則
+        summary: ターゲットに到達する時間は距離と大きさに依存する法則。頻出の主要アクションは大きく手の届きやすい位置に置き、危険な操作は離して配置する。
+        prompt_example: "フィッツの法則（Fitts's Law）に従い、モーダルフッターとモバイルツールバーを改善してください。「変更を保存」ボタンのヒット領域を広げて押しやすい位置に置き、「削除」は反対側へ離してください。"
+
+  - id: cognitive-load
+    term: Cognitive Load
+    tags:
+      - ux-psychology
+      - usability
+      - clarity
+    related:
+      - hicks-law
+      - chunking
+      - progressive-disclosure
+    translations:
+      en:
+        name: Cognitive Load
+        summary: The total working-memory effort required to understand and operate an interface; eliminate extraneous visual noise, jargon, and unnecessary steps so users spend mental energy on their goal, not the UI.
+        prompt_example: "Reduce cognitive load on the checkout screen: remove promotional sidebars, group shipping and billing into clear sections, and replace internal error codes with plain-English instructions."
+      zh-Hant:
+        name: 認知負荷
+        summary: 使用者理解並操作介面時消耗的工作記憶總量；移除多餘視覺雜訊、術語與不必要步驟，讓心智資源專注在目標任務而非解讀介面。
+        prompt_example: "請降低結帳頁面的認知負荷（Cognitive Load）：移除促銷側邊欄、將配送與帳單資訊明確分區，並將內部錯誤代碼改寫為清楚易懂的說明。"
+      ja:
+        name: 認知負荷
+        summary: インターフェースを理解・操作するために必要なワーキングメモリの消費量。不要な装飾や専門用語、手順を削ぎ落とし、本来の目的に集中させる。
+        prompt_example: "チェックアウト画面の認知負荷（Cognitive Load）を下げてください。販促サイドバーを省き、配送と請求を明確に区分けし、内部エラーコードを平易な案内文に書き換えてください。"
+
+  - id: chunking
+    term: Chunking
+    tags:
+      - ux-psychology
+      - information-architecture
+      - forms
+    related:
+      - cognitive-load
+      - gestalt-proximity
+      - visual-hierarchy
+    translations:
+      en:
+        name: Chunking
+        summary: Breaking dense data, long forms, or raw strings (such as card numbers, phone numbers, or multi-section settings) into scannable groups of 3–5 related items so working memory parses them effortlessly.
+        prompt_example: "Apply chunking to the 18-field onboarding questionnaire by splitting it into 3 focused steps of 4–6 related fields each, and format credit card and phone inputs into spaced digit groups as the user types."
+      zh-Hant:
+        name: 組塊化
+        summary: 將冗長資訊、大型表單或連續數字（如卡號、電話或設定項目）拆解為每組 3–5 項的語意群組，符合人類短期記憶的處理極限。
+        prompt_example: "請將 18 個欄位的註冊問卷進行組塊化（Chunking）：拆分為 3 個聚焦步驟、每步 4–6 個相關欄位，並在輸入信用卡號與電話時自動以空白分段顯示。"
+      ja:
+        name: チャンキング
+        summary: 長いフォームや羅列されたデータ・番号（カード番号や電話番号など）を3〜5件ずつの意味ある塊に分け、短期記憶で処理しやすくする手法。
+        prompt_example: "18項目あるオンボーディングフォームをチャンキング（Chunking）で再構成してください。関連する4〜6項目ずつの3ステップに分割し、カード番号や電話番号も入力中に自動で区切り表示してください。"
+
+  - id: recognition-over-recall
+    term: Recognition Over Recall
+    tags:
+      - ux-psychology
+      - usability
+      - search
+    related:
+      - command-palette
+      - smart-defaults
+      - cognitive-load
+    translations:
+      en:
+        name: Recognition Over Recall
+        summary: Surface available options, recent searches, visual previews, and inline hints directly in the UI rather than forcing users to remember exact commands, IDs, or values from earlier screens.
+        prompt_example: "Design the filter bar around recognition over recall: show recent queries, clickable field/operator suggestions, and human-readable teammate names with avatars instead of requiring raw syntax or user IDs."
+      zh-Hant:
+        name: 辨識優於回憶
+        summary: 直接在介面呈現可選項目、近期紀錄、視覺預覽與行內提示，避免要求使用者憑記憶背出指令語法、代碼或上一頁的資訊。
+        prompt_example: "請以辨識優於回憶（Recognition Over Recall）原則設計篩選列：提供近期搜尋紀錄、可點選的欄位與運算子建議，並顯示成員頭像與姓名，而非要求輸入原始語法或 ID。"
+      ja:
+        name: 記憶より再認
+        summary: コマンド構文やID、前画面の情報を暗記させるのではなく、候補一覧・最近の履歴・視覚プレビューを提示して見て選べるようにする原則。
+        prompt_example: "「記憶より再認（Recognition Over Recall）」の原則でフィルタバーを設計してください。生の構文やID入力を求めず、最近の検索履歴、クリック可能な条件候補、アバター付きメンバー名を表示してください。"
+
+  - id: doherty-threshold
+    term: Doherty Threshold
+    tags:
+      - ux-psychology
+      - perceived-performance
+      - feedback
+    related:
+      - skeleton-screen
+      - optimistic-ui
+      - perceived-performance
+    translations:
+      en:
+        name: Doherty Threshold
+        summary: Productivity and user flow soar when the system responds with visible feedback within ~400ms; when real work takes longer, provide immediate optimistic feedback, skeletons, or progress indicators.
+        prompt_example: "Keep interactions inside the Doherty Threshold (<400ms): show an immediate pressed state and skeleton transition when switching dashboard tabs, and display a determinate progress bar for exports exceeding 1 second."
+      zh-Hant:
+        name: 多爾蒂門檻
+        summary: 當系統在約 400 毫秒內給予可見回饋時，使用者的專注度與操作效率最高；若實際處理較耗時，應立即提供樂觀回饋、骨架屏或進度指示。
+        prompt_example: "請讓互動回饋符合多爾蒂門檻（Doherty Threshold，<400ms）：切換儀表板分頁時立即呈現按壓回饋與骨架過渡，對於超過 1 秒的匯出作業則顯示明確進度條。"
+      ja:
+        name: ドハティのしきい値
+        summary: システムが約400ms以内に視覚的応答を返すとユーザーの集中力と生産性が飛躍的に高まる法則。重い処理では即座にスケルトンや進捗表示を返す。
+        prompt_example: "ドハティのしきい値（Doherty Threshold / 400ms未満）を意識し、タブ切替時に即座の押下状態とスケルトン表示を出し、1秒以上かかるエクスポートには明確なプログレスバーを表示してください。"
+
+  - id: jakobs-law
+    term: Jakob's Law
+    tags:
+      - ux-psychology
+      - mental-models
+      - navigation
+    related:
+      - mental-model-alignment
+      - affordance
+    translations:
+      en:
+        name: Jakob's Law
+        summary: Users spend most of their time on other products and expect yours to follow familiar conventions; innovate on core value, not by reinventing standard navigation, search, or checkout patterns.
+        prompt_example: "Follow Jakob's Law for the e-commerce header: keep the logo linked to home on the top-left, search bar centered, and account plus cart badge on the top-right instead of hiding them in a novel radial menu."
+      zh-Hant:
+        name: 雅各布定律
+        summary: 使用者大部分時間都在使用其他網站與應用，因此期待你的產品符合既有的慣例；應在核心價值上創新，而非重新發明導覽、搜尋或結帳互動。
+        prompt_example: "請依雅各布定律（Jakob's Law）設計電商標頭：左上角放回首頁的品牌標誌、中央放搜尋框、右上角放帳號與購物車徽章，不要將它們藏在標新立異的放射選單內。"
+      ja:
+        name: ヤコブの法則
+        summary: ユーザーは他の製品で培った操作習慣をあなたの製品にも期待するという法則。標準的なナビゲーションや検索・カート配置は慣例に従う。
+        prompt_example: "ヤコブの法則（Jakob's Law）に従い、ECヘッダーは左上にホームリンク付きロゴ、中央に検索バー、右上にアカウントとカートバッジを配置し、奇抜な独自メニューに隠さないでください。"
+
+  - id: gestalt-proximity
+    term: Law of Proximity
+    tags:
+      - ux-psychology
+      - gestalt
+      - spacing
+    related:
+      - negative-space
+      - gestalt-common-region
+      - chunking
+    translations:
+      en:
+        name: Law of Proximity
+        summary: Elements placed closer to one another are perceived as belonging to the same group; use tighter inner spacing (e.g., label-to-input 6px) and wider outer spacing (e.g., field-to-field 20px) to clarify relationships without borders.
+        prompt_example: "Fix the form spacing using the Law of Proximity: tighten each label to 6px above its input and increase the gap between separate fields to 20px so every label unmistakably belongs to its own control."
+      zh-Hant:
+        name: 接近性原則
+        summary: 距離越接近的元素越容易被大腦視為同一群組；透過較緊密的組內間距（如標籤與輸入框 6px）與較寬的組間距（如欄位間 20px），不需邊框即可明確歸屬。
+        prompt_example: "請依據接近性原則（Law of Proximity）修正表單間距：將標籤與對應輸入框的距離縮短為 6px，並將不同欄位間的間距拉開至 20px，讓每個標籤的歸屬一目了然。"
+      ja:
+        name: 近接の法則
+        summary: 距離が近い要素同士は同じグループとして知覚されるゲシュタルト原則。ラベルと入力欄を近づけ、項目間を広げることで枠線なしに関係性を示す。
+        prompt_example: "近接の法則（Law of Proximity）でフォーム余白を修正してください。ラベルと入力欄の間は6pxに詰め、別項目との間隔は20pxに広げて対応関係を明確にしてください。"
+
+  - id: gestalt-common-region
+    term: Law of Common Region
+    tags:
+      - ux-psychology
+      - gestalt
+      - layout
+    related:
+      - gestalt-proximity
+      - figure-ground-separation
+      - bento-grid
+    translations:
+      en:
+        name: Law of Common Region
+        summary: Elements sharing a clearly defined boundary—such as a card, tinted surface, or subtle container—are immediately perceived as a unified functional group even when multiple data types sit inside.
+        prompt_example: "Use the Law of Common Region to group the billing address, payment method, and invoice email inside one subtle tinted panel so users understand all three affect the same subscription."
+      zh-Hant:
+        name: 共同區域原則
+        summary: 被包覆在相同明確邊界（如卡片、淺色底塊或細框容器）內的元素會被立即視為同一功能群組，即使內部包含多種資訊型態。
+        prompt_example: "請運用共同區域原則（Law of Common Region），將帳單地址、付款方式與發票信箱收納在同一個淡色背景區塊內，讓使用者一眼明白這三項設定皆屬於同一筆訂閱。"
+      ja:
+        name: 共通領域の法則
+        summary: カードや淡い背景色・枠線など共通の境界内に収められた要素は、異なる情報種別でも一つの機能グループとして直感的に認識される法則。
+        prompt_example: "共通領域の法則（Law of Common Region）を使い、請求先住所・支払い方法・請求メールを1つの淡い背景パネルにまとめて、同じサブスクリプション設定であることを明示してください。"
+
+  - id: von-restorff-effect
+    term: Von Restorff Effect
+    tags:
+      - ux-psychology
+      - visual-design
+      - conversion
+    related:
+      - focal-point
+      - choice-overload
+      - visual-hierarchy
+    translations:
+      en:
+        name: Von Restorff Effect
+        summary: Among multiple similar items, the one that differs visually is most likely to be noticed and remembered; use it sparingly to highlight a recommended tier or primary action without over-decorating peers.
+        prompt_example: "Apply the Von Restorff Effect to the 3-tier pricing table: keep Starter and Enterprise visually neutral, and elevate only the 'Pro' plan with an accent border, subtle elevation, and a 'Most Popular' badge."
+      zh-Hant:
+        name: 馮·雷斯托夫效應（孤立效應）
+        summary: 在多個相似項目中，視覺上與眾不同的那一個最容易被注意並記住；應克制地用於突顯推薦方案或主要操作，避免同級元素互相搶戲。
+        prompt_example: "請在三階定價表套用馮·雷斯托夫效應（Von Restorff Effect）：讓入門版與企業版保持中性樣式，只針對「專業版」加上強調色邊框、微浮起陰影與「最受歡迎」標籤。"
+      ja:
+        name: フォン・レストルフ効果（孤立効果）
+        summary: 似た要素が並ぶ中で視覚的に異なる1つが最も目立ち記憶に残りやすい心理効果。推奨プランや最重要CTAの強調に絞って活用する。
+        prompt_example: "3プランの料金表にフォン・レストルフ効果（Von Restorff Effect）を適用してください。StarterとEnterpriseは落ち着いた表現にし、「Pro」プランだけにアクセント枠・軽い影・「人気」バッジを付けてください。"
+
+  - id: peak-end-rule
+    term: Peak-End Rule
+    tags:
+      - ux-psychology
+      - emotional-design
+      - onboarding
+    related:
+      - micro-interaction
+      - actionable-error-state
+    translations:
+      en:
+        name: Peak-End Rule
+        summary: People judge an entire experience largely by its most intense moment (peak) and how it concludes (end); polish completion states, success confirmations, and error recoveries so the final impression inspires confidence.
+        prompt_example: "Design the order completion screen around the Peak-End Rule: show a crisp confirmation animation, a clear summary with expected delivery date, an instant receipt download, and a helpful next-step card."
+      zh-Hant:
+        name: 峰終定律
+        summary: 人們對整體體驗的評價高度取決於情緒最高點（峰）與結尾時刻（終）；精心打磨完成畫面、成功確認與錯誤復原流程，能顯著提升整體好感與信任。
+        prompt_example: "請依峰終定律（Peak-End Rule）設計訂單完成頁：呈現俐落的確認微動畫、清楚的預計送達日期摘要、即時收據下載按鈕，以及實用的後續引導卡片。"
+      ja:
+        name: ピーク・エンドの法則
+        summary: 体験全体の評価は「最も印象的な瞬間（ピーク）」と「終わり方（エンド）」で大きく決まる法則。完了画面やエラー回復の体験を丁寧に仕上げる。
+        prompt_example: "ピーク・エンドの法則（Peak-End Rule）を意識して注文完了画面を設計してください。心地よい完了アニメーション、配送予定日付きの概要、即時領収書ダウンロード、次のアクション案内を配置してください。"
+
+  - id: zeigarnik-effect
+    term: Zeigarnik Effect
+    tags:
+      - ux-psychology
+      - onboarding
+      - motivation
+    related:
+      - contextual-onboarding
+      - chunking
+    translations:
+      en:
+        name: Zeigarnik Effect
+        summary: People remember and feel motivated to finish incomplete tasks better than completed ones; use visible step progress bars and profile-completion checklists to gently encourage users to finish setup flows.
+        prompt_example: "Leverage the Zeigarnik Effect in workspace onboarding: display a persistent '3 of 5 setup steps complete (60%)' progress bar with checkmarks for finished items and direct deep-links for the remaining two."
+      zh-Hant:
+        name: 蔡格尼克效應
+        summary: 人類對尚未完成的任務比已完成的事印象更深且更具完成動力；透過進度條與明確的剩餘步驟清單，可自然引導使用者完成設定流程。
+        prompt_example: "請在工作區入門流程運用蔡格尼克效應（Zeigarnik Effect）：顯示「已完成 3 / 5 項設定（60%）」進度條，標示已勾選項目並為剩餘兩項提供直達設定的連結。"
+      ja:
+        name: ツァイガルニク効果
+        summary: 完了した課題より未完了の課題のほうが記憶に残り完了させたくなる心理効果。進捗バーやセットアップチェックリストで完了率を高める。
+        prompt_example: "ワークスペース初期設定にツァイガルニク効果（Zeigarnik Effect）を取り入れてください。「5ステップ中3つ完了（60%）」のプログレスバーと完了チェック、残り2項目への直接リンクを表示してください。"
+
+  - id: teslers-law
+    term: Tesler's Law
+    tags:
+      - ux-psychology
+      - complexity
+      - system-design
+    related:
+      - smart-defaults
+      - progressive-disclosure
+      - cognitive-load
+    translations:
+      en:
+        name: Tesler's Law
+        summary: Every application contains an irreducible amount of complexity that cannot be removed, only shifted; absorb that complexity into smart system automation rather than forcing users to manage it manually.
+        prompt_example: "Apply Tesler's Law to the CSV importer: instead of making users hand-map every column and date format, auto-detect delimiters, infer column mappings with confidence badges, and only ask the user to confirm ambiguous fields."
+      zh-Hant:
+        name: 特斯勒定律（複雜性守恆定律）
+        summary: 任何系統都存在無法徹底消除的固有複雜度，只能決定由誰承擔；應將複雜邏輯吸收進系統的智慧自動化中，而非轉嫁給使用者手動處理。
+        prompt_example: "請依特斯勒定律（Tesler's Law）重設 CSV 匯入流程：不要要求使用者逐欄手動對應與指定日期格式，改由系統自動偵測分隔符號與推斷欄位對應，僅請使用者確認有歧義的欄位。"
+      ja:
+        name: テスラーの法則（複雑性保存の法則）
+        summary: あらゆるシステムには削減できない固有の複雑さがあり、それをシステム側が吸収するかユーザーに押し付けるかの選択になるという法則。
+        prompt_example: "テスラーの法則（Tesler's Law）をCSVインポーターに適用してください。手動マッピングを強いる代わりに区切り文字や日付形式を自動検出し、推定マッピングを提示して曖昧な列だけユーザーに確認させてください。"
+
+  - id: poka-yoke
+    term: Poka-Yoke (Error Prevention)
+    tags:
+      - ux-psychology
+      - safety
+      - forms
+    related:
+      - inline-validation
+      - destructive-confirmation
+      - smart-defaults
+    translations:
+      en:
+        name: Poka-Yoke (Error Prevention)
+        summary: Designing proactive constraints—such as disabling past return dates, enforcing input masks, or greying out invalid combinations—so user errors are prevented before they can even happen.
+        prompt_example: "Apply Poka-Yoke error prevention to the hotel date-range picker: disable dates before today, automatically prevent selecting a checkout date earlier than check-in, and clamp guest counts to room capacity."
+      zh-Hant:
+        name: 防呆設計
+        summary: 透過主動約束機制（如停用過去日期、輸入遮罩或禁止無效組合）從源頭阻斷誤操作，讓使用者在犯錯前就被優雅引導至正確路徑。
+        prompt_example: "請為訂房日期區間選擇器加入防呆設計（Poka-Yoke）：自動停用今天以前的日期、禁止選擇早於入住日的退房日，並將入住人數上限鎖定在房型容量內。"
+      ja:
+        name: ポカヨケ（エラー防止設計）
+        summary: 過去日の選択無効化・入力マスク・不正な組み合わせの制御など、そもそも誤操作が起きないように事前に制約を設ける設計手法。
+        prompt_example: "ホテル予約の日付ピッカーにポカヨケ（Poka-Yoke）を適用してください。今日以前の日付を無効化し、チェックインより前のチェックアウト日を選べなくし、人数も定員上限で制限してください。"
+
+  - id: mental-model-alignment
+    term: Mental Model Alignment
+    tags:
+      - ux-psychology
+      - information-architecture
+      - terminology
+    related:
+      - jakobs-law
+      - recognition-over-recall
+    translations:
+      en:
+        name: Mental Model Alignment
+        summary: Structuring navigation, labels, and workflows around how users naturally think about their work rather than mirroring internal database tables, microservices, or org charts.
+        prompt_example: "Audit the sidebar navigation for mental model alignment: rename internal backend terms like 'Ledger Entities' and 'Webhook Sinks' to user-facing concepts like 'Invoices' and 'Integrations' grouped by daily workflow."
+      zh-Hant:
+        name: 心智模型對齊
+        summary: 依照使用者對領域任務的自然理解來設計導覽、術語與流程，而非直接把後端資料表結構、微服務名稱或公司組織圖照搬到介面上。
+        prompt_example: "請以心智模型對齊（Mental Model Alignment）檢視側邊欄導覽：將「Ledger Entities」與「Webhook Sinks」等後端內部名詞改寫為「發票管理」與「外部整合」，並依日常工作流程分組。"
+      ja:
+        name: メンタルモデル整合
+        summary: 内部のDBテーブルやマイクロサービス構成ではなく、ユーザーが業務をどう捉えているかという自然な思考モデルに合わせてナビゲーションや用語を設計する原則。
+        prompt_example: "メンタルモデル整合（Mental Model Alignment）の観点でサイドバーを見直してください。「Ledger Entities」「Webhook Sinks」のような内部用語を「請求書」「外部連携」など業務に沿った名称と構成へ改めてください。"
+
+  - id: perceived-performance
+    term: Perceived Performance
+    tags:
+      - ux-psychology
+      - loading
+      - feedback
+    related:
+      - doherty-threshold
+      - skeleton-screen
+      - optimistic-ui
+      - interaction-to-next-paint
+      - speculative-prefetching
+      - streaming-ssr
+    translations:
+      en:
+        name: Perceived Performance
+        summary: How fast an interface feels to the human brain regardless of raw server latency—improved through instant visual feedback, layout-matching skeletons, progressive content reveal, and clear progress milestones.
+        prompt_example: "Improve perceived performance on the AI report generator: render the report header immediately, stream section outlines as they arrive, and replace the generic spinner with step-by-step status labels ('Gathering data' -> 'Drafting insights')."
+      zh-Hant:
+        name: 感知效能
+        summary: 無論實際伺服器延遲為何，介面在使用者主觀感受上的流暢速度；可透過即時點擊回饋、骨架屏、分階段內容呈現與明確進度階段顯著提升。
+        prompt_example: "請提升 AI 報表產生器的感知效能（Perceived Performance）：先立即渲染報表標頭、隨生成進度串流呈現段落大綱，並以分階段狀態提示（「彙整資料中」→「撰寫洞察中」）取代單調轉圈動畫。"
+      ja:
+        name: 知覚パフォーマンス
+        summary: 実際の処理時間とは別にユーザーが「速い」と感じる体感速度。即時フィードバック・スケルトン・段階的描画・進捗ステップ表示によって大きく向上する。
+        prompt_example: "AIレポート生成画面の知覚パフォーマンス（Perceived Performance）を改善してください。ヘッダーを即座に描画し、生成された章から順にストリーミング表示し、単調なスピナーを段階別ステータス表示へ置き換えてください。"
+
+  - id: banner-blindness
+    term: Banner Blindness
+    tags:
+      - ux-psychology
+      - visual-design
+      - alerts
+    related:
+      - focal-point
+      - actionable-error-state
+    translations:
+      en:
+        name: Banner Blindness
+        summary: Users subconsciously ignore page elements that visually resemble advertisements or generic top-of-page promotional strips; place critical system alerts inline near the affected action with sober, functional styling.
+        prompt_example: "Avoid banner blindness for the expiring API token warning: instead of a colorful full-width promotional strip at the top of the page, place a concise inline callout directly beside the token table with a 'Rotate Token' action."
+      zh-Hant:
+        name: 橫幅盲視
+        summary: 使用者會下意識忽略外觀酷似廣告或全寬促銷條的頂部橫幅；重要系統警告應採用克制的功能性樣式，並直接置於受影響操作附近。
+        prompt_example: "為避免橫幅盲視（Banner Blindness），請不要把 API 金鑰即將過期的警告做成頁頂彩色全寬橫幅，改在金鑰清單正上方放置簡潔的行內警示並附上「輪換金鑰」按鈕。"
+      ja:
+        name: バナーブラインドネス（バナー無視）
+        summary: 広告や販促帯に見える要素をユーザーが無意識に読み飛ばす現象。重要な警告はページ最上部の派手な帯ではなく、対象操作のすぐそばに機能的なスタイルで配置する。
+        prompt_example: "バナーブラインドネス（Banner Blindness）を防ぐため、APIトークン期限切れ警告をページ上部の派手な全幅バナーにせず、トークン一覧の直上に落ち着いたインラインコールアウトと「トークンを更新」ボタンとして配置してください。"
+
+  - id: choice-overload
+    term: Choice Overload
+    tags:
+      - ux-psychology
+      - decision-making
+      - conversion
+    related:
+      - hicks-law
+      - von-restorff-effect
+      - progressive-disclosure
+    translations:
+      en:
+        name: Choice Overload
+        summary: Presenting too many indistinguishable options triggers analysis paralysis and drop-off; cap visible tiers or templates, highlight a clear recommended choice, and move niche alternatives behind a secondary toggle.
+        prompt_example: "Eliminate choice overload in the template gallery: show 6 curated starter templates grouped by goal with a 'Recommended for SaaS' tag, and tuck the remaining 40 community templates behind a searchable 'Browse All' view."
+      zh-Hant:
+        name: 選擇過載
+        summary: 一次呈現過多難以區分的選項會引發決策癱瘓與流失；應收斂首見選項數量、標註推薦方案，並將小眾選項收在次要檢視中。
+        prompt_example: "請解決範本庫的選擇過載（Choice Overload）：首頁依目標精選 6 個常用範本並標註「SaaS 推薦」，將其餘 40 個社群範本收納至可搜尋的「瀏覽全部」頁面。"
+      ja:
+        name: 選択のパラドックス（選択過多）
+        summary: 似た選択肢が多すぎると決断麻痺や離脱を招く心理現象。表示件数を絞り、推奨案を明示し、ニッチな選択肢は二次ビューへ逃がすことで解消する。
+        prompt_example: "テンプレート一覧の選択過多（Choice Overload）を解消してください。目的別に厳選した6件と「SaaS向け推奨」タグを優先表示し、残り40件は検索可能な「すべて見る」ビューにまとめてください。"
+
+  - id: aesthetic-usability-effect
+    term: Aesthetic-Usability Effect
+    tags:
+      - ux-psychology
+      - visual-design
+      - trust
+    related:
+      - visual-hierarchy
+      - micro-interaction
+      - negative-space
+    translations:
+      en:
+        name: Aesthetic-Usability Effect
+        summary: Users perceive visually polished, cohesive interfaces as more trustworthy and easier to use—and tolerate minor friction better—though visual craft must reinforce, never mask, solid underlying usability.
+        prompt_example: "Apply the Aesthetic-Usability Effect to the developer onboarding dashboard by unifying icon stroke weights, refining surface borders and spacing rhythm, and polishing hover/focus transitions without sacrificing scan speed."
+      zh-Hant:
+        name: 美感可用性效應
+        summary: 視覺精緻且協調的介面會讓使用者主觀感到更可信、更易用，對微小摩擦的容忍度也更高；但視覺打磨必須建立在紮實的可用性之上而非掩蓋缺陷。
+        prompt_example: "請運用美感可用性效應（Aesthetic-Usability Effect）打磨開發者入門儀表板：統一圖示線條粗細、精修卡片邊線與留白節奏，並細緻化懸停與聚焦過渡，同時維持高掃視效率。"
+      ja:
+        name: 美的ユーザビリティ効果
+        summary: 視覚的に洗練されたインターフェースは信頼性が高く使いやすいと認識されやすい心理効果。ただし装飾で使いにくさを隠すのではなく、本質的な操作性を引き立てるために活かす。
+        prompt_example: "美的ユーザビリティ効果（Aesthetic-Usability Effect）を活かし、開発者向けダッシュボードのアイコン線幅・表面の境界線・余白リズム・ホバー／フォーカス遷移を統一しつつ、一覧性を損なわないよう磨き上げてください。"

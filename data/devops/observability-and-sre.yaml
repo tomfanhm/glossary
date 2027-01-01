@@ -1,0 +1,476 @@
+domain: devops
+topic: observability-and-sre
+title:
+  en: Observability & Site Reliability Engineering
+  zh-Hant: 可觀測性與網站可靠性工程（SRE）
+  ja: オブザーバビリティとSRE
+description:
+  en: Telemetry instrumentation, distributed tracing, SLO error budgets, burn-rate alerting, and resilience practices for operating production systems at scale.
+  zh-Hant: 大規模正式系統必備的遙測埋點、分散式追蹤、SLO 錯誤預算、燃燒率告警與韌性維運實踐。
+  ja: 大規模本番システムを安定運用するためのテレメトリ計装、分散トレーシング、SLO・エラーバジェット、バーンレートアラート、およびレジリエンス実践パターン。
+terms:
+  - id: structured-logging
+    term: Structured Logging
+    tags:
+      - devops
+      - observability
+      - logging
+      - telemetry
+    related:
+      - correlation-id
+      - distributed-tracing
+      - opentelemetry-instrumentation
+      - problem-details
+      - pii-redaction-logging
+    translations:
+      en:
+        name: Structured Logging
+        summary: "Emit machine-parseable JSON log records with consistent top-level fields (`timestamp`, `level`, `service`, `trace_id`, `duration_ms`) instead of free-form strings so log aggregators can index, filter, and alert reliably."
+        prompt_example: "Replace `console.log` calls with Pino structured logging in JSON format, automatically injecting `trace_id`, `span_id`, `request_id`, and `user_id` via AsyncLocalStorage while redacting `authorization` and `password` fields."
+      zh-Hant:
+        name: 結構化日誌
+        summary: "以固定頂層欄位（如 `timestamp`、`level`、`service`、`trace_id`、`duration_ms`）輸出機器可解析的 JSON 日誌而非純文字字串，讓日誌平台能精準索引、篩選與觸發告警。"
+        prompt_example: "請將所有 `console.log` 替換為 Pino 的 JSON 結構化日誌（Structured Logging），透過 AsyncLocalStorage 自動注入 `trace_id`、`span_id`、`request_id` 與 `user_id`，並遮蔽 `authorization` 與 `password` 欄位。"
+      ja:
+        name: 構造化ロギング
+        summary: "自由形式の文字列ではなく一貫したトップレベル項目（`timestamp`、`level`、`service`、`trace_id` 等）を持つJSON形式でログを出力し、ログ基盤での高速な検索・集計・アラートを可能にする手法。"
+        prompt_example: "`console.log` をPinoのJSON構造化ロギング（Structured Logging）に置き換え、AsyncLocalStorage経由で `trace_id`・`span_id`・`request_id` を自動付与しつつ `authorization` や `password` をマスクしてください。"
+
+  - id: distributed-tracing
+    term: Distributed Tracing
+    tags:
+      - devops
+      - observability
+      - tracing
+      - microservices
+    related:
+      - opentelemetry-instrumentation
+      - correlation-id
+      - log-sampling
+      - deadline-propagation
+      - llm-tracing
+    translations:
+      en:
+        name: Distributed Tracing
+        summary: "Track a single user request as a tree of timed spans across API gateways, microservices, message queues, and databases using W3C `traceparent` headers to pinpoint cross-service latency bottlenecks."
+        prompt_example: "Instrument our HTTP handlers, Kafka producers/consumers, and PostgreSQL queries with distributed tracing using W3C Trace Context propagation so a single trace visualizes end-to-end checkout latency."
+      zh-Hant:
+        name: 分散式追蹤
+        summary: "透過 W3C `traceparent` 標頭將單一使用者請求在 API 閘道、微服務、訊息佇列與資料庫間的完整路徑記錄為階層式 Span 樹狀結構，精準定位跨服務延遲瓶頸。"
+        prompt_example: "請為 HTTP 處理器、Kafka 生產者/消費者與 PostgreSQL 查詢加上分散式追蹤（Distributed Tracing）與 W3C Trace Context 傳遞，讓單筆追蹤即可視覺化端到端結帳延遲。"
+      ja:
+        name: 分散トレーシング
+        summary: "W3C `traceparent` ヘッダーを用いてAPIゲートウェイ・マイクロサービス・メッセージキュー・DBをまたぐ1リクエストの経路をスパンツリーとして可視化し、サービス間の遅延ボトルネックを特定する手法。"
+        prompt_example: "HTTPハンドラ、Kafkaプロデューサー/コンシューマー、PostgreSQLクエリにW3C Trace Context伝播を伴う分散トレーシング（Distributed Tracing）を計装し、決済処理のエンドツーエンド遅延を1トレースで可視化してください。"
+
+  - id: opentelemetry-instrumentation
+    term: OpenTelemetry (OTel) Instrumentation
+    tags:
+      - devops
+      - observability
+      - opentelemetry
+      - telemetry
+    related:
+      - distributed-tracing
+      - structured-logging
+      - log-sampling
+      - pii-redaction-logging
+      - llm-tracing
+    translations:
+      en:
+        name: OpenTelemetry (OTel) Instrumentation
+        summary: "Adopt the vendor-neutral OpenTelemetry SDK and OTLP exporter to collect correlated traces, metrics, and logs into an OTel Collector, avoiding proprietary observability vendor lock-in."
+        prompt_example: "Bootstrap OpenTelemetry instrumentation (`@opentelemetry/sdk-node`) before app imports, export traces and metrics via OTLP/gRPC to our OTel Collector sidecar, and attach `service.name`, `service.version`, and `deployment.environment` resource attributes."
+      zh-Hant:
+        name: OpenTelemetry（OTel）遙測埋點
+        summary: "採用中立標準的 OpenTelemetry SDK 與 OTLP 匯出器統一收集關聯的追蹤、指標與日誌並送往 OTel Collector，徹底避免被單一商業監控廠商綁定。"
+        prompt_example: "請在應用程式載入前初始化 OpenTelemetry 遙測埋點（`@opentelemetry/sdk-node`），透過 OTLP/gRPC 將追蹤與指標匯出至 OTel Collector 邊車，並標記 `service.name`、`service.version` 與 `deployment.environment` 資源屬性。"
+      ja:
+        name: OpenTelemetry（OTel）計装
+        summary: "ベンダー中立のOpenTelemetry SDKとOTLPエクスポーターでトレース・メトリクス・ログを相関付けてOTel Collectorへ送信し、監視ベンダーロックインを回避する標準計装方式。"
+        prompt_example: "アプリ起動前にOpenTelemetry計装（`@opentelemetry/sdk-node`）を初期化し、OTLP/gRPC経由でOTel Collectorサイドカーへトレースとメトリクスを送信し、`service.name`・`service.version`・`deployment.environment` を付与してください。"
+
+  - id: correlation-id
+    term: Correlation ID Propagation
+    tags:
+      - devops
+      - observability
+      - logging
+      - tracing
+    related:
+      - structured-logging
+      - distributed-tracing
+      - deadline-propagation
+      - problem-details
+      - llm-tracing
+    translations:
+      en:
+        name: Correlation ID Propagation
+        summary: "Generate or accept an immutable request identifier (`X-Request-ID` / `traceparent`) at the edge and forward it across every outbound HTTP call, async job payload, and log line to stitch multi-hop debugging together."
+        prompt_example: "Add Express middleware for correlation ID propagation: accept incoming `X-Request-ID` or generate a UUIDv7, echo it in the response header, bind it to AsyncLocalStorage for all logs, and forward it on outgoing `fetch` and BullMQ jobs."
+      zh-Hant:
+        name: 關聯 ID 傳遞
+        summary: "在系統邊緣產生或接收不可變的請求識別碼（如 `X-Request-ID` 或 `traceparent`），並沿所有外呼 HTTP 請求、非同步任務與日誌全程傳遞，快速串聯跨節點除錯脈絡。"
+        prompt_example: "請撰寫 Express 中介軟體實作關聯 ID 傳遞（Correlation ID Propagation）：沿用傳入的 `X-Request-ID` 或產生 UUIDv7、回寫於回應標頭、綁定至 AsyncLocalStorage 供所有日誌輸出，並轉發至外呼 `fetch` 與 BullMQ 任務。"
+      ja:
+        name: 相関ID伝播
+        summary: "エッジで生成または受信した不変のリクエスト識別子（`X-Request-ID` / `traceparent`）を全アウトバウンドHTTP通信・非同期ジョブ・ログへ伝播させ、複数サービスをまたぐ障害調査を容易にするパターン。"
+        prompt_example: "相関ID伝播（Correlation ID Propagation）のExpressミドルウェアを実装してください。受信した `X-Request-ID` を引き継ぐかUUIDv7を生成してレスポンスヘッダーへ返し、AsyncLocalStorage経由で全ログ・外部 `fetch`・BullMQジョブへ伝播させてください。"
+
+  - id: service-level-indicator
+    term: Service Level Indicator (SLI)
+    tags:
+      - devops
+      - sre
+      - observability
+      - metrics
+    related:
+      - service-level-objective
+      - error-budget
+      - golden-signals
+      - time-to-first-token
+    translations:
+      en:
+        name: Service Level Indicator (SLI)
+        summary: "A quantitative, user-facing ratio measuring good events divided by total valid events (such as non-5xx requests or requests completing under 300ms), forming the objective mathematical input to an SLO."
+        prompt_example: "Define PromQL Service Level Indicators (SLIs) for our API gateway: an availability SLI (`good_requests / total_requests` excluding 4xx client errors) and a latency SLI (`requests_under_300ms / total_requests`)."
+      zh-Hant:
+        name: 服務水準指標（SLI）
+        summary: "從使用者視角出發的量化比率指標（良好事件數除以有效總事件數，如非 5xx 請求比率或 300ms 內完成比率），作為衡量服務品質與計算 SLO 的客觀數學基礎。"
+        prompt_example: "請為 API 閘道撰寫 PromQL 服務水準指標（SLI）：包含可用性 SLI（排除 4xx 客戶端錯誤後的正常請求比率）與延遲 SLI（300ms 內完成的請求佔比）。"
+      ja:
+        name: サービスレベル指標（SLI）
+        summary: "ユーザー体験に直結する「正常イベント数 ÷ 有効総イベント数」（非5xx率や300ms未満完了率など）の定量的比率。SLOを客観的に評価するための入力値となる。"
+        prompt_example: "APIゲートウェイ向けにPromQLでサービスレベル指標（SLI）を定義してください。4xxクライアントエラーを除いた可用性SLIと、300ms以内に完了したリクエスト比率のレイテンシSLIを作成してください。"
+
+  - id: service-level-objective
+    term: Service Level Objective (SLO)
+    tags:
+      - devops
+      - sre
+      - reliability
+      - governance
+    related:
+      - service-level-indicator
+      - error-budget
+      - multi-window-burn-rate-alert
+    translations:
+      en:
+        name: Service Level Objective (SLO)
+        summary: "A reliability target specifying the required SLI percentage over a rolling compliance window (e.g., 99.9% availability over 30 days), aligning engineering velocity with customer reliability expectations."
+        prompt_example: "Write a Sloth/OpenSLO specification defining a 99.9% 30-day availability Service Level Objective (SLO) and a 99% p95 < 250ms latency SLO for the checkout service, generating Prometheus recording rules."
+      zh-Hant:
+        name: 服務水準目標（SLO）
+        summary: "針對特定滾動時間視窗訂定的 SLI 達標門檻（例如過去 30 天可用性達 99.9%），用來在功能開發速度與系統可靠性之間建立團隊共識與客觀治理標準。"
+        prompt_example: "請撰寫 OpenSLO/Sloth 規格檔定義結帳服務的服務水準目標（SLO）：30 天滾動可用性 99.9% 與 99% 請求延遲低於 250ms，並自動產出對應的 Prometheus Recording Rules。"
+      ja:
+        name: サービスレベル目標（SLO）
+        summary: "特定のローリング期間（例：過去30日間で可用性99.9%）においてSLIが満たすべき信頼性目標値。開発速度とシステム信頼性のバランスを取るための合意基準となる。"
+        prompt_example: "決済サービス向けに30日間可用性99.9%およびレイテンシ99%（250ms未満）のサービスレベル目標（SLO）をOpenSLO/Sloth仕様で定義し、PrometheusのRecording Rulesを生成してください。"
+
+  - id: error-budget
+    term: Error Budget
+    tags:
+      - devops
+      - sre
+      - reliability
+      - release
+    related:
+      - service-level-objective
+      - multi-window-burn-rate-alert
+      - automated-rollback
+    translations:
+      en:
+        name: Error Budget
+        summary: "The allowable unreliability margin derived from `100% - SLO` (e.g., 43.2 minutes/month at 99.9%), used as a data-driven policy to decide when to ship risky features versus freeze releases for reliability work."
+        prompt_example: "Add a Grafana dashboard panel and CI release gate that computes remaining 30-day error budget from our 99.9% SLO and blocks non-hotfix production deploys when remaining error budget drops below 10%."
+      zh-Hant:
+        name: 錯誤預算
+        summary: "由 `100% - SLO` 換算出的可容許不可用額度（例如 99.9% SLO 對應每月約 43.2 分鐘），作為數據驅動的發佈決策依據：預算充足時加速上線，耗盡時凍結新功能並優先修復穩定性。"
+        prompt_example: "請建立 Grafana 儀表板面板與 CI 發佈閘道來追蹤錯誤預算（Error Budget）：依據 99.9% SLO 計算 30 天剩餘預算，當剩餘預算低於 10% 時自動阻擋非緊急修復的正式環境部署。"
+      ja:
+        name: エラーバジェット
+        summary: "`100% - SLO` で算出される許容可能な障害枠（99.9%なら月間約43.2分）。残高に応じて機能リリースを進めるか信頼性改善へ注力するかをデータ駆動で判断するための運用指標。"
+        prompt_example: "99.9% SLOから30日間の残りエラーバジェット（Error Budget）を算出するGrafanaパネルとCIリリースゲートを追加し、残高が10%を下回ったらホットフィックス以外の本番デプロイをブロックしてください。"
+
+  - id: multi-window-burn-rate-alert
+    term: Multi-Window Burn-Rate Alerting
+    tags:
+      - devops
+      - sre
+      - alerting
+      - observability
+    related:
+      - error-budget
+      - service-level-objective
+      - dead-mans-switch-alert
+    translations:
+      en:
+        name: Multi-Window Burn-Rate Alerting
+        summary: "Page on-call engineers only when both a short and long rolling window confirm the error budget is burning dangerously fast (e.g., 14.4x over 5m and 1h), dramatically cutting alert fatigue while catching real outages quickly."
+        prompt_example: "Write Prometheus alerting rules implementing Google SRE multi-window burn-rate alerting: page P1 if 1h and 5m burn rates both exceed 14.4x (2% budget in 1h), and send a ticket alert if 3d and 6h burn rates exceed 1x."
+      zh-Hant:
+        name: 多視窗燃燒率告警
+        summary: "同時檢查短時間與長時間雙視窗，僅在兩者皆確認錯誤預算正高速消耗（如 5 分鐘與 1 小時燃燒率皆超過 14.4 倍）時才呼叫值班人員，既能快速抓出真實事故又能大幅減少誤報疲勞。"
+        prompt_example: "請撰寫符合 Google SRE 規範的多視窗燃燒率告警（Multi-Window Burn-Rate Alerting）Prometheus 規則：1 小時與 5 分鐘燃燒率同時超過 14.4 倍時觸發 P1 呼叫，3 天與 6 小時同時超過 1 倍時建立工單告警。"
+      ja:
+        name: マルチウィンドウ・バーンレートアラート
+        summary: "短期・長期の2つの時間窓の両方でエラーバジェットの消費速度（バーンレート）が閾値を超えた場合のみオンコール通知することで、アラート疲れを抑えつつ重大障害を即座に検知する手法。"
+        prompt_example: "Google SREのマルチウィンドウ・バーンレートアラート（Multi-Window Burn-Rate Alerting）をPrometheusルールで実装してください。1時間窓と5分窓の両方で14.4倍超過ならP1ページング、3日窓と6時間窓で1倍超過ならチケット起票にしてください。"
+
+  - id: red-metrics
+    term: RED Method (Rate, Errors, Duration)
+    tags:
+      - devops
+      - observability
+      - metrics
+      - microservices
+    related:
+      - use-metrics
+      - golden-signals
+      - histogram-percentiles
+    translations:
+      en:
+        name: RED Method (Rate, Errors, Duration)
+        summary: "A request-driven instrumentation framework for every microservice endpoint that tracks three core metrics: Request Rate, Error Rate, and Request Duration (latency histogram)."
+        prompt_example: "Instrument our Go gRPC server with Prometheus RED metrics middleware exporting `grpc_server_requests_total` (by method and status) and `grpc_server_request_duration_seconds` histogram buckets."
+      zh-Hant:
+        name: RED 監控方法論（請求率、錯誤率、延遲）
+        summary: "專為請求驅動的微服務設計的核心埋點框架，針對每個端點統一追蹤三大關鍵指標：每秒請求率（Rate）、失敗錯誤率（Errors）與請求耗時分佈（Duration）。"
+        prompt_example: "請為 Go gRPC 伺服器撰寫 Prometheus RED 監控中介軟體（RED Method），匯出依方法與狀態碼區分的 `grpc_server_requests_total` 計數器以及 `grpc_server_request_duration_seconds` 延遲直方圖。"
+      ja:
+        name: REDメソッド（Rate・Errors・Duration）
+        summary: "リクエスト駆動のマイクロサービス向けに、全エンドポイントでリクエスト率（Rate）・エラー率（Errors）・処理時間（Duration）の3指標を標準計測する計装フレームワーク。"
+        prompt_example: "GoのgRPCサーバーにPrometheusのREDメソッド（RED Method）ミドルウェアを実装し、メソッド・ステータス別の `grpc_server_requests_total` と `grpc_server_request_duration_seconds` ヒストグラムを公開してください。"
+
+  - id: use-metrics
+    term: USE Method (Utilization, Saturation, Errors)
+    tags:
+      - devops
+      - observability
+      - metrics
+      - infrastructure
+    related:
+      - red-metrics
+      - golden-signals
+      - resource-requests-and-limits
+      - connection-pooling
+      - backpressure
+      - stress-breakpoint-testing
+    translations:
+      en:
+        name: USE Method (Utilization, Saturation, Errors)
+        summary: "A resource-centric infrastructure triage checklist that measures Utilization (% busy), Saturation (queued work waiting), and Errors for every hardware or pool resource (CPU, memory, disk I/O, DB connections)."
+        prompt_example: "Build a Grafana infrastructure dashboard following the USE method for our PostgreSQL and Kubernetes nodes, charting CPU run-queue saturation, memory working-set utilization, disk I/O wait, and connection-pool wait errors."
+      zh-Hant:
+        name: USE 監控方法論（使用率、飽和度、錯誤）
+        summary: "以底層資源為核心的效能排查框架，針對 CPU、記憶體、磁碟 I/O 與連線池等每個資源系統性地檢視使用率（Utilization）、排隊飽和度（Saturation）與硬體/資源錯誤（Errors）。"
+        prompt_example: "請依循 USE 監控方法論（USE Method）為 PostgreSQL 與 Kubernetes 節點設計 Grafana 儀表板，視覺化呈現 CPU 執行佇列飽和度、記憶體使用率、磁碟 I/O 等待與連線池逾時錯誤。"
+      ja:
+        name: USEメソッド（Utilization・Saturation・Errors）
+        summary: "CPU・メモリ・ディスクI/O・DBコネクションプール等の全リソースに対して、使用率（Utilization）・飽和度（Saturation）・エラー数（Errors）を確認しボトルネックを特定するインフラ診断手法。"
+        prompt_example: "PostgreSQLとKubernetesノード向けにUSEメソッド（USE Method）に沿ったGrafanaダッシュボードを構成し、CPUランキュー飽和度、メモリ使用率、ディスクI/O待ち、コネクションプール枯渇エラーを可視化してください。"
+
+  - id: golden-signals
+    term: Four Golden Signals
+    tags:
+      - devops
+      - observability
+      - sre
+      - metrics
+    related:
+      - red-metrics
+      - use-metrics
+      - service-level-indicator
+      - load-shedding
+      - spike-load-testing
+    translations:
+      en:
+        name: Four Golden Signals
+        summary: "The four foundational Google SRE telemetry dimensions—Latency, Traffic, Errors, and Saturation—providing minimal yet comprehensive visibility into any user-facing distributed system."
+        prompt_example: "Create a unified Grafana overview dashboard for our API displaying the Four Golden Signals: p50/p95/p99 latency (splitting success vs. error), RPS traffic, 5xx error ratio, and DB pool/CPU saturation."
+      zh-Hant:
+        name: 四大黃金訊號
+        summary: "Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、流量（Traffic）、錯誤（Errors）與飽和度（Saturation），能快速掌握任何面向使用者系統的健康全貌。"
+        prompt_example: "請為 API 建立整合式 Grafana 總覽儀表板，完整呈現四大黃金訊號（Four Golden Signals）：區分成功與失敗的 p50/p95/p99 延遲、每秒流量（RPS）、5xx 錯誤率，以及資料庫連線池與 CPU 飽和度。"
+      ja:
+        name: 4つのゴールデンシグナル
+        summary: "Google SREが定義する監視の4大指標—レイテンシ（Latency）・トラフィック（Traffic）・エラー（Errors）・サチュレーション（Saturation）。分散システムの健全性を最小限の指標で網羅的に把握できる。"
+        prompt_example: "APIの健全性を一望できる4つのゴールデンシグナル（Four Golden Signals）のGrafanaダッシュボードを作成してください。成功・失敗別のp50/p95/p99レイテンシ、RPS、5xxエラー率、DBプール・CPU飽和度を含めてください。"
+
+  - id: histogram-percentiles
+    term: Latency Histogram Percentiles (p50/p95/p99)
+    tags:
+      - devops
+      - observability
+      - metrics
+      - performance
+    related:
+      - red-metrics
+      - golden-signals
+      - high-cardinality-metrics
+      - soak-testing
+      - time-to-first-token
+    translations:
+      en:
+        name: Latency Histogram Percentiles (p50/p95/p99)
+        summary: "Record request latencies in aggregatable Prometheus histograms (or native exponential histograms) instead of averages so tail latencies (p95/p99) can be accurately computed across multiple replicas."
+        prompt_example: "Replace the average latency gauge with a Prometheus `Histogram` using SLO-aligned buckets (`[0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5]`) and write a `histogram_quantile(0.99, sum by (le, route) (rate(...[5m])))` query."
+      zh-Hant:
+        name: 延遲直方圖百分位數（p50/p95/p99）
+        summary: "使用可跨多副本聚合的 Prometheus 直方圖（或原生指數直方圖）取代失真的平均值來記錄延遲，準確計算跨節點的長尾延遲（p95/p99）。"
+        prompt_example: "請將平均延遲 Gauge 改為對齊 SLO 區間的 Prometheus `Histogram`（buckets 設為 `[0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5]`），並撰寫 `histogram_quantile(0.99, sum by (le, route) (rate(...[5m])))` 查詢式計算長尾延遲。"
+      ja:
+        name: レイテンシヒストグラム分位点（p50/p95/p99）
+        summary: "平均値の代わりに複数レプリカ間で集約可能なPrometheusヒストグラム（またはネイティブ指数ヒストグラム）で応答時間を計測し、テールレイテンシ（p95/p99）を正確に算出する手法。"
+        prompt_example: "平均レイテンシのGaugeをSLO境界に合わせたPrometheus `Histogram`（`[0.01, 0.05, 0.1, 0.25, 0.5, 1, 2.5, 5]`）へ置き換え、`histogram_quantile(0.99, sum by (le, route) (rate(...[5m])))` クエリを作成してください。"
+
+  - id: high-cardinality-metrics
+    term: High-Cardinality Metric Guardrails
+    tags:
+      - devops
+      - observability
+      - metrics
+      - performance
+    related:
+      - histogram-percentiles
+      - opentelemetry-instrumentation
+    translations:
+      en:
+        name: High-Cardinality Metric Guardrails
+        summary: "Prevent Prometheus/TSDB memory explosions by banning unbounded labels (such as `user_id`, raw URLs with IDs, or IP addresses) from metric dimensions and normalizing routes to parameterized templates like `/users/:id`."
+        prompt_example: "Audit our Prometheus metrics for high-cardinality metric guardrails: normalize Express `route` labels to parameterized patterns (`/orders/:id`), strip `user_id` and `request_id` from metric labels, and move those fields to structured logs and trace attributes."
+      zh-Hant:
+        name: 高基數指標防護
+        summary: "禁止將無界限欄位（如 `user_id`、含 ID 的原始網址或 IP 位址）放入時序資料庫的指標標籤中，並將路由正規化為 `/users/:id` 樣板，防止 Prometheus 記憶體暴增與監控帳單失控。"
+        prompt_example: "請針對高基數指標防護（High-Cardinality Metric Guardrails）稽核我們的 Prometheus 指標：將 Express 路由標籤正規化為參數樣板（`/orders/:id`）、移除指標中的 `user_id` 與 `request_id` 標籤，並改存於結構化日誌與追蹤屬性。"
+      ja:
+        name: 高カーディナリティメトリクス対策
+        summary: "`user_id` や生URL・IPアドレスなどの無制限な値をメトリクスラベルに含めないよう制限し、ルートを `/users/:id` へ正規化することでPrometheus/TSDBのメモリ枯渇とコスト爆発を防ぐ設計。"
+        prompt_example: "高カーディナリティメトリクス対策（High-Cardinality Metric Guardrails）としてPrometheusメトリクスを監査してください。Expressのルートラベルを `/orders/:id` 形式に正規化し、`user_id` や `request_id` はメトリクスラベルから削除して構造化ログやトレース属性へ移してください。"
+
+  - id: log-sampling
+    term: Tail-Based & Head-Based Sampling
+    tags:
+      - devops
+      - observability
+      - tracing
+      - cost-optimization
+    related:
+      - distributed-tracing
+      - opentelemetry-instrumentation
+    translations:
+      en:
+        name: Tail-Based & Head-Based Sampling
+        summary: "Control observability ingestion costs at scale by sampling normal traces (head-based at entry or tail-based in the OTel Collector) while retaining 100% of error traces and high-latency outliers."
+        prompt_example: "Configure the OpenTelemetry Collector `tail_sampling` processor to keep 100% of traces with `status_code = ERROR` or latency > 1s, while probabilistically sampling only 5% of healthy fast traces."
+      zh-Hant:
+        name: 尾部與頭部採樣策略
+        summary: "在大流量環境中透過入口端頭部採樣或 OTel Collector 尾部採樣來大幅壓低遙測儲存成本，同時確保 100% 保留所有含錯誤或高延遲異常的完整追蹤資料。"
+        prompt_example: "請設定 OpenTelemetry Collector 的尾部採樣（`tail_sampling`）處理器：100% 保留 `status_code = ERROR` 或延遲超過 1 秒的異常追蹤，其餘正常快速請求則以 5% 機率採樣。"
+      ja:
+        name: テールベース・ヘッドベースサンプリング
+        summary: "大規模環境でのオブザーバビリティコストを抑えるため、正常なトレースは一定割合で間引きつつ、エラーや高遅延の異常トレースをOTel Collector等で100%保持するサンプリング戦略。"
+        prompt_example: "OpenTelemetry Collectorに `tail_sampling` プロセッサを構成し、`status_code = ERROR` またはレイテンシ1秒超のトレースは100%保持し、正常かつ高速なトレースは5%のみ確率サンプリングしてください。"
+
+  - id: synthetic-monitoring
+    term: Synthetic Monitoring
+    tags:
+      - devops
+      - observability
+      - reliability
+      - testing
+    related:
+      - service-level-indicator
+      - dead-mans-switch-alert
+      - smoke-test-suite
+    translations:
+      en:
+        name: Synthetic Monitoring
+        summary: "Run scheduled headless probes from multiple geographic regions simulating critical user journeys (login, search, checkout) so outages, DNS failures, and expired TLS certs are detected even during zero-traffic hours."
+        prompt_example: "Add a scheduled Playwright synthetic monitoring probe running every 5 minutes from 2 regions that verifies TLS validity, executes a read-only login + API health journey, and pushes latency/pass metrics to Prometheus Pushgateway."
+      zh-Hant:
+        name: 合成監控（主動撥測）
+        summary: "從多個地理區域定期自動執行關鍵使用者流程（如登入、搜尋、結帳），即使在離峰零流量時段也能主動發現服務中斷、DNS 異常或 TLS 憑證過期。"
+        prompt_example: "請建立合成監控（Synthetic Monitoring）排程任務：每 5 分鐘從兩個區域執行 Playwright 探測腳本，驗證 TLS 憑證有效性與唯讀登入/API 健康流程，並將結果與延遲指標推送至監控系統。"
+      ja:
+        name: 外形監視（シンセティックモニタリング）
+        summary: "複数の地理リージョンからログイン・検索・決済などの重要ユーザージャーニーを定期的に自動実行し、トラフィックの少ない時間帯でも障害やDNS異常・TLS証明書切れを即座に検知する手法。"
+        prompt_example: "2リージョンから5分ごとに実行するPlaywright外形監視（Synthetic Monitoring）プローブを作成し、TLS有効性と読み取り専用ログイン・APIヘルスフローを検証してメトリクスをPrometheusへ送信してください。"
+
+  - id: dead-mans-switch-alert
+    term: Dead Man's Switch (Watchdog Alert)
+    tags:
+      - devops
+      - sre
+      - alerting
+      - reliability
+    related:
+      - multi-window-burn-rate-alert
+      - synthetic-monitoring
+    translations:
+      en:
+        name: Dead Man's Switch (Watchdog Alert)
+        summary: "An always-firing heartbeat alert sent from Alertmanager to an external dead-man's-switch receiver (e.g., Healthchecks.io or PagerDuty) that pages the team if the heartbeat stops—catching silent monitoring-stack failures."
+        prompt_example: "Configure a Prometheus `Watchdog` dead man's switch alert (`expr: vector(1)`) routed via Alertmanager to a separate external webhook every 5 minutes, plus heartbeat pings at the end of nightly backup CronJobs."
+      zh-Hant:
+        name: 失能開關告警（看門狗告警）
+        summary: "由 Alertmanager 持續定期發送心跳訊號至獨立的外部接收端，一旦心跳中斷便立即觸發告警，用來偵測監控系統本身當機或排程備份靜默失敗的盲點。"
+        prompt_example: "請在 Prometheus 設定失能開關告警（Dead Man's Switch，`expr: vector(1)`），透過 Alertmanager 每 5 分鐘向外部監控端點發送心跳，並為每晚備份 CronJob 加上執行完成心跳回報。"
+      ja:
+        name: デッドマンズスイッチ（ウォッチドッグアラート）
+        summary: "Alertmanagerから外部サービスへ常に発火し続けるハートビートを送信し、通知が途絶えた際にアラートを上げることで監視基盤自体のサイレント障害や定期バッチの未実行を検知する仕組み。"
+        prompt_example: "Prometheusに `expr: vector(1)` のウォッチドッグ（Dead Man's Switch）アラートを追加し、Alertmanagerから5分ごとに外部エンドポイントへハートビート送信する設定と、夜間バックアップCronJob完了時の死活通知を実装してください。"
+
+  - id: chaos-engineering
+    term: Chaos Engineering
+    tags:
+      - devops
+      - sre
+      - resilience
+      - testing
+    related:
+      - pod-disruption-budget
+      - automated-rollback
+      - service-level-objective
+      - circuit-breaker
+      - graceful-degradation
+      - fault-injection-stub
+      - soak-testing
+    translations:
+      en:
+        name: Chaos Engineering
+        summary: "Run controlled, hypothesis-driven fault-injection experiments (pod kills, network latency, zone blackholes) with strict blast-radius abort conditions to prove resilience mechanisms work before real incidents strike."
+        prompt_example: "Create a Chaos Mesh `NetworkChaos` and `PodChaos` experiment in staging that injects 250ms latency to Redis and kills 1 API pod while verifying our checkout SLO stays above 99.5% with automatic experiment abort."
+      zh-Hant:
+        name: 混沌工程
+        summary: "在嚴格限制爆炸半徑與自動中止條件下，以假設驅動方式主動注入故障實驗（如隨機殺掉 Pod、注入網路延遲或模擬可用區斷網），在真實事故發生前驗證系統容錯機制是否有效。"
+        prompt_example: "請在 staging 環境建立 Chaos Mesh 的 `NetworkChaos` 與 `PodChaos` 混沌工程（Chaos Engineering）實驗：對 Redis 注入 250ms 延遲並隨機終止 1 個 API Pod，同時設定結帳 SLO 低於 99.5% 即自動中止實驗。"
+      ja:
+        name: カオスエンジニアリング
+        summary: "影響範囲と自動中止条件を厳密に制限したうえで、Pod強制終了・ネットワーク遅延・ゾーン障害などの障害注入実験を仮説ベースで実施し、本番障害前に耐障害設計の実効性を検証する手法。"
+        prompt_example: "staging環境向けにChaos Meshの `NetworkChaos` と `PodChaos` によるカオスエンジニアリング（Chaos Engineering）実験を定義してください。Redisへ250msの遅延注入とAPI Pod 1台の停止を行い、決済SLOが99.5%を下回ったら自動中止するようにしてください。"
+
+  - id: runbook-automation
+    term: Actionable Runbook Automation
+    tags:
+      - devops
+      - sre
+      - incident-response
+      - automation
+    related:
+      - multi-window-burn-rate-alert
+      - automated-rollback
+    translations:
+      en:
+        name: Actionable Runbook Automation
+        summary: "Link every paging alert directly to a version-controlled runbook containing exact diagnostic queries, decision trees, and idempotent remediation scripts so any on-call engineer can mitigate incidents swiftly at 3 AM."
+        prompt_example: "Enforce a CI lint rule requiring every Prometheus alert rule to include a valid `annotations.runbook_url`, and generate a Markdown runbook with exact `kubectl`/PromQL triage commands and a safe rollback script for `HighCheckout5xxBurnRate`."
+      zh-Hant:
+        name: 可執行事故手冊自動化
+        summary: "將每一則值班告警直接連結至受版本控制的事故手冊（Runbook），內含精確的診斷查詢式、決策樹與具冪等性的修復腳本，讓任何值班工程師在凌晨三點也能迅速且安全地止血。"
+        prompt_example: "請在 CI 加入規則，強制每條 Prometheus 告警皆須附帶有效的 `annotations.runbook_url`，並為 `HighCheckout5xxBurnRate` 撰寫包含精確 `kubectl`/PromQL 排查指令與安全回滾腳本的自動化事故手冊（Runbook）。"
+      ja:
+        name: ランブック自動化
+        summary: "すべてのページングアラートにバージョン管理されたランブックを紐付け、具体的な診断クエリ・判断フロー・べき等な復旧スクリプトを整備することで、深夜のオンコール対応を迅速かつ安全に標準化するプラクティス。"
+        prompt_example: "全Prometheusアラートルールに有効な `annotations.runbook_url` を必須化するCIチェックを追加し、`HighCheckout5xxBurnRate` 向けに具体的な `kubectl`/PromQL診断コマンドと安全なロールバックスクリプトを含むランブックを作成してください。"

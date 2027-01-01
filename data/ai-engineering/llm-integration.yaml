@@ -1,0 +1,448 @@
+domain: ai-engineering
+topic: llm-integration
+title:
+  en: LLM Integration & Inference Architecture
+  zh-Hant: LLM 整合與推論架構
+  ja: LLM統合と推論アーキテクチャ
+description:
+  en: Production patterns for integrating large language models with deterministic outputs, low latency, cost control, and resilient multi-provider routing.
+  zh-Hant: 在正式環境中整合大型語言模型的核心模式，涵蓋結構化輸出、低延遲串流、成本控管與多模型容錯路由。
+  ja: 本番環境で大規模言語モデルを統合するための設計パターン。構造化出力、低遅延ストリーミング、コスト制御、マルチプロバイダーの耐障害ルーティングを網羅します。
+terms:
+  - id: structured-outputs
+    term: Structured Outputs
+    tags:
+      - ai-engineering
+      - llm
+      - schema
+    related:
+      - constrained-decoding
+      - token-budgeting
+    translations:
+      en:
+        name: Structured Outputs
+        summary: Enforce that an LLM response strictly conforms to a supplied JSON Schema or typed definition at generation time, eliminating fragile regex or ad-hoc JSON parsing.
+        prompt_example: "Refactor the invoice extractor to use Structured Outputs with a strict Zod-derived JSON Schema (`additionalProperties: false`) so line items, totals, and currency codes are guaranteed to parse without fallback regexes."
+      zh-Hant:
+        name: 結構化輸出
+        summary: 在模型生成階段強制要求 LLM 回應嚴格符合指定的 JSON Schema 或型別定義，徹底消除脆弱的正規表示式擷取與臨時 JSON 解析錯誤。
+        prompt_example: "請重構發票擷取服務，改用結構化輸出（Structured Outputs）並搭配由 Zod 產生的嚴格 JSON Schema（設定 `additionalProperties: false`），確保明細、總金額與幣別都能穩定解析，無須回退正規表示式。"
+      ja:
+        name: 構造化出力
+        summary: 生成時に指定したJSON Schemaや型定義へLLMの応答を厳密に準拠させ、壊れやすい正規表現や場当たり的なJSONパースを排除する手法。
+        prompt_example: "請求書抽出処理を構造化出力（Structured Outputs）にリファクタリングしてください。Zodから生成した厳密なJSON Schema（`additionalProperties: false`）を指定し、明細・合計・通貨コードをフォールバック正規表現なしで確実にパースできるようにしてください。"
+
+  - id: constrained-decoding
+    term: Constrained Decoding
+    tags:
+      - ai-engineering
+      - llm
+      - inference
+    related:
+      - structured-outputs
+      - sampling-parameters
+    translations:
+      en:
+        name: Constrained Decoding
+        summary: Mask out invalid next-token logits during inference using a finite-state machine, regex, or context-free grammar so the model can only emit syntactically valid tokens.
+        prompt_example: "Configure our vLLM inference server to use constrained decoding with a regex grammar for SQL `SELECT`-only queries so the model physically cannot emit `DROP` or `DELETE` statements."
+      zh-Hant:
+        name: 受限解碼
+        summary: 在推論採樣階段透過有限狀態機、正規表示式或上下文無關文法遮蔽不合法的候選詞元機率，使模型只能輸出符合語法規則的詞元。
+        prompt_example: "請設定 vLLM 推論伺服器啟用受限解碼（Constrained Decoding），套用僅允許 SQL `SELECT` 的文法規則，確保模型在詞元層級就無法輸出 `DROP` 或 `DELETE` 語句。"
+      ja:
+        name: 制約付きデコーディング
+        summary: 推論時に有限状態機械・正規表現・文脈自由文法を用いて不正な次トークンのロジットをマスクし、構文的に正しいトークンのみ生成させる技術。
+        prompt_example: "vLLM推論サーバーで制約付きデコーディング（Constrained Decoding）を設定し、`SELECT`文のみを許可する文法を適用して、モデルが `DROP` や `DELETE` を物理的に生成できないようにしてください。"
+
+  - id: prompt-caching
+    term: Prompt Caching
+    tags:
+      - ai-engineering
+      - llm
+      - performance
+      - cost
+    related:
+      - kv-cache
+      - semantic-caching
+      - token-budgeting
+    translations:
+      en:
+        name: Prompt Caching
+        summary: Reuse the precomputed key-value attention states of static prompt prefixes (such as long system instructions, schemas, or reference docs) across requests to slash TTFT and input token costs.
+        prompt_example: "Restructure the prompt builder for prompt caching by placing static system rules, tool schemas, and the policy handbook at the beginning of the prefix, and moving dynamic user metadata and timestamps to the end."
+      zh-Hant:
+        name: 提示快取
+        summary: 跨請求重用靜態提示前綴（例如冗長的系統指令、工具結構定義或參考文件）已計算完成的 KV 注意力狀態，以大幅降低首字延遲與輸入詞元成本。
+        prompt_example: "請重構提示組裝器以充分利用提示快取（Prompt Caching）：將靜態系統規則、工具定義與政策手冊固定放在最前方前綴，並把動態使用者資訊與時間戳移到最後面。"
+      ja:
+        name: プロンプトキャッシュ
+        summary: 長大なシステム指示やスキーマ、参照文書などの静的なプロンプト接頭辞に対する計算済みKV状態をリクエスト間で再利用し、TTFTと入力トークンコストを大幅に削減する仕組み。
+        prompt_example: "プロンプトキャッシュ（Prompt Caching）のヒット率を高めるため、静的なシステム規約・ツール定義・規定集を先頭プレフィックスに固定し、動的なユーザー情報やタイムスタンプを末尾へ移動してください。"
+
+  - id: semantic-caching
+    term: Semantic Caching
+    tags:
+      - ai-engineering
+      - llm
+      - caching
+      - cost
+    related:
+      - prompt-caching
+      - model-routing
+      - cache-aside
+    translations:
+      en:
+        name: Semantic Caching
+        summary: Cache LLM responses keyed by the vector embedding of the user query so semantically equivalent future queries return cached answers without invoking the LLM.
+        prompt_example: "Add a Redis-backed semantic caching layer in front of the FAQ assistant that embeds incoming queries, returns a cached answer when cosine similarity exceeds 0.95 within the same tenant, and bypasses cache for personalized queries."
+      zh-Hant:
+        name: 語意快取
+        summary: 以使用者查詢的向量嵌入作為鍵值快取 LLM 回應，讓未來語意相近的查詢直接命中快取，無須再次呼叫大型語言模型。
+        prompt_example: "請在 FAQ 助理前加上基於 Redis 的語意快取（Semantic Caching）層：將查詢轉為向量，同租戶下餘弦相似度超過 0.95 即回傳快取答案，個人化查詢則跳過快取。"
+      ja:
+        name: セマンティックキャッシュ
+        summary: ユーザークエリの埋め込みベクトルをキーにしてLLM応答をキャッシュし、意味的に同等の再質問に対してLLMを呼び出さず即時応答する仕組み。
+        prompt_example: "FAQアシスタントの前段にRedisベースのセマンティックキャッシュ（Semantic Caching）層を追加してください。同一テナント内でコサイン類似度が0.95を超えた場合はキャッシュを返し、個別化が必要なクエリはバイパスしてください。"
+
+  - id: model-routing
+    term: Model Routing
+    tags:
+      - ai-engineering
+      - llm
+      - architecture
+      - cost
+    related:
+      - llm-fallback-chain
+      - semantic-caching
+      - model-distillation
+    translations:
+      en:
+        name: Model Routing
+        summary: Dynamically dispatch each request to the most cost-effective model tier (small fast model vs. frontier reasoning model) based on task complexity, latency budget, or intent classification.
+        prompt_example: "Implement a model routing layer that uses a lightweight classifier to send simple extraction and formatting requests to a small fast model, while escalating multi-step code generation and ambiguous queries to our frontier model."
+      zh-Hant:
+        name: 模型路由
+        summary: 依據任務複雜度、延遲預算或意圖分類，動態將每個請求分派至最具成本效益的模型層級（例如輕量高速模型或旗艦推理模型）。
+        prompt_example: "請實作模型路由（Model Routing）層：透過輕量分類器將單純的欄位擷取與格式轉換導向小型高速模型，而將多步驟程式碼生成與複雜推理升級交給旗艦模型處理。"
+      ja:
+        name: モデルルーティング
+        summary: タスクの複雑度・遅延予算・意図分類に応じて、各リクエストを軽量高速モデルと高性能フロンティアモデルなどの最適なモデル層へ動的に振り分ける設計。
+        prompt_example: "軽量分類器を使ったモデルルーティング（Model Routing）層を実装してください。単純な抽出や整形は小型高速モデルへ送り、複雑なコード生成や曖昧な問い合わせのみフロンティアモデルへエスカレーションしてください。"
+
+  - id: llm-fallback-chain
+    term: LLM Fallback Chain
+    tags:
+      - ai-engineering
+      - llm
+      - resilience
+    related:
+      - model-routing
+      - circuit-breaker
+      - rate-limiting
+      - exponential-backoff-jitter
+      - graceful-degradation
+    translations:
+      en:
+        name: LLM Fallback Chain
+        summary: Define an ordered list of backup models or providers that automatically take over on HTTP 429 rate limits, 5xx outages, or timeouts to preserve availability.
+        prompt_example: "Wrap the chat completion client in an LLM fallback chain that retries transient 429/503 errors with exponential backoff on the primary provider, then seamlessly fails over to a secondary provider with an equivalent context window."
+      zh-Hant:
+        name: LLM 容錯備援鏈
+        summary: 預先定義依序接手的備援模型或供應商清單，當主供應商遇到 HTTP 429 限流、5xx 故障或逾時時自動切換，確保服務高可用性。
+        prompt_example: "請為聊天補全客戶端加上 LLM 容錯備援鏈（LLM Fallback Chain）：主供應商出現 429/503 時先進行指數退避重試，失敗後自動無縫切換至具備相近上下文視窗的次要供應商。"
+      ja:
+        name: LLMフォールバックチェーン
+        summary: HTTP 429のレート制限、5xx障害、タイムアウト発生時に自動的に引き継ぐバックアップモデルやプロバイダーの優先順位リストを定義し、可用性を維持する仕組み。
+        prompt_example: "チャット補完クライアントにLLMフォールバックチェーン（LLM Fallback Chain）を実装してください。プライマリで429/503が発生したら指数バックオフで再試行し、失敗時は同等のコンテキスト長を持つセカンダリプロバイダーへ自動切り替えしてください。"
+
+  - id: speculative-decoding
+    term: Speculative Decoding
+    tags:
+      - ai-engineering
+      - llm
+      - inference
+      - performance
+    related:
+      - kv-cache
+      - time-to-first-token
+    translations:
+      en:
+        name: Speculative Decoding
+        summary: Accelerate autoregressive generation by having a small draft model propose several tokens ahead and letting the large target model verify them in a single parallel forward pass without changing output distribution.
+        prompt_example: "Enable speculative decoding in our self-hosted inference deployment using a 1B draft model paired with the 70B target model, and benchmark tokens-per-second on code-editing workloads."
+      zh-Hant:
+        name: 推測解碼
+        summary: 透過小型草稿模型預先生成多個候選詞元，再由大型目標模型在單次前向傳播中並行驗證，在不改變輸出機率分布的前提下大幅提升生成速度。
+        prompt_example: "請在自架推論部署中啟用推測解碼（Speculative Decoding），以 1B 草稿模型搭配 70B 目標模型，並針對程式碼編輯工作負載基準測試每秒生成詞元數。"
+      ja:
+        name: 投機的デコーディング
+        summary: 小型のドラフトモデルが複数トークンを先読み生成し、大型のターゲットモデルが1回の並列フォワードパスで検証することで、出力分布を変えずに生成速度を向上させる手法。
+        prompt_example: "セルフホスト推論環境に1Bドラフトモデルと70Bターゲットモデルを組み合わせた投機的デコーディング（Speculative Decoding）を有効化し、コード編集ワークロードで生成スループットを計測してください。"
+
+  - id: token-budgeting
+    term: Token Budgeting
+    tags:
+      - ai-engineering
+      - llm
+      - context
+      - cost
+    related:
+      - context-compaction
+      - prompt-caching
+      - lost-in-the-middle
+    translations:
+      en:
+        name: Token Budgeting
+        summary: Explicitly allocate fixed token quotas across system instructions, retrieved context, conversation history, and reserved output tokens so prompts never silently overflow or truncate critical instructions.
+        prompt_example: "Add a token budgeting utility using the provider's tokenizer that reserves 2,000 tokens for output, 1,500 for system instructions, 6,000 for retrieved chunks, and trims oldest history turns first when exceeding the 16k budget."
+      zh-Hant:
+        name: 詞元預算控管
+        summary: 明確分配系統指令、檢索內容、對話歷史與預留輸出各自的詞元配額，避免提示超出上下文上限或無預警截斷關鍵指令。
+        prompt_example: "請使用模型對應的 tokenizer 實作詞元預算控管（Token Budgeting）工具：為輸出預留 2,000 詞元、系統指令 1,500、檢索片段 6,000，超出 16k 總預算時優先裁切最舊的對話輪次。"
+      ja:
+        name: トークンバジェッティング
+        summary: システム指示・検索コンテキスト・会話履歴・出力予約枠ごとに明示的なトークン上限を割り当て、コンテキスト溢れや重要指示の暗黙的な切り捨てを防ぐ設計。
+        prompt_example: "プロバイダーのトークナイザーを使ったトークンバジェッティング（Token Budgeting）機構を追加してください。出力用に2,000、システム指示に1,500、検索チャンクに6,000を確保し、16k上限を超える場合は古い会話ターンから優先的に削減してください。"
+
+  - id: context-compaction
+    term: Context Compaction
+    tags:
+      - ai-engineering
+      - llm
+      - context
+    related:
+      - token-budgeting
+      - lost-in-the-middle
+    translations:
+      en:
+        name: Context Compaction
+        summary: Periodically summarize older conversation turns or prune verbose tool outputs into a dense state summary so long-running sessions stay accurate and within context limits.
+        prompt_example: "Implement automatic context compaction when conversation history exceeds 70% of the model's context window: summarize turns older than the last 6 messages into a structured state block while preserving all unresolved tasks and file paths."
+      zh-Hant:
+        name: 上下文壓縮
+        summary: 定期將較舊的對話輪次或冗長的工具輸出濃縮為精簡狀態摘要，讓長時間運行的工作階段維持高準確率且不超出上下文視窗限制。
+        prompt_example: "請在對話歷史超過模型上下文視窗 70% 時觸發自動上下文壓縮（Context Compaction）：將最近 6 則以外的舊訊息摘要為結構化狀態區塊，並完整保留未完成任務與檔案路徑。"
+      ja:
+        name: コンテキスト圧縮
+        summary: 古い会話ターンや冗長なツール出力を定期的に高密度な状態サマリーへ要約・剪定し、長期セッションでも精度を保ちつつコンテキスト上限内に収める手法。
+        prompt_example: "会話履歴がコンテキストウィンドウの70%を超えたら自動でコンテキスト圧縮（Context Compaction）を実行してください。直近6メッセージより前を構造化状態ブロックへ要約し、未解決タスクとファイルパスは欠落なく保持してください。"
+
+  - id: lost-in-the-middle
+    term: Lost in the Middle
+    tags:
+      - ai-engineering
+      - llm
+      - context
+    related:
+      - token-budgeting
+      - context-compaction
+    translations:
+      en:
+        name: Lost in the Middle
+        summary: The empirical tendency of LLMs to attend strongly to information at the very beginning and end of a long prompt while overlooking details buried in the middle.
+        prompt_example: "Mitigate the lost-in-the-middle effect in our multi-document analyzer by sorting retrieved passages so the highest-relevance chunks sit at the start and end of the context block, and repeating the core output constraints right before generation."
+      zh-Hant:
+        name: 中段資訊遺失效應
+        summary: 大型語言模型處理長上下文時，對開頭與結尾的資訊注意力最高、卻容易忽略埋在中段關鍵細節的經驗現象。
+        prompt_example: "請在多文件分析器中緩解中段資訊遺失效應（Lost in the Middle）：將相關度最高的片段排在上下文區塊的開頭與結尾，並在生成前再次重申核心輸出限制條件。"
+      ja:
+        name: ロスト・イン・ザ・ミドル現象
+        summary: 長いプロンプトにおいてLLMが先頭と末尾の情報には強く注意を向ける一方、中央付近に埋もれた詳細を見落としやすい傾向。
+        prompt_example: "複数文書アナライザーでロスト・イン・ザ・ミドル現象（Lost in the Middle）を緩和するため、関連度の高いチャンクをコンテキストの先頭と末尾に配置し、重要な出力制約を生成直前に再掲してください。"
+
+  - id: token-streaming
+    term: Token Streaming
+    tags:
+      - ai-engineering
+      - llm
+      - ux
+      - performance
+    related:
+      - time-to-first-token
+      - structured-outputs
+      - server-sent-events
+      - sse-streaming-client
+    translations:
+      en:
+        name: Token Streaming
+        summary: Deliver incremental tokens from the LLM to the client over Server-Sent Events (SSE) or WebSockets as they are generated, drastically improving perceived responsiveness and supporting mid-stream cancellation.
+        prompt_example: "Stream LLM responses from `/api/chat` using Server-Sent Events with abort-signal propagation so clicking Stop immediately cancels the upstream provider request and stops billing further output tokens."
+      zh-Hant:
+        name: 詞元串流傳輸
+        summary: 在模型逐字生成期間透過 SSE 或 WebSocket 即時將詞元推送至前端，大幅提升體感回應速度並支援中途取消生成。
+        prompt_example: "請讓 `/api/chat` 使用 Server-Sent Events 實作詞元串流傳輸（Token Streaming），並串接 `AbortSignal`，讓使用者點擊停止時立即中止上游模型請求、避免繼續計費。"
+      ja:
+        name: トークンストリーミング
+        summary: LLMが生成するトークンをSSEやWebSocket経由で逐次クライアントへ配信し、体感応答速度を大幅に高めるとともに途中キャンセルを可能にする方式。
+        prompt_example: "`/api/chat` でSSEによるトークンストリーミング（Token Streaming）を実装し、`AbortSignal` を上流リクエストへ伝播させて、停止ボタン押下時に即座に生成と課金を止められるようにしてください。"
+
+  - id: time-to-first-token
+    term: Time to First Token (TTFT)
+    tags:
+      - ai-engineering
+      - llm
+      - performance
+      - metrics
+    related:
+      - token-streaming
+      - prompt-caching
+      - speculative-decoding
+      - histogram-percentiles
+      - service-level-indicator
+    translations:
+      en:
+        name: Time to First Token (TTFT)
+        summary: The elapsed time from sending a request to receiving the first generated token, serving as the primary latency metric for interactive streaming LLM applications.
+        prompt_example: "Instrument our LLM gateway to emit p50, p95, and p99 Time to First Token (TTFT) and inter-token latency histograms per model, and alert when p95 TTFT exceeds 800ms."
+      zh-Hant:
+        name: 首字延遲時間（TTFT）
+        summary: 從送出請求到收到第一個生成詞元所經過的時間，是衡量互動式串流 LLM 應用體感延遲的最關鍵指標。
+        prompt_example: "請在 LLM 閘道中加入首字延遲時間（TTFT）與詞元間隔延遲的指標監控，依模型記錄 p50、p95、p99 分布，並在 p95 TTFT 超過 800ms 時觸發告警。"
+      ja:
+        name: 初回トークン到達時間（TTFT）
+        summary: リクエスト送信から最初の生成トークンを受信するまでの経過時間であり、対話型ストリーミングLLMアプリにおける最重要レイテンシ指標。
+        prompt_example: "LLMゲートウェイにモデル別の初回トークン到達時間（TTFT）とトークン間遅延のヒストグラム計測（p50/p95/p99）を追加し、p95 TTFTが800msを超えたらアラートを発報してください。"
+
+  - id: kv-cache
+    term: KV Cache
+    tags:
+      - ai-engineering
+      - llm
+      - inference
+      - performance
+    related:
+      - prompt-caching
+      - speculative-decoding
+    translations:
+      en:
+        name: KV Cache
+        summary: Transformer inference memory buffer storing previously computed Key and Value attention tensors so autoregressive decoding avoids recomputing prior tokens at every step.
+        prompt_example: "Configure our vLLM deployment with prefix caching and PagedAttention KV cache sizing (`gpu-memory-utilization=0.9`) to maximize concurrent long-context sessions without out-of-memory evictions."
+      zh-Hant:
+        name: KV 快取
+        summary: Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記憶體緩衝區，讓自回歸解碼每一步都不必重複計算先前詞元。
+        prompt_example: "請在 vLLM 部署中啟用前綴快取並調整 PagedAttention 的 KV 快取（KV Cache）配置（`gpu-memory-utilization=0.9`），在避免 OOM 驅逐的前提下最大化長上下文並行工作階段數。"
+      ja:
+        name: KVキャッシュ
+        summary: Transformer推論時に計算済みのKey/Valueアテンションテンソルを保持するメモリバッファで、自己回帰デコーディング時の過去トークン再計算を防ぐ仕組み。
+        prompt_example: "vLLMデプロイでプレフィックスキャッシュとPagedAttentionのKVキャッシュ（KV Cache）設定（`gpu-memory-utilization=0.9`）を最適化し、OOMによる追い出しを防ぎながら長文コンテキストの同時実行数を最大化してください。"
+
+  - id: batch-inference
+    term: Batch Inference API
+    tags:
+      - ai-engineering
+      - llm
+      - cost
+      - architecture
+    related:
+      - model-routing
+      - model-distillation
+      - async-request-reply
+      - competing-consumers
+    translations:
+      en:
+        name: Batch Inference API
+        summary: Submit large sets of non-urgent LLM requests as an asynchronous batch job (typically completing within 24 hours) in exchange for higher throughput quotas and roughly 50% lower token pricing.
+        prompt_example: "Move the nightly product catalog enrichment pipeline off synchronous completions onto the provider's Batch Inference API, uploading JSONL chunks of 10,000 items with idempotent `custom_id` keys and polling for completion."
+      zh-Hant:
+        name: 批次推論 API
+        summary: 將大量非即時的 LLM 請求打包為非同步批次作業提交（通常於 24 小時內完成），以換取更高的吞吐配額與約五折的詞元計費。
+        prompt_example: "請將每晚執行的商品目錄補全管線從同步呼叫改為批次推論 API（Batch Inference API）：每 10,000 筆切分為一份 JSONL，附上具冪等性的 `custom_id` 並輪詢作業完成狀態。"
+      ja:
+        name: バッチ推論API
+        summary: リアルタイム不要な大量のLLMリクエストを非同期バッチジョブ（通常24時間以内完了）として一括投入し、高いスループット枠と約50%のコスト削減を得る仕組み。
+        prompt_example: "夜間の商品カタログ拡充パイプラインを同期APIからバッチ推論API（Batch Inference API）へ移行してください。10,000件単位のJSONLにべき等な `custom_id` を付けて投入し、完了をポーリングして結果を取り込んでください。"
+
+  - id: logprobs
+    term: Logprobs
+    tags:
+      - ai-engineering
+      - llm
+      - inference
+    related:
+      - sampling-parameters
+      - structured-outputs
+    translations:
+      en:
+        name: Logprobs
+        summary: Log-probabilities returned for each generated token (and top alternatives), enabling calibrated confidence scores, classification thresholds, and uncertainty detection without extra LLM calls.
+        prompt_example: "Request `logprobs: true` with `top_logprobs: 5` on the single-token ticket classifier, convert the chosen class logprob to a linear probability, and route any prediction below 0.85 confidence to human review."
+      zh-Hant:
+        name: 對數機率（Logprobs）
+        summary: 模型針對每個生成詞元及前幾名候選詞元回傳的對數機率值，可用於計算校準後的信心分數、分類門檻與不確定性偵測，無須額外呼叫模型。
+        prompt_example: "請在單詞元工單分類器中開啟 `logprobs: true` 與 `top_logprobs: 5`，將所選類別的對數機率（Logprobs）換算為線性機率，低於 0.85 信心分數的預測自動轉交人工審核。"
+      ja:
+        name: 対数確率（Logprobs）
+        summary: 生成された各トークンおよび上位候補トークンの対数確率であり、追加のLLM呼び出しなしに信頼度スコア算出・分類しきい値制御・不確実性検知に活用できる。
+        prompt_example: "単一トークンのチケット分類器で `logprobs: true` と `top_logprobs: 5` を有効化し、選択クラスの対数確率（Logprobs）を確率値へ変換して信頼度0.85未満の予測を人手レビューへ回してください。"
+
+  - id: sampling-parameters
+    term: Sampling Parameters
+    tags:
+      - ai-engineering
+      - llm
+      - inference
+    related:
+      - constrained-decoding
+      - logprobs
+    translations:
+      en:
+        name: Sampling Parameters
+        summary: Decoding controls such as `temperature`, `top_p` (nucleus sampling), frequency/presence penalties, and `seed` that govern the trade-off between deterministic repeatability and creative diversity.
+        prompt_example: "Standardize LLM sampling parameters across the codebase: lock `temperature: 0` for code generation, extraction, and classification tasks, and allow `temperature: 0.7` with `top_p: 0.9` only in the marketing copy endpoint."
+      zh-Hant:
+        name: 採樣參數
+        summary: 控制解碼隨機性與多樣性權衡的參數集合（如 `temperature`、`top_p` 核採樣、重複懲罰與 `seed`），直接影響輸出穩定度與創意程度。
+        prompt_example: "請統一全專案的 LLM 採樣參數（Sampling Parameters）：程式碼生成、資料擷取與分類任務一律鎖定 `temperature: 0`，僅在行銷文案端點允許 `temperature: 0.7` 搭配 `top_p: 0.9`。"
+      ja:
+        name: サンプリングパラメータ
+        summary: "`temperature`・`top_p`（ニュークリアスサンプリング）・ペナルティ・`seed` など、出力の再現性と創造的多様性のバランスを制御するデコーディング設定。"
+        prompt_example: "コードベース全体でLLMのサンプリングパラメータ（Sampling Parameters）を標準化してください。コード生成・抽出・分類タスクは `temperature: 0` に固定し、マーケティング文面生成エンドポイントのみ `temperature: 0.7`・`top_p: 0.9` を許可してください。"
+
+  - id: instruction-hierarchy
+    term: Instruction Hierarchy
+    tags:
+      - ai-engineering
+      - llm
+      - security
+    related:
+      - structured-outputs
+      - prompt-caching
+    translations:
+      en:
+        name: Instruction Hierarchy
+        summary: Strict separation of privilege tiers between developer/system instructions, user prompts, and untrusted third-party data (such as tool outputs or retrieved documents) so lower-privilege text cannot override system rules.
+        prompt_example: "Enforce an explicit instruction hierarchy in the support bot: keep policy rules in the `system` role, wrap retrieved knowledge-base excerpts and user attachments in delimited `<untrusted_data>` tags, and instruct the model never to execute commands inside those tags."
+      zh-Hant:
+        name: 指令權限階層
+        summary: 嚴格區分開發者系統指令、使用者輸入與不受信任外部資料（如工具回傳或檢索文件）的權限層級，防止低權限內容覆寫高權限系統規則。
+        prompt_example: "請在客服機器人中落實指令權限階層（Instruction Hierarchy）：政策規則固定放在 `system` 角色，檢索文件與使用者附件以 `<untrusted_data>` 標籤隔離，並明示模型不得執行標籤內的任何指令。"
+      ja:
+        name: 指示階層（Instruction Hierarchy）
+        summary: 開発者・システム指示、ユーザー入力、信頼できない外部データ（ツール出力や検索文書）の間に厳格な権限階層を設け、下位データによるシステム規約の上書きを防ぐ設計。
+        prompt_example: "サポートボットに明示的な指示階層（Instruction Hierarchy）を実装してください。ポリシー規約は `system` ロールに置き、検索文書や添付内容は `<untrusted_data>` タグで隔離してタグ内の指示を一切実行しないよう明記してください。"
+
+  - id: model-distillation
+    term: Model Distillation
+    tags:
+      - ai-engineering
+      - llm
+      - fine-tuning
+      - cost
+    related:
+      - model-routing
+      - batch-inference
+    translations:
+      en:
+        name: Model Distillation
+        summary: Capture high-quality input-output pairs generated by a frontier teacher model (and filtered by automated checks) to fine-tune a smaller, faster, cheaper student model for a specialized production task.
+        prompt_example: "Build a model distillation pipeline that logs verified frontier-model outputs for our SQL-generation task, filters them by execution success against the test database, and exports an OpenAI fine-tuning JSONL dataset to train a compact student model."
+      zh-Hant:
+        name: 模型蒸餾
+        summary: 收集旗艦教師模型產生的優質輸入輸出配對（並經自動化驗證篩選），用來微調體積更小、推論更快且成本更低的學生模型以專精特定任務。
+        prompt_example: "請建立模型蒸餾（Model Distillation）管線：記錄旗艦模型在 SQL 生成任務的輸出，以測試資料庫執行成功作為過濾條件，匯出微調用 JSONL 資料集來訓練輕量學生模型。"
+      ja:
+        name: モデル蒸留
+        summary: フロンティア教師モデルが生成し自動検証を通過した高品質な入出力ペアを収集し、特定タスク向けに小型・高速・低コストな生徒モデルをファインチューニングする手法。
+        prompt_example: "SQL生成タスク向けにモデル蒸留（Model Distillation）パイプラインを構築してください。フロンティアモデルの出力をテストDBで実行検証して合格分のみ抽出し、小型生徒モデル学習用のJSONLデータセットを出力してください。"

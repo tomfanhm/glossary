@@ -1,0 +1,383 @@
+domain: testing
+topic: reliability-and-test-quality
+title:
+  en: Test Reliability, Concurrency & Suite Health
+  zh-Hant: 測試可靠性、併發與套件品質
+  ja: テスト信頼性・並行性・スイート健全性
+description:
+  en: Engineering terms for eliminating flakiness, exposing race conditions and leaks, verifying load resilience, and keeping CI test suites fast, deterministic, and high-signal.
+  zh-Hant: 用於消除不穩定測試、揭露競態條件與資源洩漏、驗證負載韌性，並維持 CI 測試套件快速、確定且高訊噪比的工程術語。
+  ja: フレーキーテストの排除、競合状態・リークの検出、負荷耐性の検証、そしてCIテストスイートを高速かつ高信頼に保つためのエンジニアリング用語集。
+terms:
+  - id: flaky-test-quarantine
+    term: Flaky Test Quarantine
+    tags:
+      - testing
+      - flakiness
+      - ci
+    related:
+      - test-order-randomization
+      - async-polling-assertion
+      - ambient-state-leakage
+      - merge-queue
+      - trunk-based-development
+      - pass-at-k
+    translations:
+      en:
+        name: Flaky Test Quarantine
+        summary: Isolating non-deterministic tests into a tracked, non-blocking quarantine suite with an explicit fix SLA so they stop eroding CI trust or training engineers to blindly click "re-run".
+        prompt_example: "Tag the intermittent WebSocket reconnect test with `@quarantine` linked to issue #482, route quarantined specs to a non-blocking CI job with failure-rate reporting, and run it 20 times in a loop to diagnose the root cause."
+      zh-Hant:
+        name: 不穩定測試隔離區
+        summary: 將非確定性測試移入受追蹤、不阻擋合併的隔離區並設定修復期限，避免其破壞團隊對 CI 的信任或養成盲目重跑的習慣。
+        prompt_example: "請將偶發失敗的 WebSocket 重連測試標記為 `@quarantine` 並關聯 Issue #482，在 CI 中將隔離測試分流至不阻擋合併的工作並統計失敗率，同時連續執行 20 次以追查根因。"
+      ja:
+        name: フレーキーテスト隔離（Quarantine）
+        summary: 非決定的に失敗するテストを修正期限付きでマージ非ブロッキングの隔離スイートへ退避し、CIへの信頼低下や思考停止のリラン習慣を防ぐ運用パターン。
+        prompt_example: "断続的に落ちるWebSocket再接続テストに `@quarantine` とIssue #482を付与し、CIでは非ブロッキングジョブで失敗率を集計しつつ20回連続実行して根本原因を特定してください。"
+
+  - id: test-order-randomization
+    term: Test Order Randomization
+    tags:
+      - testing
+      - isolation
+      - determinism
+    related:
+      - ambient-state-leakage
+      - test-fixture-isolation
+      - deterministic-prng-seed
+    translations:
+      en:
+        name: Test Order Randomization
+        summary: Executing tests in a shuffled order driven by a logged PRNG seed on every CI run to immediately expose hidden inter-test dependencies and shared-state pollution.
+        prompt_example: "Enable test order randomization in Vitest (`sequence.shuffle: true`) and print the shuffle seed in CI logs so any order-dependent failure can be reproduced locally with `--sequence.seed`."
+      zh-Hant:
+        name: 測試順序隨機化
+        summary: 每次在 CI 中以可記錄的隨機數種子打亂測試執行順序，主動揭露隱藏的測試間相依與共享狀態污染問題。
+        prompt_example: "請在 Vitest 開啟測試順序隨機化（`sequence.shuffle: true`）並於 CI 日誌輸出種子值，確保任何順序相依失敗都能透過 `--sequence.seed` 在本機重現。"
+      ja:
+        name: テスト実行順のランダム化
+        summary: ログに記録されるシード値でテストの実行順序を毎回シャッフルし、暗黙のテスト間依存や共有状態汚染を即座に炙り出す検証手法。
+        prompt_example: "Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を有効にし、CIログへシード値を出力して `--sequence.seed` でローカル再現できるようにしてください。"
+
+  - id: deterministic-concurrency-testing
+    term: Deterministic Concurrency Testing
+    tags:
+      - testing
+      - concurrency
+      - determinism
+    related:
+      - race-condition-detector
+      - idempotency-testing
+      - optimistic-locking
+      - deadlock-prevention
+      - atomic-upsert
+    translations:
+      en:
+        name: Deterministic Concurrency Testing
+        summary: Using explicit synchronization barriers, latches, or systematic concurrency schedulers (such as Rust Loom or controlled Promise gates) to force specific thread/async interleavings instead of hoping a race triggers by chance.
+        prompt_example: "Write a deterministic concurrency test for `InventoryReservation` using a deferred barrier gate so two concurrent `reserve(sku, 1)` calls both read `stock = 1` before either commits, proving our optimistic lock prevents overselling."
+      zh-Hant:
+        name: 確定性併發測試
+        summary: 運用明確的同步屏障（Barrier）、栓鎖（Latch）或系統化排程器（如 Rust Loom 或受控 Promise 閘門）強制製造特定交錯時序，而非碰運氣等待競態發生。
+        prompt_example: "請為 `InventoryReservation` 撰寫確定性併發測試（Deterministic Concurrency Testing）：透過延遲屏障閘門讓兩個併發的 `reserve(sku, 1)` 都在提交前讀到 `stock = 1`，證明樂觀鎖能防止超賣。"
+      ja:
+        name: 決定論的並行テスト
+        summary: バリア・ラッチ・Rust Loom・制御付きPromiseゲートなどを使い、運任せではなく意図したスレッド／非同期インターリーブを確実に再現して競合バグを検証する手法。
+        prompt_example: "`InventoryReservation` に対し、遅延バリアゲートを用いた決定論的並行テストを書いてください。2つの `reserve(sku, 1)` が両方ともコミット前に `stock = 1` を読むタイミングを強制再現し、楽観ロックで過剰引当を防げることを証明してください。"
+
+  - id: race-condition-detector
+    term: Data Race Detection
+    tags:
+      - testing
+      - concurrency
+      - memory-safety
+    related:
+      - deterministic-concurrency-testing
+      - soak-testing
+    translations:
+      en:
+        name: Data Race Detection
+        summary: Executing the test suite under dynamic instrumentation (`go test -race`, ThreadSanitizer/TSan, or Helgrind) that tracks locksets and happens-before edges to deterministically catch unsynchronized concurrent memory accesses.
+        prompt_example: "Add a dedicated CI job running `go test -race -count=3 ./...` against the in-memory cache and worker pool packages, failing the build on any unsynchronized concurrent read/write."
+      zh-Hant:
+        name: 資料競態偵測
+        summary: 在動態檢測工具（如 `go test -race`、ThreadSanitizer 或 Helgrind）下執行測試套件，追蹤鎖定集合與先行關係以精準揪出未同步的併發記憶體存取。
+        prompt_example: "請在 CI 新增專屬工作執行 `go test -race -count=3 ./...`，針對記憶體快取與背景工作池套件進行資料競態偵測（Data Race Detection），一旦發現未同步的併發讀寫即令建置失敗。"
+      ja:
+        name: データ競合検出
+        summary: "`go test -race` やThreadSanitizer（TSan）などの動的計装下でテストを実行し、同期されていない並行メモリアクセスを確実に検出する検証手法。"
+        prompt_example: "インメモリキャッシュとワーカープールを対象に `go test -race -count=3 ./...` を実行するCIジョブを追加し、未同期の並行読み書きを検知したら即座にビルド失敗にしてください。"
+
+  - id: soak-testing
+    term: Soak (Endurance) Testing
+    tags:
+      - testing
+      - performance
+      - reliability
+    related:
+      - memory-leak-test
+      - spike-load-testing
+      - stress-breakpoint-testing
+      - chaos-engineering
+      - histogram-percentiles
+    translations:
+      en:
+        name: Soak (Endurance) Testing
+        summary: Sustaining realistic production load over an extended window (hours rather than minutes) to surface slow-burn failures—memory leaks, connection-pool exhaustion, file-descriptor leaks, and GC degradation—that short benchmarks miss.
+        prompt_example: "Create a k6 soak test script sustaining 200 RPS for 4 hours against staging, asserting p95 latency stays under 150ms, error rate remains below 0.1%, and container RSS memory does not climb monotonically."
+      zh-Hant:
+        name: 浸泡（耐久）測試
+        summary: 在長時間（數小時而非數分鐘）內持續施加真實正式流量負載，用來揭露短時間壓測看不出的慢速故障，例如記憶體洩漏、連線池耗盡、檔案描述子洩漏與 GC 劣化。
+        prompt_example: "請撰寫 k6 浸泡測試（Soak Testing）腳本，對預發布環境維持 200 RPS 持續 4 小時，斷言 p95 延遲低於 150ms、錯誤率小於 0.1%，且容器 RSS 記憶體無單調上升趨勢。"
+      ja:
+        name: ソーク（耐久）テスト
+        summary: 数分ではなく数時間にわたり本番相当の負荷を継続印加し、短時間ベンチマークでは見逃すメモリリーク・コネクションプール枯渇・FDリーク・GC劣化を炙り出す手法。
+        prompt_example: "ステージング環境へ200 RPSを4時間維持するk6ソークテスト（Soak Testing）スクリプトを作成してください。p95レイテンシ150ms未満・エラー率0.1%未満・RSSメモリが単調増加しないことを検証してください。"
+
+  - id: spike-load-testing
+    term: Spike Testing
+    tags:
+      - testing
+      - performance
+      - scalability
+    related:
+      - soak-testing
+      - stress-breakpoint-testing
+      - rate-limiting
+      - horizontal-pod-autoscaler
+      - golden-signals
+      - load-shedding
+      - backpressure
+    translations:
+      en:
+        name: Spike Testing
+        summary: Subjecting a service to sudden, steep traffic bursts (e.g., 10x baseline within seconds) and then dropping back to normal to verify rate limiting, queue backpressure, autoscaling lag, and post-spike recovery.
+        prompt_example: "Write a k6 spike test jumping from 50 VUs to 1,000 VUs in 10 seconds, holding for 2 minutes, then returning to 50 VUs, asserting HTTP 429 load-shedding engages cleanly and p95 latency recovers within 30 seconds."
+      zh-Hant:
+        name: 尖峰流量測試
+        summary: 在數秒內對系統施加劇烈突發流量（如平常的 10 倍）後再回落至基準值，專門驗證速率限制、佇列背壓、自動擴展反應與尖峰過後的自我復原能力。
+        prompt_example: "請撰寫 k6 尖峰流量測試（Spike Testing）：10 秒內由 50 VUs 驟升至 1,000 VUs 維持 2 分鐘後降回 50 VUs，斷言 HTTP 429 過載保護正常啟動且 p95 延遲在 30 秒內恢復正常。"
+      ja:
+        name: スパイクテスト
+        summary: 数秒で平常時の10倍といった急激なトラフィック急増と急減を発生させ、レート制限・バックプレッシャー・オートスケール追従・スパイク後の正常復帰を検証する負荷テスト。
+        prompt_example: "10秒で50 VUから1,000 VUへ急増させ2分維持した後に50 VUへ戻すk6スパイクテストを作成し、HTTP 429の負荷制限が適切に働き、終了後30秒以内にp95レイテンシが回復することを検証してください。"
+
+  - id: stress-breakpoint-testing
+    term: Stress & Breakpoint Testing
+    tags:
+      - testing
+      - performance
+      - capacity
+    related:
+      - soak-testing
+      - spike-load-testing
+      - use-metrics
+      - resource-requests-and-limits
+    translations:
+      en:
+        name: Stress & Breakpoint Testing
+        summary: Continuously ramping load past expected capacity until SLAs breach or the system fails, identifying the exact saturation ceiling, first bottleneck resource, and whether failure is graceful or catastrophic.
+        prompt_example: "Build a k6 breakpoint test ramping from 100 RPS to 3,000 RPS with `abortOnFail: true` thresholds (`p99 > 1000ms` or `error_rate > 2%`) to pinpoint our current API saturation ceiling."
+      zh-Hant:
+        name: 壓力與崩潰點測試
+        summary: 持續提高負載直到超越設計容量、觸發 SLA 違規或系統失效，藉此精準找出飽和上限、第一個瓶頸資源，以及系統是優雅降級還是雪崩式崩潰。
+        prompt_example: "請建立 k6 崩潰點測試（Stress & Breakpoint Testing），從 100 RPS 階梯拉升至 3,000 RPS 並設定 `abortOnFail: true` 門檻（`p99 > 1000ms` 或 `error_rate > 2%`），以精準定位目前的 API 容量上限。"
+      ja:
+        name: ストレス／ブレークポイントテスト
+        summary: 想定キャパシティを超えてSLA違反や障害が発生するまで負荷を段階的に増やし続け、飽和上限・最初のボトルネック資源・破綻時の挙動を特定する負荷テスト。
+        prompt_example: "100 RPSから3,000 RPSまで段階的に増加させ、`p99 > 1000ms` または `error_rate > 2%` で `abortOnFail: true` 停止するk6ブレークポイントテストを作成し、現行APIの飽和上限を特定してください。"
+
+  - id: branch-coverage
+    term: Branch & Condition Coverage
+    tags:
+      - testing
+      - coverage
+      - test-quality
+    related:
+      - mutation-testing
+      - boundary-value-analysis
+    translations:
+      en:
+        name: Branch & Condition Coverage
+        summary: Measuring whether both the `true` and `false` outcomes of every decision branch and short-circuit boolean clause have been executed—far more diagnostic than vanity line-coverage percentages.
+        prompt_example: "Configure Vitest/Istanbul coverage thresholds to enforce 90% branch coverage on `src/domain/` (not just line coverage), and add tests covering both sides of every ternary and `&&`/`||` guard."
+      zh-Hant:
+        name: 分支與條件覆蓋率
+        summary: 量測每個判斷分支與短路布林子句的真、假兩種結果是否皆被執行，相較於容易虛高的行覆蓋率更具缺陷偵測意義。
+        prompt_example: "請在 Vitest／Istanbul 覆蓋率設定中，對 `src/domain/` 強制要求 90% 的分支覆蓋率（Branch Coverage，而不僅是行覆蓋率），並補齊每個三元運算與 `&&`/`||` 守衛的正反案例。"
+      ja:
+        name: ブランチ／条件カバレッジ
+        summary: 単なる行カバレッジではなく、すべての条件分岐と短絡評価（`&&`/`||`）の真偽両方の経路が実行されたかを計測する、はるかに実効性の高いカバレッジ指標。
+        prompt_example: "Vitest／Istanbulのカバレッジ閾値で `src/domain/` に90%以上のブランチカバレッジ（Branch Coverage）を強制し、すべての三項演算子と `&&`/`||` ガードの真偽両経路をカバーするテストを追加してください。"
+
+  - id: test-impact-analysis
+    term: Test Impact Analysis (TIA)
+    tags:
+      - testing
+      - ci
+      - performance
+    related:
+      - parallel-test-sharding
+      - smoke-test-suite
+      - monorepo-affected-graph
+      - path-filtered-triggers
+    translations:
+      en:
+        name: Test Impact Analysis (TIA)
+        summary: Using the dependency graph or per-test coverage maps to execute only the subset of tests transitively affected by a commit's diff on PRs, dramatically shortening CI feedback loops while keeping full runs on main.
+        prompt_example: "Configure Vitest `--changed origin/main` test impact analysis for PR feedback checks so developers only wait on affected suites, while retaining the full suite on merge queue and nightly builds."
+      zh-Hant:
+        name: 測試影響分析（TIA）
+        summary: 透過相依關係圖或測試覆蓋對應表，在 PR 階段僅執行受本次程式碼變更遞移影響的測試子集，大幅縮短 CI 回饋時間，同時在主分支保留完整回歸測試。
+        prompt_example: "請在 PR 檢查階段啟用 Vitest `--changed origin/main` 測試影響分析（Test Impact Analysis），讓開發者只等待受影響的測試套件，並於合併佇列與夜間建置維持全量測試。"
+      ja:
+        name: テスト影響分析（TIA）
+        summary: 依存グラフやテスト別カバレッジマップを用いて差分から影響を受けるテストだけを選別実行し、PRのCIフィードバックを大幅に高速化する手法（mainでは全件実行を維持）。
+        prompt_example: "PRチェックにVitestの `--changed origin/main` によるテスト影響分析（TIA）を導入して影響範囲のみ高速検証し、マージキューと夜間ビルドでは全テストを実行する構成にしてください。"
+
+  - id: parallel-test-sharding
+    term: Parallel Test Sharding
+    tags:
+      - testing
+      - ci
+      - scalability
+    related:
+      - test-impact-analysis
+      - test-fixture-isolation
+      - build-matrix
+    translations:
+      en:
+        name: Parallel Test Sharding
+        summary: Partitioning a large test suite into balanced shards across multiple CI workers (often weighted by historical test durations) to cut wall-clock CI time linearly without skipping any tests.
+        prompt_example: "Split the Playwright E2E suite across 4 parallel CI shards using `--shard=${{ matrix.shard }}/4`, merge the blob reports afterward, and ensure every shard runs against isolated test tenants."
+      zh-Hant:
+        name: 平行測試分片
+        summary: 將大型測試套件（常依歷史執行時間加權平衡）切分為多個分片並交由多台 CI 工作節點同時執行，在不略過任何測試的前提下線性縮短總等待時間。
+        prompt_example: "請使用 `--shard=${{ matrix.shard }}/4` 將 Playwright 端對端測試套件切分為 4 個平行測試分片（Parallel Test Sharding），最後合併報告，並確保各分片使用隔離的測試租戶。"
+      ja:
+        name: 並列テストシャーディング
+        summary: 大規模テストスイートを（過去の実行時間などで均等化して）複数CIワーカーへ分割並列実行し、テストを間引かずにCIの壁時計時間を線形に短縮する手法。
+        prompt_example: "PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列シャードに分割し、完了後にblobレポートを統合しつつ各シャードが独立したテストテナントを使うようにしてください。"
+
+  - id: smoke-test-suite
+    term: Smoke Test Suite
+    tags:
+      - testing
+      - deployment
+      - ci
+    related:
+      - synthetic-monitoring
+      - vertical-slice-testing
+      - blue-green-deployment
+      - canary-release
+    translations:
+      en:
+        name: Smoke Test Suite
+        summary: A tiny, fast (<60s) post-deployment verification suite checking that the build boots, configuration/secrets load, database connectivity works, and top critical endpoints respond before routing full production traffic.
+        prompt_example: "Create a post-deploy smoke test suite verifying `/healthz`, `/readyz` (DB + Redis connectivity), auth token verification, and a read-only `GET /v1/catalog` check, completing in under 30 seconds."
+      zh-Hant:
+        name: 冒煙測試套件
+        summary: 部署後立即執行的極小、極快（60 秒內）健康驗證套件，在導入正式流量前確認服務能正常啟動、設定與密鑰載入正確、資料庫連通且核心端點可回應。
+        prompt_example: "請建立 30 秒內完成的部署後冒煙測試套件（Smoke Test Suite），驗證 `/healthz`、`/readyz`（資料庫與 Redis 連線）、驗證權杖解析以及唯讀的 `GET /v1/catalog` 查詢。"
+      ja:
+        name: スモークテストスイート
+        summary: デプロイ直後に本番トラフィックを流す前に実行する超軽量・高速（60秒未満）な疎通テスト群。起動・設定読込・DB接続・主要エンドポイント応答の致命的破綻を即座に検知する。
+        prompt_example: "30秒以内に完了するデプロイ後スモークテストスイートを作成してください。`/healthz`・`/readyz`（DB/Redis接続）・トークン検証・読み取り専用の `GET /v1/catalog` を確認してください。"
+
+  - id: regression-test-guard
+    term: Regression Test Guard
+    tags:
+      - testing
+      - bug-fix
+      - workflow
+    related:
+      - characterization-test
+      - counterexample-shrinking
+      - eval-gated-ci
+    translations:
+      en:
+        name: Regression Test Guard
+        summary: A strict bug-fix discipline requiring a minimal test that first reproduces and fails on the reported defect—pinned to the bug's exact trigger—before applying the fix so that defect can never silently return.
+        prompt_example: "Before fixing the DST-transition double-billing bug (#914), write a failing regression test reproducing `2026-11-01T01:30:00-04:00` in `America/New_York`, confirm it fails on main, then implement the fix."
+      zh-Hant:
+        name: 回歸測試護欄
+        summary: 嚴格的修錯紀律：在修改程式碼前必須先撰寫能穩定重現該缺陷並失敗的最小測試案例，再套用修復讓它轉綠，確保同一錯誤永不靜默復發。
+        prompt_example: "在修復日光節約時間切換重複扣款問題（#914）之前，請先撰寫回歸測試護欄（Regression Test Guard）重現 `America/New_York` 於 `2026-11-01T01:30:00-04:00` 的失敗情境，確認會失敗後再進行修復。"
+      ja:
+        name: 回帰テストガード
+        summary: バグ修正の実装前に、その不具合を最小構成で確実に再現して失敗するテストを先に書き、修正後にグリーンにすることで同一バグの再発を永久に防ぐ開発規律。
+        prompt_example: "夏時間切替時の二重課金バグ（#914）を修正する前に、`America/New_York` の `2026-11-01T01:30:00-04:00` で確実に失敗する回帰テストガードを先に書き、失敗確認後に修正を実装してください。"
+
+  - id: test-oracle-problem
+    term: Test Oracle Design
+    tags:
+      - testing
+      - specification
+      - verification
+    related:
+      - metamorphic-testing
+      - differential-testing
+      - property-based-testing
+      - eval-golden-dataset
+      - llm-as-a-judge
+    translations:
+      en:
+        name: Test Oracle Design
+        summary: Explicitly choosing an independent source of truth for expected test outputs—never re-implementing the same buggy production formula inside the test—using hand-verified golden specs, algebraic invariants, or naive reference models.
+        prompt_example: "Fix the tautological assertions in `amortization.spec.ts` by replacing the copied production formula with an independent test oracle: use CPA-verified golden amortization tables plus balance-reaches-zero invariants."
+      zh-Hant:
+        name: 測試預言機設計
+        summary: 為測試預期輸出明確選定獨立的真相來源（如人工驗證標準表、代數不變量或簡化參考模型），嚴禁在測試中複製同一套可能出錯的正式公式造成套套邏輯。
+        prompt_example: "請修正 `amortization.spec.ts` 中的循環驗證斷言，移除複製自正式程式的計算公式，改採獨立的測試預言機設計（Test Oracle Design）：使用經會計核對的標準攤還表加上期末餘額歸零不變量。"
+      ja:
+        name: テストオラクル設計
+        summary: テスト内に本番と同じ計算式をコピーする循環検証を避け、独立した正解基準（検証済み標準表・代数的不変条件・単純な参照実装）を意図的に設計する原則。
+        prompt_example: "`amortization.spec.ts` の循環検証を解消してください。本番の計算式をテストに複製するのをやめ、検証済みの償還表データと最終残高ゼロの不変条件による独立したテストオラクルを設計してください。"
+
+  - id: assertion-roulette
+    term: Assertion Roulette
+    tags:
+      - testing
+      - anti-pattern
+      - diagnostics
+    related:
+      - arrange-act-assert
+      - table-driven-testing
+    translations:
+      en:
+        name: Assertion Roulette
+        summary: A test smell where a single test packs multiple unrelated or poorly described assertions so that when one fails in CI, it is unclear which behavior broke and subsequent assertions are never evaluated.
+        prompt_example: "Eliminate assertion roulette in `user-onboarding.test.ts`: split unrelated scenarios into separate tests, use a single deep structural matcher (`toMatchObject`) per concept, and add descriptive failure messages inside loops."
+      zh-Hant:
+        name: 斷言輪盤反模式
+        summary: 單一測試塞入過多不相關或缺乏說明的斷言，導致 CI 失敗時難以一眼判斷哪項業務規則破損，且後續斷言完全無法被評估的測試異味。
+        prompt_example: "請消除 `user-onboarding.test.ts` 中的斷言輪盤（Assertion Roulette）：將不相關情境拆分為獨立測試、同概念改用單一結構比對（`toMatchObject`），並在迴圈斷言中加上具診斷意義的錯誤訊息。"
+      ja:
+        name: アサーションルーレット
+        summary: 1つのテストに無関係または説明不足なアサーションを大量に詰め込み、CI失敗時にどの仕様が壊れたか即座に特定できず後続検証もスキップされてしまうテストスメル。
+        prompt_example: "`user-onboarding.test.ts` のアサーションルーレット（Assertion Roulette）を解消してください。無関係なシナリオを別テストに分割し、同一概念は `toMatchObject` で一括検証し、ループ内アサーションには識別可能な失敗メッセージを付けてください。"
+
+  - id: memory-leak-test
+    term: Memory & Resource Leak Testing
+    tags:
+      - testing
+      - memory
+      - reliability
+    related:
+      - soak-testing
+      - test-harness
+      - memory-leak-cleanup
+    translations:
+      en:
+        name: Memory & Resource Leak Testing
+        summary: Automated tests that repeatedly create, exercise, and dispose of a component, listener, or connection while asserting bounded heap growth, zero retained object references, and no leaked timers or open file handles.
+        prompt_example: "Add a memory and resource leak test for `EventStreamClient`: open, subscribe, emit 1,000 events, and close the client 50 times, asserting zero lingering EventEmitter listeners, no open sockets (`wtfnode`/active handles), and flat heap usage after GC."
+      zh-Hant:
+        name: 記憶體與資源洩漏測試
+        summary: 反覆建立、操作並釋放元件、事件監聽器或連線的自動化測試，斷言堆積記憶體增長受控、無殘留物件參照，且不遺留未關閉的計時器或檔案控制代碼。
+        prompt_example: "請為 `EventStreamClient` 新增記憶體與資源洩漏測試（Memory & Resource Leak Testing）：反覆連線、訂閱、推送 1,000 筆事件並關閉 50 輪，斷言無殘留 EventEmitter 監聽器、無未關閉 Socket，且 GC 後堆積記憶體保持平穩。"
+      ja:
+        name: メモリ／リソースリークテスト
+        summary: コンポーネント・リスナー・接続の生成と破棄を反復実行し、ヒープ増加の上限・参照残留ゼロ・未解放タイマーやソケットハンドルがないことを自動検証するテスト手法。
+        prompt_example: "`EventStreamClient` にメモリ／リソースリークテストを追加してください。接続・購読・1,000件配信・クローズを50回繰り返し、残留リスナーゼロ・未解放ソケットゼロ・GC後のヒープ使用量が横ばいであることを検証してください。"

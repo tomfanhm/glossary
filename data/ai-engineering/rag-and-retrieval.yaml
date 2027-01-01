@@ -1,0 +1,446 @@
+domain: ai-engineering
+topic: rag-and-retrieval
+title:
+  en: RAG & Retrieval Systems
+  zh-Hant: RAG 與檢索增強系統
+  ja: RAGと検索システム
+description:
+  en: Production retrieval-augmented generation patterns for high-recall indexing, hybrid search, reranking, permission-aware retrieval, and grounded citations.
+  zh-Hant: 打造高召回率索引、混合檢索、重排序、權限感知檢索與可溯源引用的正式環境 RAG 架構模式。
+  ja: 高リコールなインデックス設計、ハイブリッド検索、リランキング、権限対応検索、根拠付き引用を実現する本番RAGパターン。
+terms:
+  - id: hybrid-search
+    term: Hybrid Search
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - reciprocal-rank-fusion
+      - cross-encoder-reranking
+      - metadata-filtering
+    translations:
+      en:
+        name: Hybrid Search
+        summary: Combine dense vector similarity search (capturing semantic meaning) with sparse lexical search such as BM25 (capturing exact SKUs, error codes, and proper nouns) to dramatically improve retrieval recall.
+        prompt_example: "Replace pure vector search in our documentation retriever with hybrid search combining pgvector cosine similarity and PostgreSQL `tsvector` BM25 scoring so exact API error codes and conceptual questions both rank accurately."
+      zh-Hant:
+        name: 混合檢索
+        summary: 同時結合稠密向量語意檢索（捕捉概念意義）與稀疏詞法檢索如 BM25（精準命中型號、錯誤碼與專有名詞），顯著提升檢索召回率。
+        prompt_example: "請將文件檢索器從純向量搜尋改為混合檢索（Hybrid Search），結合 pgvector 餘弦相似度與 PostgreSQL `tsvector` 詞法評分，確保精確的 API 錯誤碼與概念型問題都能準確排序。"
+      ja:
+        name: ハイブリッド検索
+        summary: 意味的類似性を捉える密ベクトル検索と、型番・エラーコード・固有名詞を正確に一致させるBM25などの疎な字句検索を組み合わせ、検索リコールを大幅に高める手法。
+        prompt_example: "ドキュメント検索を純粋なベクトル検索からハイブリッド検索（Hybrid Search）へ置き換えてください。pgvectorのコサイン類似度とPostgreSQLの全文検索スコアを組み合わせ、正確なAPIエラーコードも概念的な質問も上位に来るようにしてください。"
+
+  - id: reciprocal-rank-fusion
+    term: Reciprocal Rank Fusion (RRF)
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - hybrid-search
+      - cross-encoder-reranking
+      - query-expansion
+    translations:
+      en:
+        name: Reciprocal Rank Fusion (RRF)
+        summary: A score-free rank aggregation formula (`1 / (k + rank)`) that cleanly merges ranked result lists from heterogeneous retrievers (e.g., BM25 and vector search) without fragile score normalization.
+        prompt_example: "Merge the top-50 BM25 results and top-50 dense vector results using Reciprocal Rank Fusion (RRF) with `k = 60`, then pass the fused top-30 candidates to the reranker."
+      zh-Hant:
+        name: 倒數排名融合（RRF）
+        summary: 不依賴原始分數尺度的排名聚合公式（`1 / (k + rank)`），能穩健合併來自異質檢索器（如 BM25 與向量檢索）的排序清單，免去脆弱的分數正規化。
+        prompt_example: "請使用倒數排名融合（Reciprocal Rank Fusion, RRF，`k = 60`）合併前 50 筆 BM25 結果與前 50 筆向量檢索結果，再將融合後的前 30 筆候選送入重排序模型。"
+      ja:
+        name: 相互順位融合（RRF）
+        summary: 異なる検索器（BM25とベクトル検索など）の順位リストを `1 / (k + rank)` の式で統合し、不安定なスコア正規化なしに高品質な統合ランキングを得る手法。
+        prompt_example: "BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位融合（Reciprocal Rank Fusion / RRF）で統合し、上位30件の候補をリランカーへ渡してください。"
+
+  - id: cross-encoder-reranking
+    term: Cross-Encoder Reranking
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - hybrid-search
+      - reciprocal-rank-fusion
+      - lost-in-the-middle
+    translations:
+      en:
+        name: Cross-Encoder Reranking
+        summary: A second-stage scoring model that jointly encodes the query and each candidate chunk with full cross-attention, trading slightly higher latency on top-K candidates for a large jump in top-5 precision.
+        prompt_example: "Add a second-stage cross-encoder reranking step over the top-40 hybrid search candidates using Cohere Rerank (or BGE-Reranker), keeping only the top-6 chunks above a 0.35 relevance threshold."
+      zh-Hant:
+        name: 交叉編碼器重排序
+        summary: 在二階段檢索中將查詢與每個候選片段共同輸入交叉注意力模型評分，以些微延遲換取前幾名結果精準度的大幅躍升。
+        prompt_example: "請在混合檢索取回前 40 筆候選後加入交叉編碼器重排序（Cross-Encoder Reranking）階段，使用 BGE-Reranker 或 Cohere Rerank 評分，僅保留分數高於 0.35 的前 6 筆片段。"
+      ja:
+        name: クロスエンコーダー・リランキング
+        summary: クエリと各候補チャンクを同時にクロスアテンションで評価する2段階目のスコアリング手法で、上位候補に対するわずかな遅延と引き換えに上位精度を大幅に改善する。
+        prompt_example: "ハイブリッド検索の上位40件に対してクロスエンコーダー・リランキング（Cross-Encoder Reranking）を追加し、関連度スコア0.35以上の上位6チャンクのみをコンテキストへ渡してください。"
+
+  - id: semantic-chunking
+    term: Semantic Chunking
+    tags:
+      - ai-engineering
+      - rag
+      - indexing
+    related:
+      - parent-document-retrieval
+      - late-chunking
+      - contextual-retrieval
+    translations:
+      en:
+        name: Semantic Chunking
+        summary: Split source documents at natural topic shifts detected by drops in consecutive sentence-embedding similarity (or structural Markdown/AST boundaries) rather than arbitrary fixed character counts.
+        prompt_example: "Replace the fixed 500-character splitter in the ingestion worker with semantic chunking that respects Markdown heading hierarchy first and splits long sections where adjacent sentence cosine similarity drops below the 15th percentile."
+      zh-Hant:
+        name: 語意分塊
+        summary: 依據相鄰句向量相似度的陡降點（或 Markdown/AST 結構邊界）切分文件，而非盲目以固定字元數截斷，以維持每個片段的語意完整。
+        prompt_example: "請將匯入工作程式中的固定 500 字元切分器改為語意分塊（Semantic Chunking）：優先依 Markdown 標題階層切分，過長段落則在相鄰句餘弦相似度低於第 15 百分位處斷開。"
+      ja:
+        name: セマンティックチャンキング
+        summary: 固定文字数で機械的に分割するのではなく、隣接文の埋め込み類似度が急落する話題転換点やMarkdown/AST構造境界で文書を分割する手法。
+        prompt_example: "取り込みワーカーの固定500文字分割をセマンティックチャンキング（Semantic Chunking）へ置き換えてください。まずMarkdownの見出し階層を尊重し、長い節は隣接文のコサイン類似度が下位15パーセンタイルを下回る位置で分割してください。"
+
+  - id: parent-document-retrieval
+    term: Parent-Document Retrieval
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+      - indexing
+    related:
+      - semantic-chunking
+      - contextual-retrieval
+      - token-budgeting
+    translations:
+      en:
+        name: Parent-Document Retrieval
+        summary: Index small, focused child chunks for sharp embedding similarity matching, but return their surrounding larger parent section or document to the LLM so generation has full context.
+        prompt_example: "Implement parent-document retrieval in our legal contract indexer: embed 200-token child clauses linked by `parent_section_id`, deduplicate hits by parent ID at query time, and pass the full parent clause to the LLM."
+      zh-Hant:
+        name: 父文件檢索
+        summary: 建立索引時以精細的子片段進行高精準度向量比對，檢索命中後則回傳其所屬的較大父段落或完整章節給 LLM，兼顧精準匹配與完整脈絡。
+        prompt_example: "請在合約索引管線中實作父文件檢索（Parent-Document Retrieval）：將 200 詞元的子條款加上 `parent_section_id` 進行嵌入，查詢命中後依父 ID 去重並將完整父章節送給模型。"
+      ja:
+        name: 親ドキュメント検索
+        summary: 細かい子チャンクをインデックス化して高精度に一致させつつ、LLMへ渡す際はその親セクションや文書全体を返すことで、検索精度と文脈の完全性を両立する手法。
+        prompt_example: "契約書インデクサーに親ドキュメント検索（Parent-Document Retrieval）を実装してください。200トークンの子条項に `parent_section_id` を紐づけて埋め込み、検索時は親IDで重複排除して親セクション全文をLLMへ渡してください。"
+
+  - id: contextual-retrieval
+    term: Contextual Retrieval
+    tags:
+      - ai-engineering
+      - rag
+      - indexing
+    related:
+      - hybrid-search
+      - prompt-caching
+      - late-chunking
+    translations:
+      en:
+        name: Contextual Retrieval
+        summary: Prepend a brief, LLM-generated situational summary (document title, section purpose, entity names) to every chunk before computing embeddings and BM25 indexes so isolated chunks remain self-explanatory.
+        prompt_example: "Upgrade the offline indexing pipeline to use Contextual Retrieval: cache the full document prefix with prompt caching, generate a 2-sentence context header for each chunk, and embed and BM25-index the prepended text."
+      zh-Hant:
+        name: 上下文增強檢索
+        summary: 在計算向量嵌入與建立 BM25 索引前，先為每個片段加上由 LLM 生成的簡短情境脈絡前綴（包含文件主題、章節背景與實體名稱），避免孤立片段失去指代意義。
+        prompt_example: "請升級離線索引管線以採用上下文增強檢索（Contextual Retrieval）：透過提示快取固定整份文件前綴，為每個片段生成 2 句脈絡標頭後再同時建立向量與 BM25 索引。"
+      ja:
+        name: コンテキスト付与型検索（Contextual Retrieval）
+        summary: 埋め込み生成やBM25インデックス作成の前に、文書名・節の背景・固有名詞を補う短いLLM生成サマリーを各チャンク先頭へ付与し、孤立したチャンクの文脈欠落を防ぐ手法。
+        prompt_example: "オフラインのインデックス作成パイプラインをContextual Retrieval対応に更新してください。プロンプトキャッシュで文書全文を固定し、各チャンクに2文の文脈ヘッダーを付与してから埋め込みとBM25インデックスを作成してください。"
+
+  - id: hyde
+    term: Hypothetical Document Embeddings (HyDE)
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - query-expansion
+      - hybrid-search
+    translations:
+      en:
+        name: Hypothetical Document Embeddings (HyDE)
+        summary: Prompt an LLM to draft a plausible hypothetical answer to the user's question, then embed that draft instead of the raw short query to bridge the vocabulary gap between questions and dense corpus passages.
+        prompt_example: "Add an optional HyDE retrieval mode for troubleshooting queries: use a fast model to generate a concise hypothetical root-cause paragraph, embed it to search our postmortem vector index, and keep raw keyword matching for exact error codes."
+      zh-Hant:
+        name: 假設性文件嵌入（HyDE）
+        summary: 先由 LLM 針對使用者問題草擬一段合理的假設答案，再將該草稿轉為向量去檢索知識庫，藉此彌合簡短問句與長篇文件之間的語彙落差。
+        prompt_example: "請為故障排除查詢加入可選的假設性文件嵌入（HyDE）模式：用高速模型生成一段簡短的假設根因說明，將其向量化後檢索事故報告索引，同時保留精確錯誤碼的關鍵字比對。"
+      ja:
+        name: 仮想ドキュメント埋め込み（HyDE）
+        summary: ユーザーの質問に対してLLMに仮想的な回答文を一度生成させ、その回答文を埋め込んで検索することで、短い質問文と本文の表現ギャップを埋める手法。
+        prompt_example: "障害調査クエリ向けに仮想ドキュメント埋め込み（HyDE）モードを追加してください。高速モデルで簡潔な仮説原因文を生成してポストモーテムのベクトル検索に使い、正確なエラーコード検索には字句検索を併用してください。"
+
+  - id: query-expansion
+    term: Query Expansion & Multi-Query Retrieval
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - reciprocal-rank-fusion
+      - hyde
+      - agentic-rag
+    translations:
+      en:
+        name: Query Expansion & Multi-Query Retrieval
+        summary: Rewrite or decompose an ambiguous or compound user question into multiple targeted sub-queries, execute them in parallel, and fuse the results to cover every facet of the request.
+        prompt_example: "Before hitting the vector store, add a query expansion step that decomposes multi-part user questions into up to 4 standalone search queries, runs them concurrently, and merges hits with Reciprocal Rank Fusion."
+      zh-Hant:
+        name: 查詢擴展與多查詢檢索
+        summary: 將模糊或複合式使用者問題改寫、拆解為多個精準子查詢，並行檢索後再融合結果，確保涵蓋問題的每個面向。
+        prompt_example: "請在查詢向量資料庫前加入查詢擴展（Query Expansion）步驟：將複合問題拆解為最多 4 個獨立檢索子句，並行執行後以倒數排名融合合併結果。"
+      ja:
+        name: クエリ拡張・マルチクエリ検索
+        summary: 曖昧または複合的なユーザーの質問を複数の具体的なサブクエリへ書き換え・分解し、並列検索した結果を統合して網羅性を高める手法。
+        prompt_example: "ベクトル検索の前段にクエリ拡張（Query Expansion）ステップを追加し、複合質問を最大4つの独立サブクエリに分解して並列実行し、RRFで統合してください。"
+
+  - id: metadata-filtering
+    term: Metadata Pre-Filtering
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+      - database
+    related:
+      - acl-aware-retrieval
+      - hybrid-search
+      - ann-index
+      - composite-index
+      - partial-index
+    translations:
+      en:
+        name: Metadata Pre-Filtering
+        summary: Apply structured predicates (such as tenant ID, document version, region, or date range) before or during vector ANN traversal so irrelevant or unauthorized records never pollute top-K results.
+        prompt_example: "Update the Qdrant search query to enforce metadata pre-filtering on `tenant_id`, `product_version`, and `effective_date >= 2025-01-01` using indexed payload fields rather than post-filtering after top-K retrieval."
+      zh-Hant:
+        name: 中繼資料預過濾
+        summary: 在向量近似最近鄰搜尋之前或遍歷當下套用結構化條件（如租戶 ID、文件版本、地區或日期區間），避免無關或未授權文件擠佔前 K 筆結果。
+        prompt_example: "請更新 Qdrant 搜尋查詢，改為在已建索引的 payload 欄位上針對 `tenant_id`、`product_version` 與 `effective_date >= 2025-01-01` 執行中繼資料預過濾（Metadata Pre-Filtering），而非取回前 K 筆後才後過濾。"
+      ja:
+        name: メタデータ事前フィルタリング
+        summary: テナントID・文書バージョン・地域・日付範囲などの構造化条件をANN検索の前または探索中に適用し、無関係・無権限データが上位K件を圧迫するのを防ぐ手法。
+        prompt_example: "Qdrant検索クエリを更新し、上位K件取得後の後フィルタではなく、インデックス済みペイロード項目（`tenant_id`、`product_version`、`effective_date >= 2025-01-01`）でメタデータ事前フィルタリング（Metadata Pre-Filtering）を適用してください。"
+
+  - id: maximal-marginal-relevance
+    term: Maximal Marginal Relevance (MMR)
+    tags:
+      - ai-engineering
+      - rag
+      - retrieval
+    related:
+      - cross-encoder-reranking
+      - token-budgeting
+    translations:
+      en:
+        name: Maximal Marginal Relevance (MMR)
+        summary: Iteratively select retrieved chunks that maximize relevance to the query while penalizing similarity to already-selected chunks, preventing near-duplicate passages from wasting the context budget.
+        prompt_example: "Apply Maximal Marginal Relevance (MMR) with `lambda = 0.7` over the top-30 vector candidates to pick 8 diverse chunks so repeated boilerplate from similar pages does not crowd out distinct evidence."
+      zh-Hant:
+        name: 最大邊際相關性（MMR）
+        summary: 在挑選檢索片段時同時追求與查詢的高相關性，並懲罰與已選片段過於相似的候選項，避免高度重複的段落浪費上下文預算。
+        prompt_example: "請對前 30 筆向量候選套用最大邊際相關性（MMR，`lambda = 0.7`）選出 8 個具多樣性的片段，防止來自相似頁面的重複樣板文字排擠其他獨立證據。"
+      ja:
+        name: 最大周辺関連性（MMR）
+        summary: クエリへの関連度を最大化しつつ既に選択したチャンクとの類似度にペナルティを課して選定し、重複した記述がコンテキスト枠を占有するのを防ぐ手法。
+        prompt_example: "ベクトル検索上位30件に対して `lambda = 0.7` の最大周辺関連性（MMR）を適用し、類似ページの重複定型文を避けて多様な8チャンクを選定してください。"
+
+  - id: late-chunking
+    term: Late Chunking
+    tags:
+      - ai-engineering
+      - rag
+      - indexing
+    related:
+      - semantic-chunking
+      - contextual-retrieval
+    translations:
+      en:
+        name: Late Chunking
+        summary: Feed an entire long document through a long-context embedding transformer first so token representations attend across the whole document, then apply mean pooling per chunk boundary to preserve pronouns and cross-references.
+        prompt_example: "Switch our technical-spec embedding job to late chunking with a long-context embedder (8k tokens): compute token embeddings for the full chapter first, then pool vectors over each paragraph span so anaphoric references like 'it' stay grounded."
+      zh-Hant:
+        name: 延遲分塊（Late Chunking）
+        summary: 先將整篇長文件送入長上下文嵌入模型，讓每個詞元都能取得全文注意力語境，最後再依分段邊界各自池化出片段向量，完整保留代名詞與跨段指代。
+        prompt_example: "請將技術規格書的嵌入作業改為延遲分塊（Late Chunking）並搭配 8k 長上下文嵌入模型：先計算整章的詞元向量，再依段落區間進行池化，讓「它」這類代名詞仍保有完整語意。"
+      ja:
+        name: レイトチャンキング（Late Chunking）
+        summary: 長文コンテキスト対応の埋め込みモデルに文書全体を通して全トークンが文書全体の文脈を参照した後に、チャンク境界ごとにプーリングして代名詞や照応関係を保持する手法。
+        prompt_example: "技術仕様書の埋め込み処理を8k対応モデルのレイトチャンキング（Late Chunking）へ変更してください。章全体のトークン表現を先に計算してから段落スパンごとにプーリングし、指示語の文脈を保持してください。"
+
+  - id: contextual-compression
+    term: Contextual Compression
+    tags:
+      - ai-engineering
+      - rag
+      - context
+    related:
+      - token-budgeting
+      - cross-encoder-reranking
+    translations:
+      en:
+        name: Contextual Compression
+        summary: Filter or extract only the query-relevant sentences from retrieved chunks using a lightweight extractor or sentence-level scorer before injecting them into the final generation prompt.
+        prompt_example: "Insert a contextual compression step after reranking that runs a small fast model to strip irrelevant boilerplate and keep only verbatim sentences answering the user query, cutting prompt tokens by at least 50%."
+      zh-Hant:
+        name: 檢索上下文壓縮
+        summary: 在將檢索片段送入最終生成提示前，透過輕量擷取模型或句級評分器只保留與查詢直接相關的原句，剔除無關雜訊並節省詞元成本。
+        prompt_example: "請在重排序之後加入檢索上下文壓縮（Contextual Compression）步驟：用小型高速模型去除無關樣板內容，只保留直接回應問題的原文句子，將輸入詞元至少縮減 50%。"
+      ja:
+        name: コンテキスト圧縮抽出（Contextual Compression）
+        summary: 検索チャンクを最終プロンプトへ渡す前に、軽量モデルや文単位スコアラーでクエリに関連する原文のみを抽出し、ノイズとトークン消費を削減する手法。
+        prompt_example: "リランキング後にコンテキスト圧縮抽出（Contextual Compression）ステップを追加し、小型高速モデルで無関係な定型文を除去して質問に直結する原文のみを残し、入力トークンを50%以上削減してください。"
+
+  - id: citation-grounding
+    term: Citation Grounding
+    tags:
+      - ai-engineering
+      - rag
+      - reliability
+    related:
+      - structured-outputs
+      - parent-document-retrieval
+      - scent-of-information
+    translations:
+      en:
+        name: Citation Grounding
+        summary: Bind every factual claim in the LLM output to explicit retrieved source IDs and character spans so users can audit answers and post-processors can verify or highlight exact evidence.
+        prompt_example: "Enforce citation grounding in our research assistant by tagging each retrieved chunk with `[doc_id:chunk_id]`, requiring inline citations in Structured Outputs (`claims: [{ text, source_ids }]`), and rejecting any claim whose `source_id` is not in the retrieved set."
+      zh-Hant:
+        name: 引用溯源錨定
+        summary: 要求 LLM 輸出的每項事實陳述都明確綁定檢索來源 ID 與原文區段，方便使用者查核答案，並讓後處理程式驗證或標亮確切證據。
+        prompt_example: "請在研究助理中強制實作引用溯源錨定（Citation Grounding）：為每個檢索片段標上 `[doc_id:chunk_id]`，透過結構化輸出要求回傳 `claims: [{ text, source_ids }]`，並拒絕引用不存在於本次檢索清單之 ID 的陳述。"
+      ja:
+        name: 引用グラウンディング
+        summary: LLM出力のすべての事実主張に検索元チャンクIDと該当箇所を明示的に紐づけ、ユーザーによる検証と後処理での根拠ハイライトを可能にする設計。
+        prompt_example: "リサーチアシスタントに引用グラウンディング（Citation Grounding）を実装してください。各チャンクに `[doc_id:chunk_id]` を付与し、構造化出力で `claims: [{ text, source_ids }]` を必須化して、検索結果に存在しないIDの引用は拒否してください。"
+
+  - id: agentic-rag
+    term: Agentic RAG
+    tags:
+      - ai-engineering
+      - rag
+      - agents
+    related:
+      - query-expansion
+      - hybrid-search
+      - citation-grounding
+    translations:
+      en:
+        name: Agentic RAG
+        summary: Replace a rigid single-shot retrieve-then-generate pipeline with a retrieval loop where an LLM decides whether retrieval is needed, chooses which knowledge source to query, inspects results, and reformulates queries until evidence is sufficient.
+        prompt_example: "Upgrade our static RAG chain to Agentic RAG with two search tools (`search_docs` and `search_tickets`), allowing the model to inspect retrieved snippets, refine its query up to 3 iterations if recall is weak, or answer directly when no lookup is required."
+      zh-Hant:
+        name: 代理式 RAG（Agentic RAG）
+        summary: 以動態檢索迴圈取代單次固定檢索管線，讓 LLM 自主判斷是否需要檢索、挑選知識來源、檢視檢索結果並在證據不足時改寫查詢重試。
+        prompt_example: "請將靜態 RAG 管線升級為代理式 RAG（Agentic RAG），提供 `search_docs` 與 `search_tickets` 兩個搜尋工具，讓模型在召回不足時最多改寫查詢 3 次，不需要查表時則直接作答。"
+      ja:
+        name: エージェンティックRAG（Agentic RAG）
+        summary: 固定の1回検索パイプラインを動的ループに置き換え、LLM自身が検索要否・検索先の選択・結果の充足度判定・クエリ再構成を自律的に行うアーキテクチャ。
+        prompt_example: "静的なRAGチェーンをエージェンティックRAG（Agentic RAG）へアップグレードしてください。`search_docs` と `search_tickets` ツールを提供し、根拠不足時は最大3回までクエリを再構成して再検索できるようにしてください。"
+
+  - id: graph-rag
+    term: GraphRAG
+    tags:
+      - ai-engineering
+      - rag
+      - architecture
+    related:
+      - hybrid-search
+      - agentic-rag
+    translations:
+      en:
+        name: GraphRAG
+        summary: Augment vector retrieval with an extracted knowledge graph of entities, relationships, and hierarchical community summaries to answer multi-hop relational and corpus-wide thematic questions that flat chunk search misses.
+        prompt_example: "Design a GraphRAG indexing job for our incident postmortems that extracts `(Service, depends_on, Service)` and `(Incident, caused_by, RootCause)` triples into Neo4j so queries about cascading cross-service failures traverse 2-hop neighborhoods."
+      zh-Hant:
+        name: 圖譜增強檢索（GraphRAG）
+        summary: 在向量檢索之外結合由文件萃取出的實體、關聯與階層社群摘要知識圖譜，以回答平面片段搜尋難以處理的多跳關聯與全域主題問題。
+        prompt_example: "請為事故檢討報告設計 GraphRAG 索引作業，將 `(Service, depends_on, Service)` 與 `(Incident, caused_by, RootCause)` 三元組寫入 Neo4j，使跨服務連鎖故障查詢能遍歷兩跳關聯鄰域。"
+      ja:
+        name: GraphRAG
+        summary: 文書から抽出したエンティティ・関係性・階層コミュニティ要約のナレッジグラフをベクトル検索と組み合わせ、単純なチャンク検索では解けない多段関係や全体俯瞰の質問に答える手法。
+        prompt_example: "障害ポストモーテム向けにGraphRAGインデックス処理を設計してください。`(Service, depends_on, Service)` と `(Incident, caused_by, RootCause)` のトリプルをNeo4jへ抽出し、サービス間連鎖障害を2ホップ探索できるようにしてください。"
+
+  - id: embedding-drift
+    term: Embedding Drift & Index Re-indexing
+    tags:
+      - ai-engineering
+      - rag
+      - indexing
+      - operations
+    related:
+      - ann-index
+      - metadata-filtering
+      - blue-green-deployment
+    translations:
+      en:
+        name: Embedding Drift & Index Re-indexing
+        summary: Incompatibility between vector spaces produced by different embedding model versions or chunking schemas, requiring versioned index aliases and blue-green re-indexing during upgrades.
+        prompt_example: "Prevent embedding drift by storing `embedding_model` and `chunker_version` metadata on every vector collection and implementing a blue-green alias swap script that backfills a new index before switching live read traffic."
+      zh-Hant:
+        name: 嵌入向量漂移與重建索引
+        summary: 不同版本嵌入模型或分塊策略產生的向量空間互不相容，升級時必須透過版本化索引別名與藍綠重建索引來避免檢索品質崩壞。
+        prompt_example: "請在每個向量集合記錄 `embedding_model` 與 `chunker_version` 以防範嵌入向量漂移（Embedding Drift），並實作藍綠別名切換腳本，待新索引全量回填完成後再切換線上讀取流量。"
+      ja:
+        name: 埋め込みドリフトと再インデックス戦略
+        summary: 埋め込みモデルやチャンク分割方式のバージョン差異によってベクトル空間が不整合になる問題と、バージョン別インデックスおよびブルーグリーン切替による安全な再構築運用。
+        prompt_example: "埋め込みドリフト（Embedding Drift）を防ぐため、各コレクションに `embedding_model` と `chunker_version` を保持し、新インデックスへ全件バックフィル完了後にエイリアスを切り替えるブルーグリーン移行スクリプトを実装してください。"
+
+  - id: ann-index
+    term: Approximate Nearest Neighbor (ANN) Index
+    tags:
+      - ai-engineering
+      - rag
+      - database
+      - performance
+    related:
+      - metadata-filtering
+      - hybrid-search
+      - embedding-drift
+    translations:
+      en:
+        name: Approximate Nearest Neighbor (ANN) Index
+        summary: Specialized vector index structures such as HNSW or IVF-PQ that trade a tiny fraction of exact recall for orders-of-magnitude faster sub-linear vector similarity search at scale.
+        prompt_example: "Create a pgvector HNSW ANN index on `document_chunks.embedding` with `m = 16` and `ef_construction = 128`, set query-time `hnsw.ef_search = 80`, and benchmark recall@10 against exact sequential scan."
+      zh-Hant:
+        name: 近似最近鄰（ANN）索引
+        summary: 如 HNSW 或 IVF-PQ 等專用向量索引結構，以極微小的精確召回率取捨換取大規模向量相似度搜尋數個數量級的速度提升。
+        prompt_example: "請在 `document_chunks.embedding` 建立 pgvector HNSW 近似最近鄰（ANN）索引（`m = 16`、`ef_construction = 128`），查詢時設定 `hnsw.ef_search = 80`，並與全表精確掃描比對 recall@10。"
+      ja:
+        name: 近似最近傍（ANN）インデックス
+        summary: HNSWやIVF-PQなどの専用ベクトルインデックス構造により、わずかな厳密リコール低下と引き換えに大規模ベクトル検索を桁違いに高速化する技術。
+        prompt_example: "`document_chunks.embedding` に `m = 16`、`ef_construction = 128` でpgvectorのHNSW近似最近傍（ANN）インデックスを作成し、検索時は `hnsw.ef_search = 80` を設定して全件走査に対するrecall@10を計測してください。"
+
+  - id: acl-aware-retrieval
+    term: ACL-Aware Retrieval
+    tags:
+      - ai-engineering
+      - rag
+      - security
+    related:
+      - metadata-filtering
+      - instruction-hierarchy
+      - row-level-security
+      - rebac
+      - tenant-isolation
+      - fail-closed-authorization
+    translations:
+      en:
+        name: ACL-Aware Retrieval
+        summary: Enforce source-system document permissions (user groups, roles, tenant boundaries) directly inside the retrieval query so an LLM never sees or leaks confidential documents the requesting user lacks access to.
+        prompt_example: "Implement ACL-aware retrieval for our enterprise wiki assistant by syncing `allowed_principals` arrays onto every indexed chunk and injecting an intersection filter with the authenticated user's JWT group claims on every search request."
+      zh-Hant:
+        name: 權限感知檢索（ACL-Aware Retrieval）
+        summary: 在檢索查詢階段即嚴格套用來源系統的文件存取控制清單（使用者群組、角色與租戶邊界），確保 LLM 絕對不會讀到或洩漏請求者無權存取的機密文件。
+        prompt_example: "請為企業知識庫助理實作權限感知檢索（ACL-Aware Retrieval）：同步每筆片段的 `allowed_principals` 陣列，並在每次搜尋強制套用與使用者 JWT 群組宣告的交集過濾條件。"
+      ja:
+        name: 権限対応検索（ACL-Aware Retrieval）
+        summary: 検索クエリ実行時にソース文書のアクセス制御リスト（ユーザー・グループ・テナント境界）を厳格に適用し、権限のない機密文書をLLMに一切渡さないセキュリティ設計。
+        prompt_example: "社内Wikiアシスタントに権限対応検索（ACL-Aware Retrieval）を実装してください。各チャンクに `allowed_principals` 配列を同期し、全検索リクエストで認証済みユーザーのJWTグループ一覧との積集合フィルタを必須適用してください。"

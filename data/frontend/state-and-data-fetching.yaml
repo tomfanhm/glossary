@@ -1,0 +1,497 @@
+domain: frontend
+topic: state-and-data-fetching
+title:
+  en: State Management & Data Fetching
+  zh-Hant: 狀態管理與資料擷取
+  ja: 状態管理とデータフェッチング
+description:
+  en: Battle-tested client state modeling, server-cache synchronization, concurrency control, form architecture, and real-time/offline resilience patterns.
+  zh-Hant: 經過實戰驗證的前端狀態建模、遠端快取同步、併發請求控制、表單架構與即時／離線容錯模式。
+  ja: 実戦的なクライアント状態モデリング、サーバーキャッシュ同期、並列リクエスト制御、フォーム設計、リアルタイムおよびオフライン耐性パターン。
+terms:
+  - id: stale-while-revalidate
+    term: Stale-While-Revalidate (SWR)
+    tags:
+      - frontend
+      - caching
+      - data-fetching
+    related:
+      - request-deduplication
+      - cache-invalidation-tags
+      - server-vs-client-state
+      - etag-conditional-requests
+      - cache-aside
+      - network-interception-mock
+    translations:
+      en:
+        name: Stale-While-Revalidate (SWR)
+        summary: "Serve cached remote data instantaneously on navigation or focus while silently revalidating in the background and seamlessly updating the UI if the payload changed."
+        prompt_example: "Configure the workspace notifications query with a stale-while-revalidate policy (`staleTime: 30_000`, `gcTime: 300_000`) so returning to the tab renders cached items immediately and refreshes silently in the background."
+      zh-Hant:
+        name: 過期即背景重新驗證（Stale-While-Revalidate）
+        summary: "在頁面切換或視窗重新聚焦時先立即顯示快取資料，同時在背景靜默重新請求最新資料，若有異動再無縫更新畫面。"
+        prompt_example: "請為工作區通知查詢設定 Stale-While-Revalidate 策略（`staleTime: 30_000`、`gcTime: 300_000`），讓使用者切回分頁時立即看到快取項目並在背景靜默刷新。"
+      ja:
+        name: Stale-While-Revalidate（SWR）
+        summary: "画面遷移やフォーカス復帰時にキャッシュ済みデータを即座に表示しつつ、バックグラウンドで最新データを再検証し、差分があれば滑らかにUIを更新するキャッシュ戦略。"
+        prompt_example: "ワークスペース通知クエリにStale-While-Revalidate方針（`staleTime: 30_000`、`gcTime: 300_000`）を設定し、タブ復帰時にキャッシュを即時描画しつつ裏側で最新化してください。"
+
+  - id: request-deduplication
+    term: Request Deduplication
+    tags:
+      - frontend
+      - network
+      - data-fetching
+    related:
+      - stale-while-revalidate
+      - request-waterfall-elimination
+      - request-coalescing
+    translations:
+      en:
+        name: Request Deduplication
+        summary: "Coalesce multiple simultaneous requests for the exact same resource key into a single in-flight network promise shared across all mounted subscribers."
+        prompt_example: "Ensure `useCurrentUser()` performs request deduplication by query key so the navbar, sidebar, and permissions gate mounting simultaneously trigger only one `GET /api/me` network call."
+      zh-Hant:
+        name: 請求去重
+        summary: "當多個同時掛載的元件對同一個資源鍵發起相同請求時，合併為單一進行中的網路 Promise 並共享回傳結果，避免重複打 API。"
+        prompt_example: "請確保 `useCurrentUser()` 依查詢鍵實作請求去重（Request Deduplication），讓導覽列、側欄與權限元件同時掛載時只送出一次 `GET /api/me` 請求。"
+      ja:
+        name: リクエスト重複排除
+        summary: "同時にマウントされた複数コンポーネントが同一キーのリソースを要求した際、進行中の1つのネットワークPromiseを共有して重複API呼び出しを防ぐ仕組み。"
+        prompt_example: "`useCurrentUser()` がクエリキー単位でリクエスト重複排除（Request Deduplication）を行うようにし、ナビバー・サイドバー・権限ゲートが同時マウントしても `GET /api/me` が1回だけ飛ぶようにしてください。"
+
+  - id: abort-controller-cancellation
+    term: Request Cancellation (AbortController)
+    tags:
+      - frontend
+      - network
+      - concurrency
+    related:
+      - debounce
+      - memory-leak-cleanup
+      - structured-concurrency
+      - deadline-propagation
+    translations:
+      en:
+        name: Request Cancellation (AbortController)
+        summary: "Pass an `AbortController.signal` to `fetch` and abort superseded requests when query params change or components unmount to eliminate out-of-order race conditions."
+        prompt_example: "Wire an `AbortController` into the search filter effect so changing the filter cancels the previous in-flight `fetch` and ignores `AbortError`, preventing an older slower response from overwriting newer results."
+      zh-Hant:
+        name: 請求取消（AbortController）
+        summary: "將 `AbortController.signal` 傳入 `fetch`，在查詢條件變更或元件卸載時中止前一次請求，徹底避免慢速舊回應覆蓋新結果的競態條件。"
+        prompt_example: "請在搜尋篩選的 Effect 中接入 `AbortController`，每當條件變更即中止前一個進行中的 `fetch` 並略過 `AbortError`，避免舊回應覆蓋最新結果。"
+      ja:
+        name: リクエストキャンセル（AbortController）
+        summary: "`fetch` に `AbortController.signal` を渡し、検索条件の変更やアンマウント時に古いリクエストを中断することで、レスポンス順序逆転による競合状態を防ぐ手法。"
+        prompt_example: "検索フィルターのEffectに `AbortController` を組み込み、条件変更時に前回の `fetch` を中断して `AbortError` を無視することで、遅れて届いた古い結果が最新結果を上書きしないようにしてください。"
+
+  - id: normalized-state
+    term: Normalized State Shape
+    tags:
+      - frontend
+      - state-management
+      - architecture
+    related:
+      - derived-state
+      - selector-subscription
+    translations:
+      en:
+        name: Normalized State Shape
+        summary: "Store relational client entities in flat lookup maps keyed by ID (`byId` + `allIds`) instead of deeply nested arrays so updating an item is O(1) and never leaves stale duplicates across views."
+        prompt_example: "Refactor the Kanban board store to a normalized state shape (`tasksById`, `columnsById`, `columnOrder`) so renaming a task updates it in one place in O(1) without deep array cloning."
+      zh-Hant:
+        name: 正規化狀態結構
+        summary: "以 ID 為鍵的扁平對照表（如 `byId` 搭配 `allIds`）儲存關聯實體，取代深層巢狀陣列，讓單筆更新維持 O(1) 且不產生跨視圖的過期副本。"
+        prompt_example: "請將看板狀態重構為正規化結構（`tasksById`、`columnsById`、`columnOrder`），讓修改任務名稱只需 O(1) 更新單一位置，無需深層複製巢狀陣列。"
+      ja:
+        name: 正規化された状態構造
+        summary: "関連エンティティを深いネスト配列ではなくIDをキーとするフラットなマップ（`byId` と `allIds`）で保持し、O(1)更新と画面間のデータ不整合防止を実現する設計。"
+        prompt_example: "カンバンボードのストアを正規化された状態構造（`tasksById`・`columnsById`・`columnOrder`）へリファクタリングし、タスク名変更が深い配列コピーなしでO(1)更新できるようにしてください。"
+
+  - id: derived-state
+    term: Derived State
+    tags:
+      - frontend
+      - state-management
+      - rendering
+    related:
+      - normalized-state
+      - memoization
+      - dirty-flag-pattern
+    translations:
+      en:
+        name: Derived State
+        summary: "Compute dependent values (such as cart totals, filtered lists, or form validity) directly from source-of-truth state during render instead of mirroring them in redundant state variables synced via effects."
+        prompt_example: "Remove the `filteredItems` state and `useEffect` synchronization; compute `filteredItems` and `selectedTotal` as derived state during render (memoized only if profiling shows cost)."
+      zh-Hant:
+        name: 衍生狀態
+        summary: "在渲染期間直接由單一真相來源計算相依數值（如購物車總額、篩選後清單或表單有效性），避免用多餘狀態搭配 Effect 手動同步而引發額外渲染與不同步臭蟲。"
+        prompt_example: "請移除 `filteredItems` 狀態與同步用的 `useEffect`，改將 `filteredItems` 與 `selectedTotal` 作為衍生狀態（Derived State）於渲染期間直接計算。"
+      ja:
+        name: 派生状態（Derived State）
+        summary: "カート合計やフィルタ済みリストなどの従属値を冗長な状態変数＋Effectで同期するのではなく、信頼できる単一ソースからレンダリング中に直接算出する設計原則。"
+        prompt_example: "`filteredItems` のstateと同期用 `useEffect` を削除し、`filteredItems` と `selectedTotal` を単一ソースからレンダリング時に算出する派生状態（Derived State）へ改めてください。"
+
+  - id: ui-state-machine
+    term: UI State Machine
+    tags:
+      - frontend
+      - state-management
+      - architecture
+    related:
+      - discriminated-union-state
+      - component-state-matrix
+      - state-machine-testing
+      - state-machine
+    translations:
+      en:
+        name: UI State Machine
+        summary: "Model multi-step flows (such as checkout, file uploads, or media players) as explicit finite states and guarded event transitions so impossible boolean combinations (`isLoading && isError`) cannot exist."
+        prompt_example: "Replace the five boolean flags in the multi-step payment modal with an explicit UI state machine (`idle -> validating -> processing -> requires3DS -> succeeded | failed`) driven by a typed reducer."
+      zh-Hant:
+        name: UI 狀態機
+        summary: "將多步驟流程（如結帳、檔案上傳或播放器）建模為明確的有限狀態與受控事件轉換，從根本消除 `isLoading && isError` 等不可能的布林旗標組合。"
+        prompt_example: "請以明確的 UI 狀態機（`idle -> validating -> processing -> requires3DS -> succeeded | failed`）與具型別的 reducer，取代付款視窗中那五個容易衝突的布林旗標。"
+      ja:
+        name: UIステートマシン
+        summary: "決済・ファイルアップロード・メディア再生などの多段階UIを明示的な有限状態とイベント遷移で表現し、`isLoading && isError` のようなあり得ない真偽値の組み合わせを構造的に排除する手法。"
+        prompt_example: "決済モーダルにある5つのbooleanフラグを、型付きreducerによる明示的なUIステートマシン（`idle -> validating -> processing -> requires3DS -> succeeded | failed`）に置き換えてください。"
+
+  - id: discriminated-union-state
+    term: Discriminated Union State
+    tags:
+      - frontend
+      - typescript
+      - state-management
+    related:
+      - ui-state-machine
+      - component-state-matrix
+    translations:
+      en:
+        name: Discriminated Union State
+        summary: "Represent mutually exclusive async or UI phases as a tagged TypeScript union (`{ status: 'loading' } | { status: 'success'; data: T } | { status: 'error'; error: Error }`) so the compiler enforces exhaustive handling."
+        prompt_example: "Model the invoice detail hook's return value as a discriminated union keyed on `status` (`idle | loading | success | error`) and use exhaustive `switch` rendering so `data` is guaranteed non-null in the success branch."
+      zh-Hant:
+        name: 可辨識聯集狀態（Discriminated Union）
+        summary: "以帶有判別欄位的 TypeScript 聯集型別（如 `{ status: 'success'; data: T } | { status: 'error'; error: Error }`）表達互斥狀態，讓編譯器強制檢查完整分支並保證資料非空。"
+        prompt_example: "請將發票詳情 Hook 的回傳型別改為以 `status` 區分的可辨識聯集（`idle | loading | success | error`），並搭配窮舉 `switch` 確保成功分支的 `data` 必然非空。"
+      ja:
+        name: 判別可能なユニオン状態
+        summary: "排他的な非同期・UIフェーズをタグ付きTypeScriptユニオン（`{ status: 'success'; data: T } | { status: 'error'; error: Error }` 等）で表現し、コンパイラに網羅性チェックと型絞り込みを強制させる手法。"
+        prompt_example: "請求書詳細Hookの戻り値を `status` を判別子とする判別可能なユニオン（`idle | loading | success | error`）で定義し、網羅的な `switch` で成功時の `data` 非nullを型保証してください。"
+
+  - id: url-as-state
+    term: URL Search Params as State
+    tags:
+      - frontend
+      - routing
+      - state-management
+    related:
+      - derived-state
+      - cursor-pagination
+      - faceted-search
+      - master-detail
+      - structured-query-filtering
+    translations:
+      en:
+        name: URL Search Params as State
+        summary: "Persist shareable UI state—such as search queries, active filters, sort order, tabs, and pagination—in URL query parameters so links are bookmarkable, refresh-safe, and support browser Back/Forward navigation."
+        prompt_example: "Sync the catalog filters (`category`, `sort`, `minPrice`, `page`) to URL search params as the single source of truth, using `replaceState` for typing and `pushState` for discrete filter clicks."
+      zh-Hant:
+        name: URL 作為狀態來源
+        summary: "將搜尋關鍵字、篩選條件、排序、分頁與分頁籤等可分享狀態存入 URL 查詢參數，確保連結可複製分享、重整不遺失且支援瀏覽器上下頁導覽。"
+        prompt_example: "請將商品目錄的篩選條件（`category`、`sort`、`minPrice`、`page`）以 URL 查詢參數作為單一真相來源，輸入時使用 `replaceState`，點擊篩選與換頁時使用 `pushState`。"
+      ja:
+        name: URL検索パラメータによる状態管理
+        summary: "検索語・フィルター・並び順・タブ・ページネーションなど共有可能なUI状態をURLクエリパラメータに保持し、リロード耐性・ディープリンク・ブラウザ戻る/進む対応を実現する設計。"
+        prompt_example: "商品カタログのフィルター（`category`・`sort`・`minPrice`・`page`）の単一ソースをURL検索パラメータにし、テキスト入力時は `replaceState`、フィルター選択時は `pushState` を使ってください。"
+
+  - id: server-vs-client-state
+    term: Server State vs. Client State Separation
+    tags:
+      - frontend
+      - architecture
+      - state-management
+    related:
+      - stale-while-revalidate
+      - cache-invalidation-tags
+      - atomic-state
+    translations:
+      en:
+        name: Server State vs. Client State Separation
+        summary: "Manage remote, asynchronously owned data in a dedicated server-cache layer (handling caching, retries, and invalidation) rather than copying API responses into a global client UI store."
+        prompt_example: "Move all `/api/orders` fetching and caching out of the global client store into a dedicated server-state query layer, keeping only ephemeral UI state like `selectedRowIds` and `isFilterDrawerOpen` in local/client state."
+      zh-Hant:
+        name: 伺服器狀態與客戶端狀態分離
+        summary: "將遠端非同步擁有的資料交由專屬伺服器快取層管理（負責快取、重試與失效），而非把 API 回應複製進全域客戶端 UI Store，大幅減少樣板程式碼與同步錯誤。"
+        prompt_example: "請將 `/api/orders` 的請求與快取從全域客戶端 Store 移至專屬的伺服器狀態查詢層，客戶端狀態僅保留 `selectedRowIds` 與 `isFilterDrawerOpen` 等暫時性 UI 狀態。"
+      ja:
+        name: サーバー状態とクライアント状態の分離
+        summary: "リモート所有の非同期データはグローバルクライアントストアへコピーせず専用のサーバーキャッシュ層（キャッシュ・再試行・無効化）に委ね、クライアントストアには純粋なUI状態のみを置く設計。"
+        prompt_example: "`/api/orders` の取得・キャッシュをグローバルクライアントストアから専用のサーバー状態クエリ層へ分離し、クライアント状態には `selectedRowIds` や `isFilterDrawerOpen` などの一時的UI状態だけを残してください。"
+
+  - id: cache-invalidation-tags
+    term: Query Cache Invalidation
+    tags:
+      - frontend
+      - caching
+      - data-fetching
+    related:
+      - stale-while-revalidate
+      - optimistic-ui
+      - server-vs-client-state
+    translations:
+      en:
+        name: Query Cache Invalidation
+        summary: "Tag or structure query keys hierarchically (`['projects', projectId, 'tasks']`) so a mutation can precisely invalidate affected cached queries—or patch them directly—without refetches across the whole app."
+        prompt_example: "Structure query keys with a factory (`taskKeys.list(projectId)`, `taskKeys.detail(taskId)`) and invalidate only `taskKeys.list(projectId)` in `onSettled` after creating or archiving a task."
+      zh-Hant:
+        name: 查詢快取失效策略
+        summary: "以階層式結構設計查詢鍵（如 `['projects', projectId, 'tasks']`），在資料寫入後精準使受影響的快取失效或直接修補，避免整站無差別重新請求。"
+        prompt_example: "請用查詢鍵工廠（`taskKeys.list(projectId)`、`taskKeys.detail(taskId)`）管理快取，並在新增或封存任務後的 `onSettled` 僅針對 `taskKeys.list(projectId)` 觸發失效刷新。"
+      ja:
+        name: クエリキャッシュ無効化
+        summary: "クエリキーを階層構造（`['projects', projectId, 'tasks']`）で設計し、ミューテーション後に影響範囲のキャッシュだけを的確に無効化または直接パッチして過剰な再取得を防ぐ手法。"
+        prompt_example: "クエリキーファクトリ（`taskKeys.list(projectId)`、`taskKeys.detail(taskId)`）を導入し、タスク作成・アーカイブ後の `onSettled` で `taskKeys.list(projectId)` のみを無効化してください。"
+
+  - id: request-waterfall-elimination
+    term: Request Waterfall Elimination
+    tags:
+      - frontend
+      - performance
+      - data-fetching
+    related:
+      - request-deduplication
+      - suspense-boundary
+      - speculative-prefetching
+    translations:
+      en:
+        name: Request Waterfall Elimination
+        summary: "Avoid sequential parent-then-child data fetches by hoisting queries to route loaders, executing independent fetches in parallel (`Promise.all`), or preloading on navigation intent."
+        prompt_example: "Eliminate the 3-step request waterfall on `/projects/:id` by hoisting the project metadata, members, and activity queries into a parallel route loader so all three requests start simultaneously before child components mount."
+      zh-Hant:
+        name: 請求瀑布流消除
+        summary: "透過將查詢提升至路由載入器、以 `Promise.all` 並行發送獨立請求或在導覽意圖階段預載，避免父元件載完才輪到子元件發請求的串行等待。"
+        prompt_example: "請消除 `/projects/:id` 的三層請求瀑布流：將專案基本資料、成員清單與動態紀錄的查詢提升至路由載入器並行觸發，不等子元件掛載才發送。"
+      ja:
+        name: リクエストウォーターフォール解消
+        summary: "親の取得完了後に子がフェッチする直列連鎖を避け、ルートローダーへのクエリ引き上げ・`Promise.all` による並列取得・遷移前プリロードで待ち時間を短縮する手法。"
+        prompt_example: "`/projects/:id` の3段階リクエストウォーターフォールを解消し、プロジェクト情報・メンバー・アクティビティのクエリをルートローダーへ引き上げて子コンポーネントのマウント前に並列開始してください。"
+
+  - id: controlled-vs-uncontrolled
+    term: Controlled vs. Uncontrolled Inputs
+    tags:
+      - frontend
+      - forms
+      - performance
+    related:
+      - form-schema-validation
+      - memoization
+    translations:
+      en:
+        name: Controlled vs. Uncontrolled Inputs
+        summary: "Choose between framework-controlled inputs (needed for instant cross-field formatting or masking) and uncontrolled DOM/ref-based inputs (avoiding full-form re-renders on every keystroke in large forms)."
+        prompt_example: "Refactor the 60-field tax form to use uncontrolled inputs registered via refs and native `FormData` submission, reserving controlled state only for the live currency-formatted subtotal field."
+      zh-Hant:
+        name: 受控與非受控表單輸入
+        summary: "依情境選擇框架受控輸入（適合即時格式化與跨欄位連動）或以 DOM ref／`FormData` 運作的非受控輸入（避免大型表單每次按鍵觸發整頁重繪）。"
+        prompt_example: "請將 60 欄位的報稅表單改為以 ref 註冊與原生 `FormData` 送出的非受控輸入，僅對需要即時千分位格式化的小計欄位保留受控狀態。"
+      ja:
+        name: 制御コンポーネントと非制御コンポーネント
+        summary: "リアルタイム整形やフィールド間連動が必要な「制御入力」と、大規模フォームでキー入力ごとの再描画を避けるDOM/refベースの「非制御入力」を適切に使い分ける設計判断。"
+        prompt_example: "60項目ある確定申告フォームをref登録＋ネイティブ `FormData` 送信の非制御入力へリファクタリングし、リアルタイム通貨フォーマットが必要な小計欄のみ制御状態にしてください。"
+
+  - id: form-schema-validation
+    term: Schema-Driven Form Validation
+    tags:
+      - frontend
+      - forms
+      - typescript
+    related:
+      - controlled-vs-uncontrolled
+      - inline-validation
+      - contract-first-api
+      - output-encoding-sanitization
+    translations:
+      en:
+        name: Schema-Driven Form Validation
+        summary: "Validate form payloads against a single declarative schema (e.g., Zod or Valibot) shared with the API contract, surfacing field-level errors on blur/submit and re-validating on change only after first error."
+        prompt_example: "Implement schema-driven validation for the signup form using a shared Zod schema with cross-field password confirmation, validating on blur first and re-validating on change once a field is dirty with an error."
+      zh-Hant:
+        name: 結構描述驅動表單驗證
+        summary: "使用與後端 API 共用的宣告式結構描述（如 Zod、Valibot）驗證表單，於失焦或送出時顯示欄位錯誤，並在修正過程中即時重新驗證以兼顧體驗與型別安全。"
+        prompt_example: "請以共用的 Zod schema 實作註冊表單驗證（含跨欄位確認密碼規則），採首次失焦驗證、出錯後於輸入變更時即時重驗的策略。"
+      ja:
+        name: スキーマ駆動フォームバリデーション
+        summary: "API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォームを検証し、初回はblur/submit時にエラー表示、エラー後は入力変更ごとに再検証するUXと型安全の両立パターン。"
+        prompt_example: "共有Zodスキーマを用いて登録フォームにスキーマ駆動バリデーション（パスワード一致のクロスフィールド検証含む）を実装し、初回はblur時、エラー発生後はchange時に再検証してください。"
+
+  - id: atomic-state
+    term: Atomic State Management
+    tags:
+      - frontend
+      - state-management
+      - rendering
+    related:
+      - selector-subscription
+      - server-vs-client-state
+    translations:
+      en:
+        name: Atomic State Management
+        summary: "Decompose shared client state into fine-grained, composable atoms so components subscribe only to the exact atoms they read and unrelated tree branches never re-render."
+        prompt_example: "Replace the monolithic canvas Context provider with fine-grained atomic state (`selectedNodeIdsAtom`, `zoomLevelAtom`, `hoveredNodeAtom`) so moving the cursor across nodes does not re-render the properties inspector."
+      zh-Hant:
+        name: 原子化狀態管理
+        summary: "將共享的客戶端狀態拆分為細粒度且可組合的原子單元，讓元件只訂閱實際讀取的原子，避免單一大型 Context 變動引發整棵元件樹重繪。"
+        prompt_example: "請將龐大的畫布 Context 拆解為細粒度原子狀態（`selectedNodeIdsAtom`、`zoomLevelAtom`、`hoveredNodeAtom`），確保游標滑過節點時不會導致右側屬性面板重繪。"
+      ja:
+        name: アトミック状態管理
+        summary: "共有クライアント状態を細粒度で合成可能なアトムへ分割し、コンポーネントが参照するアトムの変更時のみ再描画することで、巨大なContextによる連鎖再描画を防ぐ手法。"
+        prompt_example: "一枚岩のキャンバスContextを細粒度のアトミック状態（`selectedNodeIdsAtom`・`zoomLevelAtom`・`hoveredNodeAtom`）に分割し、ノードホバー時にプロパティインスペクタが再描画されないようにしてください。"
+
+  - id: selector-subscription
+    term: Selector-Based Subscriptions
+    tags:
+      - frontend
+      - state-management
+      - performance
+    related:
+      - atomic-state
+      - normalized-state
+      - memoization
+    translations:
+      en:
+        name: Selector-Based Subscriptions
+        summary: "Subscribe components to narrow slices of a store using memoized selectors and shallow equality checks so updates to unrelated fields never trigger unnecessary component renders."
+        prompt_example: "Update `<CartBadge>` to subscribe via a narrow selector `useCartStore((s) => s.totalItemCount)` instead of destructuring the whole store object, and use shallow equality when selecting multiple fields."
+      zh-Hant:
+        name: 選擇器訂閱模式
+        summary: "透過精確的選擇器函式與淺層相等比較（shallow equality）只訂閱 Store 中的極小切片，避免無關欄位更新時觸發多餘的元件重新渲染。"
+        prompt_example: "請將 `<CartBadge>` 改為透過精確選擇器 `useCartStore((s) => s.totalItemCount)` 訂閱，而非解構整個 Store 物件，選取多欄位時並搭配 shallow 比較。"
+      ja:
+        name: セレクタベース購読
+        summary: "ストア全体ではなく狭いスライスのみをメモ化セレクタと浅い等価比較（shallow equality）で購読し、無関係なフィールド更新による不要な再描画を防ぐ手法。"
+        prompt_example: "`<CartBadge>` がストア全体を分割代入している箇所を `useCartStore((s) => s.totalItemCount)` の狭いセレクタ購読へ修正し、複数フィールド取得時はshallow比較を使ってください。"
+
+  - id: broadcast-channel-sync
+    term: Cross-Tab State Synchronization
+    tags:
+      - frontend
+      - browser-api
+      - state-management
+    related:
+      - indexeddb-persistence
+      - memory-leak-cleanup
+      - pkce
+    translations:
+      en:
+        name: Cross-Tab State Synchronization
+        summary: "Use the `BroadcastChannel` API (or `window` `storage` events) to synchronize authentication logouts, theme changes, or shopping cart updates across all open browser tabs of the same origin."
+        prompt_example: "Add cross-tab state synchronization via `BroadcastChannel('auth-sync')` so signing out or switching workspaces in one tab immediately logs out or redirects all other open tabs of the app."
+      zh-Hant:
+        name: 跨分頁狀態同步
+        summary: "透過 `BroadcastChannel` API（或 `storage` 事件）在同源的多個瀏覽器分頁之間即時同步登出狀態、主題切換或購物車異動，避免分頁資料分裂。"
+        prompt_example: "請使用 `BroadcastChannel('auth-sync')` 實作跨分頁狀態同步，當使用者在任一分頁登出或切換工作區時，其他所有開啟中的分頁立即同步登出或導向新工作區。"
+      ja:
+        name: タブ間状態同期
+        summary: "`BroadcastChannel` API（または `storage` イベント）を使い、同一オリジンで開かれた複数タブ間でログアウト・テーマ変更・カート更新などを即座に同期する仕組み。"
+        prompt_example: "`BroadcastChannel('auth-sync')` を用いてタブ間状態同期を実装し、あるタブでログアウトまたはワークスペース切替を行った際、他の全タブへ即座に反映されるようにしてください。"
+
+  - id: indexeddb-persistence
+    term: IndexedDB Local Persistence
+    tags:
+      - frontend
+      - storage
+      - offline
+    related:
+      - offline-mutation-queue
+      - broadcast-channel-sync
+    translations:
+      en:
+        name: IndexedDB Local Persistence
+        summary: "Store structured datasets, binary blobs, and local drafts asynchronously in IndexedDB—avoiding `localStorage`'s 5MB synchronous main-thread bottleneck—with explicit schema version migrations."
+        prompt_example: "Persist offline document drafts and image attachments in IndexedDB using an `onupgradeneeded` versioned store instead of `localStorage`, and handle quota-exceeded errors gracefully."
+      zh-Hant:
+        name: IndexedDB 本地持久化
+        summary: "以非同步方式將結構化資料集、二進位檔案與離線草稿存入 IndexedDB，避開 `localStorage` 同步阻塞主執行緒與 5MB 容量限制，並規劃明確的版本遷移。"
+        prompt_example: "請改用 IndexedDB（搭配 `onupgradeneeded` 版本遷移）保存離線文件草稿與圖片附件以取代 `localStorage`，並妥善處理配額不足（QuotaExceededError）錯誤。"
+      ja:
+        name: IndexedDBローカル永続化
+        summary: "`localStorage` の同期ブロッキングや5MB制限を避け、構造化データやバイナリBlob・下書きをスキーマバージョン移行付きでIndexedDBへ非同期保存する手法。"
+        prompt_example: "オフライン文書下書きと添付画像を `localStorage` から `onupgradeneeded` バージョン管理付きのIndexedDBへ移行し、`QuotaExceededError` を適切にハンドリングしてください。"
+
+  - id: offline-mutation-queue
+    term: Offline Mutation Queue
+    tags:
+      - frontend
+      - offline
+      - resilience
+    related:
+      - indexeddb-persistence
+      - optimistic-ui
+      - idempotency
+      - autosave-with-status
+      - network-interception-mock
+    translations:
+      en:
+        name: Offline Mutation Queue
+        summary: "Record user write operations with client-generated idempotency keys in persistent storage while offline, apply optimistic UI updates, and replay the queue in FIFO order with backoff once connectivity returns."
+        prompt_example: "Build an offline mutation queue backed by IndexedDB for the field inspection app: attach a UUID idempotency key to each queued edit, reflect changes optimistically, and replay in FIFO order on `online` events."
+      zh-Hant:
+        name: 離線變更佇列
+        summary: "在離線期間將使用者的寫入操作連同客戶端產生的冪等鍵存入本地持久化空間並搭配樂觀 UI，待網路恢復後依先進先出（FIFO）順序搭配退避策略重送。"
+        prompt_example: "請為外勤巡檢應用建立基於 IndexedDB 的離線變更佇列（Offline Mutation Queue）：每筆寫入附上 UUID 冪等鍵並先樂觀更新畫面，在 `online` 事件觸發後依 FIFO 順序重送。"
+      ja:
+        name: オフラインミューテーションキュー
+        summary: "オフライン中の書き込み操作をクライアント生成の冪等性キー付きで永続ストレージへ積み、楽観的UIで即時反映しつつ、オンライン復帰時にFIFO順とバックオフで再送する仕組み。"
+        prompt_example: "フィールド点検アプリ向けにIndexedDBベースのオフラインミューテーションキューを実装し、各変更にUUID冪等性キーを付与して楽観的更新を行い、`online` イベント時にFIFO順で再送してください。"
+
+  - id: sse-streaming-client
+    term: Server-Sent Events (SSE) Consumption
+    tags:
+      - frontend
+      - streaming
+      - network
+    related:
+      - abort-controller-cancellation
+      - memory-leak-cleanup
+      - server-sent-events
+      - token-streaming
+    translations:
+      en:
+        name: Server-Sent Events (SSE) Consumption
+        summary: "Consume unidirectional server-to-client event streams (`EventSource` or `fetch` `ReadableStream`) with incremental chunk parsing, `Last-Event-ID` resumption, and clean abort on unmount."
+        prompt_example: "Implement a POST-compatible SSE streaming client using `fetch` + `ReadableStream` and `TextDecoder` that buffers partial `data:` frames across chunks, supports `AbortController` stop, and updates the UI token-by-token."
+      zh-Hant:
+        name: 伺服器推送事件（SSE）串流消費
+        summary: "以 `EventSource` 或 `fetch` `ReadableStream` 消費單向伺服器串流，妥善處理跨分塊的殘缺幀緩衝、`Last-Event-ID` 斷線續傳與元件卸載時的中止清理。"
+        prompt_example: "請使用 `fetch`、`ReadableStream` 與 `TextDecoder` 實作支援 POST 的 SSE 串流客戶端，妥善緩衝跨 chunk 的不完整 `data:` 幀、支援 `AbortController` 停止並逐字更新畫面。"
+      ja:
+        name: Server-Sent Events（SSE）ストリーム受信
+        summary: "`EventSource` や `fetch` の `ReadableStream` でサーバーからの単方向イベントストリームを受信し、チャンク跨ぎの不完全フレーム緩衝・`Last-Event-ID` 再開・アンマウント時中断を行う実装パターン。"
+        prompt_example: "`fetch` + `ReadableStream` + `TextDecoder` でPOST対応のSSEクライアントを実装し、チャンクを跨ぐ不完全な `data:` フレームをバッファリングして `AbortController` で停止可能にし、トークン単位でUI更新してください。"
+
+  - id: websocket-reconnection
+    term: Resilient WebSocket Client
+    tags:
+      - frontend
+      - realtime
+      - resilience
+    related:
+      - memory-leak-cleanup
+      - offline-mutation-queue
+      - exponential-backoff-jitter
+      - reliable-udp
+    translations:
+      en:
+        name: Resilient WebSocket Client
+        summary: "Wrap raw browser `WebSocket` connections with heartbeat ping/pong liveness detection, jittered exponential backoff reconnection, outbound buffering, and sequence-number gap resync."
+        prompt_example: "Build a resilient WebSocket client for live order-book updates with 15s heartbeat checks, jittered exponential backoff capped at 30s, automatic snapshot resync on reconnect, and clean teardown on unmount."
+      zh-Hant:
+        name: 高韌性 WebSocket 客戶端
+        summary: "封裝原生 `WebSocket`，補齊心跳檢測（ping/pong）、含隨機抖動的指數退避重連、斷線期間訊息緩衝，以及重連後的序號缺口補齊機制。"
+        prompt_example: "請為即時委託簿建立高韌性 WebSocket 客戶端：每 15 秒心跳偵測、上限 30 秒的抖動指數退避重連、重連後自動補拉快照同步，並在卸載時乾淨關閉連線。"
+      ja:
+        name: 耐障害WebSocketクライアント
+        summary: "ネイティブ `WebSocket` をラップし、ハートビートによる死活監視、ジッター付き指数バックオフ再接続、送信バッファリング、再接続時のシーケンス欠損リカバリを備える設計。"
+        prompt_example: "リアルタイム板情報向けに耐障害WebSocketクライアントを実装してください。15秒間隔のハートビート、上限30秒のジッター付き指数バックオフ再接続、再接続時のスナップショット再同期、アンマウント時の確実なクローズを含めてください。"

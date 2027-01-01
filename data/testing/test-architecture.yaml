@@ -1,0 +1,463 @@
+domain: testing
+topic: test-architecture
+title:
+  en: Test Architecture & Strategy
+  zh-Hant: 測試架構與策略
+  ja: テストアーキテクチャと戦略
+description:
+  en: High-leverage test design patterns, structuring methodologies, and suite-level architectures that guide AI coding agents to write maintainable, behavior-focused test suites.
+  zh-Hant: 高槓桿的測試設計模式、結構化方法論與測試套件架構，協助 AI 程式代理撰寫可維護且聚焦行為的測試。
+  ja: 保守性が高く振る舞い中心のテストスイートをAIコーディングエージェントに設計・実装させるための高レバレッジなテスト戦略と設計パターン。
+terms:
+  - id: testing-trophy
+    term: Testing Trophy
+    tags:
+      - testing
+      - strategy
+      - integration
+    related:
+      - sociable-unit-test
+      - vertical-slice-testing
+      - hermetic-test
+    translations:
+      en:
+        name: Testing Trophy
+        summary: A test-portfolio strategy that prioritizes integration tests at the widest layer—backed by static analysis, targeted unit tests, and minimal E2E checks—to maximize confidence per maintenance cost.
+        prompt_example: "Structure the test suite following the Testing Trophy: rely on TypeScript static types for shape checks, write integration tests against the real router and service layer for core flows, and reserve E2E tests for checkout and login."
+      zh-Hant:
+        name: 測試獎盃模型
+        summary: 將整合測試置於最大比例、搭配靜態分析、精準單元測試與少量端對端測試的測試組合策略，以最低維護成本換取最高信心。
+        prompt_example: "請依照測試獎盃模型（Testing Trophy）規劃測試套件：用靜態型別檢查資料結構、針對核心流程以真實路由與服務層撰寫整合測試，只為登入與結帳保留端對端測試。"
+      ja:
+        name: テスティングトロフィー
+        summary: 静的解析を土台に、最も厚い層として統合テストを重視し、最小限のE2Eテストと狙いを定めた単体テストを組み合わせることで、保守コストあたりの信頼性を最大化するテスト戦略。
+        prompt_example: "テスティングトロフィー（Testing Trophy）に沿ってテスト構成を設計してください。型チェックは静的解析に任せ、主要フローは実ルーターとサービス層の統合テストで網羅し、E2Eはログインと決済のみに絞ってください。"
+
+  - id: arrange-act-assert
+    term: Arrange-Act-Assert (AAA)
+    tags:
+      - testing
+      - structure
+      - readability
+    related:
+      - given-when-then
+      - test-data-builder
+    translations:
+      en:
+        name: Arrange-Act-Assert (AAA)
+        summary: A three-phase test layout that strictly separates fixture setup, the single action under test, and outcome verification so failures pinpoint the exact broken behavior.
+        prompt_example: "Refactor these invoice calculation tests to follow strict Arrange-Act-Assert (AAA) separation with blank lines between phases and only one behavioral Act per test case."
+      zh-Hant:
+        name: 準備-執行-斷言（AAA）
+        summary: 將測試明確劃分為準備前置狀態、執行單一受測行為與驗證結果三個階段的結構規範，讓失敗原因一目了然。
+        prompt_example: "請重構這些發票計算測試，嚴格遵循 Arrange-Act-Assert（AAA）三段式結構，在三個區段間保留空行，並確保每個測試案例只執行一次受測動作。"
+      ja:
+        name: Arrange-Act-Assert（AAAパターン）
+        summary: テストを前提準備（Arrange）、対象処理の実行（Act）、結果検証（Assert）の3フェーズに明確分離し、失敗箇所と意図を即座に把握できるようにする構造パターン。
+        prompt_example: "この請求書計算テストを厳密なArrange-Act-Assert（AAA）構造にリファクタリングしてください。各フェーズを空行で区切り、1テストにつきActは1つだけにしてください。"
+
+  - id: given-when-then
+    term: Given-When-Then
+    tags:
+      - testing
+      - bdd
+      - specification
+    related:
+      - arrange-act-assert
+      - outside-in-testing
+      - screenplay-pattern
+    translations:
+      en:
+        name: Given-When-Then
+        summary: A behavior-driven specification format expressing preconditions, a domain trigger, and observable business outcomes in ubiquitous language rather than implementation jargon.
+        prompt_example: "Write acceptance tests for subscription upgrades using Given-When-Then scenario structure, describing business state transitions like prorated credit calculation instead of internal service calls."
+      zh-Hant:
+        name: Given-When-Then 行為規格
+        summary: 以領域通用語言描述前置條件（Given）、觸發事件（When）與可觀察業務結果（Then）的行為驅動規格格式，避免測試綁死實作細節。
+        prompt_example: "請以 Given-When-Then 規格結構撰寫訂閱方案升級的驗收測試，聚焦描述按比例折抵等業務狀態變化，而不是內部服務呼叫細節。"
+      ja:
+        name: Given-When-Then記法
+        summary: 前提条件（Given）、ドメイン上のトリガー（When）、観測可能なビジネス結果（Then）をユビキタス言語で記述する振る舞い駆動の仕様表現形式。
+        prompt_example: "サブスクリプションのプラン変更に関する受け入れテストをGiven-When-Then形式で記述してください。内部メソッド呼び出しではなく日割り精算などの業務状態の遷移を表現してください。"
+
+  - id: test-data-builder
+    term: Test Data Builder
+    tags:
+      - testing
+      - fixtures
+      - maintainability
+    related:
+      - object-mother
+      - arrange-act-assert
+      - test-fixture-isolation
+    translations:
+      en:
+        name: Test Data Builder
+        summary: A fluent builder class that constructs valid domain objects with sensible defaults while letting each test override only the specific fields relevant to its scenario.
+        prompt_example: "Create a fluent `OrderBuilder` test data builder with valid defaults (active customer, 1 line item, USD currency) and chainable overrides like `.withExpiredCoupon()` and `.withShippingCountry('JP')`."
+      zh-Hant:
+        name: 測試資料建構器
+        summary: 具備合理預設值的流暢式建構器，讓每個測試只需覆寫與該情境直接相關的欄位，大幅降低模型變更時的測試改動成本。
+        prompt_example: "請建立流暢式的 `OrderBuilder` 測試資料建構器（Test Data Builder），內建合法預設值（有效客戶、一筆明細、美元幣別），並提供 `.withExpiredCoupon()` 與 `.withShippingCountry('JP')` 等鏈式覆寫方法。"
+      ja:
+        name: テストデータビルダー
+        summary: 妥当なデフォルト値を持つドメインオブジェクトを生成し、各テストではシナリオに関係する属性だけをメソッドチェーンで上書きできるビルダーパターン。
+        prompt_example: "妥当なデフォルト値（有効な顧客・明細1件・USD通貨）を持つ流暢な `OrderBuilder` テストデータビルダーを作成し、`.withExpiredCoupon()` や `.withShippingCountry('JP')` で差分だけ上書きできるようにしてください。"
+
+  - id: object-mother
+    term: Object Mother
+    tags:
+      - testing
+      - fixtures
+      - domain
+    related:
+      - test-data-builder
+      - test-fixture-isolation
+    translations:
+      en:
+        name: Object Mother
+        summary: A factory module providing named, canonical domain fixtures (such as `suspendedEnterpriseUser()` or `delinquentInvoice()`) to keep test intent expressive and eliminate boilerplate.
+        prompt_example: "Add an `AccountMother` fixture factory exposing named domain archetypes (`trialAccount()`, `pastDueEnterpriseAccount()`, `lockedAccount()`) built on top of our `AccountBuilder`."
+      zh-Hant:
+        name: 物件母體模式
+        summary: 提供具名典型領域測試資料（如 `suspendedEnterpriseUser()`、`delinquentInvoice()`）的工廠模組，讓測試意圖一眼可懂並消除重複樣板碼。
+        prompt_example: "請在 `AccountBuilder` 之上建立 `AccountMother` 物件母體（Object Mother）工廠，提供具名的領域原型如 `trialAccount()`、`pastDueEnterpriseAccount()` 與 `lockedAccount()`。"
+      ja:
+        name: オブジェクトマザー
+        summary: "`suspendedEnterpriseUser()` や `delinquentInvoice()` のように意味のある名前を付けた代表的なドメインフィクスチャを生成するファクトリパターン。"
+        prompt_example: "`AccountBuilder` を基盤にした `AccountMother`（Object Mother）ファクトリを追加し、`trialAccount()`、`pastDueEnterpriseAccount()`、`lockedAccount()` などの代表的なドメイン状態を提供してください。"
+
+  - id: page-object-model
+    term: Page Object Model (POM)
+    tags:
+      - testing
+      - e2e
+      - ui-automation
+    related:
+      - screenplay-pattern
+      - vertical-slice-testing
+      - accessible-name-computation
+    translations:
+      en:
+        name: Page Object Model (POM)
+        summary: An E2E abstraction that encapsulates a page or component's locators and user-level interactions behind methods, isolating tests from DOM and selector churn.
+        prompt_example: "Extract Playwright locators and checkout form actions into a `CheckoutPage` Page Object Model using accessible role locators, keeping assertions in the spec file rather than inside the page object."
+      zh-Hant:
+        name: 頁面物件模型（POM）
+        summary: 將頁面或元件的定位器與使用者操作封裝為方法的端對端測試抽象層，使測試規格與 DOM 結構變動解耦。
+        prompt_example: "請將 Playwright 的結帳表單定位器與操作抽離為 `CheckoutPage` 頁面物件模型（POM），優先使用無障礙 role 定位器，並將斷言保留在測試規格檔而非頁面物件內。"
+      ja:
+        name: ページオブジェクトモデル（POM）
+        summary: 画面やコンポーネントのロケーターとユーザー操作をメソッドとしてカプセル化し、DOM変更の影響からE2Eテストを切り離す設計パターン。
+        prompt_example: "Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のページオブジェクトモデル（POM）に切り出してください。アクセシビリティのroleロケーターを使い、アサーションはspec側に残してください。"
+
+  - id: screenplay-pattern
+    term: Screenplay Pattern
+    tags:
+      - testing
+      - e2e
+      - architecture
+    related:
+      - page-object-model
+      - given-when-then
+    translations:
+      en:
+        name: Screenplay Pattern
+        summary: A SOLID, composition-based E2E architecture modeling tests around Actors who possess Abilities, perform reusable Tasks, and verify system state via Questions, avoiding monolithic Page Objects.
+        prompt_example: "Refactor the multi-role approval E2E suite to the Screenplay Pattern with `Requester` and `Approver` actors, reusable `SubmitExpense` and `ApproveExpense` tasks, and a `PendingBalance` question."
+      zh-Hant:
+        name: 劇本模式
+        summary: 以組合取代繼承的端對端測試架構，透過角色（Actor）、能力（Ability）、任務（Task）與查詢（Question）建模使用者流程，避免頁面物件過度膨脹。
+        prompt_example: "請將多角色簽核流程的端對端測試重構為劇本模式（Screenplay Pattern），定義 `Requester` 與 `Approver` 角色、可重用的 `SubmitExpense` 與 `ApproveExpense` 任務，以及 `PendingBalance` 查詢。"
+      ja:
+        name: スクリーンプレイパターン
+        summary: 巨大なPage Objectを避けるため、Actor（利用者）・Ability（能力）・Task（業務操作）・Question（状態確認）の合成でE2Eテストを構築するSOLID指向のアーキテクチャ。
+        prompt_example: "複数ロールの承認フローE2Eテストをスクリーンプレイパターン（Screenplay Pattern）にリファクタリングしてください。`Requester` と `Approver` のActor、`SubmitExpense` / `ApproveExpense` タスク、`PendingBalance` クエスチョンに分割してください。"
+
+  - id: characterization-test
+    term: Characterization Test
+    tags:
+      - testing
+      - legacy-code
+      - refactoring
+    related:
+      - approval-testing
+      - table-driven-testing
+    translations:
+      en:
+        name: Characterization Test
+        summary: A safety-net test written against legacy code to record and lock down its actual current behavior—quirks included—before attempting any structural refactoring.
+        prompt_example: "Before refactoring `LegacyTaxCalculator`, write characterization tests covering all current regional edge cases, rounding quirks, and exempt codes so we detect any unintended behavioral drift."
+      zh-Hant:
+        name: 特性鎖定測試
+        summary: 在重構遺留程式碼前，先完整記錄並鎖定現有實際行為（包含歷史怪癖）的安全網測試，確保重構過程不意外改變輸出。
+        prompt_example: "在重構 `LegacyTaxCalculator` 之前，請先撰寫特性鎖定測試（Characterization Test），涵蓋所有現有地區邊界條件、四捨五入細節與免稅代碼，以捕捉任何非預期的行為偏移。"
+      ja:
+        name: 仕様化テスト（キャラクタリゼーションテスト）
+        summary: レガシーコードのリファクタリング前に、既存の挙動（仕様外の癖も含む）をそのまま記録・固定して意図しない変化を検知するための安全網テスト。
+        prompt_example: "`LegacyTaxCalculator` をリファクタリングする前に、現行の地域別エッジケース、端数処理の癖、非課税コードの挙動を固定する仕様化テスト（Characterization Test）を作成してください。"
+
+  - id: approval-testing
+    term: Approval Testing
+    tags:
+      - testing
+      - golden-master
+      - regression
+    related:
+      - characterization-test
+      - test-harness
+      - eval-golden-dataset
+    translations:
+      en:
+        name: Approval Testing
+        summary: A verification technique that serializes complex outputs (reports, SQL queries, rendered HTML, PDFs) and diffs them against a human-approved golden file, replacing dozens of brittle manual assertions.
+        prompt_example: "Use approval testing for the monthly billing statement generator: normalize timestamps and UUIDs with a scrubber, then compare the rendered text output against version-controlled `.approved.txt` baselines."
+      zh-Hant:
+        name: 核准測試
+        summary: 將複雜輸出（報表、SQL 查詢、HTML 或文件）序列化後與人工核准的基準檔案比對差異的驗證方法，用來取代數十個脆弱的手寫斷言。
+        prompt_example: "請為月結帳單產生器導入核准測試（Approval Testing）：先用 scrubber 正規化時間戳記與 UUID，再將產出的文字結果與版控中的 `.approved.txt` 基準檔進行差異比對。"
+      ja:
+        name: 承認テスト（Approval Testing）
+        summary: レポート・SQL・HTMLなどの複雑な出力をシリアライズし、人間が承認したゴールデンファイルとの差分検証を行うことで、脆い大量の手動アサーションを置き換える手法。
+        prompt_example: "月次請求書ジェネレーターに承認テスト（Approval Testing）を導入してください。タイムスタンプとUUIDをscrubberで正規化したうえで、バージョン管理された `.approved.txt` と差分比較してください。"
+
+  - id: table-driven-testing
+    term: Table-Driven Testing
+    tags:
+      - testing
+      - parameterized
+      - coverage
+    related:
+      - arrange-act-assert
+      - characterization-test
+    translations:
+      en:
+        name: Table-Driven Testing
+        summary: A parameterized testing pattern that defines a concise array of named input/expected-output rows executed by a single test loop, making edge-case coverage dense, readable, and trivial to extend.
+        prompt_example: "Convert the repeated cron parser tests into a table-driven test suite with named cases covering wildcards, step intervals, month boundaries, leap years, and malformed expressions."
+      zh-Hant:
+        name: 表格驅動測試
+        summary: 將多組具名輸入與預期結果整理為資料表並由單一測試迴圈執行的參數化測試模式，讓邊界案例精簡、易讀且容易擴充。
+        prompt_example: "請將重複的 cron 解析器測試改寫為表格驅動測試（Table-Driven Testing），以具名案例涵蓋萬用字元、步進間隔、月底邊界、閏年與無效語法。"
+      ja:
+        name: テーブル駆動テスト
+        summary: 名前付きの入力と期待結果の配列を単一のテストループで実行するパラメータ化テスト手法。エッジケースを簡潔かつ網羅的に追加・比較できる。
+        prompt_example: "重複しているcronパーサーのテストをテーブル駆動テスト（Table-Driven Testing）に書き換えてください。ワイルドカード、ステップ間隔、月末境界、うるう年、不正構文を名前付きケースで網羅してください。"
+
+  - id: london-school-tdd
+    term: London School TDD
+    tags:
+      - testing
+      - tdd
+      - design
+    related:
+      - chicago-school-tdd
+      - solitary-unit-test
+      - outside-in-testing
+    translations:
+      en:
+        name: London School TDD
+        summary: An outside-in, mockist TDD style that starts at the entry boundary and uses test doubles for collaborators to discover clean interfaces and message-passing protocols before implementing downstream classes.
+        prompt_example: "Implement the `RefundOrchestrator` using London School TDD: start from the controller/orchestrator contract, inject mocked `PaymentGateway` and `LedgerPort` interfaces to drive their signatures, then implement each port."
+      zh-Hant:
+        name: 倫敦學派 TDD
+        summary: 由外而內、偏向使用測試替身的 TDD 風格，從入口邊界出發並以替身隔離協作者，藉此在實作底層類別前先設計出乾淨的介面與訊息協定。
+        prompt_example: "請採用倫敦學派 TDD（London School TDD）實作 `RefundOrchestrator`：從協調層合約出發，注入模擬的 `PaymentGateway` 與 `LedgerPort` 介面來驅動介面簽章設計，再逐一實作底層轉接器。"
+      ja:
+        name: ロンドン学派TDD
+        summary: 境界から外側起点で進め、協調オブジェクトをテストダブルで置き換えることで下位クラス実装前にクリーンなインターフェースと責務分割を設計するモッキスト型TDD。
+        prompt_example: "`RefundOrchestrator` をロンドン学派TDD（London School TDD）で実装してください。オーケストレーターの契約から着手し、`PaymentGateway` と `LedgerPort` のモックでインターフェースを設計した後に各実装を作ってください。"
+
+  - id: chicago-school-tdd
+    term: Chicago School TDD
+    tags:
+      - testing
+      - tdd
+      - design
+    related:
+      - london-school-tdd
+      - sociable-unit-test
+    translations:
+      en:
+        name: Chicago School TDD
+        summary: An inside-out, classicist TDD style that tests real collaborating domain objects via observable state changes, reserving test doubles strictly for external I/O boundaries to keep tests refactor-resilient.
+        prompt_example: "Build the pricing discount engine using Chicago School TDD: test `PricingEngine` together with real `DiscountRule` and `Money` value objects, asserting final calculated totals rather than internal method calls."
+      zh-Hant:
+        name: 芝加哥學派 TDD
+        summary: 由內而外的古典派 TDD 風格，直接使用真實領域協作者並驗證可觀察的最終狀態，僅在外部 I/O 邊界使用測試替身，讓測試對內部重構更具韌性。
+        prompt_example: "請採用芝加哥學派 TDD（Chicago School TDD）開發折扣計價引擎：讓 `PricingEngine` 與真實的 `DiscountRule`、`Money` 值物件一起測試，只斷言最終計算金額而不綁定內部方法呼叫。"
+      ja:
+        name: シカゴ学派TDD
+        summary: ドメイン内部から実オブジェクト同士を協調させて最終状態を検証し、テストダブルは外部I/O境界のみに限定することでリファクタリング耐性を高める古典派TDD。
+        prompt_example: "割引計算エンジンをシカゴ学派TDD（Chicago School TDD）で実装してください。`PricingEngine` を実物の `DiscountRule` や `Money` 値オブジェクトと組み合わせてテストし、内部呼び出しではなく最終金額を検証してください。"
+
+  - id: sociable-unit-test
+    term: Sociable Unit Test
+    tags:
+      - testing
+      - unit-testing
+      - refactoring
+    related:
+      - solitary-unit-test
+      - chicago-school-tdd
+      - testing-trophy
+      - ddd-aggregate-root
+      - modular-monolith
+    translations:
+      en:
+        name: Sociable Unit Test
+        summary: A unit test that exercises a unit alongside its real in-process domain collaborators, mocking only out-of-process dependencies (DB, HTTP, queues) to catch integration bugs without coupling to private internals.
+        prompt_example: "Write sociable unit tests for `CartService` using the real `TaxCalculator` and `InventoryValidator` domain modules, replacing only the `ProductRepository` port with an in-memory fake."
+      zh-Hant:
+        name: 社交型單元測試
+        summary: 讓受測單元與同行程內的真實領域協作者共同執行、只替換跨行程外部相依（資料庫、HTTP、佇列）的單元測試，兼顧執行速度與重構抗脆弱性。
+        prompt_example: "請為 `CartService` 撰寫社交型單元測試（Sociable Unit Test）：使用真實的 `TaxCalculator` 與 `InventoryValidator` 領域模組，只將 `ProductRepository` 介面替換為記憶體假物件。"
+      ja:
+        name: 協調的単体テスト（Sociable Unit Test）
+        summary: 同一プロセス内の実ドメイン協調クラスをそのまま動かし、DBや外部HTTPなどのプロセス外境界だけを差し替える単体テスト。内部構造への過度な結合を防げる。
+        prompt_example: "`CartService` の協調的単体テスト（Sociable Unit Test）を書いてください。`TaxCalculator` と `InventoryValidator` は実装をそのまま使い、`ProductRepository` ポートだけをインメモリフェイクに置き換えてください。"
+
+  - id: solitary-unit-test
+    term: Solitary Unit Test
+    tags:
+      - testing
+      - unit-testing
+      - isolation
+    related:
+      - sociable-unit-test
+      - london-school-tdd
+    translations:
+      en:
+        name: Solitary Unit Test
+        summary: A unit test that isolates a single class or function by replacing every direct collaborator with a test double, ensuring a failure can only originate inside the unit under test.
+        prompt_example: "Write solitary unit tests for `RetryPolicy` with an injected fake sleeper and stubbed operation so failure-backoff math and jitter bounds are verified in complete isolation."
+      zh-Hant:
+        name: 孤立型單元測試
+        summary: 將受測類別或函式的所有直接協作者都替換為測試替身的單元測試，確保測試失敗時問題只可能出在該單元本身。
+        prompt_example: "請為 `RetryPolicy` 撰寫孤立型單元測試（Solitary Unit Test），注入假的延遲器與樁函式，在完全隔離的環境下驗證指數退避與抖動邊界。"
+      ja:
+        name: 孤立的単体テスト（Solitary Unit Test）
+        summary: 対象クラスや関数の直接の依存をすべてテストダブルで置換し、失敗原因をその単体内部に100%限定する単体テスト手法。
+        prompt_example: "`RetryPolicy` の孤立的単体テスト（Solitary Unit Test）を作成してください。フェイクのスリーパーとスタブ処理を注入し、バックオフ計算とジッター範囲を完全に隔離して検証してください。"
+
+  - id: test-harness
+    term: Test Harness
+    tags:
+      - testing
+      - infrastructure
+      - automation
+    related:
+      - hermetic-test
+      - vertical-slice-testing
+      - test-fixture-isolation
+    translations:
+      en:
+        name: Test Harness
+        summary: A reusable test-execution scaffold that boots the system under test, injects controlled stubs or ephemeral stores, drives inputs, and exposes high-level assertion helpers across a suite.
+        prompt_example: "Build a reusable `AppTestHarness` that boots the HTTP server on an ephemeral port, binds an isolated test database schema, stubs outbound email delivery, and exposes `actAs(user)` and `dispose()` helpers."
+      zh-Hant:
+        name: 測試治具
+        summary: 可重用的測試執行框架，負責啟動受測系統、注入受控替身或臨時資料庫、驅動輸入並提供高階斷言與清理輔助方法。
+        prompt_example: "請建立可重用的 `AppTestHarness` 測試治具（Test Harness）：在隨機埠啟動 HTTP 伺服器、綁定隔離的測試資料庫 Schema、攔截外寄信件，並提供 `actAs(user)` 與 `dispose()` 輔助方法。"
+      ja:
+        name: テストハーネス
+        summary: テスト対象システムの起動、依存スタブや一時DBの注入、入力駆動、高レベル検証と後片付けを共通化する再利用可能なテスト実行基盤。
+        prompt_example: "再利用可能な `AppTestHarness` テストハーネスを構築してください。空きポートでHTTPサーバーを起動し、分離されたテストDBスキーマとメール送信スタブを接続し、`actAs(user)` と `dispose()` を提供してください。"
+
+  - id: hermetic-test
+    term: Hermetic Test
+    tags:
+      - testing
+      - determinism
+      - ci
+    related:
+      - test-harness
+      - test-fixture-isolation
+      - testing-trophy
+      - hermetic-build
+      - ephemeral-ci-runner
+    translations:
+      en:
+        name: Hermetic Test
+        summary: A completely self-contained test that depends on zero external networks, shared staging environments, wall-clock time, or host machine state, guaranteeing identical results locally and in CI.
+        prompt_example: "Make the webhook integration suite fully hermetic: eliminate all calls to staging APIs, pin system time, use an in-process HTTP mock server, and verify the suite passes with network egress disabled."
+      zh-Hant:
+        name: 密封式測試
+        summary: 完全自給自足、不依賴外部網路、共享測試環境、真實系統時間或本機環境狀態的測試，確保在本機與 CI 都能得到一致結果。
+        prompt_example: "請將 Webhook 整合測試套件改造成完全密封式測試（Hermetic Test）：移除所有對測試環境 API 的連線、固定系統時間、改用行程內 HTTP 模擬伺服器，並確保在離線狀態下可全數通過。"
+      ja:
+        name: 密閉テスト（Hermetic Test）
+        summary: 外部ネットワーク・共有ステージング環境・実時刻・ホスト固有の状態に一切依存せず、ローカルでもCIでも常に同一結果を保証する自己完結型テスト。
+        prompt_example: "Webhook統合テストを完全に密閉テスト（Hermetic Test）化してください。ステージングAPI呼び出しを排除し、時刻を固定してプロセス内モックサーバーに切り替え、外部通信遮断時でも通るようにしてください。"
+
+  - id: test-fixture-isolation
+    term: Test Fixture Isolation
+    tags:
+      - testing
+      - isolation
+      - database
+    related:
+      - hermetic-test
+      - test-harness
+      - test-data-builder
+    translations:
+      en:
+        name: Test Fixture Isolation
+        summary: Guaranteeing each test operates on its own clean, independent state—via per-test transactions, unique tenant namespaces, or fresh temp directories—so tests can run in parallel and in any order.
+        prompt_example: "Enforce strict test fixture isolation across the repository tests by assigning each test a unique PostgreSQL schema or rolled-back transaction instead of truncating shared tables in `afterAll`."
+      zh-Hant:
+        name: 測試夾具隔離
+        summary: 透過每筆測試獨立交易、專屬租戶命名空間或全新暫存目錄，確保測試彼此不共享可變狀態，讓測試能以任意順序平行執行。
+        prompt_example: "請為儲存庫測試落實嚴格的測試夾具隔離（Test Fixture Isolation）：改以每筆測試獨立的 PostgreSQL Schema 或交易回滾取代 `afterAll` 清空共享資料表，讓測試可安全平行執行。"
+      ja:
+        name: テストフィクスチャ分離
+        summary: テストごとのトランザクション・専用スキーマ・一時ディレクトリなどによりテスト間の状態共有を断ち、任意の実行順や並列実行でも結果が変わらないようにする設計原則。
+        prompt_example: "リポジトリテストで厳格なテストフィクスチャ分離（Test Fixture Isolation）を実装してください。`afterAll` での共有テーブルTRUNCATEをやめ、テスト単位の専用スキーマまたはロールバックに置き換えて並列実行可能にしてください。"
+
+  - id: vertical-slice-testing
+    term: Vertical Slice Testing
+    tags:
+      - testing
+      - integration
+      - architecture
+    related:
+      - testing-trophy
+      - outside-in-testing
+      - test-harness
+    translations:
+      en:
+        name: Vertical Slice Testing
+        summary: Testing an entire feature slice from HTTP/API entry point through validation, domain logic, and persistence in one fast in-process test, mocking only third-party external services.
+        prompt_example: "Write vertical slice tests for `POST /v1/orders` that hit the real Fastify route, run schema validation, execute domain rules, persist to a test Postgres container, and mock only the external Stripe HTTP call."
+      zh-Hant:
+        name: 垂直切片測試
+        summary: 在單一快速的行程內測試中，完整貫穿 HTTP 路由、輸入驗證、領域邏輯與資料庫持久化整條功能路徑，只模擬第三方外部服務。
+        prompt_example: "請為 `POST /v1/orders` 撰寫垂直切片測試（Vertical Slice Testing）：直接呼叫真實 Fastify 路由、通過結構驗證、執行領域規則並寫入測試 Postgres 容器，只模擬外部 Stripe HTTP 請求。"
+      ja:
+        name: バーティカルスライステスト
+        summary: HTTPエンドポイントからバリデーション、ドメインロジック、DB永続化まで機能の縦断パス全体を1つの高速なプロセス内テストで検証し、外部サービスのみをモック化する手法。
+        prompt_example: "`POST /v1/orders` のバーティカルスライステスト（Vertical Slice Testing）を作成してください。実Fastifyルートからバリデーション、ドメイン処理、テスト用Postgresへの保存まで通し、外部Stripe呼び出しだけをモックしてください。"
+
+  - id: outside-in-testing
+    term: Outside-In Testing
+    tags:
+      - testing
+      - tdd
+      - acceptance
+    related:
+      - given-when-then
+      - london-school-tdd
+      - vertical-slice-testing
+    translations:
+      en:
+        name: Outside-In Testing
+        summary: A double-loop workflow that begins with a failing high-level acceptance test for the user-visible behavior, then drills inward with lower-level tests until the outer acceptance test turns green.
+        prompt_example: "Develop the password-reset flow using Outside-In Testing: first write a failing API acceptance test for token issuance and redemption, then drive the inner token-hashing and expiry unit tests until the outer test passes."
+      zh-Hant:
+        name: 由外而內測試
+        summary: 雙迴圈測試開發流程：先從使用者可見行為撰寫失敗的高階驗收測試，再向內以底層單元測試逐步驅動實作，直到外層驗收測試轉綠。
+        prompt_example: "請用由外而內測試（Outside-In Testing）開發重設密碼流程：先寫一個涵蓋權杖簽發與兌換的失敗 API 驗收測試，再向內補齊權杖雜湊與過期驗證的單元測試，直到外層測試通過。"
+      ja:
+        name: アウトサイドインテスト
+        summary: ユーザー視点の失敗する受け入れテストを外側に先に書き、それを満たすために内側の単体テストで実装を駆動していくダブルループ開発手法。
+        prompt_example: "パスワード再設定フローをアウトサイドインテスト（Outside-In Testing）で実装してください。まずトークン発行〜利用の失敗するAPI受け入れテストを書き、内側のハッシュ検証・有効期限テストで駆動して外側をグリーンにしてください。"

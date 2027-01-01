@@ -1,0 +1,452 @@
+domain: testing
+topic: boundary-and-contract-testing
+title:
+  en: Boundary, Contract & Advanced Verification
+  zh-Hant: 邊界、合約與進階驗證測試
+  ja: 境界・契約・高度な検証テスト
+description:
+  en: High-leverage verification techniques—contract testing, property-based invariants, mutation analysis, combinatorial design, and visual/accessibility guards—that catch defect classes example-based tests miss.
+  zh-Hant: 涵蓋合約測試、性質導向測試、變異測試、組合設計與視覺／無障礙回歸防護的進階驗證技術，專抓一般範例測試容易漏掉的缺陷。
+  ja: 契約テスト・プロパティベーステスト・ミューテーションテスト・組み合わせテスト・ビジュアル／アクセシビリティ検証など、通常の例示テストでは見逃す欠陥を捕捉する高度な検証手法。
+terms:
+  - id: consumer-driven-contract-testing
+    term: Consumer-Driven Contract Testing (CDCT)
+    tags:
+      - testing
+      - contract-testing
+      - microservices
+    related:
+      - provider-contract-verification
+      - schema-contract-validation
+      - mock-drift
+      - contract-first-api
+    translations:
+      en:
+        name: Consumer-Driven Contract Testing (CDCT)
+        summary: A contract-testing workflow (e.g., Pact) where each API consumer publishes executable expectations of the exact endpoints, fields, and status codes it relies on, preventing breaking provider changes without slow cross-service E2E suites.
+        prompt_example: "Add Pact consumer-driven contract tests for the `BillingClient` calling `GET /v1/customers/:id`, asserting only the fields we actually read (`id`, `currency`, `tax_exempt`) so the provider can safely evolve unused fields."
+      zh-Hant:
+        name: 消費者驅動合約測試（CDCT）
+        summary: 由 API 消費者發布可執行合約（如 Pact），精準宣告實際依賴的端點、欄位與狀態碼，無需架設緩慢的跨服務端對端環境即可防止提供者破壞相容性。
+        prompt_example: "請為呼叫 `GET /v1/customers/:id` 的 `BillingClient` 建立 Pact 消費者驅動合約測試（CDCT），僅斷言實際讀取的欄位（`id`、`currency`、`tax_exempt`），讓提供者能安全演進其他未用欄位。"
+      ja:
+        name: コンシューマー駆動契約テスト（CDCT）
+        summary: API利用者（コンシューマー）が実際に依存するエンドポイント・フィールド・ステータスコードを実行可能な契約（Pact等）として定義し、重いE2Eなしで破壊的変更を防止する手法。
+        prompt_example: "`GET /v1/customers/:id` を呼ぶ `BillingClient` にPactのコンシューマー駆動契約テスト（CDCT）を追加してください。実際に参照する `id`・`currency`・`tax_exempt` のみを検証し、未使用フィールドの進化を妨げないようにしてください。"
+
+  - id: provider-contract-verification
+    term: Provider Contract Verification
+    tags:
+      - testing
+      - contract-testing
+      - ci
+    related:
+      - consumer-driven-contract-testing
+      - schema-contract-validation
+      - test-harness
+    translations:
+      en:
+        name: Provider Contract Verification
+        summary: The server-side half of contract testing that fetches published consumer contracts from a broker, seeds required provider states, and replays every interaction against the real service in CI before deployment.
+        prompt_example: "Wire up a Pact provider verification test in the Customer API CI pipeline with state handlers (`customer exists`, `customer not found`) that replays all consumer contracts against the in-process server."
+      zh-Hant:
+        name: 提供者合約驗證
+        summary: 合約測試的伺服端驗證環節：在 CI 部署前從合約仲介拉取所有消費者合約、設定對應的提供者狀態，並對真實服務重播每個互動以確認相容。
+        prompt_example: "請在 Customer API 的 CI 流程中加入 Pact 提供者合約驗證（Provider Contract Verification），實作 `customer exists` 與 `customer not found` 狀態處理器，並對行程內伺服器重播所有消費者合約。"
+      ja:
+        name: プロバイダー契約検証
+        summary: コンシューマー側が公開した契約をブローカーから取得し、必要なプロバイダー状態を準備したうえでCI上の実サービスに対してリプレイ検証するサーバー側の契約テスト工程。
+        prompt_example: "Customer APIのCIにPactのプロバイダー契約検証（Provider Contract Verification）を組み込んでください。`customer exists` と `customer not found` の状態ハンドラーを用意し、プロセス内サーバーで全契約を検証してください。"
+
+  - id: schema-contract-validation
+    term: OpenAPI / Schema Contract Validation
+    tags:
+      - testing
+      - contract-testing
+      - api
+    related:
+      - consumer-driven-contract-testing
+      - provider-contract-verification
+      - mock-drift
+      - contract-first-api
+      - problem-details
+    translations:
+      en:
+        name: OpenAPI / Schema Contract Validation
+        summary: Automatically validating live HTTP requests and responses (or message-bus events) in integration tests against the canonical OpenAPI, JSON Schema, or Protobuf specification so docs and code never diverge.
+        prompt_example: "Add an OpenAPI response-validator assertion to our HTTP integration harness so every test response is automatically validated against `openapi.yaml` for status codes, required fields, enums, and additionalProperties."
+      zh-Hant:
+        name: OpenAPI／結構合約驗證
+        summary: 在整合測試中將真實 HTTP 請求回應（或訊息事件）自動對照權威 OpenAPI、JSON Schema 或 Protobuf 規格驗證，確保文件與實作永不脫節。
+        prompt_example: "請在 HTTP 整合測試治具中加入 OpenAPI 回應驗證器（Schema Contract Validation），讓每筆測試回應都自動對照 `openapi.yaml` 檢查狀態碼、必填欄位、列舉值與多餘屬性。"
+      ja:
+        name: OpenAPI／スキーマ契約検証
+        summary: 統合テスト中の実HTTPリクエスト／レスポンスやイベントをOpenAPI・JSON Schema・Protobuf仕様に対して自動検証し、ドキュメントと実装の乖離を機械的に防ぐ手法。
+        prompt_example: "HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract Validation）を組み込み、すべてのテスト応答を `openapi.yaml` に対してステータスコード・必須項目・enum・余剰プロパティまで自動検証してください。"
+
+  - id: property-based-testing
+    term: Property-Based Testing (PBT)
+    tags:
+      - testing
+      - invariants
+      - generative
+    related:
+      - counterexample-shrinking
+      - round-trip-invariant
+      - state-machine-testing
+    translations:
+      en:
+        name: Property-Based Testing (PBT)
+        summary: Verifying universal domain invariants across hundreds of randomly generated inputs (using fast-check, Hypothesis, or proptest) rather than hand-picking a few examples, uncovering obscure Unicode, overflow, and edge-case bugs.
+        prompt_example: "Write property-based tests using `fast-check` for our money-splitting function verifying that for any total cents >= 0 and N >= 1 recipients, the shares always sum to the exact total and differ by at most 1 cent."
+      zh-Hant:
+        name: 性質導向測試（PBT）
+        summary: 使用生成式測試框架（如 fast-check、Hypothesis、proptest）自動產生數百組隨機輸入來驗證普適領域不變量，而非只測少數手挑範例，能揪出罕見編碼與溢位錯誤。
+        prompt_example: "請使用 `fast-check` 為金額均分函式撰寫性質導向測試（Property-Based Testing）：驗證對任意總分額 >= 0 且人數 N >= 1，所有份額加總必等於原始總額，且任兩份差額不超過 1 分。"
+      ja:
+        name: プロパティベーステスト（PBT）
+        summary: 手動の例示ではなく、fast-check・Hypothesis・proptest等で数百件のランダム入力を自動生成して普遍的な不変条件（インバリアント）を検証し、想定外の境界バグを発見する手法。
+        prompt_example: "`fast-check` を使って金額割り勘関数のプロパティベーステスト（PBT）を書いてください。任意の総額（0セント以上）と人数（1人以上）に対し、分配額の合計が常に総額と一致し、各分配額の差が1セント以内であることを検証してください。"
+
+  - id: counterexample-shrinking
+    term: Counterexample Shrinking
+    tags:
+      - testing
+      - pbt
+      - debugging
+    related:
+      - property-based-testing
+      - deterministic-prng-seed
+    translations:
+      en:
+        name: Counterexample Shrinking
+        summary: The automated minimization phase in property-based testing that reduces a large, noisy failing input into the smallest, simplest counterexample that still triggers the bug—ready to paste as a regression test.
+        prompt_example: "Configure our Hypothesis/fast-check custom `Arbitrary` generator for AST nodes using composable combinators instead of `.filter()` so counterexample shrinking cleanly minimizes failing trees to minimal 2-node cases."
+      zh-Hant:
+        name: 反例縮減
+        summary: 性質導向測試在發現失敗輸入後，自動將龐大雜亂的輸入逐步化簡為仍能觸發該錯誤的最小反例，方便直接轉為回歸測試。
+        prompt_example: "請以可組合生成器而非 `.filter()` 撰寫 AST 節點的自訂 `Arbitrary`，確保性質導向測試的反例縮減（Counterexample Shrinking）能將失敗樹狀結構乾淨縮小為最簡的兩節點案例。"
+      ja:
+        name: 反例の縮小（シュリンキング）
+        summary: プロパティベーステストで失敗入力が見つかった際、同じバグを再現する最小・最単純な入力まで自動簡約化し、そのまま回帰テスト化できるようにする仕組み。
+        prompt_example: "ASTノードのカスタム `Arbitrary` 生成器を `.filter()` に頼らず合成可能なコンビネータで実装し、反例の縮小（Counterexample Shrinking）が最小の2ノード構造まで綺麗に縮約できるようにしてください。"
+
+  - id: metamorphic-testing
+    term: Metamorphic Testing
+    tags:
+      - testing
+      - invariants
+      - search-and-ml
+    related:
+      - property-based-testing
+      - differential-testing
+      - llm-as-a-judge
+    translations:
+      en:
+        name: Metamorphic Testing
+        summary: Testing systems without an exact expected-output oracle (such as search ranking, routing, or recommendation engines) by asserting mathematical relations between outputs when inputs undergo controlled transformations.
+        prompt_example: "Add metamorphic tests for the full-text search API: adding a stricter filter must never increase total result count, and permuting synonym query order must preserve the top-5 document set."
+      zh-Hant:
+        name: 蛻變測試
+        summary: 針對缺乏精確標準答案的系統（如搜尋排序、路徑規劃、推薦引擎），透過對輸入施加受控變換並驗證輸出之間的必要關係來發現邏輯缺陷。
+        prompt_example: "請為全文搜尋 API 撰寫蛻變測試（Metamorphic Testing）：加上更嚴格的篩選條件後總筆數絕不能增加，且調換同義詞查詢順序時前五名文件集合必須保持一致。"
+      ja:
+        name: メタモルフィックテスト
+        summary: 検索ランキング・経路探索・推薦エンジンなど厳密な正解値（オラクル）を定めにくいシステムに対し、入力変換に伴う出力間の必然的な関係式を検証する手法。
+        prompt_example: "全文検索APIにメタモルフィックテスト（Metamorphic Testing）を追加してください。絞り込み条件を追加してもヒット総数が増えないこと、同義語クエリの語順を入れ替えても上位5件の集合が変わらないことを検証してください。"
+
+  - id: mutation-testing
+    term: Mutation Testing
+    tags:
+      - testing
+      - test-quality
+      - verification
+    related:
+      - equivalent-mutant
+      - boundary-value-analysis
+    translations:
+      en:
+        name: Mutation Testing
+        summary: Automatically injecting small synthetic faults (mutants like flipping `<` to `<=`, negating conditionals, or deleting statements) via Stryker or PITest to verify your test suite actually fails when logic breaks.
+        prompt_example: "Run Stryker mutation testing on `src/domain/pricing/` with a minimum 85% mutation score threshold, and add targeted assertions to kill every surviving boundary and conditional mutant."
+      zh-Hant:
+        name: 變異測試
+        summary: 透過 Stryker 或 PITest 等工具自動在程式碼中注入微小人造缺陷（如將 `<` 改為 `<=`、反轉條件或刪除敘述），驗證測試套件在邏輯被破壞時是否真的會失敗。
+        prompt_example: "請針對 `src/domain/pricing/` 執行 Stryker 變異測試（Mutation Testing），設定至少 85% 的變異分數門檻，並補充精準斷言以消滅所有存活的邊界與條件變異體。"
+      ja:
+        name: ミューテーションテスト
+        summary: StrykerやPITest等で `<` を `<=` に変える・条件を反転するなど微小な人工バグ（ミュータント）を自動注入し、テストスイートが実際に失敗して検知できるかを測定する手法。
+        prompt_example: "`src/domain/pricing/` に対してStrykerでミューテーションテスト（Mutation Testing）を実行し、スコア85%以上を基準として生き残った境界条件・分岐ミュータントをすべて撃破するアサーションを追加してください。"
+
+  - id: equivalent-mutant
+    term: Equivalent Mutant
+    tags:
+      - testing
+      - mutation-testing
+      - analysis
+    related:
+      - mutation-testing
+    translations:
+      en:
+        name: Equivalent Mutant
+        summary: A syntactically altered code mutant whose observable runtime behavior remains identical to the original program—impossible for any test to kill—used to calibrate realistic mutation-score targets and spot dead code.
+        prompt_example: "Review the surviving mutants in `date-range.ts`, identify which ones are true equivalent mutants (e.g., redundant loop guard), simplify the dead branch where possible, and ignore the remaining equivalent mutant with a comment."
+      zh-Hant:
+        name: 等價變異體
+        summary: 語法雖被變異測試工具改動、但可觀察執行行為與原程式完全相同的變異體；任何測試都無法將其殺死，可用來校準變異分數門檻或揪出冗餘程式碼。
+        prompt_example: "請檢視 `date-range.ts` 中存活的變異體，辨識哪些屬於真正的等價變異體（Equivalent Mutant，如多餘的迴圈守衛），盡可能精簡冗餘分支並對無法消除者加上註解忽略。"
+      ja:
+        name: 等価ミュータント
+        summary: 構文は変更されているものの実行時の観測可能な振る舞いが元のコードと完全に同一で、どんなテストでも検知不可能なミュータント。冗長コードの発見や目標スコア調整に役立つ。
+        prompt_example: "`date-range.ts` で生き残ったミュータントを精査し、真の等価ミュータント（Equivalent Mutant、冗長なガード条件など）を特定して不要分岐を整理し、残るものだけ理由付きで除外設定してください。"
+
+  - id: boundary-value-analysis
+    term: Boundary Value Analysis (BVA)
+    tags:
+      - testing
+      - black-box
+      - edge-cases
+    related:
+      - equivalence-partitioning
+      - table-driven-testing
+      - mutation-testing
+    translations:
+      en:
+        name: Boundary Value Analysis (BVA)
+        summary: Systematically targeting exact threshold edges (`min - 1`, `min`, `min + 1`, `max - 1`, `max`, `max + 1`, empty, and single-element inputs) where off-by-one and inclusive/exclusive comparison bugs cluster.
+        prompt_example: "Apply Boundary Value Analysis to the pagination `limit` (1..100) and file upload size (max 5 MiB) validators, testing `0`, `1`, `2`, `99`, `100`, `101` and `5 MiB - 1 B`, `5 MiB`, `5 MiB + 1 B`."
+      zh-Hant:
+        name: 邊界值分析（BVA）
+        summary: 系統性針對臨界邊緣（`min - 1`、`min`、`min + 1`、`max - 1`、`max`、`max + 1`、空值與單一元素）設計測資，精準捕捉差一錯誤與開閉區間漏洞。
+        prompt_example: "請對分頁 `limit`（1..100）與檔案上傳上限（5 MiB）驗證器套用邊界值分析（Boundary Value Analysis），完整測試 `0`、`1`、`2`、`99`、`100`、`101` 及 `5 MiB - 1 B`、`5 MiB`、`5 MiB + 1 B`。"
+      ja:
+        name: 境界値分析（BVA）
+        summary: "`min-1`・`min`・`min+1`・`max-1`・`max`・`max+1` や空・1件など、オフバイワンや不等号ミスが集中する境界付近を体系的に狙い撃ちするブラックボックステスト設計技法。"
+        prompt_example: "ページネーションの `limit`（1..100）とファイルアップロード上限（5 MiB）のバリデータに境界値分析（Boundary Value Analysis）を適用し、`0, 1, 2, 99, 100, 101` および `5MiB±1B` を網羅してください。"
+
+  - id: equivalence-partitioning
+    term: Equivalence Partitioning
+    tags:
+      - testing
+      - black-box
+      - test-design
+    related:
+      - boundary-value-analysis
+      - pairwise-testing
+      - table-driven-testing
+    translations:
+      en:
+        name: Equivalence Partitioning
+        summary: Dividing an input domain into disjoint valid and invalid classes whose members should trigger the same code path, testing one representative per partition to maximize coverage without redundant tests.
+        prompt_example: "Design tests for the VAT ID validator using Equivalence Partitioning: pick one representative per partition (valid EU format, non-EU country code, wrong checksum, missing prefix, whitespace-padded, empty/null)."
+      zh-Hant:
+        name: 等價類劃分
+        summary: 將輸入值域劃分為互斥的有效與無效類別，每個類別只挑選具代表性的輸入測試，避免重複測資同時確保所有規則路徑都被覆蓋。
+        prompt_example: "請運用等價類劃分（Equivalence Partitioning）設計歐盟稅號驗證測試：為有效格式、非歐盟國碼、校驗碼錯誤、缺少前綴、含前後空白與空值各挑選一組代表性輸入。"
+      ja:
+        name: 同値分割法
+        summary: 入力ドメインを同じ処理経路を通るはずの有効・無効な同値クラスに分割し、各クラスから代表値を選んで最小限のテストケースで仕様を網羅する設計技法。
+        prompt_example: "VAT番号バリデータのテストを同値分割法（Equivalence Partitioning）で設計してください。有効EU形式・非EU国コード・チェックサム不正・接頭辞欠落・空白混入・空値の各クラスから代表ケースを1件ずつ選んでください。"
+
+  - id: pairwise-testing
+    term: Pairwise (All-Pairs) Testing
+    tags:
+      - testing
+      - combinatorial
+      - test-design
+    related:
+      - equivalence-partitioning
+      - table-driven-testing
+    translations:
+      en:
+        name: Pairwise (All-Pairs) Testing
+        summary: A combinatorial test-generation technique that guarantees every possible pair of input parameter values appears together at least once, collapsing thousands of Cartesian combinations into a small high-yield matrix.
+        prompt_example: "Generate a pairwise (all-pairs) test matrix for the checkout configuration across currency (USD/EUR/JPY), payment method (card/SEPA/ApplePay), tax regime (EU/US/exempt), and coupon type (none/percent/fixed)."
+      zh-Hant:
+        name: 成對組合測試（All-Pairs）
+        summary: 確保任兩個輸入參數的所有值組合都至少共同出現一次的組合測試技術，能將數千種笛卡兒積組合壓縮為精簡且高檢出率的測試矩陣。
+        prompt_example: "請為結帳設定產生成對組合測試（Pairwise Testing）矩陣，涵蓋幣別（USD/EUR/JPY）、付款方式（card/SEPA/ApplePay）、稅制（EU/US/exempt）與折扣類型（none/percent/fixed）的所有兩兩配對。"
+      ja:
+        name: ペアワイズテスト（オールペア法）
+        summary: 任意の2パラメータの値の組み合わせがすべて最低1回出現するテスト集合を生成し、数千通りの直積組み合わせを小さな高検出力マトリクスへ圧縮する組み合わせテスト技法。
+        prompt_example: "決済設定（通貨: USD/EUR/JPY、決済手段: card/SEPA/ApplePay、税区分: EU/US/exempt、クーポン: none/percent/fixed）に対してペアワイズテスト（Pairwise Testing）マトリクスを生成してください。"
+
+  - id: state-machine-testing
+    term: Model-Based / State Machine Testing
+    tags:
+      - testing
+      - pbt
+      - stateful
+    related:
+      - property-based-testing
+      - counterexample-shrinking
+      - ui-state-machine
+      - trajectory-evaluation
+      - state-machine
+    translations:
+      en:
+        name: Model-Based / State Machine Testing
+        summary: Generating random sequences of stateful commands (create, update, cancel, refund) and running them simultaneously against the real system and a simple reference model to catch illegal state transitions and subtle ordering bugs.
+        prompt_example: "Write a `fast-check` model-based state machine test for our `OrderStateMachine` with commands (`addItem`, `applyCoupon`, `submit`, `cancel`, `refund`) comparing every transition against a minimal in-memory reference model."
+      zh-Hant:
+        name: 模型導向／狀態機測試
+        summary: 隨機產生一連串具狀態的操作指令（建立、修改、取消、退款），同步在真實系統與簡化參考模型上執行並比對狀態，專抓非法狀態轉移與複雜順序漏洞。
+        prompt_example: "請用 `fast-check` 為 `OrderStateMachine` 撰寫模型導向狀態機測試（State Machine Testing），定義 `addItem`、`applyCoupon`、`submit`、`cancel`、`refund` 指令，每步皆與精簡記憶體參考模型比對結果。"
+      ja:
+        name: モデルベース／ステートマシンテスト
+        summary: 状態を持つコマンド列（作成・更新・キャンセル・返金など）をランダム生成して実システムと単純な参照モデルの両方で実行・比較し、不正な状態遷移や順序依存バグを発見する手法。
+        prompt_example: "`fast-check` で `OrderStateMachine` のモデルベース／ステートマシンテストを実装してください。`addItem`・`applyCoupon`・`submit`・`cancel`・`refund` コマンドを定義し、各遷移後に単純な参照モデルと状態比較してください。"
+
+  - id: differential-testing
+    term: Differential Testing
+    tags:
+      - testing
+      - migration
+      - verification
+    related:
+      - metamorphic-testing
+      - property-based-testing
+      - characterization-test
+      - traffic-shadowing
+      - pairwise-evaluation
+    translations:
+      en:
+        name: Differential Testing
+        summary: Feeding identical inputs into two independent implementations—such as a legacy engine and its replacement, or a naive reference algorithm and an optimized one—and flagging any output discrepancy as a bug.
+        prompt_example: "Write a differential test harness comparing our new Rust/WASM markdown parser against the legacy JavaScript parser across 500 real-world fixtures and fuzz-generated markdown inputs, asserting identical AST output."
+      zh-Hant:
+        name: 差分測試
+        summary: 將完全相同的輸入同時送入兩個獨立實作（如舊版引擎與新版引擎、直覺參考演算法與最佳化版本），只要輸出出現任何差異即標記為潛在缺陷。
+        prompt_example: "請建立差分測試（Differential Testing）治具，將 500 份真實文件與隨機生成的 Markdown 輸入同時送入新版 Rust/WASM 解析器與舊版 JS 解析器，斷言兩者產出的 AST 完全一致。"
+      ja:
+        name: 差分テスト（Differential Testing）
+        summary: 旧実装と新実装、あるいは単純な参照実装と最適化実装の2つに同一入力を与え、出力の不一致をバグとして検出する検証手法。リプレイスや最適化の安全検証に極めて有効。
+        prompt_example: "新しいRust/WASM製Markdownパーサーと旧JSパーサーを比較する差分テスト（Differential Testing）ハーネスを作成し、500件の実データとランダム入力でAST出力が完全一致することを検証してください。"
+
+  - id: round-trip-invariant
+    term: Round-Trip Property
+    tags:
+      - testing
+      - serialization
+      - invariants
+    related:
+      - property-based-testing
+      - boundary-value-analysis
+    translations:
+      en:
+        name: Round-Trip Property
+        summary: "An algebraic test invariant verifying that applying a pair of inverse transformations—such as `decode(encode(x)) === x`, `parse(format(ast))`, or `deserialize(serialize(obj))`—preserves all data losslessly across arbitrary inputs."
+        prompt_example: "Add a round-trip property test for the cursor encoder/decoder verifying `decodeCursor(encodeCursor(payload))` deeply equals `payload` across arbitrary UTF-8 strings, negative timestamps, and max-safe integers."
+      zh-Hant:
+        name: 往返不變性
+        summary: 驗證互為反運算的轉換配對（如 `decode(encode(x)) === x`、`parse(format(ast))` 或序列化／反序列化）在任意輸入下都能無損還原原始資料的代數測試性質。
+        prompt_example: "請為游標編解碼器撰寫往返不變性測試（Round-Trip Property），驗證任意 UTF-8 字串、負時間戳與最大安全整數經 `decodeCursor(encodeCursor(payload))` 後皆與原值深度相等。"
+      ja:
+        name: ラウンドトリップ特性
+        summary: "`decode(encode(x)) === x` や `parse(format(ast))` のように互いに逆変換となる処理の往復で情報が欠損・変質しないことを任意入力で検証する代数的テスト不変条件。"
+        prompt_example: "カーソルエンコーダー／デコーダーにラウンドトリップ特性テスト（Round-Trip Property）を追加し、任意のUTF-8文字列・負のタイムスタンプ・最大安全整数で `decodeCursor(encodeCursor(payload))` が元データと完全一致することを検証してください。"
+
+  - id: idempotency-testing
+    term: Idempotency Testing
+    tags:
+      - testing
+      - reliability
+      - invariants
+    related:
+      - idempotency
+      - property-based-testing
+      - vertical-slice-testing
+      - transactional-inbox
+      - at-least-once-delivery
+    translations:
+      en:
+        name: Idempotency Testing
+        summary: Explicitly verifying that invoking a command, webhook handler, migration, or API endpoint twice (sequentially or concurrently with the same key) leaves system state identical to a single invocation with no duplicate side effects.
+        prompt_example: "Add idempotency tests for the Stripe `invoice.paid` webhook handler: replay the exact same event payload twice sequentially and twice concurrently, asserting only one ledger entry and one receipt email are created."
+      zh-Hant:
+        name: 冪等性測試
+        summary: 明確驗證同一指令、Webhook 處理器、資料遷移或 API 端點被重複執行兩次（循序或併發帶相同金鑰）時，系統狀態與執行一次完全相同且不產生重複副作用。
+        prompt_example: "請為 Stripe `invoice.paid` Webhook 處理器新增冪等性測試（Idempotency Testing）：將相同事件內容依序重送兩次與同時併發兩次，斷言只建立一筆帳本紀錄並只寄出一封收據信。"
+      ja:
+        name: べき等性テスト
+        summary: コマンド・Webhookハンドラー・マイグレーション・APIを同じキーで連続または並列に2回実行しても、1回実行時とシステム状態が同一で重複副作用が起きないことを明示的に検証するテスト。
+        prompt_example: "Stripeの `invoice.paid` Webhookハンドラーにべき等性テスト（Idempotency Testing）を追加してください。同一ペイロードを連続2回および同時並列2回送信し、仕訳レコードと領収書メールが1件のみ生成されることを検証してください。"
+
+  - id: snapshot-testing
+    term: Structural Snapshot Testing
+    tags:
+      - testing
+      - regression
+      - ui
+    related:
+      - approval-testing
+      - visual-regression-testing
+      - reconciliation
+    translations:
+      en:
+        name: Structural Snapshot Testing
+        summary: Serializing compact, deterministic data structures (ASTs, compiled SQL, error payloads, or focused DOM subtrees) into inline or file snapshots to detect unexpected regressions—kept small and explicit to avoid blind snapshot updates.
+        prompt_example: "Use small inline snapshots (`toMatchInlineSnapshot`) to lock down the exact GraphQL error extensions and compiled SQL string of our query builder, rather than snapshotting entire HTML pages."
+      zh-Hant:
+        name: 結構化快照測試
+        summary: 將精簡且具確定性的資料結構（AST、編譯後 SQL、錯誤結構或局部 DOM 子樹）序列化為行內或檔案快照以偵測意外回歸，並刻意保持小巧以避免開發者盲目更新快照。
+        prompt_example: "請使用精簡的行內快照（`toMatchInlineSnapshot`）鎖定查詢建構器產出的編譯後 SQL 字串與 GraphQL 錯誤結構，避免對整頁 HTML 做龐大快照。"
+      ja:
+        name: 構造スナップショットテスト
+        summary: AST・生成SQL・エラー構造・限定DOMサブツリーなどの小さく決定論的な出力をインラインまたはファイルスナップショットとして固定し、意図しない回帰を検知する手法。
+        prompt_example: "ページ全体のHTMLスナップショットではなく、クエリビルダーの生成SQL文字列とGraphQLエラー構造に限定して小さなインラインスナップショット（`toMatchInlineSnapshot`）を使ってください。"
+
+  - id: visual-regression-testing
+    term: Visual Regression Testing
+    tags:
+      - testing
+      - ui
+      - e2e
+    related:
+      - snapshot-testing
+      - page-object-model
+      - accessibility-conformance-testing
+      - cumulative-layout-shift
+      - component-state-matrix
+      - edge-case-ui-stress-testing
+    translations:
+      en:
+        name: Visual Regression Testing
+        summary: Capturing rendered component or page screenshots across viewports and themes in a deterministic browser environment and performing pixel or perceptual diffs to catch CSS layout shifts, clipping, and overlap bugs.
+        prompt_example: "Add Playwright `toHaveScreenshot` visual regression tests for the pricing table across desktop (1440px) and mobile (375px) viewports in both light and dark modes, with animations disabled and dynamic dates masked."
+      zh-Hant:
+        name: 視覺回歸測試
+        summary: 在確定性瀏覽器環境中針對不同視窗尺寸與佈景主題擷取畫面截圖，並進行像素或感知差異比對，專門捕捉 CSS 排版跑版、截斷與元件重疊問題。
+        prompt_example: "請以 Playwright `toHaveScreenshot` 為定價表新增視覺回歸測試（Visual Regression Testing）：涵蓋桌面（1440px）與手機（375px）的亮暗主題，並關閉動畫與遮罩動態日期欄位。"
+      ja:
+        name: ビジュアルリグレッションテスト
+        summary: 決定論的なブラウザ環境で各ビューポート・テーマのスクリーンショットを取得し、ピクセル／知覚差分でCSSレイアウト崩れ・見切れ・重なりを自動検知する手法。
+        prompt_example: "価格表コンポーネントにPlaywrightの `toHaveScreenshot` によるビジュアルリグレッションテストを追加してください。デスクトップ（1440px）・モバイル（375px）のライト／ダーク両モードを対象とし、アニメーション無効化と動的日付マスクを行ってください。"
+
+  - id: accessibility-conformance-testing
+    term: Automated Accessibility Testing
+    tags:
+      - testing
+      - accessibility
+      - ui
+    related:
+      - visual-regression-testing
+      - page-object-model
+      - focus-trap
+      - accessible-name-computation
+      - semantic-landmarks
+      - color-independent-signifiers
+      - touch-target-sizing
+    translations:
+      en:
+        name: Automated Accessibility Testing
+        summary: Embedding automated WCAG/ARIA audits (such as `axe-core`) plus keyboard-navigation, focus-trap, and accessible-name assertions directly into component and E2E tests to prevent a11y regressions in CI.
+        prompt_example: "Integrate `@axe-core/playwright` into the modal dialog E2E tests to fail on any critical or serious WCAG 2.1 AA violation, and assert Tab focus trapping and Escape-to-close focus restoration."
+      zh-Hant:
+        name: 自動化無障礙測試
+        summary: 在元件與端對端測試中直接整合 `axe-core` 等 WCAG／ARIA 稽核工具，並加上鍵盤導覽、焦點鎖定與無障礙名稱斷言，於 CI 階段即時攔截無障礙回歸。
+        prompt_example: "請在彈窗元件的端對端測試中整合 `@axe-core/playwright` 自動化無障礙測試（Automated Accessibility Testing），遇到任何 WCAG 2.1 AA 嚴重違規即失敗，並驗證 Tab 焦點鎖定與按 Escape 關閉後的焦點還原。"
+      ja:
+        name: 自動アクセシビリティテスト
+        summary: "`axe-core` 等のWCAG／ARIA自動検査に加え、キーボード操作・フォーカストラップ・アクセシブル名の検証をコンポーネント／E2Eテストへ組み込み、CIでa11y退行を防ぐ手法。"
+        prompt_example: "モーダルダイアログのE2Eテストに `@axe-core/playwright` を組み込み、WCAG 2.1 AAの重大違反で失敗させたうえで、TabキーによるフォーカストラップとEscape終了時のフォーカス復帰を検証してください。"

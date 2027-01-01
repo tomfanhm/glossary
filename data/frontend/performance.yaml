@@ -19,6 +19,9 @@ terms:
       - skeleton-screen
       - micro-interaction
       - idempotency
+      - undoable-action
+      - optimistic-locking
+      - client-side-prediction
     translations:
       en:
         name: Optimistic UI
@@ -41,7 +44,9 @@ terms:
       - network
     related:
       - rate-limiting
+      - throttle
       - virtual-scrolling
+      - autosave-with-status
     translations:
       en:
         name: Debounce
@@ -65,6 +70,8 @@ terms:
     related:
       - cursor-pagination
       - memoization
+      - content-visibility
+      - interest-management
     translations:
       en:
         name: Virtual Scrolling
@@ -88,6 +95,8 @@ terms:
     related:
       - skeleton-screen
       - memoization
+      - tree-shaking
+      - asset-streaming
     translations:
       en:
         name: Code Splitting
@@ -111,6 +120,7 @@ terms:
     related:
       - virtual-scrolling
       - code-splitting
+      - dirty-flag-pattern
     translations:
       en:
         name: Memoization
@@ -124,3 +134,362 @@ terms:
         name: メモ化
         summary: 計算コストの高い処理やコンポーネント描画の結果をキャッシュし、入力が変わらない限り再計算を省く最適化手法。
         prompt_example: "フィルタ・ソート済みデータセットの算出処理をメモ化（Memoization）し、無関係なUI状態を切り替えた際に5,000件のリストが毎回再計算されないようにしてください。"
+
+  - id: throttle
+    term: Throttle
+    tags:
+      - frontend
+      - events
+      - performance
+    related:
+      - debounce
+      - request-animation-frame
+    translations:
+      en:
+        name: Throttle
+        summary: Limit a function so it executes at most once within every fixed time interval during continuous high-frequency events like scrolling or pointer movement.
+        prompt_example: "Throttle the scroll progress listener to run at most once every 100ms with trailing execution enabled so the final scroll position is always reflected accurately."
+      zh-Hant:
+        name: 節流
+        summary: 在捲動或游標移動等高頻率連續事件中，限制函式在每個固定時間區間內最多只執行一次，降低主執行緒負擔。
+        prompt_example: "請對捲動進度監聽器套用 100ms 的節流（Throttle）並啟用尾端執行（trailing），確保最終停止的捲動位置一定會正確更新。"
+      ja:
+        name: スロットル
+        summary: スクロールやポインター移動などの高頻度イベント中に、一定時間間隔ごとに最大1回だけ処理を実行するよう制限する手法。
+        prompt_example: "スクロール進捗リスナーに100ms間隔のスロットル（Throttle）を適用し、trailing実行を有効にして最終的なスクロール位置が必ず反映されるようにしてください。"
+
+  - id: layout-thrashing
+    term: Layout Thrashing
+    tags:
+      - frontend
+      - rendering
+      - browser-engine
+    related:
+      - request-animation-frame
+      - gpu-composited-animations
+    translations:
+      en:
+        name: Layout Thrashing
+        summary: A performance bottleneck caused by interleaving DOM style writes with layout-reading properties (like `offsetHeight` or `getBoundingClientRect`), forcing repeated synchronous reflows.
+        prompt_example: "Eliminate layout thrashing in the masonry grid positioning loop by batching all `getBoundingClientRect()` reads before applying any `style.transform` writes."
+      zh-Hant:
+        name: 排版抖動
+        summary: 在迴圈或單一影格中交替執行 DOM 樣式寫入與幾何屬性讀取（如 `offsetHeight`、`getBoundingClientRect`），迫使瀏覽器反覆同步重排的效能瓶頸。
+        prompt_example: "請消除瀑布流版面計算迴圈中的排版抖動（Layout Thrashing）：先批次完成所有 `getBoundingClientRect()` 讀取，再統一寫入 `style.transform`。"
+      ja:
+        name: レイアウトスラッシング
+        summary: DOMのスタイル書き込みと `offsetHeight` や `getBoundingClientRect` などのレイアウト読み取りを交互に行うことで、強制同期リフローが何度も発生するパフォーマンス低下。
+        prompt_example: "メイソンリーグリッドの配置ループからレイアウトスラッシング（Layout Thrashing）を排除し、すべての `getBoundingClientRect()` 読み取りをまとめてから `style.transform` を一括適用してください。"
+
+  - id: content-visibility
+    term: Content Visibility
+    tags:
+      - frontend
+      - rendering
+      - css
+    related:
+      - virtual-scrolling
+      - cumulative-layout-shift
+    translations:
+      en:
+        name: Content Visibility
+        summary: "A CSS property (`content-visibility: auto`) paired with `contain-intrinsic-size` that lets the browser skip layout and paint work for offscreen sections until they approach the viewport."
+        prompt_example: "Apply `content-visibility: auto` and an estimated `contain-intrinsic-size: 0 420px` to each long-form article card so offscreen sections do not block initial rendering."
+      zh-Hant:
+        name: 內容可見性優化
+        summary: "透過 CSS 的 `content-visibility: auto` 搭配 `contain-intrinsic-size`，讓瀏覽器略過可視區域外區塊的排版與繪製，直到接近視窗時才渲染。"
+        prompt_example: "請為每張長文卡片加上 `content-visibility: auto` 與預估高度 `contain-intrinsic-size: 0 420px`，讓畫面外的區塊不會拖慢初次渲染。"
+      ja:
+        name: Content Visibility
+        summary: "CSSの `content-visibility: auto` と `contain-intrinsic-size` を組み合わせ、画面外セクションのレイアウトとペイント処理をビューポートに近づくまで省略する最適化手法。"
+        prompt_example: "各長文記事カードに `content-visibility: auto` と推定サイズの `contain-intrinsic-size: 0 420px` を設定し、画面外セクションが初期描画をブロックしないようにしてください。"
+
+  - id: speculative-prefetching
+    term: Speculative Prefetching
+    tags:
+      - frontend
+      - network
+      - loading
+    related:
+      - resource-hints
+      - code-splitting
+      - perceived-performance
+      - asset-streaming
+    translations:
+      en:
+        name: Speculative Prefetching
+        summary: Anticipate a user's next navigation—on link hover, focus, or via the Speculation Rules API—and preload its route data or document before the click completes.
+        prompt_example: "Add speculative prefetching to navigation links using a 65ms hover/focus intent threshold and respect `navigator.connection.saveData` so we skip prefetching on constrained networks."
+      zh-Hant:
+        name: 推測性預取
+        summary: 根據游標懸停、鍵盤聚焦或 Speculation Rules API 預測使用者下一步要前往的頁面，在點擊完成前先預先載入路由程式碼與資料。
+        prompt_example: "請為導覽連結加上推測性預取（Speculative Prefetching），設定 65ms 的 hover/focus 意圖延遲，並在 `navigator.connection.saveData` 為 true 時略過預取以節省流量。"
+      ja:
+        name: 投機的プリフェッチ
+        summary: リンクのホバー・フォーカスやSpeculation Rules APIを用いて次の遷移先を予測し、クリック完了前にルートデータやドキュメントを先読みする手法。
+        prompt_example: "ナビゲーションリンクに投機的プリフェッチ（Speculative Prefetching）を導入し、65msのhover/focus閾値を設けるとともに `navigator.connection.saveData` が有効な場合はスキップしてください。"
+
+  - id: tree-shaking
+    term: Tree Shaking
+    tags:
+      - frontend
+      - bundling
+      - optimization
+    related:
+      - code-splitting
+    translations:
+      en:
+        name: Tree Shaking
+        summary: Static dead-code elimination performed by bundlers on ES modules to strip unused exports from production JavaScript bundles.
+        prompt_example: "Refactor the icon barrel file and mark pure utility packages with `\"sideEffects\": false` so our bundler's tree shaking removes unused icons from the production build."
+      zh-Hant:
+        name: 搖樹優化
+        summary: 打包工具透過靜態分析 ES 模組的匯入與匯出，在正式環境建置時自動移除未使用的程式碼以縮減體積。
+        prompt_example: "請重構圖示的 barrel 匯出檔並確認套件標記 `\"sideEffects\": false`，讓打包工具的搖樹優化（Tree Shaking）能在正式建置時剔除未使用的圖示。"
+      ja:
+        name: ツリーシェイキング
+        summary: バンドラーがESモジュールの静的解析によって未使用のエクスポートを検出し、本番用JavaScriptバンドルからデッドコードを除去する最適化手法。
+        prompt_example: "アイコンのバレルファイルを整理し、純粋なユーティリティパッケージに `\"sideEffects\": false` を設定して、ツリーシェイキング（Tree Shaking）で未使用アイコンが本番バンドルから除外されるようにしてください。"
+
+  - id: web-worker-offloading
+    term: Web Worker Offloading
+    tags:
+      - frontend
+      - concurrency
+      - browser-engine
+    related:
+      - interaction-to-next-paint
+      - request-idle-callback
+    translations:
+      en:
+        name: Web Worker Offloading
+        summary: Move CPU-intensive tasks—such as CSV parsing, image compression, or fuzzy search indexing—into a background Web Worker using Transferable Objects to keep the main UI thread responsive.
+        prompt_example: "Offload the 20MB CSV import parser to a dedicated Web Worker and pass the `ArrayBuffer` as a Transferable Object so the upload modal stays responsive while parsing."
+      zh-Hant:
+        name: Web Worker 分流
+        summary: 將耗費 CPU 的運算（如大型 CSV 解析、影像壓縮或全文檢索索引）移至背景 Web Worker 並搭配 Transferable Objects，避免阻塞 UI 主執行緒。
+        prompt_example: "請將 20MB 的 CSV 匯入解析工作移至專屬 Web Worker 分流（Web Worker Offloading），並以 Transferable Object 傳遞 `ArrayBuffer`，確保解析期間上傳視窗不卡頓。"
+      ja:
+        name: Web Workerオフロード
+        summary: 大容量CSV解析・画像圧縮・検索インデックス構築などの重いCPU処理をバックグラウンドのWeb Workerへ移し、Transferable Objectsを活用してメインスレッドの応答性を保つ手法。
+        prompt_example: "20MBのCSVインポート解析処理を専用のWeb Workerへオフロード（Web Worker Offloading）し、`ArrayBuffer` をTransferable Objectとして渡して解析中もUIが固まらないようにしてください。"
+
+  - id: request-animation-frame
+    term: requestAnimationFrame Scheduling
+    tags:
+      - frontend
+      - rendering
+      - animation
+    related:
+      - layout-thrashing
+      - gpu-composited-animations
+      - throttle
+      - fixed-timestep-accumulator
+    translations:
+      en:
+        name: requestAnimationFrame Scheduling
+        summary: Synchronize JavaScript-driven visual mutations with the browser's display refresh cycle (vsync) so frames are neither skipped nor computed redundantly.
+        prompt_example: "Wrap the drag-and-drop position updates in a `requestAnimationFrame` scheduler that coalesces multiple pointermove events per frame and cancels pending frames on pointerup."
+      zh-Hant:
+        name: requestAnimationFrame 排程
+        summary: 將 JavaScript 驅動的視覺更新對齊瀏覽器的螢幕更新週期（vsync），避免同一影格重複計算或掉幀。
+        prompt_example: "請用 `requestAnimationFrame` 排程包覆拖曳位置更新，將同一影格內多次 `pointermove` 事件合併計算，並在 `pointerup` 時取消尚未執行的影格。"
+      ja:
+        name: requestAnimationFrameスケジューリング
+        summary: JavaScriptによる視覚更新をブラウザの画面リフレッシュ周期（vsync）に同期させ、フレーム落ちや同一フレーム内の無駄な再計算を防ぐ手法。
+        prompt_example: "ドラッグ＆ドロップの位置更新を `requestAnimationFrame` スケジューラでラップし、1フレーム内の複数 `pointermove` イベントを集約して `pointerup` 時に未実行フレームをキャンセルしてください。"
+
+  - id: request-idle-callback
+    term: Idle-Time Scheduling
+    tags:
+      - frontend
+      - scheduling
+      - performance
+    related:
+      - interaction-to-next-paint
+      - web-worker-offloading
+    translations:
+      en:
+        name: Idle-Time Scheduling
+        summary: Defer non-critical background work—such as telemetry flushing or warm-up caching—to browser idle periods using `requestIdleCallback` or `scheduler.yield()` so user interactions stay prioritized.
+        prompt_example: "Move analytics batch serialization into an idle-time scheduler using `requestIdleCallback` with a 2000ms timeout fallback so it never competes with page interactions."
+      zh-Hant:
+        name: 閒置時間排程
+        summary: 利用 `requestIdleCallback` 或 `scheduler.yield()` 將非緊急工作（如埋點資料整理或快取預熱）延後至瀏覽器閒置時段執行，確保互動優先。
+        prompt_example: "請將分析事件的批次序列化移至閒置時間排程（Idle-Time Scheduling），使用 `requestIdleCallback` 並設定 2000ms 超時備援，避免與使用者互動搶佔主執行緒。"
+      ja:
+        name: アイドル時間スケジューリング
+        summary: テレメトリ送信準備やキャッシュ事前構築などの非緊急処理を `requestIdleCallback` や `scheduler.yield()` でブラウザのアイドル時間に先送りし、ユーザー操作を最優先する手法。
+        prompt_example: "アナリティクスのバッチシリアライズを `requestIdleCallback`（2000msのタイムアウトフォールバック付き）によるアイドル時間スケジューリングへ移し、ユーザー操作と競合しないようにしてください。"
+
+  - id: resource-hints
+    term: Resource Hints
+    tags:
+      - frontend
+      - network
+      - loading
+    related:
+      - speculative-prefetching
+      - image-decoding-priority
+      - font-display-swap
+      - subresource-integrity
+    translations:
+      en:
+        name: Resource Hints
+        summary: Declarative HTML `<link>` directives (`preconnect`, `dns-prefetch`, `preload`, `prefetch`) and `fetchpriority` attributes that guide the browser's network scheduler for critical assets.
+        prompt_example: "Add `preconnect` for our CDN origin and `preload` with `fetchpriority=\"high\"` for the above-the-fold hero image and primary WOFF2 font to cut LCP latency."
+      zh-Hant:
+        name: 資源提示
+        summary: 透過 HTML `<link>` 指令（`preconnect`、`dns-prefetch`、`preload`、`prefetch`）與 `fetchpriority` 屬性，引導瀏覽器網路排程器優先載入關鍵資源。
+        prompt_example: "請為 CDN 網域加上 `preconnect`，並對首屏主視覺圖與主要 WOFF2 字型加上 `preload` 與 `fetchpriority=\"high\"`，以縮短 LCP 載入時間。"
+      ja:
+        name: リソースヒント
+        summary: HTMLの `<link>` 指令（`preconnect`・`preload`・`prefetch` 等）や `fetchpriority` 属性を使い、重要リソースの取得優先度をブラウザのネットワークスケジューラへ伝える手法。
+        prompt_example: "CDNオリジンに `preconnect` を追加し、ファーストビューのヒーロー画像とメインのWOFF2フォントに `fetchpriority=\"high\"` 付きの `preload` を設定してLCPを短縮してください。"
+
+  - id: cumulative-layout-shift
+    term: Cumulative Layout Shift (CLS) Prevention
+    tags:
+      - frontend
+      - core-web-vitals
+      - layout
+    related:
+      - skeleton-screen
+      - font-display-swap
+      - content-visibility
+      - visual-regression-testing
+    translations:
+      en:
+        name: Cumulative Layout Shift (CLS) Prevention
+        summary: Reserve explicit geometry for async media, embeds, ads, and web fonts so visible content never jumps unexpectedly while the page loads.
+        prompt_example: "Audit the product listing page for CLS: add explicit `width`/`height` or CSS `aspect-ratio` boxes to all images and reserve fixed height for the promo banner slot."
+      zh-Hant:
+        name: 累積版面配置位移（CLS）防護
+        summary: 為非同步載入的圖片、嵌入元件、廣告與網路字型預先保留明確尺寸空間，避免頁面載入過程中畫面突然跳動。
+        prompt_example: "請檢查商品列表頁的 CLS 問題：為所有圖片加上明確的 `width`/`height` 或 CSS `aspect-ratio` 容器，並為促銷橫幅預留固定高度。"
+      ja:
+        name: CLS（累積レイアウトシフト）対策
+        summary: 非同期読み込みされる画像・埋め込み・広告・Webフォントの領域を事前に確保し、読み込み中に表示コンテンツが意図せずガタつく現象を防ぐ手法。
+        prompt_example: "商品一覧ページのCLS対策を行ってください。すべての画像に明示的な `width`/`height` またはCSSの `aspect-ratio` を設定し、プロモーションバナー枠にも固定高さを確保してください。"
+
+  - id: interaction-to-next-paint
+    term: Interaction to Next Paint (INP) Optimization
+    tags:
+      - frontend
+      - core-web-vitals
+      - responsiveness
+    related:
+      - web-worker-offloading
+      - request-idle-callback
+      - memoization
+      - perceived-performance
+      - frame-budget-profiling
+    translations:
+      en:
+        name: Interaction to Next Paint (INP) Optimization
+        summary: Keep the latency from user input (click, tap, keypress) to the next visual frame under 200ms by breaking up long main-thread tasks, yielding before heavy work, and minimizing DOM size.
+        prompt_example: "Optimize INP on the filter sidebar: update the checkbox visual state immediately, yield to the main thread before recalculating the facet counts, and avoid synchronous re-renders of hidden panels."
+      zh-Hant:
+        name: 互動至下次繪製（INP）優化
+        summary: 透過拆分長任務、讓出主執行緒以及縮減 DOM 規模，讓使用者點擊或輸入到下一次畫面更新的延遲維持在 200ms 以內。
+        prompt_example: "請優化篩選側欄的 INP：點擊核取方塊後立即更新勾選狀態並讓出主執行緒，再非同步重算篩選計數，並避免同步重繪隱藏中的面板。"
+      ja:
+        name: INP（Interaction to Next Paint）最適化
+        summary: 長時間タスクの分割・メインスレッドへの制御返却・DOM規模の削減により、クリックやキー入力から次の描画フレームまでの遅延を200ms未満に抑える手法。
+        prompt_example: "フィルターサイドバーのINPを最適化してください。チェックボックスの視覚状態を即時更新したあとメインスレッドに制御を譲ってから件数を再計算し、非表示パネルの同期再描画を避けてください。"
+
+  - id: image-decoding-priority
+    term: Responsive & Priority Image Loading
+    tags:
+      - frontend
+      - media
+      - loading
+    related:
+      - resource-hints
+      - cumulative-layout-shift
+    translations:
+      en:
+        name: Responsive & Priority Image Loading
+        summary: Combine `srcset`/`sizes`, modern formats (AVIF/WebP), `fetchpriority="high"` for LCP hero images, and `loading="lazy"` + `decoding="async"` for below-the-fold images.
+        prompt_example: "Update the `<HeroImage>` and `<CardThumbnail>` components: set `fetchpriority=\"high\"` and eager loading on the hero with responsive `srcset`/`sizes`, and `loading=\"lazy\" decoding=\"async\"` on below-the-fold thumbnails."
+      zh-Hant:
+        name: 響應式與優先級圖片載入
+        summary: 結合 `srcset`/`sizes`、現代格式（AVIF/WebP），為首屏 LCP 主圖設定 `fetchpriority="high"`，並為折疊線以下圖片加上 `loading="lazy"` 與 `decoding="async"`。
+        prompt_example: "請更新 `<HeroImage>` 與 `<CardThumbnail>` 元件：首屏主圖使用響應式 `srcset`/`sizes` 搭配 `fetchpriority=\"high\"` 與立即載入，其餘縮圖則加上 `loading=\"lazy\" decoding=\"async\"`。"
+      ja:
+        name: レスポンシブ＆優先度付き画像読み込み
+        summary: "`srcset`/`sizes` やAVIF/WebPを活用し、LCP対象のヒーロー画像には `fetchpriority=\"high\"`、画面外の画像には `loading=\"lazy\"` と `decoding=\"async\"` を使い分ける手法。"
+        prompt_example: "`<HeroImage>` にはレスポンシブな `srcset`/`sizes` と `fetchpriority=\"high\"`（即時読み込み）を設定し、画面外の `<CardThumbnail>` には `loading=\"lazy\" decoding=\"async\"` を設定してください。"
+
+  - id: font-display-swap
+    term: Font Loading Strategy
+    tags:
+      - frontend
+      - typography
+      - core-web-vitals
+    related:
+      - cumulative-layout-shift
+      - resource-hints
+    translations:
+      en:
+        name: Font Loading Strategy
+        summary: "Prevent invisible text (FOIT) and minimize font-swap layout shifts using `font-display: swap` or `optional`, unicode-range subsetting, and metric-matched fallback fonts (`size-adjust`, `ascent-override`)."
+        prompt_example: "Configure `@font-face` with `font-display: swap`, Latin/CJK unicode-range subsetting, and a metric-adjusted system fallback using `size-adjust` so web font swaps cause zero layout shift."
+      zh-Hant:
+        name: 字型載入策略
+        summary: "透過 `font-display: swap` 或 `optional`、字元子集化（unicode-range）與度量對齊的備援字型（`size-adjust`、`ascent-override`），避免文字隱形（FOIT）並降低字型切換時的版面位移。"
+        prompt_example: "請為 `@font-face` 設定 `font-display: swap` 與語系子集化，並以 `size-adjust` 校正系統備援字型的寬高比例，確保網路字型載入切換時不造成版面跳動。"
+      ja:
+        name: フォント読み込み戦略
+        summary: "`font-display: swap`/`optional`、unicode-rangeサブセット化、および `size-adjust` 等によるフォールバックフォントのメトリクス調整で、テキスト非表示（FOIT）とレイアウトシフトを防ぐ手法。"
+        prompt_example: "`@font-face` に `font-display: swap` とunicode-rangeサブセット化を設定し、`size-adjust` で調整したシステムフォールバックフォントを定義してフォント切替時のCLSをゼロにしてください。"
+
+  - id: gpu-composited-animations
+    term: GPU-Composited Animations
+    tags:
+      - frontend
+      - animation
+      - rendering
+    related:
+      - layout-thrashing
+      - request-animation-frame
+      - micro-interaction
+      - motion-choreography
+      - frame-budget-profiling
+    translations:
+      en:
+        name: GPU-Composited Animations
+        summary: Animate only compositor-friendly properties (`transform`, `opacity`, `clip-path`) instead of layout-triggering properties (`top`, `left`, `width`, `height`), and apply `will-change` sparingly.
+        prompt_example: "Refactor the slide-over drawer animation from animating `right` and `width` to GPU-composited `transform: translate3d()` and `opacity`, removing permanent `will-change` declarations."
+      zh-Hant:
+        name: GPU 合成層動畫
+        summary: 只對瀏覽器合成器友善的屬性（`transform`、`opacity`、`clip-path`）製作動畫，避免觸發重排的 `top`/`left`/`width`/`height`，並謹慎使用 `will-change`。
+        prompt_example: "請將側滑抽屜動畫從修改 `right` 與 `width` 重構為 GPU 合成層動畫（`transform: translate3d()` 與 `opacity`），並移除常駐的 `will-change` 宣告。"
+      ja:
+        name: GPUコンポジットアニメーション
+        summary: レイアウト再計算を伴う `top`/`width` 等ではなく、`transform` や `opacity` などコンポジタのみで処理できるプロパティをアニメーションさせ、`will-change` の濫用を避ける手法。
+        prompt_example: "スライドドロワーのアニメーションを `right`/`width` の変更からGPUコンポジットな `transform: translate3d()` と `opacity` へ書き換え、常時付与されている `will-change` を削除してください。"
+
+  - id: memory-leak-cleanup
+    term: Subscription & Listener Cleanup
+    tags:
+      - frontend
+      - memory
+      - lifecycle
+    related:
+      - debounce
+      - memory-leak-test
+      - object-pooling
+    translations:
+      en:
+        name: Subscription & Listener Cleanup
+        summary: Explicitly tear down event listeners, timers, observers, and external subscriptions on component unmount—using `AbortController` signals or cleanup hooks—to prevent detached DOM trees and memory leaks in SPAs.
+        prompt_example: "Pass a shared `AbortController.signal` to all `window` and `document` event listeners inside the chart hook and call `controller.abort()` in the cleanup effect to guarantee zero memory leaks."
+      zh-Hant:
+        name: 訂閱與監聽器清理
+        summary: 在元件卸載時明確移除事件監聽器、計時器、Observer 與外部訂閱（可搭配 `AbortController` signal），防止單頁應用程式產生殘留 DOM 樹與記憶體洩漏。
+        prompt_example: "請為圖表 Hook 中所有 `window` 與 `document` 事件監聽器傳入共用的 `AbortController.signal`，並在清理函式中呼叫 `controller.abort()` 以杜絕記憶體洩漏。"
+      ja:
+        name: リスナー・購読のクリーンアップ
+        summary: コンポーネントのアンマウント時にイベントリスナー・タイマー・Observer・外部購読を `AbortController` 等で確実に解放し、SPAでのデタッチドDOMやメモリリークを防ぐ手法。
+        prompt_example: "チャート用Hook内のすべての `window`/`document` イベントリスナーに共通の `AbortController.signal` を渡し、クリーンアップ処理で `controller.abort()` を呼んでメモリリークを防いでください。"

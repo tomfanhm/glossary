@@ -1,0 +1,341 @@
+---
+title: "UX Psychology & Cognitive Laws"
+domain: ui-ux
+topic: ux-psychology
+lang: en
+tags:
+  - ui-ux
+  - ux-psychology
+---
+
+[← Back to Glossary Index](../README.md) · **English** | [繁體中文](../../zh-Hant/ui-ux/ux-psychology.md) | [日本語](../../ja/ui-ux/ux-psychology.md)
+
+# UX Psychology & Cognitive Laws
+
+> **UI / UX** — Evidence-based cognitive psychology principles and UX laws that help AI agents design lower-friction flows, clearer choices, and higher-trust experiences.
+
+## Terms on This Page
+
+- [Hick's Law](#hicks-law)
+- [Fitts's Law](#fittss-law)
+- [Cognitive Load](#cognitive-load)
+- [Chunking](#chunking)
+- [Recognition Over Recall](#recognition-over-recall)
+- [Doherty Threshold](#doherty-threshold)
+- [Jakob's Law](#jakobs-law)
+- [Law of Proximity](#law-of-proximity)
+- [Law of Common Region](#law-of-common-region)
+- [Von Restorff Effect](#von-restorff-effect)
+- [Peak-End Rule](#peak-end-rule)
+- [Zeigarnik Effect](#zeigarnik-effect)
+- [Tesler's Law](#teslers-law)
+- [Poka-Yoke (Error Prevention)](#poka-yoke-error-prevention)
+- [Mental Model Alignment](#mental-model-alignment)
+- [Perceived Performance](#perceived-performance)
+- [Banner Blindness](#banner-blindness)
+- [Choice Overload](#choice-overload)
+- [Aesthetic-Usability Effect](#aesthetic-usability-effect)
+
+---
+
+## Hick's Law
+
+The time it takes a user to make a decision increases logarithmically with the number and complexity of choices; simplify menus, onboarding steps, and action groups to speed up decisions.
+
+**Prompt Example:**
+
+```text
+Apply Hick's Law to the top navigation bar: consolidate the 11 top-level links into 5 clear categories and surface only the 1 primary CTA button in the header.
+```
+
+**Tags:** `ux-psychology` `decision-making` `navigation`
+
+**Related Terms:** [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Choice Overload](./ux-psychology.md#choice-overload) · [Cognitive Load](./ux-psychology.md#cognitive-load)
+
+---
+
+## Fitts's Law
+
+The time to acquire a target depends on its distance and size; make frequent primary controls generously sized and close to the user's cursor or thumb, while placing destructive actions farther away.
+
+**Prompt Example:**
+
+```text
+Apply Fitts's Law to the modal footer and mobile toolbar: expand the primary 'Save Changes' button hit target, keep it anchored in easy reach, and separate the 'Delete' button to the opposite edge.
+```
+
+**Tags:** `ux-psychology` `ergonomics` `interaction`
+
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation)
+
+---
+
+## Cognitive Load
+
+The total working-memory effort required to understand and operate an interface; eliminate extraneous visual noise, jargon, and unnecessary steps so users spend mental energy on their goal, not the UI.
+
+**Prompt Example:**
+
+```text
+Reduce cognitive load on the checkout screen: remove promotional sidebars, group shipping and billing into clear sections, and replace internal error codes with plain-English instructions.
+```
+
+**Tags:** `ux-psychology` `usability` `clarity`
+
+**Related Terms:** [Hick's Law](./ux-psychology.md#hicks-law) · [Chunking](./ux-psychology.md#chunking) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Chunking
+
+Breaking dense data, long forms, or raw strings (such as card numbers, phone numbers, or multi-section settings) into scannable groups of 3–5 related items so working memory parses them effortlessly.
+
+**Prompt Example:**
+
+```text
+Apply chunking to the 18-field onboarding questionnaire by splitting it into 3 focused steps of 4–6 related fields each, and format credit card and phone inputs into spaced digit groups as the user types.
+```
+
+**Tags:** `ux-psychology` `information-architecture` `forms`
+
+**Related Terms:** [Cognitive Load](./ux-psychology.md#cognitive-load) · [Law of Proximity](./ux-psychology.md#law-of-proximity) · [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy)
+
+---
+
+## Recognition Over Recall
+
+Surface available options, recent searches, visual previews, and inline hints directly in the UI rather than forcing users to remember exact commands, IDs, or values from earlier screens.
+
+**Prompt Example:**
+
+```text
+Design the filter bar around recognition over recall: show recent queries, clickable field/operator suggestions, and human-readable teammate names with avatars instead of requiring raw syntax or user IDs.
+```
+
+**Tags:** `ux-psychology` `usability` `search`
+
+**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Cognitive Load](./ux-psychology.md#cognitive-load)
+
+---
+
+## Doherty Threshold
+
+Productivity and user flow soar when the system responds with visible feedback within ~400ms; when real work takes longer, provide immediate optimistic feedback, skeletons, or progress indicators.
+
+**Prompt Example:**
+
+```text
+Keep interactions inside the Doherty Threshold (<400ms): show an immediate pressed state and skeleton transition when switching dashboard tabs, and display a determinate progress bar for exports exceeding 1 second.
+```
+
+**Tags:** `ux-psychology` `perceived-performance` `feedback`
+
+**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](./ux-psychology.md#perceived-performance)
+
+---
+
+## Jakob's Law
+
+Users spend most of their time on other products and expect yours to follow familiar conventions; innovate on core value, not by reinventing standard navigation, search, or checkout patterns.
+
+**Prompt Example:**
+
+```text
+Follow Jakob's Law for the e-commerce header: keep the logo linked to home on the top-left, search bar centered, and account plus cart badge on the top-right instead of hiding them in a novel radial menu.
+```
+
+**Tags:** `ux-psychology` `mental-models` `navigation`
+
+**Related Terms:** [Mental Model Alignment](./ux-psychology.md#mental-model-alignment) · [Affordance](./interaction-patterns.md#affordance)
+
+---
+
+## Law of Proximity
+
+Elements placed closer to one another are perceived as belonging to the same group; use tighter inner spacing (e.g., label-to-input 6px) and wider outer spacing (e.g., field-to-field 20px) to clarify relationships without borders.
+
+**Prompt Example:**
+
+```text
+Fix the form spacing using the Law of Proximity: tighten each label to 6px above its input and increase the gap between separate fields to 20px so every label unmistakably belongs to its own control.
+```
+
+**Tags:** `ux-psychology` `gestalt` `spacing`
+
+**Related Terms:** [Negative Space](./visual-hierarchy-and-layout.md#negative-space) · [Law of Common Region](./ux-psychology.md#law-of-common-region) · [Chunking](./ux-psychology.md#chunking)
+
+---
+
+## Law of Common Region
+
+Elements sharing a clearly defined boundary—such as a card, tinted surface, or subtle container—are immediately perceived as a unified functional group even when multiple data types sit inside.
+
+**Prompt Example:**
+
+```text
+Use the Law of Common Region to group the billing address, payment method, and invoice email inside one subtle tinted panel so users understand all three affect the same subscription.
+```
+
+**Tags:** `ux-psychology` `gestalt` `layout`
+
+**Related Terms:** [Law of Proximity](./ux-psychology.md#law-of-proximity) · [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Bento Grid](./visual-hierarchy-and-layout.md#bento-grid)
+
+---
+
+## Von Restorff Effect
+
+Among multiple similar items, the one that differs visually is most likely to be noticed and remembered; use it sparingly to highlight a recommended tier or primary action without over-decorating peers.
+
+**Prompt Example:**
+
+```text
+Apply the Von Restorff Effect to the 3-tier pricing table: keep Starter and Enterprise visually neutral, and elevate only the 'Pro' plan with an accent border, subtle elevation, and a 'Most Popular' badge.
+```
+
+**Tags:** `ux-psychology` `visual-design` `conversion`
+
+**Related Terms:** [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [Choice Overload](./ux-psychology.md#choice-overload) · [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy)
+
+---
+
+## Peak-End Rule
+
+People judge an entire experience largely by its most intense moment (peak) and how it concludes (end); polish completion states, success confirmations, and error recoveries so the final impression inspires confidence.
+
+**Prompt Example:**
+
+```text
+Design the order completion screen around the Peak-End Rule: show a crisp confirmation animation, a clear summary with expected delivery date, an instant receipt download, and a helpful next-step card.
+```
+
+**Tags:** `ux-psychology` `emotional-design` `onboarding`
+
+**Related Terms:** [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Actionable Error State](./interaction-patterns.md#actionable-error-state)
+
+---
+
+## Zeigarnik Effect
+
+People remember and feel motivated to finish incomplete tasks better than completed ones; use visible step progress bars and profile-completion checklists to gently encourage users to finish setup flows.
+
+**Prompt Example:**
+
+```text
+Leverage the Zeigarnik Effect in workspace onboarding: display a persistent '3 of 5 setup steps complete (60%)' progress bar with checkmarks for finished items and direct deep-links for the remaining two.
+```
+
+**Tags:** `ux-psychology` `onboarding` `motivation`
+
+**Related Terms:** [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding) · [Chunking](./ux-psychology.md#chunking)
+
+---
+
+## Tesler's Law
+
+Every application contains an irreducible amount of complexity that cannot be removed, only shifted; absorb that complexity into smart system automation rather than forcing users to manage it manually.
+
+**Prompt Example:**
+
+```text
+Apply Tesler's Law to the CSV importer: instead of making users hand-map every column and date format, auto-detect delimiters, infer column mappings with confidence badges, and only ask the user to confirm ambiguous fields.
+```
+
+**Tags:** `ux-psychology` `complexity` `system-design`
+
+**Related Terms:** [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Cognitive Load](./ux-psychology.md#cognitive-load)
+
+---
+
+## Poka-Yoke (Error Prevention)
+
+Designing proactive constraints—such as disabling past return dates, enforcing input masks, or greying out invalid combinations—so user errors are prevented before they can even happen.
+
+**Prompt Example:**
+
+```text
+Apply Poka-Yoke error prevention to the hotel date-range picker: disable dates before today, automatically prevent selecting a checkout date earlier than check-in, and clamp guest counts to room capacity.
+```
+
+**Tags:** `ux-psychology` `safety` `forms`
+
+**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Smart Defaults](./interaction-patterns.md#smart-defaults)
+
+---
+
+## Mental Model Alignment
+
+Structuring navigation, labels, and workflows around how users naturally think about their work rather than mirroring internal database tables, microservices, or org charts.
+
+**Prompt Example:**
+
+```text
+Audit the sidebar navigation for mental model alignment: rename internal backend terms like 'Ledger Entities' and 'Webhook Sinks' to user-facing concepts like 'Invoices' and 'Integrations' grouped by daily workflow.
+```
+
+**Tags:** `ux-psychology` `information-architecture` `terminology`
+
+**Related Terms:** [Jakob's Law](./ux-psychology.md#jakobs-law) · [Recognition Over Recall](./ux-psychology.md#recognition-over-recall)
+
+---
+
+## Perceived Performance
+
+How fast an interface feels to the human brain regardless of raw server latency—improved through instant visual feedback, layout-matching skeletons, progressive content reveal, and clear progress milestones.
+
+**Prompt Example:**
+
+```text
+Improve perceived performance on the AI report generator: render the report header immediately, stream section outlines as they arrive, and replace the generic spinner with step-by-step status labels ('Gathering data' -> 'Drafting insights').
+```
+
+**Tags:** `ux-psychology` `loading` `feedback`
+
+**Related Terms:** [Doherty Threshold](./ux-psychology.md#doherty-threshold) · [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Speculative Prefetching](../frontend/performance.md#speculative-prefetching) · [Streaming SSR](../frontend/rendering-and-architecture.md#streaming-ssr)
+
+---
+
+## Banner Blindness
+
+Users subconsciously ignore page elements that visually resemble advertisements or generic top-of-page promotional strips; place critical system alerts inline near the affected action with sober, functional styling.
+
+**Prompt Example:**
+
+```text
+Avoid banner blindness for the expiring API token warning: instead of a colorful full-width promotional strip at the top of the page, place a concise inline callout directly beside the token table with a 'Rotate Token' action.
+```
+
+**Tags:** `ux-psychology` `visual-design` `alerts`
+
+**Related Terms:** [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [Actionable Error State](./interaction-patterns.md#actionable-error-state)
+
+---
+
+## Choice Overload
+
+Presenting too many indistinguishable options triggers analysis paralysis and drop-off; cap visible tiers or templates, highlight a clear recommended choice, and move niche alternatives behind a secondary toggle.
+
+**Prompt Example:**
+
+```text
+Eliminate choice overload in the template gallery: show 6 curated starter templates grouped by goal with a 'Recommended for SaaS' tag, and tuck the remaining 40 community templates behind a searchable 'Browse All' view.
+```
+
+**Tags:** `ux-psychology` `decision-making` `conversion`
+
+**Related Terms:** [Hick's Law](./ux-psychology.md#hicks-law) · [Von Restorff Effect](./ux-psychology.md#von-restorff-effect) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Aesthetic-Usability Effect
+
+Users perceive visually polished, cohesive interfaces as more trustworthy and easier to use—and tolerate minor friction better—though visual craft must reinforce, never mask, solid underlying usability.
+
+**Prompt Example:**
+
+```text
+Apply the Aesthetic-Usability Effect to the developer onboarding dashboard by unifying icon stroke weights, refining surface borders and spacing rhythm, and polishing hover/focus transitions without sacrificing scan speed.
+```
+
+**Tags:** `ux-psychology` `visual-design` `trust`
+
+**Related Terms:** [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy) · [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Negative Space](./visual-hierarchy-and-layout.md#negative-space)

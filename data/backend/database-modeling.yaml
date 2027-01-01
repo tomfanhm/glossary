@@ -1,0 +1,443 @@
+domain: backend
+topic: database-modeling
+title:
+  en: Database Modeling & Transactions
+  zh-Hant: 資料庫建模與交易控制
+  ja: データベースモデリングとトランザクション
+description:
+  en: High-leverage relational and hybrid data modeling, indexing, concurrency control, and zero-downtime migration patterns for production backends.
+  zh-Hant: 適用於正式環境後端的高槓桿關聯式與混合式資料建模、索引設計、交易併發控制與零停機遷移模式。
+  ja: 本番バックエンド向けの高度なデータモデリング、インデックス設計、トランザクション同時実行制御、無停止マイグレーションのパターン。
+terms:
+  - id: composite-index
+    term: Composite Index (Leftmost Prefix)
+    tags:
+      - backend
+      - database
+      - indexing
+      - performance
+    related:
+      - covering-index
+      - partial-index
+      - cursor-pagination
+      - row-level-security
+      - blind-indexing
+      - metadata-filtering
+    translations:
+      en:
+        name: Composite Index (Leftmost Prefix)
+        summary: A multi-column B-tree index whose column order determines which queries can use it efficiently—place equality predicates first, then sort/range columns according to the leftmost prefix rule.
+        prompt_example: "Add a composite index on `orders(tenant_id, status, created_at DESC)` following the equality-then-range leftmost prefix rule so our dashboard filter and cursor pagination avoid filesorts."
+      zh-Hant:
+        name: 複合索引（最左前綴原則）
+        summary: 由多個欄位組成的 B-tree 索引，欄位順序決定查詢能否命中索引；遵循最左前綴原則，應將等值條件欄位放前面、範圍或排序欄位放後面。
+        prompt_example: "請遵循最左前綴原則（先等值條件、後範圍與排序）在 `orders(tenant_id, status, created_at DESC)` 建立複合索引（Composite Index），讓儀表板篩選與游標分頁避免額外排序。"
+      ja:
+        name: 複合インデックス（左端一致の原則）
+        summary: 複数カラムで構成されるB-treeインデックス。左端一致の原則に従い、等価条件カラムを先頭、範囲・ソート条件カラムを後方に配置することで効率的な探索が可能になる。
+        prompt_example: "左端一致の原則（等価条件を先、範囲・ソート条件を後）に従い、`orders(tenant_id, status, created_at DESC)` に複合インデックスを追加し、ダッシュボード絞り込みとカーソルページネーションのソートコストを排除してください。"
+
+  - id: covering-index
+    term: Covering Index (Index-Only Scan)
+    tags:
+      - backend
+      - database
+      - indexing
+      - performance
+    related:
+      - composite-index
+      - partial-index
+      - sparse-fieldsets
+    translations:
+      en:
+        name: Covering Index (Index-Only Scan)
+        summary: An index that includes all columns referenced by a query (often via `INCLUDE`) so the database satisfies the query directly from index pages without fetching heap table rows.
+        prompt_example: "Create a covering index `CREATE INDEX idx_invoices_lookup ON invoices (account_id, issued_at DESC) INCLUDE (total_cents, status)` and verify via `EXPLAIN ANALYZE` that it triggers an Index Only Scan."
+      zh-Hant:
+        name: 覆蓋索引（僅掃描索引）
+        summary: 將查詢所需的所有欄位都包含在索引中（常搭配 `INCLUDE` 子句），讓資料庫直接從索引頁回傳結果而無需回表讀取資料列。
+        prompt_example: "請建立覆蓋索引（Covering Index）`CREATE INDEX idx_invoices_lookup ON invoices (account_id, issued_at DESC) INCLUDE (total_cents, status)`，並用 `EXPLAIN ANALYZE` 確認觸發 Index Only Scan。"
+      ja:
+        name: カバリングインデックス（Index-Only Scan）
+        summary: クエリが参照する全カラムをインデックス（`INCLUDE` 句など）に含め、テーブル本体（ヒープ）へのアクセスなしにインデックスだけで結果を返す高速化手法。
+        prompt_example: "`CREATE INDEX idx_invoices_lookup ON invoices (account_id, issued_at DESC) INCLUDE (total_cents, status)` のカバリングインデックスを作成し、`EXPLAIN ANALYZE` でIndex Only Scanになることを確認してください。"
+
+  - id: partial-index
+    term: Partial Index
+    tags:
+      - backend
+      - database
+      - indexing
+      - performance
+    related:
+      - composite-index
+      - covering-index
+      - soft-delete
+      - metadata-filtering
+    translations:
+      en:
+        name: Partial Index
+        summary: A filtered index built only over rows matching a `WHERE` predicate (such as active or unprocessed records), dramatically shrinking index size and write overhead.
+        prompt_example: "Add a partial unique index `CREATE UNIQUE INDEX uniq_active_user_email ON users (email) WHERE deleted_at IS NULL` so soft-deleted users do not block re-registration while keeping the index compact."
+      zh-Hant:
+        name: 部分索引
+        summary: 僅針對符合特定 `WHERE` 條件的資料列（例如未刪除或待處理的紀錄）建立索引，可大幅縮減索引體積並降低寫入維護成本。
+        prompt_example: "請建立部分唯一索引（Partial Index）`CREATE UNIQUE INDEX uniq_active_user_email ON users (email) WHERE deleted_at IS NULL`，讓軟刪除帳號不影響重新註冊並維持索引精簡。"
+      ja:
+        name: 部分インデックス（Partial Index）
+        summary: "`WHERE` 条件を満たす行（アクティブ行や未処理行など）だけを対象に構築するインデックス。サイズと更新負荷を大幅に削減し、条件付きユニーク制約にも活用できる。"
+        prompt_example: "部分ユニークインデックス `CREATE UNIQUE INDEX uniq_active_user_email ON users (email) WHERE deleted_at IS NULL` を追加し、論理削除済みユーザーが再登録を阻害しないようにしてください。"
+
+  - id: n-plus-one-query
+    term: N+1 Query Problem
+    tags:
+      - backend
+      - database
+      - orm
+      - performance
+    related:
+      - dataloader-batching
+      - composite-index
+      - covering-index
+    translations:
+      en:
+        name: N+1 Query Problem
+        summary: A performance anti-pattern where fetching N parent records triggers N additional per-row queries for related child records instead of a single JOIN or batched `WHERE id IN (...)` query.
+        prompt_example: "Audit `getOrderSummaries()` for N+1 queries and refactor the ORM calls to eager-load `lineItems` and `customer` in at most 2 batched SQL queries, adding a query-count assertion in the integration test."
+      zh-Hant:
+        name: N+1 查詢問題
+        summary: 先查出 N 筆主資料後，在迴圈中對每筆資料再各發一次關聯子查詢的效能反模式；應改用單次 JOIN 或批次 `WHERE id IN (...)` 預載。
+        prompt_example: "請檢查 `getOrderSummaries()` 是否存在 N+1 查詢問題，改以預先載入（Eager Loading）在最多 2 次批次 SQL 內載入 `lineItems` 與 `customer`，並在整合測試加入查詢次數斷言。"
+      ja:
+        name: N+1クエリ問題
+        summary: 親レコードをN件取得した後、関連する子レコードをループ内で1件ずつN回クエリしてしまう性能アンチパターン。JOINや一括 `IN` 取得で解消する。
+        prompt_example: "`getOrderSummaries()` のN+1クエリ問題を解消し、`lineItems` と `customer` を最大2回のバッチSQLでEager Loadするようリファクタリングし、統合テストにクエリ回数アサーションを追加してください。"
+
+  - id: optimistic-locking
+    term: Optimistic Locking
+    tags:
+      - backend
+      - database
+      - concurrency
+    related:
+      - pessimistic-locking
+      - etag-conditional-requests
+      - transaction-isolation-levels
+      - optimistic-ui
+      - deterministic-concurrency-testing
+    translations:
+      en:
+        name: Optimistic Locking
+        summary: Concurrency control without holding database locks during reads by checking a `version` column in the `UPDATE ... WHERE id = $1 AND version = $2` clause and retrying or rejecting on zero affected rows.
+        prompt_example: "Add an integer `version` column to `inventory_items` and implement optimistic locking on stock updates using `WHERE id = $1 AND version = $2`, returning HTTP 409 Conflict if 0 rows are updated."
+      zh-Hant:
+        name: 樂觀鎖
+        summary: 讀取時不鎖定資料列，而是在寫入時透過版本號條件 `UPDATE ... WHERE id = $1 AND version = $2` 檢查是否遭他人修改，若影響列數為 0 則重試或回報衝突。
+        prompt_example: "請在 `inventory_items` 新增整數 `version` 欄位並實作樂觀鎖（Optimistic Locking）：更新庫存時加上 `WHERE id = $1 AND version = $2` 並遞增版本，若更新列數為 0 則回傳 HTTP 409 Conflict。"
+      ja:
+        name: 楽観的ロック
+        summary: 読み取り時にロックを保持せず、更新時に `UPDATE ... WHERE id = $1 AND version = $2` のようにバージョン列を照合し、更新件数0件なら競合としてリトライまたは拒否する排他制御。
+        prompt_example: "`inventory_items` に `version` カラムを追加し、`WHERE id = $1 AND version = $2` でバージョンをインクリメントする楽観的ロックを実装してください。更新行数が0件ならHTTP 409 Conflictを返してください。"
+
+  - id: pessimistic-locking
+    term: Pessimistic Locking (FOR UPDATE / SKIP LOCKED)
+    tags:
+      - backend
+      - database
+      - concurrency
+    related:
+      - optimistic-locking
+      - transaction-isolation-levels
+      - double-entry-ledger
+    translations:
+      en:
+        name: Pessimistic Locking (FOR UPDATE / SKIP LOCKED)
+        summary: Acquire exclusive row locks at read time via `SELECT ... FOR UPDATE` to serialize conflicting writes, or use `FOR UPDATE SKIP LOCKED` to let concurrent workers claim non-overlapping queue rows safely.
+        prompt_example: "Implement the job-claimer query using `SELECT id, payload FROM jobs WHERE status = 'pending' ORDER BY run_at LIMIT 10 FOR UPDATE SKIP LOCKED` inside a transaction so parallel workers never claim the same job."
+      zh-Hant:
+        name: 悲觀鎖（FOR UPDATE / SKIP LOCKED）
+        summary: 讀取時即透過 `SELECT ... FOR UPDATE` 取得列級獨佔鎖來序列化衝突寫入，或搭配 `SKIP LOCKED` 讓多個併發工作者安全領取互不重疊的待處理列。
+        prompt_example: "請在交易內使用 `SELECT id, payload FROM jobs WHERE status = 'pending' ORDER BY run_at LIMIT 10 FOR UPDATE SKIP LOCKED` 實作任務領取查詢，確保多個併發 worker 不會重複領取同一筆任務。"
+      ja:
+        name: 悲観的ロック（FOR UPDATE / SKIP LOCKED）
+        summary: 読み取り時に `SELECT ... FOR UPDATE` で排他行ロックを取得して競合更新を直列化する制御。`SKIP LOCKED` を併用すれば複数ワーカーが重複なくジョブ行を安全に取得できる。
+        prompt_example: "トランザクション内で `SELECT id, payload FROM jobs WHERE status = 'pending' ORDER BY run_at LIMIT 10 FOR UPDATE SKIP LOCKED` を使い、並列ワーカーが同じジョブを重複取得しないようにしてください。"
+
+  - id: transaction-isolation-levels
+    term: Transaction Isolation Levels
+    tags:
+      - backend
+      - database
+      - transactions
+      - concurrency
+    related:
+      - optimistic-locking
+      - pessimistic-locking
+      - double-entry-ledger
+      - transactional-test-rollback
+    translations:
+      en:
+        name: Transaction Isolation Levels
+        summary: Configure SQL isolation guarantees (`READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`) to prevent anomalies like non-repeatable reads or write skew, paired with retry loops for serialization failures (`SQLSTATE 40001`).
+        prompt_example: "Run the seat-reservation transaction at `SERIALIZABLE` isolation to prevent double-booking write skew, and wrap execution in a bounded retry helper that retries specifically on Postgres `SQLSTATE 40001`."
+      zh-Hant:
+        name: 交易隔離層級
+        summary: 依業務一致性需求選擇 SQL 隔離層級（`READ COMMITTED`、`REPEATABLE READ`、`SERIALIZABLE`）以防止不可重複讀或寫入偏斜，並針對序列化失敗（`SQLSTATE 40001`）實作重試迴圈。
+        prompt_example: "請將座位預訂交易設為 `SERIALIZABLE` 隔離層級以防止超賣寫入偏斜（Write Skew），並加上有上限的重試包裝器專門處理 Postgres 的 `SQLSTATE 40001` 序列化錯誤。"
+      ja:
+        name: トランザクション分離レベル
+        summary: "`READ COMMITTED`・`REPEATABLE READ`・`SERIALIZABLE` を適切に選択してライトスキューなどの不整合を防ぎ、直列化失敗（`SQLSTATE 40001`）時のリトライループと組み合わせて運用する設計。"
+        prompt_example: "座席予約トランザクションを `SERIALIZABLE` 分離レベルで実行してライトスキューによる二重予約を防ぎ、PostgreSQLの `SQLSTATE 40001` 発生時のみ有限回リトライするヘルパーでラップしてください。"
+
+  - id: expand-contract-migration
+    term: Expand-and-Contract Migration
+    tags:
+      - backend
+      - database
+      - migrations
+      - reliability
+    related:
+      - api-deprecation-sunset
+      - atomic-upsert
+      - zero-downtime-deployment
+      - rolling-update
+      - blue-green-deployment
+      - ephemeral-testcontainers
+    translations:
+      en:
+        name: Expand-and-Contract Migration
+        summary: A zero-downtime schema migration strategy that splits breaking changes into safe phases—add the new column/table, dual-write and backfill, switch reads, then drop the legacy column in a later deploy.
+        prompt_example: "Plan an expand-and-contract migration to split `users.full_name` into `first_name` and `last_name` with zero downtime: write Phase 1 additive DDL, dual-write application code, batched backfill script, and Phase 2 cleanup DDL."
+      zh-Hant:
+        name: 擴展與收縮遷移
+        summary: 零停機資料庫結構變更策略：將破壞性修改拆成安全階段——先新增欄位並雙寫回填、再切換讀取來源，最後於後續部署移除舊欄位，確保滾動部署期間新舊版本相容。
+        prompt_example: "請設計零停機的擴展與收縮遷移（Expand-and-Contract）將 `users.full_name` 拆為 `first_name` 與 `last_name`：產出第一階段新增欄位 DDL、雙寫程式邏輯、分批回填腳本，以及第二階段清理 DDL。"
+      ja:
+        name: 拡張・縮小マイグレーション（Expand-and-Contract）
+        summary: 破壊的なスキーマ変更を「新列追加→二重書き込みとバックフィル→読み取り切替→旧列削除」の段階に分け、ローリングデプロイ中も新旧アプリが共存できる無停止マイグレーション手法。
+        prompt_example: "`users.full_name` を `first_name` と `last_name` に無停止で分割するため、拡張・縮小マイグレーション（Expand-and-Contract）で第1段階の追加DDL、二重書き込み実装、バッチバックフィル、第2段階の削除DDLを作成してください。"
+
+  - id: soft-delete
+    term: Soft Delete
+    tags:
+      - backend
+      - database
+      - modeling
+    related:
+      - partial-index
+      - audit-log-table
+    translations:
+      en:
+        name: Soft Delete
+        summary: Mark records as deleted with a nullable `deleted_at` timestamp instead of physically removing rows, preserving referential integrity and recovery while requiring partial unique indexes and default query filters.
+        prompt_example: "Add soft delete to `projects` using a `deleted_at TIMESTAMPTZ` column, convert unique constraints to partial indexes (`WHERE deleted_at IS NULL`), and enforce default active-row scoping in the repository layer."
+      zh-Hant:
+        name: 軟刪除
+        summary: 以可空值的 `deleted_at` 時間戳記標記資料已刪除而非實體移除，保留關聯完整性與復原能力，但須搭配部分唯一索引與預設查詢過濾條件。
+        prompt_example: "請為 `projects` 資料表實作軟刪除（Soft Delete）：新增 `deleted_at TIMESTAMPTZ`、將唯一約束改為 `WHERE deleted_at IS NULL` 的部分索引，並在 Repository 層預設過濾已刪除資料。"
+      ja:
+        name: 論理削除（ソフトデリート）
+        summary: 物理削除の代わりに `deleted_at` タイムスタンプで削除済みを示す設計。参照整合性や復元性を保てる反面、部分ユニークインデックスと標準の抽出スコープ設計が不可欠になる。
+        prompt_example: "`projects` テーブルに `deleted_at TIMESTAMPTZ` による論理削除を導入し、ユニーク制約を `WHERE deleted_at IS NULL` の部分インデックスに変更し、リポジトリ層でデフォルト除外フィルタを適用してください。"
+
+  - id: audit-log-table
+    term: Append-Only Audit Log
+    tags:
+      - backend
+      - database
+      - compliance
+      - modeling
+    related:
+      - soft-delete
+      - double-entry-ledger
+      - table-partitioning
+      - tamper-evident-audit-log
+      - impersonation-audit-trail
+    translations:
+      en:
+        name: Append-Only Audit Log
+        summary: An immutable history table that records who changed what, when, and the before/after diff within the same database transaction as the state mutation for traceability and compliance.
+        prompt_example: "Design an append-only `audit_logs` table storing `(id, tenant_id, actor_id, entity_type, entity_id, action, before_json, after_json, created_at)` and write audit entries atomically inside the same transaction as role mutations."
+      zh-Hant:
+        name: 僅追加稽核日誌表
+        summary: 不可竄改的歷史紀錄資料表，在與業務狀態變更相同的資料庫交易中寫入操作者、時間與變更前後差異，滿足追蹤與合規稽核需求。
+        prompt_example: "請設計僅追加的 `audit_logs` 資料表，記錄 `(id, tenant_id, actor_id, entity_type, entity_id, action, before_json, after_json, created_at)`，並在權限異動的同一資料庫交易中原子性寫入稽核紀錄。"
+      ja:
+        name: 追記専用監査ログテーブル
+        summary: 誰がいつ何をどう変更したか（変更前後の差分を含む）を、状態更新と同一トランザクション内で不変テーブルに追記保存し、追跡性とコンプライアンスを担保する設計。
+        prompt_example: "`(id, tenant_id, actor_id, entity_type, entity_id, action, before_json, after_json, created_at)` を持つ追記専用の `audit_logs` テーブルを設計し、権限変更と同一トランザクション内で原子的に記録してください。"
+
+  - id: table-partitioning
+    term: Table Partitioning
+    tags:
+      - backend
+      - database
+      - scalability
+      - performance
+    related:
+      - audit-log-table
+      - composite-index
+      - materialized-view
+    translations:
+      en:
+        name: Table Partitioning
+        summary: Split massive tables (such as event logs or time-series data) into smaller physical partitions by range, hash, or list so queries prune irrelevant partitions and retention cleanup becomes an instant `DROP TABLE` instead of expensive `DELETE`.
+        prompt_example: "Convert `telemetry_events` into a monthly range-partitioned PostgreSQL table on `occurred_at`, include `occurred_at` in the primary key, and add a maintenance script that pre-creates next month's partition and drops partitions older than 90 days."
+      zh-Hant:
+        name: 資料表分區
+        summary: 依時間範圍、雜湊或清單將巨型資料表拆分為多個實體分區，讓查詢能自動裁剪無關分區，且過期資料清理可直接 `DROP` 舊分區而無須執行昂貴的 `DELETE`。
+        prompt_example: "請將 `telemetry_events` 改為依 `occurred_at` 按月範圍分區（Range Partitioning）的 PostgreSQL 資料表，將 `occurred_at` 納入主鍵，並撰寫維護腳本預建下月分區及刪除超過 90 天的舊分區。"
+      ja:
+        name: テーブルパーティショニング
+        summary: 大規模テーブルを範囲・ハッシュ・リストで物理分割し、パーティションプルーニングによる検索高速化と、古い期間の `DROP TABLE` による高速なデータ保持期間管理を実現する手法。
+        prompt_example: "`telemetry_events` を `occurred_at` による月次レンジパーティションテーブルに変更し、主キーに `occurred_at` を含め、翌月分の事前作成と90日超パーティション削除のメンテナンススクリプトを作成してください。"
+
+  - id: materialized-view
+    term: Materialized View
+    tags:
+      - backend
+      - database
+      - performance
+      - analytics
+    related:
+      - table-partitioning
+      - read-replica-routing
+    translations:
+      en:
+        name: Materialized View
+        summary: Persist the result of an expensive aggregation or multi-table join physically on disk with its own indexes, refreshed asynchronously via `REFRESH MATERIALIZED VIEW CONCURRENTLY` to keep read latency predictable.
+        prompt_example: "Create a materialized view `daily_revenue_summary` with a unique index on `(tenant_id, day)` so a scheduled job can run `REFRESH MATERIALIZED VIEW CONCURRENTLY` every 5 minutes without blocking dashboard reads."
+      zh-Hant:
+        name: 實體化檢視表
+        summary: 將耗時的聚合統計或多表聯結結果實際儲存在磁碟上並建立專屬索引，透過 `REFRESH MATERIALIZED VIEW CONCURRENTLY` 非同步更新，維持穩定的低延遲讀取。
+        prompt_example: "請建立實體化檢視表（Materialized View）`daily_revenue_summary` 並在 `(tenant_id, day)` 加上唯一索引，讓排程每 5 分鐘執行 `REFRESH MATERIALIZED VIEW CONCURRENTLY` 而不阻塞儀表板查詢。"
+      ja:
+        name: マテリアライズドビュー
+        summary: 重い集計や複数テーブル結合の結果をインデックス付きで物理保存し、`REFRESH MATERIALIZED VIEW CONCURRENTLY` で非同期更新することで読み取りレイテンシを安定させるDB機能。
+        prompt_example: "`(tenant_id, day)` にユニークインデックスを持つマテリアライズドビュー `daily_revenue_summary` を作成し、5分ごとに `REFRESH MATERIALIZED VIEW CONCURRENTLY` で読み取りをブロックせず更新するジョブを組んでください。"
+
+  - id: connection-pooling
+    term: Connection Pooling
+    tags:
+      - backend
+      - database
+      - scalability
+      - reliability
+    related:
+      - row-level-security
+      - read-replica-routing
+      - tenant-isolation
+      - use-metrics
+      - resource-requests-and-limits
+      - object-pooling
+    translations:
+      en:
+        name: Connection Pooling
+        summary: Reuse a bounded set of pre-established database connections across application workers (in-process or via a proxy like PgBouncer in transaction mode) to avoid connection exhaustion and TLS/handshake overhead.
+        prompt_example: "Configure database connection pooling with explicit `max`, `idleTimeoutMillis`, and `connectionTimeoutMillis` limits, and ensure all queries avoid session-level state so the app is compatible with PgBouncer transaction pooling."
+      zh-Hant:
+        name: 連線池管理
+        summary: 在應用程式或代理層（如交易模式的 PgBouncer）重用固定上限的資料庫連線，避免高併發時耗盡資料庫連線數並消除重複建立連線與 TLS 交握的開銷。
+        prompt_example: "請設定資料庫連線池（Connection Pooling）的明確上限 `max`、`idleTimeoutMillis` 與 `connectionTimeoutMillis`，並確保所有查詢不依賴 session 層級狀態以相容 PgBouncer 交易模式。"
+      ja:
+        name: コネクションプーリング
+        summary: 確立済みのDB接続を上限付きで再利用し（アプリ内プールやPgBouncerのトランザクションモード）、接続数枯渇や接続確立オーバーヘッドを防ぐ基盤パターン。
+        prompt_example: "DBコネクションプールの `max`・`idleTimeoutMillis`・`connectionTimeoutMillis` を明示設定し、PgBouncerのトランザクションプーリングと互換性を保つようセッション依存状態を排除してください。"
+
+  - id: atomic-upsert
+    term: Atomic Upsert (ON CONFLICT / MERGE)
+    tags:
+      - backend
+      - database
+      - concurrency
+    related:
+      - idempotency
+      - optimistic-locking
+      - deterministic-concurrency-testing
+    translations:
+      en:
+        name: Atomic Upsert (ON CONFLICT / MERGE)
+        summary: Perform insert-or-update in a single atomic SQL statement (`INSERT ... ON CONFLICT DO UPDATE` or `MERGE`) rather than a check-then-insert pair, eliminating race conditions and duplicate-key errors under concurrency.
+        prompt_example: "Replace the check-then-insert logic in `syncExternalCustomer()` with an atomic PostgreSQL `INSERT ... ON CONFLICT (external_id) DO UPDATE SET ... WHERE customers.updated_at < EXCLUDED.updated_at`."
+      zh-Hant:
+        name: 原子性寫入更新（Upsert）
+        summary: 以單一原子 SQL 陳述（`INSERT ... ON CONFLICT DO UPDATE` 或 `MERGE`）完成「不存在則新增、存在則更新」，取代容易在併發時發生競態條件的先查後寫邏輯。
+        prompt_example: "請將 `syncExternalCustomer()` 的先查後寫邏輯改為原子性 Upsert：`INSERT ... ON CONFLICT (external_id) DO UPDATE SET ... WHERE customers.updated_at < EXCLUDED.updated_at`。"
+      ja:
+        name: 原子的Upsert（ON CONFLICT / MERGE）
+        summary: 存在確認してから挿入する非安全な処理の代わりに、`INSERT ... ON CONFLICT DO UPDATE` や `MERGE` で1文の原子的操作として実行し、同時実行時の競合エラーを防ぐ手法。
+        prompt_example: "`syncExternalCustomer()` の事前SELECT＋INSERTを、`INSERT ... ON CONFLICT (external_id) DO UPDATE SET ... WHERE customers.updated_at < EXCLUDED.updated_at` の原子的Upsertに置き換えてください。"
+
+  - id: read-replica-routing
+    term: Read Replica Routing & Lag Handling
+    tags:
+      - backend
+      - database
+      - scalability
+    related:
+      - connection-pooling
+      - materialized-view
+    translations:
+      en:
+        name: Read Replica Routing & Lag Handling
+        summary: Offload read-heavy queries to asynchronous database replicas while routing read-your-own-writes flows back to the primary (or tracking LSN watermarks) to avoid stale-read bugs caused by replication lag.
+        prompt_example: "Add primary/replica routing to the DB client so analytics and list endpoints use read replicas, while any request within 5 seconds of a user's mutation pins reads to the primary to guarantee read-your-own-writes consistency."
+      zh-Hant:
+        name: 唯讀副本路由與複製延遲處理
+        summary: 將大量讀取查詢分流至非同步唯讀副本，同時針對使用者剛寫入後的讀取（Read-Your-Own-Writes）導回主庫或檢查 LSN 水位，避免複製延遲造成讀到舊資料。
+        prompt_example: "請在資料庫客戶端實作主從路由（Read Replica Routing）：報表與列表查詢走唯讀副本，但使用者執行寫入後的 5 秒內將其讀取固定導向主庫，確保讀到自己剛寫入的最新資料。"
+      ja:
+        name: リードレプリカルーティングと遅延対策
+        summary: 参照負荷を非同期リードレプリカへ逃がしつつ、直後の自己書き込み読み取り（Read-Your-Own-Writes）はプライマリへ戻すかLSNを追跡してレプリケーション遅延による不整合を防ぐ設計。
+        prompt_example: "DBクライアントにプライマリ/レプリカルーティングを導入し、一覧・分析クエリはリードレプリカへ振り分けつつ、ユーザーの更新直後5秒間はプライマリ固定にして自己書き込みの一貫性を保証してください。"
+
+  - id: jsonb-hybrid-schema
+    term: Hybrid Relational-JSONB Schema
+    tags:
+      - backend
+      - database
+      - modeling
+      - indexing
+    related:
+      - composite-index
+      - structured-query-filtering
+    translations:
+      en:
+        name: Hybrid Relational-JSONB Schema
+        summary: Store core relational keys, constraints, and frequently queried attributes in typed SQL columns while placing sparse, variable metadata in a validated `JSONB` column indexed with GIN or expression indexes.
+        prompt_example: "Model `catalog_items` with typed columns for `(id, tenant_id, sku, price_cents)` and a `JSONB` `attributes` column backed by a `jsonb_path_ops` GIN index and a `CHECK` constraint validating required schema keys."
+      zh-Hant:
+        name: 關聯與 JSONB 混合結構
+        summary: 將核心關聯鍵、約束條件與高頻查詢欄位放在強型別 SQL 欄位，而將稀疏、多變的延伸屬性放進具結構驗證與 GIN 或運算式索引的 `JSONB` 欄位。
+        prompt_example: "請以關聯與 JSONB 混合結構設計 `catalog_items`：核心欄位 `(id, tenant_id, sku, price_cents)` 使用強型別欄位，多變規格放進 `attributes JSONB` 並加上 `jsonb_path_ops` GIN 索引與驗證約束。"
+      ja:
+        name: リレーショナル×JSONBハイブリッドスキーマ
+        summary: 主キー・外部キー・高頻度検索列は型付きSQLカラムに保持しつつ、可変・疎な属性をバリデーション付き `JSONB` とGIN/式インデックスで扱う実践的モデリング。
+        prompt_example: "`catalog_items` を `(id, tenant_id, sku, price_cents)` の型付きカラムと、`jsonb_path_ops` のGINインデックスおよびCHECK制約を備えた `attributes JSONB` 列のハイブリッド構造で設計してください。"
+
+  - id: double-entry-ledger
+    term: Double-Entry Ledger Modeling
+    tags:
+      - backend
+      - database
+      - modeling
+      - fintech
+    related:
+      - audit-log-table
+      - pessimistic-locking
+      - transaction-isolation-levels
+      - idempotency
+      - tamper-evident-audit-log
+    translations:
+      en:
+        name: Double-Entry Ledger Modeling
+        summary: Represent financial balances, credits, or inventory as immutable paired debit/credit ledger entries whose sum per transaction must equal zero, instead of mutating a single balance column in place.
+        prompt_example: "Model wallet transfers using a double-entry ledger (`ledger_transactions` + immutable `ledger_entries` with signed integer minor-unit amounts) enforced by a transaction check that debits and credits sum to zero."
+      zh-Hant:
+        name: 複式記帳總帳建模
+        summary: 以不可變的成對借方／貸方分錄紀錄來表達餘額、點數或庫存變動，並確保每筆交易的借貸總和為零，取代容易對帳失敗的單一餘額欄位直接覆寫。
+        prompt_example: "請用複式記帳總帳模型（Double-Entry Ledger）實作錢包轉帳：建立 `ledger_transactions` 與不可變的 `ledger_entries`（以最小貨幣單位整數記錄正負金額），並在交易內強制檢查借貸總和為零。"
+      ja:
+        name: 複式簿記レジャーモデリング
+        summary: 残高カラムを直接書き換えるのではなく、トランザクションごとに借方・貸方の合計が必ずゼロになる不変の仕訳レコードとして金銭・ポイント・在庫の増減を記録する設計。
+        prompt_example: "ウォレット送金を複式簿記レジャー（`ledger_transactions` と最小通貨単位の整数金額を持つ不変 `ledger_entries`）でモデリングし、1トランザクション内の借方・貸方合計が必ず0になる制約を入れてください。"

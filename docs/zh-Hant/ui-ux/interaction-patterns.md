@@ -21,6 +21,21 @@ tags:
 - [骨架屏 (Skeleton Screen)](#骨架屏-skeleton-screen)
 - [可供性 (Affordance)](#可供性-affordance)
 - [微互動 (Micro-interaction)](#微互動-micro-interaction)
+- [指令面板 (Command Palette)](#指令面板-command-palette)
+- [行內編輯 (Inline Editing)](#行內編輯-inline-editing)
+- [情境工具列 (Contextual Toolbar)](#情境工具列-contextual-toolbar)
+- [破壞性操作確認 (Destructive Confirmation)](#破壞性操作確認-destructive-confirmation)
+- [可復原操作 (Undoable Action)](#可復原操作-undoable-action)
+- [直接操作 (Direct Manipulation)](#直接操作-direct-manipulation)
+- [智慧預設值 (Smart Defaults)](#智慧預設值-smart-defaults)
+- [分面搜尋 (Faceted Search)](#分面搜尋-faceted-search)
+- [批次操作 (Bulk Actions)](#批次操作-bulk-actions)
+- [情境式引導 (Contextual Onboarding)](#情境式引導-contextual-onboarding)
+- [自動儲存與狀態指示 (Autosave with Status Indicator)](#自動儲存與狀態指示-autosave-with-status-indicator)
+- [主從檢視模式 (Master-Detail Pattern)](#主從檢視模式-master-detail-pattern)
+- [行內驗證 (Inline Validation)](#行內驗證-inline-validation)
+- [可行動錯誤狀態 (Actionable Error State)](#可行動錯誤狀態-actionable-error-state)
+- [空間連續性 (Spatial Continuity)](#空間連續性-spatial-continuity)
 
 ---
 
@@ -36,7 +51,7 @@ tags:
 
 **標籤:** `ux` `information-architecture` `forms`
 
-**相關術語:** [可供性](./interaction-patterns.md#可供性-affordance) · [空狀態](./interaction-patterns.md#空狀態-empty-state)
+**相關術語:** [可供性](./interaction-patterns.md#可供性-affordance) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [展開與折疊語意（Disclosure Semantics）](../frontend/accessibility-engineering.md#展開與折疊語意disclosure-semantics-disclosure-accordion-semantics) · [漸進式工具揭露](../ai-engineering/agent-workflows.md#漸進式工具揭露-progressive-tool-disclosure)
 
 ---
 
@@ -52,7 +67,7 @@ tags:
 
 **標籤:** `ux` `onboarding` `feedback`
 
-**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
+**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding)
 
 ---
 
@@ -68,7 +83,7 @@ tags:
 
 **標籤:** `ux` `loading` `perceived-performance`
 
-**相關術語:** [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [空狀態](./interaction-patterns.md#空狀態-empty-state)
+**相關術語:** [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [累積版面配置位移（CLS）防護](../frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [Suspense 邊界](../frontend/rendering-and-architecture.md#suspense-邊界-suspense-boundary)
 
 ---
 
@@ -84,7 +99,7 @@ tags:
 
 **標籤:** `ux` `visual-design` `usability`
 
-**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
+**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation)
 
 ---
 
@@ -100,4 +115,244 @@ tags:
 
 **標籤:** `ux` `animation` `feedback`
 
-**相關術語:** [可供性](./interaction-patterns.md#可供性-affordance) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui)
+**相關術語:** [可供性](./interaction-patterns.md#可供性-affordance) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [頓幀](../game-dev/mechanics.md#頓幀-hitstop)
+
+---
+
+## 指令面板 (Command Palette)
+
+透過鍵盤快捷鍵（通常為 Cmd+K / Ctrl+K）喚出的全域搜尋與操作視窗，讓進階使用者無需滑鼠即可快速切換頁面或執行動作。
+
+**Prompt 範例:**
+
+```text
+請設計一個 Cmd+K 指令面板（Command Palette），支援模糊搜尋導覽頁面、近期文件與快捷動作，並提供方向鍵選取與快捷鍵提示。
+```
+
+**標籤:** `ux` `keyboard-navigation` `productivity`
+
+**相關術語:** [分面搜尋](./interaction-patterns.md#分面搜尋-faceted-search) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [作用域受控的鍵盤快捷鍵](../frontend/accessibility-engineering.md#作用域受控的鍵盤快捷鍵-scoped-keyboard-shortcuts) · [`aria-activedescendant` 虛擬焦點](../frontend/accessibility-engineering.md#aria-activedescendant-虛擬焦點-aria-activedescendant-virtual-focus)
+
+---
+
+## 行內編輯 (Inline Editing)
+
+讓使用者直接在檢視畫面的原位點擊並修改內容，無需跳轉至獨立的編輯頁面或開啟彈出視窗。
+
+**Prompt 範例:**
+
+```text
+請為任務詳情頁的標題與截止日期實作行內編輯（Inline Editing）：點擊標題即切換為聚焦的輸入框，按 Enter 儲存、按 Escape 取消。
+```
+
+**標籤:** `ux` `forms` `productivity`
+
+**相關術語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [可供性](./interaction-patterns.md#可供性-affordance)
+
+---
+
+## 情境工具列 (Contextual Toolbar)
+
+僅在使用者選取特定物件或文字時浮現於鄰近位置的工具列，取消選取後自動隱藏，維持工作區整潔。
+
+**Prompt 範例:**
+
+```text
+請在富文字編輯器中加入情境工具列（Contextual Toolbar）：當使用者反白文字時於選取區上方浮現粗體、斜體、連結與留言按鈕，並確保不會超出視窗邊界。
+```
+
+**標籤:** `ux` `editing` `progressive-disclosure`
+
+**相關術語:** [批次操作](./interaction-patterns.md#批次操作-bulk-actions) · [行內編輯](./interaction-patterns.md#行內編輯-inline-editing) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 破壞性操作確認 (Destructive Confirmation)
+
+專為不可逆且高風險動作設計的刻意阻力（如輸入資源名稱或長按確認），防止使用者因習慣性點擊而誤刪重要資料。
+
+**Prompt 範例:**
+
+```text
+請為刪除工作區實作破壞性操作確認（Destructive Confirmation）：要求使用者輸入工作區代稱後才啟用紅色的「刪除工作區」按鈕，並清楚列出將永久遺失的資料項目。
+```
+
+**標籤:** `ux` `safety` `friction`
+
+**相關術語:** [可復原操作](./interaction-patterns.md#可復原操作-undoable-action) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [進階升級驗證（Step-Up Authentication）](../security/authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) · [人工介入審批（HITL）](../ai-engineering/agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval)
+
+---
+
+## 可復原操作 (Undoable Action)
+
+對於可逆操作不跳出打斷流程的確認視窗，而是立即執行並搭配一個附帶限時「復原」按鈕的非阻斷提示條。
+
+**Prompt 範例:**
+
+```text
+請將封存對話的確認彈窗改為可復原操作（Undoable Action）：點擊後立即封存該對話，並在底部顯示維持 6 秒的提示條與「復原」按鈕，點擊即可還原回原位。
+```
+
+**標籤:** `ux` `feedback` `safety`
+
+**相關術語:** [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [微互動](./interaction-patterns.md#微互動-micro-interaction) · [指令模式輸入與重播](../game-dev/mechanics.md#指令模式輸入與重播-command-pattern-for-input-replays)
+
+---
+
+## 直接操作 (Direct Manipulation)
+
+讓使用者透過拖曳、縮放、滑動或排序直接操控畫面上的視覺物件並即時看到變化，而不必透過間接的表單輸入數值。
+
+**Prompt 範例:**
+
+```text
+請為行事曆排程加入直接操作（Direct Manipulation）：讓使用者可以直接拖曳行程區塊來改期，並拉動底部邊緣以 15 分鐘為單位調整時長，同時即時預覽時間區間。
+```
+
+**標籤:** `ux` `interaction` `usability`
+
+**相關術語:** [可供性](./interaction-patterns.md#可供性-affordance) · [行內編輯](./interaction-patterns.md#行內編輯-inline-editing) · [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity)
+
+---
+
+## 智慧預設值 (Smart Defaults)
+
+依據使用者情境預先填入最可能的表單欄位、篩選條件或設定值，讓常見任務以最少輸入即可完成。
+
+**Prompt 範例:**
+
+```text
+請為發票建立表單套用智慧預設值（Smart Defaults）：自動偵測使用者的幣別與時區、將到期日預設為 30 天後，並自動預填下一個流水發票編號。
+```
+
+**標籤:** `ux` `forms` `onboarding`
+
+**相關術語:** [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [行內驗證](./interaction-patterns.md#行內驗證-inline-validation)
+
+---
+
+## 分面搜尋 (Faceted Search)
+
+結合關鍵字搜尋與多維度可組合篩選條件，並在每個選項旁顯示即時符合筆數與可一鍵移除的篩選標籤。
+
+**Prompt 範例:**
+
+```text
+請為商品目錄建立分面搜尋（Faceted Search）側邊欄，支援多選分類、價格區間與庫存狀態，在各選項旁顯示即時筆數，並於結果上方列出可單獨移除的篩選膠囊標籤。
+```
+
+**標籤:** `ux` `search` `filtering`
+
+**相關術語:** [指令面板](./interaction-patterns.md#指令面板-command-palette) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) · [結構化查詢篩選與排序](../backend/api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting)
+
+---
+
+## 批次操作 (Bulk Actions)
+
+支援多筆選取（包含 Shift 連續範圍選取）並搭配浮動操作列，讓使用者能一次大量更新、標記或刪除多個項目。
+
+**Prompt 範例:**
+
+```text
+請為通知表格加入批次操作（Bulk Actions）：支援勾選與 Shift 鍵範圍連選，在畫面底部顯示已選筆數的固定操作列，並提供「標為已讀」、「指派」與「封存」功能。
+```
+
+**標籤:** `ux` `tables` `productivity`
+
+**相關術語:** [情境工具列](./interaction-patterns.md#情境工具列-contextual-toolbar) · [可復原操作](./interaction-patterns.md#可復原操作-undoable-action)
+
+---
+
+## 情境式引導 (Contextual Onboarding)
+
+在使用者實際接觸到某功能時才即時呈現輕量提示或任務清單，取代一登入就強制播放的多頁阻斷式教學彈窗。
+
+**Prompt 範例:**
+
+```text
+請將阻斷式的歡迎輪播彈窗改為情境式引導（Contextual Onboarding）：在儀表板顯示可收合的入門任務清單，並在使用者首次開啟自動化建構器時才顯示單行引導提示。
+```
+
+**標籤:** `ux` `onboarding` `guidance`
+
+**相關術語:** [空狀態](./interaction-patterns.md#空狀態-empty-state) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 自動儲存與狀態指示 (Autosave with Status Indicator)
+
+在背景持續保存使用者修改，同時於介面清楚顯示即時狀態（「儲存中…」、「已儲存」或「離線重試中」），消除資料遺失的焦慮。
+
+**Prompt 範例:**
+
+```text
+請為文件編輯器頂部加入自動儲存與狀態指示（Autosave with Status Indicator）：輸入暫停後自動存檔，平順切換「儲存中…」、「已儲存」與「儲存失敗・重試」狀態，並僅在有未同步變更時於關閉頁面前提醒。
+```
+
+**標籤:** `ux` `forms` `feedback`
+
+**相關術語:** [行內編輯](./interaction-patterns.md#行內編輯-inline-editing) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [防抖](../frontend/performance.md#防抖-debounce) · [離線變更佇列](../frontend/state-and-data-fetching.md#離線變更佇列-offline-mutation-queue)
+
+---
+
+## 主從檢視模式 (Master-Detail Pattern)
+
+在畫面一側常駐可快速瀏覽的項目清單，另一側同步呈現所選項目的完整詳情，讓使用者不必反覆換頁或遺失捲動位置即可高效切換檢視。
+
+**Prompt 範例:**
+
+```text
+請將客服工單收件匣重構為主從檢視模式（Master-Detail Pattern）：左側保留可篩選的工單清單並高亮目前選取列，右側顯示完整對話串，在行動裝置上則自動摺疊為逐層進入視圖。
+```
+
+**標籤:** `ux` `navigation` `layout`
+
+**相關術語:** [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [批次操作](./interaction-patterns.md#批次操作-bulk-actions) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state)
+
+---
+
+## 行內驗證 (Inline Validation)
+
+在表單欄位旁即時檢查輸入內容，遵循「早獎勵、晚懲罰」原則：於失焦或送出時提示明確錯誤，修正為合法值時則立即清除錯誤狀態。
+
+**Prompt 範例:**
+
+```text
+請為註冊表單實作行內驗證（Inline Validation）：在欄位失焦時才檢查電子郵件與密碼規則（不要在剛輸入第一個字時就報錯），於欄位下方提供具體修正建議，並在輸入合規的瞬間立刻消除錯誤提示。
+```
+
+**標籤:** `ux` `forms` `feedback`
+
+**相關術語:** [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) · [程式化表單錯誤關聯](../frontend/accessibility-engineering.md#程式化表單錯誤關聯-programmatic-error-association)
+
+---
+
+## 可行動錯誤狀態 (Actionable Error State)
+
+以白話說明發生問題的原因、完整保留使用者已輸入的內容，並提供「重試」、「修改」或「聯繫支援」等明確下一步操作的錯誤畫面。
+
+**Prompt 範例:**
+
+```text
+請將結帳頁通用的「發生錯誤 (500)」警示改為可行動錯誤狀態（Actionable Error State）：保留已填寫的收件地址、明確告知尚未扣款，並提供一鍵「重新嘗試付款」按鈕。
+```
+
+**標籤:** `ux` `feedback` `resilience`
+
+**相關術語:** [行內驗證](./interaction-patterns.md#行內驗證-inline-validation) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [錯誤邊界](../frontend/rendering-and-architecture.md#錯誤邊界-error-boundary) · [ARIA 即時區域（Live Region）](../frontend/accessibility-engineering.md#aria-即時區域live-region-aria-live-regions)
+
+---
+
+## 空間連續性 (Spatial Continuity)
+
+在介面切換時維持物件位置的視覺連貫（例如將點擊的卡片平滑展開為詳情頁標頭），讓使用者自然理解新畫面的來源與返回方向。
+
+**Prompt 範例:**
+
+```text
+請在開啟相簿項目時套用空間連續性（Spatial Continuity）：讓縮圖從網格原位平滑展開至燈箱檢視，關閉時再收合回原本位置，同時尊重系統的減少動態效果偏好設定。
+```
+
+**標籤:** `ux` `animation` `navigation`
+
+**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)

@@ -18,6 +18,9 @@ terms:
     related:
       - affordance
       - empty-state
+      - smart-defaults
+      - aria-expanded-controls
+      - progressive-tool-disclosure
     translations:
       en:
         name: Progressive Disclosure
@@ -41,6 +44,7 @@ terms:
     related:
       - skeleton-screen
       - progressive-disclosure
+      - contextual-onboarding
     translations:
       en:
         name: Empty State
@@ -64,6 +68,8 @@ terms:
     related:
       - optimistic-ui
       - empty-state
+      - cumulative-layout-shift
+      - suspense-boundary
     translations:
       en:
         name: Skeleton Screen
@@ -87,6 +93,7 @@ terms:
     related:
       - micro-interaction
       - progressive-disclosure
+      - direct-manipulation
     translations:
       en:
         name: Affordance
@@ -110,6 +117,10 @@ terms:
     related:
       - affordance
       - optimistic-ui
+      - spatial-continuity
+      - gpu-composited-animations
+      - view-transitions-api
+      - hitstop
     translations:
       en:
         name: Micro-interaction
@@ -123,3 +134,369 @@ terms:
         name: マイクロインタラクション
         summary: スイッチの切り替えやコピー操作など単一のアクションに対する小さなアニメーションやフィードバックで、操作が受け付けられたことを即座に伝える。
         prompt_example: "「APIキーをコピー」ボタンに控えめなマイクロインタラクション（Micro-interaction）を追加してください。クリック時にコピーアイコンをチェックマークへ切り替え、1.5秒間「コピーしました」ツールチップを表示してください。"
+
+  - id: command-palette
+    term: Command Palette
+    tags:
+      - ux
+      - keyboard-navigation
+      - productivity
+    related:
+      - faceted-search
+      - progressive-disclosure
+      - keyboard-shortcut-scoping
+      - aria-activedescendant
+    translations:
+      en:
+        name: Command Palette
+        summary: A keyboard-triggered universal search and action overlay (typically Cmd+K / Ctrl+K) that lets power users jump to pages or run commands without touching the mouse.
+        prompt_example: "Design a Cmd+K command palette that supports fuzzy search across navigation routes, recent documents, and quick actions, with arrow-key selection and keyboard shortcut hints."
+      zh-Hant:
+        name: 指令面板
+        summary: 透過鍵盤快捷鍵（通常為 Cmd+K / Ctrl+K）喚出的全域搜尋與操作視窗，讓進階使用者無需滑鼠即可快速切換頁面或執行動作。
+        prompt_example: "請設計一個 Cmd+K 指令面板（Command Palette），支援模糊搜尋導覽頁面、近期文件與快捷動作，並提供方向鍵選取與快捷鍵提示。"
+      ja:
+        name: コマンドパレット
+        summary: Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・アクションランチャーで、マウスを使わずに画面遷移や操作を高速に行える。
+        prompt_example: "ナビゲーション先、最近のドキュメント、クイックアクションをあいまい検索できる Cmd+K コマンドパレット（Command Palette）を設計してください。矢印キー操作とショートカット表記も含めてください。"
+
+  - id: inline-editing
+    term: Inline Editing
+    tags:
+      - ux
+      - forms
+      - productivity
+    related:
+      - direct-manipulation
+      - autosave-with-status
+      - affordance
+    translations:
+      en:
+        name: Inline Editing
+        summary: Allow users to click and modify content directly in its viewing context instead of opening a separate edit page or modal dialog.
+        prompt_example: "Enable inline editing for task titles and due dates on the issue detail view: clicking the title turns it into a focused input, Enter commits, and Escape cancels."
+      zh-Hant:
+        name: 行內編輯
+        summary: 讓使用者直接在檢視畫面的原位點擊並修改內容，無需跳轉至獨立的編輯頁面或開啟彈出視窗。
+        prompt_example: "請為任務詳情頁的標題與截止日期實作行內編輯（Inline Editing）：點擊標題即切換為聚焦的輸入框，按 Enter 儲存、按 Escape 取消。"
+      ja:
+        name: インライン編集
+        summary: 別の編集画面やモーダルを開かずに、閲覧しているその場でテキストや値を直接クリックして編集できるインタラクションパターン。
+        prompt_example: "タスク詳細画面のタイトルと期限日にインライン編集（Inline Editing）を導入してください。クリックで入力状態になり、Enterで確定、Escapeでキャンセルできるようにしてください。"
+
+  - id: contextual-toolbar
+    term: Contextual Toolbar
+    tags:
+      - ux
+      - editing
+      - progressive-disclosure
+    related:
+      - bulk-actions
+      - inline-editing
+      - progressive-disclosure
+    translations:
+      en:
+        name: Contextual Toolbar
+        summary: A floating set of controls that appears adjacent to a user's active selection and disappears when nothing is selected, keeping the workspace uncluttered.
+        prompt_example: "Add a contextual toolbar above selected text in the rich-text editor offering bold, italic, link, and comment actions, positioned cleanly without clipping the viewport edges."
+      zh-Hant:
+        name: 情境工具列
+        summary: 僅在使用者選取特定物件或文字時浮現於鄰近位置的工具列，取消選取後自動隱藏，維持工作區整潔。
+        prompt_example: "請在富文字編輯器中加入情境工具列（Contextual Toolbar）：當使用者反白文字時於選取區上方浮現粗體、斜體、連結與留言按鈕，並確保不會超出視窗邊界。"
+      ja:
+        name: コンテキストツールバー
+        summary: テキストや要素を選択したときだけ選択範囲の近くに浮き上がり、未選択時には消えることで作業領域をすっきり保つツールバー。
+        prompt_example: "リッチテキストエディタでテキスト選択時に上部へ表示されるコンテキストツールバー（Contextual Toolbar）を追加してください。太字、斜体、リンク、コメント操作を配置し、画面端で見切れないよう調整してください。"
+
+  - id: destructive-confirmation
+    term: Destructive Confirmation
+    tags:
+      - ux
+      - safety
+      - friction
+    related:
+      - undoable-action
+      - actionable-error-state
+      - step-up-authentication
+      - human-in-the-loop
+    translations:
+      en:
+        name: Destructive Confirmation
+        summary: Intentional protective friction—such as typing a resource name or holding a button—reserved strictly for irreversible, high-impact actions so users never trigger them by reflex.
+        prompt_example: "Implement a destructive confirmation dialog for deleting a workspace: require the user to type the workspace slug before enabling the red 'Delete Workspace' button, and clearly list what data will be permanently lost."
+      zh-Hant:
+        name: 破壞性操作確認
+        summary: 專為不可逆且高風險動作設計的刻意阻力（如輸入資源名稱或長按確認），防止使用者因習慣性點擊而誤刪重要資料。
+        prompt_example: "請為刪除工作區實作破壞性操作確認（Destructive Confirmation）：要求使用者輸入工作區代稱後才啟用紅色的「刪除工作區」按鈕，並清楚列出將永久遺失的資料項目。"
+      ja:
+        name: 破壊的操作の確認
+        summary: 取り消し不可能な重大操作に対して、リソース名の入力や長押しなどの意図的な摩擦を設け、反射的な誤操作を防ぐパターン。
+        prompt_example: "ワークスペース削除に破壊的操作の確認（Destructive Confirmation）を実装してください。ワークスペースのスラッグを入力するまで赤い「削除」ボタンを無効にし、完全に失われるデータ内容を明示してください。"
+
+  - id: undoable-action
+    term: Undoable Action
+    tags:
+      - ux
+      - feedback
+      - safety
+    related:
+      - destructive-confirmation
+      - optimistic-ui
+      - micro-interaction
+      - command-pattern-input
+    translations:
+      en:
+        name: Undoable Action
+        summary: Execute reversible operations immediately without an annoying confirmation popup, paired with a non-blocking toast offering a timed Undo trigger.
+        prompt_example: "Replace the archive confirmation modal with an undoable action: archive the conversation immediately and display a 6-second bottom toast with an 'Undo' button that restores it in place."
+      zh-Hant:
+        name: 可復原操作
+        summary: 對於可逆操作不跳出打斷流程的確認視窗，而是立即執行並搭配一個附帶限時「復原」按鈕的非阻斷提示條。
+        prompt_example: "請將封存對話的確認彈窗改為可復原操作（Undoable Action）：點擊後立即封存該對話，並在底部顯示維持 6 秒的提示條與「復原」按鈕，點擊即可還原回原位。"
+      ja:
+        name: 取り消し可能なアクション
+        summary: 元に戻せる操作では煩わしい確認ダイアログを出さず即座に実行し、一定時間内に操作を取り消せる「元に戻す」付きトーストを提示するパターン。
+        prompt_example: "アーカイブ確認モーダルを取り消し可能なアクション（Undoable Action）に置き換えてください。即座にスレッドをアーカイブし、元の位置へ復元できる「元に戻す」ボタン付きトーストを6秒間表示してください。"
+
+  - id: direct-manipulation
+    term: Direct Manipulation
+    tags:
+      - ux
+      - interaction
+      - usability
+    related:
+      - affordance
+      - inline-editing
+      - spatial-continuity
+    translations:
+      en:
+        name: Direct Manipulation
+        summary: Let users interact with visual representations of objects directly—dragging, resizing, scrubbing, or reordering—with continuous real-time feedback instead of filling out indirect forms.
+        prompt_example: "Upgrade the calendar scheduler with direct manipulation so users can drag event blocks to reschedule and pull bottom handles to resize duration in 15-minute snaps with live time previews."
+      zh-Hant:
+        name: 直接操作
+        summary: 讓使用者透過拖曳、縮放、滑動或排序直接操控畫面上的視覺物件並即時看到變化，而不必透過間接的表單輸入數值。
+        prompt_example: "請為行事曆排程加入直接操作（Direct Manipulation）：讓使用者可以直接拖曳行程區塊來改期，並拉動底部邊緣以 15 分鐘為單位調整時長，同時即時預覽時間區間。"
+      ja:
+        name: 直接操作
+        summary: フォーム入力のような間接操作ではなく、ドラッグ・リサイズ・並べ替えなどで画面上のオブジェクトを直接動かし、リアルタイムに視覚的フィードバックを得る設計手法。
+        prompt_example: "カレンダースケジューラに直接操作（Direct Manipulation）を導入し、予定ブロックのドラッグ移動と下端ハンドルによる15分刻みのリサイズ、およびリアルタイムな時刻プレビューを実装してください。"
+
+  - id: smart-defaults
+    term: Smart Defaults
+    tags:
+      - ux
+      - forms
+      - onboarding
+    related:
+      - progressive-disclosure
+      - inline-validation
+    translations:
+      en:
+        name: Smart Defaults
+        summary: Pre-populate form fields, filters, and settings with the most probable context-aware values so users can finish common tasks with minimal typing.
+        prompt_example: "Apply smart defaults to the invoice creation form: auto-detect the user's currency and timezone, default the due date to Net 30, and pre-fill the next sequential invoice number."
+      zh-Hant:
+        name: 智慧預設值
+        summary: 依據使用者情境預先填入最可能的表單欄位、篩選條件或設定值，讓常見任務以最少輸入即可完成。
+        prompt_example: "請為發票建立表單套用智慧預設值（Smart Defaults）：自動偵測使用者的幣別與時區、將到期日預設為 30 天後，並自動預填下一個流水發票編號。"
+      ja:
+        name: スマートデフォルト
+        summary: コンテキストから最も選ばれる確率の高い値をフォームや設定にあらかじめ入力しておき、ユーザーの入力負担を最小限に抑える手法。
+        prompt_example: "請求書作成フォームにスマートデフォルト（Smart Defaults）を適用してください。通貨とタイムゾーンを自動検出し、支払期日を30日後、請求書番号を次の連番で初期入力してください。"
+
+  - id: faceted-search
+    term: Faceted Search
+    tags:
+      - ux
+      - search
+      - filtering
+    related:
+      - command-palette
+      - empty-state
+      - url-as-state
+      - structured-query-filtering
+    translations:
+      en:
+        name: Faceted Search
+        summary: Combine keyword search with multi-dimensional, combinable filters that show live result counts per facet and active filter chips for one-click removal.
+        prompt_example: "Build a faceted search sidebar for the catalog with multi-select category, price range, and availability facets, displaying live item counts next to each option and removable filter pills above the results."
+      zh-Hant:
+        name: 分面搜尋
+        summary: 結合關鍵字搜尋與多維度可組合篩選條件，並在每個選項旁顯示即時符合筆數與可一鍵移除的篩選標籤。
+        prompt_example: "請為商品目錄建立分面搜尋（Faceted Search）側邊欄，支援多選分類、價格區間與庫存狀態，在各選項旁顯示即時筆數，並於結果上方列出可單獨移除的篩選膠囊標籤。"
+      ja:
+        name: ファセット検索
+        summary: キーワード検索と複数軸の絞り込み条件を組み合わせ、各条件の該当件数をリアルタイムに表示しつつ選択中フィルタをチップで簡単に解除できる検索パターン。
+        prompt_example: "カタログ画面にファセット検索（Faceted Search）サイドバーを実装してください。カテゴリ・価格帯・在庫状況の複数選択と各選択肢の件数表示、結果上部での解除可能なフィルタチップを備えてください。"
+
+  - id: bulk-actions
+    term: Bulk Actions
+    tags:
+      - ux
+      - tables
+      - productivity
+    related:
+      - contextual-toolbar
+      - undoable-action
+    translations:
+      en:
+        name: Bulk Actions
+        summary: Enable multi-row selection (including Shift-click range select) paired with a floating action bar so users can batch-update, tag, or delete many items at once.
+        prompt_example: "Add bulk actions to the notifications table: support checkbox selection with Shift-click ranges, show a sticky bottom action bar with the selected count, and offer 'Mark Read', 'Assign', and 'Archive' controls."
+      zh-Hant:
+        name: 批次操作
+        summary: 支援多筆選取（包含 Shift 連續範圍選取）並搭配浮動操作列，讓使用者能一次大量更新、標記或刪除多個項目。
+        prompt_example: "請為通知表格加入批次操作（Bulk Actions）：支援勾選與 Shift 鍵範圍連選，在畫面底部顯示已選筆數的固定操作列，並提供「標為已讀」、「指派」與「封存」功能。"
+      ja:
+        name: 一括操作
+        summary: Shiftクリックによる範囲選択を含む複数選択とフローティング操作バーを組み合わせ、多数の項目をまとめて更新・タグ付け・削除できるようにするパターン。
+        prompt_example: "通知テーブルに一括操作（Bulk Actions）を追加してください。Shiftクリック範囲選択に対応し、選択件数と「既読にする」「担当割当」「アーカイブ」を備えた固定ボトムバーを表示してください。"
+
+  - id: contextual-onboarding
+    term: Contextual Onboarding
+    tags:
+      - ux
+      - onboarding
+      - guidance
+    related:
+      - empty-state
+      - progressive-disclosure
+    translations:
+      en:
+        name: Contextual Onboarding
+        summary: Deliver lightweight, just-in-time tips or checklists triggered at the moment a user encounters a feature, instead of forcing them through a front-loaded 8-step modal tour.
+        prompt_example: "Replace the blocking welcome carousel with contextual onboarding: show a dismissible inline checklist on the dashboard and trigger a one-line coach mark the first time the user opens the automation builder."
+      zh-Hant:
+        name: 情境式引導
+        summary: 在使用者實際接觸到某功能時才即時呈現輕量提示或任務清單，取代一登入就強制播放的多頁阻斷式教學彈窗。
+        prompt_example: "請將阻斷式的歡迎輪播彈窗改為情境式引導（Contextual Onboarding）：在儀表板顯示可收合的入門任務清單，並在使用者首次開啟自動化建構器時才顯示單行引導提示。"
+      ja:
+        name: コンテキストオンボーディング
+        summary: 初回ログイン時に長いモーダルツアーを強制するのではなく、ユーザーが特定の機能に触れたタイミングで適切なヒントやチェックリストを提示するオンボーディング手法。
+        prompt_example: "ブロッキングなウェルカムカルーセルをコンテキストオンボーディング（Contextual Onboarding）に置き換えてください。ダッシュボードに閉じられるチェックリストを配置し、自動化ビルダー初回利用時のみ1行のコーチマークを表示してください。"
+
+  - id: autosave-with-status
+    term: Autosave with Status Indicator
+    tags:
+      - ux
+      - forms
+      - feedback
+    related:
+      - inline-editing
+      - actionable-error-state
+      - debounce
+      - offline-mutation-queue
+    translations:
+      en:
+        name: Autosave with Status Indicator
+        summary: Persist changes continuously in the background while surfacing an unmistakable live status ('Saving...', 'Saved just now', or 'Offline — retrying') so users never worry about losing work.
+        prompt_example: "Add autosave with a status indicator to the document editor header: save edits after a brief pause, transition smoothly between 'Saving...', 'Saved', and 'Save failed — Retry', and warn before closing only when unsynced edits exist."
+      zh-Hant:
+        name: 自動儲存與狀態指示
+        summary: 在背景持續保存使用者修改，同時於介面清楚顯示即時狀態（「儲存中…」、「已儲存」或「離線重試中」），消除資料遺失的焦慮。
+        prompt_example: "請為文件編輯器頂部加入自動儲存與狀態指示（Autosave with Status Indicator）：輸入暫停後自動存檔，平順切換「儲存中…」、「已儲存」與「儲存失敗・重試」狀態，並僅在有未同步變更時於關閉頁面前提醒。"
+      ja:
+        name: ステータス表示付き自動保存
+        summary: 編集内容をバックグラウンドで継続的に保存しつつ、「保存中…」「保存済み」「オフライン再試行中」などの状態を明示し、作業消失への不安をなくすパターン。
+        prompt_example: "ドキュメントエディタのヘッダーにステータス表示付き自動保存（Autosave with Status Indicator）を実装してください。入力停止後に保存し、「保存中…」「保存済み」「保存失敗・再試行」を切り替え、未同期時のみ離脱警告を出してください。"
+
+  - id: master-detail
+    term: Master-Detail Pattern
+    tags:
+      - ux
+      - navigation
+      - layout
+    related:
+      - spatial-continuity
+      - bulk-actions
+      - url-as-state
+    translations:
+      en:
+        name: Master-Detail Pattern
+        summary: Display a scannable list of items in a persistent side pane alongside the selected item's full detail view, allowing rapid inspection without full-page navigation or losing scroll position.
+        prompt_example: "Refactor the support ticket inbox into a master-detail layout: keep the filterable ticket list on the left with clear active-row highlighting and render the conversation thread in the right pane, collapsing to a stacked drill-down on mobile."
+      zh-Hant:
+        name: 主從檢視模式
+        summary: 在畫面一側常駐可快速瀏覽的項目清單，另一側同步呈現所選項目的完整詳情，讓使用者不必反覆換頁或遺失捲動位置即可高效切換檢視。
+        prompt_example: "請將客服工單收件匣重構為主從檢視模式（Master-Detail Pattern）：左側保留可篩選的工單清單並高亮目前選取列，右側顯示完整對話串，在行動裝置上則自動摺疊為逐層進入視圖。"
+      ja:
+        name: マスター詳細パターン
+        summary: 一覧リストと選択項目の詳細ビューを並べて表示し、画面遷移やスクロール位置の喪失なしに複数の項目を素早く確認・切り替えられるレイアウトパターン。
+        prompt_example: "サポートチケット受信箱をマスター詳細パターン（Master-Detail Pattern）にリファクタリングしてください。左側に選択行を強調した一覧、右側に会話スレッドを表示し、モバイルでは階層遷移に折りたたんでください。"
+
+  - id: inline-validation
+    term: Inline Validation
+    tags:
+      - ux
+      - forms
+      - feedback
+    related:
+      - smart-defaults
+      - actionable-error-state
+      - form-schema-validation
+      - aria-describedby-errors
+    translations:
+      en:
+        name: Inline Validation
+        summary: Validate individual form fields right where the user is typing—following 'reward early, punish late' by showing errors on blur or submit while clearing them immediately once corrected.
+        prompt_example: "Implement inline validation on the signup form: validate email and password rules on blur (never while typing the first character), show specific fix guidance below the field, and clear the error state the instant the input becomes valid."
+      zh-Hant:
+        name: 行內驗證
+        summary: 在表單欄位旁即時檢查輸入內容，遵循「早獎勵、晚懲罰」原則：於失焦或送出時提示明確錯誤，修正為合法值時則立即清除錯誤狀態。
+        prompt_example: "請為註冊表單實作行內驗證（Inline Validation）：在欄位失焦時才檢查電子郵件與密碼規則（不要在剛輸入第一個字時就報錯），於欄位下方提供具體修正建議，並在輸入合規的瞬間立刻消除錯誤提示。"
+      ja:
+        name: インラインバリデーション
+        summary: フォームの各入力欄のすぐそばで検証結果を表示する手法。「早めの成功表示・遅めのエラー表示」に従い、フォーカス離脱時にエラーを出し、修正された瞬間に解消する。
+        prompt_example: "サインアップフォームにインラインバリデーション（Inline Validation）を実装してください。入力途中ではなくフォーカス離脱時にメールとパスワードを検証して具体的な修正案内を直下に表示し、条件を満たした瞬間にエラーを解除してください。"
+
+  - id: actionable-error-state
+    term: Actionable Error State
+    tags:
+      - ux
+      - feedback
+      - resilience
+    related:
+      - inline-validation
+      - empty-state
+      - autosave-with-status
+      - error-boundary
+      - aria-live-region
+    translations:
+      en:
+        name: Actionable Error State
+        summary: An error presentation that explains what went wrong in plain human language, preserves the user's unsaved input, and provides a direct next step such as Retry, Edit, or Contact Support.
+        prompt_example: "Replace the generic 'Something went wrong (500)' alert on checkout with an actionable error state that preserves the entered shipping address, explains that the card was not charged, and offers a one-click 'Retry Payment' button."
+      zh-Hant:
+        name: 可行動錯誤狀態
+        summary: 以白話說明發生問題的原因、完整保留使用者已輸入的內容，並提供「重試」、「修改」或「聯繫支援」等明確下一步操作的錯誤畫面。
+        prompt_example: "請將結帳頁通用的「發生錯誤 (500)」警示改為可行動錯誤狀態（Actionable Error State）：保留已填寫的收件地址、明確告知尚未扣款，並提供一鍵「重新嘗試付款」按鈕。"
+      ja:
+        name: アクション可能なエラー状態
+        summary: 何が起きたかを平易な言葉で説明し、ユーザーの入力内容を保持したまま「再試行」「修正」「サポートへ連絡」などの具体的な回復手段を提示するエラー表示。
+        prompt_example: "チェックアウト画面の汎用的な「エラーが発生しました (500)」表示をアクション可能なエラー状態（Actionable Error State）に改善してください。入力済みの配送先を保持し、未決済であることを明記してワンクリックの再試行ボタンを配置してください。"
+
+  - id: spatial-continuity
+    term: Spatial Continuity
+    tags:
+      - ux
+      - animation
+      - navigation
+    related:
+      - micro-interaction
+      - master-detail
+      - direct-manipulation
+      - view-transitions-api
+    translations:
+      en:
+        name: Spatial Continuity
+        summary: Maintain a coherent visual connection—such as morphing a clicked card into its detail header—so users understand where a new view came from and how to return.
+        prompt_example: "Use spatial continuity when opening a photo gallery item: smoothly expand the thumbnail from its grid position into the lightbox view and collapse it back to the exact slot on close, honoring reduced-motion preferences."
+      zh-Hant:
+        name: 空間連續性
+        summary: 在介面切換時維持物件位置的視覺連貫（例如將點擊的卡片平滑展開為詳情頁標頭），讓使用者自然理解新畫面的來源與返回方向。
+        prompt_example: "請在開啟相簿項目時套用空間連續性（Spatial Continuity）：讓縮圖從網格原位平滑展開至燈箱檢視，關閉時再收合回原本位置，同時尊重系統的減少動態效果偏好設定。"
+      ja:
+        name: 空間的連続性
+        summary: クリックしたカードが詳細ヘッダーへ滑らかに変形するなど、画面遷移の前後で要素の位置関係を視覚的につなぎ、ユーザーが現在地と戻り先を直感的に把握できるようにする設計。
+        prompt_example: "フォトギャラリーを開く際に空間的連続性（Spatial Continuity）を取り入れてください。サムネイルがグリッド上の元の位置からライトボックスへ展開し、閉じるときに同じ位置へ戻るようにし、視差効果を減らす設定にも対応してください。"

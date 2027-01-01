@@ -1,0 +1,450 @@
+domain: security
+topic: authentication-and-access-control
+title:
+  en: Authentication & Access Control
+  zh-Hant: 身分驗證與存取控制
+  ja: 認証とアクセス制御
+description:
+  en: High-leverage security patterns for verifying identities, managing sessions and tokens, and enforcing fine-grained authorization boundaries.
+  zh-Hant: 用於驗證身分、管理工作階段與權杖生命週期，以及落實細粒度授權邊界的高槓桿安全模式。
+  ja: アイデンティティ検証、セッションやトークンのライフサイクル管理、きめ細かな認可境界の強制に不可欠なセキュリティパターン。
+terms:
+  - id: pkce
+    term: PKCE (Proof Key for Code Exchange)
+    tags:
+      - security
+      - oauth
+      - authentication
+    related:
+      - oidc-discovery
+      - jwt-token-rotation
+      - token-binding
+      - broadcast-channel-sync
+    translations:
+      en:
+        name: PKCE (Proof Key for Code Exchange)
+        summary: An OAuth 2.0 extension that binds an authorization code to a dynamically generated code verifier and SHA-256 challenge, preventing code interception attacks on public and confidential clients.
+        prompt_example: "Implement OAuth 2.0 login for the SPA using Authorization Code Flow with PKCE (S256): generate a 64-byte cryptographic `code_verifier`, store it in `sessionStorage`, send the SHA-256 `code_challenge`, and verify it on token exchange without embedding a client secret."
+      zh-Hant:
+        name: PKCE（授權碼交換證明金鑰）
+        summary: 一種 OAuth 2.0 擴充機制，透過動態產生的驗證碼與 SHA-256 挑戰值將授權碼與原始請求綁定，防止公開或機密客戶端的授權碼遭攔截盜用。
+        prompt_example: "請為單頁應用程式實作搭配 PKCE（S256）的 OAuth 2.0 授權碼流程：產生 64 位元組的加密隨機 `code_verifier` 存於 `sessionStorage`，送出 SHA-256 `code_challenge`，並在換取權杖時驗證，且不在前端嵌入 client secret。"
+      ja:
+        name: PKCE（Proof Key for Code Exchange）
+        summary: 動的に生成したコードベリファイアとSHA-256チャレンジで認可コードを元のクライアントに紐付け、認可コード横取り攻撃を防ぐOAuth 2.0拡張仕様。
+        prompt_example: "SPA向けにPKCE（S256）を用いたOAuth 2.0認可コードフローを実装してください。64バイトの暗号論的乱数 `code_verifier` を生成して `sessionStorage` に保存し、SHA-256の `code_challenge` を送信して、クライアントシークレットなしでトークン交換を行ってください。"
+
+  - id: jwt-token-rotation
+    term: Refresh Token Rotation & Reuse Detection
+    tags:
+      - security
+      - jwt
+      - session-management
+    related:
+      - pkce
+      - short-lived-credentials
+      - token-binding
+    translations:
+      en:
+        name: Refresh Token Rotation & Reuse Detection
+        summary: Issue a new refresh token on every refresh request and invalidate the previous one, revoking the entire token family immediately if a previously used token is replayed.
+        prompt_example: "Add refresh token rotation with reuse detection to `POST /auth/refresh`: issue a new opaque refresh token stored as a SHA-256 hash linked to a `family_id`, mark the old token as consumed, and revoke the entire family if a consumed token is presented again."
+      zh-Hant:
+        name: 更新權杖輪換與重用偵測
+        summary: 每次換發存取權杖時同時核發新的更新權杖並作廢舊權杖；若偵測到已作廢的舊權杖再次被送出，立即撤銷整個權杖家族以阻斷盜用。
+        prompt_example: "請為 `POST /auth/refresh` 實作更新權杖輪換與重用偵測（Refresh Token Rotation & Reuse Detection）：以 SHA-256 雜湊儲存綁定 `family_id` 的不透明更新權杖，每次換發時標記舊權杖已使用，若舊權杖遭重放則立刻撤銷該家族所有權杖。"
+      ja:
+        name: リフレッシュトークンローテーションと再利用検知
+        summary: 更新リクエストのたびに新しいリフレッシュトークンを発行して旧トークンを無効化し、使用済みトークンの再送信を検知した場合はトークンファミリー全体を即座に失効させる手法。
+        prompt_example: "`POST /auth/refresh` にリフレッシュトークンローテーションと再利用検知（Refresh Token Rotation & Reuse Detection）を実装してください。`family_id` に紐づく不透明トークンをSHA-256ハッシュで保存し、使用済みトークンが再提示されたらファミリー全体を失効させてください。"
+
+  - id: rbac
+    term: Role-Based Access Control (RBAC)
+    tags:
+      - security
+      - authorization
+      - access-control
+    related:
+      - abac
+      - rebac
+      - fail-closed-authorization
+    translations:
+      en:
+        name: Role-Based Access Control (RBAC)
+        summary: Restrict system actions by assigning fine-grained permissions to roles and mapping users to those roles, keeping authorization policies centralized and auditable.
+        prompt_example: "Refactor route guards to use permission-based RBAC where roles (`owner`, `admin`, `editor`, `viewer`) map to explicit `resource:action` permissions (e.g., `billing:write`), and authorize handlers against permissions rather than hardcoded role names."
+      zh-Hant:
+        name: 角色型存取控制（RBAC）
+        summary: 將細粒度權限指派給角色、再將使用者對應至角色的授權模型，讓權限策略集中管理且易於稽核，避免在業務邏輯中四處硬編碼身分判斷。
+        prompt_example: "請將路由守衛重構為權限導向的 RBAC：將 `owner`、`admin`、`editor`、`viewer` 角色對應至明確的 `resource:action` 權限（例如 `billing:write`），並在處理器中檢查權限而非硬編碼角色名稱。"
+      ja:
+        name: ロールベースアクセス制御（RBAC）
+        summary: 権限をロールに紐付け、ユーザーへロールを割り当てることでアクセスを制御する認可モデル。ポリシーを一元管理し監査性を高める。
+        prompt_example: "ルートガードを権限ベースのRBACにリファクタリングしてください。`owner`・`admin`・`editor`・`viewer` の各ロールを `resource:action` 形式（例：`billing:write`）の明示的な権限にマッピングし、ハンドラ側ではロール名ではなく権限で認可チェックしてください。"
+
+  - id: abac
+    term: Attribute-Based Access Control (ABAC)
+    tags:
+      - security
+      - authorization
+      - policy-engine
+    related:
+      - rbac
+      - rebac
+      - fail-closed-authorization
+    translations:
+      en:
+        name: Attribute-Based Access Control (ABAC)
+        summary: Evaluate authorization decisions dynamically using attributes of the subject, resource, action, and environment (such as department, data classification, IP range, or time window).
+        prompt_example: "Implement an ABAC policy evaluator for document downloads that checks subject `clearance_level >= document.classification`, verifies `subject.region === document.residency_region`, and denies access outside corporate IP ranges for `restricted` files."
+      zh-Hant:
+        name: 屬性型存取控制（ABAC）
+        summary: 依據主體、資源、操作與環境的屬性（例如部門、資料機密等級、IP 網段或時段）動態評估授權決策，滿足複雜情境的合規需求。
+        prompt_example: "請為文件下載實作 ABAC 策略評估器：檢查主體的 `clearance_level >= document.classification`、確認 `subject.region === document.residency_region`，並在下載 `restricted` 檔案時拒絕非公司 IP 網段的請求。"
+      ja:
+        name: 属性ベースアクセス制御（ABAC）
+        summary: 主体・リソース・操作・環境（部署、機密区分、IPレンジ、時間帯など）の属性を組み合わせて動的に認可判定を行うアクセス制御モデル。
+        prompt_example: "ドキュメントダウンロード向けにABACポリシー評価器を実装してください。`clearance_level >= document.classification` と `subject.region === document.residency_region` を検証し、`restricted` ファイルは社内IPレンジ外からのアクセスを拒否してください。"
+
+  - id: rebac
+    term: Relationship-Based Access Control (ReBAC)
+    tags:
+      - security
+      - authorization
+      - graph
+    related:
+      - rbac
+      - abac
+      - tenant-isolation
+      - acl-aware-retrieval
+    translations:
+      en:
+        name: Relationship-Based Access Control (ReBAC)
+        summary: Authorize access by traversing relationship tuples between subjects and resources (such as folder inheritance, team membership, or shared-document links), inspired by Google Zanzibar.
+        prompt_example: "Model workspace, folder, and document sharing with ReBAC relationship tuples (`object#relation@subject`) so a user with `editor` on a parent folder automatically inherits `viewer` and `commenter` access on nested documents."
+      zh-Hant:
+        name: 關聯型存取控制（ReBAC）
+        summary: 透過遍歷主體與資源之間的關聯元組（如資料夾繼承、團隊成員或共享連結）來判斷權限，源自 Google Zanzibar 架構，適合協作型多層級資源授權。
+        prompt_example: "請以 ReBAC 關聯元組（`object#relation@subject`）建模工作區、資料夾與文件的分享權限，讓對上層資料夾擁有 `editor` 關聯的使用者能自動繼承子文件的 `viewer` 與 `commenter` 權限。"
+      ja:
+        name: 関係ベースアクセス制御（ReBAC）
+        summary: 主体とリソース間の関係タプル（フォルダ継承、チーム所属、共有リンクなど）をグラフ探索して認可を行うモデル。Google Zanzibarに着想を得ている。
+        prompt_example: "ワークスペース・フォルダ・ドキュメントの共有権限をReBACの関係タプル（`object#relation@subject`）で設計し、親フォルダに `editor` 関係を持つユーザーが配下のドキュメントに対して `viewer` と `commenter` 権限を自動継承するようにしてください。"
+
+  - id: session-fixation-protection
+    term: Session Fixation Protection
+    tags:
+      - security
+      - session-management
+      - authentication
+    related:
+      - step-up-authentication
+      - jwt-token-rotation
+    translations:
+      en:
+        name: Session Fixation Protection
+        summary: Regenerate the session identifier and invalidate the old session immediately upon login, privilege escalation, or password change so an attacker-planted session ID cannot be hijacked.
+        prompt_example: "Add session fixation protection to the login and MFA verification handlers: destroy the pre-authentication session ID, mint a fresh 256-bit cryptographically random session ID, and set the cookie with `HttpOnly`, `Secure`, and `SameSite=Lax`."
+      zh-Hant:
+        name: 工作階段固定攻擊防護
+        summary: 在登入成功、權限提升或變更密碼時立即重新產生全新的工作階段識別碼並作廢舊識別碼，防止攻擊者事前植入的 Session ID 被用來劫持帳戶。
+        prompt_example: "請在登入與 MFA 驗證處理器加入工作階段固定攻擊防護（Session Fixation Protection）：銷毀驗證前的 Session ID、重新產生 256 位元加密隨機的新 Session ID，並為 Cookie 設定 `HttpOnly`、`Secure` 與 `SameSite=Lax`。"
+      ja:
+        name: セッション固定攻撃対策
+        summary: ログイン、権限昇格、パスワード変更の直後にセッションIDを再生成して旧IDを無効化し、攻撃者が事前に仕掛けたセッションIDの乗っ取りを防ぐ対策。
+        prompt_example: "ログインおよびMFA検証ハンドラにセッション固定攻撃対策（Session Fixation Protection）を追加してください。認証前のセッションIDを破棄して256ビットの暗号論的乱数で新規発行し、`HttpOnly`・`Secure`・`SameSite=Lax` 属性付きCookieを設定してください。"
+
+  - id: webauthn-passkeys
+    term: WebAuthn & Passkeys
+    tags:
+      - security
+      - authentication
+      - fido2
+    related:
+      - step-up-authentication
+      - session-fixation-protection
+    translations:
+      en:
+        name: WebAuthn & Passkeys
+        summary: Phishing-resistant, public-key cryptographic authentication bound to the exact relying-party origin, eliminating shared passwords and SMS/TOTP interception risks.
+        prompt_example: "Implement WebAuthn Passkey registration and login endpoints that issue single-use 32-byte challenges with a 5-minute TTL, verify the `origin`, `rpIdHash`, and `userVerified` flags, and increment/check the authenticator signature counter."
+      zh-Hant:
+        name: WebAuthn 與通行密鑰（Passkeys）
+        summary: 基於非對稱公鑰加密且嚴格綁定網站來源（Origin）的抗網路釣魚驗證標準，徹底消除密碼外洩與簡訊／TOTP 遭中間人攔截的風險。
+        prompt_example: "請實作 WebAuthn Passkey 註冊與登入端點：核發 5 分鐘效期的一次性 32 位元組挑戰值，嚴格驗證 `origin`、`rpIdHash` 與 `userVerified` 旗標，並檢查及更新驗證器的簽章計數器。"
+      ja:
+        name: WebAuthnとパスキー（Passkeys）
+        summary: 公開鍵暗号とリライングパーティのオリジン束縛によりフィッシング耐性を備えた認証方式。パスワード漏洩やSMS・TOTPの中間者攻撃リスクを根本から排除する。
+        prompt_example: "WebAuthnパスキーの登録・ログインエンドポイントを実装してください。有効期限5分の使い捨て32バイトチャレンジを発行し、`origin`・`rpIdHash`・`userVerified` フラグと認証器の署名カウンターを厳密に検証してください。"
+
+  - id: mtls
+    term: Mutual TLS (mTLS)
+    tags:
+      - security
+      - tls
+      - authentication
+    related:
+      - short-lived-credentials
+      - token-binding
+      - sidecar-pattern
+    translations:
+      en:
+        name: Mutual TLS (mTLS)
+        summary: Two-way TLS authentication where both client and server present and verify X.509 certificates against trusted CAs, providing strong cryptographic identity for service-to-service and B2B API traffic.
+        prompt_example: "Configure the internal gRPC server to enforce mTLS using our internal CA bundle, require valid client certificates, and extract the SPIFFE ID from the certificate SAN URI to authorize caller services."
+      zh-Hant:
+        name: 雙向 TLS（mTLS）
+        summary: 客戶端與伺服器雙方皆須出示並驗證 X.509 憑證的雙向加密驗證機制，為微服務間通訊與高敏 B2B API 提供強加密身分保證。
+        prompt_example: "請為內部 gRPC 伺服器啟用雙向 TLS（mTLS）：使用內部 CA 憑證鏈強制驗證客戶端憑證，並從憑證的 SAN URI 擷取 SPIFFE ID 作為呼叫端服務的授權依據。"
+      ja:
+        name: 相互TLS（mTLS）
+        summary: クライアントとサーバーの双方が信頼済みCAのX.509証明書を提示・検証する認証方式。サービス間通信やB2B APIに強固な暗号学的アイデンティティを提供する。
+        prompt_example: "内部gRPCサーバーで社内CAバンドルを用いたmTLSを強制し、有効なクライアント証明書を必須化したうえで、証明書のSAN URIからSPIFFE IDを抽出して呼び出し元サービスを認可してください。"
+
+  - id: oidc-discovery
+    term: OIDC Discovery & JWKS Verification
+    tags:
+      - security
+      - oidc
+      - jwt
+    related:
+      - pkce
+      - fail-closed-authorization
+    translations:
+      en:
+        name: OIDC Discovery & JWKS Verification
+        summary: Dynamically fetch issuer metadata and rotating public signing keys from `.well-known/openid-configuration` and JWKS endpoints while strictly validating `iss`, `aud`, `exp`, and allowed `alg` values.
+        prompt_example: "Implement JWT verification middleware using OIDC Discovery and cached JWKS with key-ID (`kid`) rotation support; strictly pin allowed algorithms to `['RS256', 'ES256']`, reject `alg: none`, and validate `iss`, `aud`, `exp`, and `nbf`."
+      zh-Hant:
+        name: OIDC 探索與 JWKS 金鑰驗證
+        summary: 透過 `.well-known/openid-configuration` 與 JWKS 端點動態取得發行者中繼資料與輪換中的公開驗簽金鑰，並嚴格核對 `iss`、`aud`、`exp` 與允許的簽章演算法。
+        prompt_example: "請實作支援 OIDC Discovery 與快取 JWKS（含 `kid` 金鑰輪換）的 JWT 驗證中介軟體：演算法白名單僅允許 `['RS256', 'ES256']`、拒絕 `alg: none`，並嚴格驗證 `iss`、`aud`、`exp` 與 `nbf`。"
+      ja:
+        name: OIDCディスカバリとJWKS検証
+        summary: "`.well-known/openid-configuration` とJWKSエンドポイントから発行者メタデータとローテーション中の公開鍵を動的に取得し、`iss`・`aud`・`exp`・許可アルゴリズムを厳格に検証する仕組み。"
+        prompt_example: "OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション対応）を用いたJWT検証ミドルウェアを実装してください。許可アルゴリズムを `['RS256', 'ES256']` に固定して `alg: none` を拒否し、`iss`・`aud`・`exp`・`nbf` を検証してください。"
+
+  - id: row-level-security
+    term: Row-Level Security (RLS)
+    tags:
+      - security
+      - database
+      - multi-tenancy
+    related:
+      - tenant-isolation
+      - fail-closed-authorization
+      - connection-pooling
+      - composite-index
+      - acl-aware-retrieval
+    translations:
+      en:
+        name: Row-Level Security (RLS)
+        summary: Enforce tenant and user data isolation directly inside the database engine via per-row policies so even an ORM bug or missing `WHERE` clause cannot leak another tenant's rows.
+        prompt_example: "Enable PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY`) on all tenant-scoped tables, create policies bound to `current_setting('app.tenant_id', true)::uuid`, and set the transaction-local setting via `SET LOCAL` in the request middleware."
+      zh-Hant:
+        name: 資料列層級安全性（RLS）
+        summary: 直接在資料庫引擎層級透過每筆資料列的存取政策強制執行租戶與使用者隔離，即使應用程式 ORM 出錯或漏寫 `WHERE` 條件也不會外洩其他租戶資料。
+        prompt_example: "請在所有租戶資料表啟用 PostgreSQL 資料列層級安全性（`FORCE ROW LEVEL SECURITY`），建立依據 `current_setting('app.tenant_id', true)::uuid` 的政策，並在請求中介軟體中透過交易內 `SET LOCAL` 注入租戶 ID。"
+      ja:
+        name: 行レベルセキュリティ（RLS）
+        summary: データベースエンジン側で行単位のアクセスポリシーを強制し、ORMのバグや `WHERE` 句の書き忘れがあっても他テナントのデータ漏洩を防ぐ仕組み。
+        prompt_example: "全テナントテーブルでPostgreSQLの行レベルセキュリティ（`FORCE ROW LEVEL SECURITY`）を有効にし、`current_setting('app.tenant_id', true)::uuid` に基づくポリシーを作成して、リクエストミドルウェアでトランザクション単位の `SET LOCAL` を設定してください。"
+
+  - id: step-up-authentication
+    term: Step-Up Authentication
+    tags:
+      - security
+      - authentication
+      - mfa
+    related:
+      - webauthn-passkeys
+      - session-fixation-protection
+      - destructive-confirmation
+      - human-in-the-loop
+    translations:
+      en:
+        name: Step-Up Authentication
+        summary: Require fresh, higher-assurance authentication (such as MFA or Passkey re-verification) before permitting sensitive actions like payout changes, API key creation, or account deletion.
+        prompt_example: "Guard `POST /v1/payout-methods` with step-up authentication middleware that checks `session.mfa_verified_at` is within the last 10 minutes; if stale, return HTTP 403 with `error: 'step_up_required'` and an `acr_values` challenge."
+      zh-Hant:
+        name: 進階升級驗證（Step-Up Authentication）
+        summary: 在執行高風險操作（如變更收款帳戶、建立 API 金鑰或刪除帳號）前，要求使用者重新完成高強度驗證（如 MFA 或 Passkey），縮小工作階段遭劫持的損害範圍。
+        prompt_example: "請在 `POST /v1/payout-methods` 加上進階升級驗證（Step-Up Authentication）中介軟體：檢查 `session.mfa_verified_at` 是否在 10 分鐘內，若逾時則回傳 HTTP 403、`error: 'step_up_required'` 與 `acr_values` 驗證挑戰。"
+      ja:
+        name: ステップアップ認証
+        summary: 送金先変更・APIキー発行・アカウント削除などの高リスク操作の直前に、MFAやパスキーによる再認証を追加要求してセッション乗っ取り被害を抑える仕組み。
+        prompt_example: "`POST /v1/payout-methods` にステップアップ認証（Step-Up Authentication）ミドルウェアを配置してください。`session.mfa_verified_at` が10分以内か検証し、期限切れなら `error: 'step_up_required'` と `acr_values` を含むHTTP 403を返してください。"
+
+  - id: short-lived-credentials
+    term: Short-Lived Ephemeral Credentials
+    tags:
+      - security
+      - credentials
+      - zero-trust
+    related:
+      - jwt-token-rotation
+      - mtls
+      - oidc-workload-identity
+      - ephemeral-ci-runner
+    translations:
+      en:
+        name: Short-Lived Ephemeral Credentials
+        summary: Replace static, long-lived secrets and tokens with automatically minted credentials that expire in minutes, shrinking the blast radius of credential leakage.
+        prompt_example: "Replace static IAM access keys in the worker service with short-lived ephemeral credentials obtained via OIDC STS `AssumeRoleWithWebIdentity` (15-minute TTL) and auto-refresh before expiration."
+      zh-Hant:
+        name: 短效期臨時憑證
+        summary: 以數分鐘內自動過期的動態簽發憑證取代靜態長期金鑰，大幅縮短憑證外洩後的可利用時間窗與影響範圍。
+        prompt_example: "請將背景工作服務中的靜態 IAM 存取金鑰替換為透過 OIDC STS `AssumeRoleWithWebIdentity` 取得的短效期臨時憑證（15 分鐘 TTL），並在過期前自動續簽。"
+      ja:
+        name: 短命エフェメラル認証情報
+        summary: 静的な長期シークレットやトークンを数分で失効する動的発行の認証情報に置き換え、漏洩時の被害範囲と悪用可能時間を最小化する設計。
+        prompt_example: "ワーカーサービスの静的IAMアクセスキーを廃止し、OIDC STS `AssumeRoleWithWebIdentity` で取得する短命エフェメラル認証情報（TTL 15分）と期限前自動更新に置き換えてください。"
+
+  - id: token-binding
+    term: Token Binding (DPoP)
+    tags:
+      - security
+      - oauth
+      - cryptography
+    related:
+      - pkce
+      - jwt-token-rotation
+      - mtls
+    translations:
+      en:
+        name: Token Binding (DPoP)
+        summary: Cryptographically bind OAuth access and refresh tokens to a client-held asymmetric key pair (via RFC 9449 DPoP proofs) so stolen bearer tokens cannot be replayed from another machine.
+        prompt_example: "Add OAuth 2.0 DPoP (Demonstrating Proof-of-Possession) support to the token and resource endpoints: verify the `DPoP` header JWT signature, `htm`, `htu`, `jti` replay cache, and match its JWK thumbprint against the token's `cnf.jkt` claim."
+      zh-Hant:
+        name: 權杖綁定（DPoP）
+        summary: 透過 RFC 9449 DPoP 證明將 OAuth 存取與更新權杖加密綁定至客戶端持有的非對稱金鑰對，使遭竊的權杖無法在其他裝置上重放使用。
+        prompt_example: "請為權杖與資源端點加入 OAuth 2.0 DPoP 權杖綁定（Token Binding）：驗證 `DPoP` 標頭 JWT 簽章、`htm`、`htu` 與 `jti` 防重放快取，並核對其 JWK 指紋是否符合權杖的 `cnf.jkt` 宣告。"
+      ja:
+        name: トークンバインディング（DPoP）
+        summary: RFC 9449のDPoP証明によりOAuthアクセストークンやリフレッシュトークンをクライアント保有の鍵ペアに暗号的に束縛し、盗難トークンの別端末からの再利用を防ぐ仕組み。
+        prompt_example: "トークンおよびリソースエンドポイントにOAuth 2.0 DPoP（Token Binding）を実装してください。`DPoP` ヘッダーJWTの署名・`htm`・`htu`・`jti` リプレイ防止キャッシュを検証し、JWKサムプリントがトークンの `cnf.jkt` と一致することを確認してください。"
+
+  - id: fail-closed-authorization
+    term: Fail-Closed Authorization
+    tags:
+      - security
+      - authorization
+      - architecture
+    related:
+      - rbac
+      - abac
+      - row-level-security
+      - acl-aware-retrieval
+    translations:
+      en:
+        name: Fail-Closed Authorization
+        summary: Default every authorization check to DENY when a policy is missing, an identity provider times out, or an exception occurs, ensuring errors never accidentally grant access.
+        prompt_example: "Enforce fail-closed authorization across all API routes: register a global middleware that denies every endpoint by default unless explicitly annotated with a policy guard or `@Public()`, and return 403/503 if the policy service is unreachable."
+      zh-Hant:
+        name: 預設拒絕授權（Fail-Closed）
+        summary: 當找不到授權策略、身分提供者逾時或發生未預期例外時一律預設拒絕存取，確保任何系統錯誤都不會意外放行未授權請求。
+        prompt_example: "請在所有 API 路由落實預設拒絕授權（Fail-Closed Authorization）：註冊全域中介軟體預設拒絕所有端點，除非明確標註權限守衛或 `@Public()`，且策略服務無法連線時一律回傳 403／503。"
+      ja:
+        name: フェイルクローズ認可
+        summary: ポリシー欠落・IdPタイムアウト・例外発生時に必ずアクセスを拒否（デフォルト拒否）する設計原則。障害時に誤って権限を付与してしまう事故を防ぐ。
+        prompt_example: "全APIルートにフェイルクローズ認可（Fail-Closed Authorization）を適用してください。明示的なポリシーガードまたは `@Public()` がないエンドポイントはデフォルトで拒否し、ポリシーサービス到達不能時は403/503を返すグローバルミドルウェアを実装してください。"
+
+  - id: device-authorization-grant
+    term: OAuth 2.0 Device Authorization Grant
+    tags:
+      - security
+      - oauth
+      - cli
+    related:
+      - pkce
+      - short-lived-credentials
+    translations:
+      en:
+        name: OAuth 2.0 Device Authorization Grant
+        summary: A secure OAuth 2.0 flow (RFC 8628) for CLIs and input-constrained devices that delegates browser login to a secondary device via a short user code and rate-limited polling.
+        prompt_example: "Implement RFC 8628 OAuth 2.0 Device Authorization Grant for our CLI login command: return `device_code`, an 8-character `user_code`, and `verification_uri_complete`, enforce `slow_down` polling backoff, and expire unused codes in 10 minutes."
+      zh-Hant:
+        name: OAuth 2.0 裝置授權流程
+        summary: 專為 CLI 工具與輸入受限裝置設計的 OAuth 2.0 流程（RFC 8628），透過短使用者代碼將瀏覽器登入委派至另一台裝置，並以受限速率輪詢換取權杖。
+        prompt_example: "請為我們的 CLI 登入指令實作 RFC 8628 裝置授權流程（Device Authorization Grant）：回傳 `device_code`、8 碼 `user_code` 與 `verification_uri_complete`，強制執行 `slow_down` 輪詢退避，並讓未使用的代碼在 10 分鐘後過期。"
+      ja:
+        name: OAuth 2.0 デバイス認可グラント
+        summary: CLIや入力制限デバイス向けに、短いユーザーコードを使って別端末のブラウザで認証し、レート制御されたポーリングでトークンを取得するOAuth 2.0フロー（RFC 8628）。
+        prompt_example: "CLIログインコマンド向けにRFC 8628のデバイス認可グラント（Device Authorization Grant）を実装してください。`device_code`・8文字の `user_code`・`verification_uri_complete` を返し、`slow_down` バックオフ制御と10分の有効期限を設けてください。"
+
+  - id: impersonation-audit-trail
+    term: Scoped Impersonation & Audit Trail
+    tags:
+      - security
+      - authorization
+      - auditing
+    related:
+      - step-up-authentication
+      - rbac
+      - fail-closed-authorization
+      - audit-log-table
+    translations:
+      en:
+        name: Scoped Impersonation & Audit Trail
+        summary: Allow support engineers to act as a user only with time-limited, read-only or explicitly scoped tokens while recording both `actor_id` and `subject_id` in immutable audit logs.
+        prompt_example: "Implement admin impersonation using RFC 8693 `act` claims: require a ticket ID and step-up MFA, cap sessions to 30 minutes with read-only scope by default, block billing/password mutations, and log both `actor_id` and `impersonated_user_id` on every request."
+      zh-Hant:
+        name: 受限權限模擬與稽核軌跡
+        summary: 僅允許客服或維運人員以短時效、唯讀或明確受限的權杖模擬使用者操作，同時在不可變稽核日誌中並存紀錄實際操作者 `actor_id` 與被模擬者 `subject_id`。
+        prompt_example: "請使用 RFC 8693 `act` 宣告實作管理員帳號模擬（Scoped Impersonation）：要求填入工單編號並通過升級 MFA，預設限制為 30 分鐘唯讀權限、封鎖帳務與密碼修改，並在每次請求記錄 `actor_id` 與 `impersonated_user_id`。"
+      ja:
+        name: スコープ限定なりすましと監査証跡
+        summary: サポート担当者がユーザー代理操作を行う際、短時間かつ読み取り専用等の限定スコープトークンのみを許可し、実際の操作者 `actor_id` と対象者 `subject_id` の双方を監査ログに記録する設計。
+        prompt_example: "RFC 8693の `act` クレームを用いて管理者なりすまし機能（Scoped Impersonation）を実装してください。チケットIDとステップアップMFAを必須とし、デフォルト30分の読み取り専用に制限して課金・パスワード変更を禁止し、全リクエストで `actor_id` と `impersonated_user_id` を記録してください。"
+
+  - id: tenant-isolation
+    term: Multi-Tenant Isolation
+    tags:
+      - security
+      - multi-tenancy
+      - architecture
+    related:
+      - row-level-security
+      - rebac
+      - fail-closed-authorization
+      - connection-pooling
+      - competing-consumers
+      - acl-aware-retrieval
+    translations:
+      en:
+        name: Multi-Tenant Isolation
+        summary: Enforce strict logical or physical separation across databases, caches, object storage prefixes, and background queues so one customer tenant can never read or influence another tenant's data.
+        prompt_example: "Audit and enforce multi-tenant isolation across the stack: derive `tenant_id` exclusively from verified auth tokens (never request bodies), prefix all Redis cache keys and S3 paths with `tenant:{id}:`, and enforce PostgreSQL RLS on all queries."
+      zh-Hant:
+        name: 多租戶隔離
+        summary: 在資料庫、快取、物件儲存前綴與背景佇列全面落實嚴格的邏輯或實體隔離，確保任何單一租戶都無法讀取或影響其他租戶的資料。
+        prompt_example: "請全面落實多租戶隔離（Multi-Tenant Isolation）：`tenant_id` 僅能取自已驗證的權杖（絕不信任請求本文），所有 Redis 快取鍵與 S3 路徑皆加上 `tenant:{id}:` 前綴，並在所有資料庫查詢強制套用 PostgreSQL RLS。"
+      ja:
+        name: マルチテナント分離
+        summary: データベース・キャッシュ・オブジェクトストレージのプレフィックス・非同期キュー全体で論理的または物理的な境界を強制し、テナント間のデータ越境を防ぐ設計。
+        prompt_example: "スタック全体でマルチテナント分離（Multi-Tenant Isolation）を徹底してください。`tenant_id` は検証済みトークンからのみ取得し（リクエストボディは信用しない）、全RedisキーとS3パスに `tenant:{id}:` プレフィックスを付け、全クエリにPostgreSQL RLSを適用してください。"
+
+  - id: api-key-scoping
+    term: Scoped API Keys & Prefixing
+    tags:
+      - security
+      - api
+      - authentication
+    related:
+      - short-lived-credentials
+      - rbac
+      - rate-limiting
+      - model-context-protocol
+    translations:
+      en:
+        name: Scoped API Keys & Prefixing
+        summary: Issue high-entropy API keys with identifiable prefixes (for secret scanning), fine-grained permission scopes, expiration dates, and hashed storage so keys are shown only once at creation.
+        prompt_example: "Design an API key service that generates keys formatted as `sk_live_<32-byte-base62>`, stores only the key prefix and SHA-256 hash in the database, requires explicit permission scopes and optional IP allowlists, and supports instant revocation."
+      zh-Hant:
+        name: 權限限定 API 金鑰與前綴設計
+        summary: 核發具可識別前綴（便於金鑰外洩掃描）、細粒度權限範圍與效期的高熵 API 金鑰，僅於建立時顯示一次且資料庫僅儲存雜湊值。
+        prompt_example: "請設計 API 金鑰管理服務：產生 `sk_live_<32-byte-base62>` 格式的高熵金鑰，資料庫僅儲存前綴與 SHA-256 雜湊值，強制指定細粒度權限範圍與選填 IP 白名單，並支援即時撤銷。"
+      ja:
+        name: スコープ限定APIキーとプレフィックス設計
+        summary: シークレットスキャンで検知可能な識別プレフィックス、細かな権限スコープ、有効期限を備えた高エントロピーAPIキーを発行し、ハッシュ化して保存する設計。
+        prompt_example: "`sk_live_<32-byte-base62>` 形式のAPIキー発行サービスを設計してください。DBにはプレフィックスとSHA-256ハッシュのみを保存し、明示的な権限スコープと任意のIP許可リストを必須とし、即時失効に対応させてください。"

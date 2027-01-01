@@ -1,0 +1,410 @@
+domain: devops
+topic: containers-and-orchestration
+title:
+  en: Containers & Orchestration
+  zh-Hant: 容器化與編排架構
+  ja: コンテナとオーケストレーション
+description:
+  en: Production container engineering and Kubernetes orchestration patterns for lean images, resilient scheduling, and hardened runtime lifecycles.
+  zh-Hant: 打造精簡映像檔、高韌性排程與安全執行期生命週期的正式環境容器化與 Kubernetes 編排模式。
+  ja: 軽量なイメージ構築、耐障害性の高いスケジューリング、堅牢なランタイムライフサイクルを実現するための本番コンテナおよびKubernetesオーケストレーションパターン。
+terms:
+  - id: multi-stage-docker-build
+    term: Multi-Stage Docker Build
+    tags:
+      - devops
+      - containers
+      - docker
+      - build-optimization
+    related:
+      - distroless-image
+      - docker-layer-caching
+      - ephemeral-testcontainers
+    translations:
+      en:
+        name: Multi-Stage Docker Build
+        summary: Separate build-time compilers and dev dependencies from the final runtime image using multiple `FROM` stages so production containers stay minimal and reduce attack surface.
+        prompt_example: "Refactor this Dockerfile into a multi-stage Docker build: compile the TypeScript app in a `node:22-alpine` builder stage, prune devDependencies, and copy only `dist/` and production `node_modules` into the final runtime stage."
+      zh-Hant:
+        name: 多階段 Docker 建置
+        summary: 透過多個 `FROM` 階段將編譯工具與開發相依套件隔離在建置階段，最終映像檔僅保留執行期所需檔案，大幅縮小體積並降低攻擊面。
+        prompt_example: "請將這個 Dockerfile 重構為多階段 Docker 建置（Multi-Stage Docker Build）：在 `node:22-alpine` 建置階段編譯 TypeScript 並移除 devDependencies，最後只將 `dist/` 與正式環境的 `node_modules` 複製到執行階段映像檔。"
+      ja:
+        name: マルチステージDockerビルド
+        summary: 複数の `FROM` ステージを用いてビルド用コンパイラや開発依存関係を最終ランタイムイメージから分離し、本番コンテナを軽量化しつつ攻撃対象面を削減する手法。
+        prompt_example: "このDockerfileをマルチステージDockerビルド（Multi-Stage Docker Build）にリファクタリングしてください。`node:22-alpine` のビルダーでTypeScriptをコンパイルし、最終ステージには `dist/` と本番用 `node_modules` のみをコピーしてください。"
+
+  - id: distroless-image
+    term: Distroless Image
+    tags:
+      - devops
+      - containers
+      - security
+      - hardening
+    related:
+      - multi-stage-docker-build
+      - non-root-container
+      - ephemeral-debug-container
+      - seccomp-apparmor
+      - principle-of-least-privilege
+    translations:
+      en:
+        name: Distroless Image
+        summary: A minimal container base image containing only the application and its runtime dependencies without a shell, package manager, or OS utilities, minimizing CVEs and post-exploitation footholds.
+        prompt_example: "Switch the final stage of our Go service Dockerfile to `gcr.io/distroless/static-debian12:nonroot`, compile a statically linked binary with `CGO_ENABLED=0`, and verify no shell is included."
+      zh-Hant:
+        name: 無發行版極簡映像檔
+        summary: 僅包含應用程式與必要執行期相依函式庫、完全移除 Shell 與套件管理器的極簡基礎映像檔，可大幅減少 CVE 漏洞與入侵後的橫向移動工具。
+        prompt_example: "請將 Go 服務 Dockerfile 的最終階段改用無發行版極簡映像檔（Distroless Image）`gcr.io/distroless/static-debian12:nonroot`，搭配 `CGO_ENABLED=0` 編譯靜態執行檔，並確認映像檔內不含 Shell。"
+      ja:
+        name: ディストロレスイメージ
+        summary: シェルやパッケージマネージャ、OSユーティリティを一切省き、アプリケーションと最小限のランタイム依存のみを含むベースイメージ。CVE削減と侵入後の攻撃手段の排除に有効。
+        prompt_example: "GoサービスのDockerfileの最終ステージをディストロレスイメージ（Distroless Image）`gcr.io/distroless/static-debian12:nonroot` に変更し、`CGO_ENABLED=0` で静的リンクバイナリをビルドしてください。"
+
+  - id: docker-layer-caching
+    term: Docker Layer Caching
+    tags:
+      - devops
+      - containers
+      - docker
+      - build-optimization
+    related:
+      - multi-stage-docker-build
+    translations:
+      en:
+        name: Docker Layer Caching
+        summary: Order Dockerfile instructions from least-frequently to most-frequently changed and leverage BuildKit `--mount=type=cache` so unchanged dependency layers are reused across builds.
+        prompt_example: "Optimize our Dockerfile for Docker layer caching: copy `package.json` and `pnpm-lock.yaml` before source files, use BuildKit `--mount=type=cache,target=/root/.local/share/pnpm/store`, and keep `COPY . .` as late as possible."
+      zh-Hant:
+        name: Docker 映像層快取
+        summary: 依檔案變動頻率由低到高排列 Dockerfile 指令並搭配 BuildKit `--mount=type=cache`，讓未異動的相依套件層在重建時直接命中快取，大幅縮短建置時間。
+        prompt_example: "請針對 Docker 映像層快取（Docker Layer Caching）最佳化 Dockerfile：先複製 `package.json` 與 `pnpm-lock.yaml` 再安裝相依套件，使用 BuildKit `--mount=type=cache` 快取 pnpm store，並將 `COPY . .` 移到最後。"
+      ja:
+        name: Dockerレイヤーキャッシュ
+        summary: 変更頻度の低い命令から順にDockerfileを記述し、BuildKitの `--mount=type=cache` を活用して未変更の依存関係レイヤーを再利用することでビルド時間を短縮する最適化手法。
+        prompt_example: "Dockerレイヤーキャッシュ（Docker Layer Caching）を最適化してください。ソースコードより先に `package.json` と `pnpm-lock.yaml` をコピーし、BuildKitの `--mount=type=cache` でpnpmストアをキャッシュして `COPY . .` を最後に配置してください。"
+
+  - id: non-root-container
+    term: Non-Root Container User
+    tags:
+      - devops
+      - containers
+      - security
+      - kubernetes
+    related:
+      - distroless-image
+      - ephemeral-debug-container
+      - seccomp-apparmor
+      - principle-of-least-privilege
+    translations:
+      en:
+        name: Non-Root Container User
+        summary: "Run container processes under an unprivileged numeric UID/GID with `runAsNonRoot: true` and `allowPrivilegeEscalation: false` to limit blast radius if a container breakout occurs."
+        prompt_example: "Harden the Dockerfile and Kubernetes Deployment to run as a non-root container user (UID 10001), set `runAsNonRoot: true`, `allowPrivilegeEscalation: false`, and drop all Linux capabilities (`drop: [ALL]`)."
+      zh-Hant:
+        name: 非 Root 容器執行身分
+        summary: "以低權限的數值型 UID/GID 執行容器行程，並搭配 `runAsNonRoot: true` 與停用提權設定，降低容器逃逸時的系統受損範圍。"
+        prompt_example: "請強化 Dockerfile 與 Kubernetes Deployment，改以非 Root 容器執行身分（Non-Root Container User，UID 10001）啟動，設定 `runAsNonRoot: true`、`allowPrivilegeEscalation: false`，並移除所有 Linux capabilities（`drop: [ALL]`）。"
+      ja:
+        name: 非Rootコンテナ実行ユーザー
+        summary: "特権のない数値UID/GIDでコンテナプロセスを実行し、`runAsNonRoot: true` や権限昇格禁止を設定することで、コンテナ脱出時の被害範囲を最小化するセキュリティ対策。"
+        prompt_example: "DockerfileとKubernetes Deploymentを非Rootコンテナ実行ユーザー（UID 10001）で動作するように堅牢化し、`runAsNonRoot: true`、`allowPrivilegeEscalation: false`、および全Linux capabilitiesの削除（`drop: [ALL]`）を設定してください。"
+
+  - id: ephemeral-debug-container
+    term: Ephemeral Debug Container
+    tags:
+      - devops
+      - kubernetes
+      - containers
+      - debugging
+    related:
+      - distroless-image
+      - non-root-container
+    translations:
+      en:
+        name: Ephemeral Debug Container
+        summary: "Attach a temporary troubleshooting container (`kubectl debug`) into a running pod's process namespace to inspect distroless or minimal workloads without bloating production images with shells or debug tools."
+        prompt_example: "Document a production troubleshooting workflow using Kubernetes ephemeral debug containers (`kubectl debug -it pod/api-1 --image=nicolaka/netshoot --target=api`) and RBAC rules scoping `pods/ephemeralcontainers` update access to on-call SREs."
+      zh-Hant:
+        name: 臨時除錯容器
+        summary: "透過 `kubectl debug` 動態掛載臨時診斷容器並共享目標 Pod 的行程命名空間，無需在正式環境的極簡或 Distroless 映像檔內建 Shell 與除錯工具即可線上排錯。"
+        prompt_example: "請為無 Shell 的正式環境 Pod 撰寫臨時除錯容器（Ephemeral Debug Container）排錯指引（`kubectl debug -it pod/api-1 --image=nicolaka/netshoot --target=api`），並補上僅授權值班 SRE 操作 `pods/ephemeralcontainers` 的 RBAC 規則。"
+      ja:
+        name: エフェメラルデバッグコンテナ
+        summary: "`kubectl debug` で稼働中Podのプロセス名前空間へ一時的な調査用コンテナをアタッチし、本番イメージにシェルや診断ツールを含めずにディストロレスコンテナをトラブルシュートするKubernetes機能。"
+        prompt_example: "ディストロレス本番Pod向けにエフェメラルデバッグコンテナ（`kubectl debug -it pod/api-1 --image=nicolaka/netshoot --target=api`）を使った障害調査手順と、オンコールSREに限定した `pods/ephemeralcontainers` のRBAC定義を作成してください。"
+
+  - id: liveness-probe
+    term: Liveness Probe
+    tags:
+      - devops
+      - kubernetes
+      - reliability
+      - health-checks
+    related:
+      - readiness-probe
+      - startup-probe
+    translations:
+      en:
+        name: Liveness Probe
+        summary: A periodic container health check that signals Kubernetes to restart a pod when the process is deadlocked or unrecoverable, deliberately avoiding external dependency checks to prevent cascading restarts.
+        prompt_example: "Add an HTTP `livenessProbe` on `/healthz/live` that checks only process responsiveness without querying PostgreSQL or Redis, with `periodSeconds: 10` and `failureThreshold: 3`."
+      zh-Hant:
+        name: 存活探針
+        summary: 定期檢查容器行程是否陷入死結或無法自行恢復的健康探測機制；為避免引發連鎖重啟風暴，探針不應檢查外部資料庫或下游相依服務。
+        prompt_example: "請為 Deployment 加上 HTTP 存活探針（Liveness Probe）指向 `/healthz/live`，僅驗證行程本身可回應而不查詢 PostgreSQL 或 Redis，並設定 `periodSeconds: 10` 與 `failureThreshold: 3`。"
+      ja:
+        name: ライブネスプローブ
+        summary: コンテナプロセスがデッドロックや回復不能な状態に陥っていないかを定期監視し、異常時にKubernetesへ再起動を促すヘルスチェック。連鎖再起動を防ぐため外部DBへの疎通確認は含めないのが鉄則。
+        prompt_example: "`/healthz/live` に対してHTTPライブネスプローブ（Liveness Probe）を設定してください。PostgreSQLやRedisへの問い合わせは行わずプロセス応答のみを確認し、`periodSeconds: 10`、`failureThreshold: 3` としてください。"
+
+  - id: readiness-probe
+    term: Readiness Probe
+    tags:
+      - devops
+      - kubernetes
+      - reliability
+      - health-checks
+    related:
+      - liveness-probe
+      - startup-probe
+      - graceful-shutdown
+    translations:
+      en:
+        name: Readiness Probe
+        summary: A Kubernetes probe that controls whether a pod is added to Service endpoints and receives live traffic, removing overwhelmed or warming-up pods without killing them.
+        prompt_example: "Implement a `/healthz/ready` endpoint and Kubernetes `readinessProbe` that verifies the database connection pool and cache are warm, returning 503 during startup or shutdown drain."
+      zh-Hant:
+        name: 就緒探針
+        summary: 決定 Pod 是否已準備好加入 Service 端點並接收實際流量的探測機制；當服務尚未預熱完成或正在關閉排空時，會將其移出負載平衡而不直接殺掉容器。
+        prompt_example: "請實作 `/healthz/ready` 端點與 Kubernetes 就緒探針（Readiness Probe），確認資料庫連線池與快取已就緒，並在啟動未完成或收到關閉訊號排空連線時回傳 503。"
+      ja:
+        name: レディネスプローブ
+        summary: PodがServiceのエンドポイントに登録され実トラフィックを受信できる状態かを判定するプローブ。ウォームアップ中や過負荷時のPodを再起動せずトラフィックから切り離すために使う。
+        prompt_example: "DBコネクションプールとキャッシュの初期化完了を確認する `/healthz/ready` エンドポイントとKubernetes `readinessProbe` を実装し、起動直後やシャットダウンのドレイン中は503を返すようにしてください。"
+
+  - id: startup-probe
+    term: Startup Probe
+    tags:
+      - devops
+      - kubernetes
+      - reliability
+      - health-checks
+    related:
+      - liveness-probe
+      - readiness-probe
+    translations:
+      en:
+        name: Startup Probe
+        summary: A one-time initialization probe that suspends liveness and readiness checks until a slow-starting container finishes booting, preventing premature restart loops without inflating liveness thresholds.
+        prompt_example: "Configure a `startupProbe` on `/healthz/live` with `failureThreshold: 30` and `periodSeconds: 5` so the JVM service has up to 150 seconds to boot before the tighter `livenessProbe` takes over."
+      zh-Hant:
+        name: 啟動探針
+        summary: 專為啟動較慢的容器設計的一次性初始化探測機制，在容器完全啟動前暫緩執行存活與就緒探針，避免容器因啟動時間較長而陷入無限重啟迴圈。
+        prompt_example: "請在 `/healthz/live` 設定啟動探針（Startup Probe），配置 `failureThreshold: 30` 與 `periodSeconds: 5`，讓 JVM 服務最多有 150 秒完成啟動，之後再由較嚴格的 `livenessProbe` 接手監控。"
+      ja:
+        name: スタートアッププローブ
+        summary: 起動に時間がかかるコンテナの初期化完了までライブネスおよびレディネスプローブを保留するプローブ。ライブネス閾値を緩めずに起動途中の強制再起動ループを防げる。
+        prompt_example: "JVMサービスの起動に最大150秒確保できるよう、`/healthz/live` に `failureThreshold: 30`・`periodSeconds: 5` のスタートアッププローブ（Startup Probe）を設定し、起動完了後に厳格な `livenessProbe` へ切り替わるようにしてください。"
+
+  - id: horizontal-pod-autoscaler
+    term: Horizontal Pod Autoscaler (HPA)
+    tags:
+      - devops
+      - kubernetes
+      - autoscaling
+      - capacity
+    related:
+      - resource-requests-and-limits
+      - pod-disruption-budget
+      - load-shedding
+      - backpressure
+      - competing-consumers
+      - spike-load-testing
+    translations:
+      en:
+        name: Horizontal Pod Autoscaler (HPA)
+        summary: Automatically scale the replica count of a Kubernetes workload based on CPU, memory, or custom metrics (such as queue depth or RPS) with configurable stabilization windows to prevent thrashing.
+        prompt_example: "Write a Kubernetes `HorizontalPodAutoscaler` (`autoscaling/v2`) scaling the worker deployment between 3 and 25 replicas based on an average CPU utilization of 70% and custom queue depth metric, with a 300s `scaleDown.stabilizationWindowSeconds`."
+      zh-Hant:
+        name: 水平 Pod 自動擴縮器（HPA）
+        summary: 依據 CPU、記憶體或自訂業務指標（如佇列深度、每秒請求數）自動調整 Kubernetes 副本數，並透過冷卻穩定視窗防止頻繁擴縮震盪。
+        prompt_example: "請撰寫 `autoscaling/v2` 的水平 Pod 自動擴縮器（HPA），讓 Worker Deployment 依據平均 CPU 使用率 70% 與自訂佇列深度指標在 3 到 25 個副本間自動擴縮，並將縮容穩定視窗 `scaleDown.stabilizationWindowSeconds` 設為 300 秒。"
+      ja:
+        name: Horizontal Pod Autoscaler（HPA）
+        summary: CPU・メモリ使用率やキュー長・RPSなどのカスタムメトリクスに応じてKubernetesのレプリカ数を自動増減し、安定化ウィンドウでフラッピングを防ぐオートスケーラー。
+        prompt_example: "Worker Deploymentを3〜25レプリカの範囲で自動スケーリングする `autoscaling/v2` のHPAを作成してください。平均CPU使用率70%とカスタムのキュー長メトリクスを基準とし、`scaleDown.stabilizationWindowSeconds` を300秒に設定してください。"
+
+  - id: pod-disruption-budget
+    term: Pod Disruption Budget (PDB)
+    tags:
+      - devops
+      - kubernetes
+      - reliability
+      - availability
+    related:
+      - pod-anti-affinity
+      - graceful-shutdown
+      - horizontal-pod-autoscaler
+    translations:
+      en:
+        name: Pod Disruption Budget (PDB)
+        summary: A Kubernetes policy that caps how many pods of a replicated service can be voluntarily evicted simultaneously during node drains, cluster upgrades, or autoscaler scale-ins.
+        prompt_example: "Create a `PodDisruptionBudget` for the checkout service with `minAvailable: 2` (matching a 3-replica minimum) so node upgrades never take down all instances concurrently."
+      zh-Hant:
+        name: Pod 中斷預算（PDB）
+        summary: 限制在節點排空、叢集升級或自動縮容等計畫性維護期間，同一服務最多可同時驅逐的 Pod 數量，確保服務維持最低可用副本數。
+        prompt_example: "請為結帳服務建立 Pod 中斷預算（Pod Disruption Budget），設定 `minAvailable: 2`（搭配至少 3 個副本），確保節點升級時不會同時中斷所有執行個體。"
+      ja:
+        name: Pod Disruption Budget（PDB）
+        summary: ノードのドレインやクラスタアップグレードなどの計画的な停止時に、同時に退避可能なPod数を制限してサービスの最低可用性を保証するKubernetesポリシー。
+        prompt_example: "最小3レプリカ構成の決済サービス向けに、`minAvailable: 2` を指定したPod Disruption Budget（PDB）を作成し、ノード更新時に全インスタンスが同時に停止しないようにしてください。"
+
+  - id: resource-requests-and-limits
+    term: Resource Requests and Limits
+    tags:
+      - devops
+      - kubernetes
+      - scheduling
+      - performance
+    related:
+      - horizontal-pod-autoscaler
+      - connection-pooling
+      - stress-breakpoint-testing
+    translations:
+      en:
+        name: Resource Requests and Limits
+        summary: Declare guaranteed CPU/memory reservations (`requests`) for scheduling and upper ceilings (`limits`) for cgroup enforcement to prevent noisy-neighbor starvation and unexpected OOMKills.
+        prompt_example: "Set explicit Kubernetes `resources.requests` (`cpu: 250m`, `memory: 512Mi`) and `resources.limits` (`memory: 512Mi`, omitting CPU limit to avoid CFS throttling) so the pod gets predictable memory sizing and HPA baseline calculations."
+      zh-Hant:
+        name: 資源請求與上限
+        summary: 在 Kubernetes 中宣告排程保留量（`requests`）與 cgroup 強制上限（`limits`），防止鄰居效應造成資源搶占、CFS CPU 節流或非預期的 OOMKill。
+        prompt_example: "請為 Pod 設定明確的資源請求與上限（Resource Requests and Limits）：`requests` 設為 `cpu: 250m`、`memory: 512Mi`，`limits` 僅鎖定 `memory: 512Mi`（省略 CPU limit 以避免 CFS 節流），確保記憶體穩定並提供 HPA 計算基準。"
+      ja:
+        name: リソースリクエストとリミット
+        summary: スケジューリング時の保証量（`requests`）とcgroupによる上限（`limits`）を宣言し、ノイジーネイバーによるリソース枯渇や予期せぬOOMKill、CPUスロットリングを防ぐ設定。
+        prompt_example: "Kubernetes Podに明示的なリソースリクエスト（`cpu: 250m`, `memory: 512Mi`）とメモリリミット（`memory: 512Mi`）を設定してください。CFSスロットリングを避けるためCPUリミットは省略し、HPAの基準値が正確に算出されるようにしてください。"
+
+  - id: sidecar-pattern
+    term: Sidecar Pattern
+    tags:
+      - devops
+      - kubernetes
+      - architecture
+      - containers
+    related:
+      - init-container
+      - mtls
+      - zero-trust-networking
+    translations:
+      en:
+        name: Sidecar Pattern
+        summary: Co-locate a helper container inside the same Kubernetes Pod to handle cross-cutting operational concerns—such as mTLS proxying, log shipping, or secret syncing—without coupling them to application code.
+        prompt_example: "Add a Kubernetes native sidecar container (`initContainers` with `restartPolicy: Always`) running Cloud SQL Auth Proxy alongside the API container so it starts before the app and terminates cleanly after the app exits."
+      zh-Hant:
+        name: 邊車模式
+        summary: 在同一個 Kubernetes Pod 內並行部署輔助容器，負責 mTLS 代理、日誌收集或憑證同步等橫切維運功能，避免將基礎設施邏輯耦合進應用程式碼。
+        prompt_example: "請使用 Kubernetes 原生邊車模式（Sidecar Pattern，在 `initContainers` 中設定 `restartPolicy: Always`），將 Cloud SQL Auth Proxy 與 API 容器部署於同一 Pod，確保代理先於主程式啟動並在主程式結束後才關閉。"
+      ja:
+        name: サイドカーパターン
+        summary: 同一Kubernetes Pod内に補助コンテナを同居させ、mTLSプロキシ・ログ転送・シークレット同期などの横断的関心事をアプリコードから分離して担わせる設計パターン。
+        prompt_example: "Kubernetesネイティブのサイドカーパターン（`initContainers` に `restartPolicy: Always` を指定）を使ってCloud SQL Auth ProxyをAPIコンテナと同居させ、アプリより先に起動しアプリ終了後にクリーンに停止するようにしてください。"
+
+  - id: init-container
+    term: Init Container
+    tags:
+      - devops
+      - kubernetes
+      - lifecycle
+      - containers
+    related:
+      - sidecar-pattern
+      - startup-probe
+      - secrets-manager-injection
+    translations:
+      en:
+        name: Init Container
+        summary: A specialized container that runs to completion before main application containers start, used for prerequisite tasks like schema readiness checks, config generation, or secret fetching.
+        prompt_example: "Add an `initContainer` to the Deployment that waits for the upstream Postgres service to accept connections and fetches runtime config files into a shared `emptyDir` volume before the main app container starts."
+      zh-Hant:
+        name: 初始化容器
+        summary: 在主應用程式容器啟動前先執行並必須成功結束的專用容器，常用於等待相依服務就緒、產生設定檔或預先拉取密鑰至共享磁碟區。
+        prompt_example: "請在 Deployment 加入初始化容器（Init Container），等待上游 PostgreSQL 服務可接受連線並將執行期設定檔寫入共享的 `emptyDir` 磁碟區後，再啟動主應用程式容器。"
+      ja:
+        name: Initコンテナ
+        summary: メインのアプリケーションコンテナが起動する前に順次実行され、完了することが保証される専用コンテナ。依存サービスの待機や設定ファイルの生成、シークレット取得などに利用する。
+        prompt_example: "DeploymentにInitコンテナ（Init Container）を追加し、PostgreSQLへの接続可能を確認したうえで共有 `emptyDir` ボリュームへ設定ファイルを配置してからメインコンテナが起動するようにしてください。"
+
+  - id: pod-anti-affinity
+    term: Pod Anti-Affinity
+    tags:
+      - devops
+      - kubernetes
+      - scheduling
+      - availability
+    related:
+      - pod-disruption-budget
+      - leader-election
+    translations:
+      en:
+        name: Pod Anti-Affinity
+        summary: Scheduling rules (or `topologySpreadConstraints`) that spread replicas of the same service across distinct nodes and availability zones so a single host or zone outage cannot take down the workload.
+        prompt_example: "Add `topologySpreadConstraints` and preferred `podAntiAffinity` on `topology.kubernetes.io/zone` and `kubernetes.io/hostname` so our API replicas are evenly distributed across availability zones and nodes."
+      zh-Hant:
+        name: Pod 反親和性
+        summary: 透過排程規則（或 `topologySpreadConstraints`）將同一服務的副本分散部署至不同節點與可用區，避免單一主機或機房故障導致整個服務中斷。
+        prompt_example: "請在 Deployment 加入 `topologySpreadConstraints` 與基於 `topology.kubernetes.io/zone` 和 `kubernetes.io/hostname` 的 Pod 反親和性（Pod Anti-Affinity），確保 API 副本均勻分散於不同可用區與節點。"
+      ja:
+        name: Podアンチアフィニティ
+        summary: 同一サービスのレプリカを異なるノードやアベイラビリティゾーンに分散配置するスケジューリング規則。単一ホストやゾーン障害による全停止を防ぐ。
+        prompt_example: "`topology.kubernetes.io/zone` と `kubernetes.io/hostname` をキーにした `topologySpreadConstraints` と推奨Podアンチアフィニティ（Pod Anti-Affinity）を設定し、APIレプリカが複数ゾーン・ノードに均等分散されるようにしてください。"
+
+  - id: kubernetes-network-policy
+    term: Kubernetes NetworkPolicy
+    tags:
+      - devops
+      - kubernetes
+      - security
+      - networking
+    related:
+      - non-root-container
+      - sidecar-pattern
+      - zero-trust-networking
+      - egress-filtering
+    translations:
+      en:
+        name: Kubernetes NetworkPolicy
+        summary: A declarative Layer 3/4 firewall specification in Kubernetes that enforces default-deny ingress/egress rules and explicitly allows only necessary pod-to-pod and external traffic.
+        prompt_example: "Write a default-deny `NetworkPolicy` for the `payments` namespace, plus an explicit allow policy permitting ingress only from `api-gateway` pods on port 8080 and egress only to DNS and the Postgres CIDR."
+      zh-Hant:
+        name: Kubernetes 網路原則
+        summary: 在 Kubernetes 中以宣告式定義 Layer 3/4 防火牆規則，預設封鎖所有進出流量並僅明確放行必要的 Pod 間與外部連線，落實微隔離安全架構。
+        prompt_example: "請為 `payments` 命名空間撰寫預設全部拒絕的 Kubernetes 網路原則（NetworkPolicy），並新增白名單規則：僅允許來自 `api-gateway` Pod 的 8080 埠入口流量，以及通往 DNS 與 Postgres CIDR 的出口流量。"
+      ja:
+        name: Kubernetes NetworkPolicy
+        summary: Kubernetes上でL3/L4のファイアウォール規則を宣言的に定義し、デフォルト拒否を基本として必要なPod間・外部通信のみを明示的に許可するマイクロセグメンテーション機能。
+        prompt_example: "`payments` ネームスペース向けにデフォルト拒否のKubernetes NetworkPolicyを作成し、さらに `api-gateway` Podからのポート8080インバウンド通信とDNS・Postgres CIDRへのアウトバウンド通信のみを許可するポリシーを追加してください。"
+
+  - id: image-digest-pinning
+    term: Image Digest Pinning
+    tags:
+      - devops
+      - containers
+      - supply-chain
+      - reproducibility
+    related:
+      - distroless-image
+      - sbom
+    translations:
+      en:
+        name: Image Digest Pinning
+        summary: Reference container base images and deployment manifests by immutable SHA-256 digest (`image@sha256:...`) instead of mutable tags like `:latest` to guarantee identical builds and prevent tag-hijacking attacks.
+        prompt_example: "Pin all `FROM` base images in our Dockerfiles and Helm `values.yaml` using immutable SHA-256 image digests (`node:22-alpine@sha256:...`) instead of mutable version tags."
+      zh-Hant:
+        name: 映像檔摘要釘選
+        summary: 以不可變的 SHA-256 摘要（`image@sha256:...`）取代可變標籤（如 `:latest`）來參照基礎映像檔與部署清單，確保建置完全可重現並防範標籤遭竄改的供應鏈攻擊。
+        prompt_example: "請將 Dockerfile 中的所有 `FROM` 基礎映像檔與 Helm `values.yaml` 改採映像檔摘要釘選（Image Digest Pinning，如 `node:22-alpine@sha256:...`），移除可變版本標籤。"
+      ja:
+        name: イメージダイジェスト固定
+        summary: "`:latest` などの可変タグではなく不変のSHA-256ダイジェスト（`image@sha256:...`）でコンテナイメージを参照し、ビルドの再現性確保とタグ差し替え攻撃を防止する手法。"
+        prompt_example: "Dockerfileの全 `FROM` ベースイメージとHelmの `values.yaml` を可変タグから不変のSHA-256イメージダイジェスト固定（Image Digest Pinning、`node:22-alpine@sha256:...` 形式）に変更してください。"

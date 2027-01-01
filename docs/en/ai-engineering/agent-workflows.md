@@ -1,0 +1,324 @@
+---
+title: "Agent Workflows & Tool Orchestration"
+domain: ai-engineering
+topic: agent-workflows
+lang: en
+tags:
+  - ai-engineering
+  - agent-workflows
+---
+
+[← Back to Glossary Index](../README.md) · **English** | [繁體中文](../../zh-Hant/ai-engineering/agent-workflows.md) | [日本語](../../ja/ai-engineering/agent-workflows.md)
+
+# Agent Workflows & Tool Orchestration
+
+> **AI Engineering** — Architectural patterns for building reliable, controllable AI agents with typed tool execution, multi-agent coordination, sandboxing, durable state, and human oversight.
+
+## Terms on This Page
+
+- [Tool Calling (Function Calling)](#tool-calling-function-calling)
+- [Model Context Protocol (MCP)](#model-context-protocol-mcp)
+- [ReAct Loop](#react-loop)
+- [Plan-and-Execute Pattern](#plan-and-execute-pattern)
+- [Evaluator-Optimizer Loop](#evaluator-optimizer-loop)
+- [Orchestrator-Workers Pattern](#orchestrator-workers-pattern)
+- [Human-in-the-Loop (HITL) Approval](#human-in-the-loop-hitl-approval)
+- [Durable Agent Execution](#durable-agent-execution)
+- [Tool Execution Sandboxing](#tool-execution-sandboxing)
+- [Context Engineering](#context-engineering)
+- [Progressive Tool Disclosure](#progressive-tool-disclosure)
+- [Agent Handoff](#agent-handoff)
+- [Episodic & Semantic Agent Memory](#episodic-semantic-agent-memory)
+- [Reflection & Self-Correction](#reflection-self-correction)
+- [Loop Guard & Step Budget](#loop-guard-step-budget)
+- [Idempotent Tool Design](#idempotent-tool-design)
+- [Parallel Tool Execution](#parallel-tool-execution)
+- [Typed State Graph](#typed-state-graph)
+
+---
+
+## Tool Calling (Function Calling)
+
+Expose strictly typed external actions with JSON Schema parameter definitions and clear descriptions so an LLM can emit structured invocation requests that host code validates and executes safely.
+
+**Prompt Example:**
+
+```text
+Define strict tool-calling schemas for `get_order_status` and `issue_refund` using Zod, include concise parameter descriptions and enum constraints, and return structured error payloads instead of throwing unhandled exceptions when validation fails.
+```
+
+**Tags:** `ai-engineering` `agents` `tools`
+
+**Related Terms:** [Structured Outputs](./llm-integration.md#structured-outputs) · [Parallel Tool Execution](./agent-workflows.md#parallel-tool-execution) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design)
+
+---
+
+## Model Context Protocol (MCP)
+
+An open client-server protocol standardizing how AI applications and agents discover and invoke external tools, read structured resources, and consume reusable prompt templates across integrations.
+
+**Prompt Example:**
+
+```text
+Expose our internal Jira and PagerDuty read-only integrations as a TypeScript Model Context Protocol (MCP) server over Streamable HTTP with OAuth bearer verification and per-tool JSON Schema input validation.
+```
+
+**Tags:** `ai-engineering` `agents` `tools` `architecture`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Progressive Tool Disclosure](./agent-workflows.md#progressive-tool-disclosure) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Scoped API Keys & Prefixing](../security/authentication-and-access-control.md#scoped-api-keys-prefixing)
+
+---
+
+## ReAct Loop
+
+An iterative agent control cycle that interleaves explicit Reasoning traces with external tool Actions and Observation feedback until the task reaches a verified terminal condition.
+
+**Prompt Example:**
+
+```text
+Implement a bounded ReAct loop for the incident triage agent that alternates between reasoning, executing read-only log/metrics tools, and inspecting tool observations, terminating once a root-cause hypothesis is confirmed or 8 steps are reached.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Reflection & Self-Correction](./agent-workflows.md#reflection-self-correction)
+
+---
+
+## Plan-and-Execute Pattern
+
+Separate upfront multi-step planning (often by a strong reasoning model) from step-by-step execution (often by faster models or deterministic code), replanning only when a step fails or new facts emerge.
+
+**Prompt Example:**
+
+```text
+Refactor the migration agent to use a Plan-and-Execute pattern: generate a typed JSON checklist of ordered file transformations upfront with a reasoning model, execute each step with a fast model, and trigger replanning only on test failures.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows`
+
+**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Typed State Graph](./agent-workflows.md#typed-state-graph)
+
+---
+
+## Evaluator-Optimizer Loop
+
+Pair a generator LLM with a separate evaluator (deterministic checks or a rubric-guided critic LLM) that scores outputs and feeds targeted revision feedback back to the generator until quality thresholds pass or max iterations hit.
+
+**Prompt Example:**
+
+```text
+Build an evaluator-optimizer loop for SQL report generation: the generator drafts the query, an evaluator runs `EXPLAIN` plus a rubric check for missing tenant filters, and feeds concrete fix instructions back for up to 3 revisions.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows`
+
+**Related Terms:** [Reflection & Self-Correction](./agent-workflows.md#reflection-self-correction) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Structured Outputs](./llm-integration.md#structured-outputs)
+
+---
+
+## Orchestrator-Workers Pattern
+
+A central coordinator LLM dynamically decomposes a complex request into independent subtasks, fans them out to isolated specialist worker agents in parallel, and synthesizes their structured results.
+
+**Prompt Example:**
+
+```text
+Implement an orchestrator-workers workflow for PR review: the orchestrator partitions changed files by subsystem, spawns parallel read-only workers for security, performance, and API contract review, and merges their JSON findings into one deduplicated summary.
+```
+
+**Tags:** `ai-engineering` `agents` `architecture`
+
+**Related Terms:** [Plan-and-Execute Pattern](./agent-workflows.md#plan-and-execute-pattern) · [Agent Handoff](./agent-workflows.md#agent-handoff) · [Context Engineering](./agent-workflows.md#context-engineering)
+
+---
+
+## Human-in-the-Loop (HITL) Approval
+
+Pause agent execution at an explicit interrupt checkpoint before high-impact or irreversible tool calls (such as payments, deletions, or external emails) so a human can approve, edit arguments, or reject the action.
+
+**Prompt Example:**
+
+```text
+Add a Human-in-the-Loop (HITL) interrupt gate before any tool marked `risk: 'high'` (like `issue_refund` or `send_customer_email`): persist the pending tool call to the database, notify the operator UI, and resume execution only upon signed approval.
+```
+
+**Tags:** `ai-engineering` `agents` `safety`
+
+**Related Terms:** [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation)
+
+---
+
+## Durable Agent Execution
+
+Persist every agent step, LLM response, and tool result as an append-only checkpoint so long-running or HITL-paused workflows survive process restarts and resume from the last completed step without replaying prior side effects.
+
+**Prompt Example:**
+
+```text
+Run our multi-hour research agent on a durable execution engine (such as Temporal or a Postgres-backed state checkpointer) so every LLM turn and tool call is checkpointed by `run_id` and `step_index`, enabling crash recovery without re-running completed steps.
+```
+
+**Tags:** `ai-engineering` `agents` `reliability`
+
+**Related Terms:** [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Saga Pattern (Orchestration & Choreography)](../backend/system-architecture.md#saga-pattern-orchestration-choreography) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+
+---
+
+## Tool Execution Sandboxing
+
+Run agent-generated code, shell commands, or browser actions inside isolated, ephemeral microVMs or locked-down containers with strict CPU, memory, timeout, filesystem, and egress network limits.
+
+**Prompt Example:**
+
+```text
+Execute agent-generated Python data-analysis scripts inside an ephemeral sandbox container (e.g., Firecracker/E2B/gVisor) with no outbound internet access, read-only input mounts, a 15-second timeout, and a 512MB RAM cap.
+```
+
+**Tags:** `ai-engineering` `agents` `security`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Network Egress Filtering](../security/hardening-and-supply-chain.md#network-egress-filtering) · [Seccomp & Linux Capabilities Dropping](../security/hardening-and-supply-chain.md#seccomp-linux-capabilities-dropping)
+
+---
+
+## Context Engineering
+
+The systematic discipline of curating the exact set of instructions, tool schemas, retrieved memory, and compressed observations placed in an agent's context window on every turn to maximize reasoning reliability.
+
+**Prompt Example:**
+
+```text
+Refactor the coding agent's turn builder around explicit context engineering: inject only the active task spec, recently edited file diffs, relevant episodic memories, and summarized tool logs rather than dumping raw unfiltered stdout into every turn.
+```
+
+**Tags:** `ai-engineering` `agents` `context`
+
+**Related Terms:** [Progressive Tool Disclosure](./agent-workflows.md#progressive-tool-disclosure) · [Context Compaction](./llm-integration.md#context-compaction) · [Token Budgeting](./llm-integration.md#token-budgeting)
+
+---
+
+## Progressive Tool Disclosure
+
+Expose only a minimal core set of tools (or a tool-search meta-tool) initially and dynamically load domain-specific tool schemas on demand, preventing context bloat and tool-selection confusion when dozens of integrations exist.
+
+**Prompt Example:**
+
+```text
+Implement progressive tool disclosure for our 60-tool workspace assistant: start each session with only a `discover_tools` search tool and 4 core tools, then dynamically attach matched tool schemas into the active tool registry for subsequent turns.
+```
+
+**Tags:** `ai-engineering` `agents` `tools` `context`
+
+**Related Terms:** [Context Engineering](./agent-workflows.md#context-engineering) · [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Agent Handoff
+
+Explicitly transfer conversation ownership, scoped tool permissions, and a concise typed state payload from one specialized agent to another (e.g., from triage to billing specialist) without leaking irrelevant history.
+
+**Prompt Example:**
+
+```text
+Implement an explicit `handoff_to_agent` tool that transfers control from the Triage Agent to the Billing Specialist Agent with a validated `{ customer_id, intent, verified_facts }` payload and switches the active system prompt and tool allowlist.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows`
+
+**Related Terms:** [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Context Engineering](./agent-workflows.md#context-engineering)
+
+---
+
+## Episodic & Semantic Agent Memory
+
+Persist structured long-term memories across sessions—distinguishing episodic records of past task outcomes from semantic facts/preferences—with scoped retrieval, decay, and user-editable forgetting.
+
+**Prompt Example:**
+
+```text
+Add cross-session episodic and semantic memory scoped by `user_id`: after each session ends, extract verified user preferences and solved-issue summaries into a memory store with timestamps, retrieve top-5 relevant memories at session start, and expose a delete API.
+```
+
+**Tags:** `ai-engineering` `agents` `memory`
+
+**Related Terms:** [Context Engineering](./agent-workflows.md#context-engineering) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Context Compaction](./llm-integration.md#context-compaction)
+
+---
+
+## Reflection & Self-Correction
+
+Feed concrete external verification signals—such as TypeScript compiler errors, failing unit tests, linter diagnostics, or SQL syntax errors—back into the agent loop so it repairs its own output grounded in real feedback.
+
+**Prompt Example:**
+
+```text
+Add a self-correction loop to the code-patch agent that runs `tsc --noEmit` and affected unit tests after every edit, feeding only the failing diagnostics and stack traces back to the model for up to 3 repair attempts.
+```
+
+**Tags:** `ai-engineering` `agents` `reliability`
+
+**Related Terms:** [Evaluator-Optimizer Loop](./agent-workflows.md#evaluator-optimizer-loop) · [ReAct Loop](./agent-workflows.md#react-loop) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget)
+
+---
+
+## Loop Guard & Step Budget
+
+Enforce hard caps on agent iterations, wall-clock duration, and total spend, paired with cycle detection that aborts or escalates when the agent repeats identical failing tool calls.
+
+**Prompt Example:**
+
+```text
+Implement a loop guard in the agent runner that enforces `max_steps: 12`, `max_cost_usd: 0.50`, and detects when the same `(tool_name, args_hash)` is invoked twice consecutively, injecting a recovery hint or aborting cleanly.
+```
+
+**Tags:** `ai-engineering` `agents` `safety` `cost`
+
+**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing)
+
+---
+
+## Idempotent Tool Design
+
+Design state-mutating agent tools to accept deterministic idempotency keys and return current state on retries so network timeouts, model retries, or workflow replays never create duplicate tickets, charges, or emails.
+
+**Prompt Example:**
+
+```text
+Refactor all write tools (`create_ticket`, `send_slack_alert`, `update_subscription`) for idempotent tool design by deriving a deterministic `idempotency_key` from `(run_id, step_index, tool_name)` and deduplicating calls at the API boundary.
+```
+
+**Tags:** `ai-engineering` `agents` `tools` `reliability`
+
+**Related Terms:** [Idempotency](../backend/api-design.md#idempotency) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+
+---
+
+## Parallel Tool Execution
+
+Execute multiple independent tool calls emitted in a single LLM turn concurrently (e.g., via `Promise.allSettled`) while preserving per-call result ordering and isolating individual tool failures.
+
+**Prompt Example:**
+
+```text
+Update the agent dispatcher to run read-only tool calls returned in the same assistant turn concurrently using `Promise.allSettled` with a concurrency cap of 5, mapping each result back to its exact `tool_call_id`.
+```
+
+**Tags:** `ai-engineering` `agents` `performance`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Bounded Worker Pool (Semaphore Concurrency)](../backend/concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Structured Concurrency](../backend/concurrency-resilience.md#structured-concurrency)
+
+---
+
+## Typed State Graph
+
+Model an agent workflow as an explicit finite state machine or directed graph with a schema-validated state object and deterministic transition edges, keeping control flow predictable instead of relying purely on open-ended prompts.
+
+**Prompt Example:**
+
+```text
+Model our customer onboarding workflow as a typed state graph with explicit nodes (`classify`, `gather_docs`, `verify_kyc`, `escalate`, `complete`), Zod-validated state transitions, and deterministic routing edges based on tool outputs.
+```
+
+**Tags:** `ai-engineering` `agents` `architecture`
+
+**Related Terms:** [Plan-and-Execute Pattern](./agent-workflows.md#plan-and-execute-pattern) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [State Machine](../game-dev/mechanics.md#state-machine)

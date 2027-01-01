@@ -1,0 +1,465 @@
+domain: ai-engineering
+topic: evaluation-and-guardrails
+title:
+  en: Evaluation, Observability & Guardrails
+  zh-Hant: 評估、可觀測性與安全護欄
+  ja: 評価・オブザーバビリティ・ガードレール
+description:
+  en: Production practices for measuring LLM and agent quality, tracing nested runs, gating prompt releases, and defending against prompt injection, hallucinations, and data leakage.
+  zh-Hant: 衡量 LLM 與代理品質、追蹤巢狀呼叫鏈、建立發布評估閘道，以及防範提示注入、幻覺與資料外洩的正式環境實務。
+  ja: LLMやエージェントの品質測定、ネストされた実行トレース、リリース評価ゲート、プロンプトインジェクション・ハルシネーション・情報漏洩対策のための本番プラクティス。
+terms:
+  - id: llm-as-a-judge
+    term: LLM-as-a-Judge
+    tags:
+      - ai-engineering
+      - evaluation
+      - quality
+    related:
+      - eval-golden-dataset
+      - pairwise-evaluation
+      - structured-outputs
+      - test-oracle-problem
+      - metamorphic-testing
+    translations:
+      en:
+        name: LLM-as-a-Judge
+        summary: Use a calibrated frontier LLM with an explicit scoring rubric, few-shot anchors, and binary or narrow-scale criteria to grade open-ended model outputs at scale while periodically validating agreement against human raters.
+        prompt_example: "Implement an LLM-as-a-Judge evaluator for customer support drafts using Structured Outputs (`{ reasoning, pass, failure_category }`), a strict binary rubric for policy compliance, and a script that computes Cohen's kappa against 50 human-labeled examples."
+      zh-Hant:
+        name: LLM 裁判評估（LLM-as-a-Judge）
+        summary: 以校準過的旗艦模型搭配明確評分規準、少樣本錨點與二元或精簡量尺，大規模評分開放式模型輸出，並定期與人工標註核對一致性。
+        prompt_example: "請為客服回覆草稿實作 LLM 裁判評估器（LLM-as-a-Judge）：以結構化輸出回傳 `{ reasoning, pass, failure_category }`，採用嚴格的政策合規二元規準，並撰寫腳本對照 50 筆人工標註計算 Cohen's kappa。"
+      ja:
+        name: LLM-as-a-Judge
+        summary: 明確な採点ルーブリック・少数ショット基準例・二値または狭い尺度を与えた高性能LLMで自由記述出力を大規模評価し、人手評価との一致率を定期検証する手法。
+        prompt_example: "顧客サポート返信案向けのLLM-as-a-Judge評価器を実装してください。構造化出力で `{ reasoning, pass, failure_category }` を返し、規約準拠の二値ルーブリックと人手ラベル50件に対するCohenのκ係数算出スクリプトを用意してください。"
+
+  - id: eval-golden-dataset
+    term: Golden Evaluation Dataset
+    tags:
+      - ai-engineering
+      - evaluation
+      - testing
+    related:
+      - llm-as-a-judge
+      - eval-gated-ci
+      - trajectory-evaluation
+      - approval-testing
+      - test-oracle-problem
+    translations:
+      en:
+        name: Golden Evaluation Dataset
+        summary: A curated, version-controlled suite of representative production inputs, edge cases, and expected answers or assertions used to benchmark prompt, retrieval, and model changes without regressions.
+        prompt_example: "Create a versioned golden evaluation dataset in `evals/datasets/support-v1.jsonl` containing 60 real anonymized queries (including edge cases and unanswerable questions), expected source doc IDs, and deterministic assertions for automated regression runs."
+      zh-Hant:
+        name: 黃金評估資料集
+        summary: 經過策展並納入版本控制的代表性線上輸入、邊界案例與預期答案或斷言集合，用來在調整提示詞、檢索策略或模型版本時偵測品質退化。
+        prompt_example: "請在 `evals/datasets/support-v1.jsonl` 建立版本化的黃金評估資料集（Golden Evaluation Dataset），收錄 60 筆去識別化真實查詢（含邊界案例與無解問題）、預期來源文件 ID 與自動化回歸測試斷言。"
+      ja:
+        name: ゴールデン評価データセット
+        summary: プロンプト・検索・モデル変更時のデグレードを防ぐため、代表的な本番入力・エッジケース・期待結果やアサーションを厳選してバージョン管理するベンチマークデータセット。
+        prompt_example: "`evals/datasets/support-v1.jsonl` にバージョン管理されたゴールデン評価データセットを作成してください。エッジケースや回答不能ケースを含む匿名化済み本番クエリ60件、期待ソース文書ID、自動回帰テスト用アサーションを定義してください。"
+
+  - id: faithfulness-eval
+    term: Faithfulness & Groundedness Eval
+    tags:
+      - ai-engineering
+      - evaluation
+      - rag
+    related:
+      - citation-grounding
+      - hallucination-detection
+      - context-recall-and-precision
+    translations:
+      en:
+        name: Faithfulness & Groundedness Eval
+        summary: Measure the fraction of atomic claims in a generated answer that are strictly entailed by the retrieved context chunks, isolating generation hallucinations from retrieval misses.
+        prompt_example: "Add a faithfulness evaluation metric to our RAG eval harness that decomposes each generated answer into atomic statements, checks whether each statement is supported by the retrieved chunks, and fails the run if mean faithfulness drops below 0.92."
+      zh-Hant:
+        name: 忠實度與依據性評估
+        summary: 衡量生成答案中每一項原子陳述有多少比例嚴格由檢索到的上下文所支持，將「生成幻覺」與「檢索漏找」兩種問題清楚區隔。
+        prompt_example: "請在 RAG 評估框架中加入忠實度評估（Faithfulness Eval）指標：將每則生成答案拆解為原子陳述並逐一驗證是否受檢索片段支持，平均忠實度低於 0.92 即判定評估失敗。"
+      ja:
+        name: 忠実性・グラウンデッドネス評価
+        summary: 生成回答に含まれる個々の事実主張のうち、検索コンテキストによって厳密に裏付けられる割合を測定し、検索漏れと生成ハルシネーションを切り分ける評価指標。
+        prompt_example: "RAG評価ハーネスに忠実性評価（Faithfulness Eval）を追加してください。生成回答を原子主張に分解して検索チャンクによる裏付けを検証し、平均忠実性が0.92未満なら失敗としてください。"
+
+  - id: context-recall-and-precision
+    term: Context Recall & Precision
+    tags:
+      - ai-engineering
+      - evaluation
+      - rag
+    related:
+      - faithfulness-eval
+      - hybrid-search
+      - cross-encoder-reranking
+    translations:
+      en:
+        name: Context Recall & Precision
+        summary: Retrieval-specific metrics measuring whether all ground-truth supporting passages were retrieved (recall) and whether relevant chunks rank ahead of irrelevant noise (precision), enabling independent retriever tuning.
+        prompt_example: "Split our RAG benchmark into retrieval vs. generation metrics by computing Context Recall@10, Context Precision@5, and MRR against labeled chunk IDs so we can optimize hybrid search and reranking independently of the generator prompt."
+      zh-Hant:
+        name: 上下文召回率與精準度
+        summary: 專為檢索階段設計的指標，分別衡量所有必要證據段落是否都有被找回（召回率）以及相關片段是否排在無關雜訊之前（精準度），讓檢索器得以獨立調校。
+        prompt_example: "請將 RAG 基準測試拆分為檢索與生成兩組指標：對照標註片段 ID 計算 Context Recall@10、Context Precision@5 與 MRR，使我們能獨立優化混合檢索與重排序而不受生成提示干擾。"
+      ja:
+        name: コンテキストリコール・プレシジョン
+        summary: 根拠となる正解パッセージを漏れなく取得できたか（リコール）と、関連チャンクがノイズより上位に並んでいるか（プレシジョン）を測定し、検索器を独立に最適化するためのRAG指標。
+        prompt_example: "RAGベンチマークを検索指標と生成指標に分離し、正解チャンクIDに対してContext Recall@10・Context Precision@5・MRRを算出して、ハイブリッド検索とリランキングを独立にチューニングできるようにしてください。"
+
+  - id: pairwise-evaluation
+    term: Pairwise Evaluation
+    tags:
+      - ai-engineering
+      - evaluation
+      - quality
+    related:
+      - llm-as-a-judge
+      - eval-golden-dataset
+      - differential-testing
+    translations:
+      en:
+        name: Pairwise Evaluation
+        summary: Compare outputs from two candidate prompts or models side by side in a blind A/B judgment—swapping presentation order to cancel position bias—which yields much higher consistency than absolute 1–5 scoring.
+        prompt_example: "Build a pairwise evaluation runner comparing `prompt_v2` against `prompt_v1` across our 100-item golden set: run every pair twice with swapped A/B positions, count only consistent wins, and report win-rate with a 95% confidence interval."
+      zh-Hant:
+        name: 成對比較評估
+        summary: 以盲測方式並排比較兩個候選提示詞或模型的輸出，並透過交換 A/B 呈現順序消除位置偏誤，其一致性遠高於直接給 1 到 5 分的絕對評分。
+        prompt_example: "請建立成對比較評估（Pairwise Evaluation）執行器，在 100 筆黃金資料上比對 `prompt_v2` 與 `prompt_v1`：每組對調 A/B 順序各評一次，僅採計兩次一致的勝出結果並輸出含 95% 信賴區間的勝率。"
+      ja:
+        name: ペアワイズ評価
+        summary: 2つの候補プロンプトやモデルの出力をブラインドA/B形式で直接比較し、提示順序を入れ替えて位置バイアスを相殺する手法。絶対スコア採点より高い一貫性が得られる。
+        prompt_example: "100件のゴールデンセットで `prompt_v2` と `prompt_v1` を比較するペアワイズ評価ランナーを作成してください。各ペアをA/B順序入れ替えで2回評価し、一貫した勝敗のみ集計して95%信頼区間付きの勝率を出力してください。"
+
+  - id: pass-at-k
+    term: Pass@k & Pass^k Reliability
+    tags:
+      - ai-engineering
+      - evaluation
+      - agents
+    related:
+      - trajectory-evaluation
+      - eval-golden-dataset
+      - sampling-parameters
+      - flaky-test-quarantine
+    translations:
+      en:
+        name: Pass@k & Pass^k Reliability
+        summary: Stochastic evaluation metrics where `pass@k` measures the probability of at least one success in `k` attempts (capability ceiling), while `pass^k` measures the probability that all `k` attempts succeed (production consistency).
+        prompt_example: "Update our agent benchmark runner to execute each test case 5 independent trials and report both `pass@5` and `pass^5` so we catch flaky tool-calling prompts that look fine on single-run spot checks."
+      zh-Hant:
+        name: Pass@k 與 Pass^k 可靠度指標
+        summary: 衡量非確定性模型與代理表現的多次試驗指標：`pass@k` 衡量 `k` 次嘗試內至少成功一次的能力上限，`pass^k` 則衡量連續 `k` 次全數成功的線上穩定度。
+        prompt_example: "請更新代理基準測試執行器，對每個測試案例獨立執行 5 次試驗並同時回報 `pass@5` 與 `pass^5`，藉此揪出單次抽測看似正常、實則不穩定的工具呼叫提示。"
+      ja:
+        name: Pass@k と Pass^k 信頼性指標
+        summary: 非決定的なLLMやエージェントを複数回試行して評価する指標。`pass@k` はk回中1回以上成功する能力上限、`pass^k` はk回すべて成功する本番安定性を表す。
+        prompt_example: "エージェントベンチマークランナーを更新し、各テストケースを独立して5回試行して `pass@5` と `pass^5` の両方を報告し、単発テストでは見逃される不安定なツール呼び出しを検知できるようにしてください。"
+
+  - id: trajectory-evaluation
+    term: Trajectory Evaluation
+    tags:
+      - ai-engineering
+      - evaluation
+      - agents
+    related:
+      - pass-at-k
+      - llm-tracing
+      - tool-calling
+      - state-machine-testing
+    translations:
+      en:
+        name: Trajectory Evaluation
+        summary: Grade an agent's complete execution trace—verifying which tools were invoked, with what arguments, in what order, and how many steps were spent—rather than judging only the final text response.
+        prompt_example: "Add trajectory evaluation assertions to our support agent test suite that verify `lookup_order` is always called before `issue_refund`, no forbidden write tools are invoked on read-only queries, and total tool calls stay at or below 4."
+      zh-Hant:
+        name: 執行軌跡評估
+        summary: 針對代理完整的執行過程進行評分——驗證呼叫了哪些工具、帶入何種參數、執行先後順序與步數效率——而不只檢查最終的文字回答。
+        prompt_example: "請在客服代理測試套件中加入執行軌跡評估（Trajectory Evaluation）斷言：驗證呼叫 `issue_refund` 前必定先執行 `lookup_order`、唯讀查詢絕不觸發寫入工具，且總工具呼叫次數不超過 4 次。"
+      ja:
+        name: トラジェクトリ評価（実行軌跡評価）
+        summary: 最終的なテキスト回答だけでなく、どのツールをどの引数・順序で何回呼び出したかというエージェントの実行軌跡全体を検証・採点する評価手法。
+        prompt_example: "サポートエージェントのテストスイートにトラジェクトリ評価（Trajectory Evaluation）を追加してください。`issue_refund` の前に必ず `lookup_order` が呼ばれること、読み取り質問で書き込みツールが呼ばれないこと、総呼び出し回数が4回以下であることを検証してください。"
+
+  - id: prompt-injection-defense
+    term: Prompt Injection Defense
+    tags:
+      - ai-engineering
+      - security
+      - guardrails
+    related:
+      - indirect-prompt-injection
+      - instruction-hierarchy
+      - input-output-guardrails
+      - defense-in-depth
+      - principle-of-least-privilege
+    translations:
+      en:
+        name: Prompt Injection Defense
+        summary: Defense-in-depth controls combining privilege separation, least-privilege tool permissions, structured delimiters, and deterministic output/action validators so untrusted inputs cannot hijack agent behavior.
+        prompt_example: "Harden our document-summarization agent with prompt injection defense: isolate document text in tagged user blocks, strip tool-calling privileges during summarization turns, and validate any URLs in the output against an allowlist."
+      zh-Hant:
+        name: 提示注入防禦
+        summary: 結合權限隔離、最小權限工具設計、結構化分隔符號與確定性輸出／動作驗證的縱深防禦機制，防止不受信任輸入劫持代理行為。
+        prompt_example: "請為文件摘要代理強化提示注入防禦（Prompt Injection Defense）：以標籤區塊隔離文件內容、在摘要回合移除工具呼叫權限，並以白名單驗證輸出中的所有網址。"
+      ja:
+        name: プロンプトインジェクション防御
+        summary: 権限分離・最小権限ツール設計・構造化デリミタ・決定的な出力/アクション検証を組み合わせた多層防御により、信頼できない入力によるエージェント乗っ取りを防ぐ手法。
+        prompt_example: "文書要約エージェントにプロンプトインジェクション防御を実装してください。文書本文をタグ付きブロックに隔離し、要約ターンではツール呼び出し権限を外し、出力URLを許可リストで検証してください。"
+
+  - id: indirect-prompt-injection
+    term: Indirect Prompt Injection
+    tags:
+      - ai-engineering
+      - security
+      - rag
+      - agents
+    related:
+      - prompt-injection-defense
+      - instruction-hierarchy
+      - human-in-the-loop
+      - output-encoding-sanitization
+      - ssrf-prevention
+    translations:
+      en:
+        name: Indirect Prompt Injection
+        summary: An attack vector where malicious instructions are hidden inside external data an agent retrieves—such as web pages, emails, PDFs, or support tickets—tricking the LLM into exfiltrating secrets or triggering unauthorized tools.
+        prompt_example: "Protect our email-triage agent against indirect prompt injection by treating fetched email bodies as untrusted data, blocking automatic Markdown image rendering that could exfiltrate data via query strings, and requiring HITL approval for any outbound action."
+      zh-Hant:
+        name: 間接提示注入
+        summary: 攻擊者將惡意指令埋藏於代理所檢索的外部資料（如網頁、電子郵件、PDF 或客服工單）中，誘使 LLM 外洩機密或觸發未授權工具呼叫的攻擊手法。
+        prompt_example: "請防範郵件分流代理遭受間接提示注入（Indirect Prompt Injection）：將擷取的郵件內文標記為不受信任資料、阻擋可能透過查詢參數外洩資料的 Markdown 圖片渲染，並對所有外發動作強制要求人工審批。"
+      ja:
+        name: 間接プロンプトインジェクション
+        summary: Webページ・メール・PDF・チケットなどエージェントが取得する外部データ内に悪意ある指示を埋め込み、機密情報の持ち出しや不正ツール実行を誘発する攻撃手法。
+        prompt_example: "メールトリアージエージェントの間接プロンプトインジェクション対策を実装してください。メール本文を非信頼データとして扱い、クエリ文字列で情報を抜き出すMarkdown画像レンダリングを禁止し、外部送信アクションはHITL承認必須にしてください。"
+
+  - id: input-output-guardrails
+    term: Input/Output Guardrails
+    tags:
+      - ai-engineering
+      - guardrails
+      - safety
+    related:
+      - prompt-injection-defense
+      - prompt-pii-redaction
+      - calibrated-abstention
+    translations:
+      en:
+        name: Input/Output Guardrails
+        summary: Low-latency deterministic checks and compact classifier models running in parallel with or around the LLM to enforce topic boundaries, policy compliance, toxicity limits, and schema invariants before responses reach users.
+        prompt_example: "Add async input/output guardrails to the banking chat gateway: run a fast topic-boundary and prompt-injection classifier in parallel with input validation, and scan streamed output chunks for unauthorized financial advice or leaked internal IDs."
+      zh-Hant:
+        name: 輸入／輸出安全護欄
+        summary: 與主模型並行或在前後執行的低延遲確定性檢查與輕量分類器，用來在回應送達使用者前強制執行主題邊界、政策合規、毒性過濾與格式不變量。
+        prompt_example: "請在銀行客服閘道加入非同步輸入／輸出安全護欄（Input/Output Guardrails）：輸入端並行執行高速主題邊界與提示注入分類器，輸出端即時掃描串流片段以攔截未授權投資建議或內部 ID 外洩。"
+      ja:
+        name: 入出力ガードレール
+        summary: メインLLMと並列または前後で動作する低遅延の決定的チェックと軽量分類器により、話題制限・ポリシー準拠・有害表現防止・スキーマ整合性をユーザー到達前に強制する仕組み。
+        prompt_example: "金融チャットゲートウェイに非同期の入出力ガードレールを追加してください。入力時に話題制限とインジェクション分類器を並列実行し、出力ストリームから無許可の投資助言や内部ID漏洩を検知・遮断してください。"
+
+  - id: prompt-pii-redaction
+    term: PII Redaction & Tokenization
+    tags:
+      - ai-engineering
+      - security
+      - guardrails
+      - privacy
+    related:
+      - input-output-guardrails
+      - llm-tracing
+      - pii-redaction-logging
+      - field-level-encryption
+    translations:
+      en:
+        name: PII Redaction & Tokenization
+        summary: Detect and replace personally identifiable information (emails, SSNs, card numbers, phone numbers) with reversible opaque placeholders (e.g., `<PERSON_1>`) before sending prompts to third-party LLM APIs, then rehydrate only authorized fields in responses.
+        prompt_example: "Insert a PII redaction middleware before all external LLM calls using Presidio/regex detectors to replace emails, phone numbers, and tax IDs with per-request tokens (`<EMAIL_1>`), storing the mapping strictly in ephemeral memory and never in LLM traces."
+      zh-Hant:
+        name: 提示個資遮罩與代幣化
+        summary: 在將提示送往第三方 LLM API 前，先偵測並以可逆的不透明佔位符（如 `<PERSON_1>`）取代電子郵件、身分證字號、卡號等個人資料，僅於授權範圍內在回應端還原。
+        prompt_example: "請在所有外部 LLM 呼叫前插入個資遮罩與代幣化（PII Redaction & Tokenization）中介軟體：偵測並以單次請求代幣（如 `<EMAIL_1>`）替換信箱、電話與稅籍編號，對照表僅存於暫存記憶體且絕不寫入追蹤日誌。"
+      ja:
+        name: プロンプトPIIマスキング・トークン化
+        summary: 外部LLM APIへ送信する前に氏名・メール・電話番号・カード番号などの個人情報を可逆なプレースホルダー（例：`<PERSON_1>`）へ置換し、許可された項目のみ応答時に復元するプライバシー保護手法。
+        prompt_example: "全外部LLM呼び出しの前段にPIIマスキング・トークン化ミドルウェアを追加してください。メール・電話番号・マイナンバー等をリクエスト単位のトークン（`<EMAIL_1>`）に置換し、対応表は一時メモリのみに保持してトレースには一切記録しないでください。"
+
+  - id: hallucination-detection
+    term: Hallucination Detection
+    tags:
+      - ai-engineering
+      - guardrails
+      - reliability
+    related:
+      - faithfulness-eval
+      - citation-grounding
+      - logprobs
+    translations:
+      en:
+        name: Hallucination Detection
+        summary: Automated post-generation verification using Natural Language Inference (NLI) entailment models, claim-level cross-checking against retrieved sources, or token logprob uncertainty to flag or block unsupported claims in real time.
+        prompt_example: "Add a real-time hallucination detection gate for our medical-summary endpoint that runs a lightweight NLI entailment model comparing each generated sentence against the source chart notes, flagging any contradicted or neutral claim for clinician review."
+      zh-Hant:
+        name: 幻覺偵測
+        summary: 在生成完成後透過自然語言推論（NLI）蘊含模型、來源文件逐句核對或詞元對數機率不確定性，即時標記或攔截缺乏證據支持的虛構陳述。
+        prompt_example: "請為病歷摘要端點加上即時幻覺偵測（Hallucination Detection）閘道：以輕量 NLI 蘊含模型將每句生成結果與原始病歷筆記比對，任何矛盾或無根據的陳述皆標記交由醫師覆核。"
+      ja:
+        name: ハルシネーション検知
+        summary: 自然言語推論（NLI）含意モデル・検索元文書との主張単位照合・対数確率の不確実性を用いて、根拠のない虚偽主張をリアルタイムで検知・遮断する仕組み。
+        prompt_example: "医療サマリーエンドポイントにリアルタイムのハルシネーション検知ゲートを追加してください。軽量NLIモデルで生成各文とカルテ原文の含意関係を検証し、矛盾または根拠不明な主張を医師レビュー対象としてフラグ付けしてください。"
+
+  - id: llm-tracing
+    term: LLM Tracing & Span Observability
+    tags:
+      - ai-engineering
+      - observability
+      - operations
+    related:
+      - trajectory-evaluation
+      - time-to-first-token
+      - prompt-pii-redaction
+      - opentelemetry-instrumentation
+      - distributed-tracing
+      - correlation-id
+    translations:
+      en:
+        name: LLM Tracing & Span Observability
+        summary: Emit OpenTelemetry-compatible hierarchical traces capturing every retrieval step, prompt template version, model parameters, tool execution, latency, and token cost per request so engineers can debug failures and curate eval cases from production.
+        prompt_example: "Instrument our RAG and agent pipeline with OpenTelemetry GenAI semantic conventions (exporting to Langfuse/Arize Phoenix) so every user request produces nested spans for retrieval, reranking, LLM calls, tool executions, prompt version, and USD cost."
+      zh-Hant:
+        name: LLM 追蹤與跨度可觀測性
+        summary: 輸出相容於 OpenTelemetry 的階層式追蹤資料，完整記錄每次請求的檢索步驟、提示版本、模型參數、工具呼叫、延遲與詞元成本，方便工程師除錯並從線上流量挑選評估案例。
+        prompt_example: "請以 OpenTelemetry GenAI 語意慣例為 RAG 與代理管線加入 LLM 追蹤與跨度可觀測性（LLM Tracing & Span Observability），匯出至 Langfuse 或 Phoenix，記錄檢索、重排序、模型呼叫、工具執行、提示版本與美元成本。"
+      ja:
+        name: LLMトレーシングとスパン可観測性
+        summary: 検索・プロンプトバージョン・モデル設定・ツール実行・遅延・トークンコストをOpenTelemetry互換の階層スパンとして記録し、障害調査と本番データからの評価ケース抽出を可能にする仕組み。
+        prompt_example: "RAGおよびエージェントパイプラインにOpenTelemetry GenAIセマンティック規約準拠のLLMトレーシングを組み込み、検索・リランキング・LLM呼び出し・ツール実行・プロンプトバージョン・コストを階層スパンで記録してください。"
+
+  - id: prompt-versioning
+    term: Prompt Versioning & Registry
+    tags:
+      - ai-engineering
+      - operations
+      - governance
+    related:
+      - eval-gated-ci
+      - llm-tracing
+      - shadow-evaluation-llm
+    translations:
+      en:
+        name: Prompt Versioning & Registry
+        summary: Store prompt templates, model identifiers, and sampling configs as immutable versioned artifacts with typed variable schemas and environment labels (`staging`, `production`) so prompt updates are auditable, diffable, and instantly rollbackable.
+        prompt_example: "Extract all hardcoded system prompts into a typed prompt registry (`prompts/<name>/v<n>.yaml`) with Zod variable validation, immutable content hashes logged on every LLM trace, and a single config flag to roll back to a previous version."
+      zh-Hant:
+        name: 提示版本控制與註冊庫
+        summary: 將提示範本、模型識別碼與採樣設定儲存為具型別變數結構與環境標籤（如 `staging`、`production`）的不可變版本製品，讓每次修改皆可稽核、比對差異並即時回滾。
+        prompt_example: "請將寫死在程式碼中的系統提示抽離至型別化提示註冊庫（`prompts/<name>/v<n>.yaml`），加入 Zod 變數驗證、於每筆追蹤記錄不可變雜湊值，並支援以單一設定旗標即時回滾版本。"
+      ja:
+        name: プロンプトバージョニングとレジストリ
+        summary: プロンプトテンプレート・モデルID・サンプリング設定を型付き変数スキーマと環境ラベル付きの不変バージョンとして管理し、監査・差分比較・即時ロールバックを可能にする仕組み。
+        prompt_example: "ハードコードされたシステムプロンプトを型付きプロンプトレジストリ（`prompts/<name>/v<n>.yaml`）へ抽出し、Zod変数検証とトレースへの不変ハッシュ記録、設定フラグ1つでの即時ロールバックを実装してください。"
+
+  - id: shadow-evaluation-llm
+    term: Shadow Evaluation
+    tags:
+      - ai-engineering
+      - evaluation
+      - operations
+    related:
+      - pairwise-evaluation
+      - prompt-versioning
+      - model-routing
+      - traffic-shadowing
+      - canary-release
+    translations:
+      en:
+        name: Shadow Evaluation
+        summary: Asynchronously replay a sampled percentage of live production requests against a candidate model or prompt without exposing candidate outputs to users, safely comparing latency, cost, schema validity, and judge scores on real traffic.
+        prompt_example: "Add an asynchronous shadow evaluation mode to the LLM gateway that mirrors 5% of production requests to the candidate smaller model in a background worker, logging latency, cost delta, and LLM-as-a-Judge parity without affecting user responses."
+      zh-Hant:
+        name: 影子評估（Shadow Evaluation）
+        summary: 將抽樣比例的線上真實請求非同步重播至候選模型或新版提示，且不將候選結果回傳給使用者，安全比較真實流量下的延遲、成本、格式合法性與評分表現。
+        prompt_example: "請在 LLM 閘道加入非同步影子評估（Shadow Evaluation）模式：於背景工作程式中將 5% 線上請求鏡像至候選小型模型，記錄延遲、成本差異與裁判評分對比，且完全不影響使用者回應。"
+      ja:
+        name: シャドウ評価（Shadow Evaluation）
+        summary: 本番リクエストの一部を非同期で候補モデルや新プロンプトへ複製実行し、ユーザーへは影響を与えずに実トラフィック上の遅延・コスト・スキーマ適合率・品質スコアを比較検証する手法。
+        prompt_example: "LLMゲートウェイに非同期シャドウ評価モードを追加してください。本番リクエストの5%をバックグラウンドで候補小型モデルへミラーリングし、ユーザー応答に影響させずに遅延・コスト差・品質スコアを比較記録してください。"
+
+  - id: red-teaming-llm
+    term: Automated Red Teaming
+    tags:
+      - ai-engineering
+      - security
+      - evaluation
+    related:
+      - prompt-injection-defense
+      - indirect-prompt-injection
+      - input-output-guardrails
+      - threat-modeling-stride
+      - sast-dast-pipeline
+    translations:
+      en:
+        name: Automated Red Teaming
+        summary: Continuously probe an AI application with adversarial attack suites—covering jailbreaks, system-prompt extraction, indirect injection, PII leakage, and unauthorized tool abuse—to uncover vulnerabilities before attackers do.
+        prompt_example: "Integrate an automated red-teaming suite (e.g., Promptfoo redteam) into our pre-release workflow that generates adversarial multi-turn probes for system-prompt extraction, unauthorized refund tool calls, and cross-tenant data leakage, failing if attack success rate exceeds 0%."
+      zh-Hant:
+        name: 自動化紅隊演練
+        summary: 持續以對抗式攻擊測試套件（涵蓋越獄、系統提示套出、間接注入、個資外洩與工具濫用）探測 AI 應用，在真正遭受攻擊前主動揪出安全弱點。
+        prompt_example: "請在發布前流程整合自動化紅隊演練（Automated Red Teaming，如 Promptfoo redteam），針對系統提示套出、未授權退款呼叫與跨租戶資料外洩產生多輪對抗探針，只要攻擊成功率大於 0% 即阻斷發布。"
+      ja:
+        name: 自動レッドチーミング
+        summary: ジェイルブレイク・システムプロンプト抽出・間接インジェクション・PII漏洩・不正ツール悪用などの敵対的プローブを自動実行し、リリース前にAIアプリの脆弱性を洗い出す手法。
+        prompt_example: "リリース前ワークフローに自動レッドチーミング（Promptfoo redteam等）を組み込み、システムプロンプト抽出・不正返金ツール実行・テナント越境漏洩の敵対的テストを実行し、攻撃成功率が0%を超えたら失敗させてください。"
+
+  - id: eval-gated-ci
+    term: Eval-Gated CI/CD
+    tags:
+      - ai-engineering
+      - evaluation
+      - operations
+    related:
+      - eval-golden-dataset
+      - prompt-versioning
+      - faithfulness-eval
+      - shift-left-pipeline-checks
+      - deployment-environment-gate
+      - regression-test-guard
+    translations:
+      en:
+        name: Eval-Gated CI/CD
+        summary: Run automated offline evaluations as a required pull-request check whenever prompts, retrieval config, tool schemas, or model versions change, blocking merges if key accuracy, faithfulness, or latency metrics regress beyond tolerance.
+        prompt_example: "Add a GitHub Actions workflow for eval-gated CI/CD triggered on changes under `prompts/**` or `src/rag/**`: run the golden dataset eval suite, post a metric diff table as a PR comment, and fail the check if faithfulness or JSON schema validity drops by more than 2%."
+      zh-Hant:
+        name: 評估閘道式 CI/CD
+        summary: 每當提示詞、檢索設定、工具結構描述或模型版本異動時，於 Pull Request 自動執行離線評估，若準確率、忠實度或延遲退化超出容忍值即阻擋合併。
+        prompt_example: "請建立評估閘道式 CI/CD（Eval-Gated CI/CD）GitHub Actions 工作流：只要 `prompts/**` 或 `src/rag/**` 有異動便執行黃金資料集評估、在 PR 留言貼出指標差異表，若忠實度或 JSON 結構通過率下降超過 2% 即判定失敗。"
+      ja:
+        name: 評価ゲート型CI/CD
+        summary: プロンプト・検索設定・ツールスキーマ・モデルバージョンの変更時にPRチェックとしてオフライン評価を自動実行し、精度・忠実性・遅延が許容範囲を超えて悪化した場合はマージを阻止する運用。
+        prompt_example: "`prompts/**` または `src/rag/**` の変更時に動く評価ゲート型CI/CDのGitHub Actionsを追加してください。ゴールデンデータセット評価を実行してPRに指標差分表をコメントし、忠実性やスキーマ適合率が2%超低下したら失敗させてください。"
+
+  - id: calibrated-abstention
+    term: Calibrated Abstention
+    tags:
+      - ai-engineering
+      - guardrails
+      - reliability
+    related:
+      - faithfulness-eval
+      - hallucination-detection
+      - logprobs
+    translations:
+      en:
+        name: Calibrated Abstention
+        summary: Explicitly instruct, threshold, and evaluate an LLM to refuse to guess and return a structured 'insufficient evidence' response when retrieved context is empty, contradictory, or low-confidence instead of fabricating plausible answers.
+        prompt_example: "Implement calibrated abstention in our compliance Q&A bot: if the top reranked chunk scores below 0.30 or the model cannot cite a supporting clause, return `{ status: 'abstain', reason, suggested_escalation }` and track abstention precision/recall in our eval suite."
+      zh-Hant:
+        name: 校準式拒答（Calibrated Abstention）
+        summary: 明確指示模型並搭配門檻與評估機制，在檢索上下文為空、互相矛盾或信心不足時拒絕臆測，改回傳結構化的「證據不足」回應而非編造看似合理的答案。
+        prompt_example: "請在法遵問答機器人中實作校準式拒答（Calibrated Abstention）：若重排序最高分低於 0.30 或模型無法引用支持條文，則回傳 `{ status: 'abstain', reason, suggested_escalation }`，並在評估套件中追蹤拒答的精準度與召回率。"
+      ja:
+        name: 較正済み棄権応答（Calibrated Abstention）
+        summary: 検索コンテキストが空・矛盾・低信頼度の際に推測で回答を捏造せず、構造化された「根拠不足」応答を返すよう明示的に制御・しきい値設定・評価する設計。
+        prompt_example: "コンプライアンスQ&Aボットに較正済み棄権応答（Calibrated Abstention）を実装してください。リランク最高スコアが0.30未満、または根拠条項を引用できない場合は `{ status: 'abstain', reason, suggested_escalation }` を返し、評価スイートで棄権の適合率・再現率を計測してください。"

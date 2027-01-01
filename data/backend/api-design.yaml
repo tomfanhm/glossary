@@ -1,13 +1,13 @@
 domain: backend
 topic: api-design
 title:
-  en: API Design & Resilience
-  zh-Hant: API 設計與韌性
-  ja: API設計とレジリエンス
+  en: API Design & Integration
+  zh-Hant: API 設計與系統整合
+  ja: API設計とシステム連携
 description:
-  en: Essential backend patterns for building reliable, scalable, and fault-tolerant HTTP APIs and integrations.
-  zh-Hant: 打造可靠、可擴展且具容錯能力的 HTTP API 與系統整合的核心後端模式。
-  ja: 信頼性・拡張性・耐障害性の高いHTTP APIおよび外部連携を設計するための主要バックエンドパターン。
+  en: High-leverage backend patterns for designing reliable, evolvable, and scalable HTTP/RPC APIs and external integrations.
+  zh-Hant: 打造可靠、可演進且高擴展性 HTTP/RPC API 與外部系統整合的核心後端模式。
+  ja: 信頼性・拡張性・後方互換性に優れたHTTP/RPC APIおよび外部連携を設計するための実践的バックエンドパターン。
 terms:
   - id: idempotency
     term: Idempotency
@@ -18,6 +18,11 @@ terms:
     related:
       - webhook
       - optimistic-ui
+      - async-request-reply
+      - offline-mutation-queue
+      - webhook-signature-verification
+      - idempotency-testing
+      - idempotent-tool-design
     translations:
       en:
         name: Idempotency
@@ -41,6 +46,12 @@ terms:
     related:
       - circuit-breaker
       - debounce
+      - problem-details
+      - account-enumeration-defense
+      - redos-prevention
+      - graphql-query-depth-limiting
+      - api-key-scoping
+      - spike-load-testing
     translations:
       en:
         name: Rate Limiting
@@ -63,7 +74,8 @@ terms:
       - database
     related:
       - virtual-scrolling
-      - idempotency
+      - structured-query-filtering
+      - sparse-fieldsets
     translations:
       en:
         name: Cursor Pagination
@@ -87,6 +99,8 @@ terms:
     related:
       - idempotency
       - circuit-breaker
+      - async-request-reply
+      - webhook-signature-verification
     translations:
       en:
         name: Webhook
@@ -110,6 +124,10 @@ terms:
     related:
       - rate-limiting
       - webhook
+      - chaos-engineering
+      - automated-rollback
+      - fault-injection-stub
+      - llm-fallback-chain
     translations:
       en:
         name: Circuit Breaker
@@ -123,3 +141,328 @@ terms:
         name: サーキットブレーカー
         summary: 障害が発生している下流サービスへの呼び出しを一時的に遮断し、高速に失敗させて連鎖障害を防ぎながら回復を待つ耐障害パターン。
         prompt_example: "外部決済ゲートウェイクライアントをサーキットブレーカー（Circuit Breaker）でラップしてください。5回連続失敗でオープン状態にして30秒間遮断し、ハーフオープン状態で復旧を確認してください。"
+
+  - id: problem-details
+    term: Problem Details (RFC 9457)
+    tags:
+      - backend
+      - api
+      - error-handling
+    related:
+      - contract-first-api
+      - rate-limiting
+      - structured-logging
+      - correlation-id
+      - schema-contract-validation
+    translations:
+      en:
+        name: Problem Details (RFC 9457)
+        summary: A standardized JSON error format (`application/problem+json`) with structured fields like `type`, `title`, `status`, `detail`, and `instance` so clients can programmatically handle API errors.
+        prompt_example: "Standardize all API error responses using RFC 9457 Problem Details (`application/problem+json`), including `type`, `title`, `status`, `detail`, `instance`, and a `violations` array for 422 validation errors."
+      zh-Hant:
+        name: 問題詳情格式（RFC 9457）
+        summary: 採用標準化 JSON 錯誤格式（`application/problem+json`），包含 `type`、`title`、`status`、`detail` 與 `instance` 等欄位，讓客戶端能一致且程式化地處理 API 錯誤。
+        prompt_example: "請將所有 API 錯誤回應統一為 RFC 9457 問題詳情格式（Problem Details，`application/problem+json`），包含 `type`、`title`、`status`、`detail`、`instance`，並在 422 驗證失敗時附上 `violations` 陣列。"
+      ja:
+        name: Problem Details（RFC 9457）
+        summary: "`type`・`title`・`status`・`detail`・`instance` などの標準フィールドを備えた `application/problem+json` 形式でAPIエラーを返し、クライアント側のエラー処理を統一する仕様。"
+        prompt_example: "すべてのAPIエラーレスポンスをRFC 9457のProblem Details（`application/problem+json`）に統一してください。`type`・`title`・`status`・`detail`・`instance` に加え、422バリデーションエラー時は `violations` 配列を含めてください。"
+
+  - id: etag-conditional-requests
+    term: ETag & Conditional Requests
+    tags:
+      - backend
+      - api
+      - caching
+      - concurrency
+    related:
+      - idempotency
+      - request-coalescing
+      - stale-while-revalidate
+      - snapshot-delta-compression
+    translations:
+      en:
+        name: ETag & Conditional Requests
+        summary: Use resource version validators (`ETag`) with `If-None-Match` for bandwidth-saving 304 caching and `If-Match` for preventing lost updates via HTTP optimistic concurrency.
+        prompt_example: "Add `ETag` headers to `GET /v1/documents/:id` supporting `If-None-Match` (returning 304 Not Modified), and require `If-Match` on `PATCH /v1/documents/:id` returning 412 Precondition Failed on version mismatch."
+      zh-Hant:
+        name: ETag 與條件式請求
+        summary: 透過資源版本雜湊值（`ETag`）搭配 `If-None-Match` 實現省流量的 304 快取驗證，並以 `If-Match` 進行 HTTP 層級的樂觀併發控制，避免覆寫衝突。
+        prompt_example: "請在 `GET /v1/documents/:id` 加入 `ETag` 標頭並支援 `If-None-Match`（未變更時回傳 304），同時在 `PATCH /v1/documents/:id` 強制檢查 `If-Match`，版本不符時回傳 412 Precondition Failed。"
+      ja:
+        name: ETagと条件付きリクエスト
+        summary: リソースのバージョン識別子（`ETag`）を用い、`If-None-Match` による304キャッシュ最適化と `If-Match` による更新衝突防止（楽観的排他制御）を実現するHTTP仕組み。
+        prompt_example: "`GET /v1/documents/:id` に `ETag` と `If-None-Match`（304返却）を実装し、`PATCH /v1/documents/:id` では `If-Match` を必須としてバージョン不一致時に412 Precondition Failedを返してください。"
+
+  - id: server-sent-events
+    term: Server-Sent Events (SSE)
+    tags:
+      - backend
+      - api
+      - streaming
+    related:
+      - grpc-streaming
+      - async-request-reply
+      - sse-streaming-client
+      - token-streaming
+    translations:
+      en:
+        name: Server-Sent Events (SSE)
+        summary: A standard unidirectional HTTP streaming protocol (`text/event-stream`) where servers push incremental events over a persistent connection with built-in browser reconnection and `Last-Event-ID` resumption.
+        prompt_example: "Implement `GET /v1/runs/:id/stream` using Server-Sent Events (`text/event-stream`) with periodic heartbeat comments every 15 seconds, event IDs for `Last-Event-ID` replay, and proper disconnect cleanup."
+      zh-Hant:
+        name: 伺服器推播事件（SSE）
+        summary: 基於標準 HTTP 的單向串流協定（`text/event-stream`），讓伺服器透過長連線持續推送增量事件，原生支援自動重連與 `Last-Event-ID` 斷點續傳。
+        prompt_example: "請用伺服器推播事件（Server-Sent Events）實作 `GET /v1/runs/:id/stream`：設定 `text/event-stream`、每 15 秒送出心跳註解、附加事件 ID 以支援 `Last-Event-ID` 補發，並在客戶端斷線時釋放資源。"
+      ja:
+        name: Server-Sent Events（SSE）
+        summary: 単一のHTTP接続（`text/event-stream`）上でサーバーからクライアントへイベントを逐次プッシュする標準プロトコル。自動再接続と `Last-Event-ID` による再開を備える。
+        prompt_example: "`GET /v1/runs/:id/stream` をServer-Sent Events（`text/event-stream`）で実装してください。15秒ごとのハートビート送信、`Last-Event-ID` による再送対応、切断時のクリーンアップを含めてください。"
+
+  - id: async-request-reply
+    term: Asynchronous Request-Reply (HTTP 202)
+    tags:
+      - backend
+      - api
+      - async
+    related:
+      - idempotency
+      - webhook
+      - server-sent-events
+      - batch-inference
+    translations:
+      en:
+        name: Asynchronous Request-Reply (HTTP 202)
+        summary: Decouple long-running operations from HTTP timeouts by immediately returning `202 Accepted` with a `Location` header pointing to a pollable job status resource.
+        prompt_example: "Convert `POST /v1/reports/export` to an Asynchronous Request-Reply pattern: enqueue the export job, immediately return `202 Accepted` with `Location: /v1/jobs/{jobId}` and `Retry-After`, and expose `GET /v1/jobs/{jobId}` for status and download URL."
+      zh-Hant:
+        name: 非同步請求回應模式（HTTP 202）
+        summary: 將耗時操作與 HTTP 逾時解耦：端點立即回傳 `202 Accepted` 與指向工作狀態端點的 `Location` 標頭，讓客戶端輪詢進度或等待完成通知。
+        prompt_example: "請將 `POST /v1/reports/export` 改為非同步請求回應模式（HTTP 202）：將匯出工作放入佇列後立即回傳 `202 Accepted`、`Location: /v1/jobs/{jobId}` 與 `Retry-After`，並提供 `GET /v1/jobs/{jobId}` 查詢狀態與下載連結。"
+      ja:
+        name: 非同期リクエスト・リプライ（HTTP 202）
+        summary: 長時間処理をHTTPタイムアウトから切り離し、即座に `202 Accepted` とステータス確認用の `Location` ヘッダーを返して後から結果を取得させるAPIパターン。
+        prompt_example: "`POST /v1/reports/export` を非同期リクエスト・リプライ（HTTP 202）に変更してください。ジョブをキューに積んで即座に `202 Accepted`・`Location: /v1/jobs/{jobId}`・`Retry-After` を返し、`GET /v1/jobs/{jobId}` で進捗と結果を取得できるようにしてください。"
+
+  - id: contract-first-api
+    term: Contract-First API Design
+    tags:
+      - backend
+      - api
+      - architecture
+    related:
+      - problem-details
+      - api-deprecation-sunset
+      - grpc-streaming
+      - form-schema-validation
+      - mass-assignment-protection
+      - consumer-driven-contract-testing
+      - schema-contract-validation
+    translations:
+      en:
+        name: Contract-First API Design
+        summary: Define the API interface in a machine-readable schema (OpenAPI or Protobuf) before writing handler code, using it as the single source of truth for request validation, SDK generation, and breaking-change checks.
+        prompt_example: "Use contract-first API design: author the OpenAPI 3.1 spec in `openapi/orders.yaml` first, generate TypeScript server/client types from it, and wire runtime request/response validation against the spec."
+      zh-Hant:
+        name: 契約優先 API 設計
+        summary: 在撰寫程式邏輯前先以機器可讀的規格檔（OpenAPI 或 Protobuf）定義 API 介面，並將其作為請求驗證、SDK 程式碼生成與破壞性變更檢查的唯一真相來源。
+        prompt_example: "請採用契約優先 API 設計（Contract-First）：先撰寫 `openapi/orders.yaml`（OpenAPI 3.1 規格），從規格自動產生前後端 TypeScript 型別，並在執行期驗證所有請求與回應是否符合規格。"
+      ja:
+        name: コントラクトファーストAPI設計
+        summary: 実装より先にOpenAPIやProtobufでAPI仕様を定義し、リクエスト検証・SDK生成・破壊的変更チェックの単一情報源（SSOT）として運用する設計手法。
+        prompt_example: "コントラクトファーストAPI設計で進めてください。まず `openapi/orders.yaml`（OpenAPI 3.1）を定義し、そこからTypeScript型を生成してランタイムのリクエスト/レスポンス検証を組み込んでください。"
+
+  - id: api-deprecation-sunset
+    term: API Versioning & Sunset Headers
+    tags:
+      - backend
+      - api
+      - lifecycle
+    related:
+      - contract-first-api
+      - content-negotiation
+    translations:
+      en:
+        name: API Versioning & Sunset Headers
+        summary: Evolve public APIs safely without breaking existing clients by combining explicit version routing with RFC 8594 `Sunset` and `Deprecation` response headers and migration links.
+        prompt_example: "Deprecate `GET /v1/invoices` gracefully by adding `Deprecation: true`, `Sunset: Wed, 01 Oct 2026 00:00:00 GMT`, and `Link: </v2/invoices>; rel=\"successor-version\"` headers plus telemetry tracking remaining v1 callers."
+      zh-Hant:
+        name: API 版本控制與日落標頭
+        summary: 透過明確的版本路由搭配 RFC 8594 的 `Sunset`、`Deprecation` 回應標頭與遷移連結，在不中斷既有客戶端的情況下安全演進與下線舊版 API。
+        prompt_example: "請優雅棄用 `GET /v1/invoices`：在回應加上 `Deprecation: true`、`Sunset` 日期標頭與指向 `/v2/invoices` 的 `Link`（`rel=\"successor-version\"`），並記錄仍在使用 v1 的呼叫端指標。"
+      ja:
+        name: APIバージョニングとSunsetヘッダー
+        summary: 明示的なバージョンルーティングとRFC 8594の `Sunset`・`Deprecation` ヘッダーを組み合わせ、既存クライアントを壊さずにAPIを安全に進化・廃止する手法。
+        prompt_example: "`GET /v1/invoices` を段階的に廃止するため、`Deprecation: true`・`Sunset` 日時ヘッダー・`/v2/invoices` への `Link`（`rel=\"successor-version\"`）ヘッダーを付与し、v1利用者のメトリクスを計測してください。"
+
+  - id: backend-for-frontend
+    term: Backend for Frontend (BFF)
+    tags:
+      - backend
+      - api
+      - architecture
+    related:
+      - sparse-fieldsets
+      - dataloader-batching
+      - request-coalescing
+      - react-server-components
+    translations:
+      en:
+        name: Backend for Frontend (BFF)
+        summary: A dedicated backend aggregation layer tailored to a specific client type (web, mobile, TV) that composes multiple downstream service calls into lean, view-shaped payloads.
+        prompt_example: "Create a mobile BFF endpoint `GET /bff/mobile/home` that fetches user profile, active orders, and recommendations in parallel, trims unused fields, and returns a single screen-ready payload with partial-failure fallbacks."
+      zh-Hant:
+        name: 前端專屬後端（BFF）
+        summary: 針對特定客戶端（網頁、行動裝置、電視）量身打造的中介聚合層，負責整合多個下游服務呼叫並裁剪欄位，回傳最符合畫面需求的精簡資料。
+        prompt_example: "請建立行動端 BFF 端點 `GET /bff/mobile/home`，平行呼叫個人資料、進行中訂單與推薦服務，裁剪不需要的欄位後回傳單一畫面所需的資料結構，並為次要區塊加上部分失敗降級。"
+      ja:
+        name: Backend for Frontend（BFF）
+        summary: Webやモバイルなど特定のクライアント向けに最適化された集約API層。複数の下流サービスを並列呼び出しし、画面に不要な項目を削った軽量ペイロードを返す。
+        prompt_example: "モバイル向けBFFエンドポイント `GET /bff/mobile/home` を実装してください。プロフィール・注文・レコメンドを並列取得し、不要フィールドを削った単一レスポンスに集約して部分障害時のフォールバックも入れてください。"
+
+  - id: sparse-fieldsets
+    term: Sparse Fieldsets
+    tags:
+      - backend
+      - api
+      - performance
+    related:
+      - cursor-pagination
+      - structured-query-filtering
+      - backend-for-frontend
+      - interest-management
+    translations:
+      en:
+        name: Sparse Fieldsets
+        summary: Allow API clients to request only specific attributes (e.g., `?fields=id,name,status`) so the backend projects only needed columns, cutting payload size and database I/O.
+        prompt_example: "Support allowlisted sparse fieldsets on `GET /v1/products?fields=id,sku,price` that map requested fields directly to SQL `SELECT` projections and reject unknown fields with 400."
+      zh-Hant:
+        name: 稀疏欄位集
+        summary: 允許 API 客戶端透過參數（如 `?fields=id,name,status`）只請求需要的欄位，讓後端在資料庫查詢層即進行欄位投影，大幅減少傳輸量與 I/O。
+        prompt_example: "請在 `GET /v1/products` 支援白名單控制的稀疏欄位集（Sparse Fieldsets，如 `?fields=id,sku,price`），將請求欄位直接對應到 SQL `SELECT` 投影，遇到未允許欄位時回傳 400。"
+      ja:
+        name: スパースフィールドセット
+        summary: クライアントが `?fields=id,name,status` のように必要項目だけを指定できるようにし、SQLのSELECT射影まで絞り込んで通信量とDB負荷を抑えるAPI設計手法。
+        prompt_example: "`GET /v1/products?fields=id,sku,price` で許可リスト方式のスパースフィールドセット（Sparse Fieldsets）を実装し、指定カラムのみをSQLのSELECT射影に反映し、不正フィールドは400で拒否してください。"
+
+  - id: dataloader-batching
+    term: DataLoader Batching
+    tags:
+      - backend
+      - api
+      - performance
+    related:
+      - request-coalescing
+      - backend-for-frontend
+      - graphql-query-depth-limiting
+    translations:
+      en:
+        name: DataLoader Batching
+        summary: Collect individual record lookups triggered within the same event-loop tick into a single batched query (`WHERE id IN (...)`) with per-request memoization, eliminating N+1 fetches in resolvers and aggregators.
+        prompt_example: "Introduce a request-scoped DataLoader for `userById` in our GraphQL context so nested `author` resolvers batch all user IDs into a single `SELECT ... WHERE id = ANY($1)` query and return results in key order."
+      zh-Hant:
+        name: DataLoader 批次載入
+        summary: 將同一個事件迴圈週期內的多次單筆查詢自動合併為單次批次查詢（`WHERE id IN (...)`），並提供單次請求內的記憶化快取，徹底消除巢狀解析器的 N+1 問題。
+        prompt_example: "請在 GraphQL Context 中建立請求範圍（request-scoped）的 `userById` DataLoader，將巢狀 `author` 解析器的查詢合併為單一 `SELECT ... WHERE id = ANY($1)`，並依原始鍵值順序回傳結果。"
+      ja:
+        name: DataLoaderバッチング
+        summary: 同一イベントループ内で発生する個別のレコード取得を1回のバッチクエリ（`WHERE id IN (...)`）に集約し、リクエスト単位でメモ化してリゾルバーのN+1問題を解消するパターン。
+        prompt_example: "GraphQLコンテキストにリクエストスコープの `userById` DataLoaderを導入し、ネストされた `author` リゾルバーを1回の `SELECT ... WHERE id = ANY($1)` にバッチ化してキー順で返すようにしてください。"
+
+  - id: request-coalescing
+    term: Request Coalescing (Singleflight)
+    tags:
+      - backend
+      - api
+      - concurrency
+      - caching
+    related:
+      - dataloader-batching
+      - etag-conditional-requests
+      - request-deduplication
+    translations:
+      en:
+        name: Request Coalescing (Singleflight)
+        summary: Deduplicate concurrent identical in-flight requests for the same key so only one upstream/database call executes while all other callers share its resolved result.
+        prompt_example: "Wrap the `getExchangeRates(baseCurrency)` cache-miss loader in a singleflight request coalescer so 500 concurrent requests during a cache expiry trigger only one upstream API call."
+      zh-Hant:
+        name: 請求合併（Singleflight）
+        summary: 將同時進行中且鍵值相同的多個請求合併為單一次上游或資料庫呼叫，其餘併發呼叫者共享同一筆執行結果，避免快取失效瞬間打爆後端。
+        prompt_example: "請用 Singleflight 請求合併（Request Coalescing）包裝 `getExchangeRates(baseCurrency)` 的快取未命中載入流程，確保快取過期瞬間湧入的 500 個併發請求只發起一次外部 API 呼叫。"
+      ja:
+        name: リクエスト結合（Singleflight）
+        summary: 同一キーに対する同時実行中の重複リクエストを1つの処理にまとめ、他の待機リクエストへ同じ結果を共有することでバックエンドへの集中負荷を防ぐ手法。
+        prompt_example: "`getExchangeRates(baseCurrency)` のキャッシュミス時ローダーをSingleflight（Request Coalescing）でラップし、キャッシュ期限切れ時の500並列リクエストで外部API呼び出しが1回だけ走るようにしてください。"
+
+  - id: grpc-streaming
+    term: gRPC Streaming
+    tags:
+      - backend
+      - api
+      - rpc
+      - streaming
+    related:
+      - contract-first-api
+      - server-sent-events
+    translations:
+      en:
+        name: gRPC Streaming
+        summary: HTTP/2-based typed RPC supporting server, client, and bidirectional streaming over a single multiplexed connection with binary Protobuf serialization and built-in flow control.
+        prompt_example: "Define a Protobuf service with a bidirectional gRPC stream `SyncInventory(stream InventoryDelta) returns (stream Ack)` that enforces per-stream deadlines, graceful cancellation, and flow control."
+      zh-Hant:
+        name: gRPC 串流通訊
+        summary: 基於 HTTP/2 與二進位 Protobuf 序列化的強型別 RPC，支援單條多工連線上的伺服器串流、客戶端串流與雙向串流，並內建流量控制。
+        prompt_example: "請定義一個 Protobuf 服務並實作雙向 gRPC 串流 `SyncInventory(stream InventoryDelta) returns (stream Ack)`，需包含串流逾時控制、優雅取消處理與流量控制。"
+      ja:
+        name: gRPCストリーミング
+        summary: HTTP/2の多重化接続とProtobufバイナリ直列化を活用し、サーバー・クライアント・双方向ストリーミングとフロー制御を型安全に実現するRPC通信方式。
+        prompt_example: "Protobufで双方向gRPCストリーム `SyncInventory(stream InventoryDelta) returns (stream Ack)` を定義・実装し、期限管理・キャンセル処理・フロー制御を組み込んでください。"
+
+  - id: structured-query-filtering
+    term: Structured Query Filtering & Sorting
+    tags:
+      - backend
+      - api
+      - database
+    related:
+      - cursor-pagination
+      - sparse-fieldsets
+      - url-as-state
+      - faceted-search
+      - parameterized-queries
+    translations:
+      en:
+        name: Structured Query Filtering & Sorting
+        summary: Expose a strict, allowlisted query DSL for filtering and sorting collection endpoints (e.g., `filter[status]=active&sort=-created_at`) that compiles safely to parameterized queries without exposing raw SQL or unindexed columns.
+        prompt_example: "Add structured query filtering and sorting to `GET /v1/orders` with an explicit allowlist of filterable fields/operators (`eq`, `gte`, `in`) and indexed sort keys, compiling safely to parameterized SQL."
+      zh-Hant:
+        name: 結構化查詢篩選與排序
+        summary: 為列表 API 提供受白名單限制的結構化篩選與排序語法（如 `filter[status]=active&sort=-created_at`），安全編譯為參數化查詢，同時禁止對未建索引欄位進行危險查詢。
+        prompt_example: "請為 `GET /v1/orders` 實作結構化查詢篩選與排序（Structured Query Filtering）：明確定義允許篩選的欄位與運算子白名單（`eq`、`gte`、`in`）及具索引的排序鍵，並安全編譯為參數化 SQL。"
+      ja:
+        name: 構造化クエリフィルタリング＆ソート
+        summary: "`filter[status]=active&sort=-created_at` のような許可リスト制御のクエリDSLを提供し、生SQL露出や未インデックス列のフルスキャンを防ぎつつパラメータ化クエリへ安全に変換する設計。"
+        prompt_example: "`GET /v1/orders` に許可リスト方式の構造化クエリフィルタリングとソートを実装してください。許可フィールド・演算子（`eq`・`gte`・`in`）・インデックス済みソートキーのみを受け付け、パラメータ化SQLへ安全にコンパイルしてください。"
+
+  - id: content-negotiation
+    term: Content Negotiation
+    tags:
+      - backend
+      - api
+      - http
+    related:
+      - api-deprecation-sunset
+      - problem-details
+    translations:
+      en:
+        name: Content Negotiation
+        summary: Serve the most suitable representation of a resource (JSON, CSV, Protobuf, or vendor-versioned media types) based on HTTP `Accept`, `Accept-Encoding`, and `Accept-Language` headers while setting `Vary` properly for caches.
+        prompt_example: "Implement HTTP content negotiation on `GET /v1/analytics/report` supporting `application/json` and `text/csv` via the `Accept` header, returning `406 Not Acceptable` for unsupported types and setting `Vary: Accept`."
+      zh-Hant:
+        name: 內容協商
+        summary: 依據 HTTP 的 `Accept`、`Accept-Encoding` 與 `Accept-Language` 標頭，為同一資源動態回傳最適合的表現格式（如 JSON、CSV、Protobuf 或版本化媒體類型），並正確設定 `Vary` 快取標頭。
+        prompt_example: "請在 `GET /v1/analytics/report` 實作 HTTP 內容協商（Content Negotiation）：依據 `Accept` 標頭回傳 `application/json` 或 `text/csv`，不支援的格式回傳 `406 Not Acceptable`，並加上 `Vary: Accept` 標頭。"
+      ja:
+        name: コンテンツネゴシエーション
+        summary: HTTPの `Accept`・`Accept-Encoding`・`Accept-Language` ヘッダーに応じて同一リソースをJSON・CSV・Protobufなど最適な表現形式で返し、`Vary` ヘッダーでキャッシュ整合性を保つ仕組み。
+        prompt_example: "`GET /v1/analytics/report` にHTTPコンテンツネゴシエーションを実装してください。`Accept` ヘッダーで `application/json` と `text/csv` を切り替え、非対応形式は `406 Not Acceptable` を返し、`Vary: Accept` を設定してください。"

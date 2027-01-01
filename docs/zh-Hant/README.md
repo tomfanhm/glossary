@@ -13,32 +13,177 @@ lang: zh-Hant
 
 | 領域 | 涵蓋重點 | 主題清單 |
 | --- | --- | --- |
-| **UI / UX 設計** (`ui-ux`) | 設計、版面配置、互動模式與設計系統（不限技術棧）。 | [互動模式](./ui-ux/interaction-patterns.md) (5 個術語) |
-| **前端工程** (`frontend`) | 瀏覽器效能、狀態管理、渲染最佳化與無障礙工程。 | [前端效能](./frontend/performance.md) (5 個術語) |
-| **後端工程** (`backend`) | API 設計、資料庫建模、系統架構、並發與系統韌性。 | [API 設計與韌性](./backend/api-design.md) (5 個術語) |
-| **軟體測試** (`testing`) | 測試策略、模擬替身、契約與邊界測試及系統可靠度。 | _規劃中_ |
-| **資訊安全** (`security`) | 身份驗證、網頁與 API 防護、密鑰管理、密碼學與系統強化。 | _規劃中_ |
-| **DevOps 與維運** (`devops`) | 部署策略、容器化、CI/CD 流程與系統可觀測性。 | _規劃中_ |
-| **AI 工程** (`ai-engineering`) | LLM 整合、RAG、代理人工作流、評測與護欄設計。 | _規劃中_ |
-| **遊戲開發** (`game-dev`) | 遊戲手感、物理機制、渲染最佳化與連線架構。 | [遊戲手感與核心機制](./game-dev/mechanics.md) (5 個術語) |
+| **UI / UX 設計** (`ui-ux`) | 設計、版面配置、互動模式與設計系統（不限技術棧）。 | [資訊架構與設計系統](./ui-ux/information-architecture-and-systems.md) (19 個術語)<br>[互動模式](./ui-ux/interaction-patterns.md) (20 個術語)<br>[UX 心理學與認知法則](./ui-ux/ux-psychology.md) (19 個術語)<br>[視覺層級與版面構成](./ui-ux/visual-hierarchy-and-layout.md) (19 個術語) |
+| **前端工程** (`frontend`) | 瀏覽器效能、狀態管理、渲染最佳化與無障礙工程。 | [無障礙前端工程](./frontend/accessibility-engineering.md) (18 個術語)<br>[前端效能](./frontend/performance.md) (20 個術語)<br>[渲染機制與前端架構](./frontend/rendering-and-architecture.md) (20 個術語)<br>[狀態管理與資料擷取](./frontend/state-and-data-fetching.md) (20 個術語) |
+| **後端工程** (`backend`) | API 設計、資料庫建模、系統架構、並發與系統韌性。 | [API 設計與系統整合](./backend/api-design.md) (18 個術語)<br>[併發控制、系統韌性與容錯](./backend/concurrency-resilience.md) (18 個術語)<br>[資料庫建模與交易控制](./backend/database-modeling.md) (17 個術語)<br>[系統架構與分散式訊息傳遞](./backend/system-architecture.md) (18 個術語) |
+| **軟體測試** (`testing`) | 測試策略、模擬替身、契約與邊界測試及系統可靠度。 | [邊界、合約與進階驗證測試](./testing/boundary-and-contract-testing.md) (18 個術語)<br>[測試可靠性、併發與套件品質](./testing/reliability-and-test-quality.md) (15 個術語)<br>[測試架構與策略](./testing/test-architecture.md) (19 個術語)<br>[測試替身、模擬與環境隔離](./testing/test-doubles-and-isolation.md) (18 個術語) |
+| **資訊安全** (`security`) | 身份驗證、網頁與 API 防護、密鑰管理、密碼學與系統強化。 | [身分驗證與存取控制](./security/authentication-and-access-control.md) (18 個術語)<br>[密碼學與機密管理](./security/cryptography-and-secrets.md) (18 個術語)<br>[系統強化與供應鏈安全](./security/hardening-and-supply-chain.md) (17 個術語)<br>[Web 與 API 防禦](./security/web-and-api-defense.md) (18 個術語) |
+| **DevOps 與維運** (`devops`) | 部署策略、容器化、CI/CD 流程與系統可觀測性。 | [CI/CD 管線與建置工程](./devops/ci-cd-pipelines.md) (17 個術語)<br>[容器化與編排架構](./devops/containers-and-orchestration.md) (16 個術語)<br>[部署策略與發佈工程](./devops/deployment-and-release.md) (17 個術語)<br>[可觀測性與網站可靠性工程（SRE）](./devops/observability-and-sre.md) (18 個術語) |
+| **AI 工程** (`ai-engineering`) | LLM 整合、RAG、代理人工作流、評測與護欄設計。 | [代理工作流與工具編排](./ai-engineering/agent-workflows.md) (18 個術語)<br>[評估、可觀測性與安全護欄](./ai-engineering/evaluation-and-guardrails.md) (18 個術語)<br>[LLM 整合與推論架構](./ai-engineering/llm-integration.md) (18 個術語)<br>[RAG 與檢索增強系統](./ai-engineering/rag-and-retrieval.md) (18 個術語) |
+| **遊戲開發** (`game-dev`) | 遊戲手感、物理機制、渲染最佳化與連線架構。 | [遊戲手感與核心機制](./game-dev/mechanics.md) (20 個術語)<br>[多人連線架構與狀態同步](./game-dev/networking.md) (18 個術語)<br>[物理模擬與空間查詢](./game-dev/physics.md) (18 個術語)<br>[渲染管線、著色器與幀率優化](./game-dev/rendering.md) (18 個術語) |
 
 ## 全部術語索引
 
 ### UI / UX 設計
 
+- [資訊架構 (Information Architecture)](./ui-ux/information-architecture-and-systems.md#資訊架構-information-architecture) — 有系統地組織、分類與命名應用程式中的內容與功能層級，讓使用者不必四處摸索就能準確預期資訊所在的位置。
+- [設計代幣（設計變數） (Design Tokens)](./ui-ux/information-architecture-and-systems.md#設計代幣設計變數-design-tokens) — 跨平台儲存視覺決策（色彩、間距、圓角、字體與動態）的具名變數作為單一真實來源，確保主題切換與品牌更新在所有元件一致生效。
+- [元件狀態矩陣 (Component State Matrix)](./ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) — 系統性地規劃每個元件的所有互動與資料狀態（預設、懸停、聚焦、按壓、停用、載入、空值與錯誤），避免未定義的破綻流向正式環境。
+- [尋路引導 (Wayfinding)](./ui-ux/information-architecture-and-systems.md#尋路引導-wayfinding) — 透過麵包屑導覽、當前選單高亮、清晰頁標題與步驟指示等空間線索，持續回答使用者「我在哪裡」、「我怎麼來的」以及「下一步能去哪」。
+- [輻射式導覽 (Hub-and-Spoke Navigation)](./ui-ux/information-architecture-and-systems.md#輻射式導覽-hub-and-spoke-navigation) — 讓使用者從中央總覽畫面（樞紐）進入專注無干擾的獨立任務頁面（輻條），完成後再俐落返回中央總覽，特別適合各任務彼此獨立的應用。
+- [導覽深度平衡 (Navigation Depth Balance)](./ui-ux/information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance) — 在頂層選單廣度與巢狀點擊深度之間取得平衡，讓核心任務維持在 2–3 步內可達，既不把所有連結攤平成壓迫長清單，也不埋進迷宮般的多層子選單。
+- [UX 微文案 (UX Microcopy)](./ui-ux/information-architecture-and-systems.md#ux-微文案-ux-microcopy) — 介面中簡短而精準的文字（按鈕動詞、欄位提示、空狀態與錯誤訊息），以使用者視角與明確動作撰寫，消除決策瞬間的猶豫與歧義。
+- [資訊氣味 (Information Scent)](./ui-ux/information-architecture-and-systems.md#資訊氣味-information-scent) — 透過精準的連結標題、摘要片段、分類標記與筆數預覽，讓使用者點擊前就能清楚預期目標頁內容，避免盲目點擊與反覆返回。
+- [拇指熱區人因設計 (Thumb Zone Ergonomics)](./ui-ux/information-architecture-and-systems.md#拇指熱區人因設計-thumb-zone-ergonomics) — 將行動裝置的高頻操作與主要導覽置於單手拇指自然觸及的螢幕中下方區域，並把破壞性或低頻設定移至不易誤觸的頂部角落。
+- [非色彩依賴標示 (Color-Independent Signifiers)](./ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) — 絕不單獨仰賴色相來傳達狀態、錯誤或圖表分類；務必將色彩搭配不同圖示、文字標籤、形狀或線條紋理，確保色覺障礙者與低對比環境下也能完整辨識。
+- [鍵盤動線與焦點可見性 (Keyboard Flow & Focus Visibility)](./ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) — 設計符合視覺閱讀順序的 Tab 移動路徑、高對比的焦點外框，以及關閉彈窗後的合理焦點歸位，讓純鍵盤與效率使用者始終清楚當前操作位置。
+- [觸控目標尺寸 (Touch Target Sizing)](./ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing) — 確保每個可點擊區域符合人因最小標準（至少 44x44pt 或 48x48dp）並與相鄰按鈕保持適當間距，即使視覺圖示較小也應擴大實際感應範圍以防止誤觸。
+- [動態編排 (Motion Choreography)](./ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography) — 以有目的的時長分級、自然緩動曲線、方向連貫性與減少動態替代方案協調進出場與狀態轉換，讓動畫成為釐清介面變化的工具而非拖慢操作的裝飾。
+- [介面密度模式 (Density Modes)](./ui-ux/information-architecture-and-systems.md#介面密度模式-density-modes) — 透過間距變數提供結構化的排版密度預設（如緊湊、舒適、寬鬆），讓桌面重度使用者能一次瀏覽更多資料列，觸控使用者則享有寬裕點擊空間。
+- [內容編舞 (Content Choreography)](./ui-ux/information-architecture-and-systems.md#內容編舞-content-choreography) — 跨螢幕斷點時刻意重排、整併或轉換內容區塊順序，確保敘事脈絡與任務優先級在各種裝置上都維持最佳狀態，而非機械式地把多欄直接由上往下堆疊。
+- [原子設計層級 (Atomic Design Hierarchy)](./ui-ux/information-architecture-and-systems.md#原子設計層級-atomic-design-hierarchy) — 將介面系統依序拆解為原子（基礎元素）、分子（簡易組合）、組織（完整區塊）、範本（版面骨架）與頁面（真實內容實例）五個層次，最大化元件重用性與一致性。
+- [啟發式評估 (Heuristic Evaluation)](./ui-ux/information-architecture-and-systems.md#啟發式評估-heuristic-evaluation) — 依據經驗證的可用性原則（如尼爾森十大可用性原則：系統狀態可見性、使用者控制與自由、一致性、錯誤預防等）系統化檢核介面，在開發早期找出關鍵體驗缺陷。
+- [極端邊界介面壓力測試 (Edge-Case UI Stress Testing)](./ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) — 刻意以真實世界的極端資料（如超長姓名、零值或十億級數字、缺圖頭像、慢速網路與多語系長字串）檢驗版面，確保設計離開理想假資料後依然穩固不破版。
+- [反暗黑模式設計 (Anti-Dark-Pattern Design)](./ui-ux/information-architecture-and-systems.md#反暗黑模式設計-anti-dark-pattern-design) — 打造透明且尊重使用者的互動流程，拒絕情緒勒索文案、預設勾選加購或刻意隱藏退訂入口等操弄手法，以建立長期品牌信任並符合法規要求。
 - [漸進式揭露 (Progressive Disclosure)](./ui-ux/interaction-patterns.md#漸進式揭露-progressive-disclosure) — 先只顯示最核心的選項，等使用者需要時再展開進階設定或細節，避免一次呈現過多資訊造成負擔。
 - [空狀態 (Empty State)](./ui-ux/interaction-patterns.md#空狀態-empty-state) — 當清單、儀表板或搜尋結果尚無資料時顯示的引導畫面，用來說明原因並提示使用者的下一步操作。
 - [骨架屏 (Skeleton Screen)](./ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) — 在內容載入期間顯示與最終排版相似的低保真佔位區塊，以降低等待感並避免版面跳動。
 - [可供性 (Affordance)](./ui-ux/interaction-patterns.md#可供性-affordance) — 介面元素上的視覺或互動線索，讓使用者一眼就知道該如何操作，例如按鈕陰影、拖曳手把或游標變化。
 - [微互動 (Micro-interaction)](./ui-ux/interaction-patterns.md#微互動-micro-interaction) — 綁定在單一操作上的細緻動畫或回饋（例如切換開關、複製文字），用來即時確認系統已收到使用者的操作。
+- [指令面板 (Command Palette)](./ui-ux/interaction-patterns.md#指令面板-command-palette) — 透過鍵盤快捷鍵（通常為 Cmd+K / Ctrl+K）喚出的全域搜尋與操作視窗，讓進階使用者無需滑鼠即可快速切換頁面或執行動作。
+- [行內編輯 (Inline Editing)](./ui-ux/interaction-patterns.md#行內編輯-inline-editing) — 讓使用者直接在檢視畫面的原位點擊並修改內容，無需跳轉至獨立的編輯頁面或開啟彈出視窗。
+- [情境工具列 (Contextual Toolbar)](./ui-ux/interaction-patterns.md#情境工具列-contextual-toolbar) — 僅在使用者選取特定物件或文字時浮現於鄰近位置的工具列，取消選取後自動隱藏，維持工作區整潔。
+- [破壞性操作確認 (Destructive Confirmation)](./ui-ux/interaction-patterns.md#破壞性操作確認-destructive-confirmation) — 專為不可逆且高風險動作設計的刻意阻力（如輸入資源名稱或長按確認），防止使用者因習慣性點擊而誤刪重要資料。
+- [可復原操作 (Undoable Action)](./ui-ux/interaction-patterns.md#可復原操作-undoable-action) — 對於可逆操作不跳出打斷流程的確認視窗，而是立即執行並搭配一個附帶限時「復原」按鈕的非阻斷提示條。
+- [直接操作 (Direct Manipulation)](./ui-ux/interaction-patterns.md#直接操作-direct-manipulation) — 讓使用者透過拖曳、縮放、滑動或排序直接操控畫面上的視覺物件並即時看到變化，而不必透過間接的表單輸入數值。
+- [智慧預設值 (Smart Defaults)](./ui-ux/interaction-patterns.md#智慧預設值-smart-defaults) — 依據使用者情境預先填入最可能的表單欄位、篩選條件或設定值，讓常見任務以最少輸入即可完成。
+- [分面搜尋 (Faceted Search)](./ui-ux/interaction-patterns.md#分面搜尋-faceted-search) — 結合關鍵字搜尋與多維度可組合篩選條件，並在每個選項旁顯示即時符合筆數與可一鍵移除的篩選標籤。
+- [批次操作 (Bulk Actions)](./ui-ux/interaction-patterns.md#批次操作-bulk-actions) — 支援多筆選取（包含 Shift 連續範圍選取）並搭配浮動操作列，讓使用者能一次大量更新、標記或刪除多個項目。
+- [情境式引導 (Contextual Onboarding)](./ui-ux/interaction-patterns.md#情境式引導-contextual-onboarding) — 在使用者實際接觸到某功能時才即時呈現輕量提示或任務清單，取代一登入就強制播放的多頁阻斷式教學彈窗。
+- [自動儲存與狀態指示 (Autosave with Status Indicator)](./ui-ux/interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) — 在背景持續保存使用者修改，同時於介面清楚顯示即時狀態（「儲存中…」、「已儲存」或「離線重試中」），消除資料遺失的焦慮。
+- [主從檢視模式 (Master-Detail Pattern)](./ui-ux/interaction-patterns.md#主從檢視模式-master-detail-pattern) — 在畫面一側常駐可快速瀏覽的項目清單，另一側同步呈現所選項目的完整詳情，讓使用者不必反覆換頁或遺失捲動位置即可高效切換檢視。
+- [行內驗證 (Inline Validation)](./ui-ux/interaction-patterns.md#行內驗證-inline-validation) — 在表單欄位旁即時檢查輸入內容，遵循「早獎勵、晚懲罰」原則：於失焦或送出時提示明確錯誤，修正為合法值時則立即清除錯誤狀態。
+- [可行動錯誤狀態 (Actionable Error State)](./ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state) — 以白話說明發生問題的原因、完整保留使用者已輸入的內容，並提供「重試」、「修改」或「聯繫支援」等明確下一步操作的錯誤畫面。
+- [空間連續性 (Spatial Continuity)](./ui-ux/interaction-patterns.md#空間連續性-spatial-continuity) — 在介面切換時維持物件位置的視覺連貫（例如將點擊的卡片平滑展開為詳情頁標頭），讓使用者自然理解新畫面的來源與返回方向。
+- [希克定律 (Hick's Law)](./ui-ux/ux-psychology.md#希克定律-hicks-law) — 使用者做決策所需的時間會隨選項數量與複雜度呈對數增長；應精簡選單、引導步驟與操作群組以加快決策。
+- [費茨定律 (Fitts's Law)](./ui-ux/ux-psychology.md#費茨定律-fittss-law) — 移動到目標並點擊所需的時間取決於目標距離與尺寸；高頻主要操作應面積夠大且靠近游標或拇指，破壞性操作則應拉開距離。
+- [認知負荷 (Cognitive Load)](./ui-ux/ux-psychology.md#認知負荷-cognitive-load) — 使用者理解並操作介面時消耗的工作記憶總量；移除多餘視覺雜訊、術語與不必要步驟，讓心智資源專注在目標任務而非解讀介面。
+- [組塊化 (Chunking)](./ui-ux/ux-psychology.md#組塊化-chunking) — 將冗長資訊、大型表單或連續數字（如卡號、電話或設定項目）拆解為每組 3–5 項的語意群組，符合人類短期記憶的處理極限。
+- [辨識優於回憶 (Recognition Over Recall)](./ui-ux/ux-psychology.md#辨識優於回憶-recognition-over-recall) — 直接在介面呈現可選項目、近期紀錄、視覺預覽與行內提示，避免要求使用者憑記憶背出指令語法、代碼或上一頁的資訊。
+- [多爾蒂門檻 (Doherty Threshold)](./ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold) — 當系統在約 400 毫秒內給予可見回饋時，使用者的專注度與操作效率最高；若實際處理較耗時，應立即提供樂觀回饋、骨架屏或進度指示。
+- [雅各布定律 (Jakob's Law)](./ui-ux/ux-psychology.md#雅各布定律-jakobs-law) — 使用者大部分時間都在使用其他網站與應用，因此期待你的產品符合既有的慣例；應在核心價值上創新，而非重新發明導覽、搜尋或結帳互動。
+- [接近性原則 (Law of Proximity)](./ui-ux/ux-psychology.md#接近性原則-law-of-proximity) — 距離越接近的元素越容易被大腦視為同一群組；透過較緊密的組內間距（如標籤與輸入框 6px）與較寬的組間距（如欄位間 20px），不需邊框即可明確歸屬。
+- [共同區域原則 (Law of Common Region)](./ui-ux/ux-psychology.md#共同區域原則-law-of-common-region) — 被包覆在相同明確邊界（如卡片、淺色底塊或細框容器）內的元素會被立即視為同一功能群組，即使內部包含多種資訊型態。
+- [馮·雷斯托夫效應（孤立效應） (Von Restorff Effect)](./ui-ux/ux-psychology.md#馮雷斯托夫效應孤立效應-von-restorff-effect) — 在多個相似項目中，視覺上與眾不同的那一個最容易被注意並記住；應克制地用於突顯推薦方案或主要操作，避免同級元素互相搶戲。
+- [峰終定律 (Peak-End Rule)](./ui-ux/ux-psychology.md#峰終定律-peak-end-rule) — 人們對整體體驗的評價高度取決於情緒最高點（峰）與結尾時刻（終）；精心打磨完成畫面、成功確認與錯誤復原流程，能顯著提升整體好感與信任。
+- [蔡格尼克效應 (Zeigarnik Effect)](./ui-ux/ux-psychology.md#蔡格尼克效應-zeigarnik-effect) — 人類對尚未完成的任務比已完成的事印象更深且更具完成動力；透過進度條與明確的剩餘步驟清單，可自然引導使用者完成設定流程。
+- [特斯勒定律（複雜性守恆定律） (Tesler's Law)](./ui-ux/ux-psychology.md#特斯勒定律複雜性守恆定律-teslers-law) — 任何系統都存在無法徹底消除的固有複雜度，只能決定由誰承擔；應將複雜邏輯吸收進系統的智慧自動化中，而非轉嫁給使用者手動處理。
+- [防呆設計 (Poka-Yoke (Error Prevention))](./ui-ux/ux-psychology.md#防呆設計-poka-yoke-error-prevention) — 透過主動約束機制（如停用過去日期、輸入遮罩或禁止無效組合）從源頭阻斷誤操作，讓使用者在犯錯前就被優雅引導至正確路徑。
+- [心智模型對齊 (Mental Model Alignment)](./ui-ux/ux-psychology.md#心智模型對齊-mental-model-alignment) — 依照使用者對領域任務的自然理解來設計導覽、術語與流程，而非直接把後端資料表結構、微服務名稱或公司組織圖照搬到介面上。
+- [感知效能 (Perceived Performance)](./ui-ux/ux-psychology.md#感知效能-perceived-performance) — 無論實際伺服器延遲為何，介面在使用者主觀感受上的流暢速度；可透過即時點擊回饋、骨架屏、分階段內容呈現與明確進度階段顯著提升。
+- [橫幅盲視 (Banner Blindness)](./ui-ux/ux-psychology.md#橫幅盲視-banner-blindness) — 使用者會下意識忽略外觀酷似廣告或全寬促銷條的頂部橫幅；重要系統警告應採用克制的功能性樣式，並直接置於受影響操作附近。
+- [選擇過載 (Choice Overload)](./ui-ux/ux-psychology.md#選擇過載-choice-overload) — 一次呈現過多難以區分的選項會引發決策癱瘓與流失；應收斂首見選項數量、標註推薦方案，並將小眾選項收在次要檢視中。
+- [美感可用性效應 (Aesthetic-Usability Effect)](./ui-ux/ux-psychology.md#美感可用性效應-aesthetic-usability-effect) — 視覺精緻且協調的介面會讓使用者主觀感到更可信、更易用，對微小摩擦的容忍度也更高；但視覺打磨必須建立在紮實的可用性之上而非掩蓋缺陷。
+- [視覺層級 (Visual Hierarchy)](./ui-ux/visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) — 刻意運用尺寸、對比、字重與位置來排列元素權重，引導使用者的視線依序閱讀核心訊息、次要說明與輔助資訊。
+- [F 型與 Z 型掃視模式 (F-Pattern & Z-Pattern Scanning)](./ui-ux/visual-hierarchy-and-layout.md#f-型與-z-型掃視模式-f-pattern-z-pattern-scanning) — 依據人眼瀏覽習慣編排版面：資訊密集頁採用靠左標題與重點字詞的 F 型掃視，精簡登陸頁則採用終點落於主要按鈕的 Z 型動線。
+- [首屏可視區 (Above the Fold)](./ui-ux/visual-hierarchy-and-layout.md#首屏可視區-above-the-fold) — 使用者在捲動頁面前第一眼看到的視窗範圍，應清楚傳達產品價值與主要操作入口，但避免把過多雜訊硬塞進首屏。
+- [視覺對齊 (Optical Alignment)](./ui-ux/visual-hierarchy-and-layout.md#視覺對齊-optical-alignment) — 微調元素位置而非死板套用幾何置中，讓三角形播放鍵、圓弧字形或膠囊標籤等不對稱形狀在人眼中看起來真正平衡。
+- [模組化字體比例尺 (Modular Type Scale)](./ui-ux/visual-hierarchy-and-layout.md#模組化字體比例尺-modular-type-scale) — 依據固定數學比例（如 1.25 倍大三度）推導出一套和諧的字級階梯，取代隨意挑選像素大小，確保各層級標題具備一致的節奏與對比。
+- [垂直韻律 (Vertical Rhythm)](./ui-ux/visual-hierarchy-and-layout.md#垂直韻律-vertical-rhythm) — 將行高、元件高度與上下邊距統一對齊至單一基礎間距單位（常見為 4px 或 8px）的倍數，讓頁面呈現穩定且有條理的閱讀節奏。
+- [留白空間 (Negative Space)](./ui-ux/visual-hierarchy-and-layout.md#留白空間-negative-space) — 刻意保留在元素周圍與區塊之間的空白區域，用來建立分組關係、引導視覺焦點，並減少多餘的分隔線與層層外框。
+- [資訊密度 (Information Density)](./ui-ux/visual-hierarchy-and-layout.md#資訊密度-information-density) — 依據使用情境調校資料量與留白的比例：讓營運儀表板與後台表格緊湊易掃視，而閱讀頁或行銷頁則保持舒緩開闊。
+- [視覺焦點 (Focal Point)](./ui-ux/visual-hierarchy-and-layout.md#視覺焦點-focal-point) — 為每個畫面或區塊指定唯一明確的主要落點，避免多個高飽和按鈕、橫幅與徽章互相爭奪使用者注意力。
+- [層級高度系統 (Elevation Hierarchy)](./ui-ux/visual-hierarchy-and-layout.md#層級高度系統-elevation-hierarchy) — 運用一致的表面明度差異、細緻邊線與方向性陰影，清楚區分底層畫布、卡片、固定工具列、下拉選單與彈窗的空間前後關係。
+- [瞇眼測試 (Squint Test)](./ui-ux/visual-hierarchy-and-layout.md#瞇眼測試-squint-test) — 模擬畫面模糊、看不清細部文字時檢視版面結構，確認主要行動按鈕、區塊邊界與群組關係是否仍能一眼辨識。
+- [圖地分離 (Figure-Ground Separation)](./ui-ux/visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) — 透過明度與對比度清楚拉開背景畫布（地）與前景卡片、彈窗或互動區塊（圖）的界線，讓使用者瞬間辨識可操作區域。
+- [語意化色彩系統 (Semantic Color System)](./ui-ux/visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) — 依功能角色（如背景表面、次要文字、強調色、成功、警告、破壞性操作）而非原始色相命名與分配顏色，確保主題切換與無障礙對比一致。
+- [等寬數字 (Tabular Numerals)](./ui-ux/visual-hierarchy-and-layout.md#等寬數字-tabular-numerals) — 讓所有數字字元佔據相同寬度，確保報表金額、時間戳記與即時跳動計數器能垂直整齊對齊，且數值更新時不會左右晃動。
+- [最佳行長 (Optimal Line Length (Measure))](./ui-ux/visual-hierarchy-and-layout.md#最佳行長-optimal-line-length-measure) — 將連續文章段落限制在每行約 45–75 個英文字元（或約 30–40 個中文字），避免單行過長導致視線換行時迷失位置，或過短造成頻繁斷行疲勞。
+- [便當盒網格 (Bento Grid)](./ui-ux/visual-hierarchy-and-layout.md#便當盒網格-bento-grid) — 靈感源自日式便當盒的模組化不對稱卡片排版，將不同型態的功能亮點、數據指標與視覺預覽收納於獨立隔間中，兼具美感與掃視效率。
+- [不對稱平衡 (Asymmetric Balance)](./ui-ux/visual-hierarchy-and-layout.md#不對稱平衡-asymmetric-balance) — 不依賴僵硬的左右鏡像對稱，而是透過留白與視覺權重配比，讓醒目的大標題或視覺主體與輕量文字區塊達成富有張力的平衡。
+- [介面框架極簡化 (UI Chrome Minimization)](./ui-ux/visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization) — 去除多餘的工具列、裝飾性邊框、厚重陰影與層層外盒，讓使用者真正關注的內容與資料佔據最大視覺空間。
+- [內容優先級重排 (Content Priority Reflow)](./ui-ux/visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) — 明確定義當螢幕寬度縮小時，哪些欄位、次要資訊或控制項應優先堆疊、收進抽屜或隱藏，而非直接將桌面版等比縮小。
 
 ### 前端工程
 
+- [焦點陷阱（Focus Trap） (Focus Trap)](./frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) — 將 `Tab` 與 `Shift+Tab` 鍵盤焦點限制在開啟中的對話框或抽屜內循環，避免鍵盤與螢幕閱讀器使用者意外切換至背後頁面元素。
+- [流動 tabindex（Roving tabindex） (Roving tabindex)](./frontend/accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex) — 複合元件（工具列、分頁列、單選群組）的鍵盤模式：僅當前作用中項目設為 `tabindex="0"`，其餘設為 `tabindex="-1"`，以方向鍵在內部移動、按一次 `Tab` 即可離開整個元件。
+- [`aria-activedescendant` 虛擬焦點 (`aria-activedescendant` Virtual Focus)](./frontend/accessibility-engineering.md#aria-activedescendant-虛擬焦點-aria-activedescendant-virtual-focus) — 將實際 DOM 焦點保留在輸入框或清單容器上，同時動態更新 `aria-activedescendant` 指向高亮選項的 ID，讓螢幕閱讀器在不打斷輸入的情況下朗讀當前選中項目。
+- [ARIA 即時區域（Live Region） (ARIA Live Regions)](./frontend/accessibility-engineering.md#aria-即時區域live-region-aria-live-regions) — 預先常駐掛載帶有 `aria-live="polite"`（或 `role="status"`、`role="alert"`）的容器，讓螢幕閱讀器自動朗讀動態更新的吐司通知、搜尋筆數或非同步錯誤。
+- [跳過導覽連結（Skip Link） (Skip Navigation Link)](./frontend/accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) — 將「跳至主要內容」錨點置於頁面第一個可聚焦元素，平時視覺隱藏、於鍵盤聚焦時顯現，讓鍵盤使用者能一鍵略過重複的頁首導覽列。
+- [`:focus-visible` 鍵盤焦點樣式 (`:focus-visible` Focus Ring Styling)](./frontend/accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) — 使用 `:focus-visible` 搭配高對比 `outline` 與 `outline-offset` 繪製鍵盤焦點外框，取代直接移除外框的 `outline: none`，兼顧滑鼠點擊簡潔感與鍵盤可視性。
+- [HTML `inert` 惰性屬性 (HTML `inert` Attribute)](./frontend/accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) — 對背景子樹或收合中的側欄套用瀏覽器原生 `inert` 布林屬性，一次性停用指標事件、鍵盤聚焦、文字選取並從無障礙樹中隱藏該區塊。
+- [語意化地標區域（Landmarks） (Semantic Landmark Regions)](./frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) — 使用原生語意地標元素（`<header>`、`<nav>`、`<main>`、`<aside>`、`<footer>`）建構版面，並為重複出現的地標加上獨特 `aria-label`，方便螢幕閱讀器快速跳轉。
+- [無障礙名稱計算（Accessible Name） (Accessible Name Computation)](./frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) — 確保每個互動元件（尤其是純圖示按鈕、輸入框與對話框）都透過可見 `<label>`、`aria-labelledby` 或 `aria-label` 提供簡潔明確的名稱，並將裝飾性 SVG 標記為 `aria-hidden="true"`。
+- [展開與折疊語意（Disclosure Semantics） (Disclosure & Accordion Semantics)](./frontend/accessibility-engineering.md#展開與折疊語意disclosure-semantics-disclosure-accordion-semantics) — 以原生 `<button type="button">` 搭配動態 `aria-expanded` 與指向內容區塊 ID 的 `aria-controls`（或原生 `<details>`/`<summary>`）實作展開折疊，而非可點擊的 `<div>`。
+- [程式化表單錯誤關聯 (Programmatic Error Association)](./frontend/accessibility-engineering.md#程式化表單錯誤關聯-programmatic-error-association) — 透過 `aria-describedby` 將表單欄位與提示文字、錯誤訊息 ID 綁定，並在驗證失敗時設為 `aria-invalid="true"`，讓使用者聚焦欄位時螢幕閱讀器立即朗讀具體錯誤原因。
+- [減少動態效果適配（prefers-reduced-motion） (Reduced Motion Adaptation)](./frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation) — 透過 `@media (prefers-reduced-motion: reduce)` 與 `window.matchMedia` 尊重系統設定，停用視差捲動、自動輪播與大幅位移轉場，改以柔和淡入淡出取代以防暈眩。
+- [強制色彩與高對比模式支援 (Forced Colors & High Contrast Support)](./frontend/accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support) — 透過為自訂元件保留透明邊框（`border: 1px solid transparent`）、SVG 圖示使用 `currentColor` 並支援 `@media (forced-colors: active)`，確保介面在 Windows 高對比模式下不遺失邊界與狀態。
+- [視覺隱藏（`sr-only`）工具樣式 (Visually Hidden (`sr-only`) Utility)](./frontend/accessibility-engineering.md#視覺隱藏sr-only工具樣式-visually-hidden-sr-only-utility) — 以 `clip-path: inset(50%)`、1px 容器與 `overflow: hidden` 在畫面上隱藏輔助文字但保留於無障礙樹中，避免誤用 `display: none` 或 `visibility: hidden` 導致螢幕閱讀器讀不到。
+- [原生 Popover 與 `<dialog>` 頂層（Top Layer） (Native Popover & `<dialog>` Top Layer)](./frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) — 使用瀏覽器原生 `<dialog>.showModal()` 與 Popover API（`popover="auto"`）將浮層提升至瀏覽器頂層，自動獲得遮罩、`Escape` 關閉、免受 `z-index` 干擾與焦點復原能力。
+- [程式化焦點復原 (Programmatic Focus Restoration)](./frontend/accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) — 在彈窗或選單關閉後將鍵盤焦點還原至原本的觸發按鈕，或在刪除清單項目後移至下一個合理項目，防止焦點掉回 `document.body` 導致使用者迷失位置。
+- [作用域受控的鍵盤快捷鍵 (Scoped Keyboard Shortcuts)](./frontend/accessibility-engineering.md#作用域受控的鍵盤快捷鍵-scoped-keyboard-shortcuts) — 為全域單鍵快捷鍵（如 `j`/`k`、`/`、`?`）加上防護：當焦點位於 `<input>`、`<textarea>`、`<select>` 或 `contenteditable` 時略過觸發，避免搶佔系統與輔助工具按鍵，並提供停用開關。
+- [無障礙資料表格語意 (Accessible Data Table Semantics)](./frontend/accessibility-engineering.md#無障礙資料表格語意-accessible-data-table-semantics) — 使用語意化 `<table>`、`<caption>`、`<thead>`/`<tbody>`、`<th scope="col|row">` 並在可排序表頭按鈕上維護 `aria-sort`，讓螢幕閱讀器在瀏覽每個儲存格時同步朗讀對應欄列標題。
 - [樂觀 UI (Optimistic UI)](./frontend/performance.md#樂觀-ui-optimistic-ui) — 在使用者執行操作後先假設後端請求會成功並立即更新畫面，若請求失敗再平順回滾並提示錯誤。
 - [防抖 (Debounce)](./frontend/performance.md#防抖-debounce) — 在連續快速觸發事件（如輸入文字或縮放視窗）時延後執行函式，直到停止觸發並超過指定時間後才真正執行一次。
 - [虛擬捲動 (Virtual Scrolling)](./frontend/performance.md#虛擬捲動-virtual-scrolling) — 只渲染目前出現在可視捲動範圍內的項目（加上少量緩衝區），避免一次掛載數千個 DOM 節點導致畫面卡頓。
 - [程式碼分割 (Code Splitting)](./frontend/performance.md#程式碼分割-code-splitting) — 將 JavaScript 打包檔依路由或大型元件拆分為較小的區塊並按需載入，以縮短初次載入時間。
 - [記憶化 (Memoization)](./frontend/performance.md#記憶化-memoization) — 快取耗時計算或元件渲染的結果，當輸入參數沒有變化時直接重用快取結果，避免不必要的重複運算。
+- [節流 (Throttle)](./frontend/performance.md#節流-throttle) — 在捲動或游標移動等高頻率連續事件中，限制函式在每個固定時間區間內最多只執行一次，降低主執行緒負擔。
+- [排版抖動 (Layout Thrashing)](./frontend/performance.md#排版抖動-layout-thrashing) — 在迴圈或單一影格中交替執行 DOM 樣式寫入與幾何屬性讀取（如 `offsetHeight`、`getBoundingClientRect`），迫使瀏覽器反覆同步重排的效能瓶頸。
+- [內容可見性優化 (Content Visibility)](./frontend/performance.md#內容可見性優化-content-visibility) — 透過 CSS 的 `content-visibility: auto` 搭配 `contain-intrinsic-size`，讓瀏覽器略過可視區域外區塊的排版與繪製，直到接近視窗時才渲染。
+- [推測性預取 (Speculative Prefetching)](./frontend/performance.md#推測性預取-speculative-prefetching) — 根據游標懸停、鍵盤聚焦或 Speculation Rules API 預測使用者下一步要前往的頁面，在點擊完成前先預先載入路由程式碼與資料。
+- [搖樹優化 (Tree Shaking)](./frontend/performance.md#搖樹優化-tree-shaking) — 打包工具透過靜態分析 ES 模組的匯入與匯出，在正式環境建置時自動移除未使用的程式碼以縮減體積。
+- [Web Worker 分流 (Web Worker Offloading)](./frontend/performance.md#web-worker-分流-web-worker-offloading) — 將耗費 CPU 的運算（如大型 CSV 解析、影像壓縮或全文檢索索引）移至背景 Web Worker 並搭配 Transferable Objects，避免阻塞 UI 主執行緒。
+- [requestAnimationFrame 排程 (requestAnimationFrame Scheduling)](./frontend/performance.md#requestanimationframe-排程-requestanimationframe-scheduling) — 將 JavaScript 驅動的視覺更新對齊瀏覽器的螢幕更新週期（vsync），避免同一影格重複計算或掉幀。
+- [閒置時間排程 (Idle-Time Scheduling)](./frontend/performance.md#閒置時間排程-idle-time-scheduling) — 利用 `requestIdleCallback` 或 `scheduler.yield()` 將非緊急工作（如埋點資料整理或快取預熱）延後至瀏覽器閒置時段執行，確保互動優先。
+- [資源提示 (Resource Hints)](./frontend/performance.md#資源提示-resource-hints) — 透過 HTML `<link>` 指令（`preconnect`、`dns-prefetch`、`preload`、`prefetch`）與 `fetchpriority` 屬性，引導瀏覽器網路排程器優先載入關鍵資源。
+- [累積版面配置位移（CLS）防護 (Cumulative Layout Shift (CLS) Prevention)](./frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) — 為非同步載入的圖片、嵌入元件、廣告與網路字型預先保留明確尺寸空間，避免頁面載入過程中畫面突然跳動。
+- [互動至下次繪製（INP）優化 (Interaction to Next Paint (INP) Optimization)](./frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) — 透過拆分長任務、讓出主執行緒以及縮減 DOM 規模，讓使用者點擊或輸入到下一次畫面更新的延遲維持在 200ms 以內。
+- [響應式與優先級圖片載入 (Responsive & Priority Image Loading)](./frontend/performance.md#響應式與優先級圖片載入-responsive-priority-image-loading) — 結合 `srcset`/`sizes`、現代格式（AVIF/WebP），為首屏 LCP 主圖設定 `fetchpriority="high"`，並為折疊線以下圖片加上 `loading="lazy"` 與 `decoding="async"`。
+- [字型載入策略 (Font Loading Strategy)](./frontend/performance.md#字型載入策略-font-loading-strategy) — 透過 `font-display: swap` 或 `optional`、字元子集化（unicode-range）與度量對齊的備援字型（`size-adjust`、`ascent-override`），避免文字隱形（FOIT）並降低字型切換時的版面位移。
+- [GPU 合成層動畫 (GPU-Composited Animations)](./frontend/performance.md#gpu-合成層動畫-gpu-composited-animations) — 只對瀏覽器合成器友善的屬性（`transform`、`opacity`、`clip-path`）製作動畫，避免觸發重排的 `top`/`left`/`width`/`height`，並謹慎使用 `will-change`。
+- [訂閱與監聽器清理 (Subscription & Listener Cleanup)](./frontend/performance.md#訂閱與監聽器清理-subscription-listener-cleanup) — 在元件卸載時明確移除事件監聽器、計時器、Observer 與外部訂閱（可搭配 `AbortController` signal），防止單頁應用程式產生殘留 DOM 樹與記憶體洩漏。
+- [水合 (Hydration)](./frontend/rendering-and-architecture.md#水合-hydration) — 在瀏覽器端將事件監聽器與框架狀態接軌至伺服器預先渲染的 HTML 上，同時避免重建 DOM 或產生前後端標記不一致（hydration mismatch）。
+- [選擇性水合 (Selective Hydration)](./frontend/rendering-and-architecture.md#選擇性水合-selective-hydration) — 將包裹在 Suspense 邊界內的獨立子樹以非阻塞方式分段水合，並在使用者點擊特定區域時自動優先水合該子樹。
+- [串流伺服器端渲染（Streaming SSR） (Streaming SSR)](./frontend/rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) — 透過分段 HTTP 回應先將頁面外殼 HTML 立即送達瀏覽器，待較慢的資料查詢完成後再非同步串流補上對應區塊，顯著降低 TTFB。
+- [群島架構 (Islands Architecture)](./frontend/rendering-and-architecture.md#群島架構-islands-architecture) — 頁面主體以零 JavaScript 的靜態 HTML 輸出，僅針對個別互動元件（「島嶼」）依載入、閒置或進入可視範圍等條件獨立水合。
+- [伺服器元件（Server Components） (Server Components)](./frontend/rendering-and-architecture.md#伺服器元件server-components-server-components) — 僅在伺服器端執行的元件，可直接存取資料庫或大型解析器，並將序列化後的 UI 樹傳給瀏覽器，而不將其相依套件打包進前端 JS。
+- [協調與鍵值比對（Reconciliation） (Reconciliation & Keyed Diffing)](./frontend/rendering-and-architecture.md#協調與鍵值比對reconciliation-reconciliation-keyed-diffing) — 框架透過穩定的 `key` 屬性在前後次渲染間比對節點，以保留 DOM 焦點與元件內部狀態，或在需要時藉由變更 `key` 乾淨重設整個子樹狀態。
+- [傳送門渲染（Portal） (Portal Rendering)](./frontend/rendering-and-architecture.md#傳送門渲染portal-portal-rendering) — 將元件的 DOM 子樹掛載到外部容器（如 `document.body`），藉此脫離父層 `overflow: hidden` 裁切或堆疊上下文限制，同時保留框架的 Context 與事件傳遞。
+- [錯誤邊界 (Error Boundary)](./frontend/rendering-and-architecture.md#錯誤邊界-error-boundary) — 攔截子元件樹在渲染階段拋出的執行期錯誤、上報遙測紀錄並顯示局部降級畫面與重試按鈕，防止單一模組崩潰導致整頁白屏。
+- [Suspense 邊界 (Suspense Boundary)](./frontend/rendering-and-architecture.md#suspense-邊界-suspense-boundary) — 以宣告式協調非同步程式碼分割模組或資料請求的載入過渡畫面，將相關區塊一併呈現，避免畫面上同時出現零散跳動的載入圖示。
+- [複合元件模式 (Compound Components)](./frontend/rendering-and-architecture.md#複合元件模式-compound-components) — 由父容器透過 Context 隱含共享狀態給多個可自由組合的子元件（如 `<Tabs.List>`、`<Tabs.Trigger>`、`<Tabs.Panel>`），取代龐大且僵化的設定 props。
+- [無頭元件模式 (Headless Component Pattern)](./frontend/rendering-and-architecture.md#無頭元件模式-headless-component-pattern) — 將複雜的 UI 狀態管理、鍵盤導覽與 ARIA 屬性抽離成不綁定樣式的 Hook 或基礎元件，讓使用端能完全掌控 HTML 結構與視覺風格。
+- [Shadow DOM 封裝 (Shadow DOM Encapsulation)](./frontend/rendering-and-architecture.md#shadow-dom-封裝-shadow-dom-encapsulation) — 將隔離的影子 DOM 樹掛載到自訂元素上，阻隔宿主頁面的全域 CSS 滲透，同時防止嵌入式小工具的樣式汙染宿主網站。
+- [堆疊上下文隔離 (Stacking Context Isolation)](./frontend/rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) — 利用 `isolation: isolate` 建立獨立且可預測的 `z-index` 邊界，防止元件內部圖層意外穿透並覆蓋外部的彈窗、浮層或黏性導覽列。
+- [CSS 侷限化（Containment） (CSS Containment)](./frontend/rendering-and-architecture.md#css-侷限化containment-css-containment) — 透過 CSS `contain` 屬性（`layout`、`paint`、`style`、`size`）向瀏覽器保證子樹內部變動不會影響頁面其他區域，縮小重排與重繪範圍。
+- [容器查詢（Container Queries） (Container Queries)](./frontend/rendering-and-architecture.md#容器查詢container-queries-container-queries) — 以 `@container` 依據元件最近 `container-type: inline-size` 父容器的尺寸調整樣式，而非依賴整個視窗寬度，讓元件能跨版面真正複用。
+- [CSS 層疊圖層（Cascade Layers） (CSS Cascade Layers)](./frontend/rendering-and-architecture.md#css-層疊圖層cascade-layers-css-cascade-layers) — 透過 `@layer reset, tokens, base, components, utilities;` 明確宣告樣式優先階層，無需仰賴 `!important` 或權重疊加即可確保覆寫順序一致。
+- [View Transitions API](./frontend/rendering-and-architecture.md#view-transitions-api) — 瀏覽器原生的 `document.startViewTransition()` API，能擷取 DOM 變更前後快照，在狀態切換或頁面導覽時流暢過渡共享元素。
+- [Intersection Observer](./frontend/rendering-and-architecture.md#intersection-observer) — 非同步偵測元素進出視窗或指定捲動容器的瀏覽器原生 API，無需在主執行緒輪詢 `scroll` 事件與幾何屬性，適用於無限捲動、延遲載入與曝光追蹤。
+- [Resize Observer](./frontend/rendering-and-architecture.md#resize-observer) — 監聽單一 DOM 元素尺寸變化的瀏覽器 API，即使尺寸變動來自側欄收合或動態內容（而非視窗縮放）也能精準通知，避免強制重排。
+- [Mutation Observer](./frontend/rendering-and-architecture.md#mutation-observer) — 以微任務批次監聽 DOM 子樹的屬性、子節點或文字變動的瀏覽器 API，常用於整合無法直接控制的第三方腳本、主題切換或富文本編輯器。
+- [過期即背景重新驗證（Stale-While-Revalidate） (Stale-While-Revalidate (SWR))](./frontend/state-and-data-fetching.md#過期即背景重新驗證stale-while-revalidate-stale-while-revalidate-swr) — 在頁面切換或視窗重新聚焦時先立即顯示快取資料，同時在背景靜默重新請求最新資料，若有異動再無縫更新畫面。
+- [請求去重 (Request Deduplication)](./frontend/state-and-data-fetching.md#請求去重-request-deduplication) — 當多個同時掛載的元件對同一個資源鍵發起相同請求時，合併為單一進行中的網路 Promise 並共享回傳結果，避免重複打 API。
+- [請求取消（AbortController） (Request Cancellation (AbortController))](./frontend/state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) — 將 `AbortController.signal` 傳入 `fetch`，在查詢條件變更或元件卸載時中止前一次請求，徹底避免慢速舊回應覆蓋新結果的競態條件。
+- [正規化狀態結構 (Normalized State Shape)](./frontend/state-and-data-fetching.md#正規化狀態結構-normalized-state-shape) — 以 ID 為鍵的扁平對照表（如 `byId` 搭配 `allIds`）儲存關聯實體，取代深層巢狀陣列，讓單筆更新維持 O(1) 且不產生跨視圖的過期副本。
+- [衍生狀態 (Derived State)](./frontend/state-and-data-fetching.md#衍生狀態-derived-state) — 在渲染期間直接由單一真相來源計算相依數值（如購物車總額、篩選後清單或表單有效性），避免用多餘狀態搭配 Effect 手動同步而引發額外渲染與不同步臭蟲。
+- [UI 狀態機 (UI State Machine)](./frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine) — 將多步驟流程（如結帳、檔案上傳或播放器）建模為明確的有限狀態與受控事件轉換，從根本消除 `isLoading && isError` 等不可能的布林旗標組合。
+- [可辨識聯集狀態（Discriminated Union） (Discriminated Union State)](./frontend/state-and-data-fetching.md#可辨識聯集狀態discriminated-union-discriminated-union-state) — 以帶有判別欄位的 TypeScript 聯集型別（如 `{ status: 'success'; data: T } | { status: 'error'; error: Error }`）表達互斥狀態，讓編譯器強制檢查完整分支並保證資料非空。
+- [URL 作為狀態來源 (URL Search Params as State)](./frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) — 將搜尋關鍵字、篩選條件、排序、分頁與分頁籤等可分享狀態存入 URL 查詢參數，確保連結可複製分享、重整不遺失且支援瀏覽器上下頁導覽。
+- [伺服器狀態與客戶端狀態分離 (Server State vs. Client State Separation)](./frontend/state-and-data-fetching.md#伺服器狀態與客戶端狀態分離-server-state-vs-client-state-separation) — 將遠端非同步擁有的資料交由專屬伺服器快取層管理（負責快取、重試與失效），而非把 API 回應複製進全域客戶端 UI Store，大幅減少樣板程式碼與同步錯誤。
+- [查詢快取失效策略 (Query Cache Invalidation)](./frontend/state-and-data-fetching.md#查詢快取失效策略-query-cache-invalidation) — 以階層式結構設計查詢鍵（如 `['projects', projectId, 'tasks']`），在資料寫入後精準使受影響的快取失效或直接修補，避免整站無差別重新請求。
+- [請求瀑布流消除 (Request Waterfall Elimination)](./frontend/state-and-data-fetching.md#請求瀑布流消除-request-waterfall-elimination) — 透過將查詢提升至路由載入器、以 `Promise.all` 並行發送獨立請求或在導覽意圖階段預載，避免父元件載完才輪到子元件發請求的串行等待。
+- [受控與非受控表單輸入 (Controlled vs. Uncontrolled Inputs)](./frontend/state-and-data-fetching.md#受控與非受控表單輸入-controlled-vs-uncontrolled-inputs) — 依情境選擇框架受控輸入（適合即時格式化與跨欄位連動）或以 DOM ref／`FormData` 運作的非受控輸入（避免大型表單每次按鍵觸發整頁重繪）。
+- [結構描述驅動表單驗證 (Schema-Driven Form Validation)](./frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) — 使用與後端 API 共用的宣告式結構描述（如 Zod、Valibot）驗證表單，於失焦或送出時顯示欄位錯誤，並在修正過程中即時重新驗證以兼顧體驗與型別安全。
+- [原子化狀態管理 (Atomic State Management)](./frontend/state-and-data-fetching.md#原子化狀態管理-atomic-state-management) — 將共享的客戶端狀態拆分為細粒度且可組合的原子單元，讓元件只訂閱實際讀取的原子，避免單一大型 Context 變動引發整棵元件樹重繪。
+- [選擇器訂閱模式 (Selector-Based Subscriptions)](./frontend/state-and-data-fetching.md#選擇器訂閱模式-selector-based-subscriptions) — 透過精確的選擇器函式與淺層相等比較（shallow equality）只訂閱 Store 中的極小切片，避免無關欄位更新時觸發多餘的元件重新渲染。
+- [跨分頁狀態同步 (Cross-Tab State Synchronization)](./frontend/state-and-data-fetching.md#跨分頁狀態同步-cross-tab-state-synchronization) — 透過 `BroadcastChannel` API（或 `storage` 事件）在同源的多個瀏覽器分頁之間即時同步登出狀態、主題切換或購物車異動，避免分頁資料分裂。
+- [IndexedDB 本地持久化 (IndexedDB Local Persistence)](./frontend/state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) — 以非同步方式將結構化資料集、二進位檔案與離線草稿存入 IndexedDB，避開 `localStorage` 同步阻塞主執行緒與 5MB 容量限制，並規劃明確的版本遷移。
+- [離線變更佇列 (Offline Mutation Queue)](./frontend/state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) — 在離線期間將使用者的寫入操作連同客戶端產生的冪等鍵存入本地持久化空間並搭配樂觀 UI，待網路恢復後依先進先出（FIFO）順序搭配退避策略重送。
+- [伺服器推送事件（SSE）串流消費 (Server-Sent Events (SSE) Consumption)](./frontend/state-and-data-fetching.md#伺服器推送事件sse串流消費-server-sent-events-sse-consumption) — 以 `EventSource` 或 `fetch` `ReadableStream` 消費單向伺服器串流，妥善處理跨分塊的殘缺幀緩衝、`Last-Event-ID` 斷線續傳與元件卸載時的中止清理。
+- [高韌性 WebSocket 客戶端 (Resilient WebSocket Client)](./frontend/state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) — 封裝原生 `WebSocket`，補齊心跳檢測（ping/pong）、含隨機抖動的指數退避重連、斷線期間訊息緩衝，以及重連後的序號缺口補齊機制。
 
 ### 後端工程
 
@@ -47,6 +192,365 @@ lang: zh-Hant
 - [游標分頁 (Cursor Pagination)](./backend/api-design.md#游標分頁-cursor-pagination) — 使用指向最後一筆資料的不透明游標取代傳統數字位移量來分頁，避免資料頻繁變動時出現漏項或重複，同時提升大表查詢效能。
 - [Webhook](./backend/api-design.md#webhook) — 由來源系統在事件發生時主動發送 HTTP 回呼通知至目標網址的機制，用來即時傳遞事件並避免不斷輪詢。
 - [斷路器 (Circuit Breaker)](./backend/api-design.md#斷路器-circuit-breaker) — 當下游相依服務持續失敗時暫時切斷呼叫的容錯保護機制，讓系統快速失敗並等待恢復，避免故障連鎖擴散。
+- [問題詳情格式（RFC 9457） (Problem Details (RFC 9457))](./backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) — 採用標準化 JSON 錯誤格式（`application/problem+json`），包含 `type`、`title`、`status`、`detail` 與 `instance` 等欄位，讓客戶端能一致且程式化地處理 API 錯誤。
+- [ETag 與條件式請求 (ETag & Conditional Requests)](./backend/api-design.md#etag-與條件式請求-etag-conditional-requests) — 透過資源版本雜湊值（`ETag`）搭配 `If-None-Match` 實現省流量的 304 快取驗證，並以 `If-Match` 進行 HTTP 層級的樂觀併發控制，避免覆寫衝突。
+- [伺服器推播事件（SSE） (Server-Sent Events (SSE))](./backend/api-design.md#伺服器推播事件sse-server-sent-events-sse) — 基於標準 HTTP 的單向串流協定（`text/event-stream`），讓伺服器透過長連線持續推送增量事件，原生支援自動重連與 `Last-Event-ID` 斷點續傳。
+- [非同步請求回應模式（HTTP 202） (Asynchronous Request-Reply (HTTP 202))](./backend/api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) — 將耗時操作與 HTTP 逾時解耦：端點立即回傳 `202 Accepted` 與指向工作狀態端點的 `Location` 標頭，讓客戶端輪詢進度或等待完成通知。
+- [契約優先 API 設計 (Contract-First API Design)](./backend/api-design.md#契約優先-api-設計-contract-first-api-design) — 在撰寫程式邏輯前先以機器可讀的規格檔（OpenAPI 或 Protobuf）定義 API 介面，並將其作為請求驗證、SDK 程式碼生成與破壞性變更檢查的唯一真相來源。
+- [API 版本控制與日落標頭 (API Versioning & Sunset Headers)](./backend/api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) — 透過明確的版本路由搭配 RFC 8594 的 `Sunset`、`Deprecation` 回應標頭與遷移連結，在不中斷既有客戶端的情況下安全演進與下線舊版 API。
+- [前端專屬後端（BFF） (Backend for Frontend (BFF))](./backend/api-design.md#前端專屬後端bff-backend-for-frontend-bff) — 針對特定客戶端（網頁、行動裝置、電視）量身打造的中介聚合層，負責整合多個下游服務呼叫並裁剪欄位，回傳最符合畫面需求的精簡資料。
+- [稀疏欄位集 (Sparse Fieldsets)](./backend/api-design.md#稀疏欄位集-sparse-fieldsets) — 允許 API 客戶端透過參數（如 `?fields=id,name,status`）只請求需要的欄位，讓後端在資料庫查詢層即進行欄位投影，大幅減少傳輸量與 I/O。
+- [DataLoader 批次載入 (DataLoader Batching)](./backend/api-design.md#dataloader-批次載入-dataloader-batching) — 將同一個事件迴圈週期內的多次單筆查詢自動合併為單次批次查詢（`WHERE id IN (...)`），並提供單次請求內的記憶化快取，徹底消除巢狀解析器的 N+1 問題。
+- [請求合併（Singleflight） (Request Coalescing (Singleflight))](./backend/api-design.md#請求合併singleflight-request-coalescing-singleflight) — 將同時進行中且鍵值相同的多個請求合併為單一次上游或資料庫呼叫，其餘併發呼叫者共享同一筆執行結果，避免快取失效瞬間打爆後端。
+- [gRPC 串流通訊 (gRPC Streaming)](./backend/api-design.md#grpc-串流通訊-grpc-streaming) — 基於 HTTP/2 與二進位 Protobuf 序列化的強型別 RPC，支援單條多工連線上的伺服器串流、客戶端串流與雙向串流，並內建流量控制。
+- [結構化查詢篩選與排序 (Structured Query Filtering & Sorting)](./backend/api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting) — 為列表 API 提供受白名單限制的結構化篩選與排序語法（如 `filter[status]=active&sort=-created_at`），安全編譯為參數化查詢，同時禁止對未建索引欄位進行危險查詢。
+- [內容協商 (Content Negotiation)](./backend/api-design.md#內容協商-content-negotiation) — 依據 HTTP 的 `Accept`、`Accept-Encoding` 與 `Accept-Language` 標頭，為同一資源動態回傳最適合的表現格式（如 JSON、CSV、Protobuf 或版本化媒體類型），並正確設定 `Vary` 快取標頭。
+- [艙壁隔離模式（Bulkhead） (Bulkhead Isolation Pattern)](./backend/concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) — 為每個下游相依服務劃分獨立的連線池、執行緒池或併發信號量，防止單一緩慢或故障的外部 API 耗盡共用資源而拖垮其他正常端點。
+- [指數退避與隨機抖動 (Exponential Backoff with Jitter)](./backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) — 遇到暫時性錯誤時以指數倍數拉長重試間隔並加入隨機抖動（Full Jitter），避免大量客戶端在同一瞬間同步重試而對剛恢復的下游造成驚群衝擊。
+- [背壓控制（Backpressure） (Backpressure)](./backend/concurrency-resilience.md#背壓控制backpressure-backpressure) — 透過有界緩衝區、拉取式串流或暫停／恢復訊號，將下游處理瓶頸往上傳遞給上游生產者，迫使其降速而非讓佇列無限膨脹導致記憶體耗盡當機。
+- [優雅關機（Graceful Shutdown） (Graceful Shutdown)](./backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) — 收到 `SIGTERM`／`SIGINT` 時先將就緒探針切換為不健康、停止接收新請求與新任務、在硬期限內等待進行中工作完成，最後安全關閉資料庫與佇列連線再結束程序。
+- [負載卸載（Load Shedding） (Load Shedding)](./backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) — 當系統接近飽和閾值時，在入口層主動提早拒絕多餘或低優先權請求（回傳 `503 Service Unavailable`），以保全核心業務流量維持健康延遲而不致全面雪崩。
+- [分散式鎖與隔離權杖（Fencing Token） (Distributed Lock & Fencing Tokens)](./backend/concurrency-resilience.md#分散式鎖與隔離權杖fencing-token-distributed-lock-fencing-tokens) — 在多個服務副本間透過具 TTL 租約的鎖協調互斥存取，並搭配單調遞增的隔離權杖（Fencing Token）由儲存層驗證，防止因 GC 停頓而過期的舊持鎖者寫入髒資料。
+- [結構化併發（Structured Concurrency） (Structured Concurrency)](./backend/concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) — 將所有派生的併發任務生命週期綁定於明確的程式作用域（如 `AbortController`、Go `errgroup`），任一關鍵子任務失敗或逾時即自動取消其餘兄弟任務，杜絕孤兒任務與資源洩漏。
+- [逾時與截止時間傳遞 (Timeout & Deadline Propagation)](./backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) — 在入口層計算請求的絕對截止時間（Deadline），並將剩餘時間預算一路傳遞至所有下游 RPC、HTTP 呼叫與 SQL `statement_timeout`，避免呼叫端早已逾時卻仍在浪費運算資源。
+- [重試預算（Retry Budget） (Retry Budget)](./backend/concurrency-resilience.md#重試預算retry-budget-retry-budget) — 在滑動時間視窗內將全域重試比例限制為正常流量的一小部分（例如 10%–20%），防止所有客戶端無節制重試而引發放大效應，避免輕微降級演變成全站崩潰的重試風暴。
+- [對沖請求（Hedged Requests） (Hedged Requests)](./backend/concurrency-resilience.md#對沖請求hedged-requests-hedged-requests) — 針對冪等的唯讀查詢，若主請求超過 p95 延遲門檻仍未回應，即向另一個副本發出備援請求，取最先完成者並取消另一筆，藉此大幅壓低 p99 長尾延遲。
+- [有界工作者池（信號量併發上限） (Bounded Worker Pool (Semaphore Concurrency))](./backend/concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) — 使用固定大小的工作者池或信號量限制同時執行的非同步 I/O 數量（取代無上限的 `Promise.all` 或 goroutine 扇出），避免瞬間耗盡記憶體、檔案描述符或觸發下游限流。
+- [優雅降級與回退策略 (Graceful Degradation & Fallback)](./backend/concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) — 當非核心下游服務發生局部故障時，改回傳過期快取、靜態預設值或省略次要區塊，確保主流程持續可用而非整頁回傳 HTTP 500。
+- [領導者選舉（Leader Election） (Leader Election)](./backend/concurrency-resilience.md#領導者選舉leader-election-leader-election) — 透過具 TTL 續約機制的租約（Kubernetes Lease、etcd、Redis 或 Postgres）在多個無狀態副本中選出唯一活躍主節點，確保排程任務或單例協調器不會重複執行且能自動故障轉移。
+- [自適應併發限制 (Adaptive Concurrency Limiting)](./backend/concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) — 依據即時延遲訊號（如源自利特爾法則的 AIMD、Vegas 或 Gradient 演算法）動態調整伺服器允許的進行中請求上限，取代在下游延遲波動時容易失效的靜態限流值。
+- [毒藥訊息處理（Poison Pill Handling） (Poison Pill Handling)](./backend/concurrency-resilience.md#毒藥訊息處理poison-pill-handling-poison-pill-handling) — 區分不可重試的格式錯誤／結構不符訊息與暫時性故障，立即攔截會導致消費者反覆崩潰的毒藥訊息並隔離至死信佇列（DLQ），避免消耗重試配額或阻塞整個分區消費。
+- [冪等背景任務與檢查點續跑 (Idempotent Background Jobs & Checkpointing)](./backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing) — 為背景任務設計確定性去重鍵並持久化各步驟檢查點（Checkpoint），確保 worker 當機重試時能從上次完成的步驟安全續跑，避免重複寄信、重複扣款或從頭重算。
+- [常數記憶體串流 I/O (Constant-Memory Streaming I/O)](./backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) — 透過串流管線（`Readable`／`Transform`／`Writable` 或資料庫游標）逐塊處理大型檔案、匯出報表或上傳資料，使堆積記憶體用量維持 O(1) 而不隨資料量暴增導致 OOM。
+- [死鎖預防與一致加鎖順序 (Deadlock Prevention & Canonical Lock Ordering)](./backend/concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) — 透過決定性的全域順序取得多筆鎖定（例如先將帳號 ID 由小到大排序再執行 `SELECT ... FOR UPDATE`）、設定 `lock_timeout`，並針對死鎖錯誤（`40P01`）重試，徹底消除環狀互鎖。
+- [複合索引（最左前綴原則） (Composite Index (Leftmost Prefix))](./backend/database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) — 由多個欄位組成的 B-tree 索引，欄位順序決定查詢能否命中索引；遵循最左前綴原則，應將等值條件欄位放前面、範圍或排序欄位放後面。
+- [覆蓋索引（僅掃描索引） (Covering Index (Index-Only Scan))](./backend/database-modeling.md#覆蓋索引僅掃描索引-covering-index-index-only-scan) — 將查詢所需的所有欄位都包含在索引中（常搭配 `INCLUDE` 子句），讓資料庫直接從索引頁回傳結果而無需回表讀取資料列。
+- [部分索引 (Partial Index)](./backend/database-modeling.md#部分索引-partial-index) — 僅針對符合特定 `WHERE` 條件的資料列（例如未刪除或待處理的紀錄）建立索引，可大幅縮減索引體積並降低寫入維護成本。
+- [N+1 查詢問題 (N+1 Query Problem)](./backend/database-modeling.md#n1-查詢問題-n1-query-problem) — 先查出 N 筆主資料後，在迴圈中對每筆資料再各發一次關聯子查詢的效能反模式；應改用單次 JOIN 或批次 `WHERE id IN (...)` 預載。
+- [樂觀鎖 (Optimistic Locking)](./backend/database-modeling.md#樂觀鎖-optimistic-locking) — 讀取時不鎖定資料列，而是在寫入時透過版本號條件 `UPDATE ... WHERE id = $1 AND version = $2` 檢查是否遭他人修改，若影響列數為 0 則重試或回報衝突。
+- [悲觀鎖（FOR UPDATE / SKIP LOCKED） (Pessimistic Locking (FOR UPDATE / SKIP LOCKED))](./backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) — 讀取時即透過 `SELECT ... FOR UPDATE` 取得列級獨佔鎖來序列化衝突寫入，或搭配 `SKIP LOCKED` 讓多個併發工作者安全領取互不重疊的待處理列。
+- [交易隔離層級 (Transaction Isolation Levels)](./backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) — 依業務一致性需求選擇 SQL 隔離層級（`READ COMMITTED`、`REPEATABLE READ`、`SERIALIZABLE`）以防止不可重複讀或寫入偏斜，並針對序列化失敗（`SQLSTATE 40001`）實作重試迴圈。
+- [擴展與收縮遷移 (Expand-and-Contract Migration)](./backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) — 零停機資料庫結構變更策略：將破壞性修改拆成安全階段——先新增欄位並雙寫回填、再切換讀取來源，最後於後續部署移除舊欄位，確保滾動部署期間新舊版本相容。
+- [軟刪除 (Soft Delete)](./backend/database-modeling.md#軟刪除-soft-delete) — 以可空值的 `deleted_at` 時間戳記標記資料已刪除而非實體移除，保留關聯完整性與復原能力，但須搭配部分唯一索引與預設查詢過濾條件。
+- [僅追加稽核日誌表 (Append-Only Audit Log)](./backend/database-modeling.md#僅追加稽核日誌表-append-only-audit-log) — 不可竄改的歷史紀錄資料表，在與業務狀態變更相同的資料庫交易中寫入操作者、時間與變更前後差異，滿足追蹤與合規稽核需求。
+- [資料表分區 (Table Partitioning)](./backend/database-modeling.md#資料表分區-table-partitioning) — 依時間範圍、雜湊或清單將巨型資料表拆分為多個實體分區，讓查詢能自動裁剪無關分區，且過期資料清理可直接 `DROP` 舊分區而無須執行昂貴的 `DELETE`。
+- [實體化檢視表 (Materialized View)](./backend/database-modeling.md#實體化檢視表-materialized-view) — 將耗時的聚合統計或多表聯結結果實際儲存在磁碟上並建立專屬索引，透過 `REFRESH MATERIALIZED VIEW CONCURRENTLY` 非同步更新，維持穩定的低延遲讀取。
+- [連線池管理 (Connection Pooling)](./backend/database-modeling.md#連線池管理-connection-pooling) — 在應用程式或代理層（如交易模式的 PgBouncer）重用固定上限的資料庫連線，避免高併發時耗盡資料庫連線數並消除重複建立連線與 TLS 交握的開銷。
+- [原子性寫入更新（Upsert） (Atomic Upsert (ON CONFLICT / MERGE))](./backend/database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) — 以單一原子 SQL 陳述（`INSERT ... ON CONFLICT DO UPDATE` 或 `MERGE`）完成「不存在則新增、存在則更新」，取代容易在併發時發生競態條件的先查後寫邏輯。
+- [唯讀副本路由與複製延遲處理 (Read Replica Routing & Lag Handling)](./backend/database-modeling.md#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling) — 將大量讀取查詢分流至非同步唯讀副本，同時針對使用者剛寫入後的讀取（Read-Your-Own-Writes）導回主庫或檢查 LSN 水位，避免複製延遲造成讀到舊資料。
+- [關聯與 JSONB 混合結構 (Hybrid Relational-JSONB Schema)](./backend/database-modeling.md#關聯與-jsonb-混合結構-hybrid-relational-jsonb-schema) — 將核心關聯鍵、約束條件與高頻查詢欄位放在強型別 SQL 欄位，而將稀疏、多變的延伸屬性放進具結構驗證與 GIN 或運算式索引的 `JSONB` 欄位。
+- [複式記帳總帳建模 (Double-Entry Ledger Modeling)](./backend/database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) — 以不可變的成對借方／貸方分錄紀錄來表達餘額、點數或庫存變動，並確保每筆交易的借貸總和為零，取代容易對帳失敗的單一餘額欄位直接覆寫。
+- [交易型發件箱模式（Transactional Outbox） (Transactional Outbox Pattern)](./backend/system-architecture.md#交易型發件箱模式transactional-outbox-transactional-outbox-pattern) — 在同一個本地資料庫交易中同時寫入業務狀態變更與 `outbox_events` 待發事件表，再由背景中繼程序非同步發布到訊息佇列，徹底消除資料庫與佇列雙寫不一致問題。
+- [交易型收件箱模式（Transactional Inbox） (Transactional Inbox Pattern)](./backend/system-architecture.md#交易型收件箱模式transactional-inbox-transactional-inbox-pattern) — 在處理訊息的同一個資料庫交易中，將訊息 ID 寫入具唯一約束的 `processed_messages` 表，讓至少一次投遞的佇列也能達成「恰好一次」的業務副作用。
+- [Saga 分散式交易模式 (Saga Pattern (Orchestration & Choreography))](./backend/system-architecture.md#saga-分散式交易模式-saga-pattern-orchestration-choreography) — 將跨服務業務流程拆解為一連串本地交易，並為每個步驟定義明確的補償動作（Compensating Action），在後續步驟失敗時依序回滾先前影響，避免使用分散式鎖。
+- [命令查詢職責分離（CQRS） (CQRS (Command Query Responsibility Segregation))](./backend/system-architecture.md#命令查詢職責分離cqrs-cqrs-command-query-responsibility-segregation) — 將負責驗證業務不變量的寫入模型（Command）與針對查詢最佳化的反正規化讀取模型（Query）分離，讓讀寫兩端能獨立擴展並採用最適合的資料結構。
+- [事件溯源（Event Sourcing） (Event Sourcing)](./backend/system-architecture.md#事件溯源event-sourcing-event-sourcing) — 將每一次狀態變更以不可變的領域事件依序寫入僅追加事件流，透過重播事件（搭配定期快照）重建當前狀態，並以流版本號進行樂觀併發控制。
+- [死信佇列（DLQ） (Dead-Letter Queue (DLQ))](./backend/system-architecture.md#死信佇列dlq-dead-letter-queue-dlq) — 用於承接反覆處理失敗或超過重試上限訊息的專屬佇列，附帶錯誤中繼資料，避免毒藥訊息阻塞正常消費流量，同時方便事後檢視與重新投遞。
+- [異動資料擷取（CDC） (Change Data Capture (CDC))](./backend/system-architecture.md#異動資料擷取cdc-change-data-capture-cdc) — 透過 Debezium 等工具直接監聽資料庫預寫日誌（WAL / binlog）以串流已提交的列級新增、修改與刪除，將異動即時同步至搜尋索引、快取或分析管線，無需輪詢查詢。
+- [六角形架構（埠與轉接器） (Hexagonal Architecture (Ports & Adapters))](./backend/system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters) — 將核心商業邏輯與框架、資料庫及外部 API 徹底隔離：在領域層定義與技術無關的埠（Port）介面，於系統邊界實作可抽換的轉接器（Adapter）。
+- [DDD 聚合根與不變量邊界 (DDD Aggregate Root & Invariant Boundary)](./backend/system-architecture.md#ddd-聚合根與不變量邊界-ddd-aggregate-root-invariant-boundary) — 將緊密關聯的領域實體封裝在單一聚合根（Aggregate Root）之下，所有狀態變更皆須透過聚合根執行以在單筆交易內維護業務不變量，跨聚合則僅透過 ID 參照。
+- [絞殺榕模式（Strangler Fig） (Strangler Fig Pattern)](./backend/system-architecture.md#絞殺榕模式strangler-fig-strangler-fig-pattern) — 在舊有單體系統前架設路由門面，逐一切片將功能或端點遷移至新服務（常搭配影子流量比對驗證），逐步取代舊系統直至安全下線，避免高風險的一次性重寫。
+- [旁路快取模式（Cache-Aside） (Cache-Aside (Lazy Loading))](./backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) — 由應用程式先查快取，未命中時回源讀取資料庫並以有限 TTL 回填快取；資料寫入資料庫後則主動刪除對應快取鍵，確保快取故障時仍可降級運作。
+- [直寫與回寫快取（Write-Through / Write-Behind） (Write-Through & Write-Behind Caching)](./backend/system-architecture.md#直寫與回寫快取write-through-write-behind-write-through-write-behind-caching) — 兩種寫入側快取策略：直寫（Write-Through）同步更新快取與資料庫以確保立即一致；回寫（Write-Behind）先將高頻寫入緩衝於快取再非同步批次落盤，大幅提升寫入吞吐量。
+- [快取擊穿／雪崩防護（Cache Stampede Prevention） (Cache Stampede Prevention)](./backend/system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention) — 防止熱門快取鍵過期瞬間引發大量併發請求同時打穿資料庫，常用手段包括 TTL 隨機抖動、Singleflight 請求合併與機率性提前重建（XFetch）。
+- [模組化單體架構（Modular Monolith） (Modular Monolith)](./backend/system-architecture.md#模組化單體架構modular-monolith-modular-monolith) — 在單一可部署後端中劃分嚴格隔離的業務模組，僅透過明確的公開介面通訊、隱藏內部資料表與實作，並以靜態檢查強制限制跨模組匯入，兼顧低耦合與低維運複雜度。
+- [事件驅動扇出模式（Pub/Sub Fan-Out） (Event-Driven Fan-Out (Pub/Sub))](./backend/system-architecture.md#事件驅動扇出模式pubsub-fan-out-event-driven-fan-out-pubsub) — 將領域事件發布至單一主題（Topic），讓多個彼此獨立的訂閱者（寄信、分析、搜尋索引、Webhook）各自接收副本並平行處理，徹底解除生產者與下游服務的耦合。
+- [競爭消費者模式（Competing Consumers） (Competing Consumers Pattern)](./backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) — 讓多個無狀態工作者同時從同一條佇列或消費者群組拉取任務，使處理吞吐量能水平擴展，同時確保每則訊息同一時間僅由單一工作者處理。
+- [至少一次投遞與冪等消費者 (At-Least-Once Delivery & Idempotent Consumer)](./backend/system-architecture.md#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer) — 假設訊息代理在網路抖動或節點當機後必然會重複投遞訊息：僅在狀態安全落盤後才確認（ACK）訊息，並確保所有消費者邏輯重複執行也不會產生錯誤副作用。
+- [防腐層（Anti-Corruption Layer） (Anti-Corruption Layer (ACL))](./backend/system-architecture.md#防腐層anti-corruption-layer-anti-corruption-layer-acl) — 介於外部系統（或遺留系統）與自身核心領域之間的專屬轉換邊界，將雜亂的外部 API 欄位、狀態碼與資料結構轉譯為乾淨的內部領域模型，防止外部設計缺陷污染整個程式碼庫。
+
+### 軟體測試
+
+- [消費者驅動合約測試（CDCT） (Consumer-Driven Contract Testing (CDCT))](./testing/boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) — 由 API 消費者發布可執行合約（如 Pact），精準宣告實際依賴的端點、欄位與狀態碼，無需架設緩慢的跨服務端對端環境即可防止提供者破壞相容性。
+- [提供者合約驗證 (Provider Contract Verification)](./testing/boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) — 合約測試的伺服端驗證環節：在 CI 部署前從合約仲介拉取所有消費者合約、設定對應的提供者狀態，並對真實服務重播每個互動以確認相容。
+- [OpenAPI／結構合約驗證 (OpenAPI / Schema Contract Validation)](./testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) — 在整合測試中將真實 HTTP 請求回應（或訊息事件）自動對照權威 OpenAPI、JSON Schema 或 Protobuf 規格驗證，確保文件與實作永不脫節。
+- [性質導向測試（PBT） (Property-Based Testing (PBT))](./testing/boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) — 使用生成式測試框架（如 fast-check、Hypothesis、proptest）自動產生數百組隨機輸入來驗證普適領域不變量，而非只測少數手挑範例，能揪出罕見編碼與溢位錯誤。
+- [反例縮減 (Counterexample Shrinking)](./testing/boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) — 性質導向測試在發現失敗輸入後，自動將龐大雜亂的輸入逐步化簡為仍能觸發該錯誤的最小反例，方便直接轉為回歸測試。
+- [蛻變測試 (Metamorphic Testing)](./testing/boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) — 針對缺乏精確標準答案的系統（如搜尋排序、路徑規劃、推薦引擎），透過對輸入施加受控變換並驗證輸出之間的必要關係來發現邏輯缺陷。
+- [變異測試 (Mutation Testing)](./testing/boundary-and-contract-testing.md#變異測試-mutation-testing) — 透過 Stryker 或 PITest 等工具自動在程式碼中注入微小人造缺陷（如將 `<` 改為 `<=`、反轉條件或刪除敘述），驗證測試套件在邏輯被破壞時是否真的會失敗。
+- [等價變異體 (Equivalent Mutant)](./testing/boundary-and-contract-testing.md#等價變異體-equivalent-mutant) — 語法雖被變異測試工具改動、但可觀察執行行為與原程式完全相同的變異體；任何測試都無法將其殺死，可用來校準變異分數門檻或揪出冗餘程式碼。
+- [邊界值分析（BVA） (Boundary Value Analysis (BVA))](./testing/boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva) — 系統性針對臨界邊緣（`min - 1`、`min`、`min + 1`、`max - 1`、`max`、`max + 1`、空值與單一元素）設計測資，精準捕捉差一錯誤與開閉區間漏洞。
+- [等價類劃分 (Equivalence Partitioning)](./testing/boundary-and-contract-testing.md#等價類劃分-equivalence-partitioning) — 將輸入值域劃分為互斥的有效與無效類別，每個類別只挑選具代表性的輸入測試，避免重複測資同時確保所有規則路徑都被覆蓋。
+- [成對組合測試（All-Pairs） (Pairwise (All-Pairs) Testing)](./testing/boundary-and-contract-testing.md#成對組合測試all-pairs-pairwise-all-pairs-testing) — 確保任兩個輸入參數的所有值組合都至少共同出現一次的組合測試技術，能將數千種笛卡兒積組合壓縮為精簡且高檢出率的測試矩陣。
+- [模型導向／狀態機測試 (Model-Based / State Machine Testing)](./testing/boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing) — 隨機產生一連串具狀態的操作指令（建立、修改、取消、退款），同步在真實系統與簡化參考模型上執行並比對狀態，專抓非法狀態轉移與複雜順序漏洞。
+- [差分測試 (Differential Testing)](./testing/boundary-and-contract-testing.md#差分測試-differential-testing) — 將完全相同的輸入同時送入兩個獨立實作（如舊版引擎與新版引擎、直覺參考演算法與最佳化版本），只要輸出出現任何差異即標記為潛在缺陷。
+- [往返不變性 (Round-Trip Property)](./testing/boundary-and-contract-testing.md#往返不變性-round-trip-property) — 驗證互為反運算的轉換配對（如 `decode(encode(x)) === x`、`parse(format(ast))` 或序列化／反序列化）在任意輸入下都能無損還原原始資料的代數測試性質。
+- [冪等性測試 (Idempotency Testing)](./testing/boundary-and-contract-testing.md#冪等性測試-idempotency-testing) — 明確驗證同一指令、Webhook 處理器、資料遷移或 API 端點被重複執行兩次（循序或併發帶相同金鑰）時，系統狀態與執行一次完全相同且不產生重複副作用。
+- [結構化快照測試 (Structural Snapshot Testing)](./testing/boundary-and-contract-testing.md#結構化快照測試-structural-snapshot-testing) — 將精簡且具確定性的資料結構（AST、編譯後 SQL、錯誤結構或局部 DOM 子樹）序列化為行內或檔案快照以偵測意外回歸，並刻意保持小巧以避免開發者盲目更新快照。
+- [視覺回歸測試 (Visual Regression Testing)](./testing/boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) — 在確定性瀏覽器環境中針對不同視窗尺寸與佈景主題擷取畫面截圖，並進行像素或感知差異比對，專門捕捉 CSS 排版跑版、截斷與元件重疊問題。
+- [自動化無障礙測試 (Automated Accessibility Testing)](./testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) — 在元件與端對端測試中直接整合 `axe-core` 等 WCAG／ARIA 稽核工具，並加上鍵盤導覽、焦點鎖定與無障礙名稱斷言，於 CI 階段即時攔截無障礙回歸。
+- [不穩定測試隔離區 (Flaky Test Quarantine)](./testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) — 將非確定性測試移入受追蹤、不阻擋合併的隔離區並設定修復期限，避免其破壞團隊對 CI 的信任或養成盲目重跑的習慣。
+- [測試順序隨機化 (Test Order Randomization)](./testing/reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) — 每次在 CI 中以可記錄的隨機數種子打亂測試執行順序，主動揭露隱藏的測試間相依與共享狀態污染問題。
+- [確定性併發測試 (Deterministic Concurrency Testing)](./testing/reliability-and-test-quality.md#確定性併發測試-deterministic-concurrency-testing) — 運用明確的同步屏障（Barrier）、栓鎖（Latch）或系統化排程器（如 Rust Loom 或受控 Promise 閘門）強制製造特定交錯時序，而非碰運氣等待競態發生。
+- [資料競態偵測 (Data Race Detection)](./testing/reliability-and-test-quality.md#資料競態偵測-data-race-detection) — 在動態檢測工具（如 `go test -race`、ThreadSanitizer 或 Helgrind）下執行測試套件，追蹤鎖定集合與先行關係以精準揪出未同步的併發記憶體存取。
+- [浸泡（耐久）測試 (Soak (Endurance) Testing)](./testing/reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) — 在長時間（數小時而非數分鐘）內持續施加真實正式流量負載，用來揭露短時間壓測看不出的慢速故障，例如記憶體洩漏、連線池耗盡、檔案描述子洩漏與 GC 劣化。
+- [尖峰流量測試 (Spike Testing)](./testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) — 在數秒內對系統施加劇烈突發流量（如平常的 10 倍）後再回落至基準值，專門驗證速率限制、佇列背壓、自動擴展反應與尖峰過後的自我復原能力。
+- [壓力與崩潰點測試 (Stress & Breakpoint Testing)](./testing/reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) — 持續提高負載直到超越設計容量、觸發 SLA 違規或系統失效，藉此精準找出飽和上限、第一個瓶頸資源，以及系統是優雅降級還是雪崩式崩潰。
+- [分支與條件覆蓋率 (Branch & Condition Coverage)](./testing/reliability-and-test-quality.md#分支與條件覆蓋率-branch-condition-coverage) — 量測每個判斷分支與短路布林子句的真、假兩種結果是否皆被執行，相較於容易虛高的行覆蓋率更具缺陷偵測意義。
+- [測試影響分析（TIA） (Test Impact Analysis (TIA))](./testing/reliability-and-test-quality.md#測試影響分析tia-test-impact-analysis-tia) — 透過相依關係圖或測試覆蓋對應表，在 PR 階段僅執行受本次程式碼變更遞移影響的測試子集，大幅縮短 CI 回饋時間，同時在主分支保留完整回歸測試。
+- [平行測試分片 (Parallel Test Sharding)](./testing/reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) — 將大型測試套件（常依歷史執行時間加權平衡）切分為多個分片並交由多台 CI 工作節點同時執行，在不略過任何測試的前提下線性縮短總等待時間。
+- [冒煙測試套件 (Smoke Test Suite)](./testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) — 部署後立即執行的極小、極快（60 秒內）健康驗證套件，在導入正式流量前確認服務能正常啟動、設定與密鑰載入正確、資料庫連通且核心端點可回應。
+- [回歸測試護欄 (Regression Test Guard)](./testing/reliability-and-test-quality.md#回歸測試護欄-regression-test-guard) — 嚴格的修錯紀律：在修改程式碼前必須先撰寫能穩定重現該缺陷並失敗的最小測試案例，再套用修復讓它轉綠，確保同一錯誤永不靜默復發。
+- [測試預言機設計 (Test Oracle Design)](./testing/reliability-and-test-quality.md#測試預言機設計-test-oracle-design) — 為測試預期輸出明確選定獨立的真相來源（如人工驗證標準表、代數不變量或簡化參考模型），嚴禁在測試中複製同一套可能出錯的正式公式造成套套邏輯。
+- [斷言輪盤反模式 (Assertion Roulette)](./testing/reliability-and-test-quality.md#斷言輪盤反模式-assertion-roulette) — 單一測試塞入過多不相關或缺乏說明的斷言，導致 CI 失敗時難以一眼判斷哪項業務規則破損，且後續斷言完全無法被評估的測試異味。
+- [記憶體與資源洩漏測試 (Memory & Resource Leak Testing)](./testing/reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) — 反覆建立、操作並釋放元件、事件監聽器或連線的自動化測試，斷言堆積記憶體增長受控、無殘留物件參照，且不遺留未關閉的計時器或檔案控制代碼。
+- [測試獎盃模型 (Testing Trophy)](./testing/test-architecture.md#測試獎盃模型-testing-trophy) — 將整合測試置於最大比例、搭配靜態分析、精準單元測試與少量端對端測試的測試組合策略，以最低維護成本換取最高信心。
+- [準備-執行-斷言（AAA） (Arrange-Act-Assert (AAA))](./testing/test-architecture.md#準備-執行-斷言aaa-arrange-act-assert-aaa) — 將測試明確劃分為準備前置狀態、執行單一受測行為與驗證結果三個階段的結構規範，讓失敗原因一目了然。
+- [Given-When-Then 行為規格 (Given-When-Then)](./testing/test-architecture.md#given-when-then-行為規格-given-when-then) — 以領域通用語言描述前置條件（Given）、觸發事件（When）與可觀察業務結果（Then）的行為驅動規格格式，避免測試綁死實作細節。
+- [測試資料建構器 (Test Data Builder)](./testing/test-architecture.md#測試資料建構器-test-data-builder) — 具備合理預設值的流暢式建構器，讓每個測試只需覆寫與該情境直接相關的欄位，大幅降低模型變更時的測試改動成本。
+- [物件母體模式 (Object Mother)](./testing/test-architecture.md#物件母體模式-object-mother) — 提供具名典型領域測試資料（如 `suspendedEnterpriseUser()`、`delinquentInvoice()`）的工廠模組，讓測試意圖一眼可懂並消除重複樣板碼。
+- [頁面物件模型（POM） (Page Object Model (POM))](./testing/test-architecture.md#頁面物件模型pom-page-object-model-pom) — 將頁面或元件的定位器與使用者操作封裝為方法的端對端測試抽象層，使測試規格與 DOM 結構變動解耦。
+- [劇本模式 (Screenplay Pattern)](./testing/test-architecture.md#劇本模式-screenplay-pattern) — 以組合取代繼承的端對端測試架構，透過角色（Actor）、能力（Ability）、任務（Task）與查詢（Question）建模使用者流程，避免頁面物件過度膨脹。
+- [特性鎖定測試 (Characterization Test)](./testing/test-architecture.md#特性鎖定測試-characterization-test) — 在重構遺留程式碼前，先完整記錄並鎖定現有實際行為（包含歷史怪癖）的安全網測試，確保重構過程不意外改變輸出。
+- [核准測試 (Approval Testing)](./testing/test-architecture.md#核准測試-approval-testing) — 將複雜輸出（報表、SQL 查詢、HTML 或文件）序列化後與人工核准的基準檔案比對差異的驗證方法，用來取代數十個脆弱的手寫斷言。
+- [表格驅動測試 (Table-Driven Testing)](./testing/test-architecture.md#表格驅動測試-table-driven-testing) — 將多組具名輸入與預期結果整理為資料表並由單一測試迴圈執行的參數化測試模式，讓邊界案例精簡、易讀且容易擴充。
+- [倫敦學派 TDD (London School TDD)](./testing/test-architecture.md#倫敦學派-tdd-london-school-tdd) — 由外而內、偏向使用測試替身的 TDD 風格，從入口邊界出發並以替身隔離協作者，藉此在實作底層類別前先設計出乾淨的介面與訊息協定。
+- [芝加哥學派 TDD (Chicago School TDD)](./testing/test-architecture.md#芝加哥學派-tdd-chicago-school-tdd) — 由內而外的古典派 TDD 風格，直接使用真實領域協作者並驗證可觀察的最終狀態，僅在外部 I/O 邊界使用測試替身，讓測試對內部重構更具韌性。
+- [社交型單元測試 (Sociable Unit Test)](./testing/test-architecture.md#社交型單元測試-sociable-unit-test) — 讓受測單元與同行程內的真實領域協作者共同執行、只替換跨行程外部相依（資料庫、HTTP、佇列）的單元測試，兼顧執行速度與重構抗脆弱性。
+- [孤立型單元測試 (Solitary Unit Test)](./testing/test-architecture.md#孤立型單元測試-solitary-unit-test) — 將受測類別或函式的所有直接協作者都替換為測試替身的單元測試，確保測試失敗時問題只可能出在該單元本身。
+- [測試治具 (Test Harness)](./testing/test-architecture.md#測試治具-test-harness) — 可重用的測試執行框架，負責啟動受測系統、注入受控替身或臨時資料庫、驅動輸入並提供高階斷言與清理輔助方法。
+- [密封式測試 (Hermetic Test)](./testing/test-architecture.md#密封式測試-hermetic-test) — 完全自給自足、不依賴外部網路、共享測試環境、真實系統時間或本機環境狀態的測試，確保在本機與 CI 都能得到一致結果。
+- [測試夾具隔離 (Test Fixture Isolation)](./testing/test-architecture.md#測試夾具隔離-test-fixture-isolation) — 透過每筆測試獨立交易、專屬租戶命名空間或全新暫存目錄，確保測試彼此不共享可變狀態，讓測試能以任意順序平行執行。
+- [垂直切片測試 (Vertical Slice Testing)](./testing/test-architecture.md#垂直切片測試-vertical-slice-testing) — 在單一快速的行程內測試中，完整貫穿 HTTP 路由、輸入驗證、領域邏輯與資料庫持久化整條功能路徑，只模擬第三方外部服務。
+- [由外而內測試 (Outside-In Testing)](./testing/test-architecture.md#由外而內測試-outside-in-testing) — 雙迴圈測試開發流程：先從使用者可見行為撰寫失敗的高階驗收測試，再向內以底層單元測試逐步驅動實作，直到外層驗收測試轉綠。
+- [測試替身 (Test Double)](./testing/test-doubles-and-isolation.md#測試替身-test-double) — 測試中用來取代正式相依元件的總稱，細分為啞物件（Dummy）、樁（Stub）、間諜（Spy）、模擬物件（Mock）與假物件（Fake），有助於選擇最不脆弱的替代方案。
+- [記憶體假物件 (In-Memory Fake)](./testing/test-doubles-and-isolation.md#記憶體假物件-in-memory-fake) — 以記憶體資料結構實作完整介面語意（例如以 `Map` 實作的 `FakeUserRepository`）的輕量可運作替代品，不需碰觸磁碟或網路即可維持真實行為。
+- [測試樁 (Test Stub)](./testing/test-doubles-and-isolation.md#測試樁-test-stub) — 僅提供預設罐頭回應來控制受測程式間接輸入（如匯率或功能開關）的測試替身，不對呼叫次數或順序做斷言。
+- [測試間諜 (Test Spy)](./testing/test-doubles-and-isolation.md#測試間諜-test-spy) — 記錄協作者被呼叫的參數與次數（亦可同時轉發給真實物件）的測試替身，讓測試在執行階段後能驗證間接副作用。
+- [模擬物件 (Mock Object)](./testing/test-doubles-and-isolation.md#模擬物件-mock-object) — 預先設定明確呼叫預期（方法、參數與次數）的嚴格互動驗證替身，若受測程式未遵守預期互動協定即判定測試失敗。
+- [測試接縫 (Test Seam)](./testing/test-doubles-and-isolation.md#測試接縫-test-seam) — 透過建構子注入、介面埠或函式參數建立的乾淨邊界，讓測試無需修改受測程式碼或硬修模組即可替換底層相依行為。
+- [虛擬時鐘／確定性時間 (Fake Clock / Deterministic Time)](./testing/test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time) — 以可手動推進的虛擬時鐘取代真實系統時間與計時器，讓 TTL 過期、重試退避與排程任務的測試瞬間完成且完全可重現。
+- [固定種子偽隨機產生器 (Seeded PRNG)](./testing/test-doubles-and-isolation.md#固定種子偽隨機產生器-seeded-prng) — 為具隨機性的演算法（退避抖動、洗牌、抽樣）注入帶固定種子的偽隨機數產生器並在失敗時輸出種子值，讓隨機測試失敗能精準重現。
+- [網路層攔截模擬 (Network Interception Mocking)](./testing/test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) — 在傳輸層（如 MSW、WireMock 或 nock）攔截對外 HTTP 請求，而非直接模擬 `fetch` 或客戶端方法，確保序列化、標頭與重試中介層都能真實執行。
+- [錄製重播測試（VCR） (Record-and-Replay (VCR))](./testing/test-doubles-and-isolation.md#錄製重播測試vcr-record-and-replay-vcr) — 將真實第三方 API 的 HTTP 往返經過敏化處理後錄製為卡帶檔案，在 CI 中離線重播，兼顧真實回應結構與快速確定性執行。
+- [臨時測試容器（Testcontainers） (Ephemeral Containers (Testcontainers))](./testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) — 在測試執行期間以程式自動啟動可拋棄的真實容器（如 Postgres、Redis、Kafka），確保 SQL 語法、資料庫遷移、索引與鎖定行為與正式環境完全一致。
+- [交易回滾測試隔離 (Transactional Test Rollback)](./testing/test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) — 將每筆資料庫測試包覆在交易或儲存點中，並於測試結束時無條件回滾，在真實關聯式資料庫上實現毫秒級的狀態復原與隔離。
+- [過度模擬（模擬脆弱性） (Over-Mocking (Mock-Induced Fragility))](./testing/test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) — 對內部協作者與私有呼叫順序過度使用模擬的反模式，導致無害重構就會讓大量測試爆掉，卻又抓不到真實整合錯誤。
+- [模擬偏移 (Mock Drift)](./testing/test-doubles-and-isolation.md#模擬偏移-mock-drift) — 手寫模擬回應或假物件隨時間與真實下游相依服務的結構、狀態碼或邊界語意逐漸脫節的現象，會造成測試全部綠燈但正式環境出錯的假象。
+- [共享可變狀態洩漏 (Shared Mutable State Leakage)](./testing/test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) — 因模組層級單例、環境變數、全域快取或靜態註冊表在測試間被修改卻未還原，導致前一個測試污染後續測試並引發順序相依失敗的問題。
+- [沙盒／虛擬檔案系統測試 (Sandboxed / Virtual Filesystem Testing)](./testing/test-doubles-and-isolation.md#沙盒虛擬檔案系統測試-sandboxed-virtual-filesystem-testing) — 讓檔案讀寫測試在每筆案例專屬的系統暫存目錄（`mkdtemp`）或記憶體虛擬檔案系統中執行，避免覆寫專案檔案、平行衝突或殘留垃圾檔案。
+- [非同步輪詢斷言 (Async Polling Assertion (Awaitility))](./testing/test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) — 在最終一致性或事件驅動測試中，以有上限的條件輪詢輔助函式取代武斷的 `sleep()` 等待：條件達成立即通過，逾時則輸出清楚診斷資訊。
+- [故障注入測試替身 (Fault Injection Double)](./testing/test-doubles-and-isolation.md#故障注入測試替身-fault-injection-double) — 可程式化模擬真實故障情境（連線重置、HTTP 503、逾時、截斷 JSON、暫時性錯誤）的測試替身，用來驗證重試、降級與斷路器路徑。
+
+### 資訊安全
+
+- [PKCE（授權碼交換證明金鑰） (PKCE (Proof Key for Code Exchange))](./security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) — 一種 OAuth 2.0 擴充機制，透過動態產生的驗證碼與 SHA-256 挑戰值將授權碼與原始請求綁定，防止公開或機密客戶端的授權碼遭攔截盜用。
+- [更新權杖輪換與重用偵測 (Refresh Token Rotation & Reuse Detection)](./security/authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) — 每次換發存取權杖時同時核發新的更新權杖並作廢舊權杖；若偵測到已作廢的舊權杖再次被送出，立即撤銷整個權杖家族以阻斷盜用。
+- [角色型存取控制（RBAC） (Role-Based Access Control (RBAC))](./security/authentication-and-access-control.md#角色型存取控制rbac-role-based-access-control-rbac) — 將細粒度權限指派給角色、再將使用者對應至角色的授權模型，讓權限策略集中管理且易於稽核，避免在業務邏輯中四處硬編碼身分判斷。
+- [屬性型存取控制（ABAC） (Attribute-Based Access Control (ABAC))](./security/authentication-and-access-control.md#屬性型存取控制abac-attribute-based-access-control-abac) — 依據主體、資源、操作與環境的屬性（例如部門、資料機密等級、IP 網段或時段）動態評估授權決策，滿足複雜情境的合規需求。
+- [關聯型存取控制（ReBAC） (Relationship-Based Access Control (ReBAC))](./security/authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) — 透過遍歷主體與資源之間的關聯元組（如資料夾繼承、團隊成員或共享連結）來判斷權限，源自 Google Zanzibar 架構，適合協作型多層級資源授權。
+- [工作階段固定攻擊防護 (Session Fixation Protection)](./security/authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection) — 在登入成功、權限提升或變更密碼時立即重新產生全新的工作階段識別碼並作廢舊識別碼，防止攻擊者事前植入的 Session ID 被用來劫持帳戶。
+- [WebAuthn 與通行密鑰（Passkeys） (WebAuthn & Passkeys)](./security/authentication-and-access-control.md#webauthn-與通行密鑰passkeys-webauthn-passkeys) — 基於非對稱公鑰加密且嚴格綁定網站來源（Origin）的抗網路釣魚驗證標準，徹底消除密碼外洩與簡訊／TOTP 遭中間人攔截的風險。
+- [雙向 TLS（mTLS） (Mutual TLS (mTLS))](./security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) — 客戶端與伺服器雙方皆須出示並驗證 X.509 憑證的雙向加密驗證機制，為微服務間通訊與高敏 B2B API 提供強加密身分保證。
+- [OIDC 探索與 JWKS 金鑰驗證 (OIDC Discovery & JWKS Verification)](./security/authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) — 透過 `.well-known/openid-configuration` 與 JWKS 端點動態取得發行者中繼資料與輪換中的公開驗簽金鑰，並嚴格核對 `iss`、`aud`、`exp` 與允許的簽章演算法。
+- [資料列層級安全性（RLS） (Row-Level Security (RLS))](./security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) — 直接在資料庫引擎層級透過每筆資料列的存取政策強制執行租戶與使用者隔離，即使應用程式 ORM 出錯或漏寫 `WHERE` 條件也不會外洩其他租戶資料。
+- [進階升級驗證（Step-Up Authentication） (Step-Up Authentication)](./security/authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) — 在執行高風險操作（如變更收款帳戶、建立 API 金鑰或刪除帳號）前，要求使用者重新完成高強度驗證（如 MFA 或 Passkey），縮小工作階段遭劫持的損害範圍。
+- [短效期臨時憑證 (Short-Lived Ephemeral Credentials)](./security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) — 以數分鐘內自動過期的動態簽發憑證取代靜態長期金鑰，大幅縮短憑證外洩後的可利用時間窗與影響範圍。
+- [權杖綁定（DPoP） (Token Binding (DPoP))](./security/authentication-and-access-control.md#權杖綁定dpop-token-binding-dpop) — 透過 RFC 9449 DPoP 證明將 OAuth 存取與更新權杖加密綁定至客戶端持有的非對稱金鑰對，使遭竊的權杖無法在其他裝置上重放使用。
+- [預設拒絕授權（Fail-Closed） (Fail-Closed Authorization)](./security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) — 當找不到授權策略、身分提供者逾時或發生未預期例外時一律預設拒絕存取，確保任何系統錯誤都不會意外放行未授權請求。
+- [OAuth 2.0 裝置授權流程 (OAuth 2.0 Device Authorization Grant)](./security/authentication-and-access-control.md#oauth-20-裝置授權流程-oauth-20-device-authorization-grant) — 專為 CLI 工具與輸入受限裝置設計的 OAuth 2.0 流程（RFC 8628），透過短使用者代碼將瀏覽器登入委派至另一台裝置，並以受限速率輪詢換取權杖。
+- [受限權限模擬與稽核軌跡 (Scoped Impersonation & Audit Trail)](./security/authentication-and-access-control.md#受限權限模擬與稽核軌跡-scoped-impersonation-audit-trail) — 僅允許客服或維運人員以短時效、唯讀或明確受限的權杖模擬使用者操作，同時在不可變稽核日誌中並存紀錄實際操作者 `actor_id` 與被模擬者 `subject_id`。
+- [多租戶隔離 (Multi-Tenant Isolation)](./security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) — 在資料庫、快取、物件儲存前綴與背景佇列全面落實嚴格的邏輯或實體隔離，確保任何單一租戶都無法讀取或影響其他租戶的資料。
+- [權限限定 API 金鑰與前綴設計 (Scoped API Keys & Prefixing)](./security/authentication-and-access-control.md#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing) — 核發具可識別前綴（便於金鑰外洩掃描）、細粒度權限範圍與效期的高熵 API 金鑰，僅於建立時顯示一次且資料庫僅儲存雜湊值。
+- [Argon2id 密碼雜湊 (Argon2id Password Hashing)](./security/cryptography-and-secrets.md#argon2id-密碼雜湊-argon2id-password-hashing) — 採用具備記憶體硬化特性的 Argon2id 演算法（調整記憶體成本、迭代次數與並行度）來雜湊使用者密碼，取代 SHA-256 或舊版 PBKDF2，以有效抵抗 GPU 與 ASIC 暴力破解。
+- [驗證加密（AEAD） (Authenticated Encryption (AEAD))](./security/cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) — 採用附帶關聯資料的驗證加密演算法（如 AES-256-GCM 或 XChaCha20-Poly1305），同時提供機密性與防竄改完整性驗證，徹底消除填充預言機與密文可變性攻擊。
+- [搭配 KMS 的信封加密（Envelope Encryption） (Envelope Encryption with KMS)](./security/cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) — 使用每筆資料或每租戶專屬的資料加密金鑰（DEK）於本機加密資料，再透過雲端 KMS 的金鑰加密金鑰（KEK）封裝 DEK，兼顧高效能本機加解密與無痛金鑰輪換。
+- [常數時間比對（Constant-Time Comparison） (Constant-Time Comparison)](./security/cryptography-and-secrets.md#常數時間比對constant-time-comparison-constant-time-comparison) — 比對機密金鑰、HMAC 簽章、API 金鑰或重設權杖時，使用 `crypto.timingSafeEqual` 或 `hmac.compare_digest` 取代 `===`，避免因短路比對造成的微小耗時差異外洩正確位元組。
+- [密碼學安全偽亂數產生器（CSPRNG） (Cryptographically Secure PRNG (CSPRNG))](./security/cryptography-and-secrets.md#密碼學安全偽亂數產生器csprng-cryptographically-secure-prng-csprng) — 所有安全敏感權杖、工作階段 ID、Nonce、鹽值與驗證碼皆須由作業系統底層的 CSPRNG（如 `crypto.randomBytes`、`secrets.token_urlsafe`）產生，嚴禁使用可預測的 `Math.random()`。
+- [金鑰衍生函式（HKDF） (Key Derivation Function (HKDF))](./security/cryptography-and-secrets.md#金鑰衍生函式hkdf-key-derivation-function-hkdf) — 使用 HKDF-SHA256 搭配不同語境字串（`info`）從單一高熵主金鑰衍生出彼此獨立的子金鑰，落實金鑰領域隔離，避免同一把金鑰同時用於加密、MAC 與簽章。
+- [零停機機密輪換（Zero-Downtime Secret Rotation） (Zero-Downtime Secret Rotation)](./security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) — 同時支援多組作用中的金鑰版本（`kid`）——以最新金鑰簽章或加密，驗證與解密則相容新舊金鑰——確保定期輪換金鑰時不中斷線上工作階段與 Webhook 服務。
+- [執行期機密注入（Runtime Secrets Injection） (Runtime Secrets Injection)](./security/cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) — 透過工作負載身分（IAM／OIDC）於容器啟動或執行期直接從專用機密管理服務（Vault、AWS／GCP Secret Manager）動態載入機密，絕不將 `.env` 檔提交至版本控制或打包進映像檔。
+- [加密欄位盲索引（Blind Indexing） (Blind Indexing for Encrypted Fields)](./security/cryptography-and-secrets.md#加密欄位盲索引blind-indexing-blind-indexing-for-encrypted-fields) — 在 AEAD 加密的個資欄位旁儲存以專用 HKDF 金鑰計算的 HMAC 摘要，讓資料庫無需暴露明文即可進行精確查詢（`WHERE email_bidx = $1`）。
+- [應用層欄位級加密（Field-Level Encryption） (Application-Layer Field-Level Encryption)](./security/cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) — 在寫入資料庫前先於應用程式層加密高敏感欄位（如身分證字號、OAuth 權杖、Webhook 密鑰），即使發生資料庫傾印外洩、備份失竊或 DBA 越權存取，外洩的依然只是密文。
+- [Ed25519 數位簽章 (Ed25519 Digital Signatures)](./security/cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) — 採用現代橢圓曲線簽章演算法 Ed25519 簽署權杖、授權檔與軟體發佈清單，具備極速驗簽、精巧 64 位元組簽章長度，以及天然免於隨機數重用災難的安全優勢。
+- [憑證釘選與憑證透明度（Certificate Pinning） (Certificate Pinning & Transparency)](./security/cryptography-and-secrets.md#憑證釘選與憑證透明度certificate-pinning-certificate-pinning-transparency) — 在行動端或桌面端客戶端釘選預期的 SPKI 公鑰 SHA-256 雜湊（務必搭配備援釘選金鑰與輪換機制），防止偽造 CA 憑證或本機中間人代理攔截高敏通訊。
+- [提交前機密掃描與推送保護 (Pre-Commit Secret Scanning & Push Protection)](./security/cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) — 結合本機 pre-commit 鉤子（`gitleaks`／`trufflehog`）與遠端儲存庫推送保護，在 API 金鑰、私鑰或高熵憑證進入 Git 歷史紀錄前即時攔截阻斷。
+- [密碼學鹽值與伺服器端胡椒（Salt & Pepper） (Cryptographic Salt & Server-Side Pepper)](./security/cryptography-and-secrets.md#密碼學鹽值與伺服器端胡椒salt-pepper-cryptographic-salt-server-side-pepper) — 將儲存在資料庫中每人獨立的隨機鹽值（Salt），與存放在機密管理服務且具版本控管的應用程式胡椒（Pepper，透過 HMAC-SHA256 預先雜湊）結合，即使資料庫單獨外洩也無法離線破解。
+- [Nonce 唯一性與防重用 (Nonce Uniqueness & Reuse Prevention)](./security/cryptography-and-secrets.md#nonce-唯一性與防重用-nonce-uniqueness-reuse-prevention) — 確保在 AES-GCM 或 ChaCha20 下同一把對稱金鑰絕不重複使用相同初始向量（IV／Nonce）——改用 192 位元隨機 Nonce 的 XChaCha20-Poly1305 或定期輪換 DEK——避免單次重用即徹底瓦解加密安全性。
+- [OPAQUE 非對稱密碼認證金鑰交換（aPAKE） (OPAQUE / Asymmetric PAKE Authentication)](./security/cryptography-and-secrets.md#opaque-非對稱密碼認證金鑰交換apake-opaque-asymmetric-pake-authentication) — 採用增強型密碼認證金鑰交換協定（如 OPAQUE），讓明文密碼永不離開客戶端裝置，即使伺服器資料庫外洩也無法進行預計算攻擊，適用於高機密零知識保險庫。
+- [HSM／KMS 託管非對稱簽章 (HSM / KMS-Backed Asymmetric Signing)](./security/cryptography-and-secrets.md#hsmkms-託管非對稱簽章-hsm-kms-backed-asymmetric-signing) — 將簽章私鑰鎖定在不可匯出的硬體安全模組（HSM）或雲端 KMS 內，應用程式僅透過遠端 `Sign` API 簽署 JWT、憑證或發佈成品，使私鑰永不接觸應用程式記憶體。
+- [結構化日誌個資與機密遮罩 (Structured PII & Secret Redaction in Logs)](./security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) — 在集中式日誌管線中設定自動遮罩規則，於日誌離開程序前過濾 `Authorization`、`Cookie`、API 金鑰與個人敏感資訊，防止機密意外流入監控與錯誤追蹤平台。
+- [最小權限原則（Principle of Least Privilege） (Principle of Least Privilege)](./security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) — 僅授予每個服務、資料庫角色、IAM 身分與容器執行其任務所需的絕對最小權限——嚴禁使用萬用字元（`*`）或超級管理員角色——以限縮入侵後的爆炸半徑。
+- [縱深防禦（Defense in Depth） (Defense in Depth)](./security/hardening-and-supply-chain.md#縱深防禦defense-in-depth-defense-in-depth) — 在網路、應用程式、資料庫與執行期邊界堆疊多層彼此獨立的安全控制措施，確保任何單一漏洞或設定失誤都不會導致整個系統淪陷。
+- [軟體物料清單（SBOM） (Software Bill of Materials (SBOM))](./security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) — 為每次建置產出機器可讀的 CycloneDX 或 SPDX 清單，完整記錄所有直接與間接相依套件、作業系統函式庫與精確版本，讓零日漏洞發生時能在數秒內完成盤點。
+- [嚴格鎖定檔與雜湊釘選 (Strict Lockfile & Hash Pinning)](./security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) — 在 CI 與建置環境強制依據提交的鎖定檔與加密完整性雜湊安裝套件（如 `npm ci`、`pnpm --frozen-lockfile`、`pip --require-hashes`），並停用未審查的安裝生命週期腳本（`--ignore-scripts`）以防供應鏈木馬。
+- [Seccomp 系統呼叫過濾與 Linux 權能移除 (Seccomp & Linux Capabilities Dropping)](./security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping) — 在容器執行期移除所有 Linux 核心權能（`drop: ALL`）、禁止提權（`allowPrivilegeEscalation: false`）並套用 `RuntimeDefault` 或自訂 Seccomp 系統呼叫過濾器，防範容器逃逸。
+- [安全反序列化與格式強化 (Safe Deserialization & Format Hardening)](./security/hardening-and-supply-chain.md#安全反序列化與格式強化-safe-deserialization-format-hardening) — 絕不對不可信資料使用可執行物件反序列化器（如 `pickle`、`yaml.load`、Java `ObjectInputStream`）；改用純資料格式（JSON、Protobuf）並搭配嚴格結構驗證與巢狀深度／大小上限。
+- [二進位授權與准入控制（Binary Authorization） (Binary Authorization & Admission Control)](./security/hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) — 在叢集准入階段透過 Kyverno、OPA Gatekeeper 或雲端 Binary Authorization 實施加密驗證關卡，確保只有經過簽章證明、漏洞掃描通過且以摘要釘選的成品才能在正式環境執行。
+- [SAST 與 DAST 安全品質關卡 (SAST & DAST Security Gates)](./security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates) — 在 CI 流程中結合靜態應用程式安全測試（以 Semgrep／CodeQL 掃描原始碼）與動態安全測試（以 OWASP ZAP／Nuclei 掃描預備環境），同時攔截程式碼漏洞與執行期設定疏失。
+- [防竄改稽核日誌（Tamper-Evident Audit Logging） (Tamper-Evident Audit Logging)](./security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) — 將安全關鍵事件（登入、權限變更、機密存取、資料匯出）寫入僅能附加、具雜湊鏈結或 WORM 唯寫鎖定（如 `S3 Object Lock`）的儲存區，確保即使管理員帳號淪陷也無法無聲抹除歷史紀錄。
+- [零信任服務間網路（Zero-Trust Networking） (Zero-Trust Service-to-Service Networking)](./security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) — 絕不因流量來自內部 VPC 或叢集而預設信任；透過 mTLS／SPIFFE 身分驗證與預設拒絕的網路政策，對每一次微服務間呼叫進行明確的身分驗證與授權。
+- [網路出站過濾（Network Egress Filtering） (Network Egress Filtering)](./security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) — 限制應用程式伺服器與 CI 執行器的對外連線僅能存取明確白名單中的必要網域與 IP，防止遭入侵的工作負載向外滲透資料或回連攻擊者控制伺服器（C2）。
+- [不可信程式碼沙箱執行（Sandboxed Code Execution） (Sandboxed Untrusted Code Execution)](./security/hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) — 將使用者外掛、自訂腳本或 AI 產生的程式碼嚴格隔離於硬體／微虛擬機層級沙箱（Firecracker、gVisor、WebAssembly WASI 或獨立 V8 Isolate）中，強制限制 CPU、記憶體、逾時與斷網，絕不使用 Node.js `vm` 或 `eval`。
+- [STRIDE 威脅建模（Threat Modeling） (STRIDE Threat Modeling)](./security/hardening-and-supply-chain.md#stride-威脅建模threat-modeling-stride-threat-modeling) — 在動手寫程式前，針對系統資料流圖與信任邊界逐一盤點偽冒（Spoofing）、竄改（Tampering）、否認（Repudiation）、資訊洩漏、阻斷服務與權限提升六大威脅並規劃具體緩解措施。
+- [漏洞揭露政策與 security.txt (Vulnerability Disclosure & security.txt)](./security/hardening-and-supply-chain.md#漏洞揭露政策與-securitytxt-vulnerability-disclosure-securitytxt) — 依 RFC 9116 標準於 `/.well-known/security.txt` 發佈資安聯絡方式、PGP 加密公鑰、安全港政策連結與效期，讓資安研究人員能安全、快速地通報潛在漏洞。
+- [相依性混淆防禦（Dependency Confusion Defense） (Dependency Confusion Defense)](./security/hardening-and-supply-chain.md#相依性混淆防禦dependency-confusion-defense-dependency-confusion-defense) — 透過已註冊的組織命名空間（如 `@myorg/`）、在 `.npmrc` 明確指定私有套件庫路由，並搭配嚴格鎖定檔驗證，防止攻擊者在公開套件庫搶註內部套件名稱以注入惡意程式碼。
+- [正規表示式阻斷服務（ReDoS）防護 (ReDoS Prevention & Bounded Regex)](./security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) — 透過避免巢狀量詞導致的災難性回溯、在比對前限制輸入字串長度，或改用線性時間引擎（如 RE2）處理使用者輸入，徹底消除正規表示式阻斷服務（ReDoS）漏洞。
+- [CI/CD Action SHA 釘選與 OIDC 聯邦驗證 (CI/CD Action SHA Pinning & OIDC Federation)](./security/hardening-and-supply-chain.md#cicd-action-sha-釘選與-oidc-聯邦驗證-cicd-action-sha-pinning-oidc-federation) — 將所有第三方 CI/CD Action 釘選至不可變的 40 碼完整提交 SHA（而非可變標籤 `@v4`），在工作流程頂層最小化 `permissions`，並以 OIDC 聯邦驗證取代長期靜態雲端金鑰。
+- [搭配 Nonce 的內容安全政策（CSP） (Content Security Policy (CSP) with Nonces)](./security/web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) — 透過 HTTP 回應標頭限制瀏覽器可執行的腳本與載入來源，並使用每次請求動態產生的加密 Nonce 取代 `unsafe-inline`，有效阻斷 XSS 攻擊。
+- [CSRF 防護與 SameSite Cookie (CSRF Protection & SameSite Cookies)](./security/web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) — 結合 `SameSite=Lax` 或 `Strict` Cookie、Origin／Fetch Metadata 標頭驗證與工作階段綁定的同步權杖，防範跨站請求偽造（CSRF）對狀態變更端點的攻擊。
+- [SSRF 防護與對外連線白名單 (SSRF Prevention & Egress Allowlisting)](./security/web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) — 透過限制使用者提供網址僅能使用 HTTPS、連線前解析並封鎖內網／雲端中繼資料 IP 區段，以及禁止未驗證重新導向，防範伺服器端請求偽造（SSRF）。
+- [BOLA／IDOR 越權存取防護 (BOLA / IDOR Prevention)](./security/web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) — 在每次物件查詢與操作時皆強制以已驗證身分的擁有權或租戶範圍作為條件，絕不單憑客戶端傳入的資源 ID 直接存取，以防範物件層級授權失效（BOLA／IDOR）。
+- [大量指派防護（Mass Assignment Protection） (Mass Assignment Protection)](./security/web-and-api-defense.md#大量指派防護mass-assignment-protection-mass-assignment-protection) — 透過嚴格的結構描述白名單（DTO）過濾輸入欄位，避免直接將請求本文傳入 ORM 更新方法而讓攻擊者竄改 `role`、`isAdmin` 或 `tenantId` 等敏感屬性。
+- [參數化查詢與 SQL 注入防禦 (Parameterized Queries & SQL Injection Defense)](./security/web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) — 使用綁定參數嚴格分離 SQL 語法結構與不可信資料，並對動態排序欄位（`ORDER BY`）套用明確白名單，徹底根除 SQL 注入漏洞。
+- [嚴格 CORS 來源白名單 (Strict CORS Origin Allowlisting)](./security/web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) — 以精確比對的受信任來源清單驗證 `Origin` 標頭，絕不直接反射任意請求來源或將萬用字元搭配憑證傳送，防止跨來源敏感資料遭竊取。
+- [Webhook HMAC 簽章驗證與防重放 (Webhook HMAC Signature & Replay Protection)](./security/web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) — 使用未經解析的原始請求本文與時間戳標頭計算 HMAC-SHA256，以常數時間比對簽章，並拒絕過期時間戳或重複事件 ID，確保 Webhook 來源真實且無法重放。
+- [HTTP 安全標頭強化 (HTTP Security Headers Hardening)](./security/web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) — 設定 `Strict-Transport-Security`、`X-Content-Type-Options: nosniff`、`Referrer-Policy`、`Permissions-Policy` 與 `Cross-Origin-Opener-Policy` 等防禦標頭，防止降級攻擊、MIME 嗅探與點擊劫持。
+- [情境感知輸出編碼與 HTML 淨化 (Context-Aware Output Encoding & HTML Sanitization)](./security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) — 依據實際輸出情境（HTML 內容、屬性、URL、JS）執行對應編碼，並透過 DOMPurify 等嚴格白名單解析器淨化富文本 HTML，根除儲存型與 DOM 型 XSS。
+- [原型鏈汙染防禦（Prototype Pollution Defense） (Prototype Pollution Defense)](./security/web-and-api-defense.md#原型鏈汙染防禦prototype-pollution-defense-prototype-pollution-defense) — 防止攻擊者在 JavaScript 深層物件合併或動態屬性指派時注入 `__proto__`、`constructor` 或 `prototype` 鍵值，避免全域物件遭竄改進而引發權限繞過或遠端程式執行。
+- [路徑遍歷防護與路徑正規化 (Path Traversal Prevention & Canonicalization)](./security/web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) — 使用 `path.resolve` 或 `realpath` 解析並正規化最終檔案路徑，再嚴格驗證其位於預期的基準目錄之內，阻斷 `../` 跳脫與符號連結越權讀取攻擊。
+- [GraphQL 查詢深度與複雜度限制 (GraphQL Depth & Complexity Limiting)](./security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) — 在執行 GraphQL 查詢前強制限制最大巢狀深度、欄位權重複雜度預算與別名數量，並搭配持久化查詢白名單，防止攻擊者以單一惡意查詢耗盡資料庫資源。
+- [開放重新導向防護（Open Redirect Prevention） (Open Redirect Prevention)](./security/web-and-api-defense.md#開放重新導向防護open-redirect-prevention-open-redirect-prevention) — 限制登入後的 `returnUrl` 或 `next` 跳轉參數僅能為已驗證的相對路徑（拒絕 `//evil.com` 與外部協定前綴）或精確主機白名單，防止釣魚跳轉與權杖外洩鏈。
+- [HTTP 請求走私防禦（Request Smuggling Mitigation） (HTTP Request Smuggling Mitigation)](./security/web-and-api-defense.md#http-請求走私防禦request-smuggling-mitigation-http-request-smuggling-mitigation) — 透過端對端 HTTP/2 或嚴格拒絕同時包含 `Content-Length` 與 `Transfer-Encoding` 的模糊請求，消除反向代理與後端伺服器之間的封包邊界解析不一致問題。
+- [帳號列舉防禦（Account Enumeration Defense） (Account Enumeration Defense)](./security/web-and-api-defense.md#帳號列舉防禦account-enumeration-defense-account-enumeration-defense) — 在登入、註冊與忘記密碼端點回傳一致的狀態碼、通用錯誤訊息與均衡的回應時間，防止攻擊者探測特定電子郵件是否已於系統註冊。
+- [安全檔案上傳驗證與沙箱隔離 (Secure File Upload Validation & Sandboxing)](./security/web-and-api-defense.md#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing) — 以檔案魔數（Magic Bytes）而非副檔名或 MIME 標頭驗證類型、強制限制檔案大小、重新編碼圖片以剝離夾帶載荷與 EXIF，並從獨立無 Cookie 沙箱網域搭配 `Content-Disposition: attachment` 提供下載。
+- [子資源完整性（SRI） (Subresource Integrity (SRI))](./security/web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri) — 為外部 CDN 載入的 `<script>` 與 `<link>` 資源加上 SHA-384／SHA-512 `integrity` 雜湊值與 `crossorigin="anonymous"`，一旦 CDN 遭竄改時瀏覽器會立即拒絶執行。
+
+### DevOps 與維運
+
+- [建置矩陣 (Build Matrix)](./devops/ci-cd-pipelines.md#建置矩陣-build-matrix) — 將單一 CI 工作定義自動展開為多組執行環境版本、作業系統或架構的平行組合，通常搭配 `fail-fast: false` 以一次收集完整的跨環境相容性報告。
+- [管線產物與相依快取 (Pipeline Artifact & Dependency Caching)](./devops/ci-cd-pipelines.md#管線產物與相依快取-pipeline-artifact-dependency-caching) — 以鎖定檔雜湊值（如 `hashFiles('**/pnpm-lock.yaml')`）作為快取鍵值並搭配 `restore-keys` 備援前綴，在避免快取污染的前提下大幅縮短 CI 相依安裝與編譯時間。
+- [密封式建置 (Hermetic Build)](./devops/ci-cd-pipelines.md#密封式建置-hermetic-build) — 在沙盒環境中明確宣告所有編譯器、工具鏈與相依套件，完全阻斷未宣告的主機檔案與外部網路存取，徹底根除「在我電腦上可以跑」的建置差異。
+- [可重現建置 (Reproducible Build)](./devops/ci-cd-pipelines.md#可重現建置-reproducible-build) — 透過固定時間戳（`SOURCE_DATE_EPOCH`）、排序檔案輸入與正規化建置路徑，確保相同原始碼提交無論何時何地建置都能產出位元層級完全一致的產物，強化供應鏈驗證能力。
+- [主幹開發模式 (Trunk-Based Development)](./devops/ci-cd-pipelines.md#主幹開發模式-trunk-based-development) — 鼓勵每日將精簡、短生命週期的功能分支合併回 `main`，未完成功能以功能開關保護，大幅降低合併衝突並讓主幹隨時處於可發佈狀態。
+- [合併佇列 (Merge Queue)](./devops/ci-cd-pipelines.md#合併佇列-merge-queue) — 在已核准的 PR 正式合入前，自動將其與最新 `main` 及前方排隊 PR 合併並執行完整 CI 測試的閘道機制，防止個別通過檢查但互相衝突的變更弄壞主幹分支。
+- [路徑過濾觸發器 (Path-Filtered Triggers)](./devops/ci-cd-pipelines.md#路徑過濾觸發器-path-filtered-triggers) — 依據異動的檔案路徑決定是否執行特定服務的 CI 工作（同時維持必要狀態檢查回報成功），避免修改文件或其他微服務時浪費大量建置資源與等待時間。
+- [OIDC 工作負載身分聯合 (OIDC Workload Identity Federation)](./devops/ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) — 讓 CI/CD 管線透過限定特定儲存庫與分支/環境的短期 OIDC JWT 權杖向 AWS、GCP 或 Azure 驗證身分，徹底淘汰存放在 Secrets 中的靜態長期雲端金鑰。
+- [產物數位簽章 (Artifact Signing)](./devops/ci-cd-pipelines.md#產物數位簽章-artifact-signing) — 在 CI 建置階段以加密方式簽署容器映像檔與發佈執行檔（如透過 OIDC 進行無金鑰 Sigstore Cosign 簽署），並在 Kubernetes 准入控制時驗證簽章，阻擋遭竄改或未經授權的產物上線。
+- [單次建置、跨環境晉升 (Build-Once, Promote-Everywhere)](./devops/ci-cd-pipelines.md#單次建置跨環境晉升-build-once-promote-everywhere) — 在 CI 僅建置並打包一次不可變產物（映像檔摘要或執行檔），後續透過執行期注入環境設定，將位元完全一致的同一份產物依序晉升至 dev、staging 與 production，杜絕跨環境重新建置造成的差異。
+- [語意化自動發佈 (Semantic Release Automation)](./devops/ci-cd-pipelines.md#語意化自動發佈-semantic-release-automation) — 依據約定式提交（Conventional Commits）訊息自動計算下一個 SemVer 版本號、產生變更日誌、建立 Git 標籤與發佈套件，完全消除人工改版號的失誤。
+- [一次性 CI 執行器 (Ephemeral CI Runner)](./devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) — 為每個 CI 工作動態建立乾淨且僅使用一次的執行器（VM 或 Kubernetes Pod），任務結束後立即銷毀，徹底防範跨工作憑證殘留、磁碟空間污染與持久化惡意植入。
+- [管線併發控制 (Pipeline Concurrency Control)](./devops/ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control) — 透過併發群組精準管理管線執行：對同分支的 PR 測試啟用自動取消舊任務（`cancel-in-progress: true`）以節省算力，對正式環境部署則改為循序排隊（`cancel-in-progress: false`）避免競態條件。
+- [部署環境核准閘道 (Deployment Environment Approval Gate)](./devops/ci-cd-pipelines.md#部署環境核准閘道-deployment-environment-approval-gate) — 在 CD 管線將產物推進至正式環境等敏感目標前暫停流程，必須通過指定審查人員核准、冷卻等待計時或自動化合規檢查後方可放行，並同步綁定環境專屬密鑰。
+- [Monorepo 受影響目標執行 (Monorepo Affected-Target Execution)](./devops/ci-cd-pipelines.md#monorepo-受影響目標執行-monorepo-affected-target-execution) — 依據與 `origin/main` 的 Git 差異計算工作區相依圖，只對異動套件及其間接相依的受影響目標執行檢查、建置與測試，讓大型 Monorepo 維持分鐘級回饋速度。
+- [遠端建置快取 (Remote Build Cache)](./devops/ci-cd-pipelines.md#遠端建置快取-remote-build-cache) — 透過內容定址的遠端快取伺服器（如 Turborepo、Nx 或 Bazel Remote Cache）在所有 CI 執行器與開發者本機間共享編譯與測試產物，相同輸入絕不重複建置。
+- [左移管線品質閘道 (Shift-Left Pipeline Quality Gates)](./devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates) — 在耗時的整合測試與部署之前，先於每個 PR 快速執行靜態檢查、型別檢查、密鑰掃描、IaC 合規檢查（Conftest/Checkov）與 SAST，讓問題在最低修復成本階段即被攔截。
+- [多階段 Docker 建置 (Multi-Stage Docker Build)](./devops/containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) — 透過多個 `FROM` 階段將編譯工具與開發相依套件隔離在建置階段，最終映像檔僅保留執行期所需檔案，大幅縮小體積並降低攻擊面。
+- [無發行版極簡映像檔 (Distroless Image)](./devops/containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) — 僅包含應用程式與必要執行期相依函式庫、完全移除 Shell 與套件管理器的極簡基礎映像檔，可大幅減少 CVE 漏洞與入侵後的橫向移動工具。
+- [Docker 映像層快取 (Docker Layer Caching)](./devops/containers-and-orchestration.md#docker-映像層快取-docker-layer-caching) — 依檔案變動頻率由低到高排列 Dockerfile 指令並搭配 BuildKit `--mount=type=cache`，讓未異動的相依套件層在重建時直接命中快取，大幅縮短建置時間。
+- [非 Root 容器執行身分 (Non-Root Container User)](./devops/containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) — 以低權限的數值型 UID/GID 執行容器行程，並搭配 `runAsNonRoot: true` 與停用提權設定，降低容器逃逸時的系統受損範圍。
+- [臨時除錯容器 (Ephemeral Debug Container)](./devops/containers-and-orchestration.md#臨時除錯容器-ephemeral-debug-container) — 透過 `kubectl debug` 動態掛載臨時診斷容器並共享目標 Pod 的行程命名空間，無需在正式環境的極簡或 Distroless 映像檔內建 Shell 與除錯工具即可線上排錯。
+- [存活探針 (Liveness Probe)](./devops/containers-and-orchestration.md#存活探針-liveness-probe) — 定期檢查容器行程是否陷入死結或無法自行恢復的健康探測機制；為避免引發連鎖重啟風暴，探針不應檢查外部資料庫或下游相依服務。
+- [就緒探針 (Readiness Probe)](./devops/containers-and-orchestration.md#就緒探針-readiness-probe) — 決定 Pod 是否已準備好加入 Service 端點並接收實際流量的探測機制；當服務尚未預熱完成或正在關閉排空時，會將其移出負載平衡而不直接殺掉容器。
+- [啟動探針 (Startup Probe)](./devops/containers-and-orchestration.md#啟動探針-startup-probe) — 專為啟動較慢的容器設計的一次性初始化探測機制，在容器完全啟動前暫緩執行存活與就緒探針，避免容器因啟動時間較長而陷入無限重啟迴圈。
+- [水平 Pod 自動擴縮器（HPA） (Horizontal Pod Autoscaler (HPA))](./devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) — 依據 CPU、記憶體或自訂業務指標（如佇列深度、每秒請求數）自動調整 Kubernetes 副本數，並透過冷卻穩定視窗防止頻繁擴縮震盪。
+- [Pod 中斷預算（PDB） (Pod Disruption Budget (PDB))](./devops/containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) — 限制在節點排空、叢集升級或自動縮容等計畫性維護期間，同一服務最多可同時驅逐的 Pod 數量，確保服務維持最低可用副本數。
+- [資源請求與上限 (Resource Requests and Limits)](./devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits) — 在 Kubernetes 中宣告排程保留量（`requests`）與 cgroup 強制上限（`limits`），防止鄰居效應造成資源搶占、CFS CPU 節流或非預期的 OOMKill。
+- [邊車模式 (Sidecar Pattern)](./devops/containers-and-orchestration.md#邊車模式-sidecar-pattern) — 在同一個 Kubernetes Pod 內並行部署輔助容器，負責 mTLS 代理、日誌收集或憑證同步等橫切維運功能，避免將基礎設施邏輯耦合進應用程式碼。
+- [初始化容器 (Init Container)](./devops/containers-and-orchestration.md#初始化容器-init-container) — 在主應用程式容器啟動前先執行並必須成功結束的專用容器，常用於等待相依服務就緒、產生設定檔或預先拉取密鑰至共享磁碟區。
+- [Pod 反親和性 (Pod Anti-Affinity)](./devops/containers-and-orchestration.md#pod-反親和性-pod-anti-affinity) — 透過排程規則（或 `topologySpreadConstraints`）將同一服務的副本分散部署至不同節點與可用區，避免單一主機或機房故障導致整個服務中斷。
+- [Kubernetes 網路原則 (Kubernetes NetworkPolicy)](./devops/containers-and-orchestration.md#kubernetes-網路原則-kubernetes-networkpolicy) — 在 Kubernetes 中以宣告式定義 Layer 3/4 防火牆規則，預設封鎖所有進出流量並僅明確放行必要的 Pod 間與外部連線，落實微隔離安全架構。
+- [映像檔摘要釘選 (Image Digest Pinning)](./devops/containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) — 以不可變的 SHA-256 摘要（`image@sha256:...`）取代可變標籤（如 `:latest`）來參照基礎映像檔與部署清單，確保建置完全可重現並防範標籤遭竄改的供應鏈攻擊。
+- [藍綠部署 (Blue-Green Deployment)](./devops/deployment-and-release.md#藍綠部署-blue-green-deployment) — 同時維護兩套完全相同的正式環境（藍環境服務中、綠環境待命），在綠環境驗證新版本無誤後再將負載平衡流量一次性切換，發生問題時可瞬間切回。
+- [金絲雀發佈 (Canary Release)](./devops/deployment-and-release.md#金絲雀發佈-canary-release) — 先將極小比例的正式流量（如 5% → 25% → 100%）導入新版本並持續監控錯誤率與延遲，確認指標正常後再逐步放量，有效控制故障影響範圍。
+- [滾動更新 (Rolling Update)](./devops/deployment-and-release.md#滾動更新-rolling-update) — 透過受控的 `maxSurge` 與 `maxUnavailable` 配額分批以新版本實例取代舊實例，在維持服務總容量的同時平滑完成全體節點升級。
+- [功能開關 (Feature Flags)](./devops/deployment-and-release.md#功能開關-feature-flags) — 將「程式碼部署」與「功能上線」解耦的執行期動態開關機制，無需重新部署即可即時啟用緊急停用鍵、按比例放量或針對特定使用者群組灰度測試。
+- [流量鏡像（影子流量） (Traffic Shadowing)](./devops/deployment-and-release.md#流量鏡像影子流量-traffic-shadowing) — 將正式環境的即時請求非同步複製一份導向暗中部署的候選版本並丟棄其回應，在不影響真實使用者的前提下以真實流量驗證效能與行為差異。
+- [不可變基礎設施 (Immutable Infrastructure)](./devops/deployment-and-release.md#不可變基礎設施-immutable-infrastructure) — 禁止透過 SSH 登入或直接修補執行中的伺服器，而是將變更打包成帶版本號的新映像檔並整批替換執行個體，徹底杜絕環境設定漂移與雪花伺服器問題。
+- [GitOps](./devops/deployment-and-release.md#gitops) — 以 Git 儲存庫作為宣告式基礎設施與應用狀態的唯一真實來源，由叢集內的控制器持續拉取並自動將實際環境同步至與 Git 一致的狀態。
+- [基礎設施漂移偵測 (Infrastructure Drift Detection)](./devops/deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection) — 定期自動比對 IaC 宣告狀態與雲端實際資源的差異，及早揭露未經授權的手動主控台修改，避免隱性組態不一致導致部署失敗或事故。
+- [基礎設施即程式碼（IaC） (Infrastructure as Code (IaC))](./devops/deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) — 透過受版本控制的宣告式模組來佈建與管理雲端網路、運算與 IAM 權限，使每個環境都能經過程式碼審查、精準重現並完整稽核。
+- [遠端狀態鎖定 (Remote State Locking)](./devops/deployment-and-release.md#遠端狀態鎖定-remote-state-locking) — 將 IaC 狀態檔存放於具版本控制與加密的遠端儲存庫，並啟用分散式互斥鎖，防止多個 CI 工作或工程師同時套用變更而損毀共享基礎設施狀態。
+- [臨時預覽環境 (Ephemeral Preview Environment)](./devops/deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment) — 針對每個 Pull Request 自動建立的隔離、短生命週期全端環境（含專屬網址與測試資料庫），並在 PR 合併或關閉時自動銷毀，徹底消除共用測試環境的排隊瓶頸。
+- [自動回滾 (Automated Rollback)](./devops/deployment-and-release.md#自動回滾-automated-rollback) — 當即時健康指標（如 5xx 錯誤率、p99 延遲或容器崩潰重啟）突破預設門檻時，系統無需人工介入即自動中止發佈並將流量切回上一個穩定版本。
+- [漸進式交付 (Progressive Delivery)](./devops/deployment-and-release.md#漸進式交付-progressive-delivery) — 整合金絲雀流量切換、功能開關、自動化指標分析與自動回滾的現代發佈工程方法，將新變更依序、受控地逐步開放給更大範圍的使用者群體。
+- [宣告式協調迴圈 (Declarative Reconciliation Loop)](./devops/deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop) — 控制平面持續觀察系統實際狀態、比對目標規格差異，並反覆執行具冪等性的修正操作，直到實際環境收斂至預期狀態的自動化核心機制。
+- [零停機部署 (Zero-Downtime Deployment)](./devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) — 串聯就緒探針、連線優雅排空、向後相容資料庫遷移與滾動或藍綠切換的端到端發佈設計，確保系統升級全程不中斷且不丟失任何使用者請求。
+- [Helm Chart 範本化封裝 (Helm Chart Templating)](./devops/deployment-and-release.md#helm-chart-範本化封裝-helm-chart-templating) — 將參數化的 Kubernetes 清單封裝為帶版本號的 Helm Chart，並搭配 `values.schema.json` 驗證設定值，讓團隊能在多個叢集一致且可重現地上線服務。
+- [Kustomize 環境疊加層 (Kustomize Overlays)](./devops/deployment-and-release.md#kustomize-環境疊加層-kustomize-overlays) — 無需樣板語法的 Kubernetes 清單客製化方式，在乾淨共用的 `base/` 目錄之上，以策略合併補丁分層套用 `dev`、`staging`、`prod` 等環境專屬差異設定。
+- [結構化日誌 (Structured Logging)](./devops/observability-and-sre.md#結構化日誌-structured-logging) — 以固定頂層欄位（如 `timestamp`、`level`、`service`、`trace_id`、`duration_ms`）輸出機器可解析的 JSON 日誌而非純文字字串，讓日誌平台能精準索引、篩選與觸發告警。
+- [分散式追蹤 (Distributed Tracing)](./devops/observability-and-sre.md#分散式追蹤-distributed-tracing) — 透過 W3C `traceparent` 標頭將單一使用者請求在 API 閘道、微服務、訊息佇列與資料庫間的完整路徑記錄為階層式 Span 樹狀結構，精準定位跨服務延遲瓶頸。
+- [OpenTelemetry（OTel）遙測埋點 (OpenTelemetry (OTel) Instrumentation)](./devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) — 採用中立標準的 OpenTelemetry SDK 與 OTLP 匯出器統一收集關聯的追蹤、指標與日誌並送往 OTel Collector，徹底避免被單一商業監控廠商綁定。
+- [關聯 ID 傳遞 (Correlation ID Propagation)](./devops/observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) — 在系統邊緣產生或接收不可變的請求識別碼（如 `X-Request-ID` 或 `traceparent`），並沿所有外呼 HTTP 請求、非同步任務與日誌全程傳遞，快速串聯跨節點除錯脈絡。
+- [服務水準指標（SLI） (Service Level Indicator (SLI))](./devops/observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) — 從使用者視角出發的量化比率指標（良好事件數除以有效總事件數，如非 5xx 請求比率或 300ms 內完成比率），作為衡量服務品質與計算 SLO 的客觀數學基礎。
+- [服務水準目標（SLO） (Service Level Objective (SLO))](./devops/observability-and-sre.md#服務水準目標slo-service-level-objective-slo) — 針對特定滾動時間視窗訂定的 SLI 達標門檻（例如過去 30 天可用性達 99.9%），用來在功能開發速度與系統可靠性之間建立團隊共識與客觀治理標準。
+- [錯誤預算 (Error Budget)](./devops/observability-and-sre.md#錯誤預算-error-budget) — 由 `100% - SLO` 換算出的可容許不可用額度（例如 99.9% SLO 對應每月約 43.2 分鐘），作為數據驅動的發佈決策依據：預算充足時加速上線，耗盡時凍結新功能並優先修復穩定性。
+- [多視窗燃燒率告警 (Multi-Window Burn-Rate Alerting)](./devops/observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting) — 同時檢查短時間與長時間雙視窗，僅在兩者皆確認錯誤預算正高速消耗（如 5 分鐘與 1 小時燃燒率皆超過 14.4 倍）時才呼叫值班人員，既能快速抓出真實事故又能大幅減少誤報疲勞。
+- [RED 監控方法論（請求率、錯誤率、延遲） (RED Method (Rate, Errors, Duration))](./devops/observability-and-sre.md#red-監控方法論請求率錯誤率延遲-red-method-rate-errors-duration) — 專為請求驅動的微服務設計的核心埋點框架，針對每個端點統一追蹤三大關鍵指標：每秒請求率（Rate）、失敗錯誤率（Errors）與請求耗時分佈（Duration）。
+- [USE 監控方法論（使用率、飽和度、錯誤） (USE Method (Utilization, Saturation, Errors))](./devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) — 以底層資源為核心的效能排查框架，針對 CPU、記憶體、磁碟 I/O 與連線池等每個資源系統性地檢視使用率（Utilization）、排隊飽和度（Saturation）與硬體/資源錯誤（Errors）。
+- [四大黃金訊號 (Four Golden Signals)](./devops/observability-and-sre.md#四大黃金訊號-four-golden-signals) — Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、流量（Traffic）、錯誤（Errors）與飽和度（Saturation），能快速掌握任何面向使用者系統的健康全貌。
+- [延遲直方圖百分位數（p50/p95/p99） (Latency Histogram Percentiles (p50/p95/p99))](./devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) — 使用可跨多副本聚合的 Prometheus 直方圖（或原生指數直方圖）取代失真的平均值來記錄延遲，準確計算跨節點的長尾延遲（p95/p99）。
+- [高基數指標防護 (High-Cardinality Metric Guardrails)](./devops/observability-and-sre.md#高基數指標防護-high-cardinality-metric-guardrails) — 禁止將無界限欄位（如 `user_id`、含 ID 的原始網址或 IP 位址）放入時序資料庫的指標標籤中，並將路由正規化為 `/users/:id` 樣板，防止 Prometheus 記憶體暴增與監控帳單失控。
+- [尾部與頭部採樣策略 (Tail-Based & Head-Based Sampling)](./devops/observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) — 在大流量環境中透過入口端頭部採樣或 OTel Collector 尾部採樣來大幅壓低遙測儲存成本，同時確保 100% 保留所有含錯誤或高延遲異常的完整追蹤資料。
+- [合成監控（主動撥測） (Synthetic Monitoring)](./devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) — 從多個地理區域定期自動執行關鍵使用者流程（如登入、搜尋、結帳），即使在離峰零流量時段也能主動發現服務中斷、DNS 異常或 TLS 憑證過期。
+- [失能開關告警（看門狗告警） (Dead Man's Switch (Watchdog Alert))](./devops/observability-and-sre.md#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert) — 由 Alertmanager 持續定期發送心跳訊號至獨立的外部接收端，一旦心跳中斷便立即觸發告警，用來偵測監控系統本身當機或排程備份靜默失敗的盲點。
+- [混沌工程 (Chaos Engineering)](./devops/observability-and-sre.md#混沌工程-chaos-engineering) — 在嚴格限制爆炸半徑與自動中止條件下，以假設驅動方式主動注入故障實驗（如隨機殺掉 Pod、注入網路延遲或模擬可用區斷網），在真實事故發生前驗證系統容錯機制是否有效。
+- [可執行事故手冊自動化 (Actionable Runbook Automation)](./devops/observability-and-sre.md#可執行事故手冊自動化-actionable-runbook-automation) — 將每一則值班告警直接連結至受版本控制的事故手冊（Runbook），內含精確的診斷查詢式、決策樹與具冪等性的修復腳本，讓任何值班工程師在凌晨三點也能迅速且安全地止血。
+
+### AI 工程
+
+- [工具呼叫（Tool Calling） (Tool Calling (Function Calling))](./ai-engineering/agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) — 以嚴格的 JSON Schema 參數定義與清晰描述對模型公開外部動作，讓 LLM 輸出結構化的呼叫請求並由宿主程式驗證後安全執行。
+- [模型上下文協定（MCP） (Model Context Protocol (MCP))](./ai-engineering/agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) — 標準化 AI 應用與代理如何探索並呼叫外部工具、讀取結構化資源及取用可重用提示範本的開放式用戶端—伺服器協定。
+- [ReAct 迴圈 (ReAct Loop)](./ai-engineering/agent-workflows.md#react-迴圈-react-loop) — 交替執行推理思考（Reasoning）、外部工具行動（Acting）與觀察回饋（Observation）的迭代代理控制循環，直到任務達成可驗證的終止條件。
+- [規劃與執行分離模式 (Plan-and-Execute Pattern)](./ai-engineering/agent-workflows.md#規劃與執行分離模式-plan-and-execute-pattern) — 將前期的多步驟任務規劃（常由高推理能力模型負責）與逐步驟執行（可由高速模型或確定性程式執行）分離，僅在步驟失敗或出現新資訊時重新規劃。
+- [評估—優化循環 (Evaluator-Optimizer Loop)](./ai-engineering/agent-workflows.md#評估優化循環-evaluator-optimizer-loop) — 將生成模型與獨立評估者（確定性檢查或依評分規準運作的審查模型）配對，由評估者回饋具體修正意見讓生成器反覆改進，直到達標或觸及迭代上限。
+- [協調者—工作者模式 (Orchestrator-Workers Pattern)](./ai-engineering/agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) — 由中央協調模型動態將複雜任務拆解為獨立子任務，並行分派給具隔離上下文的專責工作者代理執行，最後彙整各工作者的結構化成果。
+- [人工介入審批（HITL） (Human-in-the-Loop (HITL) Approval)](./ai-engineering/agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) — 在代理即將執行高風險或不可逆工具呼叫（例如扣款、刪除資料或寄送外部郵件）前暫停並建立中斷檢查點，待人工核准、修改參數或駁回後再繼續執行。
+- [持久化代理執行 (Durable Agent Execution)](./ai-engineering/agent-workflows.md#持久化代理執行-durable-agent-execution) — 將代理的每一步狀態、LLM 回應與工具結果以只增不改的檢查點持久化，讓長時運行或等待人工審批的工作流在程序重啟後能從最後完成點恢復，不重複觸發先前副作用。
+- [工具執行沙箱隔離 (Tool Execution Sandboxing)](./ai-engineering/agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) — 將代理生成的程式碼、殼層指令或瀏覽器操作限制在短生命週期的隔離微虛擬機或鎖定容器中執行，並強制套用 CPU、記憶體、逾時、檔案系統與對外網路限制。
+- [上下文工程 (Context Engineering)](./ai-engineering/agent-workflows.md#上下文工程-context-engineering) — 系統化策展代理每一輪上下文視窗內的指令、工具定義、檢索記憶與精簡觀察結果的工程實踐，藉此排除雜訊並最大化推理可靠度。
+- [漸進式工具揭露 (Progressive Tool Disclosure)](./ai-engineering/agent-workflows.md#漸進式工具揭露-progressive-tool-disclosure) — 初始僅向模型提供精簡核心工具（或工具搜尋元工具），待需要時再動態載入特定領域的工具定義，避免數十個整合工具同時塞入上下文造成膨脹與誤選。
+- [代理交接（Agent Handoff） (Agent Handoff)](./ai-engineering/agent-workflows.md#代理交接agent-handoff-agent-handoff) — 將對話主控權、限定範圍的工具權限與精簡的型別化狀態載荷從一個專責代理明確移交給另一個代理（例如從分流代理移交給帳務專員代理），同時避免無關歷史造成干擾。
+- [情節與語意代理記憶 (Episodic & Semantic Agent Memory)](./ai-engineering/agent-workflows.md#情節與語意代理記憶-episodic-semantic-agent-memory) — 跨工作階段持久化結構化長期記憶——區分過往任務經驗（情節記憶）與穩定事實偏好（語意記憶）——並支援權限範圍檢索、時效衰減與使用者可控刪除。
+- [反思與自我修正 (Reflection & Self-Correction)](./ai-engineering/agent-workflows.md#反思與自我修正-reflection-self-correction) — 將具體的外部驗證訊號（如 TypeScript 編譯錯誤、單元測試失敗、Linter 診斷或 SQL 語法錯誤）回饋進代理迴圈，讓模型依據真實回饋自動修復自身輸出。
+- [迴圈防護與步數預算 (Loop Guard & Step Budget)](./ai-engineering/agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) — 對代理迭代次數、執行總時長與最高花費設定硬性上限，並搭配重複偵測機制，在代理反覆呼叫相同失敗工具時即時中止或升級交由人工處理。
+- [冪等工具設計 (Idempotent Tool Design)](./ai-engineering/agent-workflows.md#冪等工具設計-idempotent-tool-design) — 讓會改變外部狀態的代理工具接受確定性冪等金鑰並在重試時回傳既有結果，避免網路逾時、模型重試或工作流重播導致重複開單、重複扣款或重複寄信。
+- [並行工具執行 (Parallel Tool Execution)](./ai-engineering/agent-workflows.md#並行工具執行-parallel-tool-execution) — 將單一 LLM 回合中產出的多個互不相依工具呼叫以並行方式執行（例如透過 `Promise.allSettled`），同時維持各呼叫結果的對應順序並隔離單一工具失敗。
+- [型別化狀態圖 (Typed State Graph)](./ai-engineering/agent-workflows.md#型別化狀態圖-typed-state-graph) — 將代理工作流建模為具備明確結構驗證狀態物件與確定性轉換邊的有限狀態機或有向圖，讓控制流程可預測、可測試，而非完全依賴開放式提示詞。
+- [LLM 裁判評估（LLM-as-a-Judge） (LLM-as-a-Judge)](./ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) — 以校準過的旗艦模型搭配明確評分規準、少樣本錨點與二元或精簡量尺，大規模評分開放式模型輸出，並定期與人工標註核對一致性。
+- [黃金評估資料集 (Golden Evaluation Dataset)](./ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) — 經過策展並納入版本控制的代表性線上輸入、邊界案例與預期答案或斷言集合，用來在調整提示詞、檢索策略或模型版本時偵測品質退化。
+- [忠實度與依據性評估 (Faithfulness & Groundedness Eval)](./ai-engineering/evaluation-and-guardrails.md#忠實度與依據性評估-faithfulness-groundedness-eval) — 衡量生成答案中每一項原子陳述有多少比例嚴格由檢索到的上下文所支持，將「生成幻覺」與「檢索漏找」兩種問題清楚區隔。
+- [上下文召回率與精準度 (Context Recall & Precision)](./ai-engineering/evaluation-and-guardrails.md#上下文召回率與精準度-context-recall-precision) — 專為檢索階段設計的指標，分別衡量所有必要證據段落是否都有被找回（召回率）以及相關片段是否排在無關雜訊之前（精準度），讓檢索器得以獨立調校。
+- [成對比較評估 (Pairwise Evaluation)](./ai-engineering/evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation) — 以盲測方式並排比較兩個候選提示詞或模型的輸出，並透過交換 A/B 呈現順序消除位置偏誤，其一致性遠高於直接給 1 到 5 分的絕對評分。
+- [Pass@k 與 Pass^k 可靠度指標 (Pass@k & Pass^k Reliability)](./ai-engineering/evaluation-and-guardrails.md#passk-與-passk-可靠度指標-passk-passk-reliability) — 衡量非確定性模型與代理表現的多次試驗指標：`pass@k` 衡量 `k` 次嘗試內至少成功一次的能力上限，`pass^k` 則衡量連續 `k` 次全數成功的線上穩定度。
+- [執行軌跡評估 (Trajectory Evaluation)](./ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) — 針對代理完整的執行過程進行評分——驗證呼叫了哪些工具、帶入何種參數、執行先後順序與步數效率——而不只檢查最終的文字回答。
+- [提示注入防禦 (Prompt Injection Defense)](./ai-engineering/evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) — 結合權限隔離、最小權限工具設計、結構化分隔符號與確定性輸出／動作驗證的縱深防禦機制，防止不受信任輸入劫持代理行為。
+- [間接提示注入 (Indirect Prompt Injection)](./ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) — 攻擊者將惡意指令埋藏於代理所檢索的外部資料（如網頁、電子郵件、PDF 或客服工單）中，誘使 LLM 外洩機密或觸發未授權工具呼叫的攻擊手法。
+- [輸入／輸出安全護欄 (Input/Output Guardrails)](./ai-engineering/evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) — 與主模型並行或在前後執行的低延遲確定性檢查與輕量分類器，用來在回應送達使用者前強制執行主題邊界、政策合規、毒性過濾與格式不變量。
+- [提示個資遮罩與代幣化 (PII Redaction & Tokenization)](./ai-engineering/evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) — 在將提示送往第三方 LLM API 前，先偵測並以可逆的不透明佔位符（如 `<PERSON_1>`）取代電子郵件、身分證字號、卡號等個人資料，僅於授權範圍內在回應端還原。
+- [幻覺偵測 (Hallucination Detection)](./ai-engineering/evaluation-and-guardrails.md#幻覺偵測-hallucination-detection) — 在生成完成後透過自然語言推論（NLI）蘊含模型、來源文件逐句核對或詞元對數機率不確定性，即時標記或攔截缺乏證據支持的虛構陳述。
+- [LLM 追蹤與跨度可觀測性 (LLM Tracing & Span Observability)](./ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) — 輸出相容於 OpenTelemetry 的階層式追蹤資料，完整記錄每次請求的檢索步驟、提示版本、模型參數、工具呼叫、延遲與詞元成本，方便工程師除錯並從線上流量挑選評估案例。
+- [提示版本控制與註冊庫 (Prompt Versioning & Registry)](./ai-engineering/evaluation-and-guardrails.md#提示版本控制與註冊庫-prompt-versioning-registry) — 將提示範本、模型識別碼與採樣設定儲存為具型別變數結構與環境標籤（如 `staging`、`production`）的不可變版本製品，讓每次修改皆可稽核、比對差異並即時回滾。
+- [影子評估（Shadow Evaluation） (Shadow Evaluation)](./ai-engineering/evaluation-and-guardrails.md#影子評估shadow-evaluation-shadow-evaluation) — 將抽樣比例的線上真實請求非同步重播至候選模型或新版提示，且不將候選結果回傳給使用者，安全比較真實流量下的延遲、成本、格式合法性與評分表現。
+- [自動化紅隊演練 (Automated Red Teaming)](./ai-engineering/evaluation-and-guardrails.md#自動化紅隊演練-automated-red-teaming) — 持續以對抗式攻擊測試套件（涵蓋越獄、系統提示套出、間接注入、個資外洩與工具濫用）探測 AI 應用，在真正遭受攻擊前主動揪出安全弱點。
+- [評估閘道式 CI/CD (Eval-Gated CI/CD)](./ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) — 每當提示詞、檢索設定、工具結構描述或模型版本異動時，於 Pull Request 自動執行離線評估，若準確率、忠實度或延遲退化超出容忍值即阻擋合併。
+- [校準式拒答（Calibrated Abstention） (Calibrated Abstention)](./ai-engineering/evaluation-and-guardrails.md#校準式拒答calibrated-abstention-calibrated-abstention) — 明確指示模型並搭配門檻與評估機制，在檢索上下文為空、互相矛盾或信心不足時拒絕臆測，改回傳結構化的「證據不足」回應而非編造看似合理的答案。
+- [結構化輸出 (Structured Outputs)](./ai-engineering/llm-integration.md#結構化輸出-structured-outputs) — 在模型生成階段強制要求 LLM 回應嚴格符合指定的 JSON Schema 或型別定義，徹底消除脆弱的正規表示式擷取與臨時 JSON 解析錯誤。
+- [受限解碼 (Constrained Decoding)](./ai-engineering/llm-integration.md#受限解碼-constrained-decoding) — 在推論採樣階段透過有限狀態機、正規表示式或上下文無關文法遮蔽不合法的候選詞元機率，使模型只能輸出符合語法規則的詞元。
+- [提示快取 (Prompt Caching)](./ai-engineering/llm-integration.md#提示快取-prompt-caching) — 跨請求重用靜態提示前綴（例如冗長的系統指令、工具結構定義或參考文件）已計算完成的 KV 注意力狀態，以大幅降低首字延遲與輸入詞元成本。
+- [語意快取 (Semantic Caching)](./ai-engineering/llm-integration.md#語意快取-semantic-caching) — 以使用者查詢的向量嵌入作為鍵值快取 LLM 回應，讓未來語意相近的查詢直接命中快取，無須再次呼叫大型語言模型。
+- [模型路由 (Model Routing)](./ai-engineering/llm-integration.md#模型路由-model-routing) — 依據任務複雜度、延遲預算或意圖分類，動態將每個請求分派至最具成本效益的模型層級（例如輕量高速模型或旗艦推理模型）。
+- [LLM 容錯備援鏈 (LLM Fallback Chain)](./ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) — 預先定義依序接手的備援模型或供應商清單，當主供應商遇到 HTTP 429 限流、5xx 故障或逾時時自動切換，確保服務高可用性。
+- [推測解碼 (Speculative Decoding)](./ai-engineering/llm-integration.md#推測解碼-speculative-decoding) — 透過小型草稿模型預先生成多個候選詞元，再由大型目標模型在單次前向傳播中並行驗證，在不改變輸出機率分布的前提下大幅提升生成速度。
+- [詞元預算控管 (Token Budgeting)](./ai-engineering/llm-integration.md#詞元預算控管-token-budgeting) — 明確分配系統指令、檢索內容、對話歷史與預留輸出各自的詞元配額，避免提示超出上下文上限或無預警截斷關鍵指令。
+- [上下文壓縮 (Context Compaction)](./ai-engineering/llm-integration.md#上下文壓縮-context-compaction) — 定期將較舊的對話輪次或冗長的工具輸出濃縮為精簡狀態摘要，讓長時間運行的工作階段維持高準確率且不超出上下文視窗限制。
+- [中段資訊遺失效應 (Lost in the Middle)](./ai-engineering/llm-integration.md#中段資訊遺失效應-lost-in-the-middle) — 大型語言模型處理長上下文時，對開頭與結尾的資訊注意力最高、卻容易忽略埋在中段關鍵細節的經驗現象。
+- [詞元串流傳輸 (Token Streaming)](./ai-engineering/llm-integration.md#詞元串流傳輸-token-streaming) — 在模型逐字生成期間透過 SSE 或 WebSocket 即時將詞元推送至前端，大幅提升體感回應速度並支援中途取消生成。
+- [首字延遲時間（TTFT） (Time to First Token (TTFT))](./ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) — 從送出請求到收到第一個生成詞元所經過的時間，是衡量互動式串流 LLM 應用體感延遲的最關鍵指標。
+- [KV 快取 (KV Cache)](./ai-engineering/llm-integration.md#kv-快取-kv-cache) — Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記憶體緩衝區，讓自回歸解碼每一步都不必重複計算先前詞元。
+- [批次推論 API (Batch Inference API)](./ai-engineering/llm-integration.md#批次推論-api-batch-inference-api) — 將大量非即時的 LLM 請求打包為非同步批次作業提交（通常於 24 小時內完成），以換取更高的吞吐配額與約五折的詞元計費。
+- [對數機率（Logprobs） (Logprobs)](./ai-engineering/llm-integration.md#對數機率logprobs-logprobs) — 模型針對每個生成詞元及前幾名候選詞元回傳的對數機率值，可用於計算校準後的信心分數、分類門檻與不確定性偵測，無須額外呼叫模型。
+- [採樣參數 (Sampling Parameters)](./ai-engineering/llm-integration.md#採樣參數-sampling-parameters) — 控制解碼隨機性與多樣性權衡的參數集合（如 `temperature`、`top_p` 核採樣、重複懲罰與 `seed`），直接影響輸出穩定度與創意程度。
+- [指令權限階層 (Instruction Hierarchy)](./ai-engineering/llm-integration.md#指令權限階層-instruction-hierarchy) — 嚴格區分開發者系統指令、使用者輸入與不受信任外部資料（如工具回傳或檢索文件）的權限層級，防止低權限內容覆寫高權限系統規則。
+- [模型蒸餾 (Model Distillation)](./ai-engineering/llm-integration.md#模型蒸餾-model-distillation) — 收集旗艦教師模型產生的優質輸入輸出配對（並經自動化驗證篩選），用來微調體積更小、推論更快且成本更低的學生模型以專精特定任務。
+- [混合檢索 (Hybrid Search)](./ai-engineering/rag-and-retrieval.md#混合檢索-hybrid-search) — 同時結合稠密向量語意檢索（捕捉概念意義）與稀疏詞法檢索如 BM25（精準命中型號、錯誤碼與專有名詞），顯著提升檢索召回率。
+- [倒數排名融合（RRF） (Reciprocal Rank Fusion (RRF))](./ai-engineering/rag-and-retrieval.md#倒數排名融合rrf-reciprocal-rank-fusion-rrf) — 不依賴原始分數尺度的排名聚合公式（`1 / (k + rank)`），能穩健合併來自異質檢索器（如 BM25 與向量檢索）的排序清單，免去脆弱的分數正規化。
+- [交叉編碼器重排序 (Cross-Encoder Reranking)](./ai-engineering/rag-and-retrieval.md#交叉編碼器重排序-cross-encoder-reranking) — 在二階段檢索中將查詢與每個候選片段共同輸入交叉注意力模型評分，以些微延遲換取前幾名結果精準度的大幅躍升。
+- [語意分塊 (Semantic Chunking)](./ai-engineering/rag-and-retrieval.md#語意分塊-semantic-chunking) — 依據相鄰句向量相似度的陡降點（或 Markdown/AST 結構邊界）切分文件，而非盲目以固定字元數截斷，以維持每個片段的語意完整。
+- [父文件檢索 (Parent-Document Retrieval)](./ai-engineering/rag-and-retrieval.md#父文件檢索-parent-document-retrieval) — 建立索引時以精細的子片段進行高精準度向量比對，檢索命中後則回傳其所屬的較大父段落或完整章節給 LLM，兼顧精準匹配與完整脈絡。
+- [上下文增強檢索 (Contextual Retrieval)](./ai-engineering/rag-and-retrieval.md#上下文增強檢索-contextual-retrieval) — 在計算向量嵌入與建立 BM25 索引前，先為每個片段加上由 LLM 生成的簡短情境脈絡前綴（包含文件主題、章節背景與實體名稱），避免孤立片段失去指代意義。
+- [假設性文件嵌入（HyDE） (Hypothetical Document Embeddings (HyDE))](./ai-engineering/rag-and-retrieval.md#假設性文件嵌入hyde-hypothetical-document-embeddings-hyde) — 先由 LLM 針對使用者問題草擬一段合理的假設答案，再將該草稿轉為向量去檢索知識庫，藉此彌合簡短問句與長篇文件之間的語彙落差。
+- [查詢擴展與多查詢檢索 (Query Expansion & Multi-Query Retrieval)](./ai-engineering/rag-and-retrieval.md#查詢擴展與多查詢檢索-query-expansion-multi-query-retrieval) — 將模糊或複合式使用者問題改寫、拆解為多個精準子查詢，並行檢索後再融合結果，確保涵蓋問題的每個面向。
+- [中繼資料預過濾 (Metadata Pre-Filtering)](./ai-engineering/rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) — 在向量近似最近鄰搜尋之前或遍歷當下套用結構化條件（如租戶 ID、文件版本、地區或日期區間），避免無關或未授權文件擠佔前 K 筆結果。
+- [最大邊際相關性（MMR） (Maximal Marginal Relevance (MMR))](./ai-engineering/rag-and-retrieval.md#最大邊際相關性mmr-maximal-marginal-relevance-mmr) — 在挑選檢索片段時同時追求與查詢的高相關性，並懲罰與已選片段過於相似的候選項，避免高度重複的段落浪費上下文預算。
+- [延遲分塊（Late Chunking） (Late Chunking)](./ai-engineering/rag-and-retrieval.md#延遲分塊late-chunking-late-chunking) — 先將整篇長文件送入長上下文嵌入模型，讓每個詞元都能取得全文注意力語境，最後再依分段邊界各自池化出片段向量，完整保留代名詞與跨段指代。
+- [檢索上下文壓縮 (Contextual Compression)](./ai-engineering/rag-and-retrieval.md#檢索上下文壓縮-contextual-compression) — 在將檢索片段送入最終生成提示前，透過輕量擷取模型或句級評分器只保留與查詢直接相關的原句，剔除無關雜訊並節省詞元成本。
+- [引用溯源錨定 (Citation Grounding)](./ai-engineering/rag-and-retrieval.md#引用溯源錨定-citation-grounding) — 要求 LLM 輸出的每項事實陳述都明確綁定檢索來源 ID 與原文區段，方便使用者查核答案，並讓後處理程式驗證或標亮確切證據。
+- [代理式 RAG（Agentic RAG） (Agentic RAG)](./ai-engineering/rag-and-retrieval.md#代理式-ragagentic-rag-agentic-rag) — 以動態檢索迴圈取代單次固定檢索管線，讓 LLM 自主判斷是否需要檢索、挑選知識來源、檢視檢索結果並在證據不足時改寫查詢重試。
+- [圖譜增強檢索（GraphRAG） (GraphRAG)](./ai-engineering/rag-and-retrieval.md#圖譜增強檢索graphrag-graphrag) — 在向量檢索之外結合由文件萃取出的實體、關聯與階層社群摘要知識圖譜，以回答平面片段搜尋難以處理的多跳關聯與全域主題問題。
+- [嵌入向量漂移與重建索引 (Embedding Drift & Index Re-indexing)](./ai-engineering/rag-and-retrieval.md#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing) — 不同版本嵌入模型或分塊策略產生的向量空間互不相容，升級時必須透過版本化索引別名與藍綠重建索引來避免檢索品質崩壞。
+- [近似最近鄰（ANN）索引 (Approximate Nearest Neighbor (ANN) Index)](./ai-engineering/rag-and-retrieval.md#近似最近鄰ann索引-approximate-nearest-neighbor-ann-index) — 如 HNSW 或 IVF-PQ 等專用向量索引結構，以極微小的精確召回率取捨換取大規模向量相似度搜尋數個數量級的速度提升。
+- [權限感知檢索（ACL-Aware Retrieval） (ACL-Aware Retrieval)](./ai-engineering/rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) — 在檢索查詢階段即嚴格套用來源系統的文件存取控制清單（使用者群組、角色與租戶邊界），確保 LLM 絕對不會讀到或洩漏請求者無權存取的機密文件。
 
 ### 遊戲開發
 
@@ -55,3 +559,72 @@ lang: zh-Hant
 - [頓幀 (Hitstop)](./game-dev/mechanics.md#頓幀-hitstop) — 攻擊命中瞬間短暫停格（通常為 30–100ms）的演出技巧，用來強化打擊重量感、力量感與命中辨識度。
 - [物件池 (Object Pooling)](./game-dev/mechanics.md#物件池-object-pooling) — 預先建立並重複使用高頻生成的物件（如子彈、粒子或敵人），避免不斷建立與銷毀造成的記憶體配置與垃圾回收卡頓。
 - [狀態機 (State Machine)](./game-dev/mechanics.md#狀態機-state-machine) — 將實體行為拆分為互斥的離散狀態（如待機、奔跑、跳躍、下落）與明確的轉換規則，避免大量布林旗標交錯導致的狀態錯誤。
+- [可變跳躍高度 (Variable Jump Height)](./game-dev/mechanics.md#可變跳躍高度-variable-jump-height) — 玩家提早放開跳躍鍵時立即衰減上升速度或提高重力，讓短跳與大跳都能精準掌控，提升平台跳躍的可控性。
+- [跳躍頂點重力調整 (Apex Gravity Modifier)](./game-dev/mechanics.md#跳躍頂點重力調整-apex-gravity-modifier) — 在跳躍最高點附近短暫降低重力以增加滯空與微調空間，並在下落階段提高重力，讓跳躍兼具可控性與俐落的下墜感。
+- [邊角修正 (Corner Correction)](./game-dev/mechanics.md#邊角修正-corner-correction) — 角色起跳上升時若頭頂僅擦到上方平台邊緣的少數像素，自動將角色橫向微移繞過轉角，避免細微誤差導致撞頭中斷跳躍。
+- [創傷值鏡頭震動 (Trauma-Based Screen Shake)](./game-dev/mechanics.md#創傷值鏡頭震動-trauma-based-screen-shake) — 以會隨時間衰減的 `[0, 1]` 創傷值（Trauma）平方或立方搭配平滑雜訊驅動鏡頭位移與旋轉，讓多次衝擊能自然疊加且震動收尾平順。
+- [無敵幀 (Invincibility Frames)](./game-dev/mechanics.md#無敵幀-invincibility-frames) — 在翻滾閃避或受擊後給予的短暫免疫傷害時間，通常搭配閃爍或半透明視覺提示，防止玩家遭連續硬直秒殺並獎勵精準閃避。
+- [攻擊框與受擊框分離 (Hitbox & Hurtbox Separation)](./game-dev/mechanics.md#攻擊框與受擊框分離-hitbox-hurtbox-separation) — 將主動造成傷害的攻擊框（Hitbox）、承受傷害的受擊框（Hurtbox）與移動碰撞體解耦，依動畫幀精確開關判定，讓戰鬥距離感公平且易於判讀。
+- [動畫取消 (Animation Canceling)](./game-dev/mechanics.md#動畫取消-animation-canceling) — 在攻擊有效幀結束後的收招硬直期間，允許透過閃避、格擋或連段指令提前中斷剩餘動畫，使戰鬥手感更靈敏且具操作深度。
+- [實體組件系統（ECS） (Entity-Component-System (ECS))](./game-dev/mechanics.md#實體組件系統ecs-entity-component-system-ecs) — 以輕量實體 ID、純資料組件與批次處理系統取代深層類別繼承的遊戲架構模式，兼顧功能組合彈性與記憶體快取區域性。
+- [行為樹 (Behavior Tree)](./game-dev/mechanics.md#行為樹-behavior-tree) — 由控制節點（選擇器、序列、裝飾器）與回傳成功／失敗／執行中的葉節點組成的階層式 AI 決策架構，讓複雜 NPC 行為模組化且易於除錯。
+- [效用 AI (Utility AI)](./game-dev/mechanics.md#效用-ai-utility-ai) — 透過標準化的響應曲線評估距離、血量、彈藥等環境因子，為每個候選行動計算效用分數並擇優執行，讓 NPC 決策更自然且具情境感。
+- [AI 導演系統 (AI Director)](./game-dev/mechanics.md#ai-導演系統-ai-director) — 持續監測玩家壓力指標（血量、擊殺節奏、資源存量）並動態調整敵人波次、生成時機與補給掉落的總控系統，藉此維持張弛有度的遊戲節奏。
+- [指令模式輸入與重播 (Command Pattern for Input & Replays)](./game-dev/mechanics.md#指令模式輸入與重播-command-pattern-for-input-replays) — 將玩家操作封裝為與實體按鍵解耦、具時間戳且可序列化的指令物件，一次支援自訂按鍵、復原操作、AI 控制與確定性重播。
+- [鏡頭死區與前瞻偏移 (Camera Deadzone & Lookahead)](./game-dev/mechanics.md#鏡頭死區與前瞻偏移-camera-deadzone-lookahead) — 玩家在畫面中央死區內微調移動時維持鏡頭穩定，並依移動方向或速度將視野向前偏移，讓玩家能提前看清前方地形與威脅。
+- [彈簧阻尼平滑 (Spring-Damper Smoothing)](./game-dev/mechanics.md#彈簧阻尼平滑-spring-damper-smoothing) — 以臨界阻尼或欠阻尼彈簧方程式取代依賴幀率的固定係數 `lerp`，為鏡頭跟隨、準星與 UI 動態提供與幀率無關且保留慣性的平滑運動。
+- [權重掉落表與保底機制 (Weighted Loot Table & Pity System)](./game-dev/mechanics.md#權重掉落表與保底機制-weighted-loot-table-pity-system) — 透過累積權重表決定道具掉落，並搭配隨未中獎次數遞增稀有機率的保底計數器，在保留隨機驚喜的同時避免極端非酋體驗。
+- [客戶端預測 (Client-Side Prediction)](./game-dev/networking.md#客戶端預測-client-side-prediction) — 在收到伺服器確認前，先於本地端立即執行玩家輸入的移動與動作，讓即使在 100ms 以上延遲環境中操作手感依然即時零遲滯。
+- [伺服器校正（重播對帳） (Server Reconciliation)](./game-dev/networking.md#伺服器校正重播對帳-server-reconciliation) — 將伺服器權威快照與客戶端相同序號的預測歷史比對；若出現偏差則回退至伺服器狀態並依序重播所有尚未確認的本地輸入，平順修正不同步。
+- [實體插值 (Entity Interpolation)](./game-dev/networking.md#實體插值-entity-interpolation) — 將遠端實體的權威快照暫存於緩衝區，並刻意以略微延遲的時間點（通常為 2 個快照間隔，約 100ms）插值繪製，使其他玩家在低頻率發包與網路抖動下依然移動平順。
+- [延遲補償（伺服器回溯） (Lag Compensation (Server Rewind))](./game-dev/networking.md#延遲補償伺服器回溯-lag-compensation-server-rewind) — 在伺服器保留一段簡短的玩家受擊框歷史紀錄（如 250ms），當收到開火請求時暫時將目標回溯至開槍者當下所見的時間點進行命中判定，讓瞄準體感公平準確。
+- [回滾網路代碼（Rollback Netcode） (Rollback Netcode)](./game-dev/networking.md#回滾網路代碼rollback-netcode-rollback-netcode) — 立即執行本地輸入並預測尚未抵達的遠端輸入（通常沿用上一幀）；當實際遠端輸入抵達且與預測不符時，還原歷史快照並高速重演模擬至當前幀，廣泛用於格鬥與高速動作遊戲。
+- [確定性鎖步同步 (Deterministic Lockstep)](./game-dev/networking.md#確定性鎖步同步-deterministic-lockstep) — 僅在每個邏輯回合廣播精簡的玩家指令而非全場景狀態，待所有節點指令集齊後再同步推進確定性模擬，讓上千單位的即時戰略遊戲僅需極低頻寬。
+- [權威伺服器架構 (Authoritative Server Architecture)](./game-dev/networking.md#權威伺服器架構-authoritative-server-architecture) — 將唯一的遊戲真相、碰撞判定、傷害計算與經濟背包異動完全置於伺服器端執行，將客戶端視為不可信的輸入與渲染終端，從架構層面杜絕外掛篡改。
+- [快照差異壓縮 (Snapshot Delta Compression)](./game-dev/networking.md#快照差異壓縮-snapshot-delta-compression) — 僅針對每位客戶端最後確認的基準快照進行比對，只編碼並傳送發生變動的實體與欄位，大幅降低伺服器對外同步頻寬消耗。
+- [興趣管理與相關性過濾（AOI） (Interest Management & Relevancy)](./game-dev/networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy) — 依據空間距離、戰爭迷霧可見性或更新優先級，篩選每個客戶端應接收同步的實體清單，同時解決大規模多人頻寬瓶頸與透視外掛洩資問題。
+- [位元打包與數值量化 (Bit Packing & Quantization)](./game-dev/networking.md#位元打包與數值量化-bit-packing-quantization) — 將布林值、有界整數、定點量化浮點數與最小三元四元數依精確位元寬度寫入位元流，取代位元組對齊的 JSON 或結構體，將封包體積壓縮至 1200 位元組 MTU 之內。
+- [可靠 UDP（自訂可靠性傳輸層） (Reliable UDP (Custom Reliability Layer))](./game-dev/networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) — 在 UDP 之上實作選擇性重傳、序號、ACK 位元欄與多通道（可靠有序／不可靠最新），讓即時狀態快照可自由丟棄過時封包，徹底避開 TCP 隊頭阻塞。
+- [伺服器模擬頻率與快照發送率 (Server Tick Rate & Snapshot Send Rate)](./game-dev/networking.md#伺服器模擬頻率與快照發送率-server-tick-rate-snapshot-send-rate) — 將伺服器內部固定模擬頻率（如 60 Hz 以維持精準物理與命中判定）與對外網路廣播頻率（如 20–30 Hz）解耦，在手感精度與頻寬成本間取得最佳平衡。
+- [航位推算與客戶端外推 (Dead Reckoning & Extrapolation)](./game-dev/networking.md#航位推算與客戶端外推-dead-reckoning-extrapolation) — 當遠端實體快照延遲或遺失導致插值緩衝耗盡時，依據最後已知速度與加速度向前推算位置，並於新封包恢復後平滑混合修正軌跡。
+- [自適應輸入延遲 (Adaptive Input Delay)](./game-dev/networking.md#自適應輸入延遲-adaptive-input-delay) — 依當前網路往返延遲（RTT）主動將本地輸入延後極少數幀（通常 1–3 幀）執行，爭取遠端輸入即時抵達的時間，大幅減少回滾網路代碼造成的畫面跳變。
+- [RPC 與狀態複製分工 (RPCs vs. State Replication)](./game-dev/networking.md#rpc-與狀態複製分工-rpcs-vs-state-replication) — 將持久性的世界狀態（血量、門扇開關、裝備武器）設計為可複製屬性，僅將一次性視覺與音效事件留給遠端程序呼叫（RPC），確保中途加入或斷線重連的玩家能還原正確場景。
+- [主機遷移（Host Migration） (Host Migration)](./game-dev/networking.md#主機遷移host-migration-host-migration) — 定期將權威戰局狀態同步給備援節點，當目前的玩家主機（Listen Server）斷線時，確定性選出延遲最低的節點接手成為新主機並無縫續戰。
+- [NAT 穿透與中繼備援 (NAT Punchthrough & Relay Fallback)](./game-dev/networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback) — 透過輕量信令與 STUN 伺服器協調雙方同時發送對外 UDP 封包進行打洞（Hole Punching）以建立 P2P 直連，並在遇到對稱型 NAT 或嚴格防火牆時自動降級至中繼伺服器（Relay）。
+- [自適應抖動緩衝區 (Adaptive Jitter Buffer)](./game-dev/networking.md#自適應抖動緩衝區-adaptive-jitter-buffer) — 依封包抵達時間間隔的變異度（Jitter）動態調整接收佇列深度，並微調客戶端時鐘速率以吸收 Wi-Fi 延遲尖峰，避免畫面頓挫或延遲永久膨脹。
+- [固定時間步長累加器 (Fixed Timestep Accumulator)](./game-dev/physics.md#固定時間步長累加器-fixed-timestep-accumulator) — 透過累加每幀耗時、以固定步長（如 1/60 秒）推進物理模擬，並以剩餘時間比例插值渲染位置，徹底解除物理行為對浮動幀率的依賴。
+- [連續碰撞檢測（CCD） (Continuous Collision Detection (CCD))](./game-dev/physics.md#連續碰撞檢測ccd-continuous-collision-detection-ccd) — 沿著物體在兩幀之間的移動軌跡掃描碰撞體以找出精確撞擊時間，防止高速子彈或衝刺角色直接穿透薄牆（穿模）。
+- [空間雜湊網格 (Spatial Hash Grid)](./game-dev/physics.md#空間雜湊網格-spatial-hash-grid) — 將 2D 或 3D 世界劃分為均勻格網並以雜湊表索引，讓數千個動態實體的粗略碰撞篩選與鄰近查詢接近 O(1) 時間複雜度。
+- [四叉樹與八叉樹 (Quadtree & Octree)](./game-dev/physics.md#四叉樹與八叉樹-quadtree-octree) — 僅在物件密集區域遞迴細分 2D（四象限）或 3D（八卦限）空間的階層樹狀結構，適合加速分布不均的大世界範圍查詢與視錐剔除。
+- [包圍體階層樹（BVH） (Bounding Volume Hierarchy (BVH))](./game-dev/physics.md#包圍體階層樹bvh-bounding-volume-hierarchy-bvh) — 將場景幾何組織為緊密嵌套的軸對齊包圍盒二元樹，讓射線檢測、粗略碰撞篩選與可見性測試能以對數時間快速剔除整個子樹。
+- [分離軸定理（SAT） (Separating Axis Theorem (SAT))](./game-dev/physics.md#分離軸定理sat-separating-axis-theorem-sat) — 將兩個凸多邊形或凸多面體投影到所有候選邊法線上檢查是否出現空隙；若無空隙則必定重疊，且最小重疊軸即為推出所需的最小平移向量（MTV）。
+- [GJK 與 EPA 碰撞演算法 (GJK & EPA Collision)](./game-dev/physics.md#gjk-與-epa-碰撞演算法-gjk-epa-collision) — 利用支撐函式在閔可夫斯基差上以 GJK 演算法高速判定任意凸體是否相交，並在確認相交後以擴展多胞體演算法（EPA）求得精確穿透深度與接觸法線。
+- [掃描軸對齊包圍盒碰撞（Swept AABB） (Swept AABB Collision)](./game-dev/physics.md#掃描軸對齊包圍盒碰撞swept-aabb-swept-aabb-collision) — 透過閔可夫斯基和擴張計算移動中軸對齊包圍盒撞擊靜態地塊的精確接觸時間與法線，讓角色沿牆面與地面平滑滑動且不卡角。
+- [韋爾萊積分（Verlet Integration） (Verlet Integration)](./game-dev/physics.md#韋爾萊積分verlet-integration-verlet-integration) — 直接以當前與上一幀位置推導新位置而不顯式儲存速度，讓多輪距離約束與錨點固定極為穩定，廣泛用於布料、披風與繩索模擬。
+- [反向運動學（IK） (Inverse Kinematics (IK))](./game-dev/physics.md#反向運動學ik-inverse-kinematics-ik) — 從末端效應器（手或腳）的目標位置反推各關節旋轉角度（如兩段解析 IK 或 FABRIK），讓角色雙腳自然貼合斜坡與階梯、雙手精準抓握物件。
+- [主動布娃娃與姿態混合 (Active Ragdoll & Pose Blending)](./game-dev/physics.md#主動布娃娃與姿態混合-active-ragdoll-pose-blending) — 以彈簧馬達驅動物理布娃娃關節貼近關鍵幀動畫，或在物理與動畫骨架間平滑混合權重，打造自然的受擊踉蹌與倒地起身過渡。
+- [轉向行為與群聚演算法（Boids） (Steering Behaviors & Boids)](./game-dev/physics.md#轉向行為與群聚演算法boids-steering-behaviors-boids) — 組合尋標、減速抵達、逃離、分離、對齊、凝聚與避障等局部轉向力向量，讓敵人群體與 NPC 呈現自然流暢、不互相重疊的移動軌跡。
+- [導航網格（NavMesh） (Navigation Mesh (NavMesh))](./game-dev/physics.md#導航網格navmesh-navigation-mesh-navmesh) — 將可行走區域表達為相連的凸多邊形圖結構，大幅減少 A* 尋路節點數量，並結合漏斗演算法拉直路徑，產生自然貼角的移動路線。
+- [流場尋路（Flow Field） (Flow Field Pathfinding)](./game-dev/physics.md#流場尋路flow-field-flow-field-pathfinding) — 針對共同目標預先計算一次 Dijkstra 整合代價場與單位方向向量場，讓數百至數千個塔防或即時戰略單位皆能以 O(1) 查表完成尋路。
+- [射線與形狀掃描查詢 (Raycast & Shapecast Queries)](./game-dev/physics.md#射線與形狀掃描查詢-raycast-shapecast-queries) — 向指定碰撞層投射數學射線（用於即時命中武器與視線檢查）或掃描球體／膠囊體等體積形狀（用於寬容著地檢測與粗體積攻擊判定）。
+- [碰撞層與位元遮罩 (Collision Layers & Bitmasks)](./game-dev/physics.md#碰撞層與位元遮罩-collision-layers-bitmasks) — 為每個碰撞體指定所屬類別位元（Layer）與可互動遮罩（Mask），在精細檢測前僅需一次位元 AND 運算即可濾除無關配對（如玩家子彈忽略友軍）。
+- [運動學角色控制器 (Kinematic Character Controller)](./game-dev/physics.md#運動學角色控制器-kinematic-character-controller) — 不依賴動態剛體，而是透過自訂迭代掃描與貼面滑動（Move-and-Slide）處理角色位移，明確控制最大爬坡角度、台階自動跨步與貼地吸附，徹底消除意外彈跳與斜坡滑動。
+- [確定性定點數模擬 (Deterministic Fixed-Point Simulation)](./game-dev/physics.md#確定性定點數模擬-deterministic-fixed-point-simulation) — 透過整數定點數運算、固定種子偽隨機數與規範化的實體更新順序，消除不同 CPU 與編譯器的浮點數誤差，確保相同輸入必然產生逐位元一致的模擬結果。
+- [繪製呼叫批次處理與 GPU 實例化 (Draw Call Batching & GPU Instancing)](./game-dev/rendering.md#繪製呼叫批次處理與-gpu-實例化-draw-call-batching-gpu-instancing) — 合併共用材質的靜態網格，或透過逐實例緩衝區以單次 GPU Instancing 繪製數千個重複物件（如草木、碎屑、子彈），大幅降低 CPU 驅動層開銷。
+- [視錐剔除與遮擋剔除 (Frustum & Occlusion Culling)](./game-dev/rendering.md#視錐剔除與遮擋剔除-frustum-occlusion-culling) — 在提交著色前，先剔除包圍體位於相機六個視錐平面之外的物件，並透過階層深度緩衝（Hi-Z）或傳送門剔除完全被不透明牆體遮擋的物件。
+- [多層次細節（LOD） (Level of Detail (LOD))](./game-dev/rendering.md#多層次細節lod-level-of-detail-lod) — 依據物件在螢幕上的占比或與相機距離，自動將高面數模型與複雜著色器切換為簡化網格或看板替身（Impostor），並加入遲滯區間避免來回閃爍。
+- [貼圖圖集與精靈打包 (Texture Atlas & Sprite Packing)](./game-dev/rendering.md#貼圖圖集與精靈打包-texture-atlas-sprite-packing) — 將多張精靈圖、地塊或 UI 圖示合併進單張大貼圖並加上邊緣外擴填充，讓數百個元素能合併為單次繪製且在雙線性過濾下不產生接縫滲色。
+- [有號距離場（SDF） (Signed Distance Field (SDF))](./game-dev/rendering.md#有號距離場sdf-signed-distance-field-sdf) — 在貼圖或解析函式中儲存每個點到形狀邊界的有號距離，讓字體、向量 UI、描邊與外發光在任意縮放倍率下都保持銳利清晰。
+- [Forward+ 與延遲著色 (Forward+ & Deferred Shading)](./game-dev/rendering.md#forward-與延遲著色-forward-deferred-shading) — 在延遲著色（以 G-Buffer 分離幾何與光照）與分塊／分簇 Forward+（先將光源剔除至螢幕格塊再著色）間做取捨，以支援數十盞動態光源同時兼顧透明材質與 MSAA。
+- [後製管線與離屏渲染目標 (Post-Processing Stack & Render Targets)](./game-dev/rendering.md#後製管線與離屏渲染目標-post-processing-stack-render-targets) — 先將場景渲染至 HDR 離屏幀緩衝區，再透過雙緩衝（Ping-Pong）渲染目標串聯輝光（Bloom）、ACES 色調映射與暗角等全螢幕著色器，最後輸出至螢幕。
+- [多級漸遠貼圖與非等向性過濾 (Mipmapping & Anisotropic Filtering)](./game-dev/rendering.md#多級漸遠貼圖與非等向性過濾-mipmapping-anisotropic-filtering) — 預先生成逐級縮小過濾的貼圖金字塔（Mipmap）並搭配斜角非等向性過濾，同時消除遠景貼圖閃爍鋸齒並大幅提升 GPU 貼圖快取命中率。
+- [著色器變體裁剪與 PSO 預熱 (Shader Variant Stripping & PSO Prewarming)](./game-dev/rendering.md#著色器變體裁剪與-pso-預熱-shader-variant-stripping-pso-prewarming) — 在建置期裁剪未使用的著色器巨集排列組合，並於載入畫面預先編譯管線狀態物件（PSO），徹底消除遊玩過程中首度遇見特效時的編譯卡頓。
+- [深度預渲染（Z-Prepass / Early-Z） (Depth Prepass (Early-Z))](./game-dev/rendering.md#深度預渲染z-prepass-early-z-depth-prepass-early-z) — 先關閉色彩寫入僅將不透明幾何繪製到深度緩衝區，讓主著色階段能藉由硬體 Early-Z 提前捨棄被遮擋像素，避免昂貴的 PBR 光照計算白白浪費。
+- [GPU 計算粒子系統 (GPU Compute Particles)](./game-dev/rendering.md#gpu-計算粒子系統-gpu-compute-particles) — 將粒子狀態存放於 GPU 儲存緩衝區，完全在 Compute Shader 內更新物理、擾流與發射，並以間接繪製（Indirect Draw）輸出數十萬粒子而無須 CPU 回讀。
+- [渲染圖（Render Graph / Frame Graph） (Render Graph (Frame Graph))](./game-dev/rendering.md#渲染圖render-graph-frame-graph-render-graph-frame-graph) — 將每幀所有渲染 Pass 及其貼圖／緩衝區讀寫依賴宣告為有向無環圖（DAG），讓引擎自動剔除無效 Pass、插入同步屏障並複用暫態 GPU 記憶體。
+- [時間性抗鋸齒（TAA） (Temporal Anti-Aliasing (TAA))](./game-dev/rendering.md#時間性抗鋸齒taa-temporal-anti-aliasing-taa) — 每幀對相機投影矩陣施加子像素 Halton 抖動，並透過螢幕速度緩衝重投影歷史畫面且以鄰域色彩裁切防鬼影，以極低效能成本消除鋸齒與高光閃爍。
+- [交換鏈緩衝與幀節奏控制 (Swapchain Buffering & Frame Pacing)](./game-dev/rendering.md#交換鏈緩衝與幀節奏控制-swapchain-buffering-frame-pacing) — 協調前後幀緩衝區（如 FIFO 垂直同步、Mailbox 三重緩衝與最大並行幀數上限），在消除畫面撕裂的同時防止 GPU 佇列積壓導致操作輸入延遲飆升。
+- [陣列結構佈局（SoA） (Structure of Arrays (SoA))](./game-dev/rendering.md#陣列結構佈局soa-structure-of-arrays-soa) — 將高頻存取的實體欄位拆分存放於各自連續的型別陣列（如 `posX[]`、`posY[]`、`velX[]`），取代傳統物件陣列（AoS），大幅提升 CPU L1 快取命中率並利於 SIMD 向量化。
+- [幀時間預算與火焰圖剖析 (Frame Budget & Flamegraph Profiling)](./game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) — 在 16.6ms（60 FPS）或 8.3ms（120 FPS）總預算內為物理、AI、剔除與渲染劃分嚴格毫秒額度，並透過區段剖析標記監控 P99 幀時間以消滅微卡頓。
+- [非同步資源串流 (Asynchronous Asset Streaming)](./game-dev/rendering.md#非同步資源串流-asynchronous-asset-streaming) — 依玩家位置在背景執行緒非同步載入與卸載世界區塊、高解析貼圖與音效庫，並搭配參考計數與記憶體上限，讓大世界無縫探索且不觸發載入卡頓。
+- [髒旗標模式（Dirty Flag） (Dirty Flag Pattern)](./game-dev/rendering.md#髒旗標模式dirty-flag-dirty-flag-pattern) — 當父節點或屬性變動時僅標記衍生資料（如場景圖世界變換矩陣或 UI 排版）為已過期，並延遲到實際讀取時才重新計算，避免靜止物件每幀白白重算。

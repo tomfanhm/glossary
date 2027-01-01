@@ -1,0 +1,358 @@
+---
+title: "Rendering & Frontend Architecture"
+domain: frontend
+topic: rendering-and-architecture
+lang: en
+tags:
+  - frontend
+  - rendering-and-architecture
+---
+
+[← Back to Glossary Index](../README.md) · **English** | [繁體中文](../../zh-Hant/frontend/rendering-and-architecture.md) | [日本語](../../ja/frontend/rendering-and-architecture.md)
+
+# Rendering & Frontend Architecture
+
+> **Frontend** — High-leverage browser rendering models, hydration strategies, component composition patterns, and modern CSS/DOM isolation primitives.
+
+## Terms on This Page
+
+- [Hydration](#hydration)
+- [Selective Hydration](#selective-hydration)
+- [Streaming SSR](#streaming-ssr)
+- [Islands Architecture](#islands-architecture)
+- [Server Components](#server-components)
+- [Reconciliation & Keyed Diffing](#reconciliation-keyed-diffing)
+- [Portal Rendering](#portal-rendering)
+- [Error Boundary](#error-boundary)
+- [Suspense Boundary](#suspense-boundary)
+- [Compound Components](#compound-components)
+- [Headless Component Pattern](#headless-component-pattern)
+- [Shadow DOM Encapsulation](#shadow-dom-encapsulation)
+- [Stacking Context Isolation](#stacking-context-isolation)
+- [CSS Containment](#css-containment)
+- [Container Queries](#container-queries)
+- [CSS Cascade Layers](#css-cascade-layers)
+- [View Transitions API](#view-transitions-api)
+- [Intersection Observer](#intersection-observer)
+- [Resize Observer](#resize-observer)
+- [Mutation Observer](#mutation-observer)
+
+---
+
+## Hydration
+
+The client-side process of attaching event listeners and reconciling framework state onto server-rendered HTML without re-creating the DOM nodes or causing markup mismatches.
+
+**Prompt Example:**
+
+```text
+Fix the hydration mismatch in `<Timestamp>` by rendering a deterministic ISO date on the server and formatting to the user's local timezone only after mount, without suppressing warnings globally.
+```
+
+**Tags:** `frontend` `ssr` `rendering`
+
+**Related Terms:** [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Content Security Policy (CSP) with Nonces](../security/web-and-api-defense.md#content-security-policy-csp-with-nonces)
+
+---
+
+## Selective Hydration
+
+Hydrate independent Suspense-wrapped subtrees non-blockingly and automatically reprioritize whichever subtree the user clicks or interacts with first.
+
+**Prompt Example:**
+
+```text
+Wrap the interactive comments drawer and related-articles rail in separate `<Suspense>` boundaries so selective hydration lets users interact with the navbar before heavy widgets finish hydrating.
+```
+
+**Tags:** `frontend` `ssr` `concurrency`
+
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary)
+
+---
+
+## Streaming SSR
+
+Flush the HTML document shell to the browser immediately over a chunked HTTP response and stream slow data-dependent sections out-of-order as their server promises resolve.
+
+**Prompt Example:**
+
+```text
+Convert the product detail route to Streaming SSR: send the header, gallery, and price immediately, and stream the personalized recommendations section inside a `<Suspense>` fallback.
+```
+
+**Tags:** `frontend` `ssr` `loading`
+
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io)
+
+---
+
+## Islands Architecture
+
+Render the majority of a page as zero-JavaScript static HTML while hydrating only discrete interactive widgets ('islands') on load, idle, or viewport visibility.
+
+**Prompt Example:**
+
+```text
+Design the marketing documentation site with islands architecture: keep all prose and layout as static HTML and hydrate only the interactive pricing calculator when it enters the viewport.
+```
+
+**Tags:** `frontend` `architecture` `performance`
+
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Code Splitting](./performance.md#code-splitting)
+
+---
+
+## Server Components
+
+Components that execute exclusively on the server—accessing databases or heavy parsers directly—and stream serialized UI trees to the client without shipping their dependencies in the JS bundle.
+
+**Prompt Example:**
+
+```text
+Keep the Markdown renderer and syntax highlighter inside a Server Component and push the `'use client'` boundary down to only the copy-to-clipboard button so zero highlighter JS ships to the browser.
+```
+
+**Tags:** `frontend` `architecture` `bundling`
+
+**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Code Splitting](./performance.md#code-splitting) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Backend for Frontend (BFF)](../backend/api-design.md#backend-for-frontend-bff)
+
+---
+
+## Reconciliation & Keyed Diffing
+
+The virtual DOM diffing algorithm that matches elements across renders using stable `key` props to preserve DOM focus and local component state—or intentionally reset state when a key changes.
+
+**Prompt Example:**
+
+```text
+Replace array index keys with stable `item.id` keys in the reorderable checklist so dragging items preserves input focus, and key the edit form by `selectedUserId` to reset draft state cleanly on switch.
+```
+
+**Tags:** `frontend` `rendering` `state-management`
+
+**Related Terms:** [Memoization](./performance.md#memoization) · [Virtual Scrolling](./performance.md#virtual-scrolling) · [Structural Snapshot Testing](../testing/boundary-and-contract-testing.md#structural-snapshot-testing)
+
+---
+
+## Portal Rendering
+
+Mount a component's DOM subtree into an external container (such as `document.body`) to escape ancestor `overflow: hidden` clipping or stacking contexts while preserving framework context and event bubbling.
+
+**Prompt Example:**
+
+```text
+Render the table row action popover via a Portal into a dedicated `#overlay-root` node so it is never clipped by the scrollable table's `overflow: hidden` container.
+```
+
+**Tags:** `frontend` `dom` `layout`
+
+**Related Terms:** [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation)
+
+---
+
+## Error Boundary
+
+A containment wrapper that catches runtime rendering errors in its child component tree, logs telemetry, and renders a localized fallback UI with a retry action instead of crashing the whole app.
+
+**Prompt Example:**
+
+```text
+Isolate each dashboard widget in its own Error Boundary with a compact retry card and structured error reporting so a malformed chart payload never white-screens the entire dashboard.
+```
+
+**Tags:** `frontend` `resilience` `architecture`
+
+**Related Terms:** [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state)
+
+---
+
+## Suspense Boundary
+
+A declarative boundary that coordinates loading fallbacks for async code-split modules or data fetches, preventing fragmented spinner pop-in by revealing coherent UI sections together.
+
+**Prompt Example:**
+
+```text
+Group the profile header and bio under one `<Suspense>` boundary with a skeleton fallback, and place the activity feed in a second boundary so the profile appears immediately without waiting for feed queries.
+```
+
+**Tags:** `frontend` `async-ui` `rendering`
+
+**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen)
+
+---
+
+## Compound Components
+
+A component composition pattern where a parent container shares implicit state via Context with composable subcomponents (`<Tabs.List>`, `<Tabs.Trigger>`, `<Tabs.Panel>`) instead of prop-drilling giant config objects.
+
+**Prompt Example:**
+
+```text
+Refactor the `<Accordion>` API from a `items` config prop into compound components (`<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, `<Accordion.Content>`) sharing state via Context.
+```
+
+**Tags:** `frontend` `component-design` `architecture`
+
+**Related Terms:** [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern)
+
+---
+
+## Headless Component Pattern
+
+Decouple complex UI state machines, keyboard navigation, and ARIA attributes into unstyled hooks or primitives so consumers have complete control over markup and visual styling.
+
+**Prompt Example:**
+
+```text
+Extract the combobox's filtering, keyboard selection, and ARIA prop getters into a headless `useCombobox` hook so both the search bar and command palette can render completely different markup.
+```
+
+**Tags:** `frontend` `component-design` `accessibility`
+
+**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components)
+
+---
+
+## Shadow DOM Encapsulation
+
+Attach an isolated shadow tree to a custom element so host page CSS cannot leak in and widget styles cannot collide with the host application.
+
+**Prompt Example:**
+
+```text
+Package the embeddable support chat widget as a Web Component using open Shadow DOM encapsulation and adopted stylesheets so host site resets never break its layout.
+```
+
+**Tags:** `frontend` `web-components` `isolation`
+
+**Related Terms:** [CSS Cascade Layers](./rendering-and-architecture.md#css-cascade-layers) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation)
+
+---
+
+## Stacking Context Isolation
+
+Create a clean, predictable z-index boundary using `isolation: isolate` so internal layered elements cannot accidentally bleed above external modals, popovers, or sticky headers.
+
+**Prompt Example:**
+
+```text
+Add `isolation: isolate` to the `<Card>` root wrapper so its internal badge (`z-index: 10`) stays scoped inside the card and never overlaps the global sticky navigation bar.
+```
+
+**Tags:** `frontend` `css` `layout`
+
+**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [CSS Containment](./rendering-and-architecture.md#css-containment)
+
+---
+
+## CSS Containment
+
+Use the CSS `contain` property (`layout`, `paint`, `style`, `size`) to guarantee to the browser that changes inside a subtree cannot affect the geometry or styling of the rest of the page.
+
+**Prompt Example:**
+
+```text
+Apply `contain: layout paint` to each live stock ticker tile so frequent price text updates only repaint that single tile instead of invalidating the entire grid.
+```
+
+**Tags:** `frontend` `css` `browser-engine`
+
+**Related Terms:** [Content Visibility](./performance.md#content-visibility) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Layout Thrashing](./performance.md#layout-thrashing)
+
+---
+
+## Container Queries
+
+Style a component based on the dimensions of its nearest `container-type: inline-size` ancestor via `@container` rules rather than global viewport media queries, making components truly portable.
+
+**Prompt Example:**
+
+```text
+Refactor `<ProductCard>` to use CSS Container Queries (`container-type: inline-size` and `@container (min-width: 360px)`) so it switches between stacked and horizontal layouts whether placed in a sidebar or main grid.
+```
+
+**Tags:** `frontend` `css` `responsive-design`
+
+**Related Terms:** [CSS Containment](./rendering-and-architecture.md#css-containment) · [Content Priority Reflow](../ui-ux/visual-hierarchy-and-layout.md#content-priority-reflow) · [Bento Grid](../ui-ux/visual-hierarchy-and-layout.md#bento-grid)
+
+---
+
+## CSS Cascade Layers
+
+Organize stylesheets into explicit priority tiers with `@layer reset, tokens, base, components, utilities;` so override order is deterministic without resorting to `!important` or selector specificity hacks.
+
+**Prompt Example:**
+
+```text
+Structure the global CSS entry point with `@layer reset, third-party, base, components, utilities;` and wrap legacy vendor styles inside `@layer third-party` so design-system utilities always win cleanly.
+```
+
+**Tags:** `frontend` `css` `architecture`
+
+**Related Terms:** [Shadow DOM Encapsulation](./rendering-and-architecture.md#shadow-dom-encapsulation) · [Design Tokens](../ui-ux/information-architecture-and-systems.md#design-tokens)
+
+---
+
+## View Transitions API
+
+A native browser API (`document.startViewTransition()`) that captures before/after DOM snapshots and smoothly morphs shared elements across state changes or page navigations.
+
+**Prompt Example:**
+
+```text
+Enhance the gallery-to-detail route change with the View Transitions API, assigning a matching `view-transition-name` to the clicked thumbnail and hero image with a graceful fallback when unsupported.
+```
+
+**Tags:** `frontend` `animation` `browser-api`
+
+**Related Terms:** [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Spatial Continuity](../ui-ux/interaction-patterns.md#spatial-continuity)
+
+---
+
+## Intersection Observer
+
+An asynchronous browser API that notifies your code when an element enters or exits the viewport (or an ancestor scroll container) without main-thread scroll event polling.
+
+**Prompt Example:**
+
+```text
+Use an `IntersectionObserver` with `rootMargin: '200px 0px'` on a bottom sentinel element to trigger the next cursor page fetch before the user reaches the end of the feed, and disconnect it on unmount.
+```
+
+**Tags:** `frontend` `browser-api` `performance`
+
+**Related Terms:** [Virtual Scrolling](./performance.md#virtual-scrolling) · [Speculative Prefetching](./performance.md#speculative-prefetching) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup)
+
+---
+
+## Resize Observer
+
+A browser API that reports content-box or border-box dimension changes on individual DOM elements—even when triggered by sidebar toggles or dynamic content rather than window resizes.
+
+**Prompt Example:**
+
+```text
+Attach a `ResizeObserver` to the canvas wrapper so the chart resizes accurately when the collapsible sidebar toggles, reading `entry.contentRect` instead of calling `getBoundingClientRect()`.
+```
+
+**Tags:** `frontend` `browser-api` `layout`
+
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup)
+
+---
+
+## Mutation Observer
+
+A microtask-batched browser API for watching attribute, child-list, or text changes in a DOM subtree—useful when integrating with third-party scripts or rich-text editors you do not directly control.
+
+**Prompt Example:**
+
+```text
+Use a scoped `MutationObserver` watching `attributes: true` with `attributeFilter: ['data-theme']` on `document.documentElement` to sync the embedded canvas chart's palette with host theme switches.
+```
+
+**Tags:** `frontend` `browser-api` `dom`
+
+**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Shadow DOM Encapsulation](./rendering-and-architecture.md#shadow-dom-encapsulation)

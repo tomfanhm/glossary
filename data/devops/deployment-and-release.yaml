@@ -1,0 +1,448 @@
+domain: devops
+topic: deployment-and-release
+title:
+  en: Deployment & Release Engineering
+  zh-Hant: 部署策略與發佈工程
+  ja: デプロイ戦略とリリースエンジニアリング
+description:
+  en: Zero-downtime release strategies, progressive delivery, GitOps reconciliation, and Infrastructure as Code patterns for safe production rollouts.
+  zh-Hant: 實現零停機部署、漸進式發佈、GitOps 宣告式同步與基礎設施即程式碼（IaC）的安全上線模式。
+  ja: ゼロダウンタイムリリース、プログレッシブデリバリー、GitOpsによる宣言的同期、および安全な本番展開を支えるIaCパターン。
+terms:
+  - id: blue-green-deployment
+    term: Blue-Green Deployment
+    tags:
+      - devops
+      - deployment
+      - zero-downtime
+      - release
+    related:
+      - canary-release
+      - zero-downtime-deployment
+      - automated-rollback
+      - expand-contract-migration
+      - smoke-test-suite
+      - embedding-drift
+    translations:
+      en:
+        name: Blue-Green Deployment
+        summary: Run two identical production environments (Blue active, Green staging), validate the new release on Green, and atomically cut over load-balancer traffic for instant rollback capability.
+        prompt_example: "Configure a blue-green deployment in AWS ALB and Terraform with two target groups (`blue` and `green`), an automated smoke test against the idle listener on port 8443, and a single-variable traffic switch."
+      zh-Hant:
+        name: 藍綠部署
+        summary: 同時維護兩套完全相同的正式環境（藍環境服務中、綠環境待命），在綠環境驗證新版本無誤後再將負載平衡流量一次性切換，發生問題時可瞬間切回。
+        prompt_example: "請用 Terraform 與 AWS ALB 設計藍綠部署（Blue-Green Deployment）：建立 `blue` 與 `green` 兩個 Target Group，先在 8443 埠對閒置環境跑冒煙測試，再透過單一變數原子切換正式流量。"
+      ja:
+        name: ブルーグリーンデプロイメント
+        summary: 本番同等の2環境（稼働中のBlueと待機中のGreen）を用意し、Greenで新バージョンを検証してからロードバランサーのトラフィックを一括切替することで即時ロールバックを可能にする手法。
+        prompt_example: "AWS ALBとTerraformでブルーグリーンデプロイメント（Blue-Green Deployment）を構成してください。`blue` と `green` の2つのターゲットグループを用意し、ポート8443でスモークテスト後に単一変数で本番トラフィックを切り替える設計にしてください。"
+
+  - id: canary-release
+    term: Canary Release
+    tags:
+      - devops
+      - deployment
+      - progressive-delivery
+      - release
+    related:
+      - blue-green-deployment
+      - progressive-delivery
+      - automated-rollback
+      - strangler-fig-pattern
+      - smoke-test-suite
+      - shadow-evaluation-llm
+    translations:
+      en:
+        name: Canary Release
+        summary: Route a small percentage of live production traffic (e.g., 5% -> 25% -> 100%) to a new version while monitoring error rates and latency, limiting blast radius before full rollout.
+        prompt_example: "Write an Argo Rollouts `Rollout` manifest for a canary release that shifts traffic 5% -> 20% -> 50% -> 100% via NGINX Ingress, pausing 5 minutes at each step and running a Prometheus error-rate `AnalysisTemplate`."
+      zh-Hant:
+        name: 金絲雀發佈
+        summary: 先將極小比例的正式流量（如 5% → 25% → 100%）導入新版本並持續監控錯誤率與延遲，確認指標正常後再逐步放量，有效控制故障影響範圍。
+        prompt_example: "請撰寫 Argo Rollouts 的 `Rollout` 清單實作金絲雀發佈（Canary Release）：透過 NGINX Ingress 依序切換 5% → 20% → 50% → 100% 流量，每階段暫停 5 分鐘並以 Prometheus 錯誤率 `AnalysisTemplate` 驗證。"
+      ja:
+        name: カナリアリリース
+        summary: 本番トラフィックのごく一部（5%→25%→100%など）を段階的に新バージョンへ振り分け、エラー率やレイテンシを監視しながら影響範囲を限定して展開するリリース手法。
+        prompt_example: "NGINX Ingress経由で5%→20%→50%→100%と段階的にトラフィックを移行するArgo Rolloutsのカナリアリリース（Canary Release）マニフェストを作成してください。各ステップで5分待機し、Prometheusのエラー率を検証する `AnalysisTemplate` を組み込んでください。"
+
+  - id: rolling-update
+    term: Rolling Update
+    tags:
+      - devops
+      - deployment
+      - kubernetes
+      - zero-downtime
+    related:
+      - zero-downtime-deployment
+      - readiness-probe
+      - graceful-shutdown
+      - expand-contract-migration
+    translations:
+      en:
+        name: Rolling Update
+        summary: Incrementally replace old application instances with new ones using bounded `maxSurge` and `maxUnavailable` quotas so capacity stays intact while the fleet converges on the new version.
+        prompt_example: "Configure the Kubernetes Deployment `strategy.rollingUpdate` with `maxSurge: 25%` and `maxUnavailable: 0` alongside `minReadySeconds: 15` so new pods pass readiness checks before old pods terminate."
+      zh-Hant:
+        name: 滾動更新
+        summary: 透過受控的 `maxSurge` 與 `maxUnavailable` 配額分批以新版本實例取代舊實例，在維持服務總容量的同時平滑完成全體節點升級。
+        prompt_example: "請設定 Kubernetes Deployment 的滾動更新（Rolling Update）策略：將 `maxSurge` 設為 `25%`、`maxUnavailable` 設為 `0`，並加上 `minReadySeconds: 15`，確保新 Pod 通過就緒探針後才終止舊 Pod。"
+      ja:
+        name: ローリングアップデート
+        summary: "`maxSurge` と `maxUnavailable` の上限を制御しながら古いインスタンスを新バージョンへ順次入れ替え、サービス容量を維持したまま更新を進めるデプロイ方式。"
+        prompt_example: "Kubernetes Deploymentのローリングアップデート（Rolling Update）戦略を `maxSurge: 25%`、`maxUnavailable: 0`、`minReadySeconds: 15` に設定し、新Podのレディネス確認後にのみ旧Podが終了するようにしてください。"
+
+  - id: feature-flags
+    term: Feature Flags
+    tags:
+      - devops
+      - release
+      - progressive-delivery
+      - decoupling
+    related:
+      - canary-release
+      - progressive-delivery
+      - traffic-shadowing
+      - graceful-degradation
+    translations:
+      en:
+        name: Feature Flags
+        summary: Decouple code deployment from feature release using runtime configuration toggles, allowing instant kill-switches, percentage rollouts, and targeted cohort testing without redeploying.
+        prompt_example: "Wrap the new recommendation engine behind an OpenFeature flag (`new-recommender-v2`) with deterministic user-ID bucketing, a safe fallback to v1 on provider outage, and a kill-switch override."
+      zh-Hant:
+        name: 功能開關
+        summary: 將「程式碼部署」與「功能上線」解耦的執行期動態開關機制，無需重新部署即可即時啟用緊急停用鍵、按比例放量或針對特定使用者群組灰度測試。
+        prompt_example: "請以 OpenFeature 功能開關（Feature Flags，`new-recommender-v2`）包覆新版推薦引擎，依據使用者 ID 進行確定性分桶，在旗標服務斷線時安全降級回 v1，並支援即時緊急關閉。"
+      ja:
+        name: フィーチャーフラグ
+        summary: コードのデプロイと機能の公開を分離する実行時トグル機構。再デプロイなしで即時のキルスイッチ、段階的ロールアウト、特定ユーザー群への限定公開を実現する。
+        prompt_example: "新しいレコメンドエンジンをOpenFeatureのフィーチャーフラグ（`new-recommender-v2`）でラップしてください。ユーザーIDによる決定論的バケット分割、プロバイダ障害時のv1フォールバック、緊急停止用のキルスイッチを実装してください。"
+
+  - id: traffic-shadowing
+    term: Traffic Shadowing
+    tags:
+      - devops
+      - deployment
+      - testing
+      - networking
+    related:
+      - canary-release
+      - progressive-delivery
+      - strangler-fig-pattern
+      - differential-testing
+      - shadow-evaluation-llm
+    translations:
+      en:
+        name: Traffic Shadowing
+        summary: Asynchronous mirroring of live production requests to a dark candidate service whose responses are discarded, validating real-world performance and behavior with zero user impact.
+        prompt_example: "Configure an Istio `VirtualService` to mirror 10% of production `GET /v1/search` requests via traffic shadowing to `search-v2`, discarding mirrored responses while logging diff metrics."
+      zh-Hant:
+        name: 流量鏡像（影子流量）
+        summary: 將正式環境的即時請求非同步複製一份導向暗中部署的候選版本並丟棄其回應，在不影響真實使用者的前提下以真實流量驗證效能與行為差異。
+        prompt_example: "請設定 Istio `VirtualService` 實作流量鏡像（Traffic Shadowing），將 10% 的正式環境 `GET /v1/search` 請求非同步鏡像至 `search-v2`，丟棄鏡像回應並記錄結果差異指標。"
+      ja:
+        name: トラフィックシャドーイング
+        summary: 本番リクエストを非同期に複製して待機中の新バージョンへ転送しレスポンスを破棄することで、ユーザーへ一切影響を与えずに実トラフィックでの性能・挙動を検証する手法。
+        prompt_example: "Istioの `VirtualService` を構成し、本番の `GET /v1/search` リクエストの10%をトラフィックシャドーイング（Traffic Shadowing）で `search-v2` へミラーリングしてください。ミラー側の応答は破棄し、差分メトリクスのみ記録するようにしてください。"
+
+  - id: immutable-infrastructure
+    term: Immutable Infrastructure
+    tags:
+      - devops
+      - infrastructure
+      - reliability
+      - reproducibility
+    related:
+      - infrastructure-as-code
+      - blue-green-deployment
+      - drift-detection
+    translations:
+      en:
+        name: Immutable Infrastructure
+        summary: Never SSH into or patch running servers in place; instead, bake versioned machine or container images and replace entire instances cleanly to eliminate configuration snowflakes.
+        prompt_example: "Replace the Ansible in-place patching playbook with a Packer template that bakes a hardened AWS AMI on every merge to `main`, then triggers an Auto Scaling Group instance refresh for immutable infrastructure."
+      zh-Hant:
+        name: 不可變基礎設施
+        summary: 禁止透過 SSH 登入或直接修補執行中的伺服器，而是將變更打包成帶版本號的新映像檔並整批替換執行個體，徹底杜絕環境設定漂移與雪花伺服器問題。
+        prompt_example: "請將原本就地修補的 Ansible Playbook 改為不可變基礎設施（Immutable Infrastructure）：撰寫 Packer 範本在每次合併至 `main` 時烘焙安全強化後的 AWS AMI，並透過 Auto Scaling Group Instance Refresh 替換節點。"
+      ja:
+        name: イミュータブルインフラストラクチャ
+        summary: 稼働中サーバーへのSSHログインやインプレース更新を禁じ、バージョン管理されたマシン・コンテナイメージを毎回新規作成して丸ごと差し替えることで構成の雪片化を防ぐ設計思想。
+        prompt_example: "インプレース更新のAnsible Playbookを廃止し、イミュータブルインフラストラクチャ（Immutable Infrastructure）へ移行してください。`main` マージ時にPackerで堅牢化済みAWS AMIをビルドし、Auto Scaling Groupのインスタンスリフレッシュで置換する構成にしてください。"
+
+  - id: gitops
+    term: GitOps
+    tags:
+      - devops
+      - kubernetes
+      - deployment
+      - automation
+    related:
+      - declarative-reconciliation
+      - drift-detection
+      - kustomize-overlays
+    translations:
+      en:
+        name: GitOps
+        summary: Treat a Git repository as the single source of truth for declarative infrastructure and application state, with an in-cluster controller continuously syncing live clusters to match Git.
+        prompt_example: "Set up an Argo CD `ApplicationSet` implementing GitOps with pull-based sync, automated pruning (`prune: true`), self-healing (`selfHeal: true`), and separate environment branches/overlays for staging and production."
+      zh-Hant:
+        name: GitOps
+        summary: 以 Git 儲存庫作為宣告式基礎設施與應用狀態的唯一真實來源，由叢集內的控制器持續拉取並自動將實際環境同步至與 Git 一致的狀態。
+        prompt_example: "請建立 Argo CD `ApplicationSet` 實作 GitOps 拉取式同步：啟用自動清理（`prune: true`）與自我修復（`selfHeal: true`），並透過目錄疊加區分 staging 與 production 環境。"
+      ja:
+        name: GitOps
+        summary: 宣言的なインフラ・アプリ定義の唯一の信頼できる情報源（SSOT）をGitリポジトリに置き、クラスタ内のコントローラが実環境をGitの状態へ継続的に同期する運用モデル。
+        prompt_example: "プル型同期を行うArgo CD `ApplicationSet` でGitOpsを構成してください。`prune: true` と `selfHeal: true` を有効にし、stagingとproductionで環境オーバーレイを分離してください。"
+
+  - id: drift-detection
+    term: Infrastructure Drift Detection
+    tags:
+      - devops
+      - iac
+      - reliability
+      - governance
+    related:
+      - infrastructure-as-code
+      - gitops
+      - declarative-reconciliation
+    translations:
+      en:
+        name: Infrastructure Drift Detection
+        summary: Scheduled automated comparison between declared IaC state and live cloud resources to surface unauthorized manual console edits before they cause silent outages or failed deployments.
+        prompt_example: "Add a scheduled GitHub Actions workflow that runs `terraform plan -detailed-exitcode` nightly against production, alerts Slack with a summarized diff on exit code 2 (drift detected), and never auto-applies."
+      zh-Hant:
+        name: 基礎設施漂移偵測
+        summary: 定期自動比對 IaC 宣告狀態與雲端實際資源的差異，及早揭露未經授權的手動主控台修改，避免隱性組態不一致導致部署失敗或事故。
+        prompt_example: "請新增排程 GitHub Actions 工作流程實作基礎設施漂移偵測（Drift Detection）：每晚對正式環境執行 `terraform plan -detailed-exitcode`，若回傳碼為 2 表示偵測到漂移，則將差異摘要發送至 Slack 告警且不自動套用。"
+      ja:
+        name: インフラドリフト検知
+        summary: IaCの宣言状態と実際のクラウドリソースを定期比較し、コンソールからの手動変更などによる意図しない差分を本番障害やデプロイ失敗の前に検出する仕組み。
+        prompt_example: "本番環境に対して毎晩 `terraform plan -detailed-exitcode` を実行するGitHub Actionsのドリフト検知（Drift Detection）ワークフローを追加してください。終了コード2（差分あり）の場合は自動適用せず差分要約をSlackへ通知してください。"
+
+  - id: infrastructure-as-code
+    term: Infrastructure as Code (IaC)
+    tags:
+      - devops
+      - iac
+      - automation
+      - reproducibility
+    related:
+      - remote-state-locking
+      - drift-detection
+      - immutable-infrastructure
+    translations:
+      en:
+        name: Infrastructure as Code (IaC)
+        summary: Provision and manage cloud networks, compute, and IAM through version-controlled declarative modules so environments are peer-reviewed, repeatable, and auditable.
+        prompt_example: "Structure this AWS VPC and RDS setup as reusable Terraform Infrastructure as Code modules with strict input validation rules, explicit provider version constraints, and zero hardcoded environment IDs."
+      zh-Hant:
+        name: 基礎設施即程式碼（IaC）
+        summary: 透過受版本控制的宣告式模組來佈建與管理雲端網路、運算與 IAM 權限，使每個環境都能經過程式碼審查、精準重現並完整稽核。
+        prompt_example: "請將這套 AWS VPC 與 RDS 架構重構為可重用的 Terraform 基礎設施即程式碼（IaC）模組，加入嚴格的變數驗證規則、明確鎖定 Provider 版本範圍，並移除所有硬編碼的環境 ID。"
+      ja:
+        name: Infrastructure as Code（IaC）
+        summary: クラウドのネットワーク・コンピュート・IAMなどをバージョン管理された宣言的モジュールとして定義・管理し、レビュー可能かつ再現性の高い環境構築を実現するプラクティス。
+        prompt_example: "このAWS VPCとRDS構成を再利用可能なTerraformのIaCモジュールとして構造化してください。厳格な入力バリデーション、プロバイダバージョンの明示的固定を行い、環境固有IDのハードコードを排除してください。"
+
+  - id: remote-state-locking
+    term: Remote State Locking
+    tags:
+      - devops
+      - iac
+      - terraform
+      - concurrency
+    related:
+      - infrastructure-as-code
+      - drift-detection
+    translations:
+      en:
+        name: Remote State Locking
+        summary: Store IaC state in a versioned, encrypted remote backend with distributed mutual-exclusion locks so concurrent CI runs or engineers cannot corrupt shared infrastructure state.
+        prompt_example: "Configure Terraform's S3 remote backend with server-side KMS encryption, S3 versioning, and native lockfile (`use_lockfile = true`) remote state locking so parallel CI runs fail fast instead of corrupting state."
+      zh-Hant:
+        name: 遠端狀態鎖定
+        summary: 將 IaC 狀態檔存放於具版本控制與加密的遠端儲存庫，並啟用分散式互斥鎖，防止多個 CI 工作或工程師同時套用變更而損毀共享基礎設施狀態。
+        prompt_example: "請設定 Terraform 的 S3 遠端後端與遠端狀態鎖定（Remote State Locking）：啟用 KMS 伺服端加密、S3 版本控制與原生鎖定檔（`use_lockfile = true`），確保併發 CI 執行時能快速失敗而不損毀狀態檔。"
+      ja:
+        name: リモートステートロック
+        summary: IaCのステートを暗号化・バージョニングされたリモートバックエンドに保管し、分散排他ロックをかけることで、同時実行されるCIや複数人の作業によるステート破損を防ぐ仕組み。
+        prompt_example: "TerraformのS3リモートバックエンドにKMSサーバー側暗号化、S3バージョニング、およびネイティブロック（`use_lockfile = true`）によるリモートステートロック（Remote State Locking）を構成し、並列CI実行時のステート破損を防いでください。"
+
+  - id: ephemeral-environment
+    term: Ephemeral Preview Environment
+    tags:
+      - devops
+      - deployment
+      - preview
+      - automation
+    related:
+      - infrastructure-as-code
+      - gitops
+      - helm-chart-templating
+      - ephemeral-testcontainers
+    translations:
+      en:
+        name: Ephemeral Preview Environment
+        summary: An isolated, short-lived full-stack environment automatically spun up per pull request with its own URL and seeded database, then torn down on merge or close to eliminate shared-staging bottlenecks.
+        prompt_example: "Create a GitHub Actions workflow that provisions an ephemeral preview environment per PR in Kubernetes namespace `pr-<number>` with an isolated Postgres schema, posts the preview URL on the PR, and deletes the namespace on PR close."
+      zh-Hant:
+        name: 臨時預覽環境
+        summary: 針對每個 Pull Request 自動建立的隔離、短生命週期全端環境（含專屬網址與測試資料庫），並在 PR 合併或關閉時自動銷毀，徹底消除共用測試環境的排隊瓶頸。
+        prompt_example: "請建立 GitHub Actions 工作流程，為每個 PR 自動佈建臨時預覽環境（Ephemeral Preview Environment）：在 `pr-<number>` 命名空間部署應用與隔離的 Postgres Schema、將預覽網址留言在 PR 上，並在 PR 關閉時自動刪除該命名空間。"
+      ja:
+        name: エフェメラルプレビュー環境
+        summary: プルリクエストごとに専用URLとシード済みDBを備えた独立した一時環境を自動生成し、マージまたはクローズ時に自動破棄することで共有ステージング環境の渋滞を解消する手法。
+        prompt_example: "PRごとにKubernetesネームスペース `pr-<number>` へエフェメラルプレビュー環境（Ephemeral Preview Environment）を自動構築するGitHub Actionsを作成してください。独立したPostgresスキーマを用意してPRにURLをコメントし、PRクローズ時にネームスペースを削除してください。"
+
+  - id: automated-rollback
+    term: Automated Rollback
+    tags:
+      - devops
+      - deployment
+      - reliability
+      - release
+    related:
+      - canary-release
+      - blue-green-deployment
+      - progressive-delivery
+      - circuit-breaker
+    translations:
+      en:
+        name: Automated Rollback
+        summary: Automatically abort a rollout and revert traffic to the last known-good revision the moment real-time health metrics (5xx rate, p99 latency, or crash loops) breach predefined thresholds.
+        prompt_example: "Add automated rollback to our Argo Rollouts canary pipeline: query Prometheus every 60s for 5xx error rate > 1% or p99 latency > 400ms, and immediately revert traffic to the stable ReplicaSet on breach."
+      zh-Hant:
+        name: 自動回滾
+        summary: 當即時健康指標（如 5xx 錯誤率、p99 延遲或容器崩潰重啟）突破預設門檻時，系統無需人工介入即自動中止發佈並將流量切回上一個穩定版本。
+        prompt_example: "請在 Argo Rollouts 金絲雀流程加入自動回滾（Automated Rollback）：每 60 秒查詢 Prometheus，一旦 5xx 錯誤率超過 1% 或 p99 延遲超過 400ms，立即中止發佈並將流量切回穩定的 ReplicaSet。"
+      ja:
+        name: 自動ロールバック
+        summary: 5xxエラー率・p99レイテンシ・クラッシュループなどのリアルタイム指標が閾値を超えた瞬間に、人手を介さず自動でロールアウトを中止し直前の正常リビジョンへ切り戻す仕組み。
+        prompt_example: "Argo Rolloutsのカナリアパイプラインに自動ロールバック（Automated Rollback）を追加してください。60秒ごとにPrometheusを評価し、5xxエラー率が1%超またはp99レイテンシが400ms超になった時点で即座に安定版ReplicaSetへ切り戻してください。"
+
+  - id: progressive-delivery
+    term: Progressive Delivery
+    tags:
+      - devops
+      - deployment
+      - release
+      - automation
+    related:
+      - canary-release
+      - feature-flags
+      - automated-rollback
+      - traffic-shadowing
+    translations:
+      en:
+        name: Progressive Delivery
+        summary: An umbrella release discipline combining canary traffic shifting, feature flags, automated metric analysis, and rollback loops to expose new changes gradually to expanding user segments.
+        prompt_example: "Design a progressive delivery workflow for our checkout API: deploy dark behind a feature flag, enable for internal staff, run an automated 10% -> 50% -> 100% canary gated on checkout conversion and error metrics."
+      zh-Hant:
+        name: 漸進式交付
+        summary: 整合金絲雀流量切換、功能開關、自動化指標分析與自動回滾的現代發佈工程方法，將新變更依序、受控地逐步開放給更大範圍的使用者群體。
+        prompt_example: "請為結帳 API 設計漸進式交付（Progressive Delivery）流程：先在功能開關後暗中部署、僅對內部人員開啟，再依結帳轉換率與錯誤指標自動推進 10% → 50% → 100% 金絲雀放量。"
+      ja:
+        name: プログレッシブデリバリー
+        summary: カナリア移行・フィーチャーフラグ・自動メトリクス検証・自動ロールバックを統合し、新機能を段階的かつ制御された範囲でユーザーへ展開していくリリース手法の総称。
+        prompt_example: "決済API向けにプログレッシブデリバリー（Progressive Delivery）のワークフローを設計してください。フィーチャーフラグ配下でダークデプロイし、社内ユーザーで検証したあと、決済完了率とエラー率をゲートにして10%→50%→100%へ自動拡大してください。"
+
+  - id: declarative-reconciliation
+    term: Declarative Reconciliation Loop
+    tags:
+      - devops
+      - kubernetes
+      - gitops
+      - automation
+    related:
+      - gitops
+      - drift-detection
+      - leader-election
+      - secret-rotation
+    translations:
+      en:
+        name: Declarative Reconciliation Loop
+        summary: A control-plane loop that continuously observes actual cluster state, diffs it against the desired specification, and applies idempotent corrective actions until reality converges on intent.
+        prompt_example: "Write a Kubernetes Operator controller in Go using `controller-runtime` that implements an idempotent declarative reconciliation loop for our `TenantDatabase` CRD, requeuing with exponential backoff on transient cloud API errors."
+      zh-Hant:
+        name: 宣告式協調迴圈
+        summary: 控制平面持續觀察系統實際狀態、比對目標規格差異，並反覆執行具冪等性的修正操作，直到實際環境收斂至預期狀態的自動化核心機制。
+        prompt_example: "請使用 Go 與 `controller-runtime` 撰寫 Kubernetes Operator，為 `TenantDatabase` CRD 實作具冪等性的宣告式協調迴圈（Declarative Reconciliation Loop），遇到雲端 API 暫時性錯誤時以指數退避重新排程。"
+      ja:
+        name: 宣言的リコンシリエーションループ
+        summary: 実環境の現在状態を継続的に監視し、宣言された理想状態との差分を検出してべき等な修復処理を繰り返し適用することで、システムを意図した状態へ収束させる制御ループ。
+        prompt_example: "Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等な宣言的リコンシリエーションループ（Declarative Reconciliation Loop）を実装し、クラウドAPIの一時的エラー時は指数バックオフでリキューするOperatorを書いてください。"
+
+  - id: zero-downtime-deployment
+    term: Zero-Downtime Deployment
+    tags:
+      - devops
+      - deployment
+      - availability
+      - zero-downtime
+    related:
+      - rolling-update
+      - blue-green-deployment
+      - expand-contract-migration
+      - graceful-shutdown
+      - secret-rotation
+    translations:
+      en:
+        name: Zero-Downtime Deployment
+        summary: End-to-end release engineering guaranteeing zero dropped user requests during rollouts by combining readiness gates, graceful connection draining, backward-compatible DB migrations, and rolling/blue-green cutovers.
+        prompt_example: "Audit our deployment pipeline for zero-downtime deployment gaps: verify `readinessProbe`, `preStop` drain, `maxUnavailable: 0`, HTTP keep-alive timeout alignment with the ALB, and backward-compatible schema migrations."
+      zh-Hant:
+        name: 零停機部署
+        summary: 串聯就緒探針、連線優雅排空、向後相容資料庫遷移與滾動或藍綠切換的端到端發佈設計，確保系統升級全程不中斷且不丟失任何使用者請求。
+        prompt_example: "請稽核我們的部署流程以達到零停機部署（Zero-Downtime Deployment）：檢查 `readinessProbe`、`preStop` 排空、`maxUnavailable: 0`、HTTP keep-alive 逾時與 ALB 設定對齊，以及資料庫遷移的向後相容性。"
+      ja:
+        name: ゼロダウンタイムデプロイメント
+        summary: レディネスプローブ、接続のグレースフルドレイン、後方互換なDB移行、ローリング/ブルーグリーン切替を統合し、リリース中にユーザーリクエストを一切落とさないデプロイ設計。
+        prompt_example: "ゼロダウンタイムデプロイメント（Zero-Downtime Deployment）の観点でデプロイ構成を監査してください。`readinessProbe`、`preStop` ドレイン、`maxUnavailable: 0`、ALBとのHTTP keep-aliveタイムアウト整合、およびDBスキーマの後方互換性を検証・修正してください。"
+
+  - id: helm-chart-templating
+    term: Helm Chart Templating
+    tags:
+      - devops
+      - kubernetes
+      - packaging
+      - deployment
+    related:
+      - kustomize-overlays
+      - gitops
+    translations:
+      en:
+        name: Helm Chart Templating
+        summary: Package parameterized Kubernetes manifests as versioned Helm charts with JSON Schema `values.schema.json` validation so teams deploy consistent, repeatable workloads across clusters.
+        prompt_example: "Create a production Helm chart for our API service with `_helpers.tpl` label templates, a `values.schema.json` enforcing required image digest and resource fields, and `helm template` lint checks."
+      zh-Hant:
+        name: Helm Chart 範本化封裝
+        summary: 將參數化的 Kubernetes 清單封裝為帶版本號的 Helm Chart，並搭配 `values.schema.json` 驗證設定值，讓團隊能在多個叢集一致且可重現地上線服務。
+        prompt_example: "請為 API 服務建立正式環境級的 Helm Chart 範本化封裝（Helm Chart Templating）：包含 `_helpers.tpl` 共用標籤範本、強制檢查映像檔摘要與資源設定的 `values.schema.json`，以及 `helm template` 靜態檢查。"
+      ja:
+        name: Helmチャートテンプレート化
+        summary: パラメータ化されたKubernetesマニフェストをバージョン管理されたHelmチャートとしてパッケージ化し、`values.schema.json` で設定値を検証することで複数クラスタへ一貫した展開を行う手法。
+        prompt_example: "APIサービス向けに本番品質のHelmチャート（Helm Chart Templating）を作成してください。`_helpers.tpl` の共通ラベル定義、イメージダイジェストとリソース指定を必須化する `values.schema.json`、および `helm template` の検証を含めてください。"
+
+  - id: kustomize-overlays
+    term: Kustomize Overlays
+    tags:
+      - devops
+      - kubernetes
+      - gitops
+      - configuration
+    related:
+      - helm-chart-templating
+      - gitops
+    translations:
+      en:
+        name: Kustomize Overlays
+        summary: Template-free Kubernetes manifest customization that layers environment-specific strategic merge patches (`dev`, `staging`, `prod`) on top of a clean shared `base/` directory.
+        prompt_example: "Refactor our duplicated Kubernetes YAML folders into Kustomize overlays: put shared Deployment/Service manifests in `k8s/base/` and apply replica counts, ingress hosts, and resource patches in `k8s/overlays/staging` and `k8s/overlays/prod`."
+      zh-Hant:
+        name: Kustomize 環境疊加層
+        summary: 無需樣板語法的 Kubernetes 清單客製化方式，在乾淨共用的 `base/` 目錄之上，以策略合併補丁分層套用 `dev`、`staging`、`prod` 等環境專屬差異設定。
+        prompt_example: "請將重複的 Kubernetes YAML 資料夾重構為 Kustomize 環境疊加層（Kustomize Overlays）：共用 Deployment 與 Service 放在 `k8s/base/`，並在 `k8s/overlays/staging` 與 `k8s/overlays/prod` 以補丁覆寫副本數、Ingress 網域與資源配額。"
+      ja:
+        name: Kustomizeオーバーレイ
+        summary: テンプレート構文を使わずに共通の `base/` マニフェストへ `dev`・`staging`・`prod` などの環境別パッチを階層的に重ね合わせるKubernetes設定管理手法。
+        prompt_example: "重複したKubernetes YAMLディレクトリをKustomizeオーバーレイ（Kustomize Overlays）に再構成してください。共通のDeployment/Serviceを `k8s/base/` に置き、`k8s/overlays/staging` と `k8s/overlays/prod` でレプリカ数・Ingressホスト・リソース差分をパッチ適用してください。"

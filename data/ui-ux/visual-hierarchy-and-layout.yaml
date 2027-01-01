@@ -1,0 +1,466 @@
+domain: ui-ux
+topic: visual-hierarchy-and-layout
+title:
+  en: Visual Hierarchy & Layout
+  zh-Hant: 視覺層級與版面構成
+  ja: 視覚的階層とレイアウト
+description:
+  en: Technology-agnostic visual composition, typographic rhythm, and spatial layout principles that turn generic screens into clear, scannable interfaces.
+  zh-Hant: 與技術無關的視覺編排、字體節奏與空間配置原則，讓介面從雜亂變為清晰易掃視。
+  ja: 技術に依存しない視覚構成・タイポグラフィのリズム・空間レイアウトの原則。画面を明快でスキャンしやすい設計へ導く。
+terms:
+  - id: visual-hierarchy
+    term: Visual Hierarchy
+    tags:
+      - visual-design
+      - layout
+      - typography
+    related:
+      - focal-point
+      - squint-test
+      - modular-type-scale
+    translations:
+      en:
+        name: Visual Hierarchy
+        summary: Deliberately ranking elements by size, contrast, weight, and placement so the user's eye naturally reads the primary message, secondary details, and tertiary metadata in order.
+        prompt_example: "Establish a stronger visual hierarchy on the pricing card: make the monthly price the dominant element, mute the billing cadence label, and style the primary CTA with higher contrast than secondary links."
+      zh-Hant:
+        name: 視覺層級
+        summary: 刻意運用尺寸、對比、字重與位置來排列元素權重，引導使用者的視線依序閱讀核心訊息、次要說明與輔助資訊。
+        prompt_example: "請強化定價卡片的視覺層級（Visual Hierarchy）：讓月費數字成為最突出的視覺焦點、降低計費週期文字的對比度，並讓主要行動按鈕的對比明顯高於次要連結。"
+      ja:
+        name: 視覚的階層
+        summary: サイズ・コントラスト・ウェイト・配置を意図的に設計し、最重要情報から補足情報へとユーザーの視線を自然な順序で誘導する原則。
+        prompt_example: "料金カードの視覚的階層（Visual Hierarchy）を明確にしてください。月額料金を最も目立たせ、請求周期ラベルは控えめにし、プライマリCTAを補助リンクより高いコントラストにしてください。"
+
+  - id: scanning-patterns
+    term: F-Pattern & Z-Pattern Scanning
+    tags:
+      - visual-design
+      - layout
+      - reading-behavior
+    related:
+      - visual-hierarchy
+      - above-the-fold
+      - focal-point
+    translations:
+      en:
+        name: F-Pattern & Z-Pattern Scanning
+        summary: Designing content-heavy pages for F-shaped left-aligned scanning (strong headings and leading keywords) and sparse landing pages for Z-shaped diagonal flow ending at the primary CTA.
+        prompt_example: "Restructure the SaaS hero section around a Z-pattern scanning flow: place the brand mark top-left, login/CTA top-right, value headline across the middle, and the primary signup button at the bottom-right anchor."
+      zh-Hant:
+        name: F 型與 Z 型掃視模式
+        summary: 依據人眼瀏覽習慣編排版面：資訊密集頁採用靠左標題與重點字詞的 F 型掃視，精簡登陸頁則採用終點落於主要按鈕的 Z 型動線。
+        prompt_example: "請依照 Z 型掃視模式（Z-Pattern Scanning）重構這個 SaaS 首屏區塊：左上放品牌標誌、右上放登入與註冊鍵、中央呈現核心價值標語，並將主要行動呼籲按鈕放在右下方視覺落點。"
+      ja:
+        name: F字型・Z字型スキャンパターン
+        summary: 情報量の多いページは左揃えの見出し中心のF字型、余白の多いランディングページは主要CTAへ視線を導くZ字型に合わせて配置するレイアウト手法。
+        prompt_example: "SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern Scanning）で再構成してください。左上にロゴ、右上にログイン・CTA、中央に価値訴求コピー、右下にメインの登録ボタンを配置してください。"
+
+  - id: above-the-fold
+    term: Above the Fold
+    tags:
+      - visual-design
+      - layout
+      - conversion
+    related:
+      - scanning-patterns
+      - focal-point
+      - chrome-minimization
+    translations:
+      en:
+        name: Above the Fold
+        summary: The content visible in the initial viewport before scrolling; it must communicate what the product does and offer a clear next step without cramming every feature into the first screen.
+        prompt_example: "Tighten the hero spacing so the headline, concise subcopy, primary CTA, and product preview all sit comfortably above the fold on a 1280x720 desktop viewport."
+      zh-Hant:
+        name: 首屏可視區
+        summary: 使用者在捲動頁面前第一眼看到的視窗範圍，應清楚傳達產品價值與主要操作入口，但避免把過多雜訊硬塞進首屏。
+        prompt_example: "請收斂首屏區塊的垂直間距，確保主標題、精簡副標、主要行動按鈕與產品預覽圖都能在 1280x720 桌面視窗的首屏可視區（Above the Fold）內完整呈現。"
+      ja:
+        name: ファーストビュー
+        summary: スクロールせずに最初に視界に入る領域。情報を詰め込みすぎず、製品の価値提案と次のアクションを明確に伝えることが重要。
+        prompt_example: "1280x720のデスクトップ画面で、見出し・短いサブコピー・プライマリCTA・製品プレビューがすべてファーストビュー（Above the Fold）に無理なく収まるよう余白を調整してください。"
+
+  - id: optical-alignment
+    term: Optical Alignment
+    tags:
+      - visual-design
+      - precision
+      - iconography
+    related:
+      - visual-hierarchy
+      - vertical-rhythm
+    translations:
+      en:
+        name: Optical Alignment
+        summary: Adjusting element coordinates slightly away from mathematical centering so asymmetric shapes—like triangular play icons, rounded letters, or pill badges—appear genuinely balanced to the human eye.
+        prompt_example: "Apply optical alignment to the circular video play button by nudging the right-pointing triangle 2px to the right so it looks visually centered inside the circle."
+      zh-Hant:
+        name: 視覺對齊
+        summary: 微調元素位置而非死板套用幾何置中，讓三角形播放鍵、圓弧字形或膠囊標籤等不對稱形狀在人眼中看起來真正平衡。
+        prompt_example: "請為圓形影片播放按鈕套用視覺對齊（Optical Alignment）：將朝右的三角形圖示向右微調 2px，使其在圓框內看起來真正置中。"
+      ja:
+        name: 光学的整列
+        summary: 再生アイコンの三角形や丸みのある文字など非対称な形状を、数値上の中央ではなく人間の目に自然に見える位置へわずかに補正する手法。
+        prompt_example: "円形の動画再生ボタンに光学的整列（Optical Alignment）を適用し、右向き三角形アイコンを右へ2pxずらして視覚的に中央に見えるよう調整してください。"
+
+  - id: modular-type-scale
+    term: Modular Type Scale
+    tags:
+      - typography
+      - visual-design
+      - design-system
+    related:
+      - visual-hierarchy
+      - vertical-rhythm
+      - measure-and-line-length
+    translations:
+      en:
+        name: Modular Type Scale
+        summary: A harmonious set of font sizes derived from a consistent mathematical ratio (such as 1.25 Major Third) rather than arbitrary pixel picks, ensuring predictable contrast between heading levels.
+        prompt_example: "Replace the ad-hoc heading font sizes with a 1.25 modular type scale anchored at a 16px body size, and pair each step with tight display line-heights for headings and relaxed line-height for body copy."
+      zh-Hant:
+        name: 模組化字體比例尺
+        summary: 依據固定數學比例（如 1.25 倍大三度）推導出一套和諧的字級階梯，取代隨意挑選像素大小，確保各層級標題具備一致的節奏與對比。
+        prompt_example: "請以 16px 內文為基準，用 1.25 比例的模組化字體比例尺（Modular Type Scale）取代零散的標題字級，並為大標題搭配較緊密的行高、內文搭配寬鬆行高。"
+      ja:
+        name: モジュラータイプスケール
+        summary: 場当たり的なフォントサイズ指定を避け、1.25（長三度）などの一定の比率から見出しと本文のサイズ体系を導き出すタイポグラフィ設計手法。
+        prompt_example: "バラバラな見出しサイズを、本文16pxを基準とした比率1.25のモジュラータイプスケール（Modular Type Scale）に統一し、見出しはタイトな行間、本文はゆとりのある行間にしてください。"
+
+  - id: vertical-rhythm
+    term: Vertical Rhythm
+    tags:
+      - layout
+      - typography
+      - spacing
+    related:
+      - modular-type-scale
+      - negative-space
+      - optical-alignment
+    translations:
+      en:
+        name: Vertical Rhythm
+        summary: Aligning line heights, element heights, and vertical margins to multiples of a single base spacing unit (commonly 4px or 8px) so pages feel calm, structured, and intentional.
+        prompt_example: "Enforce an 8px vertical rhythm across the settings page: snap all section gaps, form field spacing, and card paddings to 4px/8px increments so vertical spacing feels cohesive."
+      zh-Hant:
+        name: 垂直韻律
+        summary: 將行高、元件高度與上下邊距統一對齊至單一基礎間距單位（常見為 4px 或 8px）的倍數，讓頁面呈現穩定且有條理的閱讀節奏。
+        prompt_example: "請在設定頁面全面落實 8px 垂直韻律（Vertical Rhythm）：將所有區塊間距、表單欄位距離與卡片內距對齊至 4px/8px 倍數，使整體排版一致流暢。"
+      ja:
+        name: 垂直リズム
+        summary: 行高・要素高・上下マージンを4pxや8pxといった基本グリッド単位の倍数に揃えることで、画面全体に心地よい秩序と安定感をもたらす設計手法。
+        prompt_example: "設定画面全体に8pxの垂直リズム（Vertical Rhythm）を適用し、セクション間余白・フォーム項目間隔・カードパディングをすべて4px/8pxの倍数に揃えてください。"
+
+  - id: negative-space
+    term: Negative Space
+    tags:
+      - visual-design
+      - layout
+      - spacing
+    related:
+      - vertical-rhythm
+      - information-density
+      - chrome-minimization
+    translations:
+      en:
+        name: Negative Space
+        summary: Intentional empty space around and between elements that establishes grouping, directs attention, and eliminates the need for heavy divider lines and nested boxes.
+        prompt_example: "Remove the redundant gray borders between dashboard cards and use generous negative space—24px internal padding and 32px section gaps—to separate groups cleanly."
+      zh-Hant:
+        name: 留白空間
+        summary: 刻意保留在元素周圍與區塊之間的空白區域，用來建立分組關係、引導視覺焦點，並減少多餘的分隔線與層層外框。
+        prompt_example: "請移除儀表板卡片之間多餘的灰色邊框，改用充裕的留白空間（Negative Space）——24px 內部留白與 32px 區塊間距——來自然區分資訊群組。"
+      ja:
+        name: ネガティブスペース（余白設計）
+        summary: 要素の周囲や間に意図的な余白を設けることで、過剰な枠線や区切り線を使わずにグルーピングと視線誘導を実現する手法。
+        prompt_example: "ダッシュボードのカード間にある冗長な灰色の枠線を減らし、24pxの内側パディングと32pxのセクション間隔という十分なネガティブスペース（Negative Space）で自然に区切ってください。"
+
+  - id: information-density
+    term: Information Density
+    tags:
+      - layout
+      - dashboards
+      - usability
+    related:
+      - negative-space
+      - tabular-numerals
+      - bento-grid
+    translations:
+      en:
+        name: Information Density
+        summary: Calibrating the ratio of data to whitespace to match user intent—keeping operational dashboards compact and scannable while keeping marketing and reading views airy and relaxed.
+        prompt_example: "Increase information density on the order management table for operations staff: tighten row height to 36px, inline status badges, and surface key metrics without requiring horizontal scrolling."
+      zh-Hant:
+        name: 資訊密度
+        summary: 依據使用情境調校資料量與留白的比例：讓營運儀表板與後台表格緊湊易掃視，而閱讀頁或行銷頁則保持舒緩開闊。
+        prompt_example: "請提高訂單管理表格的資訊密度（Information Density）以符合營運人員需求：將列高收斂至 36px、將狀態標籤行內呈現，並在不產生水平捲軸的前提下顯示關鍵指標。"
+      ja:
+        name: 情報密度
+        summary: 用途に応じてデータ量と余白の比率を調整する設計判断。業務ダッシュボードはコンパクトで一覧性を高め、記事やLPはゆとりを持たせる。
+        prompt_example: "運用担当者向けに注文管理テーブルの情報密度（Information Density）を高めてください。行高を36pxに詰め、ステータスバッジをインライン配置し、横スクロールなしで主要指標を見渡せるようにしてください。"
+
+  - id: focal-point
+    term: Focal Point
+    tags:
+      - visual-design
+      - hierarchy
+      - conversion
+    related:
+      - visual-hierarchy
+      - squint-test
+      - above-the-fold
+    translations:
+      en:
+        name: Focal Point
+        summary: Designating one unmistakable visual anchor per view or component so competing buttons, banners, and badges never fight for the user's primary attention.
+        prompt_example: "Give the checkout summary a single focal point: demote 'Apply Coupon' and 'Continue Shopping' to ghost/text styles so only the 'Complete Order' button carries solid accent weight."
+      zh-Hant:
+        name: 視覺焦點
+        summary: 為每個畫面或區塊指定唯一明確的主要落點，避免多個高飽和按鈕、橫幅與徽章互相爭奪使用者注意力。
+        prompt_example: "請為結帳摘要區建立單一視覺焦點（Focal Point）：將「套用優惠碼」與「繼續購物」降級為文字或線框樣式，只讓「完成訂單」按鈕擁有實心強調色。"
+      ja:
+        name: フォーカルポイント
+        summary: 画面やカードごとに最も注目を集める一点を明確に定め、複数のボタンやバナーが視線を奪い合う状態を防ぐ原則。
+        prompt_example: "チェックアウト概要に明確なフォーカルポイント（Focal Point）を設けてください。「クーポン適用」と「買い物を続ける」は控えめなスタイルに下げ、「注文を確定」ボタンだけに塗りつぶしのアクセントを与えてください。"
+
+  - id: elevation-hierarchy
+    term: Elevation Hierarchy
+    tags:
+      - visual-design
+      - depth
+      - surfaces
+    related:
+      - figure-ground-separation
+      - semantic-color-system
+      - affordance
+    translations:
+      en:
+        name: Elevation Hierarchy
+        summary: Using consistent layered depth cues—surface luminance shifts, subtle borders, and directional shadows—to distinguish base canvas, cards, sticky bars, dropdowns, and modals.
+        prompt_example: "Define a 4-tier elevation hierarchy for both light and dark modes: flat canvas at level 0, subtle border cards at level 1, floating popovers at level 2, and modal dialogs with backdrop scrims at level 3."
+      zh-Hant:
+        name: 層級高度系統
+        summary: 運用一致的表面明度差異、細緻邊線與方向性陰影，清楚區分底層畫布、卡片、固定工具列、下拉選單與彈窗的空間前後關係。
+        prompt_example: "請為淺色與深色模式建立四層層級高度系統（Elevation Hierarchy）：第 0 層為底層畫布、第 1 層為細邊框卡片、第 2 層為浮動彈出選單、第 3 層為附帶遮罩的對話框。"
+      ja:
+        name: エレベーション階層
+        summary: 背景の明度差・繊細な境界線・影の強さを段階的に使い分け、キャンバス・カード・ポップオーバー・モーダルの前後関係を直感的に示す設計体系。
+        prompt_example: "ライト／ダーク両モードで4段階のエレベーション階層（Elevation Hierarchy）を定義してください。レベル0を背景、レベル1をカード、レベル2をポップオーバー、レベル3をバックドロップ付きモーダルにしてください。"
+
+  - id: squint-test
+    term: Squint Test
+    tags:
+      - visual-design
+      - critique
+      - hierarchy
+    related:
+      - visual-hierarchy
+      - focal-point
+      - figure-ground-separation
+    translations:
+      en:
+        name: Squint Test
+        summary: Evaluating a layout as if blurred so fine text disappears, verifying whether the primary CTA, section boundaries, and visual grouping remain immediately readable at a glance.
+        prompt_example: "Audit this dashboard layout against the squint test: strengthen section headings, unify card background contrast against the canvas, and ensure the primary action still stands out when fine details are ignored."
+      zh-Hant:
+        name: 瞇眼測試
+        summary: 模擬畫面模糊、看不清細部文字時檢視版面結構，確認主要行動按鈕、區塊邊界與群組關係是否仍能一眼辨識。
+        prompt_example: "請以瞇眼測試（Squint Test）檢視這個儀表板版面：強化區塊標題權重、拉開卡片與底層畫布的對比，並確保忽略細節文字時主要操作按鈕依然一目了然。"
+      ja:
+        name: スクイントテスト（細目テスト）
+        summary: 画面をぼかして見たときに細かい文字が見えなくても、主要CTA・セクション境界・グルーピングが一目で判別できるかを検証するレビュー手法。
+        prompt_example: "このダッシュボードをスクイントテスト（Squint Test）の観点で見直してください。セクション見出しを強め、カードと背景のコントラストを整え、細部を省いても主要アクションが際立つようにしてください。"
+
+  - id: figure-ground-separation
+    term: Figure-Ground Separation
+    tags:
+      - visual-design
+      - gestalt
+      - contrast
+    related:
+      - elevation-hierarchy
+      - semantic-color-system
+      - squint-test
+    translations:
+      en:
+        name: Figure-Ground Separation
+        summary: Creating clear tonal or contrast separation between the background canvas (ground) and foreground interactive cards, dialogs, or content blocks (figure) so users never lose spatial orientation.
+        prompt_example: "Improve figure-ground separation in the workspace UI by shifting the page canvas to a soft neutral tint while keeping interactive cards pure surface white with a crisp 1px hairline border."
+      zh-Hant:
+        name: 圖地分離
+        summary: 透過明度與對比度清楚拉開背景畫布（地）與前景卡片、彈窗或互動區塊（圖）的界線，讓使用者瞬間辨識可操作區域。
+        prompt_example: "請改善工作區介面的圖地分離（Figure-Ground Separation）：將頁面底層畫布改為柔和中性淺灰，前景互動卡片則維持純白表面並加上俐落的 1px 細邊線。"
+      ja:
+        name: 図と地の分離
+        summary: 背景キャンバス（地）と前面のカードやモーダルなどの操作対象（図）を明度差やコントラストで明確に分け、空間の把握を容易にする原則。
+        prompt_example: "ワークスペース画面の図と地の分離（Figure-Ground Separation）を強化してください。背景キャンバスを淡いニュートラルグレーにし、操作可能なカードは純白の表面と1pxの細い枠線で際立たせてください。"
+
+  - id: semantic-color-system
+    term: Semantic Color System
+    tags:
+      - visual-design
+      - color
+      - design-system
+    related:
+      - elevation-hierarchy
+      - figure-ground-separation
+      - forced-colors-mode
+    translations:
+      en:
+        name: Semantic Color System
+        summary: Naming and assigning colors by functional role—such as surface, text-muted, accent, success, warning, and destructive—rather than raw palette hues so themes stay consistent and accessible.
+        prompt_example: "Refactor the hardcoded hex colors into a semantic color system with tokens for canvas, surface, border-subtle, text-primary, text-muted, accent, and destructive so dark mode switches cleanly."
+      zh-Hant:
+        name: 語意化色彩系統
+        summary: 依功能角色（如背景表面、次要文字、強調色、成功、警告、破壞性操作）而非原始色相命名與分配顏色，確保主題切換與無障礙對比一致。
+        prompt_example: "請將寫死的十六進位色碼重構為語意化色彩系統（Semantic Color System），定義 canvas、surface、border-subtle、text-primary、text-muted、accent 與 destructive 角色，讓深淺色主題能無縫切換。"
+      ja:
+        name: セマンティックカラーシステム
+        summary: 具体的な色名ではなく「背景」「補助テキスト」「アクセント」「警告」「破壊的操作」など機能的役割で色を定義し、一貫性とテーマ切替を保つ手法。
+        prompt_example: "ハードコードされた色指定をセマンティックカラーシステム（Semantic Color System）へ移行してください。canvas・surface・border-subtle・text-primary・text-muted・accent・destructive の役割トークンでダークモード切替に対応させてください。"
+
+  - id: tabular-numerals
+    term: Tabular Numerals
+    tags:
+      - typography
+      - data-visualization
+      - tables
+    related:
+      - information-density
+      - modular-type-scale
+    translations:
+      en:
+        name: Tabular Numerals
+        summary: Rendering digits with uniform equal widths so columns of prices, timestamps, and live counters align cleanly vertically and never jitter horizontally as values update.
+        prompt_example: "Apply tabular numerals to all numeric columns, KPI counters, and countdown timers in the financial dashboard so decimals align vertically and live updates do not cause layout jitter."
+      zh-Hant:
+        name: 等寬數字
+        summary: 讓所有數字字元佔據相同寬度，確保報表金額、時間戳記與即時跳動計數器能垂直整齊對齊，且數值更新時不會左右晃動。
+        prompt_example: "請為財務儀表板中的所有數值欄位、KPI 計數器與倒數計時器套用等寬數字（Tabular Numerals），確保小數點垂直對齊且即時更新時不產生左右抖動。"
+      ja:
+        name: 等幅数字（タビュラー数字）
+        summary: すべての数字を同じ幅で描画することで、テーブルの金額や日時、リアルタイム更新されるカウンターの桁を縦に揃え、更新時のガタつきを防ぐ手法。
+        prompt_example: "財務ダッシュボードの数値列・KPIカウンター・タイマーに等幅数字（Tabular Numerals）を適用し、小数点の位置を縦に揃えて更新時の横ブレを防いでください。"
+
+  - id: measure-and-line-length
+    term: Optimal Line Length (Measure)
+    tags:
+      - typography
+      - readability
+      - layout
+    related:
+      - modular-type-scale
+      - vertical-rhythm
+      - negative-space
+    translations:
+      en:
+        name: Optimal Line Length (Measure)
+        summary: Constraining continuous prose blocks to roughly 45–75 characters per line (or ~30–40 CJK characters) so readers do not lose their place when scanning from the end of one line to the next.
+        prompt_example: "Constrain the documentation article body to an optimal line length of 65ch while allowing wide code blocks and data tables to break out cleanly to the full content column."
+      zh-Hant:
+        name: 最佳行長
+        summary: 將連續文章段落限制在每行約 45–75 個英文字元（或約 30–40 個中文字），避免單行過長導致視線換行時迷失位置，或過短造成頻繁斷行疲勞。
+        prompt_example: "請將說明文件的內文段落限制在約 65ch 的最佳行長（Optimal Line Length），同時允許較寬的程式碼區塊與資料表格自然延展至完整內容欄寬。"
+      ja:
+        name: 最適な行長（メジャー）
+        summary: 本文テキストを1行あたり欧文45〜75文字（和文30〜40文字前後）に収め、改行時の視線移動による読み疲れや行の見失いを防ぐ組版原則。
+        prompt_example: "ドキュメント記事の本文に最適な行長（Optimal Line Length / 約65ch）を設定しつつ、幅広のコードブロックやデータテーブルだけはコンテンツカラム全幅に広げられるようにしてください。"
+
+  - id: bento-grid
+    term: Bento Grid
+    tags:
+      - layout
+      - visual-design
+      - dashboards
+    related:
+      - information-density
+      - asymmetric-balance
+      - negative-space
+      - container-queries
+    translations:
+      en:
+        name: Bento Grid
+        summary: A modular, asymmetrical grid of rounded, self-contained compartments inspired by Japanese bento boxes that organizes heterogeneous features, stats, and visuals into an effortlessly scannable overview.
+        prompt_example: "Redesign the product overview section as a responsive bento grid: feature a 2x2 hero capability card on the left paired with compact metric, integration, and live-status tiles on the right."
+      zh-Hant:
+        name: 便當盒網格
+        summary: 靈感源自日式便當盒的模組化不對稱卡片排版，將不同型態的功能亮點、數據指標與視覺預覽收納於獨立隔間中，兼具美感與掃視效率。
+        prompt_example: "請將產品特色總覽區重設為響應式便當盒網格（Bento Grid）：左側放置跨兩欄兩列的核心功能大卡，右側搭配精巧的數據、整合工具與即時狀態方塊。"
+      ja:
+        name: 弁当グリッド
+        summary: 日本の弁当箱のように異なるサイズの独立したカードを組み合わせ、機能紹介・指標・ビジュアルを整理して一望しやすくするモジュラーレイアウト。
+        prompt_example: "製品概要セクションをレスポンシブな弁当グリッド（Bento Grid）で再設計してください。左に2x2の主要機能カード、右にコンパクトな指標・連携・ライブステータスのタイルを配置してください。"
+
+  - id: asymmetric-balance
+    term: Asymmetric Balance
+    tags:
+      - visual-design
+      - layout
+      - composition
+    related:
+      - bento-grid
+      - negative-space
+      - focal-point
+    translations:
+      en:
+        name: Asymmetric Balance
+        summary: Achieving visual equilibrium without rigid mirror symmetry by counterbalancing a heavy element (like a bold headline or media frame) with purposeful whitespace and lighter structured content.
+        prompt_example: "Use asymmetric balance for the case-study header: place an editorial headline and metadata in a 4-column left rail balanced against an oversized 8-column visual showcase on the right."
+      zh-Hant:
+        name: 不對稱平衡
+        summary: 不依賴僵硬的左右鏡像對稱，而是透過留白與視覺權重配比，讓醒目的大標題或視覺主體與輕量文字區塊達成富有張力的平衡。
+        prompt_example: "請在案例研究頁首運用不對稱平衡（Asymmetric Balance）：左側以 4 欄寬度呈現編輯風格標題與摘要，右側以 8 欄大幅視覺展示區形成均衡張力。"
+      ja:
+        name: 非対称バランス
+        summary: 機械的な左右対称に頼らず、大きなビジュアルや見出しの重みを余白と軽やかなテキスト群で釣り合わせ、洗練された動きのある構図を作る原則。
+        prompt_example: "ケーススタディのヘッダーに非対称バランス（Asymmetric Balance）を取り入れてください。左4カラムに見出しとメタ情報をまとめ、右8カラムの大きなビジュアルと視覚的な重みを釣り合わせてください。"
+
+  - id: chrome-minimization
+    term: UI Chrome Minimization
+    tags:
+      - visual-design
+      - layout
+      - clarity
+    related:
+      - negative-space
+      - above-the-fold
+      - contextual-toolbar
+    translations:
+      en:
+        name: UI Chrome Minimization
+        summary: Stripping away redundant toolbars, decorative borders, heavy drop shadows, and wrapper panels so the user's actual content and data occupy the maximum visual real estate.
+        prompt_example: "Apply UI chrome minimization to the note-taking canvas: collapse secondary formatting controls into a slash menu, remove nested card borders, and let the document fill the viewport cleanly."
+      zh-Hant:
+        name: 介面框架極簡化
+        summary: 去除多餘的工具列、裝飾性邊框、厚重陰影與層層外盒，讓使用者真正關注的內容與資料佔據最大視覺空間。
+        prompt_example: "請對筆記編輯畫布進行介面框架極簡化（UI Chrome Minimization）：將次要排版工具收納進斜線指令選單、移除巢狀卡片邊框，讓文件內容成為畫面主角。"
+      ja:
+        name: UIクロームの最小化
+        summary: 冗長なツールバー・装飾的な枠線・過剰なパネル囲みを削ぎ落とし、ユーザー自身のコンテンツやデータが画面の主役になるようにする設計方針。
+        prompt_example: "ノート編集画面でUIクロームの最小化（UI Chrome Minimization）を行ってください。補助的な書式ツールはスラッシュメニューに収め、入れ子の枠線を減らして本文に集中できる空間にしてください。"
+
+  - id: responsive-reflow-priority
+    term: Content Priority Reflow
+    tags:
+      - layout
+      - responsive-design
+      - mobile
+    related:
+      - information-density
+      - master-detail
+      - above-the-fold
+      - container-queries
+    translations:
+      en:
+        name: Content Priority Reflow
+        summary: Explicitly specifying which columns, metadata, or controls stack, collapse into drawers, or hide first as viewport width shrinks instead of blindly shrinking desktop layouts.
+        prompt_example: "Design a content priority reflow strategy for the analytics table: keep item name and primary KPI pinned on mobile, move secondary trend columns into an expandable row detail, and shift filters into a bottom sheet."
+      zh-Hant:
+        name: 內容優先級重排
+        summary: 明確定義當螢幕寬度縮小時，哪些欄位、次要資訊或控制項應優先堆疊、收進抽屜或隱藏，而非直接將桌面版等比縮小。
+        prompt_example: "請為分析表格設計內容優先級重排（Content Priority Reflow）策略：行動版保留項目名稱與核心 KPI、將次要趨勢欄位收進可展開列詳情，並把篩選器移至底部抽屜。"
+      ja:
+        name: コンテンツ優先度リフロー
+        summary: 画面幅が狭くなる際にデスクトップ版を単に縮小するのではなく、どの情報や操作を残し、どれを折りたたみ・ドロワー化・非表示にするかを優先順位で設計する手法。
+        prompt_example: "分析テーブルのコンテンツ優先度リフロー（Content Priority Reflow）を設計してください。モバイルでは項目名と主要KPIを残し、補助列は行展開詳細へ移し、フィルタはボトムシートに収納してください。"

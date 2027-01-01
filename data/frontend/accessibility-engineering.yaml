@@ -1,0 +1,440 @@
+domain: frontend
+topic: accessibility-engineering
+title:
+  en: Accessibility Engineering
+  zh-Hant: 無障礙前端工程
+  ja: アクセシビリティ実装工学
+description:
+  en: Concrete DOM semantics, keyboard navigation mechanics, focus management, and ARIA implementation patterns for accessible production web interfaces.
+  zh-Hant: 打造符合實務標準的無障礙網頁介面所需的 DOM 語意、鍵盤導覽機制、焦點管理與 ARIA 工程實作模式。
+  ja: 本番品質のアクセシブルなWeb UIを実現するためのDOMセマンティクス、キーボード操作設計、フォーカス管理、ARIA実装パターン。
+terms:
+  - id: focus-trap
+    term: Focus Trap
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - inert-attribute
+      - focus-restoration
+      - popover-top-layer
+      - keyboard-flow-and-focus-visibility
+      - accessibility-conformance-testing
+    translations:
+      en:
+        name: Focus Trap
+        summary: "Constrain `Tab` and `Shift+Tab` keyboard focus inside an active modal dialog or drawer so keyboard and screen-reader users cannot accidentally tab into background page elements."
+        prompt_example: "Implement a focus trap inside `<ConfirmDialog>` that moves initial focus to the dialog heading or cancel button, loops `Tab`/`Shift+Tab` across focusable descendants, and closes on `Escape`."
+      zh-Hant:
+        name: 焦點陷阱（Focus Trap）
+        summary: "將 `Tab` 與 `Shift+Tab` 鍵盤焦點限制在開啟中的對話框或抽屜內循環，避免鍵盤與螢幕閱讀器使用者意外切換至背後頁面元素。"
+        prompt_example: "請在 `<ConfirmDialog>` 內實作焦點陷阱（Focus Trap）：開啟時將焦點移至標題或取消按鈕，限制 `Tab`/`Shift+Tab` 在彈窗內循環，並支援按 `Escape` 關閉。"
+      ja:
+        name: フォーカストラップ
+        summary: "モーダルダイアログやドロワーの表示中に `Tab`/`Shift+Tab` のキーボードフォーカスを内部へ閉じ込め、背面のページ要素へフォーカスが抜けるのを防ぐ実装。"
+        prompt_example: "`<ConfirmDialog>` にフォーカストラップを実装し、表示時に見出しまたはキャンセルボタンへ初期フォーカスを移し、`Tab`/`Shift+Tab` を内部で循環させて `Escape` で閉じるようにしてください。"
+
+  - id: roving-tabindex
+    term: Roving tabindex
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - aria-activedescendant
+      - headless-component
+    translations:
+      en:
+        name: Roving tabindex
+        summary: "A keyboard pattern for composite widgets (toolbars, tab lists, radio groups) where only the active item has `tabindex=\"0\"` and siblings have `tabindex=\"-1\"`, letting Arrow keys move focus while Tab exits the widget in one stop."
+        prompt_example: "Implement roving tabindex on the `<TabList>` component so `Tab` enters and exits the tab bar in a single stop while `ArrowLeft`, `ArrowRight`, `Home`, and `End` move focus across tabs."
+      zh-Hant:
+        name: 流動 tabindex（Roving tabindex）
+        summary: "複合元件（工具列、分頁列、單選群組）的鍵盤模式：僅當前作用中項目設為 `tabindex=\"0\"`，其餘設為 `tabindex=\"-1\"`，以方向鍵在內部移動、按一次 `Tab` 即可離開整個元件。"
+        prompt_example: "請為 `<TabList>` 實作流動 tabindex（Roving tabindex），讓 `Tab` 只停靠分頁列一次，並支援以 `ArrowLeft`、`ArrowRight`、`Home` 與 `End` 鍵在各分頁間移動焦點。"
+      ja:
+        name: ロービングtabindex
+        summary: "ツールバーやタブリスト等の複合ウィジェットで、現在アクティブな項目のみ `tabindex=\"0\"`・他を `tabindex=\"-1\"` とし、矢印キーで内部移動しつつTabキー1回で抜けるキーボード実装パターン。"
+        prompt_example: "`<TabList>` にロービングtabindexを実装し、`Tab` キーでは1ストップで出入りできるようにしつつ、`ArrowLeft`・`ArrowRight`・`Home`・`End` でタブ間のフォーカスを移動させてください。"
+
+  - id: aria-activedescendant
+    term: "`aria-activedescendant` Virtual Focus"
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - roving-tabindex
+      - headless-component
+      - command-palette
+    translations:
+      en:
+        name: "`aria-activedescendant` Virtual Focus"
+        summary: "Keep actual DOM focus on a text input or listbox container while updating `aria-activedescendant` with the highlighted option's ID so screen readers announce the active option without interrupting typing."
+        prompt_example: "Use `aria-activedescendant` on the command palette search input so users can keep typing while `ArrowDown`/`ArrowUp` updates the highlighted option ID and scrolls it into view."
+      zh-Hant:
+        name: "`aria-activedescendant` 虛擬焦點"
+        summary: "將實際 DOM 焦點保留在輸入框或清單容器上，同時動態更新 `aria-activedescendant` 指向高亮選項的 ID，讓螢幕閱讀器在不打斷輸入的情況下朗讀當前選中項目。"
+        prompt_example: "請在指令面板的搜尋輸入框上使用 `aria-activedescendant`，讓使用者能持續打字，同時按 `ArrowDown`/`ArrowUp` 更新高亮選項 ID 並捲動至可視範圍。"
+      ja:
+        name: "`aria-activedescendant` 仮想フォーカス"
+        summary: "実際のDOMフォーカスを検索入力欄やリストコンテナに留めたまま、`aria-activedescendant` にハイライト項目のIDを設定して、入力を妨げずにスクリーンリーダーへ選択候補を読み上げさせる手法。"
+        prompt_example: "コマンドパレットの検索入力に `aria-activedescendant` を実装し、タイピングを続けながら `ArrowDown`/`ArrowUp` で候補IDの更新とスクロール追従を行えるようにしてください。"
+
+  - id: aria-live-region
+    term: ARIA Live Regions
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - visually-hidden-sr-only
+      - optimistic-ui
+      - actionable-error-state
+    translations:
+      en:
+        name: ARIA Live Regions
+        summary: "Mount a persistent container with `aria-live=\"polite\"` (or `role=\"status\"` / `role=\"alert\"`) so dynamic UI changes—like toast notifications, search result counts, or async errors—are announced by screen readers."
+        prompt_example: "Add a persistently mounted `aria-live=\"polite\"` status region that announces debounced search result counts (e.g., '14 results found') and uses `role=\"alert\"` only for critical form submission failures."
+      zh-Hant:
+        name: ARIA 即時區域（Live Region）
+        summary: "預先常駐掛載帶有 `aria-live=\"polite\"`（或 `role=\"status\"`、`role=\"alert\"`）的容器，讓螢幕閱讀器自動朗讀動態更新的吐司通知、搜尋筆數或非同步錯誤。"
+        prompt_example: "請常駐掛載一個 `aria-live=\"polite\"` 狀態區域，在防抖搜尋完成後朗讀結果筆數（例如「找到 14 筆結果」），並僅在表單送出失敗等緊急錯誤時使用 `role=\"alert\"`。"
+      ja:
+        name: ARIAライブリージョン
+        summary: "`aria-live=\"polite\"`（または `role=\"status\"`/`role=\"alert\"`）を持つ要素を事前にDOMへ常駐させ、トースト通知・検索件数・非同期エラーなどの動的更新をスクリーンリーダーへ自動通知する仕組み。"
+        prompt_example: "デバウンス後の検索件数（「14件の結果」）を読み上げる常駐の `aria-live=\"polite\"` 領域を追加し、フォーム送信失敗のような重大エラーにのみ `role=\"alert\"` を使ってください。"
+
+  - id: skip-navigation-link
+    term: Skip Navigation Link
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - semantic-landmarks
+      - focus-visible-styling
+    translations:
+      en:
+        name: Skip Navigation Link
+        summary: "Place an anchor (`<a href=\"#main-content\">Skip to main content</a>`) as the very first focusable element on the page—visually hidden until focused—so keyboard users can bypass repetitive header navigation."
+        prompt_example: "Add a 'Skip to main content' link as the first element inside `<body>` that becomes visible on `:focus-visible` and moves keyboard focus directly to `<main id=\"main-content\" tabindex=\"-1\">`."
+      zh-Hant:
+        name: 跳過導覽連結（Skip Link）
+        summary: "將「跳至主要內容」錨點置於頁面第一個可聚焦元素，平時視覺隱藏、於鍵盤聚焦時顯現，讓鍵盤使用者能一鍵略過重複的頁首導覽列。"
+        prompt_example: "請在 `<body>` 最開頭加入「跳至主要內容」連結，在 `:focus-visible` 時清楚顯示，點擊後直接將焦點移至 `<main id=\"main-content\" tabindex=\"-1\">`。"
+      ja:
+        name: スキップナビゲーションリンク
+        summary: "ページ最初のフォーカス可能要素として「メインコンテンツへスキップ」リンクを配置し、フォーカス時のみ表示することでキーボード利用者が繰り返しヘッダーを通過せずに済むようにする実装。"
+        prompt_example: "`<body>` 先頭に `:focus-visible` 時のみ表示される「メインコンテンツへスキップ」リンクを配置し、`<main id=\"main-content\" tabindex=\"-1\">` へ直接フォーカスを移動させてください。"
+
+  - id: focus-visible-styling
+    term: "`:focus-visible` Focus Ring Styling"
+    tags:
+      - frontend
+      - accessibility
+      - css
+    related:
+      - skip-navigation-link
+      - forced-colors-mode
+      - keyboard-flow-and-focus-visibility
+    translations:
+      en:
+        name: "`:focus-visible` Focus Ring Styling"
+        summary: "Style keyboard focus indicators with `:focus-visible` (using high-contrast `outline` and `outline-offset`) instead of removing outlines with `outline: none`, preserving clean mouse clicks while keeping keyboard navigation unmistakable."
+        prompt_example: "Replace all `outline: none` resets with a global `:focus-visible` ring (`outline: 2px solid var(--focus-ring); outline-offset: 2px;`) that meets 3:1 contrast against both light and dark surfaces."
+      zh-Hant:
+        name: "`:focus-visible` 鍵盤焦點樣式"
+        summary: "使用 `:focus-visible` 搭配高對比 `outline` 與 `outline-offset` 繪製鍵盤焦點外框，取代直接移除外框的 `outline: none`，兼顧滑鼠點擊簡潔感與鍵盤可視性。"
+        prompt_example: "請移除所有 `outline: none`，改為全域 `:focus-visible` 焦點環（`outline: 2px solid var(--focus-ring); outline-offset: 2px;`），確保在淺色與深色背景皆達到 3:1 對比度。"
+      ja:
+        name: "`:focus-visible` フォーカスリング設計"
+        summary: "`outline: none` でフォーカス枠を消す代わりに `:focus-visible` へ高コントラストな `outline` と `outline-offset` を適用し、マウス操作時の見た目とキーボード操作の視認性を両立する手法。"
+        prompt_example: "すべての `outline: none` リセットを削除し、ライト・ダーク両背景で3:1以上のコントラストを満たすグローバルな `:focus-visible` リング（`outline: 2px solid var(--focus-ring); outline-offset: 2px;`）を定義してください。"
+
+  - id: inert-attribute
+    term: "HTML `inert` Attribute"
+    tags:
+      - frontend
+      - accessibility
+      - dom
+    related:
+      - focus-trap
+      - popover-top-layer
+    translations:
+      en:
+        name: "HTML `inert` Attribute"
+        summary: "Apply the native `inert` boolean attribute to background subtrees (or collapsed drawers) to simultaneously block pointer events, keyboard focus, text selection, and screen-reader tree exposure."
+        prompt_example: "Toggle the `inert` attribute on the `#app-shell` container while the full-screen navigation drawer is open so background links are unreachable by mouse, Tab, and assistive technologies."
+      zh-Hant:
+        name: "HTML `inert` 惰性屬性"
+        summary: "對背景子樹或收合中的側欄套用瀏覽器原生 `inert` 布林屬性，一次性停用指標事件、鍵盤聚焦、文字選取並從無障礙樹中隱藏該區塊。"
+        prompt_example: "請在全螢幕導覽抽屜開啟期間為 `#app-shell` 加上 `inert` 屬性，讓背景連結同時無法被滑鼠點擊、Tab 鍵聚焦或螢幕閱讀器讀取。"
+      ja:
+        name: "HTML `inert` 属性"
+        summary: "背景のサブツリーや閉じたドロワーにブラウザ標準の `inert` 属性を付与し、ポインター操作・キーボードフォーカス・テキスト選択・支援技術への露出を一括で無効化する機能。"
+        prompt_example: "全画面ナビゲーションドロワーが開いている間 `#app-shell` に `inert` 属性を付与し、背面リンクがマウス・Tab・スクリーンリーダーのいずれからも操作できないようにしてください。"
+
+  - id: semantic-landmarks
+    term: Semantic Landmark Regions
+    tags:
+      - frontend
+      - accessibility
+      - html
+    related:
+      - skip-navigation-link
+      - accessible-name-computation
+      - accessibility-conformance-testing
+    translations:
+      en:
+        name: Semantic Landmark Regions
+        summary: "Structure page layouts with native landmark elements (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`) and give duplicate landmarks unique `aria-label` names so screen-reader users can jump directly between sections."
+        prompt_example: "Replace the generic layout `<div>`s with semantic landmarks (`<header>`, `<main>`, `<footer>`, and two `<nav>` regions distinguished by `aria-label=\"Primary\"` and `aria-label=\"Breadcrumb\"`)."
+      zh-Hant:
+        name: 語意化地標區域（Landmarks）
+        summary: "使用原生語意地標元素（`<header>`、`<nav>`、`<main>`、`<aside>`、`<footer>`）建構版面，並為重複出現的地標加上獨特 `aria-label`，方便螢幕閱讀器快速跳轉。"
+        prompt_example: "請將版面中的通用 `<div>` 改為語意化地標（`<header>`、`<main>`、`<footer>`），並為兩個 `<nav>` 分別加上 `aria-label=\"Primary\"` 與 `aria-label=\"Breadcrumb\"`。"
+      ja:
+        name: セマンティックランドマーク領域
+        summary: "`<header>`・`<nav>`・`<main>`・`<aside>`・`<footer>` などの標準ランドマーク要素でページを構成し、複数あるランドマークには一意な `aria-label` を付けてスクリーンリーダーの高速移動を可能にする手法。"
+        prompt_example: "汎用 `<div>` レイアウトをセマンティックランドマーク（`<header>`・`<main>`・`<footer>`）へ置き換え、2つの `<nav>` には `aria-label=\"Primary\"` と `aria-label=\"Breadcrumb\"` を付与してください。"
+
+  - id: accessible-name-computation
+    term: Accessible Name Computation
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - semantic-landmarks
+      - visually-hidden-sr-only
+      - accessibility-conformance-testing
+      - page-object-model
+    translations:
+      en:
+        name: Accessible Name Computation
+        summary: "Ensure every interactive control—especially icon-only buttons, inputs, and dialogs—exposes a concise, meaningful accessible name via visible `<label>`, `aria-labelledby`, or `aria-label` (with decorative SVGs marked `aria-hidden=\"true\"`)."
+        prompt_example: "Audit all icon-only toolbar buttons to ensure each has a concise `aria-label` (e.g., 'Delete row'), marks its inner `<svg>` as `aria-hidden=\"true\"`, and links every modal `<dialog>` to its heading via `aria-labelledby`."
+      zh-Hant:
+        name: 無障礙名稱計算（Accessible Name）
+        summary: "確保每個互動元件（尤其是純圖示按鈕、輸入框與對話框）都透過可見 `<label>`、`aria-labelledby` 或 `aria-label` 提供簡潔明確的名稱，並將裝飾性 SVG 標記為 `aria-hidden=\"true\"`。"
+        prompt_example: "請檢查工具列所有純圖示按鈕，補上明確的 `aria-label`（如「刪除列」）、將內部 `<svg>` 設為 `aria-hidden=\"true\"`，並用 `aria-labelledby` 將每個彈窗關聯至標題。"
+      ja:
+        name: アクセシブルネームの設計
+        summary: "アイコンのみのボタンや入力欄・ダイアログなど全ての操作要素に、`<label>`・`aria-labelledby`・`aria-label` で簡潔な名前を与え、装飾SVGには `aria-hidden=\"true\"` を付ける基本原則。"
+        prompt_example: "アイコンのみのツールバーボタンすべてに簡潔な `aria-label`（例：「行を削除」）を付け、内部 `<svg>` を `aria-hidden=\"true\"` にし、各モーダルを `aria-labelledby` で見出しと関連付けてください。"
+
+  - id: aria-expanded-controls
+    term: Disclosure & Accordion Semantics
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - compound-components
+      - accessible-name-computation
+      - progressive-disclosure
+    translations:
+      en:
+        name: Disclosure & Accordion Semantics
+        summary: "Use a native `<button type=\"button\">` with dynamic `aria-expanded` and `aria-controls` pointing to the collapsible panel's ID (or native `<details>`/`<summary>`) instead of clickable `<div>` elements."
+        prompt_example: "Refactor the FAQ accordion trigger from a clickable `<div>` to a native `<button type=\"button\">` inside an `<h3>`, wiring `aria-expanded={isOpen}` and `aria-controls={panelId}` to the collapsible region."
+      zh-Hant:
+        name: 展開與折疊語意（Disclosure Semantics）
+        summary: "以原生 `<button type=\"button\">` 搭配動態 `aria-expanded` 與指向內容區塊 ID 的 `aria-controls`（或原生 `<details>`/`<summary>`）實作展開折疊，而非可點擊的 `<div>`。"
+        prompt_example: "請將常見問題手風琴的觸發器從可點擊 `<div>` 改為包在 `<h3>` 內的原生 `<button type=\"button\">`，並將 `aria-expanded={isOpen}` 與 `aria-controls={panelId}` 連結至折疊面板。"
+      ja:
+        name: 開閉・アコーディオンのセマンティクス
+        summary: "クリック可能な `<div>` ではなく、ネイティブ `<button type=\"button\">` に動的な `aria-expanded` と `aria-controls`（または `<details>`/`<summary>`）を組み合わせて開閉状態を支援技術へ伝える実装。"
+        prompt_example: "FAQアコーディオンのトリガーをクリック可能な `<div>` から `<h3>` 内の `<button type=\"button\">` へ変更し、`aria-expanded={isOpen}` と `aria-controls={panelId}` をパネルへ紐づけてください。"
+
+  - id: aria-describedby-errors
+    term: Programmatic Error Association
+    tags:
+      - frontend
+      - accessibility
+      - forms
+    related:
+      - form-schema-validation
+      - aria-live-region
+      - inline-validation
+    translations:
+      en:
+        name: Programmatic Error Association
+        summary: "Link form inputs to their hint text and validation error messages via `aria-describedby` and toggle `aria-invalid=\"true\"` on failure so screen readers announce the exact error when the field receives focus."
+        prompt_example: "Update `<FormField>` so invalid inputs set `aria-invalid=\"true\"`, append the error paragraph's ID to `aria-describedby` alongside any helper text ID, and move focus to the first invalid field on failed submit."
+      zh-Hant:
+        name: 程式化表單錯誤關聯
+        summary: "透過 `aria-describedby` 將表單欄位與提示文字、錯誤訊息 ID 綁定，並在驗證失敗時設為 `aria-invalid=\"true\"`，讓使用者聚焦欄位時螢幕閱讀器立即朗讀具體錯誤原因。"
+        prompt_example: "請更新 `<FormField>`：驗證失敗時為輸入框加上 `aria-invalid=\"true\"`，將錯誤訊息 ID 與輔助說明 ID 一併填入 `aria-describedby`，並在送出失敗時自動將焦點移至第一個錯誤欄位。"
+      ja:
+        name: フォームエラーのプログラム的関連付け
+        summary: "入力欄に `aria-invalid=\"true\"` と `aria-describedby`（補助文とエラー文のID）を紐づけ、フォーカス時にスクリーンリーダーが具体的なエラー理由を読み上げるようにする実装。"
+        prompt_example: "`<FormField>` を更新し、エラー時に入力欄へ `aria-invalid=\"true\"` とエラー文IDを含む `aria-describedby` を設定し、送信失敗時は最初のエラー入力欄へフォーカスを移動させてください。"
+
+  - id: prefers-reduced-motion
+    term: Reduced Motion Adaptation
+    tags:
+      - frontend
+      - accessibility
+      - animation
+    related:
+      - gpu-composited-animations
+      - view-transitions-api
+      - motion-choreography
+    translations:
+      en:
+        name: Reduced Motion Adaptation
+        summary: "Honor the user's OS vestibular preference via `@media (prefers-reduced-motion: reduce)` and `window.matchMedia` by disabling parallax, auto-playing carousels, and large spatial transitions in favor of subtle opacity fades."
+        prompt_example: "Add `@media (prefers-reduced-motion: reduce)` rules that replace slide/bounce transforms with quick opacity fades, and check `matchMedia('(prefers-reduced-motion: reduce)')` to disable smooth-scroll animations in JS."
+      zh-Hant:
+        name: 減少動態效果適配（prefers-reduced-motion）
+        summary: "透過 `@media (prefers-reduced-motion: reduce)` 與 `window.matchMedia` 尊重系統設定，停用視差捲動、自動輪播與大幅位移轉場，改以柔和淡入淡出取代以防暈眩。"
+        prompt_example: "請加上 `@media (prefers-reduced-motion: reduce)` 規則將滑動與彈跳動畫改為簡短透明度淡化，並在 JS 中檢查 `matchMedia('(prefers-reduced-motion: reduce)')` 以停用平滑捲動動畫。"
+      ja:
+        name: 視差・モーション軽減対応（prefers-reduced-motion）
+        summary: "`@media (prefers-reduced-motion: reduce)` と `window.matchMedia` でOSのモーション軽減設定を尊重し、視差効果・自動カルーセル・大きな移動アニメーションを控えめなフェードへ置き換える実装。"
+        prompt_example: "`@media (prefers-reduced-motion: reduce)` でスライドやバウンスを短いopacityフェードに置き換え、JS側でも `matchMedia('(prefers-reduced-motion: reduce)')` を判定してスムーススクロールを無効化してください。"
+
+  - id: forced-colors-mode
+    term: Forced Colors & High Contrast Support
+    tags:
+      - frontend
+      - accessibility
+      - css
+    related:
+      - focus-visible-styling
+      - color-independent-signifiers
+      - semantic-color-system
+    translations:
+      en:
+        name: Forced Colors & High Contrast Support
+        summary: "Ensure UI controls remain legible in Windows High Contrast / Forced Colors Mode (`@media (forced-colors: active)`) by using `currentColor` for SVG icons and transparent borders (`border: 1px solid transparent`) instead of box-shadow-only boundaries."
+        prompt_example: "Make the custom toggle switch and button variants resilient to Forced Colors Mode by adding `border: 1px solid transparent`, using `currentColor` on icon strokes, and testing selected states under `@media (forced-colors: active)`."
+      zh-Hant:
+        name: 強制色彩與高對比模式支援
+        summary: "透過為自訂元件保留透明邊框（`border: 1px solid transparent`）、SVG 圖示使用 `currentColor` 並支援 `@media (forced-colors: active)`，確保介面在 Windows 高對比模式下不遺失邊界與狀態。"
+        prompt_example: "請強化自訂開關與按鈕對強制色彩模式（Forced Colors Mode）的相容性：加上 `border: 1px solid transparent`、圖示筆畫改用 `currentColor`，並在 `@media (forced-colors: active)` 下明確區分選取狀態。"
+      ja:
+        name: 強制カラー・ハイコントラストモード対応
+        summary: "Windowsハイコントラスト等の強制カラーモード（`@media (forced-colors: active)`）でも境界や選択状態が消えないよう、`border: 1px solid transparent` やSVGの `currentColor` を活用するCSS設計。"
+        prompt_example: "カスタムトグルスイッチとボタンを強制カラーモード対応にしてください。`border: 1px solid transparent` とアイコンの `currentColor` を適用し、`@media (forced-colors: active)` でも選択状態が識別できるようにしてください。"
+
+  - id: visually-hidden-sr-only
+    term: Visually Hidden (`sr-only`) Utility
+    tags:
+      - frontend
+      - accessibility
+      - css
+    related:
+      - accessible-name-computation
+      - aria-live-region
+    translations:
+      en:
+        name: Visually Hidden (`sr-only`) Utility
+        summary: "Hide supplemental screen-reader text visually using modern clip-path (`clip-path: inset(50%)`, 1px box, `overflow: hidden`, `white-space: nowrap`) without `display: none` or `visibility: hidden`, which would strip it from the accessibility tree."
+        prompt_example: "Create a `.sr-only` utility class using `position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;` and use it to provide screen-reader context for currency badges."
+      zh-Hant:
+        name: 視覺隱藏（`sr-only`）工具樣式
+        summary: "以 `clip-path: inset(50%)`、1px 容器與 `overflow: hidden` 在畫面上隱藏輔助文字但保留於無障礙樹中，避免誤用 `display: none` 或 `visibility: hidden` 導致螢幕閱讀器讀不到。"
+        prompt_example: "請建立採用 `position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;` 的 `.sr-only` 樣式，為價格徽章補充螢幕閱讀器語境文字。"
+      ja:
+        name: 視覚的非表示（`sr-only`）ユーティリティ
+        summary: "アクセシビリティツリーから消えてしまう `display: none` を使わず、`clip-path: inset(50%)`・1pxサイズ・`overflow: hidden` で画面上のみ非表示にしてスクリーンリーダーへ補足テキストを届けるCSS手法。"
+        prompt_example: "`position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;` の `.sr-only` ユーティリティを作成し、通貨バッジにスクリーンリーダー向け補足文を追加してください。"
+
+  - id: popover-top-layer
+    term: Native Popover & `<dialog>` Top Layer
+    tags:
+      - frontend
+      - accessibility
+      - html
+    related:
+      - focus-trap
+      - inert-attribute
+      - stacking-context
+    translations:
+      en:
+        name: Native Popover & `<dialog>` Top Layer
+        summary: "Use the browser's built-in `<dialog>.showModal()` and Popover API (`popover=\"auto\"`) to promote overlays into the browser Top Layer—gaining automatic backdrop, `Escape` dismissal, z-index immunity, and focus restoration."
+        prompt_example: "Migrate the custom confirmation modal to native `<dialog>` invoked with `showModal()`, styling `::backdrop` in CSS and relying on its built-in Top Layer placement and `cancel` event handling."
+      zh-Hant:
+        name: 原生 Popover 與 `<dialog>` 頂層（Top Layer）
+        summary: "使用瀏覽器原生 `<dialog>.showModal()` 與 Popover API（`popover=\"auto\"`）將浮層提升至瀏覽器頂層，自動獲得遮罩、`Escape` 關閉、免受 `z-index` 干擾與焦點復原能力。"
+        prompt_example: "請將自製確認彈窗改寫為原生 `<dialog>` 並以 `showModal()` 開啟，使用 CSS `::backdrop` 設定遮罩，善用瀏覽器頂層（Top Layer）與內建 `cancel` 事件處理。"
+      ja:
+        name: ネイティブPopover・`<dialog>` トップレイヤー
+        summary: "標準の `<dialog>.showModal()` やPopover API（`popover=\"auto\"`）でオーバーレイをブラウザのトップレイヤーへ昇格させ、`z-index` 競合回避・`Escape` 閉じ・背景操作制限・フォーカス復元を標準機能で得る手法。"
+        prompt_example: "カスタム確認モーダルを `showModal()` を使うネイティブ `<dialog>` へ移行し、`::backdrop` で背景をスタイリングしてトップレイヤー配置と `cancel` イベント処理を活用してください。"
+
+  - id: focus-restoration
+    term: Programmatic Focus Restoration
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - focus-trap
+      - popover-top-layer
+      - keyboard-flow-and-focus-visibility
+    translations:
+      en:
+        name: Programmatic Focus Restoration
+        summary: "Return keyboard focus to the triggering control when a modal or menu closes—or to the next logical list item when a row is deleted—so keyboard users never lose their place and drop back to `document.body`."
+        prompt_example: "When a user deletes an item from the notification list, move focus programmatically to the next item's delete button (or the previous item, or the empty-state heading if none remain) so focus never resets to `<body>`."
+      zh-Hant:
+        name: 程式化焦點復原
+        summary: "在彈窗或選單關閉後將鍵盤焦點還原至原本的觸發按鈕，或在刪除清單項目後移至下一個合理項目，防止焦點掉回 `document.body` 導致使用者迷失位置。"
+        prompt_example: "請在通知清單刪除項目後以程式移動焦點至下一筆項目的刪除按鈕（若為最後一筆則移至前一筆，清單清空時則移至空狀態標題），避免焦點重置回 `<body>`。"
+      ja:
+        name: プログラム的フォーカス復元
+        summary: "モーダルやメニューを閉じた後に起動元ボタンへフォーカスを戻し、リスト行削除時には次の論理的な要素へフォーカスを移すことで、フォーカスが `document.body` へ落ちて迷子になるのを防ぐ実装。"
+        prompt_example: "通知リストから項目を削除した際、次の項目の削除ボタン（末尾なら前の項目、空なら空状態の見出し）へプログラム的にフォーカスを移し、`<body>` へリセットされないようにしてください。"
+
+  - id: keyboard-shortcut-scoping
+    term: Scoped Keyboard Shortcuts
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - roving-tabindex
+      - memory-leak-cleanup
+      - command-palette
+    translations:
+      en:
+        name: Scoped Keyboard Shortcuts
+        summary: "Guard global single-key shortcuts (`j`/`k`, `/`, `?`) so they ignore events originating inside `<input>`, `<textarea>`, `<select>`, or `contenteditable` elements, avoid overriding OS/screen-reader keys, and offer a disable/remap toggle."
+        prompt_example: "Implement global keyboard shortcuts (`/` to focus search, `c` to compose) that bail out whenever `event.target` is an editable element or modifier keys are held, and expose a user setting to disable single-key shortcuts."
+      zh-Hant:
+        name: 作用域受控的鍵盤快捷鍵
+        summary: "為全域單鍵快捷鍵（如 `j`/`k`、`/`、`?`）加上防護：當焦點位於 `<input>`、`<textarea>`、`<select>` 或 `contenteditable` 時略過觸發，避免搶佔系統與輔助工具按鍵，並提供停用開關。"
+        prompt_example: "請實作全域快捷鍵（`/` 聚焦搜尋、`c` 撰寫新訊息），在 `event.target` 為可編輯元素或按住修飾鍵時立即略過，並提供可關閉單鍵快捷鍵的使用者設定。"
+      ja:
+        name: スコープ制御されたキーボードショートカット
+        summary: "`j`/`k` や `/` などの単一キーショートカットが `<input>`・`<textarea>`・`contenteditable` 内での入力や支援技術のキー操作を奪わないよう判定し、無効化設定も提供する実装。"
+        prompt_example: "`/` で検索フォーカス・`c` で新規作成のショートカットを実装し、`event.target` が編集可能要素または修飾キー押下中は無視するとともに、単一キーショートカットを無効化できる設定を用意してください。"
+
+  - id: accessible-data-table
+    term: Accessible Data Table Semantics
+    tags:
+      - frontend
+      - accessibility
+      - html
+    related:
+      - accessible-name-computation
+      - roving-tabindex
+    translations:
+      en:
+        name: Accessible Data Table Semantics
+        summary: "Build data tables with semantic `<table>`, `<caption>`, `<thead>`/`<tbody>`, `<th scope=\"col|row\">`, and `aria-sort` on sortable column buttons so screen readers announce column headers alongside every cell value."
+        prompt_example: "Refactor the div-based billing grid into a semantic `<table>` with a visually hidden `<caption>`, `<th scope=\"col\">` headers, native `<button>` sort controls updating `aria-sort=\"ascending|descending|none\"`, and `<th scope=\"row\">` invoice IDs."
+      zh-Hant:
+        name: 無障礙資料表格語意
+        summary: "使用語意化 `<table>`、`<caption>`、`<thead>`/`<tbody>`、`<th scope=\"col|row\">` 並在可排序表頭按鈕上維護 `aria-sort`，讓螢幕閱讀器在瀏覽每個儲存格時同步朗讀對應欄列標題。"
+        prompt_example: "請將以 `<div>` 拼湊的帳單清單重構為語意化 `<table>`，加上視覺隱藏的 `<caption>`、`<th scope=\"col\">` 表頭、動態更新 `aria-sort` 的原生 `<button>` 排序控制，以及 `<th scope=\"row\">` 發票編號。"
+      ja:
+        name: アクセシブルなデータテーブル実装
+        summary: "`<table>`・`<caption>`・`<thead>`/`<tbody>`・`<th scope=\"col|row\">` とソート列ボタンの `aria-sort` を正しく構成し、スクリーンリーダーが各セルの値と対応見出しを合わせて読み上げられるようにする実装。"
+        prompt_example: "`<div>` 製の請求一覧グリッドをセマンティックな `<table>` へ書き換え、視覚的非表示の `<caption>`・`<th scope=\"col\">`・`aria-sort` を更新するネイティブ `<button>` ソート操作・`<th scope=\"row\">` の請求IDを設定してください。"

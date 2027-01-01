@@ -1,0 +1,470 @@
+domain: backend
+topic: system-architecture
+title:
+  en: System Architecture & Distributed Messaging
+  zh-Hant: 系統架構與分散式訊息傳遞
+  ja: システムアーキテクチャと分散メッセージング
+description:
+  en: Production architecture patterns for reliable event-driven messaging, caching, modular boundaries, and incremental system evolution.
+  zh-Hant: 適用於正式環境的可靠事件驅動訊息傳遞、快取策略、模組邊界與漸進式架構演進模式。
+  ja: 信頼性の高いイベント駆動メッセージング、キャッシング、モジュール境界、段階的移行のための本番アーキテクチャパターン。
+terms:
+  - id: transactional-outbox
+    term: Transactional Outbox Pattern
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - reliability
+    related:
+      - transactional-inbox
+      - change-data-capture
+      - at-least-once-delivery
+      - pessimistic-locking
+    translations:
+      en:
+        name: Transactional Outbox Pattern
+        summary: Persist domain state changes and outbound domain events in an `outbox_events` table within the same local database transaction, then relay them asynchronously to a message broker to eliminate dual-write inconsistency.
+        prompt_example: "Implement the transactional outbox pattern for order placement: insert the order and an `outbox_events` row in the same SQL transaction, and add a background relay worker using `FOR UPDATE SKIP LOCKED` to publish to Kafka."
+      zh-Hant:
+        name: 交易型發件箱模式（Transactional Outbox）
+        summary: 在同一個本地資料庫交易中同時寫入業務狀態變更與 `outbox_events` 待發事件表，再由背景中繼程序非同步發布到訊息佇列，徹底消除資料庫與佇列雙寫不一致問題。
+        prompt_example: "請為下單流程實作交易型發件箱模式（Transactional Outbox）：在同一個 SQL 交易中寫入訂單與 `outbox_events`，並建立使用 `FOR UPDATE SKIP LOCKED` 的背景中繼 worker 將事件發布至 Kafka。"
+      ja:
+        name: トランザクショナルアウトボックスパターン
+        summary: 業務データの更新と送信予定イベントの `outbox_events` テーブルへの記録を同一DBトランザクションで行い、別ワーカーが非同期にブローカーへ配信することで二重書き込み不整合を防ぐパターン。
+        prompt_example: "注文作成にトランザクショナルアウトボックスパターンを実装してください。同一SQLトランザクションで注文と `outbox_events` を挿入し、`FOR UPDATE SKIP LOCKED` を使うリレーワーカーでKafkaへ配信してください。"
+
+  - id: transactional-inbox
+    term: Transactional Inbox Pattern
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - reliability
+    related:
+      - transactional-outbox
+      - at-least-once-delivery
+      - idempotency
+      - atomic-upsert
+      - idempotency-testing
+    translations:
+      en:
+        name: Transactional Inbox Pattern
+        summary: Record incoming message IDs in a `processed_messages` table with a unique constraint inside the same database transaction as the handler's state update, guaranteeing exactly-once side effects over at-least-once queues.
+        prompt_example: "Add a transactional inbox to the billing event consumer: insert `(message_id, consumer_name)` into `inbox_messages` using `ON CONFLICT DO NOTHING` inside the same transaction as the invoice update, skipping duplicates cleanly."
+      zh-Hant:
+        name: 交易型收件箱模式（Transactional Inbox）
+        summary: 在處理訊息的同一個資料庫交易中，將訊息 ID 寫入具唯一約束的 `processed_messages` 表，讓至少一次投遞的佇列也能達成「恰好一次」的業務副作用。
+        prompt_example: "請在帳務事件消費者中加入交易型收件箱模式（Transactional Inbox）：在更新帳單的同一交易內，以 `ON CONFLICT DO NOTHING` 將 `(message_id, consumer_name)` 寫入 `inbox_messages` 以自動略過重複訊息。"
+      ja:
+        name: トランザクショナルインボックスパターン
+        summary: 受信メッセージIDをユニーク制約付きの `processed_messages` テーブルへ業務更新と同一トランザクションで記録し、At-Least-Once配信環境でも副作用の重複実行を防ぐパターン。
+        prompt_example: "請求イベントコンシューマーにトランザクショナルインボックスを実装し、請求書更新と同一トランザクション内で `(message_id, consumer_name)` を `ON CONFLICT DO NOTHING` で記録して重複を安全にスキップしてください。"
+
+  - id: saga-pattern
+    term: Saga Pattern (Orchestration & Choreography)
+    tags:
+      - backend
+      - architecture
+      - distributed-systems
+    related:
+      - transactional-outbox
+      - idempotency
+      - dead-letter-queue
+      - durable-agent-execution
+    translations:
+      en:
+        name: Saga Pattern (Orchestration & Choreography)
+        summary: Coordinate multi-service business workflows as a sequence of local transactions where each step defines an explicit compensating action to undo prior effects if a downstream step fails.
+        prompt_example: "Implement an orchestrated Checkout Saga with persisted state transitions (`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`) and idempotent compensating actions (`RELEASE_INVENTORY`, `REFUND_PAYMENT`) on failure."
+      zh-Hant:
+        name: Saga 分散式交易模式
+        summary: 將跨服務業務流程拆解為一連串本地交易，並為每個步驟定義明確的補償動作（Compensating Action），在後續步驟失敗時依序回滾先前影響，避免使用分散式鎖。
+        prompt_example: "請實作編排式結帳 Saga（`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`），持久化每個狀態轉換，並在任一步驟失敗時自動觸發具冪等性的補償動作（`RELEASE_INVENTORY`、`REFUND_PAYMENT`）。"
+      ja:
+        name: Sagaパターン（オーケストレーション＆コレオグラフィ）
+        summary: 複数サービスにまたがる業務フローをローカル・トランザクションの連鎖として実行し、途中失敗時は明示的な補償トランザクションで整合性を回復する分散トランザクション手法。
+        prompt_example: "永続化された状態遷移（`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`）を持つオーケストレーション型チェックアウトSagaを実装し、失敗時にべき等な補償処理（`RELEASE_INVENTORY`・`REFUND_PAYMENT`）を実行してください。"
+
+  - id: cqrs
+    term: CQRS (Command Query Responsibility Segregation)
+    tags:
+      - backend
+      - architecture
+      - scalability
+    related:
+      - event-sourcing
+      - materialized-view
+      - read-replica-routing
+    translations:
+      en:
+        name: CQRS (Command Query Responsibility Segregation)
+        summary: Separate write models (commands enforcing business invariants on normalized tables) from read models (denormalized projections optimized for specific queries), allowing independent scaling and schema design.
+        prompt_example: "Refactor the order service using CQRS: keep normalized write repositories for `PlaceOrder` and `CancelOrder` commands, and project order events into a denormalized `order_search_views` read model for dashboard queries."
+      zh-Hant:
+        name: 命令查詢職責分離（CQRS）
+        summary: 將負責驗證業務不變量的寫入模型（Command）與針對查詢最佳化的反正規化讀取模型（Query）分離，讓讀寫兩端能獨立擴展並採用最適合的資料結構。
+        prompt_example: "請以 CQRS 重構訂單服務：`PlaceOrder` 與 `CancelOrder` 命令操作正規化寫入資料表，並將領域事件投影至反正規化的 `order_search_views` 讀取模型以加速儀表板查詢。"
+      ja:
+        name: CQRS（コマンドクエリ責務分離）
+        summary: ビジネス不変条件を担保する書き込みモデル（Command）と検索・表示向けに非正規化した読み取りモデル（Query）を分離し、双方のスキーマ設計とスケール戦略を独立させるアーキテクチャ。
+        prompt_example: "注文サービスをCQRSでリファクタリングしてください。`PlaceOrder`・`CancelOrder` のコマンド側は正規化テーブルへ書き込み、ドメインイベントからダッシュボード専用の非正規化読み取りモデル `order_search_views` を投影してください。"
+
+  - id: event-sourcing
+    term: Event Sourcing
+    tags:
+      - backend
+      - architecture
+      - event-driven
+    related:
+      - cqrs
+      - audit-log-table
+      - double-entry-ledger
+      - optimistic-locking
+      - command-pattern-input
+    translations:
+      en:
+        name: Event Sourcing
+        summary: Persist every state transition as an immutable sequence of domain events in an append-only event stream, deriving current state by replaying events (with periodic snapshots) and using expected stream versions for concurrency control.
+        prompt_example: "Implement an event-sourced `Subscription` aggregate backed by an `event_store(stream_id, version, event_type, payload, occurred_at)` table with a unique `(stream_id, version)` constraint for optimistic concurrency and snapshot support every 100 events."
+      zh-Hant:
+        name: 事件溯源（Event Sourcing）
+        summary: 將每一次狀態變更以不可變的領域事件依序寫入僅追加事件流，透過重播事件（搭配定期快照）重建當前狀態，並以流版本號進行樂觀併發控制。
+        prompt_example: "請以事件溯源（Event Sourcing）實作 `Subscription` 聚合：建立含 `(stream_id, version)` 唯一約束的 `event_store` 資料表確保樂觀併發控制，並支援每 100 筆事件產生一次快照。"
+      ja:
+        name: イベントソーシング
+        summary: すべての状態遷移を追記専用の不変ドメインイベント列として保存し、イベント再生（および定期スナップショット）で現在状態を復元するとともに、ストリームバージョンで楽観的同時実行制御を行う設計。
+        prompt_example: "`(stream_id, version)` にユニーク制約を持つ `event_store` テーブルでイベントソーシング型の `Subscription` 集約を実装し、楽観的排他制御と100イベントごとのスナップショット機能を追加してください。"
+
+  - id: dead-letter-queue
+    term: Dead-Letter Queue (DLQ)
+    tags:
+      - backend
+      - architecture
+      - messaging
+      - resilience
+    related:
+      - competing-consumers
+      - at-least-once-delivery
+      - saga-pattern
+    translations:
+      en:
+        name: Dead-Letter Queue (DLQ)
+        summary: A secondary queue where messages that repeatedly fail processing or exceed retry limits are routed with error metadata, preventing poison messages from blocking healthy traffic while enabling inspection and replay.
+        prompt_example: "Configure the `order-events` consumer to route messages to `order-events.dlq` after 5 failed attempts with failure headers (`x-error-reason`, `x-original-topic`, `x-attempt-count`), and add a CLI replay command for inspected DLQ messages."
+      zh-Hant:
+        name: 死信佇列（DLQ）
+        summary: 用於承接反覆處理失敗或超過重試上限訊息的專屬佇列，附帶錯誤中繼資料，避免毒藥訊息阻塞正常消費流量，同時方便事後檢視與重新投遞。
+        prompt_example: "請設定 `order-events` 消費者在失敗 5 次後將訊息路由至 `order-events.dlq`，附上 `x-error-reason`、`x-original-topic` 與 `x-attempt-count` 標頭，並提供檢視後重播 DLQ 訊息的 CLI 指令。"
+      ja:
+        name: デッドレターキュー（DLQ）
+        summary: リトライ上限を超えた処理失敗メッセージをエラーメタデータ付きで隔離する専用キュー。異常メッセージによる詰まりを防ぎ、原因調査と安全な再処理（リプレイ）を可能にする。
+        prompt_example: "`order-events` コンシューマーで5回失敗したメッセージを `x-error-reason`・`x-original-topic`・`x-attempt-count` ヘッダー付きで `order-events.dlq` へルーティングし、調査後に再投入できるリプレイCLIも実装してください。"
+
+  - id: change-data-capture
+    term: Change Data Capture (CDC)
+    tags:
+      - backend
+      - architecture
+      - database
+      - event-driven
+    related:
+      - transactional-outbox
+      - cqrs
+      - event-driven-fanout
+    translations:
+      en:
+        name: Change Data Capture (CDC)
+        summary: Stream committed row-level inserts, updates, and deletes directly from the database write-ahead log (WAL/binlog) via connectors like Debezium into search indexes, caches, or analytics pipelines without polling queries.
+        prompt_example: "Design a Debezium PostgreSQL CDC pipeline that tails our `outbox_events` table via logical replication (`pgoutput`), transforms payloads with the Outbox Event Router SMT, and publishes schema-validated events to Kafka."
+      zh-Hant:
+        name: 異動資料擷取（CDC）
+        summary: 透過 Debezium 等工具直接監聽資料庫預寫日誌（WAL / binlog）以串流已提交的列級新增、修改與刪除，將異動即時同步至搜尋索引、快取或分析管線，無需輪詢查詢。
+        prompt_example: "請設計基於 Debezium 與 PostgreSQL 邏輯複製（`pgoutput`）的 CDC 管線，監聽 `outbox_events` 資料表並透過 Outbox Event Router SMT 轉換後將事件發布至 Kafka。"
+      ja:
+        name: 変更データキャプチャ（CDC）
+        summary: DBの先行書き込みログ（WAL/binlog）からコミット済みの行変更をDebezium等でリアルタイム抽出し、ポーリングなしで検索インデックス・キャッシュ・分析基盤へ同期するアーキテクチャ。
+        prompt_example: "PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで `outbox_events` テーブルを監視し、Outbox Event Router SMTで変換してKafkaへ配信するCDCパイプライン構成を作成してください。"
+
+  - id: hexagonal-architecture
+    term: Hexagonal Architecture (Ports & Adapters)
+    tags:
+      - backend
+      - architecture
+      - maintainability
+    related:
+      - modular-monolith
+      - ddd-aggregate-root
+      - anti-corruption-layer
+      - test-seam
+    translations:
+      en:
+        name: Hexagonal Architecture (Ports & Adapters)
+        summary: Isolate core business logic from frameworks, databases, and external APIs by defining technology-agnostic Port interfaces in the domain layer and implementing swappable Adapters at the edges.
+        prompt_example: "Structure the billing module with Hexagonal Architecture: keep pure domain logic and `PaymentGatewayPort` / `InvoiceRepositoryPort` interfaces inside `domain/`, and place HTTP controllers, Postgres repositories, and Stripe clients in `adapters/`."
+      zh-Hant:
+        name: 六角形架構（埠與轉接器）
+        summary: 將核心商業邏輯與框架、資料庫及外部 API 徹底隔離：在領域層定義與技術無關的埠（Port）介面，於系統邊界實作可抽換的轉接器（Adapter）。
+        prompt_example: "請以六角形架構（Ports & Adapters）組織帳務模組：在 `domain/` 保留純商業邏輯與 `PaymentGatewayPort`、`InvoiceRepositoryPort` 介面，並將 HTTP 控制器、Postgres 儲存庫與 Stripe 客戶端置於 `adapters/`。"
+      ja:
+        name: ヘキサゴナルアーキテクチャ（ポート＆アダプター）
+        summary: コア業務ロジックをフレームワーク・DB・外部APIから隔離し、ドメイン層に技術非依存のポート（インターフェース）を定義して境界層で差し替え可能なアダプターを実装する設計。
+        prompt_example: "請求モジュールをヘキサゴナルアーキテクチャで構成してください。`domain/` に純粋な業務ロジックと `PaymentGatewayPort`・`InvoiceRepositoryPort` を置き、HTTPハンドラ・Postgresリポジトリ・Stripeクライアントを `adapters/` に分離してください。"
+
+  - id: ddd-aggregate-root
+    term: DDD Aggregate Root & Invariant Boundary
+    tags:
+      - backend
+      - architecture
+      - domain-modeling
+    related:
+      - hexagonal-architecture
+      - event-sourcing
+      - optimistic-locking
+      - sociable-unit-test
+    translations:
+      en:
+        name: DDD Aggregate Root & Invariant Boundary
+        summary: Group closely related domain entities under a single Aggregate Root that owns all state mutations and enforces business invariants atomically within one transaction boundary, referencing other aggregates by ID only.
+        prompt_example: "Model `Order` as a DDD Aggregate Root that encapsulates `OrderLine` mutations, enforces invariants (non-empty lines, immutable after shipment, positive totals), and references `CustomerId` and `ProductId` by ID rather than object graphs."
+      zh-Hant:
+        name: DDD 聚合根與不變量邊界
+        summary: 將緊密關聯的領域實體封裝在單一聚合根（Aggregate Root）之下，所有狀態變更皆須透過聚合根執行以在單筆交易內維護業務不變量，跨聚合則僅透過 ID 參照。
+        prompt_example: "請將 `Order` 設計為 DDD 聚合根（Aggregate Root）：封裝所有 `OrderLine` 的修改、強制維護業務不變量（不可為空、出貨後不可變更、總金額大於零），並僅以 ID 參照 `CustomerId` 與 `ProductId`。"
+      ja:
+        name: DDD集約ルートと不変条件境界
+        summary: 密接に関連するエンティティ群を1つの集約ルート配下にカプセル化し、単一トランザクション境界内でビジネス不変条件を一貫保証しつつ、他集約とはIDのみで参照する設計原則。
+        prompt_example: "`Order` をDDDの集約ルートとして設計し、`OrderLine` の変更を集約ルート経由に限定して不変条件（明細非空・出荷後変更不可・正の合計金額）を保証し、他集約は `CustomerId`・`ProductId` のID参照のみにしてください。"
+
+  - id: strangler-fig-pattern
+    term: Strangler Fig Pattern
+    tags:
+      - backend
+      - architecture
+      - migration
+    related:
+      - anti-corruption-layer
+      - modular-monolith
+      - expand-contract-migration
+      - traffic-shadowing
+      - canary-release
+    translations:
+      en:
+        name: Strangler Fig Pattern
+        summary: Incrementally replace a legacy monolith by placing a routing facade in front of it and migrating individual routes or capabilities to new services one slice at a time—often validated with shadow traffic—until the old system can be retired.
+        prompt_example: "Set up a Strangler Fig reverse-proxy router in front of the legacy PHP monolith that routes `/v2/pricing/*` to the new Node service behind a percentage feature flag while shadowing read requests to compare responses."
+      zh-Hant:
+        name: 絞殺榕模式（Strangler Fig）
+        summary: 在舊有單體系統前架設路由門面，逐一切片將功能或端點遷移至新服務（常搭配影子流量比對驗證），逐步取代舊系統直至安全下線，避免高風險的一次性重寫。
+        prompt_example: "請在舊版單體系統前建立絞殺榕模式（Strangler Fig）反向代理路由：透過百分比功能旗標將 `/v2/pricing/*` 流量漸進導向新服務，並對讀取請求啟用影子流量比對回應差異。"
+      ja:
+        name: ストラングラーフィグパターン
+        summary: レガシーシステムの前面にルーティング層を置き、機能やエンドポイントを少しずつ新サービスへ移行（シャドートラフィック検証を併用）して安全に旧システムを置き換える段階的刷新手法。
+        prompt_example: "レガシーモノリスの前面にストラングラーフィグ型のプロキシルーターを設置し、`/v2/pricing/*` を割合ベースの機能フラグで新サービスへ段階切替しつつ、参照系リクエストのシャドー比較ログを出力してください。"
+
+  - id: cache-aside
+    term: Cache-Aside (Lazy Loading)
+    tags:
+      - backend
+      - architecture
+      - caching
+      - performance
+    related:
+      - write-through-write-behind
+      - cache-stampede-prevention
+      - request-coalescing
+      - stale-while-revalidate
+      - semantic-caching
+    translations:
+      en:
+        name: Cache-Aside (Lazy Loading)
+        summary: Application code checks the cache first, falls back to the database on a miss, populates the cache with a bounded TTL, and explicitly invalidates the cache key after database writes.
+        prompt_example: "Implement cache-aside for `getProductById(id)` using Redis with a 5-minute TTL plus 10% jitter, explicit cache key invalidation on `updateProduct`, and graceful fallback to Postgres if Redis is unreachable."
+      zh-Hant:
+        name: 旁路快取模式（Cache-Aside）
+        summary: 由應用程式先查快取，未命中時回源讀取資料庫並以有限 TTL 回填快取；資料寫入資料庫後則主動刪除對應快取鍵，確保快取故障時仍可降級運作。
+        prompt_example: "請為 `getProductById(id)` 實作旁路快取（Cache-Aside）：使用 Redis 並設定 5 分鐘 TTL 加 10% 隨機抖動、於 `updateProduct` 時主動失效快取鍵，並在 Redis 斷線時優雅降級回查 Postgres。"
+      ja:
+        name: キャッシュアサイド（遅延読み込み）
+        summary: アプリが先にキャッシュを参照し、ミス時のみDBから取得してTTL付きで書き戻し、DB更新時には対象キーを明示的に無効化する最も汎用的なキャッシングパターン。
+        prompt_example: "`getProductById(id)` にRedisを使ったキャッシュアサイドを実装してください。5分TTL＋10%ジッターを設定し、`updateProduct` 時にキーを明示削除し、Redis障害時はPostgresへフォールバックしてください。"
+
+  - id: write-through-write-behind
+    term: Write-Through & Write-Behind Caching
+    tags:
+      - backend
+      - architecture
+      - caching
+      - performance
+    related:
+      - cache-aside
+      - cache-stampede-prevention
+      - atomic-upsert
+    translations:
+      en:
+        name: Write-Through & Write-Behind Caching
+        summary: Two write-side caching strategies—Write-Through updates cache and database synchronously for immediate read consistency, while Write-Behind buffers hot writes in cache/memory and flushes batched updates asynchronously for high write throughput.
+        prompt_example: "Implement write-behind buffering for high-frequency `view_count` increments using Redis counters that flush batched `INSERT ... ON CONFLICT DO UPDATE` deltas to PostgreSQL every 10 seconds with crash-safe key swapping."
+      zh-Hant:
+        name: 直寫與回寫快取（Write-Through / Write-Behind）
+        summary: 兩種寫入側快取策略：直寫（Write-Through）同步更新快取與資料庫以確保立即一致；回寫（Write-Behind）先將高頻寫入緩衝於快取再非同步批次落盤，大幅提升寫入吞吐量。
+        prompt_example: "請為高頻 `view_count` 計數實作回寫快取（Write-Behind）：先在 Redis 累加計數，每 10 秒以防遺失的鍵交換機制批次將增量以 `INSERT ... ON CONFLICT DO UPDATE` 寫入 PostgreSQL。"
+      ja:
+        name: ライトスルー＆ライトビハインドキャッシュ
+        summary: キャッシュとDBを同期更新して即時一貫性を保つライトスルーと、高頻度更新をキャッシュへ先行反映して非同期にバッチ永続化するライトビハインドの2つの書き込み戦略。
+        prompt_example: "高頻度の `view_count` 更新にライトビハインドを実装し、Redisカウンターへ先行加算して10秒ごとに安全なキースワップでPostgreSQLへバッチ `ON CONFLICT DO UPDATE` 反映してください。"
+
+  - id: cache-stampede-prevention
+    term: Cache Stampede Prevention
+    tags:
+      - backend
+      - architecture
+      - caching
+      - resilience
+    related:
+      - cache-aside
+      - request-coalescing
+      - rate-limiting
+    translations:
+      en:
+        name: Cache Stampede Prevention
+        summary: Prevent thousands of concurrent requests from hitting the database simultaneously when a hot cache key expires, using TTL jitter, singleflight coalescing, or probabilistic early recomputation (XFetch).
+        prompt_example: "Harden our Redis cache wrapper against cache stampedes by adding +/-15% TTL jitter, in-process singleflight deduplication, and stale-while-revalidate background refresh for hot keys."
+      zh-Hant:
+        name: 快取擊穿／雪崩防護（Cache Stampede Prevention）
+        summary: 防止熱門快取鍵過期瞬間引發大量併發請求同時打穿資料庫，常用手段包括 TTL 隨機抖動、Singleflight 請求合併與機率性提前重建（XFetch）。
+        prompt_example: "請強化 Redis 快取包裝器以防止快取擊穿與雪崩（Cache Stampede）：加入 ±15% TTL 隨機抖動、程序內 Singleflight 請求去重，以及熱門鍵的過期後台非同步刷新機制。"
+      ja:
+        name: キャッシュスタンピード対策
+        summary: ホットキーの期限切れ瞬間に大量リクエストがDBへ殺到する現象を防ぐ手法。TTLジッター、Singleflight結合、確率的早期再計算（XFetch）、stale-while-revalidate等を組み合わせる。
+        prompt_example: "Redisキャッシュラッパーにキャッシュスタンピード対策を組み込んでください。±15%のTTLジッター、プロセス内Singleflight重複排除、ホットキー向けのstale-while-revalidate非同期更新を実装してください。"
+
+  - id: modular-monolith
+    term: Modular Monolith
+    tags:
+      - backend
+      - architecture
+      - maintainability
+    related:
+      - hexagonal-architecture
+      - ddd-aggregate-root
+      - strangler-fig-pattern
+      - sociable-unit-test
+    translations:
+      en:
+        name: Modular Monolith
+        summary: Structure a single deployable backend into strictly isolated business modules with explicit public facades, private internal tables/types, and lint-enforced import boundaries—getting clean decoupling without distributed-system overhead.
+        prompt_example: "Organize `src/modules/{billing,inventory,orders}` as a modular monolith where cross-module imports may only reference each module's `index.ts` public API and add an ESLint/dependency-cruiser rule blocking deep internal imports."
+      zh-Hant:
+        name: 模組化單體架構（Modular Monolith）
+        summary: 在單一可部署後端中劃分嚴格隔離的業務模組，僅透過明確的公開介面通訊、隱藏內部資料表與實作，並以靜態檢查強制限制跨模組匯入，兼顧低耦合與低維運複雜度。
+        prompt_example: "請將 `src/modules/{billing,inventory,orders}` 組織為模組化單體（Modular Monolith）：規定跨模組僅能匯入各自的 `index.ts` 公開介面，並加上 dependency-cruiser / ESLint 規則禁止直接引用內部檔案。"
+      ja:
+        name: モジュラーモノリス
+        summary: 単一デプロイ単位の中に厳格に分離された業務モジュールを配置し、公開ファサード経由の通信とリンターによるインポート境界強制を行うことで、分散システムの複雑さを避けつつ疎結合を実現する構造。
+        prompt_example: "`src/modules/{billing,inventory,orders}` をモジュラーモノリスとして設計し、モジュール間参照は各 `index.ts` の公開APIのみ許可し、内部ファイルへの直接インポートを禁止するdependency-cruiser/ESLintルールを追加してください。"
+
+  - id: event-driven-fanout
+    term: Event-Driven Fan-Out (Pub/Sub)
+    tags:
+      - backend
+      - architecture
+      - event-driven
+      - messaging
+    related:
+      - competing-consumers
+      - transactional-outbox
+      - webhook
+    translations:
+      en:
+        name: Event-Driven Fan-Out (Pub/Sub)
+        summary: Publish a domain event once to a topic so multiple independent subscribers (email, analytics, search indexing, webhooks) each receive their own isolated copy in parallel without coupling the producer to downstream consumers.
+        prompt_example: "Decouple `OrderPaid` side effects using pub/sub fan-out: publish one versioned `order.paid.v1` event from the checkout service and bind separate queues for receipt emails, loyalty points, and warehouse fulfillment."
+      zh-Hant:
+        name: 事件驅動扇出模式（Pub/Sub Fan-Out）
+        summary: 將領域事件發布至單一主題（Topic），讓多個彼此獨立的訂閱者（寄信、分析、搜尋索引、Webhook）各自接收副本並平行處理，徹底解除生產者與下游服務的耦合。
+        prompt_example: "請用事件驅動扇出（Pub/Sub Fan-Out）解耦 `OrderPaid` 後續流程：結帳服務僅發布一次版本化事件 `order.paid.v1`，並分別綁定獨立佇列給收據寄送、點數累積與倉儲出貨消費者。"
+      ja:
+        name: イベント駆動ファンアウト（Pub/Sub）
+        summary: 1つのドメインイベントをトピックへ発行し、メール送信・分析・検索同期・Webhookなど複数の独立した購読者へ並列配信することで、生産者と下流処理を疎結合にするパターン。
+        prompt_example: "`OrderPaid` の副作用をPub/Subファンアウトで疎結合化してください。決済サービスはバージョン付き `order.paid.v1` を1回発行し、領収書メール・ポイント付与・出荷連携それぞれに独立キューをバインドしてください。"
+
+  - id: competing-consumers
+    term: Competing Consumers Pattern
+    tags:
+      - backend
+      - architecture
+      - messaging
+      - scalability
+    related:
+      - event-driven-fanout
+      - dead-letter-queue
+      - pessimistic-locking
+      - tenant-isolation
+      - horizontal-pod-autoscaler
+      - batch-inference
+    translations:
+      en:
+        name: Competing Consumers Pattern
+        summary: Run multiple stateless worker instances reading concurrently from the same queue or consumer group partition set so message throughput scales horizontally while each message is processed by only one worker at a time.
+        prompt_example: "Refactor the PDF-generation worker for the competing consumers pattern with configurable prefetch count, visibility timeout extension for long jobs, and partition-key ordering per `account_id`."
+      zh-Hant:
+        name: 競爭消費者模式（Competing Consumers）
+        summary: 讓多個無狀態工作者同時從同一條佇列或消費者群組拉取任務，使處理吞吐量能水平擴展，同時確保每則訊息同一時間僅由單一工作者處理。
+        prompt_example: "請將 PDF 產製 worker 重構為競爭消費者模式（Competing Consumers），支援可設定的 prefetch 數量、長任務的可見性逾時自動延長，並依 `account_id` 維持同帳號訊息順序。"
+      ja:
+        name: 競合コンシューマーパターン（Competing Consumers）
+        summary: 複数のステートレスワーカーが同一キューまたはコンシューマーグループから並列にメッセージを取得・処理することでスループットを水平拡張するメッセージングパターン。
+        prompt_example: "PDF生成ワーカーを競合コンシューマーパターン対応にリファクタリングし、プリフェッチ数設定、長時間ジョブの可視性タイムアウト延長、`account_id` 単位の順序保証を実装してください。"
+
+  - id: at-least-once-delivery
+    term: At-Least-Once Delivery & Idempotent Consumer
+    tags:
+      - backend
+      - architecture
+      - messaging
+      - reliability
+    related:
+      - transactional-inbox
+      - transactional-outbox
+      - idempotency
+      - dead-letter-queue
+      - idempotency-testing
+    translations:
+      en:
+        name: At-Least-Once Delivery & Idempotent Consumer
+        summary: Design message consumers assuming brokers will redeliver messages after network glitches or crashes—acknowledge messages only after durable persistence and make every handler safe to execute multiple times.
+        prompt_example: "Audit our SQS/Kafka consumers for at-least-once delivery safety: move message acknowledgement strictly after DB commit, enforce idempotent state transitions, and add a unit test that replays the same message twice."
+      zh-Hant:
+        name: 至少一次投遞與冪等消費者
+        summary: 假設訊息代理在網路抖動或節點當機後必然會重複投遞訊息：僅在狀態安全落盤後才確認（ACK）訊息，並確保所有消費者邏輯重複執行也不會產生錯誤副作用。
+        prompt_example: "請審查我們的 SQS/Kafka 消費者以確保符合至少一次投遞（At-Least-Once）安全：僅在資料庫 commit 後才 ACK 訊息、實作冪等狀態轉換，並新增重複投遞同一訊息兩次的測試。"
+      ja:
+        name: At-Least-Once配信とべき等コンシューマー
+        summary: ネットワーク障害や再起動でメッセージが必ず再送される前提で設計し、永続化コミット後にのみACKを返し、全ハンドラを重複実行しても安全なべき等処理にする原則。
+        prompt_example: "SQS/KafkaコンシューマーのAt-Least-Once安全性を監査し、DBコミット後のみACKする構成とべき等な状態遷移を実装し、同一メッセージを2回処理するテストを追加してください。"
+
+  - id: anti-corruption-layer
+    term: Anti-Corruption Layer (ACL)
+    tags:
+      - backend
+      - architecture
+      - domain-modeling
+    related:
+      - hexagonal-architecture
+      - strangler-fig-pattern
+      - ddd-aggregate-root
+    translations:
+      en:
+        name: Anti-Corruption Layer (ACL)
+        summary: A dedicated translation boundary that maps messy external APIs, webhook payloads, or legacy database schemas into your clean internal domain types so third-party quirks never leak across the codebase.
+        prompt_example: "Create an Anti-Corruption Layer in `integrations/erp/acl.ts` that validates and translates the legacy ERP's XML status codes and flat payloads into our strongly typed `FulfillmentStatus` domain model."
+      zh-Hant:
+        name: 防腐層（Anti-Corruption Layer）
+        summary: 介於外部系統（或遺留系統）與自身核心領域之間的專屬轉換邊界，將雜亂的外部 API 欄位、狀態碼與資料結構轉譯為乾淨的內部領域模型，防止外部設計缺陷污染整個程式碼庫。
+        prompt_example: "請在 `integrations/erp/acl.ts` 建立防腐層（Anti-Corruption Layer），驗證並將舊版 ERP 的 XML 狀態碼與扁平資料轉換為我們強型別的 `FulfillmentStatus` 領域模型。"
+      ja:
+        name: 腐敗防止層（Anti-Corruption Layer / ACL）
+        summary: 外部APIやレガシーDBの歪んだデータ構造・コード体系を自社のクリーンなドメインモデルへ翻訳・隔離し、外部仕様の癖がコードベース全体へ波及するのを防ぐ境界層。
+        prompt_example: "`integrations/erp/acl.ts` に腐敗防止層（ACL）を実装し、レガシーERPのXMLステータスコードとフラットなペイロードを検証・変換して型安全な `FulfillmentStatus` ドメインモデルへマッピングしてください。"

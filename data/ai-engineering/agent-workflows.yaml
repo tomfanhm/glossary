@@ -1,0 +1,459 @@
+domain: ai-engineering
+topic: agent-workflows
+title:
+  en: Agent Workflows & Tool Orchestration
+  zh-Hant: 代理工作流與工具編排
+  ja: エージェントワークフローとツールオーケストレーション
+description:
+  en: Architectural patterns for building reliable, controllable AI agents with typed tool execution, multi-agent coordination, sandboxing, durable state, and human oversight.
+  zh-Hant: 建構可靠且可控 AI 代理的核心架構模式，涵蓋型別安全工具呼叫、多代理協作、沙箱隔離、持久化狀態與人工審批機制。
+  ja: 型安全なツール実行、マルチエージェント協調、サンドボックス隔離、永続状態管理、人間の承認ゲートを備えた信頼性の高いAIエージェント設計パターン。
+terms:
+  - id: tool-calling
+    term: Tool Calling (Function Calling)
+    tags:
+      - ai-engineering
+      - agents
+      - tools
+    related:
+      - structured-outputs
+      - parallel-tool-execution
+      - idempotent-tool-design
+    translations:
+      en:
+        name: Tool Calling (Function Calling)
+        summary: Expose strictly typed external actions with JSON Schema parameter definitions and clear descriptions so an LLM can emit structured invocation requests that host code validates and executes safely.
+        prompt_example: "Define strict tool-calling schemas for `get_order_status` and `issue_refund` using Zod, include concise parameter descriptions and enum constraints, and return structured error payloads instead of throwing unhandled exceptions when validation fails."
+      zh-Hant:
+        name: 工具呼叫（Tool Calling）
+        summary: 以嚴格的 JSON Schema 參數定義與清晰描述對模型公開外部動作，讓 LLM 輸出結構化的呼叫請求並由宿主程式驗證後安全執行。
+        prompt_example: "請用 Zod 為 `get_order_status` 與 `issue_refund` 定義嚴格的工具呼叫（Tool Calling）結構描述，附上清楚的參數說明與列舉限制，並在驗證失敗時回傳結構化錯誤而非未捕獲例外。"
+      ja:
+        name: ツール呼び出し（Tool Calling）
+        summary: JSON Schemaによる厳密な引数定義と明確な説明を添えて外部アクションを公開し、LLMが出力した構造化リクエストをホスト側で検証・安全実行する仕組み。
+        prompt_example: "`get_order_status` と `issue_refund` の厳格なツール呼び出し（Tool Calling）スキーマをZodで定義してください。引数説明とenum制約を明記し、検証失敗時は未処理例外ではなく構造化エラーを返してください。"
+
+  - id: model-context-protocol
+    term: Model Context Protocol (MCP)
+    tags:
+      - ai-engineering
+      - agents
+      - tools
+      - architecture
+    related:
+      - tool-calling
+      - progressive-tool-disclosure
+      - tool-sandboxing
+      - principle-of-least-privilege
+      - api-key-scoping
+    translations:
+      en:
+        name: Model Context Protocol (MCP)
+        summary: An open client-server protocol standardizing how AI applications and agents discover and invoke external tools, read structured resources, and consume reusable prompt templates across integrations.
+        prompt_example: "Expose our internal Jira and PagerDuty read-only integrations as a TypeScript Model Context Protocol (MCP) server over Streamable HTTP with OAuth bearer verification and per-tool JSON Schema input validation."
+      zh-Hant:
+        name: 模型上下文協定（MCP）
+        summary: 標準化 AI 應用與代理如何探索並呼叫外部工具、讀取結構化資源及取用可重用提示範本的開放式用戶端—伺服器協定。
+        prompt_example: "請以 TypeScript 將內部的 Jira 與 PagerDuty 唯讀整合封裝為模型上下文協定（MCP）伺服器，透過 Streamable HTTP 提供服務，並加上 OAuth Bearer 驗證與逐工具 JSON Schema 輸入檢查。"
+      ja:
+        name: モデルコンテキストプロトコル（MCP）
+        summary: AIアプリやエージェントが外部ツールの発見・実行、構造化リソースの参照、プロンプトテンプレートの取得を標準化された方式で行うオープンなクライアント・サーバープロトコル。
+        prompt_example: "社内のJiraおよびPagerDutyの読み取り専用連携を、Streamable HTTP対応のTypeScript製MCPサーバーとして実装し、OAuth Bearer認証とツール単位のJSON Schema入力検証を組み込んでください。"
+
+  - id: react-loop
+    term: ReAct Loop
+    tags:
+      - ai-engineering
+      - agents
+      - workflows
+    related:
+      - tool-calling
+      - loop-guard
+      - reflection-and-self-correction
+    translations:
+      en:
+        name: ReAct Loop
+        summary: An iterative agent control cycle that interleaves explicit Reasoning traces with external tool Actions and Observation feedback until the task reaches a verified terminal condition.
+        prompt_example: "Implement a bounded ReAct loop for the incident triage agent that alternates between reasoning, executing read-only log/metrics tools, and inspecting tool observations, terminating once a root-cause hypothesis is confirmed or 8 steps are reached."
+      zh-Hant:
+        name: ReAct 迴圈
+        summary: 交替執行推理思考（Reasoning）、外部工具行動（Acting）與觀察回饋（Observation）的迭代代理控制循環，直到任務達成可驗證的終止條件。
+        prompt_example: "請為事故分流代理實作具步數上限的 ReAct 迴圈（ReAct Loop）：交替進行推理、呼叫唯讀日誌與指標工具並檢視結果，在確認根因假設或達到 8 步時終止。"
+      ja:
+        name: ReActループ
+        summary: 推論（Reasoning）・ツール実行（Acting）・結果観察（Observation）を交互に繰り返し、検証済みの終了条件に達するまで自律的に進めるエージェント制御ループ。
+        prompt_example: "障害トリアージエージェントにステップ上限付きのReActループを実装してください。推論・読み取り専用ログ/メトリクスツール実行・結果観察を繰り返し、原因仮説が検証されるか8ステップ到達で終了させてください。"
+
+  - id: plan-and-execute
+    term: Plan-and-Execute Pattern
+    tags:
+      - ai-engineering
+      - agents
+      - workflows
+    related:
+      - react-loop
+      - orchestrator-workers
+      - structured-agent-state
+    translations:
+      en:
+        name: Plan-and-Execute Pattern
+        summary: Separate upfront multi-step planning (often by a strong reasoning model) from step-by-step execution (often by faster models or deterministic code), replanning only when a step fails or new facts emerge.
+        prompt_example: "Refactor the migration agent to use a Plan-and-Execute pattern: generate a typed JSON checklist of ordered file transformations upfront with a reasoning model, execute each step with a fast model, and trigger replanning only on test failures."
+      zh-Hant:
+        name: 規劃與執行分離模式
+        summary: 將前期的多步驟任務規劃（常由高推理能力模型負責）與逐步驟執行（可由高速模型或確定性程式執行）分離，僅在步驟失敗或出現新資訊時重新規劃。
+        prompt_example: "請將遷移代理重構為規劃與執行分離模式（Plan-and-Execute Pattern）：先由推理模型產出有序的型別化檔案修改清單，再交由高速模型逐步執行，僅在測試失敗時觸發重新規劃。"
+      ja:
+        name: Plan-and-Executeパターン
+        summary: 高性能モデルによる事前の多段階計画立案と、高速モデルや決定的コードによる個別ステップ実行を分離し、失敗や新事実判明時のみ再計画するエージェント設計。
+        prompt_example: "マイグレーションエージェントをPlan-and-Executeパターンにリファクタリングしてください。推論モデルで型付きJSONのファイル変更計画を先に作成し、各ステップを高速モデルで実行してテスト失敗時のみ再計画してください。"
+
+  - id: evaluator-optimizer-loop
+    term: Evaluator-Optimizer Loop
+    tags:
+      - ai-engineering
+      - agents
+      - workflows
+    related:
+      - reflection-and-self-correction
+      - loop-guard
+      - structured-outputs
+    translations:
+      en:
+        name: Evaluator-Optimizer Loop
+        summary: Pair a generator LLM with a separate evaluator (deterministic checks or a rubric-guided critic LLM) that scores outputs and feeds targeted revision feedback back to the generator until quality thresholds pass or max iterations hit.
+        prompt_example: "Build an evaluator-optimizer loop for SQL report generation: the generator drafts the query, an evaluator runs `EXPLAIN` plus a rubric check for missing tenant filters, and feeds concrete fix instructions back for up to 3 revisions."
+      zh-Hant:
+        name: 評估—優化循環
+        summary: 將生成模型與獨立評估者（確定性檢查或依評分規準運作的審查模型）配對，由評估者回饋具體修正意見讓生成器反覆改進，直到達標或觸及迭代上限。
+        prompt_example: "請為 SQL 報表生成建立評估—優化循環（Evaluator-Optimizer Loop）：生成器產出查詢後，由評估者執行 `EXPLAIN` 並檢查是否遺漏租戶過濾條件，將具體修正建議回饋最多 3 輪。"
+      ja:
+        name: Evaluator-Optimizerループ
+        summary: 生成LLMと独立した評価者（決定的検証またはルーブリック付き批評LLM）を対にし、品質基準を満たすか最大反復回数に達するまで具体的な修正フィードバックで改善を繰り返すパターン。
+        prompt_example: "SQLレポート生成にEvaluator-Optimizerループを実装してください。生成クエリに対して `EXPLAIN` 実行とテナントフィルタ漏れ検査を行い、具体的な修正指示を最大3回までフィードバックしてください。"
+
+  - id: orchestrator-workers
+    term: Orchestrator-Workers Pattern
+    tags:
+      - ai-engineering
+      - agents
+      - architecture
+    related:
+      - plan-and-execute
+      - agent-handoff
+      - context-engineering
+    translations:
+      en:
+        name: Orchestrator-Workers Pattern
+        summary: A central coordinator LLM dynamically decomposes a complex request into independent subtasks, fans them out to isolated specialist worker agents in parallel, and synthesizes their structured results.
+        prompt_example: "Implement an orchestrator-workers workflow for PR review: the orchestrator partitions changed files by subsystem, spawns parallel read-only workers for security, performance, and API contract review, and merges their JSON findings into one deduplicated summary."
+      zh-Hant:
+        name: 協調者—工作者模式
+        summary: 由中央協調模型動態將複雜任務拆解為獨立子任務，並行分派給具隔離上下文的專責工作者代理執行，最後彙整各工作者的結構化成果。
+        prompt_example: "請以協調者—工作者模式（Orchestrator-Workers Pattern）實作 PR 審查流程：協調者依子系統切分變更檔案，並行派發安全性、效能與 API 契約三個唯讀審查代理，最後去重彙整為單一 JSON 報告。"
+      ja:
+        name: オーケストレーター・ワーカーパターン
+        summary: 中央のオーケストレーターLLMが複雑な要求を独立したサブタスクへ動的に分解し、隔離された専門ワーカーエージェントへ並列委譲して構造化結果を統合する設計。
+        prompt_example: "PRレビューにオーケストレーター・ワーカーパターンを実装してください。オーケストレーターが変更ファイルを領域別に分割し、セキュリティ・性能・API契約の読み取り専用ワーカーを並列起動してJSON結果を重複排除・統合してください。"
+
+  - id: human-in-the-loop
+    term: Human-in-the-Loop (HITL) Approval
+    tags:
+      - ai-engineering
+      - agents
+      - safety
+    related:
+      - durable-agent-execution
+      - tool-calling
+      - structured-agent-state
+      - step-up-authentication
+      - destructive-confirmation
+    translations:
+      en:
+        name: Human-in-the-Loop (HITL) Approval
+        summary: Pause agent execution at an explicit interrupt checkpoint before high-impact or irreversible tool calls (such as payments, deletions, or external emails) so a human can approve, edit arguments, or reject the action.
+        prompt_example: "Add a Human-in-the-Loop (HITL) interrupt gate before any tool marked `risk: 'high'` (like `issue_refund` or `send_customer_email`): persist the pending tool call to the database, notify the operator UI, and resume execution only upon signed approval."
+      zh-Hant:
+        name: 人工介入審批（HITL）
+        summary: 在代理即將執行高風險或不可逆工具呼叫（例如扣款、刪除資料或寄送外部郵件）前暫停並建立中斷檢查點，待人工核准、修改參數或駁回後再繼續執行。
+        prompt_example: "請為所有標記為 `risk: 'high'` 的工具（如 `issue_refund` 或 `send_customer_email`）加上人工介入審批（HITL）閘道：將待執行的工具呼叫持久化至資料庫，通知管理介面，待簽核通過後再恢復執行。"
+      ja:
+        name: ヒューマン・イン・ザ・ループ（HITL）承認ゲート
+        summary: 決済・データ削除・外部メール送信などの高リスクまたは不可逆なツール実行の直前でエージェントを中断し、人間が承認・引数修正・却下を行えるようにする仕組み。
+        prompt_example: "`risk: 'high'` と定義されたツール（`issue_refund` や `send_customer_email`）の実行前にHITL承認ゲートを追加してください。保留中の呼び出しをDBへ永続化して管理画面へ通知し、署名付き承認後にのみ再開してください。"
+
+  - id: durable-agent-execution
+    term: Durable Agent Execution
+    tags:
+      - ai-engineering
+      - agents
+      - reliability
+    related:
+      - human-in-the-loop
+      - idempotent-tool-design
+      - structured-agent-state
+      - saga-pattern
+      - idempotent-background-jobs
+    translations:
+      en:
+        name: Durable Agent Execution
+        summary: Persist every agent step, LLM response, and tool result as an append-only checkpoint so long-running or HITL-paused workflows survive process restarts and resume from the last completed step without replaying prior side effects.
+        prompt_example: "Run our multi-hour research agent on a durable execution engine (such as Temporal or a Postgres-backed state checkpointer) so every LLM turn and tool call is checkpointed by `run_id` and `step_index`, enabling crash recovery without re-running completed steps."
+      zh-Hant:
+        name: 持久化代理執行
+        summary: 將代理的每一步狀態、LLM 回應與工具結果以只增不改的檢查點持久化，讓長時運行或等待人工審批的工作流在程序重啟後能從最後完成點恢復，不重複觸發先前副作用。
+        prompt_example: "請將長時研究代理部署於持久化執行引擎（如 Temporal 或基於 Postgres 的狀態檢查點器），依 `run_id` 與 `step_index` 記錄每一輪模型與工具結果，確保當機恢復時不重跑已完成步驟。"
+      ja:
+        name: 永続エージェント実行（Durable Execution）
+        summary: 各ステップの状態・LLM応答・ツール結果を追記型チェックポイントとして永続化し、プロセス再起動やHITL待機後も完了済みステップを再実行せず安全に再開できる仕組み。
+        prompt_example: "長時間稼働するリサーチエージェントをTemporalやPostgresチェックポインター上の永続エージェント実行（Durable Execution）で構築し、`run_id` と `step_index` ごとに状態を保存して障害復旧時に完了済みステップを再実行しないようにしてください。"
+
+  - id: tool-sandboxing
+    term: Tool Execution Sandboxing
+    tags:
+      - ai-engineering
+      - agents
+      - security
+    related:
+      - tool-calling
+      - model-context-protocol
+      - loop-guard
+      - sandboxed-code-execution
+      - egress-filtering
+      - seccomp-apparmor
+    translations:
+      en:
+        name: Tool Execution Sandboxing
+        summary: Run agent-generated code, shell commands, or browser actions inside isolated, ephemeral microVMs or locked-down containers with strict CPU, memory, timeout, filesystem, and egress network limits.
+        prompt_example: "Execute agent-generated Python data-analysis scripts inside an ephemeral sandbox container (e.g., Firecracker/E2B/gVisor) with no outbound internet access, read-only input mounts, a 15-second timeout, and a 512MB RAM cap."
+      zh-Hant:
+        name: 工具執行沙箱隔離
+        summary: 將代理生成的程式碼、殼層指令或瀏覽器操作限制在短生命週期的隔離微虛擬機或鎖定容器中執行，並強制套用 CPU、記憶體、逾時、檔案系統與對外網路限制。
+        prompt_example: "請將代理產生的 Python 資料分析腳本放入短生命週期沙箱（如 Firecracker/E2B/gVisor）執行：禁止對外連網、輸入目錄設為唯讀、限制 15 秒逾時與 512MB 記憶體上限。"
+      ja:
+        name: ツール実行サンドボックス隔離
+        summary: エージェントが生成したコード・シェルコマンド・ブラウザ操作を、CPU・メモリ・タイムアウト・ファイルシステム・外部通信を厳格に制限した一時的なマイクロVMやコンテナ内で隔離実行する仕組み。
+        prompt_example: "エージェント生成のPython分析スクリプトをFirecracker/E2B/gVisor等の一時サンドボックス内で実行してください。外部インターネット通信を遮断し、入力は読み取り専用マウント、15秒タイムアウト・512MBメモリ上限を設定してください。"
+
+  - id: context-engineering
+    term: Context Engineering
+    tags:
+      - ai-engineering
+      - agents
+      - context
+    related:
+      - progressive-tool-disclosure
+      - context-compaction
+      - token-budgeting
+    translations:
+      en:
+        name: Context Engineering
+        summary: The systematic discipline of curating the exact set of instructions, tool schemas, retrieved memory, and compressed observations placed in an agent's context window on every turn to maximize reasoning reliability.
+        prompt_example: "Refactor the coding agent's turn builder around explicit context engineering: inject only the active task spec, recently edited file diffs, relevant episodic memories, and summarized tool logs rather than dumping raw unfiltered stdout into every turn."
+      zh-Hant:
+        name: 上下文工程
+        summary: 系統化策展代理每一輪上下文視窗內的指令、工具定義、檢索記憶與精簡觀察結果的工程實踐，藉此排除雜訊並最大化推理可靠度。
+        prompt_example: "請以明確的上下文工程（Context Engineering）原則重構程式代理的訊息組裝器：每輪僅注入當前任務規格、近期修改檔案差異、相關記憶與摘要後的工具日誌，而非直接塞入未過濾的原始標準輸出。"
+      ja:
+        name: コンテキストエンジニアリング
+        summary: エージェントの推論信頼性を最大化するため、各ターンでコンテキストウィンドウに投入する指示・ツール定義・記憶・圧縮済み観察結果を体系的に設計・選別するエンジニアリング手法。
+        prompt_example: "コーディングエージェントのターン構築処理をコンテキストエンジニアリング原則に沿ってリファクタリングしてください。生の標準出力をそのまま積むのではなく、現在の仕様・直近の差分・関連記憶・要約済みツールログのみを注入してください。"
+
+  - id: progressive-tool-disclosure
+    term: Progressive Tool Disclosure
+    tags:
+      - ai-engineering
+      - agents
+      - tools
+      - context
+    related:
+      - context-engineering
+      - model-context-protocol
+      - token-budgeting
+      - progressive-disclosure
+    translations:
+      en:
+        name: Progressive Tool Disclosure
+        summary: Expose only a minimal core set of tools (or a tool-search meta-tool) initially and dynamically load domain-specific tool schemas on demand, preventing context bloat and tool-selection confusion when dozens of integrations exist.
+        prompt_example: "Implement progressive tool disclosure for our 60-tool workspace assistant: start each session with only a `discover_tools` search tool and 4 core tools, then dynamically attach matched tool schemas into the active tool registry for subsequent turns."
+      zh-Hant:
+        name: 漸進式工具揭露
+        summary: 初始僅向模型提供精簡核心工具（或工具搜尋元工具），待需要時再動態載入特定領域的工具定義，避免數十個整合工具同時塞入上下文造成膨脹與誤選。
+        prompt_example: "請為擁有 60 個工具的工作區助理實作漸進式工具揭露（Progressive Tool Disclosure）：工作階段開始時只載入 `discover_tools` 搜尋工具與 4 個核心工具，後續再動態掛載命中的領域工具定義。"
+      ja:
+        name: 段階的ツール開示（Progressive Tool Disclosure）
+        summary: 初期状態では最小限のコアツールまたはツール検索メタツールのみを提示し、必要に応じて専門ツールのスキーマを動的ロードすることで、コンテキスト肥大化とツール選択ミスを防ぐ手法。
+        prompt_example: "60個のツールを持つワークスペースアシスタントに段階的ツール開示（Progressive Tool Disclosure）を実装してください。初期は `discover_tools` と4つの基本ツールのみを渡し、検索で一致したツールスキーマを後続ターンで動的に追加してください。"
+
+  - id: agent-handoff
+    term: Agent Handoff
+    tags:
+      - ai-engineering
+      - agents
+      - workflows
+    related:
+      - orchestrator-workers
+      - structured-agent-state
+      - context-engineering
+    translations:
+      en:
+        name: Agent Handoff
+        summary: Explicitly transfer conversation ownership, scoped tool permissions, and a concise typed state payload from one specialized agent to another (e.g., from triage to billing specialist) without leaking irrelevant history.
+        prompt_example: "Implement an explicit `handoff_to_agent` tool that transfers control from the Triage Agent to the Billing Specialist Agent with a validated `{ customer_id, intent, verified_facts }` payload and switches the active system prompt and tool allowlist."
+      zh-Hant:
+        name: 代理交接（Agent Handoff）
+        summary: 將對話主控權、限定範圍的工具權限與精簡的型別化狀態載荷從一個專責代理明確移交給另一個代理（例如從分流代理移交給帳務專員代理），同時避免無關歷史造成干擾。
+        prompt_example: "請實作明確的 `handoff_to_agent` 工具，將控制權從分流代理交接（Agent Handoff）給帳務專員代理：傳遞經驗證的 `{ customer_id, intent, verified_facts }` 狀態載荷，並切換生效的系統提示與工具白名單。"
+      ja:
+        name: エージェントハンドオフ
+        summary: 会話の主導権・限定されたツール権限・型付きの要約状態ペイロードを、専門エージェント間（トリアージから請求担当など）で明示的に引き継ぐ仕組み。
+        prompt_example: "トリアージエージェントから請求専門エージェントへ制御を移す `handoff_to_agent` ツールを実装してください。検証済みの `{ customer_id, intent, verified_facts }` ペイロードを引き渡し、有効なシステムプロンプトとツール許可リストを切り替えてください。"
+
+  - id: episodic-memory
+    term: Episodic & Semantic Agent Memory
+    tags:
+      - ai-engineering
+      - agents
+      - memory
+    related:
+      - context-engineering
+      - metadata-filtering
+      - context-compaction
+    translations:
+      en:
+        name: Episodic & Semantic Agent Memory
+        summary: Persist structured long-term memories across sessions—distinguishing episodic records of past task outcomes from semantic facts/preferences—with scoped retrieval, decay, and user-editable forgetting.
+        prompt_example: "Add cross-session episodic and semantic memory scoped by `user_id`: after each session ends, extract verified user preferences and solved-issue summaries into a memory store with timestamps, retrieve top-5 relevant memories at session start, and expose a delete API."
+      zh-Hant:
+        name: 情節與語意代理記憶
+        summary: 跨工作階段持久化結構化長期記憶——區分過往任務經驗（情節記憶）與穩定事實偏好（語意記憶）——並支援權限範圍檢索、時效衰減與使用者可控刪除。
+        prompt_example: "請實作依 `user_id` 隔離的跨工作階段情節與語意代理記憶（Episodic & Semantic Agent Memory）：每次會話結束後萃取使用者偏好與已解決問題摘要並加上時間戳，開新會話時檢索前 5 筆相關記憶，並提供刪除 API。"
+      ja:
+        name: エピソード記憶・意味記憶（エージェントメモリ）
+        summary: 過去のタスク結果（エピソード記憶）と安定した事実・好み（意味記憶）を区別してセッション横断で永続化し、スコープ付き検索・時間減衰・ユーザーによる削除を可能にする記憶アーキテクチャ。
+        prompt_example: "`user_id` で隔離されたセッション横断のエピソード記憶・意味記憶を実装してください。セッション終了時にユーザーの好みと解決済み課題の要約をタイムスタンプ付きで保存し、次回開始時に上位5件を取得しつつ削除APIも提供してください。"
+
+  - id: reflection-and-self-correction
+    term: Reflection & Self-Correction
+    tags:
+      - ai-engineering
+      - agents
+      - reliability
+    related:
+      - evaluator-optimizer-loop
+      - react-loop
+      - loop-guard
+    translations:
+      en:
+        name: Reflection & Self-Correction
+        summary: Feed concrete external verification signals—such as TypeScript compiler errors, failing unit tests, linter diagnostics, or SQL syntax errors—back into the agent loop so it repairs its own output grounded in real feedback.
+        prompt_example: "Add a self-correction loop to the code-patch agent that runs `tsc --noEmit` and affected unit tests after every edit, feeding only the failing diagnostics and stack traces back to the model for up to 3 repair attempts."
+      zh-Hant:
+        name: 反思與自我修正
+        summary: 將具體的外部驗證訊號（如 TypeScript 編譯錯誤、單元測試失敗、Linter 診斷或 SQL 語法錯誤）回饋進代理迴圈，讓模型依據真實回饋自動修復自身輸出。
+        prompt_example: "請在程式碼修補代理中加入反思與自我修正（Reflection & Self-Correction）迴圈：每次編輯後自動執行 `tsc --noEmit` 與受影響的單元測試，僅將失敗診斷與堆疊追蹤回饋給模型，最多嘗試修復 3 次。"
+      ja:
+        name: リフレクションと自己修正
+        summary: TypeScriptコンパイルエラー・失敗したユニットテスト・リンター警告・SQL構文エラーなどの具体的な外部検証シグナルをエージェントループへ返し、実測フィードバックに基づいて出力を自律修復させる手法。
+        prompt_example: "コードパッチエージェントに自己修正ループを追加してください。編集ごとに `tsc --noEmit` と関連テストを実行し、失敗した診断結果とスタックトレースのみをモデルへ返して最大3回まで自動修復させてください。"
+
+  - id: loop-guard
+    term: Loop Guard & Step Budget
+    tags:
+      - ai-engineering
+      - agents
+      - safety
+      - cost
+    related:
+      - react-loop
+      - token-budgeting
+      - tool-sandboxing
+    translations:
+      en:
+        name: Loop Guard & Step Budget
+        summary: Enforce hard caps on agent iterations, wall-clock duration, and total spend, paired with cycle detection that aborts or escalates when the agent repeats identical failing tool calls.
+        prompt_example: "Implement a loop guard in the agent runner that enforces `max_steps: 12`, `max_cost_usd: 0.50`, and detects when the same `(tool_name, args_hash)` is invoked twice consecutively, injecting a recovery hint or aborting cleanly."
+      zh-Hant:
+        name: 迴圈防護與步數預算
+        summary: 對代理迭代次數、執行總時長與最高花費設定硬性上限，並搭配重複偵測機制，在代理反覆呼叫相同失敗工具時即時中止或升級交由人工處理。
+        prompt_example: "請在代理執行器中加入迴圈防護與步數預算（Loop Guard & Step Budget）：設定 `max_steps: 12`、`max_cost_usd: 0.50`，若偵測到連續兩次呼叫相同的 `(tool_name, args_hash)`，則注入引導提示或安全中止。"
+      ja:
+        name: ループガードとステップ予算
+        summary: エージェントの最大反復回数・実行時間・総コストに厳格な上限を設け、同一の失敗ツール呼び出しが繰り返された際に検知して中断またはエスカレーションする安全装置。
+        prompt_example: "エージェントランナーにループガードとステップ予算（Loop Guard & Step Budget）を実装してください。`max_steps: 12`、`max_cost_usd: 0.50` を強制し、同一 `(tool_name, args_hash)` が連続2回呼ばれたら回復ヒントを注入するか安全に中断してください。"
+
+  - id: idempotent-tool-design
+    term: Idempotent Tool Design
+    tags:
+      - ai-engineering
+      - agents
+      - tools
+      - reliability
+    related:
+      - idempotency
+      - tool-calling
+      - durable-agent-execution
+      - idempotent-background-jobs
+    translations:
+      en:
+        name: Idempotent Tool Design
+        summary: Design state-mutating agent tools to accept deterministic idempotency keys and return current state on retries so network timeouts, model retries, or workflow replays never create duplicate tickets, charges, or emails.
+        prompt_example: "Refactor all write tools (`create_ticket`, `send_slack_alert`, `update_subscription`) for idempotent tool design by deriving a deterministic `idempotency_key` from `(run_id, step_index, tool_name)` and deduplicating calls at the API boundary."
+      zh-Hant:
+        name: 冪等工具設計
+        summary: 讓會改變外部狀態的代理工具接受確定性冪等金鑰並在重試時回傳既有結果，避免網路逾時、模型重試或工作流重播導致重複開單、重複扣款或重複寄信。
+        prompt_example: "請以冪等工具設計（Idempotent Tool Design）重構所有寫入型工具（`create_ticket`、`send_slack_alert`、`update_subscription`）：由 `(run_id, step_index, tool_name)` 推導確定性 `idempotency_key` 並在 API 邊界去重。"
+      ja:
+        name: べき等ツール設計
+        summary: 状態を変更するエージェントツールに決定的なべき等キーを受け取らせ、ネットワークタイムアウトやリトライ・ワークフロー再実行時にチケット重複作成や二重課金が起きないようにする設計。
+        prompt_example: "すべての書き込み系ツール（`create_ticket`、`send_slack_alert`、`update_subscription`）をべき等ツール設計にリファクタリングしてください。`(run_id, step_index, tool_name)` から決定的な `idempotency_key` を生成し、API境界で重複排除してください。"
+
+  - id: parallel-tool-execution
+    term: Parallel Tool Execution
+    tags:
+      - ai-engineering
+      - agents
+      - performance
+    related:
+      - tool-calling
+      - time-to-first-token
+      - bounded-worker-pool
+      - structured-concurrency
+    translations:
+      en:
+        name: Parallel Tool Execution
+        summary: Execute multiple independent tool calls emitted in a single LLM turn concurrently (e.g., via `Promise.allSettled`) while preserving per-call result ordering and isolating individual tool failures.
+        prompt_example: "Update the agent dispatcher to run read-only tool calls returned in the same assistant turn concurrently using `Promise.allSettled` with a concurrency cap of 5, mapping each result back to its exact `tool_call_id`."
+      zh-Hant:
+        name: 並行工具執行
+        summary: 將單一 LLM 回合中產出的多個互不相依工具呼叫以並行方式執行（例如透過 `Promise.allSettled`），同時維持各呼叫結果的對應順序並隔離單一工具失敗。
+        prompt_example: "請更新代理分派器，讓同一回合中回傳的多個唯讀工具呼叫透過 `Promise.allSettled` 並行執行（並行上限設為 5），並將每筆結果精確對應回各自的 `tool_call_id`。"
+      ja:
+        name: 並列ツール実行
+        summary: 1回のLLMターンで発行された複数の独立ツール呼び出しを `Promise.allSettled` 等で並列実行し、個別ツールの失敗を隔離しながら各 `tool_call_id` へ結果を正しく対応づける手法。
+        prompt_example: "同一ターンで返された読み取り専用ツール呼び出しを同時実行上限5の `Promise.allSettled` で並列実行するようディスパッチャーを更新し、各結果を対応する `tool_call_id` にマッピングしてください。"
+
+  - id: structured-agent-state
+    term: Typed State Graph
+    tags:
+      - ai-engineering
+      - agents
+      - architecture
+    related:
+      - plan-and-execute
+      - durable-agent-execution
+      - human-in-the-loop
+      - state-machine
+    translations:
+      en:
+        name: Typed State Graph
+        summary: Model an agent workflow as an explicit finite state machine or directed graph with a schema-validated state object and deterministic transition edges, keeping control flow predictable instead of relying purely on open-ended prompts.
+        prompt_example: "Model our customer onboarding workflow as a typed state graph with explicit nodes (`classify`, `gather_docs`, `verify_kyc`, `escalate`, `complete`), Zod-validated state transitions, and deterministic routing edges based on tool outputs."
+      zh-Hant:
+        name: 型別化狀態圖
+        summary: 將代理工作流建模為具備明確結構驗證狀態物件與確定性轉換邊的有限狀態機或有向圖，讓控制流程可預測、可測試，而非完全依賴開放式提示詞。
+        prompt_example: "請將客戶開戶工作流建模為型別化狀態圖（Typed State Graph），定義明確節點（`classify`、`gather_docs`、`verify_kyc`、`escalate`、`complete`）、Zod 驗證的狀態轉換，以及依工具輸出決定的確定性路由邊。"
+      ja:
+        name: 型付きステートグラフ
+        summary: スキーマ検証された状態オブジェクトと決定的な遷移エッジを持つ有限状態機械・有向グラフとしてエージェントワークフローを定義し、自由なプロンプト任せにせず制御フローを予測可能にする設計。
+        prompt_example: "顧客オンボーディングワークフローを型付きステートグラフ（Typed State Graph）として設計してください。`classify`・`gather_docs`・`verify_kyc`・`escalate`・`complete` ノードとZod検証済みの状態遷移、ツール結果に基づく決定的ルーティングを実装してください。"

@@ -1,0 +1,432 @@
+domain: game-dev
+topic: physics
+title:
+  en: Physics, Simulation & Spatial Queries
+  zh-Hant: 物理模擬與空間查詢
+  ja: 物理シミュレーションと空間クエリ
+description:
+  en: Simulation loops, collision algorithms, spatial indexing structures, and locomotion techniques that keep gameplay physics stable, accurate, and fast.
+  zh-Hant: 確保遊戲物理穩定、碰撞精確且查詢高速的模擬迴圈、碰撞演算法、空間索引結構與移動技術。
+  ja: ゲーム物理の安定性・衝突精度・検索速度を支えるシミュレーションループ、衝突判定アルゴリズム、空間分割構造、移動制御技術。
+terms:
+  - id: fixed-timestep-accumulator
+    term: Fixed Timestep Accumulator
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - deterministic-lockstep-physics
+      - spring-damper-camera
+      - request-animation-frame
+    translations:
+      en:
+        name: Fixed Timestep Accumulator
+        summary: Decoupling physics updates from variable render frame rates by accumulating elapsed frame time, stepping physics in fixed increments (e.g., 1/60s), and interpolating rendered transforms by the leftover fraction.
+        prompt_example: "Refactor the game loop to use a fixed timestep accumulator (`FIXED_DT = 1 / 60`, clamped max frame delta `0.25s`) for physics updates, and interpolate visual positions between `prevTransform` and `currTransform` using `accumulator / FIXED_DT`."
+      zh-Hant:
+        name: 固定時間步長累加器
+        summary: 透過累加每幀耗時、以固定步長（如 1/60 秒）推進物理模擬，並以剩餘時間比例插值渲染位置，徹底解除物理行為對浮動幀率的依賴。
+        prompt_example: "請將遊戲主迴圈重構為固定時間步長累加器（`FIXED_DT = 1 / 60`，單幀上限 `0.25s`）來驅動物理更新，並以 `accumulator / FIXED_DT` 在 `prevTransform` 與 `currTransform` 之間插值繪製畫面。"
+      ja:
+        name: 固定タイムステップ・アキュムレータ
+        summary: 経過時間を蓄積して一定間隔（例：1/60秒）で物理更新を回し、余剰時間の割合で描画座標を補間することで、可変フレームレートでも安定した物理挙動を保つループ設計。
+        prompt_example: "ゲームループを固定タイムステップ・アキュムレータ（`FIXED_DT = 1 / 60`、最大フレームデルタ `0.25s` にクランプ）へリファクタリングし、描画位置は `accumulator / FIXED_DT` で前回と今回の変換を補間してください。"
+
+  - id: continuous-collision-detection
+    term: Continuous Collision Detection (CCD)
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - swept-aabb
+      - raycast-and-shapecast
+    translations:
+      en:
+        name: Continuous Collision Detection (CCD)
+        summary: Sweeping a collider along its displacement vector between frames to find the exact time of impact, preventing fast projectiles or dashing characters from tunneling through thin walls.
+        prompt_example: "Enable continuous collision detection (CCD) on high-speed projectiles by sweeping a capsule from `prevPosition` to `nextPosition` each physics step so bullets never tunnel through 1-tile-thick walls."
+      zh-Hant:
+        name: 連續碰撞檢測（CCD）
+        summary: 沿著物體在兩幀之間的移動軌跡掃描碰撞體以找出精確撞擊時間，防止高速子彈或衝刺角色直接穿透薄牆（穿模）。
+        prompt_example: "請為高速投射物實作連續碰撞檢測（CCD）：每次物理步進時從 `prevPosition` 到 `nextPosition` 進行膠囊體掃描，確保子彈不會穿透單格厚度的牆面。"
+      ja:
+        name: 連続衝突判定（CCD）
+        summary: フレーム間の移動軌跡に沿ってコライダーをスイープして正確な衝突時刻を求めることで、高速な弾丸やダッシュ中のキャラが薄い壁をすり抜けるトンネリングを防ぐ手法。
+        prompt_example: "高速弾に連続衝突判定（CCD）を導入してください。各物理ステップで `prevPosition` から `nextPosition` へカプセルスイープを行い、1タイル厚の壁をすり抜けないようにしてください。"
+
+  - id: spatial-hash-grid
+    term: Spatial Hash Grid
+    tags:
+      - game-dev
+      - physics
+      - spatial-indexing
+      - performance
+    related:
+      - quadtree-and-octree
+      - bounding-volume-hierarchy
+    translations:
+      en:
+        name: Spatial Hash Grid
+        summary: Partitioning 2D or 3D world space into uniform cells mapped via a hash function so broad-phase collision checks and neighbor lookups run in near O(1) time for thousands of moving entities.
+        prompt_example: "Replace the O(n²) pairwise enemy collision loop with a 2D spatial hash grid sized to `2x` the largest entity diameter, querying only the 9 surrounding cells per entity each tick."
+      zh-Hant:
+        name: 空間雜湊網格
+        summary: 將 2D 或 3D 世界劃分為均勻格網並以雜湊表索引，讓數千個動態實體的粗略碰撞篩選與鄰近查詢接近 O(1) 時間複雜度。
+        prompt_example: "請將 O(n²) 的敵人兩兩碰撞迴圈替換為 2D 空間雜湊網格（Spatial Hash Grid），格網邊長設為最大實體直徑的 2 倍，每幀僅查詢周圍 9 宮格內的候選實體。"
+      ja:
+        name: 空間ハッシュグリッド
+        summary: 2D/3D空間を均等なセルに分割してハッシュテーブルで管理し、多数の動的エンティティに対する広域衝突判定や近傍探索をほぼO(1)で処理するデータ構造。
+        prompt_example: "O(n²)の敵同士の総当たり衝突ループを2D空間ハッシュグリッド（Spatial Hash Grid）に置き換えてください。セル幅は最大エンティティ径の2倍とし、毎tick周囲9セルのみを照会してください。"
+
+  - id: quadtree-and-octree
+    term: Quadtree & Octree
+    tags:
+      - game-dev
+      - physics
+      - spatial-indexing
+    related:
+      - spatial-hash-grid
+      - bounding-volume-hierarchy
+    translations:
+      en:
+        name: Quadtree & Octree
+        summary: Hierarchical tree structures that recursively subdivide 2D (4 quadrants) or 3D (8 octants) space only where objects cluster, accelerating range queries and culling across unevenly distributed worlds.
+        prompt_example: "Implement a loose quadtree for the open-world 2D map with a max bucket capacity of 8 entities and max depth of 6 so range queries and viewport culling avoid scanning off-screen regions."
+      zh-Hant:
+        name: 四叉樹與八叉樹
+        summary: 僅在物件密集區域遞迴細分 2D（四象限）或 3D（八卦限）空間的階層樹狀結構，適合加速分布不均的大世界範圍查詢與視錐剔除。
+        prompt_example: "請為 2D 開放世界地圖實作寬鬆四叉樹（Loose Quadtree），設定單節點上限 8 個實體、最大深度 6，讓範圍查詢與視野剔除無須掃描畫面外的區域。"
+      ja:
+        name: 四分木・八分木
+        summary: オブジェクトが集中する領域だけを2Dなら4分割、3Dなら8分割で再帰的に細分化し、密度に偏りがある広大なワールドの範囲検索やカリングを高速化する木構造。
+        prompt_example: "2Dオープンワールドマップ向けにルーズ四分木（Quadtree）を実装してください。ノード容量上限を8エンティティ・最大深度を6とし、範囲検索や視界カリングで画面外を走査しないようにしてください。"
+
+  - id: bounding-volume-hierarchy
+    term: Bounding Volume Hierarchy (BVH)
+    tags:
+      - game-dev
+      - physics
+      - spatial-indexing
+    related:
+      - quadtree-and-octree
+      - raycast-and-shapecast
+    translations:
+      en:
+        name: Bounding Volume Hierarchy (BVH)
+        summary: Organizing scene geometry into a binary tree of tight nested bounding boxes (AABBs) so raycasts, broad-phase collisions, and visibility tests discard entire subtrees in logarithmic time.
+        prompt_example: "Build a dynamic AABB tree (BVH) with fat bounding boxes enlarged by a velocity margin so moving colliders only trigger tree re-insertion when they leave their fat AABB."
+      zh-Hant:
+        name: 包圍體階層樹（BVH）
+        summary: 將場景幾何組織為緊密嵌套的軸對齊包圍盒二元樹，讓射線檢測、粗略碰撞篩選與可見性測試能以對數時間快速剔除整個子樹。
+        prompt_example: "請實作動態 AABB 包圍體階層樹（BVH），為移動碰撞體加上依速度擴張的寬裕包圍盒（Fat AABB），僅在實體移出寬裕邊界時才重新插入節點。"
+      ja:
+        name: バウンディングボリューム階層（BVH）
+        summary: シーン内のオブジェクトを入れ子の境界ボックス（AABB）二分木として整理し、レイキャストや広域衝突判定で不要な部分木を対数時間で枝刈りする空間構造。
+        prompt_example: "速度に応じた余白を持つファットAABBを使った動的BVH（AABBツリー）を構築してください。移動するコライダーがファットAABBから出たときだけ再挿入するようにしてください。"
+
+  - id: separating-axis-theorem
+    term: Separating Axis Theorem (SAT)
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - gjk-and-epa
+      - swept-aabb
+    translations:
+      en:
+        name: Separating Axis Theorem (SAT)
+        summary: Testing whether two convex polygons or polyhedra intersect by projecting both onto every candidate edge normal; if any axis has a gap they do not collide, otherwise the smallest overlap yields the Minimum Translation Vector (MTV).
+        prompt_example: "Implement 2D Separating Axis Theorem (SAT) collision between oriented bounding boxes (OBBs) and convex polygons, returning both a boolean hit flag and the Minimum Translation Vector (MTV) for depenetration."
+      zh-Hant:
+        name: 分離軸定理（SAT）
+        summary: 將兩個凸多邊形或凸多面體投影到所有候選邊法線上檢查是否出現空隙；若無空隙則必定重疊，且最小重疊軸即為推出所需的最小平移向量（MTV）。
+        prompt_example: "請實作 2D 分離軸定理（SAT）以檢測旋轉包圍盒（OBB）與凸多邊形的碰撞，並同時回傳是否碰撞以及用於解除穿透的最小平移向量（MTV）。"
+      ja:
+        name: 分離軸定理（SAT）
+        summary: 2つの凸多角形・凸多面体を各辺の法線軸へ射影し、隙間がある軸が1つでもあれば非衝突、なければ最小重なり軸から最小移動ベクトル（MTV）を算出する衝突判定法。
+        prompt_example: "回転バウンディングボックス（OBB）と凸多角形間の2D分離軸定理（SAT）を実装し、衝突有無とめり込み解消用の最小移動ベクトル（MTV）を返すようにしてください。"
+
+  - id: gjk-and-epa
+    term: GJK & EPA Collision
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - separating-axis-theorem
+      - continuous-collision-detection
+    translations:
+      en:
+        name: GJK & EPA Collision
+        summary: Using the Gilbert-Johnson-Keerthi (GJK) algorithm to test convex shape intersection via support functions on their Minkowski difference, paired with the Expanding Polytope Algorithm (EPA) to compute exact penetration depth and contact normal.
+        prompt_example: "Implement a 3D GJK intersection test using shape `support(dir)` functions for capsules, spheres, and convex hulls, and invoke EPA only on hit to extract the penetration normal and depth."
+      zh-Hant:
+        name: GJK 與 EPA 碰撞演算法
+        summary: 利用支撐函式在閔可夫斯基差上以 GJK 演算法高速判定任意凸體是否相交，並在確認相交後以擴展多胞體演算法（EPA）求得精確穿透深度與接觸法線。
+        prompt_example: "請使用形狀的 `support(dir)` 支撐函式實作 3D GJK 相交檢測（支援膠囊體、球體與凸包），並僅在確認碰撞時呼叫 EPA 計算穿透法線與深度。"
+      ja:
+        name: GJK・EPA衝突アルゴリズム
+        summary: ミンコフスキー差上のサポート関数を使って任意の凸形状の交差を高速判定するGJKと、衝突時に正確なめり込み深度・接触法線を求めるEPAの組み合わせ。
+        prompt_example: "カプセル・球・凸包の `support(dir)` 関数を用いた3D GJK交差判定を実装し、衝突が確定した場合のみEPAを呼び出して貫通法線と深度を取得してください。"
+
+  - id: swept-aabb
+    term: Swept AABB Collision
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - continuous-collision-detection
+      - kinematic-character-controller
+    translations:
+      en:
+        name: Swept AABB Collision
+        summary: Computing exact entry/exit times and contact normals for a moving Axis-Aligned Bounding Box against static tiles using Minkowski sum expansion, enabling crisp sliding movement along walls and floors.
+        prompt_example: "Implement swept AABB collision resolution for the 2D tilemap: sort candidate tile hits by earliest time-of-impact (`tEntry`) and slide the remaining velocity along the hit surface normal."
+      zh-Hant:
+        name: 掃描軸對齊包圍盒碰撞（Swept AABB）
+        summary: 透過閔可夫斯基和擴張計算移動中軸對齊包圍盒撞擊靜態地塊的精確接觸時間與法線，讓角色沿牆面與地面平滑滑動且不卡角。
+        prompt_example: "請為 2D 瓦片地圖實作 Swept AABB 碰撞解析：依最早撞擊時間（`tEntry`）排序候選地塊，並將剩餘速度沿撞擊面法線投影以實現平滑貼牆滑動。"
+      ja:
+        name: スイープAABB衝突判定
+        summary: ミンコフスキー和を利用して移動する軸並行バウンディングボックスと静的タイルの正確な接触時刻・法線を算出し、壁や床に沿った引っかかりのないスライド移動を実現する手法。
+        prompt_example: "2Dタイルマップ向けにスイープAABB衝突解決を実装してください。衝突候補タイルを最早接触時刻（`tEntry`）順にソートし、残余速度を接触法線に沿ってスライドさせてください。"
+
+  - id: verlet-integration
+    term: Verlet Integration
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - inverse-kinematics
+    translations:
+      en:
+        name: Verlet Integration
+        summary: Updating particle positions from their current and previous positions (`next = curr + (curr - prev) + acc * dt²`) without explicit velocity variables, making iterative distance and pin constraints rock-solid for ropes, capes, and cloth.
+        prompt_example: "Build a 2D cape and rope physics solver using Verlet integration with 6 distance-constraint relaxation iterations per fixed step and pinned anchor vertices attached to the character's shoulders."
+      zh-Hant:
+        name: 韋爾萊積分（Verlet Integration）
+        summary: 直接以當前與上一幀位置推導新位置而不顯式儲存速度，讓多輪距離約束與錨點固定極為穩定，廣泛用於布料、披風與繩索模擬。
+        prompt_example: "請使用韋爾萊積分（Verlet Integration）實作 2D 披風與繩索物理：每個固定步長執行 6 次距離約束鬆弛迭代，並將頂端錨點固定於角色肩膀。"
+      ja:
+        name: ベルレ積分（Verlet Integration）
+        summary: 速度を明示的に持たず現在位置と前フレーム位置の差分から次位置を更新する数値積分法。距離制約や固定ピンとの相性が極めて良く、マント・布・ロープ表現に多用される。
+        prompt_example: "ベルレ積分（Verlet Integration）で2Dマントとロープの物理ソルバーを実装してください。固定ステップごとに6回の距離制約緩和を回し、上端頂点をキャラクターの肩にピン固定してください。"
+
+  - id: inverse-kinematics
+    term: Inverse Kinematics (IK)
+    tags:
+      - game-dev
+      - animation
+      - physics
+    related:
+      - ragdoll-blending
+      - raycast-and-shapecast
+    translations:
+      en:
+        name: Inverse Kinematics (IK)
+        summary: Solving joint rotations backward from a desired end-effector target position (using analytical 2-bone IK or FABRIK/CCD) so character feet plant naturally on slopes and hands grip objects accurately.
+        prompt_example: "Add a 2-bone analytical Inverse Kinematics (IK) foot placement pass: raycast downward from each ankle to find terrain height and normal, then adjust hip offset and knee pole vectors to plant both feet on slopes."
+      zh-Hant:
+        name: 反向運動學（IK）
+        summary: 從末端效應器（手或腳）的目標位置反推各關節旋轉角度（如兩段解析 IK 或 FABRIK），讓角色雙腳自然貼合斜坡與階梯、雙手精準抓握物件。
+        prompt_example: "請加入兩段解析反向運動學（2-Bone IK）腳部貼地系統：從左右腳踝向下發射射線取得地形高度與法線，再調整骨盆偏移與膝蓋極向量使雙腳自然踩在斜坡上。"
+      ja:
+        name: インバースキネマティクス（IK）
+        summary: 手先や足先などのエンドエフェクタ目標位置から各関節の回転角を逆算（2ボーン解析IKやFABRIK等）し、坂道への自然な接地や正確な把持を実現する技術。
+        prompt_example: "2ボーン解析インバースキネマティクス（IK）による足接地処理を追加してください。各足首から下方へレイキャストして地形高さと法線を取得し、腰オフセットと膝ポールベクトルを調整してください。"
+
+  - id: ragdoll-blending
+    term: Active Ragdoll & Pose Blending
+    tags:
+      - game-dev
+      - animation
+      - physics
+    related:
+      - inverse-kinematics
+      - state-machine
+    translations:
+      en:
+        name: Active Ragdoll & Pose Blending
+        summary: Driving physics-simulated ragdoll joints toward keyframed target poses with spring motors or blending bone transforms between physics and animation for realistic hit flinches and seamless get-up transitions.
+        prompt_example: "Implement partial ragdoll pose blending for upper-body hit reactions: drive spine and arm joints with PD torque springs toward the animated pose and smoothly blend ragdoll weight from `1.0` back to `0.0` over `0.4s`."
+      zh-Hant:
+        name: 主動布娃娃與姿態混合
+        summary: 以彈簧馬達驅動物理布娃娃關節貼近關鍵幀動畫，或在物理與動畫骨架間平滑混合權重，打造自然的受擊踉蹌與倒地起身過渡。
+        prompt_example: "請實作上半身受擊反應的部分布娃娃姿態混合（Ragdoll Blending）：以 PD 力矩彈簧驅動脊椎與手臂關節朝向動畫姿態，並在 `0.4s` 內將布娃娃權重從 `1.0` 平滑過渡回 `0.0`。"
+      ja:
+        name: アクティブラグドールとポーズブレンド
+        summary: 物理シミュレーションされたラグドール関節をバネモーターでキーフレーム姿勢へ追従させたり、物理とアニメのボーン変換をブレンドして自然な被弾反応や起き上がりを実現する技法。
+        prompt_example: "上半身の被弾リアクション用に部分ラグドール・ポーズブレンドを実装してください。背骨と腕のジョイントをPDトルクバネでアニメ姿勢へ追従させ、`0.4s` かけてラグドール重みを `1.0` から `0.0` へ戻してください。"
+
+  - id: steering-behaviors
+    term: Steering Behaviors & Boids
+    tags:
+      - game-dev
+      - ai
+      - locomotion
+    related:
+      - spatial-hash-grid
+      - flow-field-pathfinding
+    translations:
+      en:
+        name: Steering Behaviors & Boids
+        summary: Composing local steering forces—such as seek, arrive, flee, separation, alignment, cohesion, and obstacle avoidance—so autonomous agents and flocks move fluidly without rigid rail paths.
+        prompt_example: "Implement Reynolds steering behaviors for swarming enemies: combine `arrive` toward the player, `separation` from neighbors queried via the spatial hash grid, and ray-whisker `obstacleAvoidance` clamped to `maxForce`."
+      zh-Hant:
+        name: 轉向行為與群聚演算法（Boids）
+        summary: 組合尋標、減速抵達、逃離、分離、對齊、凝聚與避障等局部轉向力向量，讓敵人群體與 NPC 呈現自然流暢、不互相重疊的移動軌跡。
+        prompt_example: "請為群聚敵人實作 Reynolds 轉向行為（Steering Behaviors）：結合朝向玩家的 `arrive`、透過空間雜湊網格計算鄰居的 `separation` 以及射線觸鬚 `obstacleAvoidance`，並以 `maxForce` 限制合力。"
+      ja:
+        name: ステアリングビヘイビアとボイド
+        summary: 追跡・到着・逃避・分離・整列・結合・障害物回避といった局所的な操舵力を合成し、自律エージェントや群れに滑らかで自然な移動を生み出す手法。
+        prompt_example: "群れで動く敵にReynoldsのステアリングビヘイビアを実装してください。プレイヤーへの `arrive`、空間ハッシュグリッドで取得した近傍との `separation`、レイによる `obstacleAvoidance` を合成し `maxForce` でクランプしてください。"
+
+  - id: navigation-mesh
+    term: Navigation Mesh (NavMesh)
+    tags:
+      - game-dev
+      - ai
+      - pathfinding
+    related:
+      - flow-field-pathfinding
+      - steering-behaviors
+    translations:
+      en:
+        name: Navigation Mesh (NavMesh)
+        summary: Representing walkable world geometry as a graph of connected convex polygons so A* pathfinding searches far fewer nodes than a grid and funnel string-pulling produces natural straight-line paths.
+        prompt_example: "Implement A* pathfinding over a 2D Navigation Mesh of convex polygons, followed by the Simple Stupid Funnel Algorithm to smooth polygon portal crossings into minimal corner-hugging waypoints."
+      zh-Hant:
+        name: 導航網格（NavMesh）
+        summary: 將可行走區域表達為相連的凸多邊形圖結構，大幅減少 A* 尋路節點數量，並結合漏斗演算法拉直路徑，產生自然貼角的移動路線。
+        prompt_example: "請在 2D 凸多邊形導航網格（NavMesh）上實作 A* 尋路，並套用漏斗演算法（Funnel Algorithm）將穿越多邊形門戶的節點拉直為最短貼角路徑點。"
+      ja:
+        name: ナビゲーションメッシュ（NavMesh）
+        summary: 歩行可能領域を連結した凸多角形グラフとして表現し、グリッドよりはるかに少ないノード数でA*探索を行い、ファネルアルゴリズムで自然な最短経路へ平滑化する手法。
+        prompt_example: "2D凸多角形のナビゲーションメッシュ（NavMesh）上でA*経路探索を実装し、さらにファネルアルゴリズム（Simple Stupid Funnel Algorithm）でポータル通過点を滑らかな最短ウェイポイントへ変換してください。"
+
+  - id: flow-field-pathfinding
+    term: Flow Field Pathfinding
+    tags:
+      - game-dev
+      - ai
+      - pathfinding
+      - performance
+    related:
+      - navigation-mesh
+      - steering-behaviors
+    translations:
+      en:
+        name: Flow Field Pathfinding
+        summary: Precomputing a single Dijkstra integration cost grid and normalized direction vector field toward a shared target so hundreds or thousands of RTS or horde units pathfind via O(1) cell lookups.
+        prompt_example: "Replace per-unit A* calls in the tower defense wave with a Flow Field: compute one Dijkstra integration field from the player's base whenever a turret is placed, generate unit-length flow vectors per tile, and steer all enemies by sampling their current cell."
+      zh-Hant:
+        name: 流場尋路（Flow Field）
+        summary: 針對共同目標預先計算一次 Dijkstra 整合代價場與單位方向向量場，讓數百至數千個塔防或即時戰略單位皆能以 O(1) 查表完成尋路。
+        prompt_example: "請將塔防波次的單體 A* 尋路改為流場尋路（Flow Field）：僅在建造砲塔時從玩家基地計算一次 Dijkstra 整合場並產生每格單位方向向量，讓所有敵人直接取樣所在格向量移動。"
+      ja:
+        name: フローフィールド経路探索
+        summary: 共通の目的地に対してダイクストラ統合コスト場と正規化方向ベクトル場を1回だけ計算し、数百〜数千体のRTS・大群ユニットがO(1)のセル参照で移動できる経路探索手法。
+        prompt_example: "タワーディフェンスの個別A*探索をフローフィールド（Flow Field）に置き換えてください。タレット配置時に拠点からダイクストラ統合場と各タイルの方向ベクトルを1回生成し、全敵ユニットが現在セルのベクトルを参照して移動するようにしてください。"
+
+  - id: raycast-and-shapecast
+    term: Raycast & Shapecast Queries
+    tags:
+      - game-dev
+      - physics
+      - collision
+    related:
+      - continuous-collision-detection
+      - collision-layers-and-masks
+      - bounding-volume-hierarchy
+    translations:
+      en:
+        name: Raycast & Shapecast Queries
+        summary: Projecting mathematical rays (for hitscan weapons and line of sight) or sweeping volumetric shapes like spheres and capsules (for ground checks and thick attacks) against filtered collision layers.
+        prompt_example: "Replace the single downward ground-check raycast with a short downward sphere-cast (`radius = colliderRadius * 0.9`) filtered to the `GROUND` layer so the player stays grounded cleanly on narrow ledge edges."
+      zh-Hant:
+        name: 射線與形狀掃描查詢
+        summary: 向指定碰撞層投射數學射線（用於即時命中武器與視線檢查）或掃描球體／膠囊體等體積形狀（用於寬容著地檢測與粗體積攻擊判定）。
+        prompt_example: "請將單條向下的著地射線檢測改為短距離向下球體掃描（SphereCast，半徑為角色碰撞半徑的 `0.9` 倍）並僅過濾 `GROUND` 層，確保角色站在窄平台邊緣時也能穩定判定為著地。"
+      ja:
+        name: レイキャストとシェイプキャスト
+        summary: 視線判定やヒットスキャン用の直線レイ、あるいは接地判定や太さのある攻撃判定用の球・カプセル掃引（シェイプキャスト）を特定レイヤーに対して発行する空間クエリ。
+        prompt_example: "単一の下向き接地レイキャストを、`GROUND` レイヤーのみを対象とする短い下向きスフィアキャスト（半径 `colliderRadius * 0.9`）に置き換え、足場の端でも安定して接地判定できるようにしてください。"
+
+  - id: collision-layers-and-masks
+    term: Collision Layers & Bitmasks
+    tags:
+      - game-dev
+      - physics
+      - collision
+      - performance
+    related:
+      - raycast-and-shapecast
+      - hurtbox-and-hitbox
+    translations:
+      en:
+        name: Collision Layers & Bitmasks
+        summary: Assigning each collider a category bit (`layer`) and an interaction bitmask (`mask`) so physics narrow-phase and spatial queries skip irrelevant pairs (e.g., player bullets ignoring friendly hurtboxes) in a single bitwise AND.
+        prompt_example: "Define a bitmask enum (`WORLD`, `PLAYER`, `ENEMY`, `PLAYER_BULLET`, `ENEMY_BULLET`, `TRIGGER`) and filter broad-phase pairs with `(a.layer & b.mask) !== 0 && (b.layer & a.mask) !== 0` before running narrow-phase checks."
+      zh-Hant:
+        name: 碰撞層與位元遮罩
+        summary: 為每個碰撞體指定所屬類別位元（Layer）與可互動遮罩（Mask），在精細檢測前僅需一次位元 AND 運算即可濾除無關配對（如玩家子彈忽略友軍）。
+        prompt_example: "請定義位元遮罩列舉（`WORLD`、`PLAYER`、`ENEMY`、`PLAYER_BULLET`、`ENEMY_BULLET`、`TRIGGER`），並在精細碰撞前以 `(a.layer & b.mask) !== 0 && (b.layer & a.mask) !== 0` 快速過濾無關配對。"
+      ja:
+        name: コリジョンレイヤーとビットマスク
+        summary: 各コライダーに所属カテゴリ（レイヤー）と衝突対象ビットマスクを設定し、単一のビットAND演算で無関係なペア（味方弾と味方など）を狭域判定前に除外する仕組み。
+        prompt_example: "`WORLD`・`PLAYER`・`ENEMY`・`PLAYER_BULLET`・`ENEMY_BULLET`・`TRIGGER` のビットマスク列挙型を定義し、狭域判定の前に `(a.layer & b.mask) !== 0 && (b.layer & a.mask) !== 0` でフィルタリングしてください。"
+
+  - id: kinematic-character-controller
+    term: Kinematic Character Controller
+    tags:
+      - game-dev
+      - physics
+      - controls
+    related:
+      - swept-aabb
+      - corner-correction
+      - coyote-time
+    translations:
+      en:
+        name: Kinematic Character Controller
+        summary: Moving the player via custom iterative sweep-and-slide collision resolution (with explicit slope limits, step-up height, and ground snapping) instead of a dynamic rigidbody, eliminating bouncy restitution and slope sliding.
+        prompt_example: "Replace the dynamic rigidbody player with a kinematic character controller implementing `moveAndSlide(velocity, maxIterations = 4)` with a `45°` walkable slope limit, `0.3m` stair step-up, and downward ground snapping."
+      zh-Hant:
+        name: 運動學角色控制器
+        summary: 不依賴動態剛體，而是透過自訂迭代掃描與貼面滑動（Move-and-Slide）處理角色位移，明確控制最大爬坡角度、台階自動跨步與貼地吸附，徹底消除意外彈跳與斜坡滑動。
+        prompt_example: "請將動態剛體玩家改為運動學角色控制器（Kinematic Character Controller），實作 `moveAndSlide(velocity, maxIterations = 4)`，並支援 `45°` 最大可行走坡度、`0.3m` 台階跨步與下坡貼地吸附。"
+      ja:
+        name: キネマティック・キャラクターコントローラー
+        summary: 動的リジッドボディではなく独自の反復スイープ＆スライド衝突解決でプレイヤーを動かし、登坂角度制限・段差乗り越え・接地スナップを明示制御して跳ね返りや坂の滑りを排除する設計。
+        prompt_example: "動的リジッドボディのプレイヤーをキネマティック・キャラクターコントローラーへ置き換えてください。`moveAndSlide(velocity, maxIterations = 4)` を実装し、歩行可能傾斜45度・段差乗り越え0.3m・下り坂スナップに対応させてください。"
+
+  - id: deterministic-lockstep-physics
+    term: Deterministic Fixed-Point Simulation
+    tags:
+      - game-dev
+      - physics
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - command-pattern-input
+      - deterministic-prng-seed
+      - fake-clock
+    translations:
+      en:
+        name: Deterministic Fixed-Point Simulation
+        summary: Eliminating cross-CPU floating-point drift by using integer fixed-point math, seeded PRNGs, and canonical entity update ordering so identical inputs always produce bit-identical simulation states.
+        prompt_example: "Make the core combat simulation deterministic by replacing `Math.random()` with a seeded `xoshiro128**` PRNG, sorting entities by numeric ID before each fixed step, and using Q16.16 fixed-point coordinates for collision math."
+      zh-Hant:
+        name: 確定性定點數模擬
+        summary: 透過整數定點數運算、固定種子偽隨機數與規範化的實體更新順序，消除不同 CPU 與編譯器的浮點數誤差，確保相同輸入必然產生逐位元一致的模擬結果。
+        prompt_example: "請將核心戰鬥模擬改為確定性實作：以帶種子的 `xoshiro128**` 取代 `Math.random()`、每個固定步長前依實體數字 ID 排序，並在碰撞計算中使用 Q16.16 定點數座標。"
+      ja:
+        name: 決定論的固定小数点シミュレーション
+        summary: 整数ベースの固定小数点演算・シード固定PRNG・エンティティ更新順序の正規化によりCPU間の浮動小数点誤差を排除し、同一入力から常にビット単位で同一の結果を得る設計。
+        prompt_example: "コア戦闘シミュレーションを決定論的にしてください。`Math.random()` をシード付き `xoshiro128**` に置き換え、各固定ステップ前にエンティティID順でソートし、衝突計算にQ16.16固定小数点座標を使用してください。"
