@@ -483,3 +483,150 @@ terms:
         name: Mutation Observer
         summary: "DOMサブツリーの属性・子要素・テキスト変更をマイクロタスク単位でバッチ監視するブラウザAPI。外部スクリプトやリッチテキストエディタとの連携に有用。"
         prompt_example: "`document.documentElement` に `attributes: true`・`attributeFilter: ['data-theme']` で範囲を絞った `MutationObserver` を設定し、ホストのテーマ切替に連動して埋め込みチャートの配色を更新してください。"
+
+  - id: progressive-hydration
+    term: Progressive Hydration
+    tags:
+      - frontend
+      - ssr
+      - hydration
+    related:
+      - hydration
+      - selective-hydration
+      - islands-architecture
+      - intersection-observer
+      - code-splitting
+    translations:
+      en:
+        name: Progressive Hydration
+        summary: "Hydrate server-rendered HTML incrementally rather than all at once—activating critical above-the-fold controls first while deferring lower-priority subtrees until they become visible, idle, or interacted with."
+        prompt_example: "Apply progressive hydration to the product page so the header and add-to-cart controls hydrate immediately while the below-the-fold reviews and Q&A sections defer hydration until they enter the viewport."
+      zh-Hant:
+        name: 漸進式水合（Progressive Hydration）
+        summary: "不一次性水合整棵 DOM 樹，而是依優先順序分批水合伺服器渲染的 HTML：先啟用首屏關鍵互動元件，將次要區塊延後至進入可視範圍、瀏覽器閒置或使用者互動時才水合。"
+        prompt_example: "請為商品頁導入漸進式水合（Progressive Hydration）：讓頁首與加入購物車按鈕立即水合，將折疊線以下的評論與問答區塊延後至進入可視範圍時再水合。"
+      ja:
+        name: プログレッシブハイドレーション
+        summary: "サーバーレンダリング済みHTMLを一括ではなく段階的にハイドレーションする手法。ファーストビューの重要UIを先に有効化し、画面外や低優先度サブツリーは可視化・アイドル・操作時まで遅延させる。"
+        prompt_example: "商品ページにプログレッシブハイドレーションを適用し、ヘッダーとカート追加ボタンは即時ハイドレーションしつつ、画面外のレビューとQ&Aセクションはビューポート進入時まで遅延させてください。"
+
+  - id: resumability
+    term: Resumability
+    tags:
+      - frontend
+      - ssr
+      - architecture
+    related:
+      - hydration
+      - islands-architecture
+      - streaming-ssr
+    translations:
+      en:
+        name: Resumability
+        summary: "A zero-hydration rendering model that serializes application state, component boundaries, and lazy event-handler references directly into server HTML so the client resumes execution on first user interaction without re-running component trees on load."
+        prompt_example: "Design the storefront shell with resumability principles: serialize initial cart state and listener URLs into HTML attributes so zero component JavaScript downloads or executes until the user clicks an interactive control."
+      zh-Hant:
+        name: 可恢復性渲染（Resumability）
+        summary: "免除整頁水合步驟的渲染架構：由伺服器將應用狀態、元件邊界與延遲事件處理器參照直接序列化至 HTML 中，讓瀏覽器在頁面載入時零執行，直到使用者真正互動才按需恢復執行。"
+        prompt_example: "請以可恢復性（Resumability）架構設計商店外殼：由伺服器將初始購物車狀態與事件監聽器參照序列化至 HTML 屬性中，確保在使用者點擊互動元件前不下載也不執行元件 JavaScript。"
+      ja:
+        name: リジューマビリティ（Resumability）
+        summary: "アプリケーション状態やイベントハンドラの参照をサーバー側でHTMLへシリアライズし、ロード時のハイドレーションを一切行わずに初回ユーザー操作時にのみ必要なJSを遅延実行して再開するレンダリングモデル。"
+        prompt_example: "ストアフロントをリジューマビリティの考え方で設計し、初期カート状態とイベント参照をHTML属性へシリアライズして、ユーザーが操作するまでコンポーネントJSをダウンロード・実行しない構成にしてください。"
+
+  - id: incremental-static-regeneration
+    term: Incremental Static Regeneration (ISR)
+    tags:
+      - frontend
+      - ssr
+      - caching
+    related:
+      - streaming-ssr
+      - stale-while-revalidate
+      - cache-invalidation-tags
+    translations:
+      en:
+        name: Incremental Static Regeneration (ISR)
+        summary: "Serve pre-rendered static pages directly from the edge cache while regenerating individual stale pages in the background on a time window or via on-demand webhook revalidation, avoiding full-site rebuilds."
+        prompt_example: "Configure the catalog product routes with Incremental Static Regeneration: cache static HTML with a 300-second revalidation window and expose a signed webhook endpoint for on-demand cache tag invalidation when inventory changes."
+      zh-Hant:
+        name: 增量靜態生成（ISR）
+        summary: "直接從邊緣快取提供預先生成的靜態頁面，同時依時間間隔或透過按需 Webhook 在背景單獨重新生成過期頁面，兼顧靜態速度與內容即時性而無須整站重建。"
+        prompt_example: "請為商品目錄路由設定增量靜態生成（ISR）：為靜態 HTML 設定 300 秒重新驗證週期，並提供經簽章驗證的 Webhook 端點在庫存異動時觸發按需快取標籤失效。"
+      ja:
+        name: インクリメンタル静的再生成（ISR）
+        summary: "事前生成した静的HTMLをエッジキャッシュから即時配信しつつ、一定間隔またはオンデマンドのWebhookを契機に古いページだけをバックグラウンドで再生成し、サイト全体の再ビルドを不要にする手法。"
+        prompt_example: "商品詳細ルートにISRを設定し、300秒の再検証間隔で静的HTMLをキャッシュするとともに、在庫更新時に署名付きWebhookからキャッシュタグ単位でオンデマンド再生成できるよう実装してください。"
+
+  - id: critical-rendering-path
+    term: Critical Rendering Path & Render-Blocking Control
+    tags:
+      - frontend
+      - rendering
+      - browser-engine
+    related:
+      - resource-hints
+      - cumulative-layout-shift
+      - font-display-swap
+      - streaming-ssr
+    translations:
+      en:
+        name: Critical Rendering Path & Render-Blocking Control
+        summary: "Minimize the steps from HTML/CSS/JS bytes to first painted pixels by inlining above-the-fold critical CSS, qualifying non-critical stylesheets with `media` attributes, deferring parser-blocking scripts, and using `blocking=\"render\"` only when strictly required."
+        prompt_example: "Optimize the document `<head>` for the Critical Rendering Path: inline critical above-the-fold CSS, load print/modal styles asynchronously, mark all app scripts `defer` or `type=\"module\"`, and remove render-blocking third-party stylesheets."
+      zh-Hant:
+        name: 關鍵渲染路徑與阻塞渲染控制
+        summary: "縮短瀏覽器將 HTML、CSS 與 JS 轉換為首批像素的鏈路：內嵌首屏關鍵 CSS、為非關鍵樣式表加上條件 `media` 屬性、延後阻塞解析的腳本，並僅在必要時謹慎使用 `blocking=\"render\"`。"
+        prompt_example: "請針對關鍵渲染路徑（Critical Rendering Path）優化文件 `<head>`：內嵌首屏關鍵 CSS、非同步載入列印與彈窗樣式、將應用腳本標記為 `defer` 或 `type=\"module\"`，並移除阻塞渲染的第三方樣式表。"
+      ja:
+        name: クリティカルレンダリングパスとレンダリングブロック制御
+        summary: "ファーストビュー用の重要CSSをインライン化し、非クリティカルなCSSに `media` 条件を付け、パーサーを止めるスクリプトを `defer` 化することで、初回描画までの処理経路を最短化する手法。"
+        prompt_example: "クリティカルレンダリングパスを最適化するため、`<head>` にファーストビュー用CSSをインライン化し、印刷用・モーダル用CSSを非同期読み込み、アプリJSを `defer` または `type=\"module\"` にしてレンダリングブロックを解消してください。"
+
+  - id: render-props-pattern
+    term: Render Props (Inversion of Control)
+    tags:
+      - frontend
+      - component-design
+      - architecture
+    related:
+      - compound-components
+      - headless-component
+    translations:
+      en:
+        name: Render Props (Inversion of Control)
+        summary: "Pass a function prop (or function-as-children) to a stateful container component so callers inject custom markup while reusing encapsulated state, keyboard bindings, or measurement logic without HOC prop collisions."
+        prompt_example: "Expose a render-prop API on `<ComboboxField>` that supplies `{ inputProps, listProps, highlightedIndex, isOpen }` to its child function so design-system consumers can customize option rows without re-implementing ARIA state."
+      zh-Hant:
+        name: Render Props（控制反轉模式）
+        summary: "透過函式型別的 prop（或 function-as-children）將渲染決定權交回呼叫端，讓元件在不產生 HOC 屬性命名衝突的前提下，重用封裝好的狀態、鍵盤綁定或尺寸量測邏輯。"
+        prompt_example: "請為 `<ComboboxField>` 提供 Render Props 介面，將 `{ inputProps, listProps, highlightedIndex, isOpen }` 傳給子函式，讓設計系統使用者可自由客製選項列外觀而無須重寫 ARIA 狀態。"
+      ja:
+        name: レンダープロップス（制御の反転）
+        summary: "状態やキーボード制御・計測ロジックを持つコンポーネントへ関数prop（またはfunction-as-children）を渡し、HOCのprop衝突を避けつつ描画マークアップの制御権を呼び出し側へ委ねる設計パターン。"
+        prompt_example: "`<ComboboxField>` に `{ inputProps, listProps, highlightedIndex, isOpen }` を渡すレンダープロップスAPIを用意し、利用側がARIA状態を再実装せずに行UIを自由にカスタマイズできるようにしてください。"
+
+  - id: service-worker-caching-strategies
+    term: Service Worker Caching Strategies
+    tags:
+      - frontend
+      - caching
+      - network
+    related:
+      - stale-while-revalidate
+      - offline-mutation-queue
+      - indexeddb-persistence
+      - etag-conditional-requests
+    translations:
+      en:
+        name: Service Worker Caching Strategies
+        summary: "Match each request type to an explicit Cache Storage policy inside a Service Worker—Cache-First for content-hashed static bundles, Network-First with timeout fallback for HTML/APIs, and Stale-While-Revalidate for frequently updated media."
+        prompt_example: "Configure Service Worker routing strategies: use Cache-First with versioned cache cleanup for hashed `/assets/*` bundles, Network-First with a 3-second fallback for navigation documents, and Stale-While-Revalidate for user avatars."
+      zh-Hant:
+        name: Service Worker 快取策略
+        summary: "在 Service Worker 中依資源特性指定明確的 Cache Storage 策略：帶雜湊值的靜態套件採 Cache-First、HTML 與 API 採含逾時備援的 Network-First，頭像或動態圖片則採 Stale-While-Revalidate。"
+        prompt_example: "請設定 Service Worker 路由快取策略：含雜湊的 `/assets/*` 採 Cache-First 並清理舊版快取、頁面導覽文件採 3 秒逾時備援的 Network-First，使用者頭像則採 Stale-While-Revalidate。"
+      ja:
+        name: Service Workerキャッシュ戦略
+        summary: "Service Worker内でリクエスト種別ごとにCache Storage戦略を使い分ける設計。ハッシュ付き静的アセットはCache-First、HTMLやAPIはタイムアウト付きNetwork-First、アバター等はStale-While-Revalidateを適用する。"
+        prompt_example: "Service Workerのキャッシュ戦略を構成してください。ハッシュ付き `/assets/*` にはCache-First（旧キャッシュ破棄付き）、ナビゲーションHTMLには3秒タイムアウトのNetwork-First、アバター画像にはStale-While-Revalidateを割り当ててください。"

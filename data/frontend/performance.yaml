@@ -495,3 +495,227 @@ terms:
         name: リスナー・購読のクリーンアップ
         summary: コンポーネントのアンマウント時にイベントリスナー・タイマー・Observer・外部購読を `AbortController` 等で確実に解放し、SPAでのデタッチドDOMやメモリリークを防ぐ手法。
         prompt_example: "チャート用Hook内のすべての `window`/`document` イベントリスナーに共通の `AbortController.signal` を渡し、クリーンアップ処理で `controller.abort()` を呼んでメモリリークを防いでください。"
+
+  - id: scheduler-yield
+    term: "Main-Thread Yielding (`scheduler.yield()`)"
+    tags:
+      - frontend
+      - scheduling
+      - core-web-vitals
+    related:
+      - interaction-to-next-paint
+      - request-idle-callback
+      - web-worker-offloading
+      - long-animation-frames-api
+    translations:
+      en:
+        name: "Main-Thread Yielding (`scheduler.yield()`)"
+        summary: "Break long JavaScript tasks into smaller chunks with `await scheduler.yield()` (falling back to `setTimeout(0)`) so the browser can process urgent user input and paint frames while keeping the remaining work at prioritized continuation order."
+        prompt_example: "Refactor the 120ms table filter pipeline into chunked steps that `await yieldToMain()` (using `scheduler.yield()` with a `setTimeout` fallback) between heavy stages so the active filter chip paints immediately without blocking INP."
+      zh-Hant:
+        name: "主執行緒讓出（`scheduler.yield()`）"
+        summary: "透過 `await scheduler.yield()`（搭配 `setTimeout(0)` 備援）將長任務切分為小區塊，讓瀏覽器能優先處理使用者輸入與畫面繪製，同時保留後續任務的佇列優先權而不被擠到隊尾。"
+        prompt_example: "請將耗時 120ms 的表格篩選流程拆分為多個階段，並在階段間呼叫 `await yieldToMain()`（優先使用 `scheduler.yield()` 並提供 `setTimeout` 備援），確保篩選標籤能即時繪製且不拖慢 INP。"
+      ja:
+        name: "メインスレッドへの制御返却（`scheduler.yield()`）"
+        summary: "重いJS処理を `await scheduler.yield()`（フォールバックは `setTimeout(0)`）で分割し、ユーザー入力やフレーム描画を優先処理させつつ後続処理の優先順位を維持するスケジューリング手法。"
+        prompt_example: "120msかかるテーブル絞り込み処理を複数ステップに分割し、各ステップ間で `scheduler.yield()`（未対応環境は `setTimeout` フォールバック）を `await` して選択チップの即時描画とINP改善を両立してください。"
+
+  - id: long-animation-frames-api
+    term: Long Animation Frames (LoAF) API
+    tags:
+      - frontend
+      - observability
+      - core-web-vitals
+    related:
+      - interaction-to-next-paint
+      - scheduler-yield
+      - frame-budget-profiling
+      - third-party-script-spof
+    translations:
+      en:
+        name: Long Animation Frames (LoAF) API
+        summary: "A modern `PerformanceObserver` entry type (`long-animation-frame`) replacing Long Tasks that attributes frames exceeding 50ms across script execution, style/layout recalculation, and exact source URLs for real-user INP diagnostics."
+        prompt_example: "Add a `PerformanceObserver` subscribing to `long-animation-frame` entries and correlate each entry's `scripts` attribution (source URL, invoker, execution duration) with slow INP events in our RUM telemetry."
+      zh-Hant:
+        name: 長動畫影格（LoAF）API
+        summary: "取代舊版 Long Tasks API 的現代 `PerformanceObserver` 介面（`long-animation-frame`），能將超過 50ms 的卡頓影格細分至腳本執行、樣式排版與具體來源 URL，精準診斷真實使用者的 INP 瓶頸。"
+        prompt_example: "請加入訂閱 `long-animation-frame` 的 `PerformanceObserver`，將每筆長影格的 `scripts` 歸因資訊（來源 URL、觸發者與執行時間）關聯至慢速 INP 遙測事件。"
+      ja:
+        name: Long Animation Frames（LoAF）API
+        summary: "従来のLong Tasks APIの後継となる `PerformanceObserver` 指標（`long-animation-frame`）。50ms超のフレーム遅延をスクリプト実行・スタイル/レイアウト計算・ソースURL単位で帰属させ、RUMでのINP診断を可能にする。"
+        prompt_example: "`long-animation-frame` を購読する `PerformanceObserver` を実装し、各エントリの `scripts` 帰属情報（URL・呼び出し元・実行時間）を遅いINPイベントと紐づけてRUMへ送信してください。"
+
+  - id: http-early-hints
+    term: 103 Early Hints
+    tags:
+      - frontend
+      - network
+      - loading
+    related:
+      - resource-hints
+      - critical-rendering-path
+      - lcp-subparts-optimization
+    translations:
+      en:
+        name: 103 Early Hints
+        summary: "An interim HTTP `103` response sent while the origin server is still generating dynamic HTML, carrying `Link: rel=preload` or `rel=preconnect` headers so the browser starts fetching critical CSS, fonts, or LCP images during server think time."
+        prompt_example: "Configure our edge proxy to emit an HTTP `103 Early Hints` response with `Link` headers preconnecting to the image CDN and preloading the critical stylesheet while the SSR origin queries the database."
+      zh-Hant:
+        name: HTTP 103 Early Hints 早期提示
+        summary: "在源站伺服器仍在動態組裝 HTML 期間先送出暫時性 HTTP `103` 回應，夾帶 `Link: rel=preload` 與 `rel=preconnect` 標頭，讓瀏覽器利用伺服器等待時間提前抓取關鍵樣式、字型或主視覺圖。"
+        prompt_example: "請在邊緣代理層設定於 SSR 源站查詢資料庫期間先回傳 HTTP `103 Early Hints`，透過 `Link` 標頭預先對圖片 CDN 執行 `preconnect` 並 `preload` 關鍵樣式表。"
+      ja:
+        name: HTTP 103 Early Hints
+        summary: "オリジンサーバーが動的HTMLを生成している間に中間ステータス `103` と `Link: rel=preload`/`rel=preconnect` ヘッダを先行返却し、サーバー処理待ち時間中にブラウザが重要リソースの取得を始められる仕組み。"
+        prompt_example: "SSRオリジンがDBクエリを実行している間に、エッジプロキシから画像CDNへの `preconnect` とクリティカルCSSの `preload` を含むHTTP `103 Early Hints` を返すよう設定してください。"
+
+  - id: preload-scanner-optimization
+    term: Preload Scanner Discoverability
+    tags:
+      - frontend
+      - browser-engine
+      - loading
+    related:
+      - resource-hints
+      - image-decoding-priority
+      - critical-rendering-path
+      - lcp-subparts-optimization
+    translations:
+      en:
+        name: Preload Scanner Discoverability
+        summary: "Keep critical LCP images, stylesheets, and module scripts statically discoverable in the initial HTML markup instead of hiding them inside CSS `background-image` or client-side JavaScript so the browser's speculative preload scanner starts fetching them immediately."
+        prompt_example: "Audit the hero banner for preload scanner discoverability: convert the CSS `background-image` hero into a standard `<img>` element in the initial SSR HTML with `fetchpriority=\"high\"` so the browser discovers it without waiting for CSSOM."
+      zh-Hant:
+        name: 預載掃描器可發現性優化
+        summary: "將關鍵 LCP 圖片、樣式表與腳本直接以靜態 URL 呈現於初始 HTML 中，避免藏在 CSS `background-image` 或客戶端 JS 裡，讓瀏覽器的預載掃描器（Preload Scanner）在解析主執行緒前就能提前抓檔。"
+        prompt_example: "請檢查首屏橫幅的預載掃描器可發現性：將原本寫在 CSS `background-image` 的主視覺圖改為初始 SSR HTML 中的標準 `<img>` 並加上 `fetchpriority=\"high\"`，不須等待 CSSOM 即可開始下載。"
+      ja:
+        name: プリロードスキャナー発見性の最適化
+        summary: "LCP画像や重要CSS/JSをクライアントJSやCSSの `background-image` に隠さず初期HTMLへ静的記述し、ブラウザの投機的プリロードスキャナーが即座にダウンロードを開始できるようにする設計。"
+        prompt_example: "ヒーローバナーのプリロードスキャナー発見性を改善してください。CSSの `background-image` を初期SSR HTML内の標準 `<img>`（`fetchpriority=\"high\"` 付き）へ変更し、CSSOM構築を待たずに取得できるようにしてください。"
+
+  - id: lcp-subparts-optimization
+    term: LCP Sub-Parts Breakdown
+    tags:
+      - frontend
+      - core-web-vitals
+      - observability
+    related:
+      - preload-scanner-optimization
+      - http-early-hints
+      - image-decoding-priority
+      - critical-rendering-path
+    translations:
+      en:
+        name: LCP Sub-Parts Breakdown
+        summary: "Decompose Largest Contentful Paint into four measurable phases—Time to First Byte (TTFB), Resource Load Delay, Resource Load Duration, and Element Render Delay—so performance fixes target the dominant bottleneck rather than blindly compressing images."
+        prompt_example: "Instrument our web-vitals collector to report all four LCP sub-parts (TTFB, resource load delay, resource load duration, element render delay) and optimize the hero template to eliminate the 600ms resource load delay."
+      zh-Hant:
+        name: LCP 四階段拆解優化
+        summary: "將最大內容繪製（LCP）拆解為四個可量測階段——TTFB、資源載入延遲、資源下載耗時與元素渲染延遲——讓優化精準對準主要瓶頸，而非盲目壓縮圖片。"
+        prompt_example: "請擴充 web-vitals 收集器以記錄 LCP 的四個子階段（TTFB、資源載入延遲、資源下載耗時、元素渲染延遲），並針對首屏模板消除高達 600ms 的資源載入延遲。"
+      ja:
+        name: LCPサブパート分解最適化
+        summary: "LCPをTTFB・リソース読み込み遅延・リソース読み込み時間・要素描画遅延の4フェーズに分解計測し、闇雲な画像圧縮ではなく真のボトルネックを特定して改善するアプローチ。"
+        prompt_example: "web-vitals計測にLCPの4つのサブパート（TTFB・リソース読み込み遅延・読み込み時間・要素描画遅延）の出力を追加し、600ms発生しているリソース読み込み遅延を解消してください。"
+
+  - id: third-party-facade
+    term: Third-Party Facade Pattern
+    tags:
+      - frontend
+      - loading
+      - performance
+    related:
+      - third-party-script-spof
+      - import-on-interaction
+      - interaction-to-next-paint
+      - cumulative-layout-shift
+    translations:
+      en:
+        name: Third-Party Facade Pattern
+        summary: "Render a lightweight, accessible static placeholder (such as a poster image with a native play button) in place of heavy third-party embeds like YouTube players, maps, or chat widgets, hydrating the real vendor SDK only when the user interacts."
+        prompt_example: "Replace the eager YouTube `<iframe>` embed with a third-party facade component that renders a static thumbnail and accessible `<button>` play overlay, injecting the real player iframe only on click or hover-warmed preconnect."
+      zh-Hant:
+        name: 第三方元件外觀模式（Facade）
+        summary: "以輕量且無障礙的靜態佔位介面（例如縮圖搭配原生播放按鈕）取代沉重的第三方嵌入元件（如 YouTube 播放器、地圖或客服視窗），直到使用者點擊互動時才真正載入外部 SDK。"
+        prompt_example: "請將預設載入的 YouTube `<iframe>` 替換為第三方外觀元件（Facade）：先顯示靜態縮圖與無障礙 `<button>` 播放鍵，僅在使用者點擊時才注入真正的播放器 iframe。"
+      ja:
+        name: サードパーティファサードパターン
+        summary: "YouTube・地図・チャットなどの重い外部埋め込みを最初から読み込まず、サムネイルとネイティブボタン等の軽量な静的UI（ファサード）を表示し、ユーザー操作時にのみ本番SDKを読み込む手法。"
+        prompt_example: "初期読み込みしているYouTubeの `<iframe>` をファサードコンポーネントに置き換え、静的サムネイルとアクセシブルな再生 `<button>` を描画し、クリック時にのみ実プレーヤーを注入してください。"
+
+  - id: import-on-interaction
+    term: Import on Interaction
+    tags:
+      - frontend
+      - bundling
+      - loading
+    related:
+      - code-splitting
+      - third-party-facade
+      - import-on-visibility
+      - interaction-to-next-paint
+    translations:
+      en:
+        name: Import on Interaction
+        summary: "Defer downloading heavy non-critical first-party feature bundles—such as rich-text editors, emoji pickers, or PDF exporters—via dynamic `import()` until an explicit user intent event (click, focus, or hover) triggers them."
+        prompt_example: "Apply import on interaction to the comment composer's emoji picker: keep its bundle out of the initial chunk, prefetch on pointer hover/focus, and dynamically `import()` it when the user clicks the emoji trigger button."
+      zh-Hant:
+        name: 互動時動態載入（Import on Interaction）
+        summary: "將非關鍵的重型自製功能模組（如富文本編輯器、表情符號選擇器或 PDF 匯出器）以動態 `import()` 延後載入，直到使用者點擊、聚焦或懸停展現明確意圖時才下載執行。"
+        prompt_example: "請對留言編輯器的表情符號選擇器套用互動時載入（Import on Interaction）：將其排除在初始套件外，於游標懸停或聚焦時預取，點擊按鈕時再動態 `import()` 掛載。"
+      ja:
+        name: インタラクション時インポート（Import on Interaction）
+        summary: "リッチテキストエディタ・絵文字ピッカー・PDF出力などの重い非クリティカル機能を初期バンドルから分離し、クリック・フォーカス・ホバーなどの明示的な操作を契機に動的 `import()` で読み込む手法。"
+        prompt_example: "コメント欄の絵文字ピッカーにImport on Interactionを適用し、初期チャンクから除外してホバー/フォーカス時にプリフェッチ、ボタンクリック時に動的 `import()` でマウントしてください。"
+
+  - id: import-on-visibility
+    term: Import on Visibility
+    tags:
+      - frontend
+      - bundling
+      - loading
+    related:
+      - code-splitting
+      - intersection-observer
+      - import-on-interaction
+      - progressive-hydration
+    translations:
+      en:
+        name: Import on Visibility
+        summary: "Combine `IntersectionObserver` with dynamic `import()` to defer fetching, parsing, and mounting below-the-fold interactive components until their placeholder container approaches the viewport with a configurable `rootMargin`."
+        prompt_example: "Wrap the below-the-fold interactive pricing chart in an import-on-visibility boundary using `IntersectionObserver` (`rootMargin: '200px'`) with a fixed-height skeleton fallback so zero chart JS loads until the user scrolls near it."
+      zh-Hant:
+        name: 可見時動態載入（Import on Visibility）
+        summary: "結合 `IntersectionObserver` 與動態 `import()`，將折疊線以下的互動元件延後至佔位容器進入設定的 `rootMargin` 緩衝區時才下載、解析並掛載，同時以固定高度骨架避免 CLS。"
+        prompt_example: "請用可見時載入（Import on Visibility）邊界包裹折疊線以下的互動定價圖表，透過 `IntersectionObserver`（`rootMargin: '200px'`）與固定高度骨架屏確保使用者捲動接近前不載入圖表 JS。"
+      ja:
+        name: 可視時インポート（Import on Visibility）
+        summary: "`IntersectionObserver` と動的 `import()` を組み合わせ、ファーストビュー外のインタラクティブコンポーネントを `rootMargin` 圏内へ近づくまで取得・解析・マウントしない遅延読み込み手法。"
+        prompt_example: "画面外のインタラクティブ料金チャートを `IntersectionObserver`（`rootMargin: '200px'`）と固定高さスケルトンを用いたImport on Visibility境界でラップし、スクロール到達までチャートJSを読み込まないようにしてください。"
+
+  - id: prpl-pattern
+    term: PRPL Pattern
+    tags:
+      - frontend
+      - architecture
+      - loading
+    related:
+      - resource-hints
+      - code-splitting
+      - service-worker-caching-strategies
+      - critical-rendering-path
+    translations:
+      en:
+        name: PRPL Pattern
+        summary: "A web delivery blueprint—Preload the most important resources, Render the initial route as soon as possible, Pre-cache remaining assets via a Service Worker, and Lazy-load non-critical routes—to achieve fast first loads and instant repeat navigations."
+        prompt_example: "Audit our PWA storefront against the PRPL pattern: preload the hero LCP asset and shell bundle, render the initial route with minimal JS, pre-cache secondary route chunks in the Service Worker, and lazy-load checkout modules."
+      zh-Hant:
+        name: PRPL 效能架構模式
+        summary: "打造高速網頁應用的交付藍圖：預載（Preload）關鍵資源、盡速渲染（Render）初始路由、透過 Service Worker 預先快取（Pre-cache）其餘資源，並延遲載入（Lazy-load）非關鍵路由。"
+        prompt_example: "請依 PRPL 模式檢視 PWA 商店架構：預載首屏 LCP 資源與外殼套件、以最小 JS 渲染初始路由、在 Service Worker 預先快取次要路由區塊，並延遲載入結帳模組。"
+      ja:
+        name: PRPLパターン
+        summary: "重要リソースのPreload、初期ルートの最速Render、Service Workerによる残りアセットのPre-cache、非クリティカルルートのLazy-loadを組み合わせ、初回表示と再訪時の遷移を高速化する配信設計指針。"
+        prompt_example: "PWAストアフロントをPRPLパターンに沿って最適化してください。LCP資産とシェルをPreloadし、最小JSで初期ルートを描画、Service Workerで他ルートをPre-cacheしつつ決済モジュールをLazy-loadしてください。"

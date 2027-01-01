@@ -440,3 +440,249 @@ terms:
         name: アクセシブルなデータテーブル実装
         summary: "`<table>`・`<caption>`・`<thead>`/`<tbody>`・`<th scope=\"col|row\">` とソート列ボタンの `aria-sort` を正しく構成し、スクリーンリーダーが各セルの値と対応見出しを合わせて読み上げられるようにする実装。"
         prompt_example: "`<div>` 製の請求一覧グリッドをセマンティックな `<table>` へ書き換え、視覚的非表示の `<caption>`・`<th scope=\"col\">`・`aria-sort` を更新するネイティブ `<button>` ソート操作・`<th scope=\"row\">` の請求IDを設定してください。"
+
+  - id: accessible-combobox-pattern
+    term: Accessible Combobox Pattern
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - aria-activedescendant
+      - accessible-type-ahead
+      - headless-component
+      - ime-composition-edge-case
+    translations:
+      en:
+        name: Accessible Combobox Pattern
+        summary: "Implement editable or select-only autocomplete widgets with `role=\"combobox\"`, `aria-expanded`, `aria-controls` pointing to a `listbox` or `grid` popup, `aria-autocomplete`, and `aria-activedescendant` plus full `ArrowDown`/`ArrowUp`/`Enter`/`Escape`/`Alt+ArrowDown` keyboard support."
+        prompt_example: "Build the assignee picker following the WAI-ARIA APG Combobox pattern: bind `role=\"combobox\"`, `aria-expanded`, `aria-controls`, `aria-autocomplete=\"list\"`, and `aria-activedescendant` on the input, supporting Arrow navigation, `Enter` selection, and `Escape` dismissal."
+      zh-Hant:
+        name: 無障礙組合框模式（Combobox Pattern）
+        summary: "依 WAI-ARIA APG 實作可輸入或純選取的自動補全元件：在輸入框上維護 `role=\"combobox\"`、`aria-expanded`、`aria-controls`、`aria-autocomplete` 與 `aria-activedescendant`，並完整支援方向鍵、`Enter`、`Escape` 與 `Alt+ArrowDown` 鍵盤互動。"
+        prompt_example: "請依 WAI-ARIA APG Combobox 模式實作指派對象選擇器：在輸入框設定 `role=\"combobox\"`、`aria-expanded`、`aria-controls`、`aria-autocomplete=\"list\"` 與 `aria-activedescendant`，並支援方向鍵、`Enter` 選取與 `Escape` 關閉。"
+      ja:
+        name: アクセシブルなコンボボックスパターン
+        summary: "WAI-ARIA APGに準拠し、`role=\"combobox\"`・`aria-expanded`・`aria-controls`・`aria-autocomplete`・`aria-activedescendant` と矢印キー・`Enter`・`Escape`・`Alt+ArrowDown` 操作を備えた補完付き選択ウィジェット実装。"
+        prompt_example: "WAI-ARIA APGのComboboxパターンに沿って担当者ピッカーを実装してください。入力欄に `role=\"combobox\"`・`aria-expanded`・`aria-controls`・`aria-autocomplete=\"list\"`・`aria-activedescendant` を設定し、矢印キー移動・`Enter` 選択・`Escape` 閉じに対応してください。"
+
+  - id: tabs-activation-modes
+    term: "Tabs: Automatic vs. Manual Activation"
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - roving-tabindex
+      - compound-components
+      - accessible-name-computation
+    translations:
+      en:
+        name: "Tabs: Automatic vs. Manual Activation"
+        summary: "Choose between automatic tab activation (arrow keys immediately switch the visible `tabpanel` for instant local content) and manual activation (arrow keys move focus only; `Enter`/`Space` switches panels when tab content triggers network fetches or heavy renders)."
+        prompt_example: "Implement the analytics `<Tabs>` widget with manual activation per WAI-ARIA APG because each tab queries a heavy chart endpoint: Arrow keys move roving focus across `role=\"tab\"` triggers, and `Enter` or `Space` commits `aria-selected=\"true\"`."
+      zh-Hant:
+        name: 分頁自動與手動啟用模式（Tabs Activation）
+        summary: "依內容載入成本決定分頁鍵盤行為：本機即時內容採「自動啟用」（方向鍵移動焦點即切換面板），若切換會觸發網路請求或重度渲染則採「手動啟用」（方向鍵只移焦點，按 `Enter`/`Space` 才切換）。"
+        prompt_example: "由於分析儀表板的每個分頁都會請求大型圖表 API，請依 WAI-ARIA APG 實作手動啟用模式（Manual Activation）：方向鍵僅在 `role=\"tab\"` 間移動流動焦點，按下 `Enter` 或 `Space` 才切換 `aria-selected=\"true\"` 並載入面板。"
+      ja:
+        name: タブの自動有効化と手動有効化
+        summary: "即座に描画できるローカルタブでは矢印キー移動と同時にパネルを切り替える「自動有効化」、API取得や重い描画を伴うタブでは矢印キーでフォーカス移動のみ行い `Enter`/`Space` で切り替える「手動有効化」を使い分ける設計。"
+        prompt_example: "各タブが重いチャートAPIを叩く分析画面の `<Tabs>` をWAI-ARIA APGの手動有効化モードで実装してください。矢印キーは `role=\"tab\"` 間のフォーカス移動のみ行い、`Enter`/`Space` で `aria-selected=\"true\"` を確定してください。"
+
+  - id: accessible-treeview-pattern
+    term: Accessible Tree View & Treegrid Pattern
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - roving-tabindex
+      - aria-expanded-controls
+      - accessible-type-ahead
+      - accessible-data-table
+    translations:
+      en:
+        name: Accessible Tree View & Treegrid Pattern
+        summary: "Structure hierarchical navigators and expandable grids with `role=\"tree\"`/`treeitem`/`treegrid`, `aria-expanded`, `aria-level`, `aria-posinset`, and `aria-setsize`, pairing `ArrowRight` to expand or enter children and `ArrowLeft` to collapse or jump to the parent node."
+        prompt_example: "Refactor the file explorer sidebar to the WAI-ARIA APG Tree View pattern: wire `role=\"tree\"`, `role=\"treeitem\"`, `aria-expanded`, and `aria-level`, with `ArrowRight` expanding or descending into children and `ArrowLeft` collapsing or focusing the parent."
+      zh-Hant:
+        name: 無障礙樹狀檢視與樹狀格線模式（Tree View / Treegrid）
+        summary: "使用 `role=\"tree\"`/`treeitem`/`treegrid` 搭配 `aria-expanded`、`aria-level`、`aria-posinset` 與 `aria-setsize` 表達階層結構，並實作 `ArrowRight` 展開或進入子節點、`ArrowLeft` 收合或跳回父節點的鍵盤操作。"
+        prompt_example: "請依 WAI-ARIA APG Tree View 模式重構檔案總管側欄：設定 `role=\"tree\"`、`role=\"treeitem\"`、`aria-expanded` 與 `aria-level`，並讓 `ArrowRight` 展開或移至首個子項、`ArrowLeft` 收合或返回父節點。"
+      ja:
+        name: アクセシブルなツリービュー・ツリーグリッドパターン
+        summary: "`role=\"tree\"`/`treeitem`/`treegrid` と `aria-expanded`・`aria-level`・`aria-posinset`・`aria-setsize` で階層を表現し、`ArrowRight` で展開・子移動、`ArrowLeft` で折りたたみ・親移動を行うWAI-ARIA APG実装。"
+        prompt_example: "ファイルエクスプローラーをWAI-ARIA APGのTree Viewパターンへ改修してください。`role=\"tree\"`/`treeitem`・`aria-expanded`・`aria-level` を設定し、`ArrowRight` で展開または最初の子へ、`ArrowLeft` で折りたたみまたは親ノードへ移動できるようにしてください。"
+
+  - id: accessible-menu-button-pattern
+    term: Accessible Menu Button & Menubar Pattern
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - roving-tabindex
+      - focus-restoration
+      - accessible-type-ahead
+      - div-soup-aria-overuse
+    translations:
+      en:
+        name: Accessible Menu Button & Menubar Pattern
+        summary: "Reserve `role=\"menu\"` and `role=\"menuitem\"` strictly for desktop-style application action menus triggered by a button with `aria-haspopup=\"menu\"` (using arrow keys and `Escape`), rather than applying menu roles to website navigation link bars."
+        prompt_example: "Implement the row actions dropdown using the WAI-ARIA APG Menu Button pattern (`aria-haspopup=\"menu\"`, `aria-expanded`, `role=\"menu\"`, `role=\"menuitem\"`, Up/Down/Home/End navigation, and `Escape` restoring focus), while keeping the top navbar as plain `<nav>` links."
+      zh-Hant:
+        name: 無障礙選單按鈕模式（Menu Button）
+        summary: "將 `role=\"menu\"` 與 `role=\"menuitem\"` 嚴格限定於由 `aria-haspopup=\"menu\"` 按鈕觸發的應用程式動作選單（支援方向鍵與 `Escape` 關閉），切勿誤用於一般網站導覽列連結。"
+        prompt_example: "請依 WAI-ARIA APG Menu Button 模式實作資料列操作下拉選單（`aria-haspopup=\"menu\"`、`aria-expanded`、`role=\"menu\"`、`role=\"menuitem\"`、方向鍵與 `Escape` 復原焦點），並維持頁首導覽列為標準 `<nav>` 連結。"
+      ja:
+        name: アクセシブルなメニューボタンパターン
+        summary: "`role=\"menu\"` や `role=\"menuitem\"` はサイトナビゲーションではなく、`aria-haspopup=\"menu\"` 付きボタンから開くアプリ操作メニュー専用として矢印キー・`Escape` 操作とともに実装するWAI-ARIA APGパターン。"
+        prompt_example: "行アクションのドロップダウンをWAI-ARIA APGのMenu Buttonパターン（`aria-haspopup=\"menu\"`・`aria-expanded`・`role=\"menu\"`/`menuitem`・上下/Home/End操作・`Escape` でのフォーカス復元）で実装し、ヘッダーは通常の `<nav>` リンクのままにしてください。"
+
+  - id: accessible-alert-dialog
+    term: Alert Dialog vs. Standard Modal Dialog
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - focus-trap
+      - focus-restoration
+      - popover-top-layer
+      - destructive-confirmation
+    translations:
+      en:
+        name: Alert Dialog vs. Standard Modal Dialog
+        summary: "Use `role=\"alertdialog\"` with both `aria-labelledby` and `aria-describedby` strictly for urgent interruptions requiring immediate confirmation (such as destructive deletions), placing initial focus on the safest non-destructive control like Cancel."
+        prompt_example: "Change the permanent workspace deletion modal to `role=\"alertdialog\"` with `aria-modal=\"true\"`, wire `aria-labelledby` to the title and `aria-describedby` to the warning copy, and place initial keyboard focus on the 'Cancel' button."
+      zh-Hant:
+        name: 警示對話框（Alert Dialog）與一般彈窗區分
+        summary: "將 `role=\"alertdialog\"` 搭配 `aria-labelledby` 與 `aria-describedby` 專用於需立即確認的緊急中斷操作（如永久刪除），並將初始焦點放在最安全的非破壞性按鈕（如「取消」）上。"
+        prompt_example: "請將永久刪除工作區的確認彈窗改為 `role=\"alertdialog\"` 並加上 `aria-modal=\"true\"`，以 `aria-labelledby` 連結標題、`aria-describedby` 連結警告說明，且開啟時將初始焦點置於「取消」按鈕。"
+      ja:
+        name: アラートダイアログと通常モーダルの使い分け
+        summary: "削除確認などの緊急な中断ダイアログに限定して `role=\"alertdialog\"` と `aria-labelledby`/`aria-describedby` を設定し、初期フォーカスを「キャンセル」など最も安全な非破壊操作へ置くWAI-ARIA APG設計。"
+        prompt_example: "ワークスペース完全削除モーダルを `role=\"alertdialog\"`・`aria-modal=\"true\"` に変更し、`aria-labelledby` でタイトル、`aria-describedby` で警告文を紐づけ、初期フォーカスを「キャンセル」ボタンへ設定してください。"
+
+  - id: accessible-feed-pattern
+    term: "Accessible Infinite Feed Pattern (`role=\"feed\"`)"
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - aria-live-region
+      - virtual-scrolling
+      - keyboard-shortcut-scoping
+    translations:
+      en:
+        name: "Accessible Infinite Feed Pattern (`role=\"feed\"`)"
+        summary: "Make dynamically appended infinite-scroll streams navigable for assistive technologies using `role=\"feed\"`, toggling `aria-busy=\"true\"` while fetching, marking each card `role=\"article\"` with `aria-posinset`/`aria-setsize`, and supporting `PageUp`/`PageDown` article jumping."
+        prompt_example: "Upgrade the activity timeline to the WAI-ARIA APG Feed pattern: wrap items in `role=\"feed\"` with `aria-busy={isFetching}`, give each focusable `<article>` an `aria-labelledby`, `aria-posinset`, and `aria-setsize`, and support `PageDown`/`PageUp` navigation."
+      zh-Hant:
+        name: "無障礙無限動態流模式（`role=\"feed\"`）"
+        summary: "使用 `role=\"feed\"` 讓動態載入的無限捲動清單可被輔助科技順暢瀏覽：抓資料時切換 `aria-busy=\"true\"`、為每張卡片加上 `role=\"article\"` 與 `aria-posinset`/`aria-setsize`，並支援 `PageUp`/`PageDown` 跨則跳轉。"
+        prompt_example: "請依 WAI-ARIA APG Feed 模式升級動態時間軸：外層加上 `role=\"feed\"` 與 `aria-busy={isFetching}`，每則可聚焦 `<article>` 補齊 `aria-labelledby`、`aria-posinset` 與 `aria-setsize`，並支援 `PageDown`/`PageUp` 跳轉。"
+      ja:
+        name: "アクセシブルな無限フィードパターン（`role=\"feed\"`）"
+        summary: "動的追加される無限スクロールストリームに `role=\"feed\"`・読み込み中の `aria-busy=\"true\"`・各記事の `role=\"article\"` と `aria-posinset`/`aria-setsize`・`PageUp`/`PageDown` による記事ジャンプを実装するWAI-ARIA APGパターン。"
+        prompt_example: "アクティビティタイムラインをWAI-ARIA APGのFeedパターンへ対応させてください。`role=\"feed\"` と `aria-busy={isFetching}` を設定し、各 `<article>` に `aria-labelledby`・`aria-posinset`・`aria-setsize` と `PageDown`/`PageUp` 移動を実装してください。"
+
+  - id: accessible-type-ahead
+    term: Keyboard Type-Ahead Selection
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - roving-tabindex
+      - accessible-combobox-pattern
+      - accessible-menu-button-pattern
+      - accessible-treeview-pattern
+    translations:
+      en:
+        name: Keyboard Type-Ahead Selection
+        summary: "Buffer printable character keystrokes (clearing after ~500ms of inactivity) inside listboxes, menus, trees, and select-only comboboxes so keyboard users can jump directly to matching options without pressing arrow keys dozens of times."
+        prompt_example: "Add keyboard type-ahead to the custom `<Select>` listbox: accumulate printable keys within a 500ms debounce window to match option labels case-insensitively, cycling through matches when the same first letter is pressed repeatedly."
+      zh-Hant:
+        name: 鍵盤輸入跳轉選取（Type-Ahead）
+        summary: "在清單框、選單、樹狀檢視或純選取組合框中暫存連續可列印字元（約 500ms 無輸入後重置），讓鍵盤使用者可直接打字跳轉至符合的選項，不必反覆按數十次方向鍵。"
+        prompt_example: "請為自訂 `<Select>` 清單加上鍵盤輸入跳轉（Type-Ahead）：在 500ms 視窗內累加按鍵字元進行不分大小寫前綴比對，且連續按同一字母時依序循環符合的選項。"
+      ja:
+        name: キーボードタイプアヘッド選択
+        summary: "リストボックス・メニュー・ツリー・選択専用コンボボックスで印字可能キー入力を約500msバッファリングし、矢印キーを連打せずに先頭文字一致の候補へ直接フォーカスを移動できるWAI-ARIA APG操作。"
+        prompt_example: "カスタム `<Select>` のリストボックスにタイプアヘッド選択を追加してください。500msのバッファ内で文字を連結して大文字小文字を区別せず前方一致検索し、同じ頭文字の連打では一致候補を巡回させてください。"
+
+  - id: accessible-slider-pattern
+    term: Accessible Slider & Multi-Thumb Range Pattern
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - accessible-name-computation
+      - focus-visible-styling
+      - keyboard-flow-and-focus-visibility
+    translations:
+      en:
+        name: Accessible Slider & Multi-Thumb Range Pattern
+        summary: "Build custom single- or multi-thumb range sliders with `role=\"slider\"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, human-readable `aria-valuetext` (e.g., `\"$50\"`), and `Arrow`/`PageUp`/`PageDown`/`Home`/`End` keyboard steps (preferring native `<input type=\"range\">` for single thumbs)."
+        prompt_example: "Implement the dual-thumb price filter following the WAI-ARIA APG Multi-Thumb Slider pattern: give each thumb `role=\"slider\"`, dynamic min/max bounds so thumbs cannot cross, `aria-valuetext` formatted as currency, and 10x step jumps on `PageUp`/`PageDown`."
+      zh-Hant:
+        name: 無障礙滑桿與雙滑塊區間模式（Slider Pattern）
+        summary: "自訂單滑塊或雙滑塊範圍選擇器時（單滑塊優先用原生 `<input type=\"range\">`），維護 `role=\"slider\"`、`aria-valuemin`/`max`/`now`、易讀的 `aria-valuetext`（如 `\"$50\"`），並支援方向鍵、`PageUp`/`PageDown` 與 `Home`/`End`。"
+        prompt_example: "請依 WAI-ARIA APG Multi-Thumb Slider 模式實作雙滑塊價格篩選器：每個滑塊設為 `role=\"slider\"`、動態更新不互越的上下界、以貨幣格式提供 `aria-valuetext`，並支援 `PageUp`/`PageDown` 十倍步進。"
+      ja:
+        name: アクセシブルなスライダー・マルチサム範囲パターン
+        summary: "カスタムスライダー（単一値は `<input type=\"range\">` 優先）に `role=\"slider\"`・`aria-valuemin`/`max`/`now`・人間が読める `aria-valuetext`（例：`\"$50\"`）と矢印・`PageUp`/`PageDown`・`Home`/`End` 操作を実装するWAI-ARIA APGパターン。"
+        prompt_example: "WAI-ARIA APGのMulti-Thumb Sliderパターンで価格帯の2点スライダーを実装してください。各つまみに `role=\"slider\"` と交差しない動的min/max、通貨形式の `aria-valuetext`、`PageUp`/`PageDown` の10倍ステップ操作を付けてください。"
+
+  - id: spa-route-focus-management
+    term: SPA Route-Change Focus & Announcement
+    tags:
+      - frontend
+      - accessibility
+      - keyboard
+    related:
+      - focus-restoration
+      - aria-live-region
+      - skip-navigation-link
+      - semantic-landmarks
+    translations:
+      en:
+        name: SPA Route-Change Focus & Announcement
+        summary: "Because client-side router transitions do not trigger full browser page reloads, explicitly update `document.title` and either move focus programmatically to the new route's `<h1>` / `<main tabindex=\"-1\">` or announce the destination in a live region."
+        prompt_example: "Add a router navigation effect that updates `document.title` on every client-side route change, moves focus to the new page's `<main tabindex=\"-1\">` (or `<h1>`) without showing a mouse focus ring, and announces the page title via a polite live region."
+      zh-Hant:
+        name: SPA 路由切換焦點與朗讀管理
+        summary: "由於單頁應用的前端路由切換不會觸發瀏覽器整頁重載，切換路由後必須主動更新 `document.title`，並將焦點程式化移至新頁面的 `<h1>` 或 `<main tabindex=\"-1\">`（或透過即時區域朗讀新頁面名稱）。"
+        prompt_example: "請在前端路由器加入導覽後副作用：每次路由切換時更新 `document.title`、將焦點程式化移至新頁面的 `<main tabindex=\"-1\">`（且不對滑鼠顯示焦點外框），並透過 `aria-live=\"polite\"` 朗讀新頁面標題。"
+      ja:
+        name: SPAルート遷移時のフォーカス管理と通知
+        summary: "SPAのクライアント側ルーティングではページ再読み込みが起きないため、遷移ごとに `document.title` を更新し、新しいページの `<h1>` や `<main tabindex=\"-1\">` へプログラム的にフォーカスを移すかライブリージョンで遷移先を通知する実装。"
+        prompt_example: "クライアントサイドのルート遷移時に `document.title` を更新し、マウス操作時のフォーカス枠を出さずに新ページの `<main tabindex=\"-1\">` へフォーカスを移動させ、`aria-live=\"polite\"` でページ名を通知する処理を追加してください。"
+
+  - id: aria-current-state
+    term: "Current Item Indication (`aria-current`)"
+    tags:
+      - frontend
+      - accessibility
+      - aria
+    related:
+      - semantic-landmarks
+      - accessible-name-computation
+      - wayfinding
+    translations:
+      en:
+        name: "Current Item Indication (`aria-current`)"
+        summary: "Convey the active item in navigation menus, breadcrumbs, pagination, calendars, or multi-step wizards programmatically with `aria-current=\"page\"`, `\"step\"`, or `\"date\"` rather than relying solely on visual active CSS classes."
+        prompt_example: "Update the sidebar navigation, breadcrumb trail, and checkout stepper to apply `aria-current=\"page\"` on the active route link and `aria-current=\"step\"` on the active wizard step instead of styling an `.is-active` class alone."
+      zh-Hant:
+        name: "目前項目語意標示（`aria-current`）"
+        summary: "在導覽選單、麵包屑、分頁列、日曆或步驟條中，使用 `aria-current=\"page\"`、`\"step\"` 或 `\"date\"` 程式化標示目前所在項目，而非僅依賴視覺上的 active CSS 樣式。"
+        prompt_example: "請更新側欄導覽、麵包屑與結帳步驟條：除了視覺樣式外，為目前路由連結加上 `aria-current=\"page\"`，為進行中的步驟加上 `aria-current=\"step\"`。"
+      ja:
+        name: "現在位置の明示（`aria-current`）"
+        summary: "ナビゲーション・パンくず・ページネーション・カレンダー・ステッパーの現在項目を視覚的なCSSクラスだけで示さず、`aria-current=\"page\"` や `\"step\"`・`\"date\"` で支援技術へ正しく伝えるARIA属性。"
+        prompt_example: "サイドバーナビゲーション・パンくずリスト・チェックアウトステッパーを更新し、`.is-active` クラスだけでなく現在のルートリンクに `aria-current=\"page\"`、現在の手順に `aria-current=\"step\"` を付与してください。"
