@@ -476,3 +476,187 @@ terms:
         name: ランブック自動化
         summary: "すべてのページングアラートにバージョン管理されたランブックを紐付け、具体的な診断クエリ・判断フロー・べき等な復旧スクリプトを整備することで、深夜のオンコール対応を迅速かつ安全に標準化するプラクティス。"
         prompt_example: "全Prometheusアラートルールに有効な `annotations.runbook_url` を必須化するCIチェックを追加し、`HighCheckout5xxBurnRate` 向けに具体的な `kubectl`/PromQL診断コマンドと安全なロールバックスクリプトを含むランブックを作成してください。"
+
+  - id: symptom-based-alerting
+    term: Symptom-Based Alerting (Black-Box vs. White-Box)
+    tags:
+      - devops
+      - sre
+      - alerting
+      - observability
+    related:
+      - service-level-objective
+      - multi-window-burn-rate-alert
+      - synthetic-monitoring
+      - alert-fatigue-and-flapping
+      - golden-signals
+    translations:
+      en:
+        name: Symptom-Based Alerting (Black-Box vs. White-Box)
+        summary: "Page on-call engineers exclusively on user-visible symptoms (elevated 5xx rates, SLO latency breaches, failing black-box probes) while keeping white-box internal cause metrics (CPU, queue depth, GC pauses) for dashboards and triage."
+        prompt_example: "Audit our Prometheus alerting rules using symptom-based alerting: convert CPU and disk-I/O paging alerts into non-paging diagnostic panels, and replace them with black-box probe and HTTP 5xx/p99 latency symptom alerts tied to our checkout SLO."
+      zh-Hant:
+        name: 症狀導向告警（黑箱與白箱監控分工）
+        summary: "僅針對使用者可感知的異常症狀（如 5xx 錯誤率飆升、SLO 延遲超標、黑箱探測失敗）觸發值班告警，並將白箱內部成因指標（CPU、佇列深度、GC 暫停）保留給儀表板與根因排查。"
+        prompt_example: "請依症狀導向告警（Symptom-Based Alerting）原則審查我們的 Prometheus 告警規則：將 CPU 與磁碟 I/O 的值班告警改為非傳呼的診斷面板，並改以結帳 SLO 的黑箱探測與 HTTP 5xx/p99 延遲症狀作為值班告警條件。"
+      ja:
+        name: 症状ベースアラート（ブラックボックス／ホワイトボックス分離）
+        summary: "オンコール通知はユーザー影響として現れる症状（5xx急増・SLOレイテンシ超過・外形監視失敗）のみに限定し、CPU使用率やキュー長などのホワイトボックス原因指標はダッシュボードと原因調査専用に分離する監視設計。"
+        prompt_example: "症状ベースアラート（Symptom-Based Alerting）の原則でPrometheusアラートルールを監査してください。CPUやディスクI/Oのページングアラートを診断用パネルへ移し、決済SLOに紐づく外形監視失敗とHTTP 5xx/p99遅延の症状アラートへ置き換えてください。"
+
+  - id: client-side-adaptive-throttling
+    term: Client-Side Adaptive Throttling
+    tags:
+      - devops
+      - sre
+      - resilience
+      - overload-protection
+    related:
+      - load-shedding
+      - retry-budget
+      - exponential-backoff-jitter
+      - adaptive-concurrency-limiting
+      - metastable-failure
+    translations:
+      en:
+        name: Client-Side Adaptive Throttling
+        summary: "Track each client's recent request-to-accept ratio over a sliding window and probabilistically drop excess outbound requests locally (`max(0, (requests - K * accepts) / (requests + 1))`) so overloaded backends stop burning CPU rejecting traffic."
+        prompt_example: "Implement Google SRE client-side adaptive throttling (`K = 2`, 2-minute sliding window) in our Go/TypeScript RPC client wrapper so clients shed traffic locally once backend rejection rates climb, without waiting for circuit-breaker trips."
+      zh-Hant:
+        name: 用戶端自適應節流
+        summary: "由用戶端在滑動視窗內追蹤自身請求數與後端成功接受數的比例，並依機率公式（`max(0, (requests - K * accepts) / (requests + 1))`）在本地主動丟棄超額請求，避免過載的後端持續耗費 CPU 拒絕流量。"
+        prompt_example: "請在我們的 Go/TypeScript RPC 用戶端封裝中實作 Google SRE 用戶端自適應節流（Client-Side Adaptive Throttling，設定 `K = 2` 與 2 分鐘滑動視窗），當後端拒絕率上升時於用戶端本地機率性丟棄超額請求。"
+      ja:
+        name: クライアント側アダプティブスロットリング
+        summary: "クライアント自身がスライディングウィンドウ内の送信数と成功受理数の比率を監視し、バックエンド拒否率が上昇した際にローカルで確率的にリクエストを間引く（`max(0, (requests - K * accepts) / (requests + 1))`）ことで、過負荷サーバーの拒否処理負荷を断つ過負荷防御手法。"
+        prompt_example: "Go/TypeScriptのRPCクライアントラッパーにGoogle SRE式のクライアント側アダプティブスロットリング（Client-Side Adaptive Throttling、`K = 2`、2分ウィンドウ）を実装し、バックエンド拒否率上昇時にローカルでトラフィックを間引くようにしてください。"
+
+  - id: request-criticality-tiers
+    term: Request Criticality Tiers & Priority Shedding
+    tags:
+      - devops
+      - sre
+      - resilience
+      - traffic-management
+    related:
+      - load-shedding
+      - graceful-degradation
+      - deadline-propagation
+      - client-side-adaptive-throttling
+    translations:
+      en:
+        name: Request Criticality Tiers & Priority Shedding
+        summary: "Classify every request into explicit criticality levels (e.g., `CRITICAL_PLUS`, `CRITICAL`, `SHEDDABLE_PLUS`, `SHEDDABLE`) propagated across RPC headers so gateways and services drop low-priority traffic first under overload."
+        prompt_example: "Add request criticality tier propagation (`X-Request-Criticality`: `CRITICAL`, `SHEDDABLE_PLUS`, `SHEDDABLE`) across our API gateway and gRPC interceptors, configuring Envoy and backend admission filters to shed `SHEDDABLE` analytics/batch calls before checkout traffic."
+      zh-Hant:
+        name: 請求關鍵度分級與優先權降載
+        summary: "為每個請求標記明確的關鍵度等級（如 `CRITICAL_PLUS`、`CRITICAL`、`SHEDDABLE_PLUS`、`SHEDDABLE`）並沿 RPC 標頭全程傳遞，使閘道與後端服務在過載時優先丟棄低優先權流量以保全核心交易。"
+        prompt_example: "請在 API 閘道與 gRPC 攔截器加入請求關鍵度分級（Request Criticality Tiers，`X-Request-Criticality` 標頭），並設定 Envoy 與後端准入過濾器在過載時優先降載 `SHEDDABLE` 分析與批次請求，確保結帳流量不受影響。"
+      ja:
+        name: リクエスト重要度ティアと優先度ベース負荷制限
+        summary: "全リクエストに明確な重要度レベル（`CRITICAL_PLUS`・`CRITICAL`・`SHEDDABLE_PLUS`・`SHEDDABLE`）を付与してRPCヘッダーで伝播させ、過負荷時にゲートウェイやサービスが低優先度トラフィックから段階的に遮断する設計。"
+        prompt_example: "APIゲートウェイとgRPCインターセプターにリクエスト重要度ティア（Request Criticality Tiers、`X-Request-Criticality` ヘッダー）の伝播を追加し、過負荷時に決済トラフィックより先に `SHEDDABLE` な分析・バッチ通信を落とす設定を実装してください。"
+
+  - id: ebpf-kernel-observability
+    term: eBPF Kernel-Level Observability & Networking
+    tags:
+      - devops
+      - observability
+      - networking
+      - linux
+    related:
+      - opentelemetry-instrumentation
+      - distributed-tracing
+      - kubernetes-network-policy
+      - sidecar-pattern
+    translations:
+      en:
+        name: eBPF Kernel-Level Observability & Networking
+        summary: "Run verifier-sandboxed programs directly inside Linux kernel hooks (kprobes, tracepoints, socket filters) to capture zero-instrumentation L4/L7 telemetry, continuous profiling, and high-throughput CNI routing without sidecar proxy overhead."
+        prompt_example: "Configure Cilium Hubble and OpenTelemetry eBPF Instrumentation (Beyla) in our Kubernetes cluster to collect zero-code HTTP/gRPC RED metrics, DNS lookup failures, and L3/L4 flow visibility across pods without injecting sidecar containers."
+      zh-Hant:
+        name: eBPF 核心層可觀測性與網路加速
+        summary: "在 Linux 核心的安全沙箱掛鉤點（kprobes、tracepoints、socket filters）直接執行經認證的 eBPF 程式，無需修改應用程式碼或注入邊車代理即可實現零侵入 L4/L7 遙測、持續效能剖析與高效能 CNI 路由。"
+        prompt_example: "請在 Kubernetes 叢集中設定 Cilium Hubble 與 OpenTelemetry eBPF 計裝（Beyla），以 eBPF 核心層可觀測性（eBPF Kernel-Level Observability）無需注入邊車即可收集跨 Pod 的 HTTP/gRPC RED 指標、DNS 解析失敗與 L3/L4 流量可視性。"
+      ja:
+        name: eBPFカーネルレベル可観測性とネットワーキング
+        summary: "Linuxカーネル内のフック（kprobes・tracepoints・ソケットフィルタ）で検証済みサンドボックスプログラムを実行し、サイドカー不要・コード変更なしでL4/L7テレメトリ収集、継続的プロファイリング、高速CNIルーティングを実現する技術。"
+        prompt_example: "KubernetesクラスタにCilium HubbleとOpenTelemetry eBPF計装（Beyla）を導入し、サイドカーを注入せずにeBPFカーネルレベル可観測性（eBPF Kernel-Level Observability）でHTTP/gRPCのREDメトリクス・DNS失敗・Pod間フローを可視化してください。"
+
+  - id: error-budget-policy-gate
+    term: Error Budget Policy & Automated Release Freeze
+    tags:
+      - devops
+      - sre
+      - slo
+      - release-management
+    related:
+      - error-budget
+      - service-level-objective
+      - multi-window-burn-rate-alert
+      - deployment-environment-gate
+      - automated-rollback
+    translations:
+      en:
+        name: Error Budget Policy & Automated Release Freeze
+        summary: "Codify binding organizational rules for what happens when an SLO error budget is exhausted—automatically freezing non-critical feature releases in CI/CD until reliability stabilizes, while permitting only P0 security and reliability fixes."
+        prompt_example: "Add a CI/CD error budget policy gate that queries our Prometheus 28-day SLO remaining budget before production deploys; if remaining budget is `<= 0%`, block feature releases unless the PR carries an approved `reliability-fix` or `security-hotfix` override label."
+      zh-Hant:
+        name: 錯誤預算政策與自動化發布凍結閘道
+        summary: "將 SLO 錯誤預算耗盡後的處理規則制度化並寫入程式：當剩餘預算歸零時，由 CI/CD 自動凍結非關鍵功能發布直到系統穩定，僅放行 P0 安全性修補與可靠性修復。"
+        prompt_example: "請在正式環境部署前加入錯誤預算政策閘道（Error Budget Policy Gate），查詢 Prometheus 28 天 SLO 剩餘錯誤預算；若剩餘預算 `<= 0%` 則自動阻擋功能發布，僅允許附帶已核准 `reliability-fix` 或 `security-hotfix` 標籤的 PR 通行。"
+      ja:
+        name: エラーバジェットポリシーと自動リリース凍結ゲート
+        summary: "SLOのエラーバジェット枯渇時の運用ルールを明文化・自動化し、残余バジェットが尽きたら信頼性が回復するまでCI/CDで通常機能リリースを自動凍結し、P0のセキュリティ修正と信頼性改善のみ許可する仕組み。"
+        prompt_example: "本番デプロイ前にPrometheusの28日間SLO残余バジェットを照会するエラーバジェットポリシーゲート（Error Budget Policy Gate）をCI/CDへ実装し、残量 `<= 0%` の場合は承認済み `reliability-fix` または `security-hotfix` ラベルがないPRのリリースを自動ブロックしてください。"
+
+  - id: automated-restore-verification
+    term: Automated Backup Restore Verification (Data Integrity Drill)
+    tags:
+      - devops
+      - sre
+      - data-integrity
+      - disaster-recovery
+    related:
+      - chaos-engineering
+      - runbook-automation
+      - dead-mans-switch-alert
+    translations:
+      en:
+        name: Automated Backup Restore Verification (Data Integrity Drill)
+        summary: "Continuously prove backup recoverability by restoring production snapshots and WAL archives into isolated ephemeral environments on a schedule, verifying row-count/checksum invariants, and alerting on recovery time (RTO) or data integrity regressions."
+        prompt_example: "Create a weekly Kubernetes `CronJob` for automated backup restore verification: restore the latest PostgreSQL point-in-time snapshot into an isolated namespace, run schema and ledger-checksum invariant queries, emit restore duration metrics (`RTO`), and page on failure."
+      zh-Hant:
+        name: 自動化備份還原驗證（資料完整性演練）
+        summary: "定期將正式環境快照與 WAL 歸檔自動還原至隔離的臨時環境並執行資料列數與雜湊校驗，持續驗證備份可還原性並監控復原時間目標（RTO）退化，徹底杜絕「有備份卻無法還原」的假性安全感。"
+        prompt_example: "請建立每週執行的 Kubernetes `CronJob` 進行自動化備份還原驗證（Automated Backup Restore Verification）：將最新 PostgreSQL 時間點快照還原至隔離命名空間、執行結構與帳本雜湊不變量檢查、匯出還原耗時（RTO）指標，失敗時立即告警。"
+      ja:
+        name: 自動バックアップリストア検証（データ整合性訓練）
+        summary: "本番スナップショットとWALアーカイブを隔離された一時環境へ定期自動リストアし、レコード件数やチェックサムの不変条件とRTO（目標復旧時間）を継続検証することで、いざという時の復元失敗を防ぐSRE実践。"
+        prompt_example: "自動バックアップリストア検証（Automated Backup Restore Verification）用の週次Kubernetes `CronJob` を作成してください。最新PostgreSQL PITRスナップショットを隔離ネームスペースへ復元し、スキーマ・台帳チェックサム検証とRTOメトリクス出力、失敗時アラートを実装してください。"
+
+  - id: log-stream-stdout-decoupling
+    term: Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)
+    tags:
+      - devops
+      - observability
+      - twelve-factor
+      - logging
+    related:
+      - structured-logging
+      - opentelemetry-instrumentation
+      - pii-redaction-logging
+      - immutable-infrastructure
+    translations:
+      en:
+        name: Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)
+        summary: "Treat logs as unbuffered event streams written directly to `stdout`/`stderr` rather than local rotating files, decoupling application code from log routing, disk management, and long-term archival handled by the execution platform."
+        prompt_example: "Remove `winston-daily-rotate-file` and local `/var/log` writes from our Node.js service to enforce twelve-factor log-stream decoupling: stream unbuffered JSON logs to `stdout` and let our Fluent Bit DaemonSet ship them to OpenSearch."
+      zh-Hant:
+        name: 日誌串流解耦（無緩衝 `stdout`/`stderr` 輸出）
+        summary: "遵循 Twelve-Factor 原則將日誌視為無緩衝事件串流直接輸出至 `stdout`/`stderr`，而非由應用程式自行寫入與輪轉本機檔案，將日誌收集、路由、磁碟空間管理與封存完全交由執行平台負責。"
+        prompt_example: "請從 Node.js 服務移除 `winston-daily-rotate-file` 與本機 `/var/log` 寫入，落實日誌串流解耦（Log-Stream Decoupling）：改將無緩衝 JSON 日誌直接串流至 `stdout`，由 Fluent Bit DaemonSet 統一收送至 OpenSearch。"
+      ja:
+        name: ログストリーム分離（非バッファ `stdout`/`stderr` 出力）
+        summary: "Twelve-Factor原則に従い、アプリ内でのローカルファイル出力やローテーションを廃してログを非バッファのイベントストリームとして `stdout`/`stderr` へ流し、収集・ルーティング・保管を実行基盤側へ完全分離する設計。"
+        prompt_example: "Node.jsサービスから `winston-daily-rotate-file` とローカル `/var/log` 書き込みを削除し、ログストリーム分離（Log-Stream Decoupling）を適用してください。非バッファJSONログを `stdout` へ出力し、Fluent Bit DaemonSetでOpenSearchへ転送する構成にしてください。"

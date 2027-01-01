@@ -449,3 +449,132 @@ terms:
         name: Kustomizeオーバーレイ
         summary: テンプレート構文を使わずに共通の `base/` マニフェストへ `dev`・`staging`・`prod` などの環境別パッチを階層的に重ね合わせるKubernetes設定管理手法。
         prompt_example: "重複したKubernetes YAMLディレクトリをKustomizeオーバーレイ（Kustomize Overlays）に再構成してください。共通のDeployment/Serviceを `k8s/base/` に置き、`k8s/overlays/staging` と `k8s/overlays/prod` でレプリカ数・Ingressホスト・リソース差分をパッチ適用してください。"
+
+  - id: twelve-factor-env-config
+    term: Environment-Injected Configuration (12-Factor Config)
+    tags:
+      - devops
+      - twelve-factor
+      - configuration
+      - release-management
+    related:
+      - build-once-deploy-many
+      - secrets-manager-injection
+      - secrets-in-build-artifacts
+      - immutable-infrastructure
+    translations:
+      en:
+        name: Environment-Injected Configuration (12-Factor Config)
+        summary: "Strictly separate deploy-varying configuration (resource URLs, credentials, hostnames) from code by injecting values via environment variables and fail-fast schema validation at startup, so the exact same artifact promotes unchanged across environments."
+        prompt_example: "Refactor our app configuration to follow 12-Factor environment-injected config: remove `config/prod.json` and `NODE_ENV`-branched constants, and add a Zod startup schema (`env.ts`) that validates required environment variables and exits non-zero on missing or malformed values."
+      zh-Hant:
+        name: 環境變數注入設定（Twelve-Factor Config）
+        summary: "將隨部署環境變動的設定（如資料庫連線字串、外部 API 位址與憑證）與程式碼嚴格分離，於啟動時透過環境變數注入並進行快速失敗的結構驗證，確保同一建置產物無需重編即可跨環境晉升。"
+        prompt_example: "請將應用程式設定重構為 Twelve-Factor 環境變數注入設定（12-Factor Config）：移除 `config/prod.json` 與依 `NODE_ENV` 分支的常數，並新增啟動時執行的 Zod 結構驗證（`env.ts`），於必要環境變數缺失或格式錯誤時立即以非零狀態碼終止。"
+      ja:
+        name: 環境変数注入設定（Twelve-Factor Config）
+        summary: "デプロイ環境ごとに変わる設定値（DB接続先・認証情報・ホスト名等）をコードから完全に分離し、環境変数として注入して起動時にスキーマ検証で即座にフェイルファストすることで、同一アーティファクトを全環境へ変更なしで展開する原則。"
+        prompt_example: "アプリ設定をTwelve-Factor環境変数注入設定（12-Factor Config）へリファクタリングしてください。`config/prod.json` や `NODE_ENV` 分岐定数を廃止し、起動時に必須環境変数を検証して不正時に非ゼロ終了するZodスキーマ（`env.ts`）を追加してください。"
+
+  - id: attached-backing-services
+    term: Backing Services as Attached Resources
+    tags:
+      - devops
+      - twelve-factor
+      - architecture
+      - cloud-native
+    related:
+      - twelve-factor-env-config
+      - stateless-share-nothing-process
+      - service-discovery-dns
+    translations:
+      en:
+        name: Backing Services as Attached Resources
+        summary: "Treat every network-consumed dependency—databases, caches, message brokers, SMTP relays, object stores—as a loosely coupled attached resource addressed solely by URL/credentials in config, enabling swaps between local containers and managed cloud services with zero code changes."
+        prompt_example: "Decouple our storage and queue layers to treat backing services as attached resources: replace hardcoded AWS SDK region/bucket assumptions with a standard S3-compatible endpoint URL (`OBJECT_STORE_URL`) and `REDIS_URL` so local MinIO/Redis swaps cleanly to managed cloud services."
+      zh-Hant:
+        name: 後端支援服務附掛資源化
+        summary: "將所有經網路存取的外部依賴（資料庫、快取、訊息佇列、SMTP、物件儲存）一律視為鬆耦合的附掛資源，僅透過設定中的連線 URL 與憑證掛載，使本機容器與雲端託管服務之間可零程式碼修改無縫切換。"
+        prompt_example: "請將儲存與佇列層重構為後端支援服務附掛資源化（Attached Backing Services）：移除寫死的 AWS 區域與儲存桶假設，改由標準相容端點（`OBJECT_STORE_URL`）與 `REDIS_URL` 設定注入，讓本機 MinIO/Redis 與雲端託管服務可零改碼互換。"
+      ja:
+        name: バッキングサービスのアタッチドリソース化
+        summary: "DB・キャッシュ・メッセージキュー・SMTP・オブジェクトストレージ等の外部依存をすべて設定URLのみで接続する疎結合なアタッチドリソースとして扱い、コード変更なしでローカルコンテナとクラウドマネージドサービスを差し替え可能にするTwelve-Factor原則。"
+        prompt_example: "ストレージ層とキュー層をバッキングサービスのアタッチドリソース化（Attached Backing Services）へ整理してください。ハードコードされたAWS固有前提を廃し、`OBJECT_STORE_URL`（S3互換エンドポイント）と `REDIS_URL` だけでローカルMinIO/Redisとクラウド本番を無改変で切り替えられるようにしてください。"
+
+  - id: dev-prod-parity
+    term: Dev/Prod Environment Parity
+    tags:
+      - devops
+      - twelve-factor
+      - containers
+      - developer-experience
+    related:
+      - attached-backing-services
+      - ephemeral-testcontainers
+      - database-dialect-parity-gap
+      - ephemeral-environment
+    translations:
+      en:
+        name: Dev/Prod Environment Parity
+        summary: "Eliminate the tools, time, and backing-service gap between local development and production by running identical database engines, cache versions, and containerized runtimes locally instead of lightweight substitutes like SQLite or in-memory mocks."
+        prompt_example: "Enforce dev/prod parity in our repository: replace the local SQLite and in-memory Redis fallbacks with a `compose.yaml` pinning the exact production PostgreSQL 16 and Redis 7 image digests, plus a devcontainer matching our production Node.js runtime."
+      zh-Hant:
+        name: 開發與正式環境一致性（Dev/Prod Parity）
+        summary: "透過在本機執行與正式環境完全相同的資料庫引擎、快取版本與容器執行時期（而非以 SQLite 或記憶體模擬替代），消除開發與正式環境間的工具、時間與底層行為落差，杜絕「本機正常、上線爆雷」的環境專屬缺陷。"
+        prompt_example: "請在專案中落實開發與正式環境一致性（Dev/Prod Parity）：移除本機 SQLite 與記憶體 Redis 替代方案，改以 `compose.yaml` 釘選與正式環境一致的 PostgreSQL 16 與 Redis 7 映像檔摘要，並配置對應正式 Node.js 版本的 devcontainer。"
+      ja:
+        name: 開発／本番環境パリティ（Dev/Prod Parity）
+        summary: "ローカル開発でSQLiteやインメモリモック等の軽量代替を使わず、本番と同一のDBエンジン・キャッシュバージョン・コンテナランタイムを動かすことで、環境差異に起因する本番限定バグを根絶するTwelve-Factor原則。"
+        prompt_example: "リポジトリに開発／本番環境パリティ（Dev/Prod Parity）を徹底してください。ローカルのSQLiteとインメモリRedisフォールバックを廃止し、本番と同一のPostgreSQL 16およびRedis 7イメージダイジェストを固定した `compose.yaml` と本番同一Node.js版のdevcontainerを整備してください。"
+
+  - id: one-off-admin-processes
+    term: One-Off Admin & Migration Processes
+    tags:
+      - devops
+      - twelve-factor
+      - kubernetes
+      - deployment
+    related:
+      - expand-contract-migration
+      - immutable-infrastructure
+      - twelve-factor-env-config
+      - init-container
+    translations:
+      en:
+        name: One-Off Admin & Migration Processes
+        summary: "Run database schema migrations, data backfills, and operational maintenance scripts as isolated one-off processes (e.g., Kubernetes `Job` or Helm pre-upgrade hook) using the exact same release image and config rather than SSHing into live containers or running migrations inside app startup."
+        prompt_example: "Move Prisma/Flyway migrations out of the container entrypoint into a dedicated Kubernetes `Job` (Helm `pre-upgrade` hook) following the one-off admin processes pattern, using the exact release image digest, `backoffLimit: 1`, and `activeDeadlineSeconds: 600`."
+      zh-Hant:
+        name: 一次性維運與遷移行程
+        summary: "將資料庫結構遷移、資料回補與維護腳本以獨立的一次性行程（如 Kubernetes `Job` 或 Helm 升級前掛鉤）執行，使用與正式服務完全相同的發布映像檔與設定，而非 SSH 進入線上容器或在應用程式啟動時併發執行遷移。"
+        prompt_example: "請依一次性維運行程（One-Off Admin Processes）模式，將 Prisma/Flyway 資料庫遷移移出容器啟動腳本，改為獨立的 Kubernetes `Job`（Helm `pre-upgrade` hook），沿用相同發布映像檔摘要並設定 `backoffLimit: 1` 與 `activeDeadlineSeconds: 600`。"
+      ja:
+        name: ワンオフ管理・マイグレーションプロセス
+        summary: "DBマイグレーション、データバックフィル、保守スクリプトを本番コンテナへのSSHやアプリ起動時処理で行わず、本番と同一のリリースイメージ・設定を用いる隔離されたワンオフジョブ（Kubernetes `Job` やHelm `pre-upgrade` フック）として実行する原則。"
+        prompt_example: "ワンオフ管理プロセス（One-Off Admin Processes）に従い、Prisma/Flywayマイグレーションをコンテナのエントリポイントから分離してKubernetes `Job`（Helm `pre-upgrade` フック）化してください。同一イメージダイジェストを使い、`backoffLimit: 1` と `activeDeadlineSeconds: 600` を設定してください。"
+
+  - id: internal-developer-platform
+    term: Internal Developer Platform (Platform Engineering Golden Paths)
+    tags:
+      - devops
+      - platform-engineering
+      - cloud-native
+      - developer-experience
+    related:
+      - gitops
+      - infrastructure-as-code
+      - helm-chart-templating
+      - kubernetes-operator-pattern
+    translations:
+      en:
+        name: Internal Developer Platform (Platform Engineering Golden Paths)
+        summary: "Build self-service, opinionated \"golden path\" templates and abstractions (service scaffolding, pre-wired CI/CD, observability, compliant IaC modules) so product teams provision and operate production services without manually stitching low-level cloud primitives."
+        prompt_example: "Create a Backstage Software Template and reusable Terraform/Helm golden-path module for our Internal Developer Platform that scaffolds a new Node.js microservice with pre-wired OTel tracing, GitOps Argo CD manifest, NetworkPolicy, and SLO burn-rate alerts in one self-service form."
+      zh-Hant:
+        name: 內部開發者平台（平台工程黃金路徑）
+        summary: "建置自助式、具意見性的「黃金路徑（Golden Path）」範本與平台抽象（涵蓋服務腳手架、預接 CI/CD、可觀測性與合規 IaC 模組），讓產品團隊無需手動拼裝底層雲端元件即可快速上線符合規範的服務。"
+        prompt_example: "請為內部開發者平台（Internal Developer Platform）建立 Backstage 軟體範本與可重用的 Terraform/Helm 黃金路徑模組，讓工程師填寫單一自助表單即可產生預接 OTel 追蹤、Argo CD GitOps 清單、NetworkPolicy 與 SLO 燃燒率告警的新微服務。"
+      ja:
+        name: 内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス）
+        summary: "サービス雛形、事前構成済みCI/CD、可観測性、準拠済みIaCモジュールをセルフサービスの「ゴールデンパス」として提供し、プロダクトチームが低レイヤーのクラウド設定を手組みせず安全に本番運用できる仕組み。"
+        prompt_example: "内部開発者プラットフォーム（Internal Developer Platform）向けにBackstageソフトウェアテンプレートと再利用可能なTerraform/Helmゴールデンパスモジュールを作成し、1フォームからOTel計装・Argo CD GitOps設定・NetworkPolicy・SLOアラート付きの新規マイクロサービスを生成できるようにしてください。"

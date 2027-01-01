@@ -410,3 +410,158 @@ terms:
         name: イメージダイジェスト固定
         summary: "`:latest` などの可変タグではなく不変のSHA-256ダイジェスト（`image@sha256:...`）でコンテナイメージを参照し、ビルドの再現性確保とタグ差し替え攻撃を防止する手法。"
         prompt_example: "Dockerfileの全 `FROM` ベースイメージとHelmの `values.yaml` を可変タグから不変のSHA-256イメージダイジェスト固定（Image Digest Pinning、`node:22-alpine@sha256:...` 形式）に変更してください。"
+
+  - id: kubernetes-operator-pattern
+    term: Kubernetes Operator Pattern (CRD + Controller)
+    tags:
+      - devops
+      - kubernetes
+      - automation
+      - cloud-native
+    related:
+      - declarative-reconciliation
+      - gitops
+      - pod-disruption-budget
+      - automated-restore-verification
+    translations:
+      en:
+        name: Kubernetes Operator Pattern (CRD + Controller)
+        summary: "Package domain-specific operational runbooks for complex stateful workloads (failover, minor-version upgrades, backup rotation) into a Custom Resource Definition (CRD) and a reconciliation controller loop."
+        prompt_example: "Scaffold a Go Kubernetes Operator using Kubebuilder for our `TenantCluster` CRD whose `Reconcile` loop manages StatefulSet upgrades, automated snapshot backups, and status conditions with idempotent finalizers."
+      zh-Hant:
+        name: Kubernetes Operator 模式（CRD 與控制器）
+        summary: "將複雜有狀態服務的領域維運知識（如故障轉移、版本升級、備份輪替）封裝為自訂資源定義（CRD）與持續協調控制器，讓叢集能以宣告式自動執行原本仰賴人工的維運操作。"
+        prompt_example: "請使用 Kubebuilder 以 Go 建立 `TenantCluster` CRD 的 Kubernetes Operator 模式（Operator Pattern）控制器，讓 `Reconcile` 迴圈透過具冪等性的 Finalizer 自動管理 StatefulSet 升級、定期快照備份與狀態回報。"
+      ja:
+        name: Kubernetes Operatorパターン（CRD＋コントローラー）
+        summary: "フェイルオーバー、バージョンアップ、バックアップ運用といった有状態ワークロード固有の運用知識をCustom Resource Definition（CRD）と調整コントローラーへコード化し、宣言的に自律運用するパターン。"
+        prompt_example: "Kubebuilderを使って `TenantCluster` CRD向けのKubernetes Operatorパターン（Operator Pattern）をGoで実装してください。べき等なファイナライザーを用い、StatefulSetの更新・自動スナップショット・Status条件更新を `Reconcile` ループで管理してください。"
+
+  - id: service-mesh-data-plane
+    term: Service Mesh (Control Plane & Data Plane)
+    tags:
+      - devops
+      - networking
+      - kubernetes
+      - cloud-native
+    related:
+      - sidecar-pattern
+      - mtls
+      - zero-trust-networking
+      - ebpf-kernel-observability
+      - canary-release
+    translations:
+      en:
+        name: Service Mesh (Control Plane & Data Plane)
+        summary: "Offload cross-cutting service-to-service concerns—mTLS identity, L7 traffic splitting, retries, and golden-signal telemetry—from application code to an infrastructure proxy data plane (Envoy sidecar or ambient/eBPF) driven by a central control plane."
+        prompt_example: "Configure an Istio/Cilium service mesh for our `checkout` namespace enforcing strict `PeerAuthentication` mTLS, explicit L7 `AuthorizationPolicy` rules, and a 90/10 weighted `VirtualService` canary route."
+      zh-Hant:
+        name: 服務網格（控制平面與資料平面）
+        summary: "將服務間的 mTLS 身分驗證、L7 流量切分、重試與黃金訊號遙測等橫切面邏輯從應用程式碼抽離，交由集中控制平面驅動的底層代理資料平面（Envoy 邊車或 Ambient/eBPF）統一執行。"
+        prompt_example: "請為 `checkout` 命名空間設定 Istio/Cilium 服務網格（Service Mesh）：強制啟用嚴格 `PeerAuthentication` mTLS、撰寫明確的 L7 `AuthorizationPolicy` 權限原則，並配置 90/10 權重的 `VirtualService` 金絲雀路由。"
+      ja:
+        name: サービスメッシュ（コントロールプレーン／データプレーン）
+        summary: "mTLS認証、L7トラフィック分割、リトライ、テレメトリ収集といったサービス間通信の横断的関心事をアプリコードから切り離し、中央制御されるプロキシ基盤（EnvoyサイドカーやAmbient/eBPF）へ委譲するアーキテクチャ。"
+        prompt_example: "`checkout` ネームスペース向けにIstio/Ciliumサービスメッシュ（Service Mesh）を構成してください。厳格な `PeerAuthentication` mTLS、明示的なL7 `AuthorizationPolicy`、および90/10のカナリア重み付け `VirtualService` を定義してください。"
+
+  - id: ingress-gateway-routing
+    term: Kubernetes Ingress & Gateway API Routing
+    tags:
+      - devops
+      - kubernetes
+      - networking
+      - traffic-management
+    related:
+      - service-mesh-data-plane
+      - canary-release
+      - traffic-shadowing
+      - kubernetes-network-policy
+    translations:
+      en:
+        name: Kubernetes Ingress & Gateway API Routing
+        summary: "Expose internal cluster services through a unified, role-oriented L7 entry point (Gateway API `Gateway`/`HTTPRoute` or Ingress) that handles TLS termination, host/path routing, header rewrites, and weighted traffic splitting."
+        prompt_example: "Migrate our legacy NGINX Ingress annotations to Kubernetes Gateway API resources (`Gateway` + `HTTPRoute`) with TLS termination via cert-manager, path-prefix routing to `/api/v2`, and weighted 95/5 canary backend references."
+      zh-Hant:
+        name: Kubernetes Ingress 與 Gateway API 路由
+        summary: "透過統一且分權的 L7 入口抽象（Gateway API `Gateway`/`HTTPRoute` 或 Ingress）對外暴露叢集內部服務，集中處理 TLS 終止、網域與路徑路由、標頭改寫及權重式流量切分。"
+        prompt_example: "請將舊版 NGINX Ingress 註解遷移至 Kubernetes Gateway API（`Gateway` 與 `HTTPRoute`），整合 cert-manager 進行 TLS 終止、設定 `/api/v2` 路徑前綴路由，並以 95/5 權重配置金絲雀後端目標。"
+      ja:
+        name: Kubernetes Ingress・Gateway APIルーティング
+        summary: "TLS終端、ホスト・パスルーティング、ヘッダー書き換え、重み付けトラフィック分割を統一されたL7エントリポイント（Gateway APIの `Gateway`/`HTTPRoute` やIngress）で宣言的に管理し、クラスタ内サービスを外部公開する仕組み。"
+        prompt_example: "既存のNGINX IngressアノテーションをKubernetes Gateway API（`Gateway` と `HTTPRoute`）へ移行してください。cert-managerによるTLS終端、`/api/v2` のパスプレフィックスルーティング、および95/5のカナリア重み付けバックエンドを定義してください。"
+
+  - id: service-discovery-dns
+    term: Dynamic Service Discovery & Endpoint Resolution
+    tags:
+      - devops
+      - networking
+      - kubernetes
+      - microservices
+    related:
+      - readiness-probe
+      - prestop-endpoint-drain-race
+      - conntrack-and-dns-ndots-exhaustion
+      - service-mesh-data-plane
+    translations:
+      en:
+        name: Dynamic Service Discovery & Endpoint Resolution
+        summary: "Resolve ephemeral container and pod IP addresses dynamically at runtime through cluster DNS, headless Service SRV records, or a health-aware service registry instead of hardcoding static host IPs."
+        prompt_example: "Configure our gRPC client to use Kubernetes headless Service DNS (`dns:///orders-headless.prod.svc.cluster.local:50051`) with round-robin client-side load balancing and EndpointSlice watch updates so new pod IPs are discovered automatically without sticky L4 connections."
+      zh-Hant:
+        name: 動態服務探索與端點解析
+        summary: "在執行期透過叢集 DNS、Headless Service SRV 記錄或具備健康感知的服務註冊表動態解析短生命週期容器與 Pod 的 IP，避免寫死靜態主機位址並在縮放或重建時自動更新端點。"
+        prompt_example: "請設定 gRPC 用戶端採用 Kubernetes Headless Service 動態服務探索（Service Discovery，`dns:///orders-headless.prod.svc.cluster.local:50051`），搭配用戶端輪詢負載平衡，讓新增與移除的 Pod IP 自動生效並避免 L4 長連線分布不均。"
+      ja:
+        name: 動的サービスディスカバリとエンドポイント解決
+        summary: "固定IPをハードコードせず、クラスタDNS・Headless ServiceのSRVレコード・ヘルス連動レジストリを通じて、頻繁に入れ替わるコンテナやPodのIPアドレスを実行時に動的に解決する仕組み。"
+        prompt_example: "gRPCクライアントにKubernetes Headless Serviceを用いた動的サービスディスカバリ（Service Discovery、`dns:///orders-headless.prod.svc.cluster.local:50051`）とクライアント側ラウンドロビン負荷分散を構成し、L4コネクション偏りを解消してください。"
+
+  - id: deterministic-backend-subsetting
+    term: Deterministic Backend Subsetting
+    tags:
+      - devops
+      - sre
+      - networking
+      - load-balancing
+    related:
+      - service-discovery-dns
+      - connection-pooling
+      - client-side-adaptive-throttling
+    translations:
+      en:
+        name: Deterministic Backend Subsetting
+        summary: "Assign each client task a deterministic, balanced subset of `K` backend replicas (typically 20–100) rather than connecting to all `N` backends, preventing `M × N` socket and memory exhaustion in large fleets while keeping load evenly distributed."
+        prompt_example: "Implement Google SRE deterministic backend subsetting (`subsetSize = 32`) in our Envoy/gRPC client service-discovery resolver using round-based deterministic shuffling so 500 frontend pods do not open full-mesh persistent connections to 400 backend pods."
+      zh-Hant:
+        name: 決定性後端連線子集化
+        summary: "將每個用戶端實例決定性地分配至固定大小 `K`（通常為 20–100）的均衡後端副本子集，而非連向全部 `N` 個後端，在維持負載均勻的前提下避免大規模叢集發生 `M × N` 連線與記憶體耗盡。"
+        prompt_example: "請在我們的 Envoy/gRPC 服務探索解析器中實作 Google SRE 決定性後端連線子集化（Deterministic Backend Subsetting，`subsetSize = 32`），透過分輪決定性洗牌避免 500 個前端 Pod 與 400 個後端 Pod 建立全網格長連線。"
+      ja:
+        name: 決定的バックエンドサブセッティング
+        summary: "各クライアントが全 `N` 台のバックエンドへ接続するのではなく、決定的なアルゴリズムで均等に割り当てた `K` 台（通常20〜100台）のサブセットのみへ接続することで、大規模クラスタでの `M × N` コネクション爆発とメモリ枯渇を防ぐ負荷分散手法。"
+        prompt_example: "Envoy/gRPCクライアントのサービスディスカバリ解決処理にGoogle SRE式の決定的バックエンドサブセッティング（Deterministic Backend Subsetting、`subsetSize = 32`）を実装し、500フロントエンドPodから400バックエンドPodへのフルメッシュ接続を防いでください。"
+
+  - id: stateless-share-nothing-process
+    term: Stateless Share-Nothing Process Architecture
+    tags:
+      - devops
+      - twelve-factor
+      - containers
+      - scalability
+    related:
+      - horizontal-pod-autoscaler
+      - immutable-infrastructure
+      - graceful-shutdown
+    translations:
+      en:
+        name: Stateless Share-Nothing Process Architecture
+        summary: "Run application processes completely stateless—never storing user sessions, uploaded files, or in-memory caches that must survive restarts on local container disk or RAM—externalizing all durable state to backing services so any replica is freely replaceable."
+        prompt_example: "Refactor our Express API to follow stateless share-nothing process architecture: move `express-session` from in-memory store to Redis, stream file uploads directly to S3 via presigned URLs instead of `/tmp`, and mount the container root filesystem as `readOnlyRootFilesystem: true`."
+      zh-Hant:
+        name: 無狀態無共享行程架構
+        summary: "讓應用程式行程保持完全無狀態，絕不將使用者工作階段、上傳檔案或需跨重啟保存的快取留在容器本機磁碟或記憶體中，所有持久狀態皆外置於後端服務，確保任一副本可隨時被銷毀與水平擴展。"
+        prompt_example: "請將 Express API 重構為無狀態無共享行程架構（Stateless Share-Nothing Process）：將 `express-session` 改存於 Redis、檔案上傳改以 S3 預簽章網址直傳而非暫存於 `/tmp`，並在 Kubernetes 啟用 `readOnlyRootFilesystem: true`。"
+      ja:
+        name: ステートレス・シェアナッシングプロセス設計
+        summary: "セッション情報・アップロードファイル・再起動をまたぐキャッシュをコンテナ内のメモリやローカルディスクに一切保持せず、永続状態をすべて外部バッキングサービスへ逃がすことで、任意のレプリカを即座に増減・置換可能にするTwelve-Factor原則。"
+        prompt_example: "Express APIをステートレス・シェアナッシングプロセス設計（Stateless Share-Nothing Process）へリファクタリングしてください。`express-session` をRedisへ移行し、ファイルアップロードを `/tmp` 経由からS3署名付きURL直転送へ変更したうえで `readOnlyRootFilesystem: true` を有効化してください。"

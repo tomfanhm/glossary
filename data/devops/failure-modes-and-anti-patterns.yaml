@@ -510,3 +510,113 @@ terms:
         name: クロックスキューと証明書サイレント失効クリフ
         summary: "ノード間の時刻ずれや未監視のTLS/mTLS証明書期限切れにより、正常なJWT/OIDCトークン（`nbf`/`exp`）の拒否やTLSハンドシェイク失敗が全ノード同時に発生し、突発的な全面障害を引き起こす現象。"
         prompt_example: "クロックスキューと証明書サイレント失効クリフ（Clock Skew & Silent Certificate Expiry Cliff）を対策してください。`abs(node_timex_offset_seconds) > 0.1` のNTP監視アラート、cert-managerによる30日前自動更新、および残存14日未満でのオンコール発報を設定してください。"
+
+  - id: cascading-failure-overload
+    term: Cascading Overload Failure (Domino Collapse)
+    tags:
+      - devops
+      - sre
+      - resilience
+      - overload-protection
+      - failure-mode
+    related:
+      - metastable-failure
+      - load-shedding
+      - client-side-adaptive-throttling
+      - request-criticality-tiers
+      - deadline-propagation
+    translations:
+      en:
+        name: Cascading Overload Failure (Domino Collapse)
+        summary: "When one replica or availability zone fails, traffic shifts onto remaining peers—pushing them past saturation into unbounded queue buildup, thread/GC exhaustion, and domino-style collapse across the entire fleet unless bounded queues, N+2 headroom, and load shedding intervene."
+        prompt_example: "Harden our order-processing tier against cascading overload failure: enforce bounded in-memory request queues with immediate HTTP 503 rejection when full, propagate tight RPC deadlines, enable client-side adaptive throttling, and verify N+2 zone-loss capacity headroom."
+      zh-Hant:
+        name: 級聯過載故障（骨牌式崩潰）
+        summary: "當單一副本或可用區故障時，流量湧向其餘節點並將其推過飽和點，引發無上限佇列堆積、執行緒與 GC 耗盡，最終導致全叢集如骨牌般接連崩潰，必須以有界佇列、N+2 容量餘裕與主動降載阻斷。"
+        prompt_example: "請強化訂單處理層以防範級聯過載故障（Cascading Overload Failure）：限制記憶體請求佇列上限並在滿載時立即回傳 HTTP 503、全程傳遞嚴格 RPC 截止時間、啟用用戶端自適應節流，並驗證單區失效下的 N+2 容量餘裕。"
+      ja:
+        name: カスケード過負荷障害（ドミノ崩壊）
+        summary: "1レプリカや1アベイラビリティゾーンの障害で残存ノードへトラフィックが集中し、飽和点を超えて無制限なキュー滞留・スレッド/GC枯渇を誘発してフリート全体が連鎖崩壊するSRE代表的障害パターン。"
+        prompt_example: "注文処理層をカスケード過負荷障害（Cascading Overload Failure）から防御してください。メモリ内リクエストキューに上限を設けて超過時は即時HTTP 503を返し、厳格なRPCデッドライン伝播とクライアント側アダプティブスロットリング、N+2ゾーン冗長容量を実装してください。"
+
+  - id: sticky-session-state-coupling
+    term: Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
+    tags:
+      - devops
+      - twelve-factor
+      - containers
+      - anti-pattern
+      - failure-mode
+    related:
+      - stateless-share-nothing-process
+      - attached-backing-services
+      - horizontal-pod-autoscaler
+      - rolling-update
+    translations:
+      en:
+        name: Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
+        summary: "Storing login sessions, uploaded files, or in-process locks inside container RAM or local disk forces sticky load-balancer routing and causes silent user logouts, data loss, and hot-spot skew whenever pods scale down, restart, or evict."
+        prompt_example: "Audit our web backend for sticky-session and local-disk state coupling: remove cookie-affinity Ingress annotations, replace local `multer` disk uploads and in-memory rate-limit counters with S3 and Redis, and verify zero session drops during a rolling pod restart."
+      zh-Hant:
+        name: 黏性工作階段與本機磁碟狀態耦合（反模式）
+        summary: "將登入工作階段、上傳暫存檔或行程內鎖定存放在容器記憶體或本機磁碟，會迫使負載平衡器啟用黏性路由，並在 Pod 縮容、重啟或驅逐時引發使用者無預警登出、資料遺失與節點熱點傾斜。"
+        prompt_example: "請審查 Web 後端是否存在黏性工作階段與本機磁碟狀態耦合（Sticky-Session & Local-Disk State Coupling）：移除 Ingress 的 Cookie 親和性註解、將本機 `multer` 磁碟上傳與記憶體限流計數器改移至 S3 與 Redis，並驗證滾動重啟期間零工作階段中斷。"
+      ja:
+        name: スティッキーセッション・ローカルディスク状態結合（アンチパターン）
+        summary: "ログインセッション・アップロード一時ファイル・プロセス内ロックをコンテナのメモリやローカルディスクに保存すると、ロードバランサーのスティッキー設定が必須になり、Podのスケールイン・再起動・退避のたびに強制ログアウトやデータ消失、負荷偏りが発生する。"
+        prompt_example: "Webバックエンドのスティッキーセッション・ローカルディスク状態結合（Sticky-Session & Local-Disk State Coupling）を解消してください。IngressのCookieアフィニティ設定を削除し、`multer` のローカル保存とインメモリレート制限をS3とRedisへ移行して、ローリング再起動時にセッション断が起きないことを確認してください。"
+
+  - id: slow-startup-disposability-violation
+    term: Slow Startup & Non-Disposable Process Anti-Pattern
+    tags:
+      - devops
+      - twelve-factor
+      - containers
+      - anti-pattern
+      - failure-mode
+    related:
+      - graceful-shutdown
+      - startup-probe
+      - prestop-endpoint-drain-race
+      - one-off-admin-processes
+      - thundering-herd-cold-start
+    translations:
+      en:
+        name: Slow Startup & Non-Disposable Process Anti-Pattern
+        summary: "Processes that take minutes to boot (running inline DB migrations, synchronously warming giant caches, or compiling assets on startup) or ignore `SIGTERM` break elastic autoscaling, stall rolling deployments, and drop in-flight work during node drains."
+        prompt_example: "Fix our slow-startup disposability violations: extract DB migrations into a pre-deploy `Job`, lazy-load ML/lookup caches in the background after serving health checks, and add a `SIGTERM` handler that stops accepting new work and drains in-flight requests within 15 seconds."
+      zh-Hant:
+        name: 緩慢啟動與不可拋棄行程反模式
+        summary: "應用程式啟動耗時數分鐘（例如開機時同步執行資料庫遷移、預熱龐大快取或編譯資源）或忽略 `SIGTERM` 訊號，會破壞彈性自動擴縮、拖垮滾動部署速度，並在節點排空時硬生生中斷進行中的請求。"
+        prompt_example: "請修正緩慢啟動與不可拋棄行程反模式（Slow Startup & Non-Disposable Process）：將資料庫遷移抽離至部署前 `Job`、把大型快取預熱改為非同步延遲載入，並實作 `SIGTERM` 處理器在 15 秒內拒收新連線並優雅排空處理中請求。"
+      ja:
+        name: 低速起動・非使い捨てプロセスアンチパターン
+        summary: "起動時にDBマイグレーションや巨大キャッシュの同期ウォームアップを行って数分かかるプロセスや `SIGTERM` を無視するアプリは、オートスケーリング追従を阻害し、ローリングデプロイを遅延させ、ノードドレイン時に処理中リクエストを強制切断する。"
+        prompt_example: "低速起動・非使い捨てプロセスアンチパターン（Slow Startup & Non-Disposable Process）を修正してください。DBマイグレーションをデプロイ前 `Job` へ分離し、巨大キャッシュを非同期ロード化し、`SIGTERM` 受信後15秒以内に新規受付停止と処理中リクエスト完了を行う終了処理を実装してください。"
+
+  - id: full-mesh-connection-explosion
+    term: Full-Mesh Connection Explosion (`M × N` Scaling Wall)
+    tags:
+      - devops
+      - sre
+      - networking
+      - scalability
+      - failure-mode
+    related:
+      - deterministic-backend-subsetting
+      - service-discovery-dns
+      - connection-pooling
+      - connection-pool-exhaustion
+    translations:
+      en:
+        name: Full-Mesh Connection Explosion (`M × N` Scaling Wall)
+        summary: "When every client pod opens persistent HTTP/2, gRPC, or database connections to every backend replica, scaling both tiers creates quadratic (`M × N`) socket, TLS memory, and health-check overhead that exhausts file descriptors and crashes services."
+        prompt_example: "Eliminate the full-mesh connection explosion between our 300 API pods and 250 backend pods: introduce deterministic backend subsetting (`subsetSize = 25`) in our gRPC/Envoy client config and place PgBouncer in transaction-pooling mode in front of PostgreSQL."
+      zh-Hant:
+        name: 全網格連線數爆炸（`M × N` 擴展瓶頸）
+        summary: "當每個用戶端 Pod 都向所有後端副本建立持久 HTTP/2、gRPC 或資料庫連線時，雙層水平擴展會導致 Socket、TLS 記憶體與健康檢查開銷呈平方級（`M × N`）暴增，最終耗盡檔案描述子並壓垮服務。"
+        prompt_example: "請消除 300 個 API Pod 與 250 個後端 Pod 之間的全網格連線數爆炸（Full-Mesh Connection Explosion）：在 gRPC/Envoy 用戶端啟用決定性後端連線子集化（`subsetSize = 25`），並在 PostgreSQL 前端部署交易池模式的 PgBouncer。"
+      ja:
+        name: フルメッシュ接続爆発（`M × N` スケーリング障壁）
+        summary: "すべてのクライアントPodが全バックエンドレプリカへ永続的なHTTP/2・gRPC・DB接続を張る構成では、双方のスケールに伴いソケット数・TLSメモリ・ヘルスチェック負荷が二乗（`M × N`）で増大し、ファイルディスクリプタ枯渇とサービス障害を引き起こす。"
+        prompt_example: "300台のAPI Podと250台のバックエンドPod間で起きているフルメッシュ接続爆発（Full-Mesh Connection Explosion）を解消してください。gRPC/Envoyクライアントに決定的バックエンドサブセッティング（`subsetSize = 25`）を導入し、PostgreSQL前段にトランザクションプールモードのPgBouncerを配置してください。"
