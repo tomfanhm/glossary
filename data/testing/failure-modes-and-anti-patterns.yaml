@@ -393,6 +393,8 @@ terms:
       - round-trip-invariant
       - floating-origin-jitter
       - double-entry-ledger
+      - explicit-euler-energy-blowup
+      - semi-implicit-euler-integration
     translations:
       en:
         name: Floating-Point Equality Trap
@@ -472,6 +474,8 @@ terms:
       - over-mocking
       - sensitive-equality
       - state-vs-behavior-verification
+      - compound-components
+      - component-state-matrix
     translations:
       en:
         name: Fragile Test
@@ -548,6 +552,7 @@ terms:
       - test-fixture-isolation
       - ambient-state-leakage
       - hermetic-test
+      - dev-prod-parity
     translations:
       en:
         name: Chained Tests (Interacting Tests)
@@ -599,6 +604,8 @@ terms:
       - parallel-test-sharding
       - ambient-state-leakage
       - flaky-test-quarantine
+      - ephemeral-ci-runner
+      - pipeline-concurrency-control
     translations:
       en:
         name: Test Run War

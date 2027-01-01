@@ -34,6 +34,12 @@ tags:
 - [帳號列舉防禦（Account Enumeration Defense） (Account Enumeration Defense)](#帳號列舉防禦account-enumeration-defense-account-enumeration-defense)
 - [安全檔案上傳驗證與沙箱隔離 (Secure File Upload Validation & Sandboxing)](#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing)
 - [子資源完整性（SRI） (Subresource Integrity (SRI))](#子資源完整性sri-subresource-integrity-sri)
+- [防範 DOM XSS 的 Trusted Types API (Trusted Types API for DOM XSS Prevention)](#防範-dom-xss-的-trusted-types-api-trusted-types-api-for-dom-xss-prevention)
+- [Cookie 前綴強化（`__Host-` 與 `__Secure-`） (Cookie Prefixes (`__Host-` & `__Secure-`))](#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-)
+- [Fetch Metadata 資源隔離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))](#fetch-metadata-資源隔離sec-fetch--fetch-metadata-resource-isolation-sec-fetch-)
+- [跨來源隔離標頭（`COOP`、`COEP`、`CORP`） (Cross-Origin Isolation (`COOP`, `COEP`, `CORP`))](#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp)
+- [點擊劫持與雙擊劫持防禦 (Clickjacking & DoubleClickjacking Defense)](#點擊劫持與雙擊劫持防禦-clickjacking-doubleclickjacking-defense)
+- [WebSocket 來源驗證與 CSWSH 防禦 (WebSocket Origin & CSWSH Defense)](#websocket-來源驗證與-cswsh-防禦-websocket-origin-cswsh-defense)
 
 ---
 
@@ -81,7 +87,7 @@ tags:
 
 **標籤:** `security` `api` `network`
 
-**相關術語:** [Webhook HMAC 簽章驗證與防重放](./web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [開放重新導向防護（Open Redirect Prevention）](./web-and-api-defense.md#開放重新導向防護open-redirect-prevention-open-redirect-prevention) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection)
+**相關術語:** [Webhook HMAC 簽章驗證與防重放](./web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [開放重新導向防護（Open Redirect Prevention）](./web-and-api-defense.md#開放重新導向防護open-redirect-prevention-open-redirect-prevention) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [守門人模式（Gatekeeper）](../backend/api-design.md#守門人模式gatekeeper-gatekeeper-pattern)
 
 ---
 
@@ -129,7 +135,7 @@ tags:
 
 **標籤:** `security` `database` `injection`
 
-**相關術語:** [資料列層級安全性（RLS）](./authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [情境感知輸出編碼與 HTML 淨化](./web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [結構化查詢篩選與排序](../backend/api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting)
+**相關術語:** [資料列層級安全性（RLS）](./authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [情境感知輸出編碼與 HTML 淨化](./web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [結構化查詢篩選與排序](../backend/api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting) · [不當輸出處理防禦（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不當輸出處理防禦owasp-llm05-improper-output-handling-defense)
 
 ---
 
@@ -145,7 +151,7 @@ tags:
 
 **標籤:** `security` `web` `api`
 
-**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening)
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -177,7 +183,7 @@ tags:
 
 **標籤:** `security` `web` `headers`
 
-**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri)
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -193,7 +199,7 @@ tags:
 
 **標籤:** `security` `web` `xss`
 
-**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [參數化查詢與 SQL 注入防禦](./web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection)
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [參數化查詢與 SQL 注入防禦](./web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [不當輸出處理防禦（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不當輸出處理防禦owasp-llm05-improper-output-handling-defense)
 
 ---
 
@@ -241,7 +247,7 @@ tags:
 
 **標籤:** `security` `graphql` `api`
 
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching) · [無界回應集合與負載放大](../backend/api-design.md#無界回應集合與負載放大-unbounded-collection-payload-amplification)
+**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching) · [無界回應集合與負載放大](../backend/api-design.md#無界回應集合與負載放大-unbounded-collection-payload-amplification) · [無界資源消耗與荷包阻斷攻擊（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -305,7 +311,7 @@ tags:
 
 **標籤:** `security` `web` `storage`
 
-**相關術語:** [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io)
+**相關術語:** [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [代客泊車金鑰模式（Valet Key）](../backend/api-design.md#代客泊車金鑰模式valet-key-valet-key-pattern) · [隔離檢疫模式（Quarantine Pattern）](../backend/system-architecture.md#隔離檢疫模式quarantine-pattern-quarantine-pattern) · [領取單模式（Claim-Check Pattern）](../backend/system-architecture.md#領取單模式claim-check-pattern-claim-check-pattern)
 
 ---
 
@@ -322,3 +328,99 @@ tags:
 **標籤:** `security` `web` `supply-chain`
 
 **相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [資源提示](../frontend/performance.md#資源提示-resource-hints) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](../frontend/failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof)
+
+---
+
+## 防範 DOM XSS 的 Trusted Types API (Trusted Types API for DOM XSS Prevention)
+
+由瀏覽器透過 CSP（`require-trusted-types-for 'script'`）強制執行的安全機制，封鎖 `innerHTML`、`document.write`、`eval` 等高風險 DOM 匯入點，拒絕原始字串並僅接受經稽核 `TrustedTypePolicy` 產出的型別化物件。
+
+**Prompt 範例:**
+
+```text
+請為前端應用啟用 Trusted Types：在 CSP 標頭中加入 `require-trusted-types-for 'script'; trusted-types dompurify-policy`，將所有 DOMPurify 淨化邏輯集中至單一 `window.trustedTypes.createPolicy('dompurify-policy', ...)` 模組，並消除直接指派字串給 `innerHTML` 的程式碼。
+```
+
+**標籤:** `security` `web` `xss`
+
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [情境感知輸出編碼與 HTML 淨化](./web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [DOM 覆寫攻擊（DOM Clobbering）](./failure-modes-and-anti-patterns.md#dom-覆寫攻擊dom-clobbering-dom-clobbering) · [不當輸出處理防禦（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不當輸出處理防禦owasp-llm05-improper-output-handling-defense) · [Shadow DOM 封裝](../frontend/rendering-and-architecture.md#shadow-dom-封裝-shadow-dom-encapsulation) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation)
+
+---
+
+## Cookie 前綴強化（`__Host-` 與 `__Secure-`） (Cookie Prefixes (`__Host-` & `__Secure-`))
+
+由瀏覽器強制驗證的 Cookie 命名規範（特別是要求必須設定 `Secure`、`Path=/` 且禁止 `Domain` 屬性的 `__Host-`），有效防範遭入侵的相鄰子網域或非加密 HTTP 來源透過 Cookie Tossing 覆蓋工作階段與 CSRF Cookie。
+
+**Prompt 範例:**
+
+```text
+請將工作階段與 CSRF Cookie 重新命名為 `__Host-session` 與 `__Host-csrf`：強制設定 `Secure`、`HttpOnly`（工作階段）、`SameSite=Lax`、`Path=/` 且不設定 `Domain` 屬性以防子網域 Cookie Tossing，並新增單元測試驗證 `Set-Cookie` 標頭。
+```
+
+**標籤:** `security` `cookies` `web`
+
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection) · [子網域接管（懸空 DNS 紀錄）](./failure-modes-and-anti-patterns.md#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns) · [裝置綁定工作階段憑證（DBSC）](./authentication-and-access-control.md#裝置綁定工作階段憑證dbsc-device-bound-session-credentials-dbsc) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [主題與權限閃爍（Theme & Auth Flicker）](../frontend/failure-modes-and-anti-patterns.md#主題與權限閃爍theme-auth-flicker-theme-auth-flicker-client-only-hydration-flash)
+
+---
+
+## Fetch Metadata 資源隔離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))
+
+於伺服器中介軟體中檢查瀏覽器自動送出且前端腳本無法偽造的 `Sec-Fetch-Site`、`Sec-Fetch-Mode` 與 `Sec-Fetch-Dest` 標頭，在進入業務邏輯前直接攔截異常跨站請求，提供無狀態的 CSRF、XSSI 與 XS-Leaks 防護。
+
+**Prompt 範例:**
+
+```text
+請在 API 路由前加入 Fetch Metadata 資源隔離中介軟體：放行 `Sec-Fetch-Site` 為 `same-origin`、`same-site` 或 `none` 的請求，以及頂層 `GET` 導覽（`Sec-Fetch-Mode: navigate` 且 `Sec-Fetch-Dest: document`），其餘未明確開放的跨站請求一律回傳 `403 Forbidden`。
+```
+
+**標籤:** `security` `web` `csrf`
+
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [跨站側通道資訊洩漏（XS-Leaks）](./failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks) · [Service Worker 快取策略](../frontend/rendering-and-architecture.md#service-worker-快取策略-service-worker-caching-strategies)
+
+---
+
+## 跨來源隔離標頭（`COOP`、`COEP`、`CORP`） (Cross-Origin Isolation (`COOP`, `COEP`, `CORP`))
+
+透過設定 `Cross-Origin-Opener-Policy`、`Cross-Origin-Embedder-Policy` 與 `Cross-Origin-Resource-Policy` 標頭，將頁面置於獨立瀏覽脈絡群組、切斷跨來源 `window.opener` 參照並阻擋未授權的跨來源資源嵌入與側通道外洩。
+
+**Prompt 範例:**
+
+```text
+請為登入後的 Web 應用設定跨來源隔離標頭：於頁面回應加上 `Cross-Origin-Opener-Policy: same-origin`，於敏感 API 與使用者資源回應加上 `Cross-Origin-Resource-Policy: same-origin`，並在需要嚴格隔離或 `SharedArrayBuffer` 的路由啟用 `Cross-Origin-Embedder-Policy: credentialless`。
+```
+
+**標籤:** `security` `web` `browser`
+
+**相關術語:** [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [跨站側通道資訊洩漏（XS-Leaks）](./failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks) · [不安全的 `postMessage` 來源驗證](./failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling) · [Web Worker 分流](../frontend/performance.md#web-worker-分流-web-worker-offloading) · [HTTP 103 Early Hints 早期提示](../frontend/performance.md#http-103-early-hints-早期提示-103-early-hints)
+
+---
+
+## 點擊劫持與雙擊劫持防禦 (Clickjacking & DoubleClickjacking Defense)
+
+透過設定 CSP `frame-ancestors 'none'`（並輔以 `X-Frame-Options: DENY` 相容舊瀏覽器）阻擋隱藏 iframe 疊加，同時在 OAuth 授權同意或付款按鈕於視窗失焦時暫時停用控制項，防範跨視窗的雙擊劫持（DoubleClickjacking）。
+
+**Prompt 範例:**
+
+```text
+請為 OAuth 同意與付款確認頁面加上點擊劫持與雙擊劫持防禦：回應 `Content-Security-Policy: frame-ancestors 'none'` 與 `X-Frame-Options: DENY`，並於 `window.blur` 或分頁切換時停用確認按鈕，須待視窗重新聚焦並經過短暫延遲與有效指標移動後才恢復可點擊。
+```
+
+**標籤:** `security` `web` `browser`
+
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](./web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp) · [反暗黑模式設計](../ui-ux/information-architecture-and-systems.md#反暗黑模式設計-anti-dark-pattern-design) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](../frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer)
+
+---
+
+## WebSocket 來源驗證與 CSWSH 防禦 (WebSocket Origin & CSWSH Defense)
+
+由於瀏覽器在 WebSocket 升級交握時不套用 CORS 卻會自動夾帶 Cookie，需透過嚴格比對 `Origin` 標頭、改用短效單次交握票證，並強制執行每則訊息的授權與大小上限，以防範跨站 WebSocket 劫持（CSWSH）。
+
+**Prompt 範例:**
+
+```text
+請強化 `/ws` WebSocket 升級處理器以防範 CSWSH：拒絕 `Origin` 標頭未精確符合白名單的連線、改由已驗證的 `POST /api/ws-ticket` 核發 30 秒單次票證（不單靠 Cookie）、限制單則訊息上限 64 KB，並在每次訂閱頻道時重新驗證授權。
+```
+
+**標籤:** `security` `websockets` `api`
+
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [高韌性 WebSocket 客戶端](../frontend/state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [速率限制](../backend/api-design.md#速率限制-rate-limiting)

@@ -34,6 +34,12 @@ tags:
 - [アカウント列挙対策 (Account Enumeration Defense)](#アカウント列挙対策-account-enumeration-defense)
 - [安全なファイルアップロード検証とサンドボックス化 (Secure File Upload Validation & Sandboxing)](#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing)
 - [サブリソース完全性（SRI） (Subresource Integrity (SRI))](#サブリソース完全性sri-subresource-integrity-sri)
+- [DOM XSS対策のTrusted Types API (Trusted Types API for DOM XSS Prevention)](#dom-xss対策のtrusted-types-api-trusted-types-api-for-dom-xss-prevention)
+- [Cookieプレフィックス強化（`__Host-`・`__Secure-`） (Cookie Prefixes (`__Host-` & `__Secure-`))](#cookieプレフィックス強化host-secure--cookie-prefixes-host--secure-)
+- [Fetch Metadataリソース分離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))](#fetch-metadataリソース分離sec-fetch--fetch-metadata-resource-isolation-sec-fetch-)
+- [クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`） (Cross-Origin Isolation (`COOP`, `COEP`, `CORP`))](#クロスオリジン分離ヘッダーcoopcoepcorp-cross-origin-isolation-coop-coep-corp)
+- [クリックジャッキングおよびダブルクリックジャッキング対策 (Clickjacking & DoubleClickjacking Defense)](#クリックジャッキングおよびダブルクリックジャッキング対策-clickjacking-doubleclickjacking-defense)
+- [WebSocket Origin検証とCSWSH対策 (WebSocket Origin & CSWSH Defense)](#websocket-origin検証とcswsh対策-websocket-origin-cswsh-defense)
 
 ---
 
@@ -81,7 +87,7 @@ Webhook送信とURLプレビュー取得処理をSSRF対策で強化してくだ
 
 **タグ:** `security` `api` `network`
 
-**関連用語:** [Webhook HMAC署名検証とリプレイ防止](./web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [オープンリダイレクト対策](./web-and-api-defense.md#オープンリダイレクト対策-open-redirect-prevention) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection)
+**関連用語:** [Webhook HMAC署名検証とリプレイ防止](./web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [オープンリダイレクト対策](./web-and-api-defense.md#オープンリダイレクト対策-open-redirect-prevention) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ゲートキーパーパターン（Gatekeeper）](../backend/api-design.md#ゲートキーパーパターンgatekeeper-gatekeeper-pattern)
 
 ---
 
@@ -129,7 +135,7 @@ Webhook送信とURLプレビュー取得処理をSSRF対策で強化してくだ
 
 **タグ:** `security` `database` `injection`
 
-**関連用語:** [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [コンテキスト対応出力エンコードとHTMLサニタイズ](./web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [構造化クエリフィルタリング＆ソート](../backend/api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting)
+**関連用語:** [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [コンテキスト対応出力エンコードとHTMLサニタイズ](./web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [構造化クエリフィルタリング＆ソート](../backend/api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting) · [不適切な出力処理対策（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不適切な出力処理対策owasp-llm05-improper-output-handling-defense)
 
 ---
 
@@ -145,7 +151,7 @@ CORSミドルウェアを厳格なオリジン許可リスト方式に修正し�
 
 **タグ:** `security` `web` `api`
 
-**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening)
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -177,7 +183,7 @@ JSONパース前の生リクエストボディとタイムスタンプヘッダ�
 
 **タグ:** `security` `web` `headers`
 
-**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri)
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -193,7 +199,7 @@ Markdownプレビューの生 `dangerouslySetInnerHTML` を廃止し、許可タ
 
 **タグ:** `security` `web` `xss`
 
-**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [パラメータ化クエリとSQLインジェクション対策](./web-and-api-defense.md#パラメータ化クエリとsqlインジェクション対策-parameterized-queries-sql-injection-defense) · [スキーマ駆動フォームバリデーション](../frontend/state-and-data-fetching.md#スキーマ駆動フォームバリデーション-schema-driven-form-validation) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection)
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [パラメータ化クエリとSQLインジェクション対策](./web-and-api-defense.md#パラメータ化クエリとsqlインジェクション対策-parameterized-queries-sql-injection-defense) · [スキーマ駆動フォームバリデーション](../frontend/state-and-data-fetching.md#スキーマ駆動フォームバリデーション-schema-driven-form-validation) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [不適切な出力処理対策（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不適切な出力処理対策owasp-llm05-improper-output-handling-defense)
 
 ---
 
@@ -241,7 +247,7 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 
 **タグ:** `security` `graphql` `api`
 
-**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching) · [無制限レスポンスとペイロード増幅](../backend/api-design.md#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification)
+**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching) · [無制限レスポンスとペイロード増幅](../backend/api-design.md#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification) · [無制限消費とDenial of Wallet（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -305,7 +311,7 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 
 **タグ:** `security` `web` `storage`
 
-**関連用語:** [パストラバーサル対策とパス正規化](./web-and-api-defense.md#パストラバーサル対策とパス正規化-path-traversal-prevention-canonicalization) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [定数メモリ・ストリーミングI/O](../backend/concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io)
+**関連用語:** [パストラバーサル対策とパス正規化](./web-and-api-defense.md#パストラバーサル対策とパス正規化-path-traversal-prevention-canonicalization) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [定数メモリ・ストリーミングI/O](../backend/concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [バレーキーパターン（Valet Key）](../backend/api-design.md#バレーキーパターンvalet-key-valet-key-pattern) · [検疫パターン（Quarantine Pattern）](../backend/system-architecture.md#検疫パターンquarantine-pattern-quarantine-pattern) · [クレームチェックパターン（Claim-Check Pattern）](../backend/system-architecture.md#クレームチェックパターンclaim-check-pattern-claim-check-pattern)
 
 ---
 
@@ -322,3 +328,99 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 **タグ:** `security` `web` `supply-chain`
 
 **関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [リソースヒント](../frontend/performance.md#リソースヒント-resource-hints) · [サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF](../frontend/failure-modes-and-anti-patterns.md#サードパーティスクリプトによるメインスレッド占有とフロントエンドspof-third-party-script-main-thread-hijacking-frontend-spof)
+
+---
+
+## DOM XSS対策のTrusted Types API (Trusted Types API for DOM XSS Prevention)
+
+CSPの `require-trusted-types-for 'script'` により `innerHTML` や `eval` などの危険なDOMシンクへの生文字列代入をブラウザ側で拒否し、監査済みの `TrustedTypePolicy` が生成した型付きオブジェクトのみを許可する仕組み。
+
+**プロンプト例:**
+
+```text
+WebアプリでTrusted Typesを有効化してください。CSPヘッダーに `require-trusted-types-for 'script'; trusted-types dompurify-policy` を追加し、すべてのDOMPurifyサニタイズ処理を単一の `trustedTypes.createPolicy` モジュールへ集約して生の `innerHTML` 代入を排除してください。
+```
+
+**タグ:** `security` `web` `xss`
+
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [コンテキスト対応出力エンコードとHTMLサニタイズ](./web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [DOMクロバリング（DOM Clobbering）](./failure-modes-and-anti-patterns.md#domクロバリングdom-clobbering-dom-clobbering) · [不適切な出力処理対策（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不適切な出力処理対策owasp-llm05-improper-output-handling-defense) · [Shadow DOMカプセル化](../frontend/rendering-and-architecture.md#shadow-domカプセル化-shadow-dom-encapsulation) · [スキーマ駆動フォームバリデーション](../frontend/state-and-data-fetching.md#スキーマ駆動フォームバリデーション-schema-driven-form-validation)
+
+---
+
+## Cookieプレフィックス強化（`__Host-`・`__Secure-`） (Cookie Prefixes (`__Host-` & `__Secure-`))
+
+ブラウザが厳格に検証するCookie命名規約（特に `Secure`・`Path=/` 必須かつ `Domain` 属性禁止の `__Host-`）を用い、侵害された別サブドメインやHTTP経由のCookieトッシングによるセッション上書きを防ぐ手法。
+
+**プロンプト例:**
+
+```text
+セッションCookieとCSRF Cookieを `__Host-session` と `__Host-csrf` に改名してください。`Secure`・`HttpOnly`（セッション）・`SameSite=Lax`・`Path=/` を強制し `Domain` 属性を省くことでサブドメインからのCookieトッシングを防ぎ、`Set-Cookie` 属性の単体テストを追加してください。
+```
+
+**タグ:** `security` `cookies` `web`
+
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [サブドメイン乗っ取り（ダングリングDNS）](./failure-modes-and-anti-patterns.md#サブドメイン乗っ取りダングリングdns-subdomain-takeover-dangling-dns) · [デバイスバインドセッション資格情報（DBSC）](./authentication-and-access-control.md#デバイスバインドセッション資格情報dbsc-device-bound-session-credentials-dbsc) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）](../frontend/failure-modes-and-anti-patterns.md#テーマ認証フリッカークライアント専用ハイドレーション閃光-theme-auth-flicker-client-only-hydration-flash)
+
+---
+
+## Fetch Metadataリソース分離（`Sec-Fetch-*`） (Fetch Metadata Resource Isolation (`Sec-Fetch-*`))
+
+ブラウザが付与しJSから改ざん不可能な `Sec-Fetch-Site`・`Sec-Fetch-Mode`・`Sec-Fetch-Dest` ヘッダーをミドルウェアで検証し、想定外のクロスサイトリクエストをルーティング前に拒否してCSRF・XSSI・XS-Leaksをステートレスに防ぐ対策。
+
+**プロンプト例:**
+
+```text
+APIルートの前段にFetch Metadataリソース分離ミドルウェアを追加してください。`Sec-Fetch-Site` が `same-origin`・`same-site`・`none` の場合とトップレベル `GET` ナビゲーション（`Sec-Fetch-Mode: navigate` かつ `Sec-Fetch-Dest: document`）のみ許可し、明示的に許可していない他のクロスサイトリクエストは `403 Forbidden` を返してください。
+```
+
+**タグ:** `security` `web` `csrf`
+
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [クロスサイトリーク（XS-Leaks）](./failure-modes-and-anti-patterns.md#クロスサイトリークxs-leaks-cross-site-leaks-xs-leaks) · [Service Workerキャッシュ戦略](../frontend/rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies)
+
+---
+
+## クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`） (Cross-Origin Isolation (`COOP`, `COEP`, `CORP`))
+
+`Cross-Origin-Opener-Policy`・`Cross-Origin-Embedder-Policy`・`Cross-Origin-Resource-Policy` を設定し、ドキュメントを独立したブラウジングコンテキストへ分離して `window.opener` 参照やクロスオリジン資源読み込み・サイドチャネル漏洩を防ぐ手法。
+
+**プロンプト例:**
+
+```text
+認証済みWebアプリにクロスオリジン分離ヘッダーを設定してください。ページに `Cross-Origin-Opener-Policy: same-origin`、機密APIとユーザー資産に `Cross-Origin-Resource-Policy: same-origin` を付与し、厳格な分離が必要なルートでは `Cross-Origin-Embedder-Policy: credentialless` を有効化してください。
+```
+
+**タグ:** `security` `web` `browser`
+
+**関連用語:** [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [クロスサイトリーク（XS-Leaks）](./failure-modes-and-anti-patterns.md#クロスサイトリークxs-leaks-cross-site-leaks-xs-leaks) · [安全でない `postMessage` オリジン検証](./failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling) · [Web Workerオフロード](../frontend/performance.md#web-workerオフロード-web-worker-offloading) · [HTTP 103 Early Hints](../frontend/performance.md#http-103-early-hints-103-early-hints)
+
+---
+
+## クリックジャッキングおよびダブルクリックジャッキング対策 (Clickjacking & DoubleClickjacking Defense)
+
+CSPの `frame-ancestors 'none'`（互換用に `X-Frame-Options: DENY`）で不可視iframe埋め込みを禁止しつつ、OAuth同意や決済ボタンではウィンドウフォーカス喪失時に操作を無効化することで別ウィンドウ悪用のダブルクリックジャッキングも防ぐ防御策。
+
+**プロンプト例:**
+
+```text
+OAuth認可同意画面と決済確認画面にクリックジャッキング・ダブルクリックジャッキング対策を実装してください。`Content-Security-Policy: frame-ancestors 'none'` と `X-Frame-Options: DENY` を返し、`window.blur` やタブ切替時に確認ボタンを無効化してフォーカス復帰後の明示的操作まで再有効化しないようにしてください。
+```
+
+**タグ:** `security` `web` `browser`
+
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`）](./web-and-api-defense.md#クロスオリジン分離ヘッダーcoopcoepcorp-cross-origin-isolation-coop-coep-corp) · [アンチ・ダークパターン設計](../ui-ux/information-architecture-and-systems.md#アンチダークパターン設計-anti-dark-pattern-design) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer)
+
+---
+
+## WebSocket Origin検証とCSWSH対策 (WebSocket Origin & CSWSH Defense)
+
+ブラウザがCORSなしでCookie付きWebSocketアップグレードを送る挙動を悪用したクロスサイトWebSocketハイジャック（CSWSH）を防ぐため、ハンドシェイク時の厳格な `Origin` 検証、短命ワンタイムチケット、メッセージ単位の認可とサイズ上限を強制する対策。
+
+**プロンプト例:**
+
+```text
+`/ws` のWebSocketアップグレード処理をCSWSH対策で強化してください。許可リストと完全一致しない `Origin` ヘッダーを拒否し、Cookie単独認証をやめて認証済み `POST /api/ws-ticket` で発行する30秒有効のワンタイムチケットを必須化し、最大メッセージサイズ64KBとチャンネル購読時の再認可を実装してください。
+```
+
+**タグ:** `security` `websockets` `api`
+
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [耐障害WebSocketクライアント](../frontend/state-and-data-fetching.md#耐障害websocketクライアント-resilient-websocket-client) · [レート制限](../backend/api-design.md#レート制限-rate-limiting)

@@ -34,6 +34,8 @@ tags:
 - [Embedding Drift & Index Re-indexing](#embedding-drift-index-re-indexing)
 - [Approximate Nearest Neighbor (ANN) Index](#approximate-nearest-neighbor-ann-index)
 - [ACL-Aware Retrieval](#acl-aware-retrieval)
+- [Vector & Embedding Weaknesses (OWASP LLM08)](#vector-embedding-weaknesses-owasp-llm08)
+- [Just-in-Time Context Retrieval](#just-in-time-context-retrieval)
 
 ---
 
@@ -322,3 +324,35 @@ Implement ACL-aware retrieval for our enterprise wiki assistant by syncing `allo
 **Tags:** `ai-engineering` `rag` `security`
 
 **Related Terms:** [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](../security/authentication-and-access-control.md#relationship-based-access-control-rebac) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)
+
+---
+
+## Vector & Embedding Weaknesses (OWASP LLM08)
+
+Security flaws in RAG vector stores and embedding pipelines—including cross-tenant index leakage, embedding inversion attacks that reconstruct sensitive source text from raw vectors, and adversarial corpus poisoning that hijacks nearest-neighbor retrieval.
+
+**Prompt Example:**
+
+```text
+Harden our RAG vector store against OWASP LLM08 Vector & Embedding Weaknesses: isolate tenant namespaces at the index level, encrypt stored embeddings at rest, strip hidden prompt-injection markup during ingestion, and forbid returning raw vector floats via public APIs.
+```
+
+**Tags:** `ai-engineering` `rag` `security` `embeddings`
+
+**Related Terms:** [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Data & Model Poisoning (OWASP LLM04)](./failure-modes-and-anti-patterns.md#data-model-poisoning-owasp-llm04) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs)
+
+---
+
+## Just-in-Time Context Retrieval
+
+Keep only lightweight pointers (file paths, table schemas, document IDs) in the agent's initial context and fetch full content dynamically via targeted tools at the exact moment it is needed, avoiding upfront RAG overstuffing and context rot.
+
+**Prompt Example:**
+
+```text
+Refactor our codebase Q&A agent to use just-in-time context retrieval: seed the prompt with only the repository tree and symbol index, and let the agent pull specific line ranges via `read_file` and `grep` tools only when answering a concrete question.
+```
+
+**Tags:** `ai-engineering` `rag` `context` `agents`
+
+**Related Terms:** [Agentic RAG](./rag-and-retrieval.md#agentic-rag) · [Context Engineering](./agent-workflows.md#context-engineering) · [Artifact Pass-by-Reference](./agent-workflows.md#artifact-pass-by-reference) · [Retrieval Noise Drowning (Top-K Overstuffing)](./failure-modes-and-anti-patterns.md#retrieval-noise-drowning-top-k-overstuffing) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading)

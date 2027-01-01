@@ -450,6 +450,7 @@ terms:
       - reliable-udp
       - packet-sequence-buffer
       - udp-congestion-avoidance
+      - at-least-once-delivery
     translations:
       en:
         name: Ack Bitfield & Sequence Wraparound
@@ -498,6 +499,8 @@ terms:
       - interest-management
       - state-synchronization-hybrid
       - bandwidth-flooding-and-packet-fragmentation
+      - priority-queue-pattern
+      - request-criticality-tiers
     translations:
       en:
         name: Priority Accumulator (Bandwidth-Capped Replication)
@@ -522,6 +525,9 @@ terms:
       - ack-bitfield-protocol
       - reliable-udp
       - tick-rate-and-send-rate
+      - backpressure
+      - adaptive-concurrency-limiting
+      - client-side-adaptive-throttling
     translations:
       en:
         name: Binary Good/Bad Mode UDP Congestion Control
@@ -546,6 +552,9 @@ terms:
       - authoritative-server
       - nat-punchthrough-and-relay
       - reliable-udp
+      - authenticated-encryption
+      - short-lived-credentials
+      - nonce-reuse-prevention
     translations:
       en:
         name: UDP Connect Token & Challenge-Response Handshake
@@ -570,6 +579,7 @@ terms:
       - ack-bitfield-protocol
       - ring-buffer-event-queue
       - reliable-udp
+      - out-of-order-event-delivery
     translations:
       en:
         name: Fixed-Size Packet Sequence Buffer
@@ -594,6 +604,8 @@ terms:
       - priority-accumulator
       - client-side-prediction
       - deterministic-lockstep
+      - optimistic-ui
+      - event-sourcing
     translations:
       en:
         name: Hybrid State Synchronization (Input + Authoritative Correction)

@@ -34,6 +34,10 @@ tags:
 - [可変タグドリフト（`:latest` アンチパターン） (Mutable Tag Drift (`:latest` Anti-Pattern))](#可変タグドリフトlatest-アンチパターン-mutable-tag-drift-latest-anti-pattern)
 - [CIビルドキャッシュ汚染とブランチ間混入 (CI Build Cache Poisoning & Cross-Branch Contamination)](#ciビルドキャッシュ汚染とブランチ間混入-ci-build-cache-poisoning-cross-branch-contamination)
 - [クロックスキューと証明書サイレント失効クリフ (Clock Skew & Silent Certificate Expiry Cliff)](#クロックスキューと証明書サイレント失効クリフ-clock-skew-silent-certificate-expiry-cliff)
+- [カスケード過負荷障害（ドミノ崩壊） (Cascading Overload Failure (Domino Collapse))](#カスケード過負荷障害ドミノ崩壊-cascading-overload-failure-domino-collapse)
+- [スティッキーセッション・ローカルディスク状態結合（アンチパターン） (Sticky-Session & Local-Disk State Coupling (Anti-Pattern))](#スティッキーセッションローカルディスク状態結合アンチパターン-sticky-session-local-disk-state-coupling-anti-pattern)
+- [低速起動・非使い捨てプロセスアンチパターン (Slow Startup & Non-Disposable Process Anti-Pattern)](#低速起動非使い捨てプロセスアンチパターン-slow-startup-non-disposable-process-anti-pattern)
+- [フルメッシュ接続爆発（`M × N` スケーリング障壁） (Full-Mesh Connection Explosion (`M × N` Scaling Wall))](#フルメッシュ接続爆発m-n-スケーリング障壁-full-mesh-connection-explosion-m-n-scaling-wall)
 
 ---
 
@@ -322,3 +326,67 @@ GitHub ActionsとTurborepoリモートキャッシュをCIビルドキャッシ�
 **タグ:** `devops` `sre` `security` `tls` `failure-mode`
 
 **関連用語:** [相互TLS（mTLS）](../security/authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [デッドマンズスイッチ（ウォッチドッグアラート）](./observability-and-sre.md#デッドマンズスイッチウォッチドッグアラート-dead-mans-switch-watchdog-alert) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [クロックスキューと非単調ウォールクロックのバグ](../backend/concurrency-resilience.md#クロックスキューと非単調ウォールクロックのバグ-clock-skew-non-monotonic-wall-clock-bugs) · [時刻・カレンダー境界フレーク](../testing/failure-modes-and-anti-patterns.md#時刻カレンダー境界フレーク-clock-calendar-boundary-flakiness)
+
+---
+
+## カスケード過負荷障害（ドミノ崩壊） (Cascading Overload Failure (Domino Collapse))
+
+1レプリカや1アベイラビリティゾーンの障害で残存ノードへトラフィックが集中し、飽和点を超えて無制限なキュー滞留・スレッド/GC枯渇を誘発してフリート全体が連鎖崩壊するSRE代表的障害パターン。
+
+**プロンプト例:**
+
+```text
+注文処理層をカスケード過負荷障害（Cascading Overload Failure）から防御してください。メモリ内リクエストキューに上限を設けて超過時は即時HTTP 503を返し、厳格なRPCデッドライン伝播とクライアント側アダプティブスロットリング、N+2ゾーン冗長容量を実装してください。
+```
+
+**タグ:** `devops` `sre` `resilience` `overload-protection` `failure-mode`
+
+**関連用語:** [準安定障害（メタステーブル障害）とリトライ増幅](./failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [クライアント側アダプティブスロットリング](./observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling) · [リクエスト重要度ティアと優先度ベース負荷制限](./observability-and-sre.md#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [キューベース負荷平準化パターン（Queue-Based Load Leveling）](../backend/concurrency-resilience.md#キューベース負荷平準化パターンqueue-based-load-leveling-queue-based-load-leveling-pattern) · [バルクヘッド分離パターン（Bulkhead）](../backend/concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget)
+
+---
+
+## スティッキーセッション・ローカルディスク状態結合（アンチパターン） (Sticky-Session & Local-Disk State Coupling (Anti-Pattern))
+
+ログインセッション・アップロード一時ファイル・プロセス内ロックをコンテナのメモリやローカルディスクに保存すると、ロードバランサーのスティッキー設定が必須になり、Podのスケールイン・再起動・退避のたびに強制ログアウトやデータ消失、負荷偏りが発生する。
+
+**プロンプト例:**
+
+```text
+Webバックエンドのスティッキーセッション・ローカルディスク状態結合（Sticky-Session & Local-Disk State Coupling）を解消してください。IngressのCookieアフィニティ設定を削除し、`multer` のローカル保存とインメモリレート制限をS3とRedisへ移行して、ローリング再起動時にセッション断が起きないことを確認してください。
+```
+
+**タグ:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**関連用語:** [ステートレス・シェアナッシングプロセス設計](./containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [バッキングサービスのアタッチドリソース化](./deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [Horizontal Pod Autoscaler（HPA）](./containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [分散ロックとフェンシングトークン](../backend/concurrency-resilience.md#分散ロックとフェンシングトークン-distributed-lock-fencing-tokens)
+
+---
+
+## 低速起動・非使い捨てプロセスアンチパターン (Slow Startup & Non-Disposable Process Anti-Pattern)
+
+起動時にDBマイグレーションや巨大キャッシュの同期ウォームアップを行って数分かかるプロセスや `SIGTERM` を無視するアプリは、オートスケーリング追従を阻害し、ローリングデプロイを遅延させ、ノードドレイン時に処理中リクエストを強制切断する。
+
+**プロンプト例:**
+
+```text
+低速起動・非使い捨てプロセスアンチパターン（Slow Startup & Non-Disposable Process）を修正してください。DBマイグレーションをデプロイ前 `Job` へ分離し、巨大キャッシュを非同期ロード化し、`SIGTERM` 受信後15秒以内に新規受付停止と処理中リクエスト完了を行う終了処理を実装してください。
+```
+
+**タグ:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**関連用語:** [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [スタートアッププローブ](./containers-and-orchestration.md#スタートアッププローブ-startup-probe) · [Pod終了とエンドポイント切り離しの競合状態](./failure-modes-and-anti-patterns.md#pod終了とエンドポイント切り離しの競合状態-pod-termination-endpoint-drain-race-condition) · [ワンオフ管理・マイグレーションプロセス](./deployment-and-release.md#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes) · [オートスケーラーのサンダリングハードとコールドスタート振動](./failure-modes-and-anti-patterns.md#オートスケーラーのサンダリングハードとコールドスタート振動-autoscaler-thundering-herd-cold-start-oscillation) · [正常性エンドポイント監視パターン（Health Endpoint Monitoring）](../backend/api-design.md#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern)
+
+---
+
+## フルメッシュ接続爆発（`M × N` スケーリング障壁） (Full-Mesh Connection Explosion (`M × N` Scaling Wall))
+
+すべてのクライアントPodが全バックエンドレプリカへ永続的なHTTP/2・gRPC・DB接続を張る構成では、双方のスケールに伴いソケット数・TLSメモリ・ヘルスチェック負荷が二乗（`M × N`）で増大し、ファイルディスクリプタ枯渇とサービス障害を引き起こす。
+
+**プロンプト例:**
+
+```text
+300台のAPI Podと250台のバックエンドPod間で起きているフルメッシュ接続爆発（Full-Mesh Connection Explosion）を解消してください。gRPC/Envoyクライアントに決定的バックエンドサブセッティング（`subsetSize = 25`）を導入し、PostgreSQL前段にトランザクションプールモードのPgBouncerを配置してください。
+```
+
+**タグ:** `devops` `sre` `networking` `scalability` `failure-mode`
+
+**関連用語:** [決定的バックエンドサブセッティング](./containers-and-orchestration.md#決定的バックエンドサブセッティング-deterministic-backend-subsetting) · [動的サービスディスカバリとエンドポイント解決](./containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)

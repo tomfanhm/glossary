@@ -19,6 +19,7 @@ terms:
       - sociable-unit-test
       - vertical-slice-testing
       - hermetic-test
+      - tiered-eval-graders
     translations:
       en:
         name: Testing Trophy
@@ -207,6 +208,7 @@ terms:
       - characterization-test
       - test-harness
       - eval-golden-dataset
+      - transcript-review-calibration
     translations:
       en:
         name: Approval Testing
@@ -350,6 +352,8 @@ terms:
       - hermetic-test
       - vertical-slice-testing
       - test-fixture-isolation
+      - agent-harness
+      - internal-developer-platform
     translations:
       en:
         name: Test Harness
@@ -472,6 +476,8 @@ terms:
       - test-seam
       - solitary-unit-test
       - subcutaneous-test
+      - hexagonal-architecture
+      - headless-component
     translations:
       en:
         name: Humble Object Pattern
@@ -497,6 +503,8 @@ terms:
       - vertical-slice-testing
       - broad-stack-test
       - page-object-model
+      - hexagonal-architecture
+      - headless-component
     translations:
       en:
         name: Subcutaneous Test
@@ -522,6 +530,8 @@ terms:
       - component-test
       - ephemeral-testcontainers
       - network-interception-mock
+      - contract-first-api
+      - shift-left-pipeline-checks
     translations:
       en:
         name: Narrow Integration Test
@@ -548,6 +558,8 @@ terms:
       - subcutaneous-test
       - testing-trophy
       - ice-cream-cone-anti-pattern
+      - ephemeral-environment
+      - synthetic-monitoring
     translations:
       en:
         name: Broad-Stack Test
@@ -573,6 +585,8 @@ terms:
       - broad-stack-test
       - vertical-slice-testing
       - test-double
+      - modular-monolith
+      - ephemeral-environment
     translations:
       en:
         name: Component Test

@@ -19,6 +19,8 @@ terms:
       - state-machine
       - pushdown-automaton
       - behavior-tree
+      - ui-state-machine
+      - state-machine-testing
     translations:
       en:
         name: Hierarchical State Machine (HSM)
@@ -43,6 +45,8 @@ terms:
       - state-machine
       - hierarchical-state-machine
       - command-pattern-input
+      - ui-state-machine
+      - hub-and-spoke-navigation
     translations:
       en:
         name: Pushdown Automaton (State Stack)
@@ -67,6 +71,7 @@ terms:
       - update-order-coupling
       - double-and-triple-buffering
       - deterministic-lockstep-physics
+      - cqrs
     translations:
       en:
         name: Double-Buffered Simulation State
@@ -91,6 +96,8 @@ terms:
       - gc-allocation-spike
       - command-pattern-input
       - object-pooling
+      - backpressure
+      - queue-based-load-leveling
     translations:
       en:
         name: Ring-Buffer Event Queue & Coalescing
@@ -115,6 +122,7 @@ terms:
       - entity-component-system
       - flyweight-intrinsic-extrinsic
       - subclass-sandbox
+      - jsonb-hybrid-schema
     translations:
       en:
         name: Type Object Pattern (Data-Driven Archetypes)
@@ -139,6 +147,7 @@ terms:
       - type-object-pattern
       - service-locator-null-service
       - gameplay-bytecode-vm
+      - test-specific-subclass
     translations:
       en:
         name: Subclass Sandbox Pattern
@@ -163,6 +172,8 @@ terms:
       - subclass-sandbox
       - type-object-pattern
       - deterministic-lockstep-physics
+      - sandboxed-code-execution
+      - programmatic-tool-calling
     translations:
       en:
         name: Gameplay Bytecode VM
@@ -211,6 +222,7 @@ terms:
       - data-oriented-soa
       - packed-array-swap-and-pop
       - frame-budget-profiling
+      - covering-index
     translations:
       en:
         name: Hot/Cold Data Splitting
@@ -283,6 +295,9 @@ terms:
       - subclass-sandbox
       - state-machine
       - ring-buffer-event-queue
+      - test-seam
+      - dummy-object
+      - hexagonal-architecture
     translations:
       en:
         name: Service Locator with Null Service

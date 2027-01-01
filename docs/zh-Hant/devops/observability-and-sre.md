@@ -34,6 +34,13 @@ tags:
 - [失能開關告警（看門狗告警） (Dead Man's Switch (Watchdog Alert))](#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert)
 - [混沌工程 (Chaos Engineering)](#混沌工程-chaos-engineering)
 - [可執行事故手冊自動化 (Actionable Runbook Automation)](#可執行事故手冊自動化-actionable-runbook-automation)
+- [症狀導向告警（黑箱與白箱監控分工） (Symptom-Based Alerting (Black-Box vs. White-Box))](#症狀導向告警黑箱與白箱監控分工-symptom-based-alerting-black-box-vs-white-box)
+- [用戶端自適應節流 (Client-Side Adaptive Throttling)](#用戶端自適應節流-client-side-adaptive-throttling)
+- [請求關鍵度分級與優先權降載 (Request Criticality Tiers & Priority Shedding)](#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding)
+- [eBPF 核心層可觀測性與網路加速 (eBPF Kernel-Level Observability & Networking)](#ebpf-核心層可觀測性與網路加速-ebpf-kernel-level-observability-networking)
+- [錯誤預算政策與自動化發布凍結閘道 (Error Budget Policy & Automated Release Freeze)](#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze)
+- [自動化備份還原驗證（資料完整性演練） (Automated Backup Restore Verification (Data Integrity Drill))](#自動化備份還原驗證資料完整性演練-automated-backup-restore-verification-data-integrity-drill)
+- [日誌串流解耦（無緩衝 `stdout`/`stderr` 輸出） (Log-Stream Decoupling (Unbuffered `stdout`/`stderr`))](#日誌串流解耦無緩衝-stdoutstderr-輸出-log-stream-decoupling-unbuffered-stdoutstderr)
 
 ---
 
@@ -65,7 +72,7 @@ tags:
 
 **標籤:** `devops` `observability` `tracing` `microservices`
 
-**相關術語:** [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [關聯 ID 傳遞](./observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [執行軌跡評估](../ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation)
+**相關術語:** [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [關聯 ID 傳遞](./observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [執行軌跡評估](../ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [線上追蹤評估飛輪（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel)
 
 ---
 
@@ -81,7 +88,7 @@ tags:
 
 **標籤:** `devops` `observability` `opentelemetry` `telemetry`
 
-**相關術語:** [分散式追蹤](./observability-and-sre.md#分散式追蹤-distributed-tracing) · [結構化日誌](./observability-and-sre.md#結構化日誌-structured-logging) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability)
+**相關術語:** [分散式追蹤](./observability-and-sre.md#分散式追蹤-distributed-tracing) · [結構化日誌](./observability-and-sre.md#結構化日誌-structured-logging) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [線上追蹤評估飛輪（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel) · [長動畫影格（LoAF）API](../frontend/performance.md#長動畫影格loafapi-long-animation-frames-loaf-api)
 
 ---
 
@@ -129,7 +136,7 @@ tags:
 
 **標籤:** `devops` `sre` `reliability` `governance`
 
-**相關術語:** [服務水準指標（SLI）](./observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [錯誤預算](./observability-and-sre.md#錯誤預算-error-budget) · [多視窗燃燒率告警](./observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting)
+**相關術語:** [服務水準指標（SLI）](./observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [錯誤預算](./observability-and-sre.md#錯誤預算-error-budget) · [多視窗燃燒率告警](./observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting) · [代理投入度分級預算（Effort-Scaling Budget）](../ai-engineering/agent-workflows.md#代理投入度分級預算effort-scaling-budget-agent-effort-scaling-budget) · [門檻測試（品質閘門）](../testing/reliability-and-test-quality.md#門檻測試品質閘門-threshold-test)
 
 ---
 
@@ -225,7 +232,7 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 
 **標籤:** `devops` `observability` `metrics` `performance`
 
-**相關術語:** [RED 監控方法論（請求率、錯誤率、延遲）](./observability-and-sre.md#red-監控方法論請求率錯誤率延遲-red-method-rate-errors-duration) · [四大黃金訊號](./observability-and-sre.md#四大黃金訊號-four-golden-signals) · [高基數指標防護](./observability-and-sre.md#高基數指標防護-high-cardinality-metric-guardrails) · [浸泡（耐久）測試](../testing/reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [首字延遲時間（TTFT）](../ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
+**相關術語:** [RED 監控方法論（請求率、錯誤率、延遲）](./observability-and-sre.md#red-監控方法論請求率錯誤率延遲-red-method-rate-errors-duration) · [四大黃金訊號](./observability-and-sre.md#四大黃金訊號-four-golden-signals) · [高基數指標防護](./observability-and-sre.md#高基數指標防護-high-cardinality-metric-guardrails) · [浸泡（耐久）測試](../testing/reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [首字延遲時間（TTFT）](../ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [門檻測試（品質閘門）](../testing/reliability-and-test-quality.md#門檻測試品質閘門-threshold-test)
 
 ---
 
@@ -273,7 +280,7 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 
 **標籤:** `devops` `observability` `reliability` `testing`
 
-**相關術語:** [服務水準指標（SLI）](./observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [失能開關告警（看門狗告警）](./observability-and-sre.md#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite)
+**相關術語:** [服務水準指標（SLI）](./observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [失能開關告警（看門狗告警）](./observability-and-sre.md#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [健康端點監控模式（Health Endpoint Monitoring）](../backend/api-design.md#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern) · [寬堆疊測試](../testing/test-architecture.md#寬堆疊測試-broad-stack-test)
 
 ---
 
@@ -322,3 +329,115 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 **標籤:** `devops` `sre` `incident-response` `automation`
 
 **相關術語:** [多視窗燃燒率告警](./observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback)
+
+---
+
+## 症狀導向告警（黑箱與白箱監控分工） (Symptom-Based Alerting (Black-Box vs. White-Box))
+
+僅針對使用者可感知的異常症狀（如 5xx 錯誤率飆升、SLO 延遲超標、黑箱探測失敗）觸發值班告警，並將白箱內部成因指標（CPU、佇列深度、GC 暫停）保留給儀表板與根因排查。
+
+**Prompt 範例:**
+
+```text
+請依症狀導向告警（Symptom-Based Alerting）原則審查我們的 Prometheus 告警規則：將 CPU 與磁碟 I/O 的值班告警改為非傳呼的診斷面板，並改以結帳 SLO 的黑箱探測與 HTTP 5xx/p99 延遲症狀作為值班告警條件。
+```
+
+**標籤:** `devops` `sre` `alerting` `observability`
+
+**相關術語:** [服務水準目標（SLO）](./observability-and-sre.md#服務水準目標slo-service-level-objective-slo) · [多視窗燃燒率告警](./observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting) · [合成監控（主動撥測）](./observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [告警疲勞與告警抖動（反模式）](./failure-modes-and-anti-patterns.md#告警疲勞與告警抖動反模式-alert-fatigue-flapping-alerts-anti-pattern) · [四大黃金訊號](./observability-and-sre.md#四大黃金訊號-four-golden-signals) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite)
+
+---
+
+## 用戶端自適應節流 (Client-Side Adaptive Throttling)
+
+由用戶端在滑動視窗內追蹤自身請求數與後端成功接受數的比例，並依機率公式（`max(0, (requests - K * accepts) / (requests + 1))`）在本地主動丟棄超額請求，避免過載的後端持續耗費 CPU 拒絕流量。
+
+**Prompt 範例:**
+
+```text
+請在我們的 Go/TypeScript RPC 用戶端封裝中實作 Google SRE 用戶端自適應節流（Client-Side Adaptive Throttling，設定 `K = 2` 與 2 分鐘滑動視窗），當後端拒絕率上升時於用戶端本地機率性丟棄超額請求。
+```
+
+**標籤:** `devops` `sre` `resilience` `overload-protection`
+
+**相關術語:** [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [自適應併發限制](../backend/concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) · [亞穩態失效與重試放大風暴](./failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [二元好壞模式 UDP 擁塞控制](../game-dev/networking.md#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control)
+
+---
+
+## 請求關鍵度分級與優先權降載 (Request Criticality Tiers & Priority Shedding)
+
+為每個請求標記明確的關鍵度等級（如 `CRITICAL_PLUS`、`CRITICAL`、`SHEDDABLE_PLUS`、`SHEDDABLE`）並沿 RPC 標頭全程傳遞，使閘道與後端服務在過載時優先丟棄低優先權流量以保全核心交易。
+
+**Prompt 範例:**
+
+```text
+請在 API 閘道與 gRPC 攔截器加入請求關鍵度分級（Request Criticality Tiers，`X-Request-Criticality` 標頭），並設定 Envoy 與後端准入過濾器在過載時優先降載 `SHEDDABLE` 分析與批次請求，確保結帳流量不受影響。
+```
+
+**標籤:** `devops` `sre` `resilience` `traffic-management`
+
+**相關術語:** [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [優雅降級與回退策略](../backend/concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [用戶端自適應節流](./observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling) · [優先權佇列模式（Priority Queue）](../backend/concurrency-resilience.md#優先權佇列模式priority-queue-priority-queue-pattern) · [優先度累加器（頻寬上限狀態複製）](../game-dev/networking.md#優先度累加器頻寬上限狀態複製-priority-accumulator-bandwidth-capped-replication)
+
+---
+
+## eBPF 核心層可觀測性與網路加速 (eBPF Kernel-Level Observability & Networking)
+
+在 Linux 核心的安全沙箱掛鉤點（kprobes、tracepoints、socket filters）直接執行經認證的 eBPF 程式，無需修改應用程式碼或注入邊車代理即可實現零侵入 L4/L7 遙測、持續效能剖析與高效能 CNI 路由。
+
+**Prompt 範例:**
+
+```text
+請在 Kubernetes 叢集中設定 Cilium Hubble 與 OpenTelemetry eBPF 計裝（Beyla），以 eBPF 核心層可觀測性（eBPF Kernel-Level Observability）無需注入邊車即可收集跨 Pod 的 HTTP/gRPC RED 指標、DNS 解析失敗與 L3/L4 流量可視性。
+```
+
+**標籤:** `devops` `observability` `networking` `linux`
+
+**相關術語:** [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [分散式追蹤](./observability-and-sre.md#分散式追蹤-distributed-tracing) · [Kubernetes 網路原則](./containers-and-orchestration.md#kubernetes-網路原則-kubernetes-networkpolicy) · [邊車模式](./containers-and-orchestration.md#邊車模式-sidecar-pattern) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [Seccomp 系統呼叫過濾與 Linux 權能移除](../security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping)
+
+---
+
+## 錯誤預算政策與自動化發布凍結閘道 (Error Budget Policy & Automated Release Freeze)
+
+將 SLO 錯誤預算耗盡後的處理規則制度化並寫入程式：當剩餘預算歸零時，由 CI/CD 自動凍結非關鍵功能發布直到系統穩定，僅放行 P0 安全性修補與可靠性修復。
+
+**Prompt 範例:**
+
+```text
+請在正式環境部署前加入錯誤預算政策閘道（Error Budget Policy Gate），查詢 Prometheus 28 天 SLO 剩餘錯誤預算；若剩餘預算 `<= 0%` 則自動阻擋功能發布，僅允許附帶已核准 `reliability-fix` 或 `security-hotfix` 標籤的 PR 通行。
+```
+
+**標籤:** `devops` `sre` `slo` `release-management`
+
+**相關術語:** [錯誤預算](./observability-and-sre.md#錯誤預算-error-budget) · [服務水準目標（SLO）](./observability-and-sre.md#服務水準目標slo-service-level-objective-slo) · [多視窗燃燒率告警](./observability-and-sre.md#多視窗燃燒率告警-multi-window-burn-rate-alerting) · [部署環境核准閘道](./ci-cd-pipelines.md#部署環境核准閘道-deployment-environment-approval-gate) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [回歸測試護欄](../testing/reliability-and-test-quality.md#回歸測試護欄-regression-test-guard) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine)
+
+---
+
+## 自動化備份還原驗證（資料完整性演練） (Automated Backup Restore Verification (Data Integrity Drill))
+
+定期將正式環境快照與 WAL 歸檔自動還原至隔離的臨時環境並執行資料列數與雜湊校驗，持續驗證備份可還原性並監控復原時間目標（RTO）退化，徹底杜絕「有備份卻無法還原」的假性安全感。
+
+**Prompt 範例:**
+
+```text
+請建立每週執行的 Kubernetes `CronJob` 進行自動化備份還原驗證（Automated Backup Restore Verification）：將最新 PostgreSQL 時間點快照還原至隔離命名空間、執行結構與帳本雜湊不變量檢查、匯出還原耗時（RTO）指標，失敗時立即告警。
+```
+
+**標籤:** `devops` `sre` `data-integrity` `disaster-recovery`
+
+**相關術語:** [混沌工程](./observability-and-sre.md#混沌工程-chaos-engineering) · [可執行事故手冊自動化](./observability-and-sre.md#可執行事故手冊自動化-actionable-runbook-automation) · [失能開關告警（看門狗告警）](./observability-and-sre.md#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert) · [水平分片模式（Horizontal Sharding）](../backend/database-modeling.md#水平分片模式horizontal-sharding-horizontal-sharding-pattern) · [僅追加稽核日誌表](../backend/database-modeling.md#僅追加稽核日誌表-append-only-audit-log)
+
+---
+
+## 日誌串流解耦（無緩衝 `stdout`/`stderr` 輸出） (Log-Stream Decoupling (Unbuffered `stdout`/`stderr`))
+
+遵循 Twelve-Factor 原則將日誌視為無緩衝事件串流直接輸出至 `stdout`/`stderr`，而非由應用程式自行寫入與輪轉本機檔案，將日誌收集、路由、磁碟空間管理與封存完全交由執行平台負責。
+
+**Prompt 範例:**
+
+```text
+請從 Node.js 服務移除 `winston-daily-rotate-file` 與本機 `/var/log` 寫入，落實日誌串流解耦（Log-Stream Decoupling）：改將無緩衝 JSON 日誌直接串流至 `stdout`，由 Fluent Bit DaemonSet 統一收送至 OpenSearch。
+```
+
+**標籤:** `devops` `observability` `twelve-factor` `logging`
+
+**相關術語:** [結構化日誌](./observability-and-sre.md#結構化日誌-structured-logging) · [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging)

@@ -34,6 +34,12 @@ tags:
 - [べき等ツール設計 (Idempotent Tool Design)](#べき等ツール設計-idempotent-tool-design)
 - [並列ツール実行 (Parallel Tool Execution)](#並列ツール実行-parallel-tool-execution)
 - [型付きステートグラフ (Typed State Graph)](#型付きステートグラフ-typed-state-graph)
+- [プログラマティックツール呼び出し（Programmatic Tool Calling） (Programmatic Tool Calling)](#プログラマティックツール呼び出しprogrammatic-tool-calling-programmatic-tool-calling)
+- [長時間実行エージェントハーネス（Agent Harness） (Long-Running Agent Harness)](#長時間実行エージェントハーネスagent-harness-long-running-agent-harness)
+- [アーティファクト参照渡し（Artifact Pass-by-Reference） (Artifact Pass-by-Reference)](#アーティファクト参照渡しartifact-pass-by-reference-artifact-pass-by-reference)
+- [エージェントスキル（Agent Skills） (Agent Skills (Procedural Playbooks))](#エージェントスキルagent-skills-agent-skills-procedural-playbooks)
+- [ツール使用例（Tool Use Examples） (Tool Use Examples (Few-Shot Tool Schemas))](#ツール使用例tool-use-examples-tool-use-examples-few-shot-tool-schemas)
+- [エージェント労力スケーリング予算（Effort-Scaling Budget） (Agent Effort-Scaling Budget)](#エージェント労力スケーリング予算effort-scaling-budget-agent-effort-scaling-budget)
 
 ---
 
@@ -322,3 +328,99 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 **タグ:** `ai-engineering` `agents` `architecture`
 
 **関連用語:** [Plan-and-Executeパターン](./agent-workflows.md#plan-and-executeパターン-plan-and-execute-pattern) · [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine) · [UIステートマシン](../frontend/state-and-data-fetching.md#uiステートマシン-ui-state-machine)
+
+---
+
+## プログラマティックツール呼び出し（Programmatic Tool Calling） (Programmatic Tool Calling)
+
+サンドボックス内でLLMがコードを生成・実行して複数ツールを非同期呼び出しし、大量の中間データをコード側でフィルタ・集計してから要約結果だけをコンテキストへ返すオーケストレーション手法。
+
+**プロンプト例:**
+
+```text
+分析エージェントをプログラマティックツール呼び出し（Programmatic Tool Calling）へ移行してください。課金・利用量MCPエンドポイントをサンドボックスPython内の非同期関数として公開し、500件の生JSONをコンテキストに流さずコード上で集計させてください。
+```
+
+**タグ:** `ai-engineering` `agents` `tools` `context`
+
+**関連用語:** [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [モデルコンテキストプロトコル（MCP）](./agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [コンテキストエンジニアリング](./agent-workflows.md#コンテキストエンジニアリング-context-engineering) · [並列ツール実行](./agent-workflows.md#並列ツール実行-parallel-tool-execution) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [パイプ＆フィルターパターン（Pipes and Filters）](../backend/system-architecture.md#パイプフィルターパターンpipes-and-filters-pipes-and-filters-pattern) · [ゲームプレイ・バイトコードVM](../game-dev/engine-architecture.md#ゲームプレイバイトコードvm-gameplay-bytecode-vm)
+
+---
+
+## 長時間実行エージェントハーネス（Agent Harness） (Long-Running Agent Harness)
+
+進捗ログ・機能チェックリスト・Gitコミットなどの構造化引き継ぎ成果物と、セッション間のフレッシュコンテキスト検証を管理し、複数のコンテキストウィンドウをまたいでエージェントを安定稼働させる外側の実行基盤。
+
+**プロンプト例:**
+
+```text
+夜間リファクタリング基盤向けに長時間実行エージェントハーネス（Long-Running Agent Harness）を設計してください。機械可読な `feature_list.json` と追記専用の `progress.md` を管理し、検証済みタスクごとにコミットして別コンテキストの検証セッションで完了判定してください。
+```
+
+**タグ:** `ai-engineering` `agents` `workflows` `architecture`
+
+**関連用語:** [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [コンテキスト圧縮](./llm-integration.md#コンテキスト圧縮-context-compaction) · [Evaluator-Optimizerループ](./agent-workflows.md#evaluator-optimizerループ-evaluator-optimizer-loop) · [早期完了宣言・ワンショット強行アンチパターン](./failure-modes-and-anti-patterns.md#早期完了宣言ワンショット強行アンチパターン-premature-completion-one-shotting-anti-pattern) · [テストハーネス](../testing/test-architecture.md#テストハーネス-test-harness) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
+
+---
+
+## アーティファクト参照渡し（Artifact Pass-by-Reference） (Artifact Pass-by-Reference)
+
+サブエージェントの大きな出力やツール結果を共有ストレージへ直接保存し、エージェント間ではパス・ID・要約といった軽量ハンドルのみを受け渡すことで、コンテキスト肥大化と伝言ゲーム劣化を防ぐ設計。
+
+**プロンプト例:**
+
+```text
+マルチエージェント調査フローをアーティファクト参照渡し（Artifact Pass-by-Reference）に変更してください。各ワーカーは詳細結果を `artifacts/<task_id>.md` に保存し、オーケストレーターには `{ artifact_path, key_claims, citation_count }` のみ返却させてください。
+```
+
+**タグ:** `ai-engineering` `agents` `context` `architecture`
+
+**関連用語:** [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [マルチエージェント伝言ゲーム効果](./failure-modes-and-anti-patterns.md#マルチエージェント伝言ゲーム効果-multi-agent-telephone-effect) · [コンテキストエンジニアリング](./agent-workflows.md#コンテキストエンジニアリング-context-engineering) · [ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）](./rag-and-retrieval.md#ジャストインタイムコンテキスト取得just-in-time-context-retrieval-just-in-time-context-retrieval) · [クレームチェックパターン（Claim-Check Pattern）](../backend/system-architecture.md#クレームチェックパターンclaim-check-pattern-claim-check-pattern) · [バレーキーパターン（Valet Key）](../backend/api-design.md#バレーキーパターンvalet-key-valet-key-pattern)
+
+---
+
+## エージェントスキル（Agent Skills） (Agent Skills (Procedural Playbooks))
+
+簡潔な手順書（`SKILL.md` など）・参照資料・補助スクリプトを独立したバージョン管理ディレクトリにまとめ、常駐システムプロンプトを肥大化させずに必要な時だけエージェントへ専門ワークフローを読み込ませる仕組み。
+
+**プロンプト例:**
+
+```text
+DBマイグレーション規約をオンデマンド読込のエージェントスキル（Agent Skill）として `.agents/skills/db-migrations/SKILL.md` にまとめ、トリガー説明・ロールバックチェックリスト・ドライラン検証スクリプトを同梱してください。
+```
+
+**タグ:** `ai-engineering` `agents` `context` `workflows`
+
+**関連用語:** [段階的ツール開示（Progressive Tool Disclosure）](./agent-workflows.md#段階的ツール開示progressive-tool-disclosure-progressive-tool-disclosure) · [コンテキストエンジニアリング](./agent-workflows.md#コンテキストエンジニアリング-context-engineering) · [モデルコンテキストプロトコル（MCP）](./agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [ツール定義の肥大化（Tool Definition Bloat）](./failure-modes-and-anti-patterns.md#ツール定義の肥大化tool-definition-bloat-tool-definition-bloat)
+
+---
+
+## ツール使用例（Tool Use Examples） (Tool Use Examples (Few-Shot Tool Schemas))
+
+ツールのJSON Schema定義に加えて、引数フォーマットや日時・ID規約、任意フィールドの組み合わせを示す具体的な呼び出し例を付与し、不正または意図違いのツール呼び出しを大幅に減らす手法。
+
+**プロンプト例:**
+
+```text
+`create_support_ticket` ツール定義に最小構成・SLAエスカレーション・複数添付の3つの具体的な `input_examples` を追加し、モデルが不正な優先度文字列や日時形式を生成するのを防いでください。
+```
+
+**タグ:** `ai-engineering` `agents` `tools` `prompting`
+
+**関連用語:** [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [ツール引数のハルシネーション](./failure-modes-and-anti-patterns.md#ツール引数のハルシネーション-tool-argument-hallucination)
+
+---
+
+## エージェント労力スケーリング予算（Effort-Scaling Budget） (Agent Effort-Scaling Budget)
+
+タスク複雑度に応じたサブエージェント数・ツール呼び出し上限・探索深度のティアをオーケストレーターのプロンプトとランタイム制御に組み込み、単純な質問への過剰消費を防ぎつつ難題に比例配分する設計。
+
+**プロンプト例:**
+
+```text
+調査オーケストレーターに労力スケーリング予算（Effort-Scaling Budget）を導入してください。クエリを `quick`（1エージェント・最大3呼出）・`standard`（2〜3サブエージェント・各最大8呼出）・`deep`（最大5サブエージェント・各最大15呼出）に分類し、ミドルウェアで上限を強制してください。
+```
+
+**タグ:** `ai-engineering` `agents` `workflows` `cost`
+
+**関連用語:** [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [サービスレベル目標（SLO）](../devops/observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo)

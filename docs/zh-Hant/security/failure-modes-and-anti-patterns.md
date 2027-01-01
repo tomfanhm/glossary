@@ -36,6 +36,12 @@ tags:
 - [功能層級授權失效（BFLA） (Broken Function Level Authorization (BFLA))](#功能層級授權失效bfla-broken-function-level-authorization-bfla)
 - [建置產物與映像層密鑰外洩 (Secrets Leakage in Client Bundles & Image Layers)](#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers)
 - [子網域接管（懸空 DNS 紀錄） (Subdomain Takeover (Dangling DNS))](#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns)
+- [JWT 標頭參數注入（`jku`、`kid`、`jwk`） (JWT Header Parameter Injection (`jku`, `kid`, `jwk`))](#jwt-標頭參數注入jkukidjwk-jwt-header-parameter-injection-jku-kid-jwk)
+- [客戶端不同步攻擊（CSD）與暫停式不同步 (Client-Side Desync (CSD) & Pause-Based Desync)](#客戶端不同步攻擊csd與暫停式不同步-client-side-desync-csd-pause-based-desync)
+- [單封包超限競爭條件 (Single-Packet Limit-Overrun Race Condition)](#單封包超限競爭條件-single-packet-limit-overrun-race-condition)
+- [GraphQL 別名與批次查詢繞過限流 (GraphQL Alias & Query Batching Rate-Limit Bypass)](#graphql-別名與批次查詢繞過限流-graphql-alias-query-batching-rate-limit-bypass)
+- [跨站側通道資訊洩漏（XS-Leaks） (Cross-Site Leaks (XS-Leaks))](#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
+- [DNS 重綁定與檢查期 IP 繞過 (DNS Rebinding & Time-of-Check IP Bypass)](#dns-重綁定與檢查期-ip-繞過-dns-rebinding-time-of-check-ip-bypass)
 
 ---
 
@@ -147,7 +153,7 @@ tags:
 
 **標籤:** `security` `injection` `anti-pattern`
 
-**相關術語:** [參數化查詢與 SQL 注入防禦](./web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](./hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) · [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [無發行版極簡映像檔](../devops/containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [工具執行沙箱隔離](../ai-engineering/agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing)
+**相關術語:** [參數化查詢與 SQL 注入防禦](./web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](./hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) · [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [無發行版極簡映像檔](../devops/containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [工具執行沙箱隔離](../ai-engineering/agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [不當輸出處理防禦（OWASP LLM05）](../ai-engineering/evaluation-and-guardrails.md#不當輸出處理防禦owasp-llm05-improper-output-handling-defense)
 
 ---
 
@@ -195,7 +201,7 @@ XML、SVG、SAML 或 Office 文件解析器預設啟用 DTD 處理或外部實�
 
 **標籤:** `security` `filesystem` `denial-of-service`
 
-**相關術語:** [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [安全檔案上傳驗證與沙箱隔離](./web-and-api-defense.md#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing) · [安全反序列化與格式強化](./hardening-and-supply-chain.md#安全反序列化與格式強化-safe-deserialization-format-hardening) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [非 Root 容器執行身分](../devops/containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user)
+**相關術語:** [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization) · [安全檔案上傳驗證與沙箱隔離](./web-and-api-defense.md#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing) · [安全反序列化與格式強化](./hardening-and-supply-chain.md#安全反序列化與格式強化-safe-deserialization-format-hardening) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [非 Root 容器執行身分](../devops/containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [隔離檢疫模式（Quarantine Pattern）](../backend/system-architecture.md#隔離檢疫模式quarantine-pattern-quarantine-pattern)
 
 ---
 
@@ -259,7 +265,7 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `network` `anti-pattern`
 
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging)
+**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging) · [UDP 反射放大與偽造來源洪泛漏洞](../game-dev/failure-modes.md#udp-反射放大與偽造來源洪泛漏洞-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -339,7 +345,7 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `secrets` `anti-pattern`
 
-**相關術語:** [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [多階段 Docker 建置](../devops/containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [結構化日誌個資與機密遮罩](./cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs)
+**相關術語:** [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [多階段 Docker 建置](../devops/containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [結構化日誌個資與機密遮罩](./cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [建置、發布、執行階段嚴格分離](../devops/ci-cd-pipelines.md#建置發布執行階段嚴格分離-strict-build-release-run-stage-separation)
 
 ---
 
@@ -356,3 +362,99 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 **標籤:** `security` `infrastructure` `edge-case`
 
 **相關術語:** [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [基礎設施漂移偵測](../devops/deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection) · [基礎設施即程式碼（IaC）](../devops/deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac)
+
+---
+
+## JWT 標頭參數注入（`jku`、`kid`、`jwk`） (JWT Header Parameter Injection (`jku`, `kid`, `jwk`))
+
+一種 JWT 驗簽失效模式：伺服器盲目信任攻擊者可控的標頭參數——直接使用內嵌 `jwk` 驗簽、向任意 `jku`/`x5u` 網址抓取公鑰，或將 `kid` 拼接至檔案路徑與 SQL 查詢，導致偽造權杖、SSRF 或注入攻擊。
+
+**Prompt 範例:**
+
+```text
+請稽核 JWT 驗證中介軟體的 `jku`、`jwk`、`x5u` 與 `kid` 標頭注入風險：完全忽略內嵌 `jwk` 與未受信 `jku`/`x5u` 標頭，僅以嚴格英數格式的 `kid` 從預先設定的 JWKS 白名單對應表查詢驗簽金鑰，遇到未知 `kid` 立即拒絕。
+```
+
+**標籤:** `security` `jwt` `failure-mode`
+
+**相關術語:** [JWT 演算法混淆（`alg: none` 與金鑰混淆）](./failure-modes-and-anti-patterns.md#jwt-演算法混淆alg-none-與金鑰混淆-jwt-algorithm-confusion-alg-none-key-confusion) · [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [SSRF 防護與對外連線白名單](./web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [路徑遍歷防護與路徑正規化](./web-and-api-defense.md#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization)
+
+---
+
+## 客戶端不同步攻擊（CSD）與暫停式不同步 (Client-Side Desync (CSD) & Pause-Based Desync)
+
+一種不需反向代理即可觸發的瀏覽器端請求走私失效模式：當端點（如重新導向或靜態路由）忽略 HTTP/1.1 請求的 `Content-Length` 內文卻保持連線存活，殘留於 Socket 的位元組會污染受害者瀏覽器在同一連線送出的下一個請求。
+
+**Prompt 範例:**
+
+```text
+請稽核 HTTP/1.1 邊緣伺服器與自訂處理器是否存在客戶端不同步（CSD）漏洞：確保所有處理器在回應前完整讀取請求主體，或在提前回傳錯誤／重新導向時強制送出 `Connection: close`、拒絕 `GET`/`HEAD` 夾帶主體，並優先採用端對端 HTTP/2。
+```
+
+**標籤:** `security` `http` `failure-mode`
+
+**相關術語:** [HTTP 請求走私防禦（Request Smuggling Mitigation）](./web-and-api-defense.md#http-請求走私防禦request-smuggling-mitigation-http-request-smuggling-mitigation) · [Web 快取投毒與快取欺騙](./failure-modes-and-anti-patterns.md#web-快取投毒與快取欺騙-web-cache-poisoning-cache-deception) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [閘道路由模式（Gateway Routing）](../backend/api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing)
+
+---
+
+## 單封包超限競爭條件 (Single-Packet Limit-Overrun Race Condition)
+
+一種業務邏輯併發失效模式：攻擊者透過 HTTP/2 多工將數十個請求壓縮進單一 TCP 封包以消除網路抖動並於次毫秒內同時抵達，藉此繞過單次優惠券、餘額扣款、MFA 嘗試次數或限流器的非原子「讀取-檢查-寫入」防線。
+
+**Prompt 範例:**
+
+```text
+請消除優惠券兌換與錢包扣款的單封包超限競爭條件：將應用層的先讀後寫改為原子化 SQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *`（或 `SELECT ... FOR UPDATE`），加上 `(user_id, coupon_id)` 唯一約束，並撰寫高併發突發整合測試。
+```
+
+**標籤:** `security` `concurrency` `failure-mode`
+
+**相關術語:** [TOCTOU（檢查與使用時間差）競態條件](./failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [冪等性](../backend/api-design.md#冪等性-idempotency)
+
+---
+
+## GraphQL 別名與批次查詢繞過限流 (GraphQL Alias & Query Batching Rate-Limit Bypass)
+
+一種 GraphQL API 濫用失效模式：攻擊者在單一淺層 `POST /graphql` 請求中透過數百個欄位別名（如 `a1: login(...)`、`a2: login(...)`）或 JSON 陣列批次操作塞入大量暴力嘗試，輕易繞過僅計算 HTTP 請求數的限流與防暴力破解機制。
+
+**Prompt 範例:**
+
+```text
+請強化 GraphQL 伺服器以防範別名與批次查詢濫用：停用 HTTP JSON 陣列批次查詢（或上限設為 5）、新增驗證規則限制別名總數不超過 10 且禁止單次請求重複呼叫敏感變更（`login`、`verifyOtp`），並將限流改為依解析器呼叫成本計費而非僅計 HTTP 請求次數。
+```
+
+**標籤:** `security` `graphql` `failure-mode`
+
+**相關術語:** [GraphQL 查詢深度與複雜度限制](./web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [撞庫攻擊與自動化濫用防禦](./hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching)
+
+---
+
+## 跨站側通道資訊洩漏（XS-Leaks） (Cross-Site Leaks (XS-Leaks))
+
+一類瀏覽器側通道攻擊：惡意網站藉由觀察 iframe 數量（`window.length`）、`onload`/`onerror` 事件差異、重新導向行為或快取時間差等間接訊號，推斷受害者在目標網站的登入狀態、搜尋結果是否存在等敏感資訊。
+
+**Prompt 範例:**
+
+```text
+請稽核登入後的搜尋與個人資料端點是否存在 XS-Leaks 風險：強制 Cookie 設定 `SameSite=Lax`、加上 `Cross-Origin-Resource-Policy: same-origin` 與 `Cross-Origin-Opener-Policy: same-origin`、透過 `Sec-Fetch-Site` 拒絕跨站子資源請求，並統一空結果與錯誤回應狀態碼。
+```
+
+**標籤:** `security` `browser` `failure-mode`
+
+**相關術語:** [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](./web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp) · [Fetch Metadata 資源隔離（`Sec-Fetch-*`）](./web-and-api-defense.md#fetch-metadata-資源隔離sec-fetch--fetch-metadata-resource-isolation-sec-fetch-) · [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [不安全的 `postMessage` 來源驗證](./failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling) · [前進後退快取失效與恢復陷阱（bfcache Invalidation）](../frontend/failure-modes-and-anti-patterns.md#前進後退快取失效與恢復陷阱bfcache-invalidation-backforward-cache-bfcache-invalidation) · [推測性預取](../frontend/performance.md#推測性預取-speculative-prefetching)
+
+---
+
+## DNS 重綁定與檢查期 IP 繞過 (DNS Rebinding & Time-of-Check IP Bypass)
+
+一種 SSRF 防護失效模式：應用程式先透過 DNS 解析驗證網域 IP 不在內網黑名單，隨後卻交由 HTTP 客戶端再次解析該網域，讓攻擊者的 TTL=0 DNS 伺服器在驗證時回傳公網 IP、實際連線時切換成 `127.0.0.1` 或 `169.254.169.254`。
+
+**Prompt 範例:**
+
+```text
+請修補對外網址擷取器的 DNS 重綁定漏洞：在自訂 `http.Agent` 的 `lookup` 掛鉤中只執行一次 DNS 解析、驗證所有回傳的 IPv4/IPv6 位址不在私有與雲端中繼資料網段，直接連線至已驗證 IP 並保留原始主機名稱作為 TLS SNI 與 `Host` 標頭，且每次重新導向皆套用相同檢查。
+```
+
+**標籤:** `security` `ssrf` `failure-mode`
+
+**相關術語:** [SSRF 防護與對外連線白名單](./web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [TOCTOU（檢查與使用時間差）競態條件](./failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [網路出站過濾（Network Egress Filtering）](./hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [Webhook](../backend/api-design.md#webhook) · [Kubernetes 網路原則](../devops/containers-and-orchestration.md#kubernetes-網路原則-kubernetes-networkpolicy)

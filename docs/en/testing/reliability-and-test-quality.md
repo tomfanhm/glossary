@@ -31,6 +31,13 @@ tags:
 - [Test Oracle Design](#test-oracle-design)
 - [Assertion Roulette](#assertion-roulette)
 - [Memory & Resource Leak Testing](#memory-resource-leak-testing)
+- [State vs. Behavior Verification](#state-vs-behavior-verification)
+- [Custom Assertion](#custom-assertion)
+- [Guard Assertion](#guard-assertion)
+- [Delta Assertion](#delta-assertion)
+- [Threshold Test](#threshold-test)
+- [Single-Slot Resource Pool Testing](#single-slot-resource-pool-testing)
+- [Automated Teardown](#automated-teardown)
 
 ---
 
@@ -46,7 +53,7 @@ Tag the intermittent WebSocket reconnect test with `@quarantine` linked to issue
 
 **Tags:** `testing` `flakiness` `ci`
 
-**Related Terms:** [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Async Polling Assertion (Awaitility)](./test-doubles-and-isolation.md#async-polling-assertion-awaitility) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Merge Queue](../devops/ci-cd-pipelines.md#merge-queue) · [Trunk-Based Development](../devops/ci-cd-pipelines.md#trunk-based-development) · [Pass@k & Pass^k Reliability](../ai-engineering/evaluation-and-guardrails.md#passk-passk-reliability)
+**Related Terms:** [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Async Polling Assertion (Awaitility)](./test-doubles-and-isolation.md#async-polling-assertion-awaitility) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Merge Queue](../devops/ci-cd-pipelines.md#merge-queue) · [Trunk-Based Development](../devops/ci-cd-pipelines.md#trunk-based-development) · [Pass@k & Pass^k Reliability](../ai-engineering/evaluation-and-guardrails.md#passk-passk-reliability) · [Push-on-Green Continuous Release](../devops/ci-cd-pipelines.md#push-on-green-continuous-release) · [Error Budget Policy & Automated Release Freeze](../devops/observability-and-sre.md#error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -206,7 +213,7 @@ Create a post-deploy smoke test suite verifying `/healthz`, `/readyz` (DB + Redi
 
 **Tags:** `testing` `deployment` `ci`
 
-**Related Terms:** [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Canary Release](../devops/deployment-and-release.md#canary-release)
+**Related Terms:** [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Canary Release](../devops/deployment-and-release.md#canary-release) · [Automated Canary Analysis (ACA)](../devops/ci-cd-pipelines.md#automated-canary-analysis-aca) · [Push-on-Green Continuous Release](../devops/ci-cd-pipelines.md#push-on-green-continuous-release) · [Symptom-Based Alerting (Black-Box vs. White-Box)](../devops/observability-and-sre.md#symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -222,7 +229,7 @@ Before fixing the DST-transition double-billing bug (#914), write a failing regr
 
 **Tags:** `testing` `bug-fix` `workflow`
 
-**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd)
+**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Production-Trace Eval Flywheel](../ai-engineering/evaluation-and-guardrails.md#production-trace-eval-flywheel) · [Error Budget Policy & Automated Release Freeze](../devops/observability-and-sre.md#error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -238,7 +245,7 @@ Fix the tautological assertions in `amortization.spec.ts` by replacing the copie
 
 **Tags:** `testing` `specification` `verification`
 
-**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference)
+**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Tiered Eval Graders (Code, Model, Human)](../ai-engineering/evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [Eval Transcript Review & Grader Calibration](../ai-engineering/evaluation-and-guardrails.md#eval-transcript-review-grader-calibration)
 
 ---
 
@@ -271,3 +278,115 @@ Add a memory and resource leak test for `EventStreamClient`: open, subscribe, em
 **Tags:** `testing` `memory` `reliability`
 
 **Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Test Harness](./test-architecture.md#test-harness) · [Subscription & Listener Cleanup](../frontend/performance.md#subscription-listener-cleanup) · [Detached DOM Tree Memory Leak](../frontend/failure-modes-and-anti-patterns.md#detached-dom-tree-memory-leak) · [OOMKill (Exit Code 137) & Memory Limit Thrashing](../devops/failure-modes-and-anti-patterns.md#oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## State vs. Behavior Verification
+
+Choosing between asserting the resulting state and return values after exercising the SUT (state verification) versus asserting exact collaborator method invocations (behavior verification), preferring state verification to keep tests resilient to internal refactors.
+
+**Prompt Example:**
+
+```text
+Rewrite `cart-service.spec.ts` to favor state verification over behavior verification: replace `expect(repo.save).toHaveBeenCalledWith(...)` mock assertions with an in-memory fake repository and assert the persisted cart totals and line items.
+```
+
+**Tags:** `testing` `verification` `refactoring`
+
+**Related Terms:** [Mock Object](./test-doubles-and-isolation.md#mock-object) · [Test Spy](./test-doubles-and-isolation.md#test-spy) · [Sociable Unit Test](./test-architecture.md#sociable-unit-test) · [Solitary Unit Test](./test-architecture.md#solitary-unit-test) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility) · [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling)
+
+---
+
+## Custom Assertion
+
+A domain-named assertion helper or matcher that encapsulates multi-field or invariant checks with rich diagnostic failure output, eliminating duplicated verification loops and Assertion Roulette across tests.
+
+**Prompt Example:**
+
+```text
+Extract a custom assertion `expectValidMoneySplit(parts, totalCents)` in `tests/assertions/money.ts` that checks sum conservation, integer cents, and max 1-cent rounding variance, printing the exact diff on failure.
+```
+
+**Tags:** `testing` `assertions` `readability`
+
+**Related Terms:** [Assertion Roulette](./reliability-and-test-quality.md#assertion-roulette) · [Arrange-Act-Assert (AAA)](./test-architecture.md#arrange-act-assert-aaa) · [Test Oracle Design](./reliability-and-test-quality.md#test-oracle-design)
+
+---
+
+## Guard Assertion
+
+An upfront precondition assertion executed before the main Act or verification step that fails fast with an explicit message if fixture state is unexpected, replacing `if` guards that silently skip assertions or trigger opaque null-pointer errors.
+
+**Prompt Example:**
+
+```text
+Add a guard assertion `expect(user.status).toBe('pending')` before calling `activateUser(user.id)` in `activation.spec.ts` so a broken seed fixture fails immediately on the precondition instead of producing a misleading activation failure.
+```
+
+**Tags:** `testing` `assertions` `diagnostics`
+
+**Related Terms:** [Conditional Test Logic](./failure-modes-and-anti-patterns.md#conditional-test-logic) · [Arrange-Act-Assert (AAA)](./test-architecture.md#arrange-act-assert-aaa) · [Custom Assertion](./reliability-and-test-quality.md#custom-assertion)
+
+---
+
+## Delta Assertion
+
+Verifying a state-changing operation by asserting the relative difference between pre-action and post-action measurements (such as `afterCount - beforeCount === 1`) instead of hard-coding absolute totals, keeping assertions resilient to baseline fixture changes.
+
+**Prompt Example:**
+
+```text
+Refactor the audit-log integration tests to use delta assertions: capture the count of `audit_events` for the tenant before invoking `revokeApiKey()`, then assert the count increased by exactly 1 rather than assuming an empty table.
+```
+
+**Tags:** `testing` `assertions` `maintainability`
+
+**Related Terms:** [Custom Assertion](./reliability-and-test-quality.md#custom-assertion) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Regression Test Guard](./reliability-and-test-quality.md#regression-test-guard)
+
+---
+
+## Threshold Test
+
+An automated deployment-pipeline check that measures a quantitative attribute—such as p95 latency, SQL query count, memory footprint, or bundle size—and fails the build whenever the current build crosses an explicit numeric ceiling.
+
+**Prompt Example:**
+
+```text
+Add a threshold test to the CI pipeline for `GET /v1/dashboard` that fails if SQL query count exceeds 6 (preventing N+1 regressions) or median response serialization exceeds 40ms on a 500-item fixture.
+```
+
+**Tags:** `testing` `performance` `ci-cd`
+
+**Related Terms:** [Regression Test Guard](./reliability-and-test-quality.md#regression-test-guard) · [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Smoke Test Suite](./reliability-and-test-quality.md#smoke-test-suite) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Service Level Objective (SLO)](../devops/observability-and-sre.md#service-level-objective-slo) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Automated Canary Analysis (ACA)](../devops/ci-cd-pipelines.md#automated-canary-analysis-aca)
+
+---
+
+## Single-Slot Resource Pool Testing
+
+Configuring database connection or worker pools to a maximum size of 1 during integration tests so any code path that fails to release a borrowed resource immediately deadlocks or times out instead of silently leaking until production traffic exhausts the pool.
+
+**Prompt Example:**
+
+```text
+Configure the integration test Postgres pool with `max: 1` and a 1-second acquire timeout so any leaked connection or nested checkout deadlock in `BillingRepository` fails immediately on the second query.
+```
+
+**Tags:** `testing` `concurrency` `resource-leaks`
+
+**Related Terms:** [Memory & Resource Leak Testing](./reliability-and-test-quality.md#memory-resource-leak-testing) · [Connection Pool Exhaustion & Nested Checkout Deadlock](../backend/database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Unawaited Async & Open-Handle Leak](./failure-modes-and-anti-patterns.md#unawaited-async-open-handle-leak)
+
+---
+
+## Automated Teardown
+
+Registering every created test resource (temp files, DB rows, mock servers, timers) with a cleanup hook or disposal stack at creation time so teardown executes reliably in LIFO order even when a test aborts early on a failed assertion.
+
+**Prompt Example:**
+
+```text
+Update the test fixture helpers in `tests/helpers/resources.ts` to use Automated Teardown via Vitest `onTestFinished` (or a `disposables` LIFO stack) so temporary directories and local HTTP servers are always cleaned up even when assertions fail.
+```
+
+**Tags:** `testing` `fixtures` `reliability`
+
+**Related Terms:** [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Table Truncation Teardown](./test-doubles-and-isolation.md#table-truncation-teardown) · [Unawaited Async & Open-Handle Leak](./failure-modes-and-anti-patterns.md#unawaited-async-open-handle-leak) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Ephemeral Preview Environment](../devops/deployment-and-release.md#ephemeral-preview-environment) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown)

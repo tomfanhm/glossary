@@ -34,6 +34,12 @@ tags:
 - [採樣參數 (Sampling Parameters)](#採樣參數-sampling-parameters)
 - [指令權限階層 (Instruction Hierarchy)](#指令權限階層-instruction-hierarchy)
 - [模型蒸餾 (Model Distillation)](#模型蒸餾-model-distillation)
+- [預測性輸出（Predicted Outputs） (Predicted Outputs)](#預測性輸出predicted-outputs-predicted-outputs)
+- [推理力度調校（Reasoning Effort Tuning） (Reasoning Effort Tuning)](#推理力度調校reasoning-effort-tuning-reasoning-effort-tuning)
+- [結構化拒答處理（Structured Refusal Handling） (Structured Refusal Handling)](#結構化拒答處理structured-refusal-handling-structured-refusal-handling)
+- [強化式微調（Reinforcement Fine-Tuning, RFT） (Reinforcement Fine-Tuning (RFT))](#強化式微調reinforcement-fine-tuning-rft-reinforcement-fine-tuning-rft)
+- [直接偏好最佳化（Direct Preference Optimization, DPO） (Direct Preference Optimization (DPO))](#直接偏好最佳化direct-preference-optimization-dpo-direct-preference-optimization-dpo)
+- [確定性邏輯分流（Deterministic Logic Offloading） (Deterministic Logic Offloading)](#確定性邏輯分流deterministic-logic-offloading-deterministic-logic-offloading)
 
 ---
 
@@ -322,3 +328,99 @@ Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記�
 **標籤:** `ai-engineering` `llm` `fine-tuning` `cost`
 
 **相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [批次推論 API](./llm-integration.md#批次推論-api-batch-inference-api)
+
+---
+
+## 預測性輸出（Predicted Outputs） (Predicted Outputs)
+
+在生成請求中一併傳入已知的基準文本或原始程式碼，讓推論引擎能平行驗證未變動的區段，在局部修改與重構情境下大幅縮短完成延遲。
+
+**Prompt 範例:**
+
+```text
+請使用預測性輸出（Predicted Outputs）加速行內程式碼修復端點：在請求局部符號重新命名時透過 `prediction` 參數傳入現行檔案內容，並量測相較標準生成的 p95 端對端延遲改善幅度。
+```
+
+**標籤:** `ai-engineering` `llm` `performance`
+
+**相關術語:** [推測解碼](./llm-integration.md#推測解碼-speculative-decoding) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
+
+---
+
+## 推理力度調校（Reasoning Effort Tuning） (Reasoning Effort Tuning)
+
+依路由或任務難度動態調整推理模型的內部思考預算（如 `reasoning_effort` 或思考 Token 上限），讓例行請求維持低延遲與低成本，複雜除錯則獲得充裕的深度推演。
+
+**Prompt 範例:**
+
+```text
+請在 LLM 用戶端加入分路由的推理力度調校（Reasoning Effort Tuning）：分類與格式化端點預設使用 `low` 推理力度，跨檔除錯任務則升級為 `high`，並在遙測指標中獨立記錄推理 Token 消耗。
+```
+
+**標籤:** `ai-engineering` `llm` `performance` `cost`
+
+**相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [代理投入度分級預算（Effort-Scaling Budget）](./agent-workflows.md#代理投入度分級預算effort-scaling-budget-agent-effort-scaling-budget) · [優雅降級與回退策略](../backend/concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
+
+---
+
+## 結構化拒答處理（Structured Refusal Handling） (Structured Refusal Handling)
+
+使用受結構描述約束的結構化輸出時，於反序列化前明確檢查模型專屬的 `refusal` 欄位並分支處理，避免假設每個 HTTP 200 回應都能解析為合法的領域 JSON 物件。
+
+**Prompt 範例:**
+
+```text
+請更新結構化輸出（Structured Outputs）封裝層：在呼叫 `JSON.parse` 前先檢查 `message.refusal` 與 `finish_reason === 'length'`，並將模型拒答映射為具型別的 `PolicyRefusalError` 與安全的使用者提示訊息。
+```
+
+**標籤:** `ai-engineering` `llm` `reliability`
+
+**相關術語:** [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [校準式拒答（Calibrated Abstention）](./evaluation-and-guardrails.md#校準式拒答calibrated-abstention-calibrated-abstention) · [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state)
+
+---
+
+## 強化式微調（Reinforcement Fine-Tuning, RFT） (Reinforcement Fine-Tuning (RFT))
+
+不依賴靜態標準答案，而是透過可驗證任務的程式化獎勵評分器對推理模型進行後訓練，讓模型以相對精簡的標註資料習得領域專屬的高準確度推理策略。
+
+**Prompt 範例:**
+
+```text
+請為編譯錯誤修復任務準備強化式微調（Reinforcement Fine-Tuning, RFT）訓練流程：將 300 筆真實建置失敗提示詞搭配確定性 Python 獎勵評分器，依據單元測試通過率與最小差異度給分。
+```
+
+**標籤:** `ai-engineering` `llm` `fine-tuning`
+
+**相關術語:** [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation) · [分層評估評分器（Tiered Eval Graders）](./evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human) · [直接偏好最佳化（Direct Preference Optimization, DPO）](./llm-integration.md#直接偏好最佳化direct-preference-optimization-dpo-direct-preference-optimization-dpo)
+
+---
+
+## 直接偏好最佳化（Direct Preference Optimization, DPO） (Direct Preference Optimization (DPO))
+
+直接利用「較佳回應 vs. 較差回應」的成對偏好資料對齊模型的語氣、格式習慣或政策邊界，無需額外訓練獎勵模型或執行複雜不穩定的強化學習迴圈。
+
+**Prompt 範例:**
+
+```text
+請從人工審核過的客服回覆中匯出直接偏好最佳化（Direct Preference Optimization, DPO）資料集，將核准的精簡回覆（`preferred_output`）與冗長草稿（`non_preferred_output`）成對封裝，並於上傳前驗證 JSONL 格式。
+```
+
+**標籤:** `ai-engineering` `llm` `fine-tuning`
+
+**相關術語:** [強化式微調（Reinforcement Fine-Tuning, RFT）](./llm-integration.md#強化式微調reinforcement-fine-tuning-rft-reinforcement-fine-tuning-rft) · [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation) · [成對比較評估](./evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation)
+
+---
+
+## 確定性邏輯分流（Deterministic Logic Offloading） (Deterministic Logic Offloading)
+
+在不需要生成式推理的環節以確定性程式（正規表達式、AST 解析器、查表、規則引擎或輕量分類器）取代 LLM 呼叫，大幅降低延遲、成本與非確定性變異。
+
+**Prompt 範例:**
+
+```text
+請盤點文件匯入管線以實施確定性邏輯分流（Deterministic Logic Offloading）：將日期擷取、檔案類型路由與發票總額驗算改以確定性解析器與算術斷言實作，僅在自由文字條款摘要階段呼叫 LLM。
+```
+
+**標籤:** `ai-engineering` `llm` `performance` `architecture`
+
+**相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [型別化狀態圖](./agent-workflows.md#型別化狀態圖-typed-state-graph) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [管線與過濾器模式（Pipes and Filters）](../backend/system-architecture.md#管線與過濾器模式pipes-and-filters-pipes-and-filters-pattern) · [性質導向測試（PBT）](../testing/boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt)

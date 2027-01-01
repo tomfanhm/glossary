@@ -141,6 +141,7 @@ terms:
       - characterization-test
       - hermetic-test
       - hexagonal-architecture
+      - service-locator-null-service
     translations:
       en:
         name: Test Seam
@@ -460,6 +461,7 @@ terms:
       - in-memory-fake
       - vcr-record-replay
       - consumer-driven-contract-testing
+      - anti-corruption-layer
     translations:
       en:
         name: Self-Initializing Fake
@@ -485,6 +487,7 @@ terms:
       - test-stub
       - test-spy
       - mock-object
+      - service-locator-null-service
     translations:
       en:
         name: Dummy Object
@@ -510,6 +513,7 @@ terms:
       - humble-object
       - characterization-test
       - test-double
+      - subclass-sandbox
     translations:
       en:
         name: Test-Specific Subclass
@@ -560,6 +564,7 @@ terms:
       - ephemeral-testcontainers
       - test-fixture-isolation
       - hermetic-test
+      - expand-contract-migration
     translations:
       en:
         name: Table Truncation Teardown
@@ -585,6 +590,8 @@ terms:
       - table-truncation-teardown
       - test-fixture-isolation
       - parallel-test-sharding
+      - transaction-isolation-levels
+      - dev-prod-parity
     translations:
       en:
         name: Database Sandbox

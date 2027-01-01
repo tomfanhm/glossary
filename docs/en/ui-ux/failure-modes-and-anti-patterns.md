@@ -34,6 +34,9 @@ tags:
 - [Blind Text Truncation (Unrecoverable Ellipsis)](#blind-text-truncation-unrecoverable-ellipsis)
 - [Disabled Control Without Explanation](#disabled-control-without-explanation)
 - [RTL & Bidirectional (BiDi) Layout Breakage](#rtl-bidirectional-bidi-layout-breakage)
+- [Unjustified Modality (Overusing Blocking Dialogs)](#unjustified-modality-overusing-blocking-dialogs)
+- [Premature Permission Wall](#premature-permission-wall)
+- [Cascading Popover Trap](#cascading-popover-trap)
 
 ---
 
@@ -129,7 +132,7 @@ Prevent pogo-sticking in the candidate search list: surface key decision attribu
 
 **Tags:** `failure-mode` `navigation` `search`
 
-**Related Terms:** [Information Scent](./information-architecture-and-systems.md#information-scent) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Faceted Search](./interaction-patterns.md#faceted-search) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Back/Forward Cache (bfcache) Invalidation](../frontend/failure-modes-and-anti-patterns.md#backforward-cache-bfcache-invalidation)
+**Related Terms:** [Information Scent](./information-architecture-and-systems.md#information-scent) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Faceted Search](./interaction-patterns.md#faceted-search) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Back/Forward Cache (bfcache) Invalidation](../frontend/failure-modes-and-anti-patterns.md#backforward-cache-bfcache-invalidation) · [Accessible Infinite Feed Pattern (`role="feed"`)](../frontend/accessibility-engineering.md#accessible-infinite-feed-pattern-rolefeed)
 
 ---
 
@@ -322,3 +325,51 @@ Audit the messaging layout for RTL and bidirectional (BiDi) layout breakage: rep
 **Tags:** `edge-case` `internationalization` `layout`
 
 **Related Terms:** [Edge-Case UI Stress Testing](./information-architecture-and-systems.md#edge-case-ui-stress-testing) · [Optical Alignment](./visual-hierarchy-and-layout.md#optical-alignment) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Content Priority Reflow](./visual-hierarchy-and-layout.md#content-priority-reflow) · [Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)](../frontend/failure-modes-and-anti-patterns.md#physical-css-text-expansion-breakage-i18nrtl-edge-case) · [Unicode & Locale Edge-Case Testing](../testing/failure-modes-and-anti-patterns.md#unicode-locale-edge-case-testing)
+
+---
+
+## Unjustified Modality (Overusing Blocking Dialogs)
+
+Interrupting user flow with blocking modal alerts or scrim-covered dialogs for routine, non-critical, or reversible tasks—such as archiving an item or displaying informational notices—instead of using nonmodal sheets, inline feedback, or undoable snackbars.
+
+**Prompt Example:**
+
+```text
+Eliminate unjustified modality in the inbox and settings flows: replace the blocking 'Archive Email?' and 'Saved Successfully!' modal alerts with immediate state updates paired with an undoable snackbar, reserving modal alerts strictly for irreversible high-impact actions.
+```
+
+**Tags:** `anti-pattern` `interaction` `ux`
+
+**Related Terms:** [Modal Stacking (Modal-on-Modal)](./failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal) · [Confirmation Fatigue (Reflexive Dismissal)](./failure-modes-and-anti-patterns.md#confirmation-fatigue-reflexive-dismissal) · [Sheet Detents (Resizable Bottom Sheets)](./interaction-patterns.md#sheet-detents-resizable-bottom-sheets) · [Undoable Action](./interaction-patterns.md#undoable-action) · [Alert Dialog vs. Standard Modal Dialog](../frontend/accessibility-engineering.md#alert-dialog-vs-standard-modal-dialog) · [HTML `inert` Attribute](../frontend/accessibility-engineering.md#html-inert-attribute)
+
+---
+
+## Premature Permission Wall
+
+Firing system permission dialogs (notifications, location, camera, contacts) immediately on first launch before the user has experienced any core value or context—causing reflexive denials that are difficult to recover from once blocked at the OS level.
+
+**Prompt Example:**
+
+```text
+Remove the premature permission wall on cold app startup: let users browse and complete core tasks without granting notification or location access upfront, and trigger contextual permission priming only when they explicitly tap 'Near Me' or 'Subscribe to Alerts'.
+```
+
+**Tags:** `anti-pattern` `onboarding` `mobile`
+
+**Related Terms:** [Contextual Permission Priming](./interaction-patterns.md#contextual-permission-priming) · [Anti-Dark-Pattern Design](./information-architecture-and-systems.md#anti-dark-pattern-design) · [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege)
+
+---
+
+## Cascading Popover Trap
+
+Spawning a second popover or floating menu from inside an already open popover, causing fragile click-outside dismissal, viewport clipping, and broken keyboard focus restoration; instead, transition views in-place within a single popover or escalate to a dedicated sheet.
+
+**Prompt Example:**
+
+```text
+Fix the cascading popover trap in the table column header menu: instead of opening a second floating date-picker popover from inside the filter popover, push a nested sub-view inside the same popover container with a back header and clean Escape focus return.
+```
+
+**Tags:** `anti-pattern` `interaction` `layout`
+
+**Related Terms:** [Modal Stacking (Modal-on-Modal)](./failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal) · [Sheet Detents (Resizable Bottom Sheets)](./interaction-patterns.md#sheet-detents-resizable-bottom-sheets) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer) · [Programmatic Focus Restoration](../frontend/accessibility-engineering.md#programmatic-focus-restoration) · [Stacking Context Isolation](../frontend/rendering-and-architecture.md#stacking-context-isolation) · [Synthetic Event Bubbling Across Portals](../frontend/failure-modes-and-anti-patterns.md#synthetic-event-bubbling-across-portals) · [Accessible Menu Button & Menubar Pattern](../frontend/accessibility-engineering.md#accessible-menu-button-menubar-pattern)

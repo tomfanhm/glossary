@@ -34,6 +34,13 @@ tags:
 - [主機遷移（Host Migration） (Host Migration)](#主機遷移host-migration-host-migration)
 - [NAT 穿透與中繼備援 (NAT Punchthrough & Relay Fallback)](#nat-穿透與中繼備援-nat-punchthrough-relay-fallback)
 - [自適應抖動緩衝區 (Adaptive Jitter Buffer)](#自適應抖動緩衝區-adaptive-jitter-buffer)
+- [確認位元欄（Ack Bitfield）與序號回繞 (Ack Bitfield & Sequence Wraparound)](#確認位元欄ack-bitfield與序號回繞-ack-bitfield-sequence-wraparound)
+- [最小三分量四元數壓縮（Smallest-Three） (Smallest-Three Quaternion Compression)](#最小三分量四元數壓縮smallest-three-smallest-three-quaternion-compression)
+- [優先度累加器（頻寬上限狀態複製） (Priority Accumulator (Bandwidth-Capped Replication))](#優先度累加器頻寬上限狀態複製-priority-accumulator-bandwidth-capped-replication)
+- [二元好壞模式 UDP 擁塞控制 (Binary Good/Bad Mode UDP Congestion Control)](#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control)
+- [UDP 連線權杖與挑戰回應交握 (UDP Connect Token & Challenge-Response Handshake)](#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake)
+- [固定大小封包序號緩衝區 (Fixed-Size Packet Sequence Buffer)](#固定大小封包序號緩衝區-fixed-size-packet-sequence-buffer)
+- [混合狀態同步（輸入預測＋權威狀態校正） (Hybrid State Synchronization (Input + Authoritative Correction))](#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -322,3 +329,115 @@ tags:
 **標籤:** `game-dev` `networking` `transport`
 
 **相關術語:** [實體插值](./networking.md#實體插值-entity-interpolation) · [航位推算與客戶端外推](./networking.md#航位推算與客戶端外推-dead-reckoning-extrapolation) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer)
+
+---
+
+## 確認位元欄（Ack Bitfield）與序號回繞 (Ack Bitfield & Sequence Wraparound)
+
+在每個 UDP 封包標頭內嵌 16 位元序號、最新確認號 `ack` 與 32 位元 `ack_bitfield`，搭配模半區間比較（`sequence_greater_than`），讓單一封包即可冗餘確認前 33 個封包且安全跨越 16 位元序號回繞。
+
+**Prompt 範例:**
+
+```text
+請在自訂 UDP 傳輸層中加入確認位元欄（Ack Bitfield）標頭：每個封包夾帶 `uint16 sequence`、`uint16 ack` 與 `uint32 ackBits`，以半區間模比較安全處理 16 位元序號回繞，並在未確認封包滑出視窗時觸發丟包回呼。
+```
+
+**標籤:** `game-dev` `networking` `transport`
+
+**相關術語:** [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [固定大小封包序號緩衝區](./networking.md#固定大小封包序號緩衝區-fixed-size-packet-sequence-buffer) · [二元好壞模式 UDP 擁塞控制](./networking.md#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control) · [至少一次投遞與冪等消費者](../backend/system-architecture.md#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer)
+
+---
+
+## 最小三分量四元數壓縮（Smallest-Three） (Smallest-Three Quaternion Compression)
+
+利用單位四元數長度為 1 的性質，捨棄絕對值最大的分量（僅傳 2 位元索引並將其轉正），將其餘三個落在 `[-1/sqrt(2), +1/sqrt(2)]` 的分量各量化為 9–10 位元，接收端再以 `sqrt(1 - a^2 - b^2 - c^2)` 還原，將旋轉資料從 128 位元壓縮至約 29–32 位元。
+
+**Prompt 範例:**
+
+```text
+請在快照位元打包器中實作最小三分量四元數壓縮（Smallest-Three）：寫入最大絕對值分量的 2 位元索引、若該分量為負則反轉四元數正負號、將其餘三分量各量化為 9 位元（共 29 位元），解碼端再還原第四分量。
+```
+
+**標籤:** `game-dev` `networking` `optimization`
+
+**相關術語:** [位元打包與數值量化](./networking.md#位元打包與數值量化-bit-packing-quantization) · [快照差異壓縮](./networking.md#快照差異壓縮-snapshot-delta-compression) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding)
+
+---
+
+## 優先度累加器（頻寬上限狀態複製） (Priority Accumulator (Bandwidth-Capped Replication))
+
+在固定封包頻寬預算下同步數百個實體的排程演算法：每 tick 將各實體的即時優先度累加至持久累加值，依累加值由高到低打包至 MTU 上限後將已發送實體歸零，確保高優先物件即時更新且低優先物件永不飢餓。
+
+**Prompt 範例:**
+
+```text
+請在伺服器複製迴圈中實作優先度累加器（Priority Accumulator）：每 tick 將 `computeEntityPriority(entity, client)` 累加至 `acc[entity]`，降冪排序並依序序列化至 `1200` 位元組 MTU 上限，最後將已打包實體的累加值歸零。
+```
+
+**標籤:** `game-dev` `networking` `optimization`
+
+**相關術語:** [興趣管理與相關性過濾（AOI）](./networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy) · [混合狀態同步（輸入預測＋權威狀態校正）](./networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先權佇列模式（Priority Queue）](../backend/concurrency-resilience.md#優先權佇列模式priority-queue-priority-queue-pattern) · [請求關鍵度分級與優先權降載](../devops/observability-and-sre.md#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding)
+
+---
+
+## 二元好壞模式 UDP 擁塞控制 (Binary Good/Bad Mode UDP Congestion Control)
+
+透過監測平滑 RTT 在「正常速率（如 30 Hz）」與「降載速率（如 10 Hz）」之間切換，並在頻繁震盪時以指數退避延長恢復等待時間，避免路由器緩衝膨脹（Bufferbloat）同時免除 TCP 隊頭阻塞。
+
+**Prompt 範例:**
+
+```text
+請在確認位元欄 RTT 估算之上加入二元好壞模式 UDP 擁塞控制：當平滑 RTT 超過 `250ms` 時將發包率從 `30 Hz` 降至 `10 Hz`，若恢復後 `10s` 內再度擁塞則將升級等待時間加倍（上限 `60s`）。
+```
+
+**標籤:** `game-dev` `networking` `transport`
+
+**相關術語:** [確認位元欄（Ack Bitfield）與序號回繞](./networking.md#確認位元欄ack-bitfield與序號回繞-ack-bitfield-sequence-wraparound) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [伺服器模擬頻率與快照發送率](./networking.md#伺服器模擬頻率與快照發送率-server-tick-rate-snapshot-send-rate) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure) · [自適應併發限制](../backend/concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) · [用戶端自適應節流](../devops/observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling)
+
+---
+
+## UDP 連線權杖與挑戰回應交握 (UDP Connect Token & Challenge-Response Handshake)
+
+由 HTTPS 驗證後端核發短效 AEAD 加密連線權杖（Connect Token），客戶端以填充封包提交後，遊戲伺服器再回送無狀態挑戰權杖（Challenge Token）驗證真實來源 IP，確認無誤後才配置連線工作階段。
+
+**Prompt 範例:**
+
+```text
+請實作 netcode.io 風格的 UDP 安全交握：要求連線請求封包填充至至少 `1200` 位元組並驗證後端核發的短效 AEAD 連線權杖，接著回傳綁定來源 IP／埠號的無狀態加密挑戰碼，收到正確回應後才分配玩家槽位。
+```
+
+**標籤:** `game-dev` `networking` `security`
+
+**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [驗證加密（AEAD）](../security/cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [Nonce 唯一性與防重用](../security/cryptography-and-secrets.md#nonce-唯一性與防重用-nonce-uniqueness-reuse-prevention)
+
+---
+
+## 固定大小封包序號緩衝區 (Fixed-Size Packet Sequence Buffer)
+
+以預先配置的循環陣列依 `seq % capacity` 映射回繞的 16 位元封包序號，並搭配平行的 `entrySequence[]` 標記陣列，實現零堆積配置的 `O(1)` 查詢、重複封包過濾與過期槽位自動驅逐。
+
+**Prompt 範例:**
+
+```text
+請實作固定大小的 `SequenceBuffer<T, 256>` 來追蹤收發 UDP 封包：以 `seq & 255` 索引槽位並維護平行的 `uint32 entrySeq[256]`（空槽記為 `0xFFFFFFFF`），在 `headSequence` 前進時自動清除跨過的過期槽位。
+```
+
+**標籤:** `game-dev` `networking` `memory`
+
+**相關術語:** [確認位元欄（Ack Bitfield）與序號回繞](./networking.md#確認位元欄ack-bitfield與序號回繞-ack-bitfield-sequence-wraparound) · [環形緩衝事件佇列與合併去重](./engine-architecture.md#環形緩衝事件佇列與合併去重-ring-buffer-event-queue-coalescing) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [亂序事件投遞與過期狀態覆寫](../backend/system-architecture.md#亂序事件投遞與過期狀態覆寫-out-of-order-event-delivery-stale-overwrite)
+
+---
+
+## 混合狀態同步（輸入預測＋權威狀態校正） (Hybrid State Synchronization (Input + Authoritative Correction))
+
+讓客戶端依據輸入執行完整本地物理模擬，同時由權威伺服器透過優先度串流剛體狀態校正（座標、四元數、線速度與角速度）的網路物理架構，無須跨平台嚴格確定性即可支援大量互動物理物件。
+
+**Prompt 範例:**
+
+```text
+請以混合狀態同步（Hybrid State Synchronization）設計多人載具與木箱物理：客戶端依輸入完整模擬所有剛體，伺服器透過優先度累加器持續下發剛體校正（座標、最小三分量四元數、線／角速度），並在 100ms 內平滑消弭視覺誤差。
+```
+
+**標籤:** `game-dev` `networking` `multiplayer`
+
+**相關術語:** [優先度累加器（頻寬上限狀態複製）](./networking.md#優先度累加器頻寬上限狀態複製-priority-accumulator-bandwidth-capped-replication) · [客戶端預測](./networking.md#客戶端預測-client-side-prediction) · [確定性鎖步同步](./networking.md#確定性鎖步同步-deterministic-lockstep) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [事件溯源（Event Sourcing）](../backend/system-architecture.md#事件溯源event-sourcing-event-sourcing)

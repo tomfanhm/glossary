@@ -19,6 +19,7 @@ terms:
       - mental-model-alignment
       - wayfinding
       - navigation-depth-balance
+      - accessible-treeview-pattern
     translations:
       en:
         name: Information Architecture
@@ -71,6 +72,7 @@ terms:
       - ui-state-machine
       - discriminated-union-state
       - visual-regression-testing
+      - fragile-test
     translations:
       en:
         name: Component State Matrix
@@ -96,6 +98,8 @@ terms:
       - scent-of-information
       - master-detail
       - semantic-landmarks
+      - spa-route-focus-management
+      - aria-current-state
     translations:
       en:
         name: Wayfinding
@@ -120,6 +124,7 @@ terms:
       - wayfinding
       - navigation-depth-balance
       - master-detail
+      - pushdown-automaton
     translations:
       en:
         name: Hub-and-Spoke Navigation
@@ -270,6 +275,10 @@ terms:
       - focus-visible-styling
       - focus-restoration
       - focus-trap
+      - accessible-combobox-pattern
+      - tabs-activation-modes
+      - accessible-type-ahead
+      - spa-route-focus-management
     translations:
       en:
         name: Keyboard Flow & Focus Visibility
@@ -294,6 +303,7 @@ terms:
       - thumb-zone-ergonomics
       - fitts-law
       - accessibility-conformance-testing
+      - accessible-slider-pattern
     translations:
       en:
         name: Touch Target Sizing
@@ -321,6 +331,7 @@ terms:
       - prefers-reduced-motion
       - gpu-composited-animations
       - spring-damper-camera
+      - render-state-interpolation
     translations:
       en:
         name: Motion Choreography
@@ -468,6 +479,7 @@ terms:
       - ux-microcopy
       - destructive-confirmation
       - aesthetic-usability-effect
+      - clickjacking-frame-ancestors
     translations:
       en:
         name: Anti-Dark-Pattern Design
@@ -493,6 +505,8 @@ terms:
       - supporting-pane-layout
       - master-detail
       - adaptive-navigation-rail
+      - container-queries
+      - resize-observer
     translations:
       en:
         name: Window Size Classes (Adaptive Breakpoints)
@@ -518,6 +532,8 @@ terms:
       - navigation-depth-balance
       - wayfinding
       - thumb-zone-ergonomics
+      - semantic-landmarks
+      - aria-current-state
     translations:
       en:
         name: Adaptive Navigation Rail
@@ -543,6 +559,8 @@ terms:
       - design-tokens
       - tonal-elevation-surfaces
       - keyboard-flow-and-focus-visibility
+      - focus-visible-styling
+      - forced-colors-mode
     translations:
       en:
         name: State Layer Overlays
@@ -568,6 +586,8 @@ terms:
       - design-tokens
       - tonal-elevation-surfaces
       - color-independent-signifiers
+      - forced-colors-mode
+      - theme-and-auth-flicker
     translations:
       en:
         name: Dynamic Color & Tonal Palettes

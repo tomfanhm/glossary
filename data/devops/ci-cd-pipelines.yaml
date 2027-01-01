@@ -45,6 +45,7 @@ terms:
       - docker-layer-caching
       - remote-build-cache
       - dependency-pinning-lockfile
+      - prpl-pattern
     translations:
       en:
         name: Pipeline Artifact & Dependency Caching
@@ -225,6 +226,7 @@ terms:
       - image-digest-pinning
       - binary-authorization-admission
       - digital-signature-ed25519
+      - llm-supply-chain-tampering
     translations:
       en:
         name: Artifact Signing
@@ -304,6 +306,7 @@ terms:
       - egress-filtering
       - hermetic-test
       - sandboxed-code-execution
+      - test-run-war
     translations:
       en:
         name: Ephemeral CI Runner
@@ -328,6 +331,7 @@ terms:
     related:
       - merge-queue
       - remote-state-locking
+      - test-run-war
     translations:
       en:
         name: Pipeline Concurrency Control
@@ -431,6 +435,8 @@ terms:
       - secret-scanning-precommit
       - eval-gated-ci
       - schema-contract-validation
+      - eval-driven-development
+      - narrow-integration-test
     translations:
       en:
         name: Shift-Left Pipeline Quality Gates
@@ -458,6 +464,7 @@ terms:
       - infrastructure-as-code
       - non-root-container
       - image-digest-pinning
+      - principle-of-least-privilege
     translations:
       en:
         name: Policy as Code (OPA / Kyverno Gates)
@@ -484,6 +491,8 @@ terms:
       - twelve-factor-env-config
       - immutable-infrastructure
       - hermetic-build
+      - secrets-in-build-artifacts
+      - sbom
     translations:
       en:
         name: Strict Build, Release, Run Stage Separation
@@ -510,6 +519,8 @@ terms:
       - progressive-delivery
       - automated-rollback
       - service-level-indicator
+      - threshold-test
+      - smoke-test-suite
     translations:
       en:
         name: Automated Canary Analysis (ACA)
@@ -537,6 +548,8 @@ terms:
       - hermetic-build
       - automated-canary-analysis
       - error-budget-policy-gate
+      - smoke-test-suite
+      - flaky-test-quarantine
     translations:
       en:
         name: Push-on-Green Continuous Release

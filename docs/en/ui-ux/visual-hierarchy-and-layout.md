@@ -35,6 +35,11 @@ tags:
 - [Asymmetric Balance](#asymmetric-balance)
 - [UI Chrome Minimization](#ui-chrome-minimization)
 - [Content Priority Reflow](#content-priority-reflow)
+- [Tonal Elevation & Surface Container Roles](#tonal-elevation-surface-container-roles)
+- [Safe Area Insets](#safe-area-insets)
+- [Dynamic Type & Reflow Scaling](#dynamic-type-reflow-scaling)
+- [Translucent Materials & Vibrancy](#translucent-materials-vibrancy)
+- [Supporting Pane Canonical Layout](#supporting-pane-canonical-layout)
 
 ---
 
@@ -82,7 +87,7 @@ Tighten the hero spacing so the headline, concise subcopy, primary CTA, and prod
 
 **Tags:** `visual-design` `layout` `conversion`
 
-**Related Terms:** [F-Pattern & Z-Pattern Scanning](./visual-hierarchy-and-layout.md#f-pattern-z-pattern-scanning) · [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization) · [Responsive & Priority Image Loading](../frontend/performance.md#responsive-priority-image-loading)
+**Related Terms:** [F-Pattern & Z-Pattern Scanning](./visual-hierarchy-and-layout.md#f-pattern-z-pattern-scanning) · [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization) · [Responsive & Priority Image Loading](../frontend/performance.md#responsive-priority-image-loading) · [LCP Sub-Parts Breakdown](../frontend/performance.md#lcp-sub-parts-breakdown) · [Critical Rendering Path & Render-Blocking Control](../frontend/rendering-and-architecture.md#critical-rendering-path-render-blocking-control)
 
 ---
 
@@ -339,3 +344,83 @@ Design a content priority reflow strategy for the analytics table: keep item nam
 **Tags:** `layout` `responsive-design` `mobile`
 
 **Related Terms:** [Information Density](./visual-hierarchy-and-layout.md#information-density) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Above the Fold](./visual-hierarchy-and-layout.md#above-the-fold) · [Container Queries](../frontend/rendering-and-architecture.md#container-queries)
+
+---
+
+## Tonal Elevation & Surface Container Roles
+
+Communicating depth and containment through stepped surface tone tokens (lowest to highest container levels) rather than relying solely on drop shadows—essential in dark themes where shadows vanish against dark backgrounds.
+
+**Prompt Example:**
+
+```text
+Refactor the dark-mode dashboard cards to use tonal elevation and surface container roles: map the page canvas to surfaceContainerLowest, cards to surfaceContainer, and active drawers to surfaceContainerHigh instead of stacking heavy drop shadows.
+```
+
+**Tags:** `visual-design` `color` `design-system`
+
+**Related Terms:** [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Stacking Context Isolation](../frontend/rendering-and-architecture.md#stacking-context-isolation) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support)
+
+---
+
+## Safe Area Insets
+
+Reserving protective margins around display cutouts, rounded corners, and OS home indicators so interactive controls remain unobstructed while full-bleed backgrounds and scrolling lists still extend edge-to-edge.
+
+**Prompt Example:**
+
+```text
+Audit the mobile checkout sticky footer and top app bar for safe area insets: let the footer background extend edge-to-edge while padding its CTA button with env(safe-area-inset-bottom) so the iOS home indicator never overlaps the tap target.
+```
+
+**Tags:** `layout` `mobile` `ergonomics`
+
+**Related Terms:** [Thumb Zone Ergonomics](./information-architecture-and-systems.md#thumb-zone-ergonomics) · [Sticky & Fixed Chrome Obstruction](./failure-modes-and-anti-patterns.md#sticky-fixed-chrome-obstruction) · [Mobile Viewport Height Trap (`100vh` vs `100dvh`)](../frontend/failure-modes-and-anti-patterns.md#mobile-viewport-height-trap-100vh-vs-100dvh)
+
+---
+
+## Dynamic Type & Reflow Scaling
+
+Designing text styles and containers to scale fluidly with user-preferred OS or browser font sizes—automatically reflowing horizontal label-value rows into stacked vertical layouts instead of clipping or overlapping at 200% text size.
+
+**Prompt Example:**
+
+```text
+Make the account settings rows support Dynamic Type scaling: use rem-based text roles with unitless line-heights, allow multi-line wrapping, and switch horizontal key-value rows to a vertical stack when user font scaling exceeds 150%.
+```
+
+**Tags:** `typography` `accessibility` `responsive-design`
+
+**Related Terms:** [Modular Type Scale](./visual-hierarchy-and-layout.md#modular-type-scale) · [Content Priority Reflow](./visual-hierarchy-and-layout.md#content-priority-reflow) · [Edge-Case UI Stress Testing](./information-architecture-and-systems.md#edge-case-ui-stress-testing) · [Optimal Line Length (Measure)](./visual-hierarchy-and-layout.md#optimal-line-length-measure) · [Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)](../frontend/failure-modes-and-anti-patterns.md#physical-css-text-expansion-breakage-i18nrtl-edge-case) · [Container Queries](../frontend/rendering-and-architecture.md#container-queries)
+
+---
+
+## Translucent Materials & Vibrancy
+
+Using blurred, translucent chrome surfaces paired with contrast-adaptive foreground tints over scrolling content to preserve spatial context and depth, with solid-surface fallbacks when users enable Reduced Transparency.
+
+**Prompt Example:**
+
+```text
+Style the floating media toolbar with translucent materials and vibrancy: apply a frosted backdrop blur with high-contrast vibrant text/icon tokens, and automatically fall back to an opaque surface when prefers-reduced-transparency is enabled.
+```
+
+**Tags:** `visual-design` `depth` `accessibility`
+
+**Related Terms:** [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support)
+
+---
+
+## Supporting Pane Canonical Layout
+
+A canonical multi-pane layout that allocates roughly two-thirds of a wide viewport to the primary workspace and one-third to a contextual supporting pane (comments, inspector, outline), collapsing the pane into a dismissible sheet on compact screens.
+
+**Prompt Example:**
+
+```text
+Structure the document editor with a supporting pane layout: give the canvas 70% width and the comment/inspector pane 30% width on expanded screens, and collapse the supporting pane into a toggleable bottom sheet below 840px.
+```
+
+**Tags:** `layout` `responsive-design` `information-architecture`
+
+**Related Terms:** [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Content Priority Reflow](./visual-hierarchy-and-layout.md#content-priority-reflow) · [Information Density](./visual-hierarchy-and-layout.md#information-density) · [Container Queries](../frontend/rendering-and-architecture.md#container-queries) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions)

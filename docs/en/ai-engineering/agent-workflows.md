@@ -34,6 +34,12 @@ tags:
 - [Idempotent Tool Design](#idempotent-tool-design)
 - [Parallel Tool Execution](#parallel-tool-execution)
 - [Typed State Graph](#typed-state-graph)
+- [Programmatic Tool Calling](#programmatic-tool-calling)
+- [Long-Running Agent Harness](#long-running-agent-harness)
+- [Artifact Pass-by-Reference](#artifact-pass-by-reference)
+- [Agent Skills (Procedural Playbooks)](#agent-skills-procedural-playbooks)
+- [Tool Use Examples (Few-Shot Tool Schemas)](#tool-use-examples-few-shot-tool-schemas)
+- [Agent Effort-Scaling Budget](#agent-effort-scaling-budget)
 
 ---
 
@@ -322,3 +328,99 @@ Model our customer onboarding workflow as a typed state graph with explicit node
 **Tags:** `ai-engineering` `agents` `architecture`
 
 **Related Terms:** [Plan-and-Execute Pattern](./agent-workflows.md#plan-and-execute-pattern) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [State Machine](../game-dev/mechanics.md#state-machine) · [UI State Machine](../frontend/state-and-data-fetching.md#ui-state-machine)
+
+---
+
+## Programmatic Tool Calling
+
+Execute multi-step tool orchestration by having the LLM emit a sandboxed script that calls tools asynchronously, loops, filters, and aggregates large intermediate payloads locally before returning only the distilled result to the model context.
+
+**Prompt Example:**
+
+```text
+Refactor our analytics agent to use programmatic tool calling: expose the billing and usage MCP endpoints as async functions inside a sandboxed Python container so the model can filter and aggregate 500 records in code without stuffing raw JSON into the context window.
+```
+
+**Tags:** `ai-engineering` `agents` `tools` `context`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Context Engineering](./agent-workflows.md#context-engineering) · [Parallel Tool Execution](./agent-workflows.md#parallel-tool-execution) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Pipes and Filters Pattern](../backend/system-architecture.md#pipes-and-filters-pattern) · [Gameplay Bytecode VM](../game-dev/engine-architecture.md#gameplay-bytecode-vm)
+
+---
+
+## Long-Running Agent Harness
+
+An outer execution scaffold that enables an agent to work reliably across multiple discrete context windows by maintaining structured handoff artifacts (progress logs, feature checklists, git commits) and running fresh-context verification between sessions.
+
+**Prompt Example:**
+
+```text
+Design a long-running agent harness for our overnight refactoring pipeline: initialize a machine-readable `feature_list.json` and append-only `progress.md`, commit verified increments after each task, and spawn a fresh-context verifier session before marking any item complete.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows` `architecture`
+
+**Related Terms:** [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Context Compaction](./llm-integration.md#context-compaction) · [Evaluator-Optimizer Loop](./agent-workflows.md#evaluator-optimizer-loop) · [Premature Completion & One-Shotting Anti-Pattern](./failure-modes-and-anti-patterns.md#premature-completion-one-shotting-anti-pattern) · [Test Harness](../testing/test-architecture.md#test-harness) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+
+---
+
+## Artifact Pass-by-Reference
+
+Persist large subagent outputs, tool payloads, or generated documents directly to shared external storage and pass only lightweight handles (file paths, IDs, brief summaries) between agents to prevent context bloat and telephone-game distortion.
+
+**Prompt Example:**
+
+```text
+Update our multi-agent research workflow to use artifact pass-by-reference: have each worker write full scraped findings to `artifacts/<task_id>.md` and return only `{ artifact_path, key_claims, citation_count }` to the lead orchestrator.
+```
+
+**Tags:** `ai-engineering` `agents` `context` `architecture`
+
+**Related Terms:** [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Multi-Agent Telephone Effect](./failure-modes-and-anti-patterns.md#multi-agent-telephone-effect) · [Context Engineering](./agent-workflows.md#context-engineering) · [Just-in-Time Context Retrieval](./rag-and-retrieval.md#just-in-time-context-retrieval) · [Claim-Check Pattern](../backend/system-architecture.md#claim-check-pattern) · [Valet Key Pattern](../backend/api-design.md#valet-key-pattern)
+
+---
+
+## Agent Skills (Procedural Playbooks)
+
+Self-contained, versioned directories bundling a concise instruction manual (such as `SKILL.md`), reference docs, and helper scripts that an agent loads on demand to acquire specialized workflows without bloating its permanent system prompt.
+
+**Prompt Example:**
+
+```text
+Package our database migration conventions as an on-demand Agent Skill in `.agents/skills/db-migrations/SKILL.md` with a concise frontmatter trigger description, rollback checklist, and dry-run validation script.
+```
+
+**Tags:** `ai-engineering` `agents` `context` `workflows`
+
+**Related Terms:** [Progressive Tool Disclosure](./agent-workflows.md#progressive-tool-disclosure) · [Context Engineering](./agent-workflows.md#context-engineering) · [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Tool Definition Bloat](./failure-modes-and-anti-patterns.md#tool-definition-bloat)
+
+---
+
+## Tool Use Examples (Few-Shot Tool Schemas)
+
+Augment JSON Schema tool definitions with concrete, canonical invocation examples illustrating parameter formats, date/ID conventions, and optional-field combinations to cut down malformed or semantically wrong tool calls.
+
+**Prompt Example:**
+
+```text
+Add 3 concrete `input_examples` to our `create_support_ticket` tool definition showing minimal, escalated-SLA, and multi-attachment invocations so the model stops inventing invalid priority strings and timestamp formats.
+```
+
+**Tags:** `ai-engineering` `agents` `tools` `prompting`
+
+**Related Terms:** [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Structured Outputs](./llm-integration.md#structured-outputs) · [Tool Argument Hallucination](./failure-modes-and-anti-patterns.md#tool-argument-hallucination)
+
+---
+
+## Agent Effort-Scaling Budget
+
+Explicit complexity tiers and runtime resource caps (subagent count, tool calls per worker, search depth) embedded in orchestrator prompts and controllers so simple queries finish cheaply while complex tasks scale out proportionally.
+
+**Prompt Example:**
+
+```text
+Add an effort-scaling budget to our research orchestrator: classify queries into `quick` (1 agent, <=3 tool calls), `standard` (2-3 subagents, <=8 calls each), or `deep` (up to 5 subagents, <=15 calls each) and enforce the selected caps in runtime middleware.
+```
+
+**Tags:** `ai-engineering` `agents` `workflows` `cost`
+
+**Related Terms:** [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Service Level Objective (SLO)](../devops/observability-and-sre.md#service-level-objective-slo)

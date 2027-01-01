@@ -35,6 +35,11 @@ tags:
 - [啟發式評估 (Heuristic Evaluation)](#啟發式評估-heuristic-evaluation)
 - [極端邊界介面壓力測試 (Edge-Case UI Stress Testing)](#極端邊界介面壓力測試-edge-case-ui-stress-testing)
 - [反暗黑模式設計 (Anti-Dark-Pattern Design)](#反暗黑模式設計-anti-dark-pattern-design)
+- [視窗尺寸分級（自適應斷點） (Window Size Classes (Adaptive Breakpoints))](#視窗尺寸分級自適應斷點-window-size-classes-adaptive-breakpoints)
+- [自適應導覽軌 (Adaptive Navigation Rail)](#自適應導覽軌-adaptive-navigation-rail)
+- [狀態圖層疊加 (State Layer Overlays)](#狀態圖層疊加-state-layer-overlays)
+- [動態色彩與色階調色盤 (Dynamic Color & Tonal Palettes)](#動態色彩與色階調色盤-dynamic-color-tonal-palettes)
+- [語意觸覺回饋 (Semantic Haptic Feedback)](#語意觸覺回饋-semantic-haptic-feedback)
 
 ---
 
@@ -50,7 +55,7 @@ tags:
 
 **標籤:** `information-architecture` `navigation` `structure`
 
-**相關術語:** [心智模型對齊](./ux-psychology.md#心智模型對齊-mental-model-alignment) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance)
+**相關術語:** [心智模型對齊](./ux-psychology.md#心智模型對齊-mental-model-alignment) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance) · [無障礙樹狀檢視與樹狀格線模式（Tree View / Treegrid）](../frontend/accessibility-engineering.md#無障礙樹狀檢視與樹狀格線模式tree-view-treegrid-accessible-tree-view-treegrid-pattern)
 
 ---
 
@@ -82,7 +87,7 @@ tags:
 
 **標籤:** `design-system` `states` `edge-cases`
 
-**相關術語:** [空狀態](./interaction-patterns.md#空狀態-empty-state) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine) · [可辨識聯集狀態（Discriminated Union）](../frontend/state-and-data-fetching.md#可辨識聯集狀態discriminated-union-discriminated-union-state) · [視覺回歸測試](../testing/boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing)
+**相關術語:** [空狀態](./interaction-patterns.md#空狀態-empty-state) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine) · [可辨識聯集狀態（Discriminated Union）](../frontend/state-and-data-fetching.md#可辨識聯集狀態discriminated-union-discriminated-union-state) · [視覺回歸測試](../testing/boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) · [脆弱測試](../testing/failure-modes-and-anti-patterns.md#脆弱測試-fragile-test)
 
 ---
 
@@ -98,7 +103,7 @@ tags:
 
 **標籤:** `navigation` `information-architecture` `orientation`
 
-**相關術語:** [資訊架構](./information-architecture-and-systems.md#資訊架構-information-architecture) · [資訊氣味](./information-architecture-and-systems.md#資訊氣味-information-scent) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions)
+**相關術語:** [資訊架構](./information-architecture-and-systems.md#資訊架構-information-architecture) · [資訊氣味](./information-architecture-and-systems.md#資訊氣味-information-scent) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [SPA 路由切換焦點與朗讀管理](../frontend/accessibility-engineering.md#spa-路由切換焦點與朗讀管理-spa-route-change-focus-announcement) · [目前項目語意標示（`aria-current`）](../frontend/accessibility-engineering.md#目前項目語意標示aria-current-current-item-indication-aria-current)
 
 ---
 
@@ -114,7 +119,7 @@ tags:
 
 **標籤:** `navigation` `information-architecture` `mobile`
 
-**相關術語:** [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern)
+**相關術語:** [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [下推自動機（狀態堆疊）](../game-dev/engine-architecture.md#下推自動機狀態堆疊-pushdown-automaton-state-stack)
 
 ---
 
@@ -210,7 +215,7 @@ tags:
 
 **標籤:** `accessibility` `keyboard-navigation` `usability`
 
-**相關術語:** [指令面板](./interaction-patterns.md#指令面板-command-palette) · [元件狀態矩陣](./information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [可供性](./interaction-patterns.md#可供性-affordance) · [`:focus-visible` 鍵盤焦點樣式](../frontend/accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [程式化焦點復原](../frontend/accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap)
+**相關術語:** [指令面板](./interaction-patterns.md#指令面板-command-palette) · [元件狀態矩陣](./information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [可供性](./interaction-patterns.md#可供性-affordance) · [`:focus-visible` 鍵盤焦點樣式](../frontend/accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [程式化焦點復原](../frontend/accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [無障礙組合框模式（Combobox Pattern）](../frontend/accessibility-engineering.md#無障礙組合框模式combobox-pattern-accessible-combobox-pattern) · [分頁自動與手動啟用模式（Tabs Activation）](../frontend/accessibility-engineering.md#分頁自動與手動啟用模式tabs-activation-tabs-automatic-vs-manual-activation) · [鍵盤輸入跳轉選取（Type-Ahead）](../frontend/accessibility-engineering.md#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection) · [SPA 路由切換焦點與朗讀管理](../frontend/accessibility-engineering.md#spa-路由切換焦點與朗讀管理-spa-route-change-focus-announcement)
 
 ---
 
@@ -226,7 +231,7 @@ tags:
 
 **標籤:** `accessibility` `mobile` `ergonomics`
 
-**相關術語:** [拇指熱區人因設計](./information-architecture-and-systems.md#拇指熱區人因設計-thumb-zone-ergonomics) · [費茨定律](./ux-psychology.md#費茨定律-fittss-law) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing)
+**相關術語:** [拇指熱區人因設計](./information-architecture-and-systems.md#拇指熱區人因設計-thumb-zone-ergonomics) · [費茨定律](./ux-psychology.md#費茨定律-fittss-law) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [無障礙滑桿與雙滑塊區間模式（Slider Pattern）](../frontend/accessibility-engineering.md#無障礙滑桿與雙滑塊區間模式slider-pattern-accessible-slider-multi-thumb-range-pattern)
 
 ---
 
@@ -242,7 +247,7 @@ tags:
 
 **標籤:** `animation` `design-system` `ux`
 
-**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [設計代幣（設計變數）](./information-architecture-and-systems.md#設計代幣設計變數-design-tokens) · [減少動態效果適配（prefers-reduced-motion）](../frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations) · [彈簧阻尼平滑](../game-dev/mechanics.md#彈簧阻尼平滑-spring-damper-smoothing)
+**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [設計代幣（設計變數）](./information-architecture-and-systems.md#設計代幣設計變數-design-tokens) · [減少動態效果適配（prefers-reduced-motion）](../frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations) · [彈簧阻尼平滑](../game-dev/mechanics.md#彈簧阻尼平滑-spring-damper-smoothing) · [渲染狀態插值（Alpha 混合）](../game-dev/physics.md#渲染狀態插值alpha-混合-render-state-interpolation-alpha-blending)
 
 ---
 
@@ -338,4 +343,84 @@ tags:
 
 **標籤:** `ethics` `trust` `ux`
 
-**相關術語:** [UX 微文案](./information-architecture-and-systems.md#ux-微文案-ux-microcopy) · [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [美感可用性效應](./ux-psychology.md#美感可用性效應-aesthetic-usability-effect)
+**相關術語:** [UX 微文案](./information-architecture-and-systems.md#ux-微文案-ux-microcopy) · [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [美感可用性效應](./ux-psychology.md#美感可用性效應-aesthetic-usability-effect) · [點擊劫持與雙擊劫持防禦](../security/web-and-api-defense.md#點擊劫持與雙擊劫持防禦-clickjacking-doubleclickjacking-defense)
+
+---
+
+## 視窗尺寸分級（自適應斷點） (Window Size Classes (Adaptive Breakpoints))
+
+將視窗寬高歸類為具結構意義的標準分級（如精簡 <600px、中等 600–839px、展開 840px+），藉此切換整套導覽模式與多窗格架構，而非針對特定機型零散微調。
+
+**Prompt 範例:**
+
+```text
+請以視窗尺寸分級（Window Size Classes）重構應用外殼：Compact（<600px）顯示底部導覽列與單窗格、Medium（600–839px）切換為側邊導覽軌、Expanded（840px+）啟用雙窗格清單詳情版面。
+```
+
+**標籤:** `responsive-design` `layout` `design-system`
+
+**相關術語:** [內容優先級重排](./visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) · [輔助窗格標準版面](./visual-hierarchy-and-layout.md#輔助窗格標準版面-supporting-pane-canonical-layout) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [自適應導覽軌](./information-architecture-and-systems.md#自適應導覽軌-adaptive-navigation-rail) · [容器查詢（Container Queries）](../frontend/rendering-and-architecture.md#容器查詢container-queries-container-queries) · [Resize Observer](../frontend/rendering-and-architecture.md#resize-observer)
+
+---
+
+## 自適應導覽軌 (Adaptive Navigation Rail)
+
+在中等至寬螢幕視窗中固定於起始側的窄型垂直導覽條（容納 3–7 個頂層入口與選配主要操作按鈕），用以承接行動版底部導覽列並為內容區保留最大橫向寬度。
+
+**Prompt 範例:**
+
+```text
+請在平板與桌面視窗（>=600px）將底部導覽列切換為自適應導覽軌（Adaptive Navigation Rail）：在左側固定 5 個含圖示與文字的頂層入口，並將「新增文件」主要按鈕置於導覽軌頂端。
+```
+
+**標籤:** `navigation` `responsive-design` `layout`
+
+**相關術語:** [視窗尺寸分級（自適應斷點）](./information-architecture-and-systems.md#視窗尺寸分級自適應斷點-window-size-classes-adaptive-breakpoints) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [拇指熱區人因設計](./information-architecture-and-systems.md#拇指熱區人因設計-thumb-zone-ergonomics) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [目前項目語意標示（`aria-current`）](../frontend/accessibility-engineering.md#目前項目語意標示aria-current-current-item-indication-aria-current)
+
+---
+
+## 狀態圖層疊加 (State Layer Overlays)
+
+以統一透明度的前景同色半透明圖層（如懸停 8%、聚焦與按壓 10%、拖曳 16%）表達元件互動狀態，免去為每個底色手工維護狀態色票，同時維持一致對比度。
+
+**Prompt 範例:**
+
+```text
+請為所有按鈕、清單列與標籤晶片套用狀態圖層疊加（State Layer Overlays）：改用 currentColor 半透明疊層（懸停 8%、聚焦與按壓 10%、拖曳 16%），取代逐一硬編碼的懸停色碼。
+```
+
+**標籤:** `design-system` `interaction` `color`
+
+**相關術語:** [元件狀態矩陣](./information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [設計代幣（設計變數）](./information-architecture-and-systems.md#設計代幣設計變數-design-tokens) · [色調海拔與表面容器階層](./visual-hierarchy-and-layout.md#色調海拔與表面容器階層-tonal-elevation-surface-container-roles) · [鍵盤動線與焦點可見性](./information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [`:focus-visible` 鍵盤焦點樣式](../frontend/accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [強制色彩與高對比模式支援](../frontend/accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support)
+
+---
+
+## 動態色彩與色階調色盤 (Dynamic Color & Tonal Palettes)
+
+從單一品牌或使用者種子色以演算法生成涵蓋 0–100 校準明度的色階調色盤，並自動映射亮暗主題的語意前景與容器角色，確保自訂主題天然符合對比度標準。
+
+**Prompt 範例:**
+
+```text
+請以動態色彩與色階調色盤（Dynamic Color & Tonal Palettes）建立工作區主題系統：由租戶品牌種子色演算出完整明度色階，並映射到 primary、primaryContainer 與 onPrimaryContainer，自動保證通過 WCAG AA 對比度。
+```
+
+**標籤:** `design-system` `color` `accessibility`
+
+**相關術語:** [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [設計代幣（設計變數）](./information-architecture-and-systems.md#設計代幣設計變數-design-tokens) · [色調海拔與表面容器階層](./visual-hierarchy-and-layout.md#色調海拔與表面容器階層-tonal-elevation-surface-container-roles) · [非色彩依賴標示](./information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [強制色彩與高對比模式支援](../frontend/accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support) · [主題與權限閃爍（Theme & Auth Flicker）](../frontend/failure-modes-and-anti-patterns.md#主題與權限閃爍theme-auth-flicker-theme-auth-flicker-client-only-hydration-flash)
+
+---
+
+## 語意觸覺回饋 (Semantic Haptic Feedback)
+
+為高價值觸控事件（如選項吸附、開關切換、臨界點鎖定與警示錯誤）配對克制且具辨識度的震動回饋，強化實體操作手感而不過度干擾使用者。
+
+**Prompt 範例:**
+
+```text
+請為行動版計時器與結帳控制項加入語意觸覺回饋（Semantic Haptic Feedback）：捲動選擇器刻度時觸發輕微選取震動、下拉重整達臨界點時給中等回饋，驗證失敗時觸發警示震動模式。
+```
+
+**標籤:** `mobile` `ergonomics` `feedback`
+
+**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [觸控目標尺寸](./information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing)

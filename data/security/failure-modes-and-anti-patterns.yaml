@@ -173,6 +173,7 @@ terms:
       - path-traversal-prevention
       - distroless-image
       - tool-sandboxing
+      - improper-output-handling
     translations:
       en:
         name: OS Command Injection & Argument Injection
@@ -248,6 +249,7 @@ terms:
       - memory-safe-deserialization
       - constant-memory-streaming
       - non-root-container
+      - quarantine-pattern
     translations:
       en:
         name: Zip Slip & Decompression Bombs
@@ -348,6 +350,7 @@ terms:
       - tamper-evident-audit-log
       - http-host-header-injection
       - structured-logging
+      - udp-packet-amplification-vulnerability
     translations:
       en:
         name: Proxy Header Spoofing (`X-Forwarded-For` Trust)
@@ -474,6 +477,7 @@ terms:
       - secret-scanning-precommit
       - multi-stage-docker-build
       - pii-redaction-logging
+      - build-release-run-separation
     translations:
       en:
         name: Secrets Leakage in Client Bundles & Image Layers
@@ -549,6 +553,8 @@ terms:
       - request-smuggling-mitigation
       - web-cache-poisoning-and-deception
       - http-host-header-injection
+      - gateway-routing
+      - ingress-gateway-routing
     translations:
       en:
         name: Client-Side Desync (CSD) & Pause-Based Desync
@@ -573,6 +579,9 @@ terms:
       - toctou-race-condition
       - transaction-isolation-levels
       - rate-limiting
+      - optimistic-locking
+      - pessimistic-locking
+      - idempotency
     translations:
       en:
         name: Single-Packet Limit-Overrun Race Condition
@@ -597,6 +606,7 @@ terms:
       - graphql-query-depth-limiting
       - rate-limiting
       - credential-stuffing-and-bot-mitigation
+      - dataloader-batching
     translations:
       en:
         name: GraphQL Alias & Query Batching Rate-Limit Bypass
@@ -622,6 +632,8 @@ terms:
       - fetch-metadata-request-isolation
       - csrf-synchronizer-token
       - postmessage-origin-bypass
+      - bfcache-invalidation
+      - speculative-prefetching
     translations:
       en:
         name: Cross-Site Leaks (XS-Leaks)
@@ -646,6 +658,8 @@ terms:
       - ssrf-prevention
       - toctou-race-condition
       - egress-filtering
+      - webhook
+      - kubernetes-network-policy
     translations:
       en:
         name: DNS Rebinding & Time-of-Check IP Bypass

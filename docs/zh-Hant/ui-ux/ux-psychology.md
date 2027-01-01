@@ -35,6 +35,13 @@ tags:
 - [橫幅盲視 (Banner Blindness)](#橫幅盲視-banner-blindness)
 - [選擇過載 (Choice Overload)](#選擇過載-choice-overload)
 - [美感可用性效應 (Aesthetic-Usability Effect)](#美感可用性效應-aesthetic-usability-effect)
+- [目標趨近效應 (Goal-Gradient Effect)](#目標趨近效應-goal-gradient-effect)
+- [序列位置效應 (Serial Position Effect)](#序列位置效應-serial-position-effect)
+- [一致連通法則 (Law of Uniform Connectedness)](#一致連通法則-law-of-uniform-connectedness)
+- [簡潔法則（完形法則） (Law of Prägnanz (Good Figure))](#簡潔法則完形法則-law-of-prägnanz-good-figure)
+- [相似性法則 (Law of Similarity)](#相似性法則-law-of-similarity)
+- [主動使用者悖論 (Paradox of the Active User)](#主動使用者悖論-paradox-of-the-active-user)
+- [米勒定律 (Miller's Law)](#米勒定律-millers-law)
 
 ---
 
@@ -114,7 +121,7 @@ tags:
 
 **標籤:** `ux-psychology` `usability` `search`
 
-**相關術語:** [指令面板](./interaction-patterns.md#指令面板-command-palette) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load)
+**相關術語:** [指令面板](./interaction-patterns.md#指令面板-command-palette) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [鍵盤輸入跳轉選取（Type-Ahead）](../frontend/accessibility-engineering.md#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection)
 
 ---
 
@@ -130,7 +137,7 @@ tags:
 
 **標籤:** `ux-psychology` `perceived-performance` `feedback`
 
-**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](./ux-psychology.md#感知效能-perceived-performance) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [首字延遲時間（TTFT）](../ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
+**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](./ux-psychology.md#感知效能-perceived-performance) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [首字延遲時間（TTFT）](../ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [漸進式水合（Progressive Hydration）](../frontend/rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [主執行緒讓出（`scheduler.yield()`）](../frontend/performance.md#主執行緒讓出scheduleryield-main-thread-yielding-scheduleryield) · [推理力度調校（Reasoning Effort Tuning）](../ai-engineering/llm-integration.md#推理力度調校reasoning-effort-tuning-reasoning-effort-tuning)
 
 ---
 
@@ -290,7 +297,7 @@ tags:
 
 **標籤:** `ux-psychology` `loading` `feedback`
 
-**相關術語:** [多爾蒂門檻](./ux-psychology.md#多爾蒂門檻-doherty-threshold) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [推測性預取](../frontend/performance.md#推測性預取-speculative-prefetching) · [串流伺服器端渲染（Streaming SSR）](../frontend/rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr)
+**相關術語:** [多爾蒂門檻](./ux-psychology.md#多爾蒂門檻-doherty-threshold) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [推測性預取](../frontend/performance.md#推測性預取-speculative-prefetching) · [串流伺服器端渲染（Streaming SSR）](../frontend/rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [LCP 四階段拆解優化](../frontend/performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [第三方元件外觀模式（Facade）](../frontend/performance.md#第三方元件外觀模式facade-third-party-facade-pattern) · [漸進式水合（Progressive Hydration）](../frontend/rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [關鍵渲染路徑與阻塞渲染控制](../frontend/rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [可見時動態載入（Import on Visibility）](../frontend/performance.md#可見時動態載入import-on-visibility-import-on-visibility) · [可恢復性渲染（Resumability）](../frontend/rendering-and-architecture.md#可恢復性渲染resumability-resumability) · [PRPL 效能架構模式](../frontend/performance.md#prpl-效能架構模式-prpl-pattern) · [預測性輸出（Predicted Outputs）](../ai-engineering/llm-integration.md#預測性輸出predicted-outputs-predicted-outputs)
 
 ---
 
@@ -339,3 +346,115 @@ tags:
 **標籤:** `ux-psychology` `visual-design` `trust`
 
 **相關術語:** [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) · [微互動](./interaction-patterns.md#微互動-micro-interaction) · [留白空間](./visual-hierarchy-and-layout.md#留白空間-negative-space)
+
+---
+
+## 目標趨近效應 (Goal-Gradient Effect)
+
+使用者感知自己越接近目標時，完成任務的動力與速度會越快；將冗長流程拆為可見里程碑並預先計入初始進度（如帳號已建立），可顯著提升完成率。
+
+**Prompt 範例:**
+
+```text
+請在 4 步驟工作區設定清單中運用目標趨近效應（Goal-Gradient Effect）：預先勾選第 1 步「已建立帳號」讓進度條從 25% 起跳、凸顯下一個具體里程碑，並在最後一步提供明確完成回饋。
+```
+
+**標籤:** `ux-psychology` `onboarding` `motivation`
+
+**相關術語:** [蔡格尼克效應](./ux-psychology.md#蔡格尼克效應-zeigarnik-effect) · [感知效能](./ux-psychology.md#感知效能-perceived-performance) · [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding)
+
+---
+
+## 序列位置效應 (Serial Position Effect)
+
+使用者最容易記住並定位序列中的第一項與最後一項（首因與近因效應）；應將最高優先級的入口或操作錨定在導覽列與清單的頭尾兩端。
+
+**Prompt 範例:**
+
+```text
+請依據序列位置效應（Serial Position Effect）重排 5 個項目的行動版底部導覽列：將「首頁」放在最左側第一格、核心「個人帳號」放在最右側最後一格，並將低頻檢視置於中間位置。
+```
+
+**標籤:** `ux-psychology` `navigation` `memory`
+
+**相關術語:** [希克定律](./ux-psychology.md#希克定律-hicks-law) · [馮·雷斯托夫效應（孤立效應）](./ux-psychology.md#馮雷斯托夫效應孤立效應-von-restorff-effect) · [導覽深度平衡](./information-architecture-and-systems.md#導覽深度平衡-navigation-depth-balance)
+
+---
+
+## 一致連通法則 (Law of Uniform Connectedness)
+
+透過線段、步驟軌道或括號導線等明確視覺連接串聯的元素，其關聯性在知覺上遠強於單靠距離或外觀相似所建立的分組。
+
+**Prompt 範例:**
+
+```text
+請在 CI/CD 部署時間軸套用一致連通法則（Law of Uniform Connectedness）：以連續的垂直軌道與狀態節點串起相依的管線階段，讓使用者一眼辨識執行順序與因果關聯。
+```
+
+**標籤:** `ux-psychology` `gestalt` `visual-design`
+
+**相關術語:** [接近性原則](./ux-psychology.md#接近性原則-law-of-proximity) · [共同區域原則](./ux-psychology.md#共同區域原則-law-of-common-region) · [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy)
+
+---
+
+## 簡潔法則（完形法則） (Law of Prägnanz (Good Figure))
+
+人眼會自動將複雜或模糊的視覺解讀為最簡單、對稱的形態以節省心智耗損；介面圖示、圖表標記與複合元件應採用簡潔明確的幾何形狀，避免繁複裝飾。
+
+**Prompt 範例:**
+
+```text
+請對分析圖表圖例與自訂狀態徽章套用簡潔法則（Law of Prägnanz）：以辨識度高的基礎幾何形狀（圓形、三角形、方形）取代繁雜的多層圖示，確保縮小後仍能瞬間分辨資料序列。
+```
+
+**標籤:** `ux-psychology` `gestalt` `visual-design`
+
+**相關術語:** [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [介面框架極簡化](./visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization)
+
+---
+
+## 相似性法則 (Law of Similarity)
+
+共享顏色、形狀、圓角或字體等視覺特徵的元素，即使空間相距甚遠也會被視為同類功能群組；因此可互動控制項必須與靜態標籤維持明確的視覺區隔。
+
+**Prompt 範例:**
+
+```text
+請修正任務卡片中違反相似性法則（Law of Similarity）的設計：讓唯讀狀態膠囊採用柔和底色，將實心填色與描邊樣式專留給可點擊的篩選按鈕，避免使用者誤點靜態標籤。
+```
+
+**標籤:** `ux-psychology` `gestalt` `visual-design`
+
+**相關術語:** [接近性原則](./ux-psychology.md#接近性原則-law-of-proximity) · [共同區域原則](./ux-psychology.md#共同區域原則-law-of-common-region) · [可供性](./interaction-patterns.md#可供性-affordance)
+
+---
+
+## 主動使用者悖論 (Paradox of the Active User)
+
+使用者幾乎不看說明書或冗長的新手教學彈窗，而是會直接動手嘗試操作；應以直覺控制項、可編輯範例範本與即時行內提示取代前置文字牆。
+
+**Prompt 範例:**
+
+```text
+請針對主動使用者悖論（Paradox of the Active User）重設流程編輯器：移除 5 頁式歡迎教學彈窗，改為直接載入可執行的範例管線，並在使用者首次互動節點時顯示即時行內提示。
+```
+
+**標籤:** `ux-psychology` `onboarding` `usability`
+
+**相關術語:** [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 米勒定律 (Miller's Law)
+
+人類工作記憶一次大約只能容納 7（±2）個有意義的資訊區塊；應限制單一選單或儀表板區塊的未分組項目數，並將長識別碼（如卡號、驗證碼）以空白分段提升可讀性。
+
+**Prompt 範例:**
+
+```text
+請以米勒定律（Miller's Law）優化帳單與安全設定：將 16 碼卡號輸入與雙因素備用碼自動分為每 4 字元一組，並將 14 個未分類側邊欄連結整併為 3 個各有 4–5 項的具名群組。
+```
+
+**標籤:** `ux-psychology` `memory` `information-architecture`
+
+**相關術語:** [組塊化](./ux-psychology.md#組塊化-chunking) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [希克定律](./ux-psychology.md#希克定律-hicks-law)

@@ -34,6 +34,11 @@ tags:
 - [Collision Layers & Bitmasks](#collision-layers-bitmasks)
 - [Kinematic Character Controller](#kinematic-character-controller)
 - [Deterministic Fixed-Point Simulation](#deterministic-fixed-point-simulation)
+- [Semi-Implicit (Symplectic) Euler Integration](#semi-implicit-symplectic-euler-integration)
+- [Runge-Kutta 4th-Order (RK4) Integration](#runge-kutta-4th-order-rk4-integration)
+- [Render State Interpolation (Alpha Blending)](#render-state-interpolation-alpha-blending)
+- [Inertia Tensor & Angular Momentum Integration](#inertia-tensor-angular-momentum-integration)
+- [Impulse-Based Collision & Coulomb Friction](#impulse-based-collision-coulomb-friction)
 
 ---
 
@@ -322,3 +327,83 @@ Make the core combat simulation deterministic by replacing `Math.random()` with 
 **Tags:** `game-dev` `physics` `simulation`
 
 **Related Terms:** [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [Command Pattern for Input & Replays](./mechanics.md#command-pattern-for-input-replays) · [Seeded PRNG](../testing/test-doubles-and-isolation.md#seeded-prng) · [Fake Clock / Deterministic Time](../testing/test-doubles-and-isolation.md#fake-clock-deterministic-time)
+
+---
+
+## Semi-Implicit (Symplectic) Euler Integration
+
+Updating velocity from acceleration first and then advancing position using the newly computed velocity (`v += a * dt; x += v * dt`), providing symplectic energy-bounded stability for springs, gravity, and constraints at the same `O(1)` cost as explicit Euler.
+
+**Prompt Example:**
+
+```text
+Switch the rigidbody and spring-damper integrator from explicit Euler to semi-implicit (symplectic) Euler by computing `velocity += acceleration * dt` before `position += velocity * dt` inside the fixed timestep loop.
+```
+
+**Tags:** `game-dev` `physics` `simulation`
+
+**Related Terms:** [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [Verlet Integration](./physics.md#verlet-integration) · [Runge-Kutta 4th-Order (RK4) Integration](./physics.md#runge-kutta-4th-order-rk4-integration) · [Floating-Point Equality Trap](../testing/failure-modes-and-anti-patterns.md#floating-point-equality-trap)
+
+---
+
+## Runge-Kutta 4th-Order (RK4) Integration
+
+A fourth-order numerical integrator that evaluates four derivative slopes across each timestep (start, two midpoints, and end) and blends them with `(a + 2b + 2c + d) / 6`, achieving high trajectory accuracy for ballistic arcs, orbital mechanics, and smooth continuous-force simulations.
+
+**Prompt Example:**
+
+```text
+Use an RK4 integrator for the orbital spacecraft and long-range ballistic projectile preview so predicted trajectories remain accurate over multi-second flights without requiring tiny sub-millisecond timesteps.
+```
+
+**Tags:** `game-dev` `physics` `simulation`
+
+**Related Terms:** [Semi-Implicit (Symplectic) Euler Integration](./physics.md#semi-implicit-symplectic-euler-integration) · [Verlet Integration](./physics.md#verlet-integration) · [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator)
+
+---
+
+## Render State Interpolation (Alpha Blending)
+
+Storing both `previousState` and `currentState` across fixed physics ticks and rendering each frame at `lerp(previous, current, alpha)` where `alpha = accumulator / fixedDt`, eliminating micro-stutter when a 60 Hz simulation renders on 120 Hz, 144 Hz, or variable-refresh monitors.
+
+**Prompt Example:**
+
+```text
+Eliminate high-refresh-rate micro-stutter by storing `prevTransform` before each fixed 60 Hz physics step and computing the rendered transform as `lerp(prevTransform, currTransform, accumulator / FIXED_DT)` (using quaternion `slerp` for rotation).
+```
+
+**Tags:** `game-dev` `physics` `simulation`
+
+**Related Terms:** [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [Entity Interpolation](./networking.md#entity-interpolation) · [Double-Buffered Simulation State](./engine-architecture.md#double-buffered-simulation-state) · [requestAnimationFrame Scheduling](../frontend/performance.md#requestanimationframe-scheduling) · [Motion Choreography](../ui-ux/information-architecture-and-systems.md#motion-choreography)
+
+---
+
+## Inertia Tensor & Angular Momentum Integration
+
+Integrating 3D rigidbody rotation by accumulating torque into primary angular momentum (`L`), transforming the body-space inverse inertia tensor into world space (`I^-1 = R * I_body^-1 * R^T`), and deriving angular velocity (`w = I^-1 * L`) to update the orientation quaternion accurately.
+
+**Prompt Example:**
+
+```text
+Implement 3D rigidbody rotational dynamics using angular momentum integration: compute `worldInvInertia = R * bodyInvInertia * transpose(R)` each step, derive `angularVelocity = worldInvInertia * angularMomentum`, and integrate orientation via quaternion derivative `dq/dt = 0.5 * (0, w) * q`.
+```
+
+**Tags:** `game-dev` `physics` `simulation`
+
+**Related Terms:** [Semi-Implicit (Symplectic) Euler Integration](./physics.md#semi-implicit-symplectic-euler-integration) · [Gimbal Lock (Euler Axis Collapse)](./failure-modes.md#gimbal-lock-euler-axis-collapse) · [Impulse-Based Collision & Coulomb Friction](./physics.md#impulse-based-collision-coulomb-friction)
+
+---
+
+## Impulse-Based Collision & Coulomb Friction
+
+Resolving rigidbody contacts instantaneously by applying a normal restitution impulse (`j_n`) to stop interpenetration and a perpendicular tangential friction impulse clamped to the Coulomb friction cone (`|j_t| <= mu * j_n`), distinguishing static and dynamic friction without spongy spring forces.
+
+**Prompt Example:**
+
+```text
+Add impulse-based collision response with Coulomb friction to the rigidbody solver: compute normal impulse `j_n` with restitution `e` (zeroed below a resting velocity threshold), then apply tangential impulse clamped to `±muStatic * j_n` or `±muDynamic * j_n`.
+```
+
+**Tags:** `game-dev` `physics` `collision`
+
+**Related Terms:** [Inertia Tensor & Angular Momentum Integration](./physics.md#inertia-tensor-angular-momentum-integration) · [GJK & EPA Collision](./physics.md#gjk-epa-collision) · [Solver Explosion & Deep-Penetration Jitter](./failure-modes.md#solver-explosion-deep-penetration-jitter)

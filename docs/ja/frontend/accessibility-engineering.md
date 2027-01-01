@@ -34,6 +34,16 @@ tags:
 - [プログラム的フォーカス復元 (Programmatic Focus Restoration)](#プログラム的フォーカス復元-programmatic-focus-restoration)
 - [スコープ制御されたキーボードショートカット (Scoped Keyboard Shortcuts)](#スコープ制御されたキーボードショートカット-scoped-keyboard-shortcuts)
 - [アクセシブルなデータテーブル実装 (Accessible Data Table Semantics)](#アクセシブルなデータテーブル実装-accessible-data-table-semantics)
+- [アクセシブルなコンボボックスパターン (Accessible Combobox Pattern)](#アクセシブルなコンボボックスパターン-accessible-combobox-pattern)
+- [タブの自動有効化と手動有効化 (Tabs: Automatic vs. Manual Activation)](#タブの自動有効化と手動有効化-tabs-automatic-vs-manual-activation)
+- [アクセシブルなツリービュー・ツリーグリッドパターン (Accessible Tree View & Treegrid Pattern)](#アクセシブルなツリービューツリーグリッドパターン-accessible-tree-view-treegrid-pattern)
+- [アクセシブルなメニューボタンパターン (Accessible Menu Button & Menubar Pattern)](#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern)
+- [アラートダイアログと通常モーダルの使い分け (Alert Dialog vs. Standard Modal Dialog)](#アラートダイアログと通常モーダルの使い分け-alert-dialog-vs-standard-modal-dialog)
+- [アクセシブルな無限フィードパターン（`role="feed"`） (Accessible Infinite Feed Pattern (`role="feed"`))](#アクセシブルな無限フィードパターンrolefeed-accessible-infinite-feed-pattern-rolefeed)
+- [キーボードタイプアヘッド選択 (Keyboard Type-Ahead Selection)](#キーボードタイプアヘッド選択-keyboard-type-ahead-selection)
+- [アクセシブルなスライダー・マルチサム範囲パターン (Accessible Slider & Multi-Thumb Range Pattern)](#アクセシブルなスライダーマルチサム範囲パターン-accessible-slider-multi-thumb-range-pattern)
+- [SPAルート遷移時のフォーカス管理と通知 (SPA Route-Change Focus & Announcement)](#spaルート遷移時のフォーカス管理と通知-spa-route-change-focus-announcement)
+- [現在位置の明示（`aria-current`） (Current Item Indication (`aria-current`))](#現在位置の明示aria-current-current-item-indication-aria-current)
 
 ---
 
@@ -49,7 +59,7 @@ tags:
 
 **タグ:** `frontend` `accessibility` `keyboard`
 
-**関連用語:** [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [プログラム的フォーカス復元](./accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing)
+**関連用語:** [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [プログラム的フォーカス復元](./accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [シートディテント（可変高さボトムシート）](../ui-ux/interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -129,7 +139,7 @@ tags:
 
 **タグ:** `frontend` `accessibility` `css`
 
-**関連用語:** [スキップナビゲーションリンク](./accessibility-engineering.md#スキップナビゲーションリンク-skip-navigation-link) · [強制カラー・ハイコントラストモード対応](./accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility)
+**関連用語:** [スキップナビゲーションリンク](./accessibility-engineering.md#スキップナビゲーションリンク-skip-navigation-link) · [強制カラー・ハイコントラストモード対応](./accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [ステートレイヤー・オーバーレイ](../ui-ux/information-architecture-and-systems.md#ステートレイヤーオーバーレイ-state-layer-overlays)
 
 ---
 
@@ -145,7 +155,7 @@ tags:
 
 **タグ:** `frontend` `accessibility` `dom`
 
-**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer)
+**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [過剰なモーダル化（ブロッキングダイアログの乱用）](../ui-ux/failure-modes-and-anti-patterns.md#過剰なモーダル化ブロッキングダイアログの乱用-unjustified-modality-overusing-blocking-dialogs)
 
 ---
 
@@ -161,7 +171,7 @@ tags:
 
 **タグ:** `frontend` `accessibility` `html`
 
-**関連用語:** [スキップナビゲーションリンク](./accessibility-engineering.md#スキップナビゲーションリンク-skip-navigation-link) · [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing)
+**関連用語:** [スキップナビゲーションリンク](./accessibility-engineering.md#スキップナビゲーションリンク-skip-navigation-link) · [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [アダプティブ・ナビゲーションレール](../ui-ux/information-architecture-and-systems.md#アダプティブナビゲーションレール-adaptive-navigation-rail) · [サポーティングペイン・レイアウト](../ui-ux/visual-hierarchy-and-layout.md#サポーティングペインレイアウト-supporting-pane-canonical-layout)
 
 ---
 
@@ -241,7 +251,7 @@ Windowsハイコントラスト等の強制カラーモード（`@media (forced-
 
 **タグ:** `frontend` `accessibility` `css`
 
-**関連用語:** [`:focus-visible` フォーカスリング設計](./accessibility-engineering.md#focus-visible-フォーカスリング設計-focus-visible-focus-ring-styling) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [セマンティックカラーシステム](../ui-ux/visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system)
+**関連用語:** [`:focus-visible` フォーカスリング設計](./accessibility-engineering.md#focus-visible-フォーカスリング設計-focus-visible-focus-ring-styling) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [セマンティックカラーシステム](../ui-ux/visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [ステートレイヤー・オーバーレイ](../ui-ux/information-architecture-and-systems.md#ステートレイヤーオーバーレイ-state-layer-overlays) · [ダイナミックカラーとトーナルパレット](../ui-ux/information-architecture-and-systems.md#ダイナミックカラーとトーナルパレット-dynamic-color-tonal-palettes) · [トーナルエレベーションとサーフェスコンテナ役割](../ui-ux/visual-hierarchy-and-layout.md#トーナルエレベーションとサーフェスコンテナ役割-tonal-elevation-surface-container-roles)
 
 ---
 
@@ -273,7 +283,7 @@ Windowsハイコントラスト等の強制カラーモード（`@media (forced-
 
 **タグ:** `frontend` `accessibility` `html`
 
-**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [モーダルスタッキング（モーダル重ね）](../ui-ux/failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal)
+**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [モーダルスタッキング（モーダル重ね）](../ui-ux/failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [シートディテント（可変高さボトムシート）](../ui-ux/interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets) · [クリックジャッキングおよびダブルクリックジャッキング対策](../security/web-and-api-defense.md#クリックジャッキングおよびダブルクリックジャッキング対策-clickjacking-doubleclickjacking-defense)
 
 ---
 
@@ -322,3 +332,163 @@ Windowsハイコントラスト等の強制カラーモード（`@media (forced-
 **タグ:** `frontend` `accessibility` `html`
 
 **関連用語:** [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [ロービングtabindex](./accessibility-engineering.md#ロービングtabindex-roving-tabindex)
+
+---
+
+## アクセシブルなコンボボックスパターン (Accessible Combobox Pattern)
+
+WAI-ARIA APGに準拠し、`role="combobox"`・`aria-expanded`・`aria-controls`・`aria-autocomplete`・`aria-activedescendant` と矢印キー・`Enter`・`Escape`・`Alt+ArrowDown` 操作を備えた補完付き選択ウィジェット実装。
+
+**プロンプト例:**
+
+```text
+WAI-ARIA APGのComboboxパターンに沿って担当者ピッカーを実装してください。入力欄に `role="combobox"`・`aria-expanded`・`aria-controls`・`aria-autocomplete="list"`・`aria-activedescendant` を設定し、矢印キー移動・`Enter` 選択・`Escape` 閉じに対応してください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [`aria-activedescendant` 仮想フォーカス](./accessibility-engineering.md#aria-activedescendant-仮想フォーカス-aria-activedescendant-virtual-focus) · [キーボードタイプアヘッド選択](./accessibility-engineering.md#キーボードタイプアヘッド選択-keyboard-type-ahead-selection) · [ヘッドレスコンポーネントパターン](./rendering-and-architecture.md#ヘッドレスコンポーネントパターン-headless-component-pattern) · [IME変換中エッジケース（`isComposing`）](./failure-modes-and-anti-patterns.md#ime変換中エッジケースiscomposing-ime-composition-edge-case-iscomposing) · [ファセット検索](../ui-ux/interaction-patterns.md#ファセット検索-faceted-search) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing)
+
+---
+
+## タブの自動有効化と手動有効化 (Tabs: Automatic vs. Manual Activation)
+
+即座に描画できるローカルタブでは矢印キー移動と同時にパネルを切り替える「自動有効化」、API取得や重い描画を伴うタブでは矢印キーでフォーカス移動のみ行い `Enter`/`Space` で切り替える「手動有効化」を使い分ける設計。
+
+**プロンプト例:**
+
+```text
+各タブが重いチャートAPIを叩く分析画面の `<Tabs>` をWAI-ARIA APGの手動有効化モードで実装してください。矢印キーは `role="tab"` 間のフォーカス移動のみ行い、`Enter`/`Space` で `aria-selected="true"` を確定してください。
+```
+
+**タグ:** `frontend` `accessibility` `keyboard`
+
+**関連用語:** [ロービングtabindex](./accessibility-engineering.md#ロービングtabindex-roving-tabindex) · [コンパウンドコンポーネント](./rendering-and-architecture.md#コンパウンドコンポーネント-compound-components) · [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [段階的開示](../ui-ux/interaction-patterns.md#段階的開示-progressive-disclosure)
+
+---
+
+## アクセシブルなツリービュー・ツリーグリッドパターン (Accessible Tree View & Treegrid Pattern)
+
+`role="tree"`/`treeitem`/`treegrid` と `aria-expanded`・`aria-level`・`aria-posinset`・`aria-setsize` で階層を表現し、`ArrowRight` で展開・子移動、`ArrowLeft` で折りたたみ・親移動を行うWAI-ARIA APG実装。
+
+**プロンプト例:**
+
+```text
+ファイルエクスプローラーをWAI-ARIA APGのTree Viewパターンへ改修してください。`role="tree"`/`treeitem`・`aria-expanded`・`aria-level` を設定し、`ArrowRight` で展開または最初の子へ、`ArrowLeft` で折りたたみまたは親ノードへ移動できるようにしてください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [ロービングtabindex](./accessibility-engineering.md#ロービングtabindex-roving-tabindex) · [開閉・アコーディオンのセマンティクス](./accessibility-engineering.md#開閉アコーディオンのセマンティクス-disclosure-accordion-semantics) · [キーボードタイプアヘッド選択](./accessibility-engineering.md#キーボードタイプアヘッド選択-keyboard-type-ahead-selection) · [アクセシブルなデータテーブル実装](./accessibility-engineering.md#アクセシブルなデータテーブル実装-accessible-data-table-semantics) · [情報設計（IA）](../ui-ux/information-architecture-and-systems.md#情報設計ia-information-architecture) · [段階的開示](../ui-ux/interaction-patterns.md#段階的開示-progressive-disclosure)
+
+---
+
+## アクセシブルなメニューボタンパターン (Accessible Menu Button & Menubar Pattern)
+
+`role="menu"` や `role="menuitem"` はサイトナビゲーションではなく、`aria-haspopup="menu"` 付きボタンから開くアプリ操作メニュー専用として矢印キー・`Escape` 操作とともに実装するWAI-ARIA APGパターン。
+
+**プロンプト例:**
+
+```text
+行アクションのドロップダウンをWAI-ARIA APGのMenu Buttonパターン（`aria-haspopup="menu"`・`aria-expanded`・`role="menu"`/`menuitem`・上下/Home/End操作・`Escape` でのフォーカス復元）で実装し、ヘッダーは通常の `<nav>` リンクのままにしてください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [ロービングtabindex](./accessibility-engineering.md#ロービングtabindex-roving-tabindex) · [プログラム的フォーカス復元](./accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [キーボードタイプアヘッド選択](./accessibility-engineering.md#キーボードタイプアヘッド選択-keyboard-type-ahead-selection) · [DivスープとARIA過剰設計（ARIA第一原則違反）](./failure-modes-and-anti-patterns.md#divスープとaria過剰設計aria第一原則違反-div-soup-aria-over-engineering-first-rule-of-aria-violation) · [コンテキストツールバー](../ui-ux/interaction-patterns.md#コンテキストツールバー-contextual-toolbar) · [連鎖ポップオーバートラップ](../ui-ux/failure-modes-and-anti-patterns.md#連鎖ポップオーバートラップ-cascading-popover-trap)
+
+---
+
+## アラートダイアログと通常モーダルの使い分け (Alert Dialog vs. Standard Modal Dialog)
+
+削除確認などの緊急な中断ダイアログに限定して `role="alertdialog"` と `aria-labelledby`/`aria-describedby` を設定し、初期フォーカスを「キャンセル」など最も安全な非破壊操作へ置くWAI-ARIA APG設計。
+
+**プロンプト例:**
+
+```text
+ワークスペース完全削除モーダルを `role="alertdialog"`・`aria-modal="true"` に変更し、`aria-labelledby` でタイトル、`aria-describedby` で警告文を紐づけ、初期フォーカスを「キャンセル」ボタンへ設定してください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [プログラム的フォーカス復元](./accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [破壊的操作の確認](../ui-ux/interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [過剰なモーダル化（ブロッキングダイアログの乱用）](../ui-ux/failure-modes-and-anti-patterns.md#過剰なモーダル化ブロッキングダイアログの乱用-unjustified-modality-overusing-blocking-dialogs)
+
+---
+
+## アクセシブルな無限フィードパターン（`role="feed"`） (Accessible Infinite Feed Pattern (`role="feed"`))
+
+動的追加される無限スクロールストリームに `role="feed"`・読み込み中の `aria-busy="true"`・各記事の `role="article"` と `aria-posinset`/`aria-setsize`・`PageUp`/`PageDown` による記事ジャンプを実装するWAI-ARIA APGパターン。
+
+**プロンプト例:**
+
+```text
+アクティビティタイムラインをWAI-ARIA APGのFeedパターンへ対応させてください。`role="feed"` と `aria-busy={isFetching}` を設定し、各 `<article>` に `aria-labelledby`・`aria-posinset`・`aria-setsize` と `PageDown`/`PageUp` 移動を実装してください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [ARIAライブリージョン](./accessibility-engineering.md#ariaライブリージョン-aria-live-regions) · [仮想スクロール](./performance.md#仮想スクロール-virtual-scrolling) · [スコープ制御されたキーボードショートカット](./accessibility-engineering.md#スコープ制御されたキーボードショートカット-scoped-keyboard-shortcuts) · [ポゴスティッキング（一覧・詳細の往復ループ）](../ui-ux/failure-modes-and-anti-patterns.md#ポゴスティッキング一覧詳細の往復ループ-pogo-sticking) · [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen)
+
+---
+
+## キーボードタイプアヘッド選択 (Keyboard Type-Ahead Selection)
+
+リストボックス・メニュー・ツリー・選択専用コンボボックスで印字可能キー入力を約500msバッファリングし、矢印キーを連打せずに先頭文字一致の候補へ直接フォーカスを移動できるWAI-ARIA APG操作。
+
+**プロンプト例:**
+
+```text
+カスタム `<Select>` のリストボックスにタイプアヘッド選択を追加してください。500msのバッファ内で文字を連結して大文字小文字を区別せず前方一致検索し、同じ頭文字の連打では一致候補を巡回させてください。
+```
+
+**タグ:** `frontend` `accessibility` `keyboard`
+
+**関連用語:** [ロービングtabindex](./accessibility-engineering.md#ロービングtabindex-roving-tabindex) · [アクセシブルなコンボボックスパターン](./accessibility-engineering.md#アクセシブルなコンボボックスパターン-accessible-combobox-pattern) · [アクセシブルなメニューボタンパターン](./accessibility-engineering.md#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern) · [アクセシブルなツリービュー・ツリーグリッドパターン](./accessibility-engineering.md#アクセシブルなツリービューツリーグリッドパターン-accessible-tree-view-treegrid-pattern) · [記憶より再認](../ui-ux/ux-psychology.md#記憶より再認-recognition-over-recall) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility)
+
+---
+
+## アクセシブルなスライダー・マルチサム範囲パターン (Accessible Slider & Multi-Thumb Range Pattern)
+
+カスタムスライダー（単一値は `<input type="range">` 優先）に `role="slider"`・`aria-valuemin`/`max`/`now`・人間が読める `aria-valuetext`（例：`"$50"`）と矢印・`PageUp`/`PageDown`・`Home`/`End` 操作を実装するWAI-ARIA APGパターン。
+
+**プロンプト例:**
+
+```text
+WAI-ARIA APGのMulti-Thumb Sliderパターンで価格帯の2点スライダーを実装してください。各つまみに `role="slider"` と交差しない動的min/max、通貨形式の `aria-valuetext`、`PageUp`/`PageDown` の10倍ステップ操作を付けてください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [`:focus-visible` フォーカスリング設計](./accessibility-engineering.md#focus-visible-フォーカスリング設計-focus-visible-focus-ring-styling) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [直接操作](../ui-ux/interaction-patterns.md#直接操作-direct-manipulation) · [タッチターゲットサイズ](../ui-ux/information-architecture-and-systems.md#タッチターゲットサイズ-touch-target-sizing)
+
+---
+
+## SPAルート遷移時のフォーカス管理と通知 (SPA Route-Change Focus & Announcement)
+
+SPAのクライアント側ルーティングではページ再読み込みが起きないため、遷移ごとに `document.title` を更新し、新しいページの `<h1>` や `<main tabindex="-1">` へプログラム的にフォーカスを移すかライブリージョンで遷移先を通知する実装。
+
+**プロンプト例:**
+
+```text
+クライアントサイドのルート遷移時に `document.title` を更新し、マウス操作時のフォーカス枠を出さずに新ページの `<main tabindex="-1">` へフォーカスを移動させ、`aria-live="polite"` でページ名を通知する処理を追加してください。
+```
+
+**タグ:** `frontend` `accessibility` `keyboard`
+
+**関連用語:** [プログラム的フォーカス復元](./accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ARIAライブリージョン](./accessibility-engineering.md#ariaライブリージョン-aria-live-regions) · [スキップナビゲーションリンク](./accessibility-engineering.md#スキップナビゲーションリンク-skip-navigation-link) · [セマンティックランドマーク領域](./accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [ウェイファインディング（現在地案内）](../ui-ux/information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [キーボード動線とフォーカス可視性](../ui-ux/information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing)
+
+---
+
+## 現在位置の明示（`aria-current`） (Current Item Indication (`aria-current`))
+
+ナビゲーション・パンくず・ページネーション・カレンダー・ステッパーの現在項目を視覚的なCSSクラスだけで示さず、`aria-current="page"` や `"step"`・`"date"` で支援技術へ正しく伝えるARIA属性。
+
+**プロンプト例:**
+
+```text
+サイドバーナビゲーション・パンくずリスト・チェックアウトステッパーを更新し、`.is-active` クラスだけでなく現在のルートリンクに `aria-current="page"`、現在の手順に `aria-current="step"` を付与してください。
+```
+
+**タグ:** `frontend` `accessibility` `aria`
+
+**関連用語:** [セマンティックランドマーク領域](./accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [アクセシブルネームの設計](./accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [ウェイファインディング（現在地案内）](../ui-ux/information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [アダプティブ・ナビゲーションレール](../ui-ux/information-architecture-and-systems.md#アダプティブナビゲーションレール-adaptive-navigation-rail)

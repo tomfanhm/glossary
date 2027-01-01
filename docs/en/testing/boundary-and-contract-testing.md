@@ -34,6 +34,7 @@ tags:
 - [Structural Snapshot Testing](#structural-snapshot-testing)
 - [Visual Regression Testing](#visual-regression-testing)
 - [Automated Accessibility Testing](#automated-accessibility-testing)
+- [Specification by Example (Tests as Data)](#specification-by-example-tests-as-data)
 
 ---
 
@@ -97,7 +98,7 @@ Write property-based tests using `fast-check` for our money-splitting function v
 
 **Tags:** `testing` `invariants` `generative`
 
-**Related Terms:** [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Round-Trip Property](./boundary-and-contract-testing.md#round-trip-property) · [Model-Based / State Machine Testing](./boundary-and-contract-testing.md#model-based-state-machine-testing)
+**Related Terms:** [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Round-Trip Property](./boundary-and-contract-testing.md#round-trip-property) · [Model-Based / State Machine Testing](./boundary-and-contract-testing.md#model-based-state-machine-testing) · [Deterministic Logic Offloading](../ai-engineering/llm-integration.md#deterministic-logic-offloading) · [Explicit Euler Energy Blowup (Integrator Instability)](../game-dev/failure-modes.md#explicit-euler-energy-blowup-integrator-instability)
 
 ---
 
@@ -225,7 +226,7 @@ Write a `fast-check` model-based state machine test for our `OrderStateMachine` 
 
 **Tags:** `testing` `pbt` `stateful`
 
-**Related Terms:** [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [UI State Machine](../frontend/state-and-data-fetching.md#ui-state-machine) · [Trajectory Evaluation](../ai-engineering/evaluation-and-guardrails.md#trajectory-evaluation) · [State Machine](../game-dev/mechanics.md#state-machine)
+**Related Terms:** [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [UI State Machine](../frontend/state-and-data-fetching.md#ui-state-machine) · [Trajectory Evaluation](../ai-engineering/evaluation-and-guardrails.md#trajectory-evaluation) · [State Machine](../game-dev/mechanics.md#state-machine) · [Hierarchical State Machine (HSM)](../game-dev/engine-architecture.md#hierarchical-state-machine-hsm)
 
 ---
 
@@ -321,4 +322,20 @@ Integrate `@axe-core/playwright` into the modal dialog E2E tests to fail on any 
 
 **Tags:** `testing` `accessibility` `ui`
 
-**Related Terms:** [Visual Regression Testing](./boundary-and-contract-testing.md#visual-regression-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Touch Target Sizing](../ui-ux/information-architecture-and-systems.md#touch-target-sizing) · [Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)](../frontend/failure-modes-and-anti-patterns.md#div-soup-aria-over-engineering-first-rule-of-aria-violation)
+**Related Terms:** [Visual Regression Testing](./boundary-and-contract-testing.md#visual-regression-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Touch Target Sizing](../ui-ux/information-architecture-and-systems.md#touch-target-sizing) · [Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)](../frontend/failure-modes-and-anti-patterns.md#div-soup-aria-over-engineering-first-rule-of-aria-violation) · [Accessible Combobox Pattern](../frontend/accessibility-engineering.md#accessible-combobox-pattern) · [SPA Route-Change Focus & Announcement](../frontend/accessibility-engineering.md#spa-route-change-focus-announcement)
+
+---
+
+## Specification by Example (Tests as Data)
+
+Expressing complex business rules as structured, human-readable example tables or declarative data files—strictly separated from test-runner plumbing—so domain experts and automated suites share one executable source of truth.
+
+**Prompt Example:**
+
+```text
+Refactor the tiered tax-bracket tests using Specification by Example (Tests as Data): move the input/expected scenarios into a concise declarative `tax-scenarios.json` table verified by a thin generic runner so new regional rules require zero new test code.
+```
+
+**Tags:** `testing` `specification` `domain-rules`
+
+**Related Terms:** [Given-When-Then](./test-architecture.md#given-when-then) · [Table-Driven Testing](./test-architecture.md#table-driven-testing) · [Approval Testing](./test-architecture.md#approval-testing) · [Boundary Value Analysis (BVA)](./boundary-and-contract-testing.md#boundary-value-analysis-bva) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design)

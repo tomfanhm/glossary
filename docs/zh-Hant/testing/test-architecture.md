@@ -35,6 +35,13 @@ tags:
 - [測試夾具隔離 (Test Fixture Isolation)](#測試夾具隔離-test-fixture-isolation)
 - [垂直切片測試 (Vertical Slice Testing)](#垂直切片測試-vertical-slice-testing)
 - [由外而內測試 (Outside-In Testing)](#由外而內測試-outside-in-testing)
+- [謙卑物件模式 (Humble Object Pattern)](#謙卑物件模式-humble-object-pattern)
+- [皮下測試 (Subcutaneous Test)](#皮下測試-subcutaneous-test)
+- [窄範圍整合測試 (Narrow Integration Test)](#窄範圍整合測試-narrow-integration-test)
+- [寬堆疊測試 (Broad-Stack Test)](#寬堆疊測試-broad-stack-test)
+- [元件測試（服務層級） (Component Test)](#元件測試服務層級-component-test)
+- [建立方法（委派前置準備） (Creation Method (Delegated Setup))](#建立方法委派前置準備-creation-method-delegated-setup)
+- [最小化測試裝置 (Minimal Fixture)](#最小化測試裝置-minimal-fixture)
 
 ---
 
@@ -50,7 +57,7 @@ tags:
 
 **標籤:** `testing` `strategy` `integration`
 
-**相關術語:** [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test)
+**相關術語:** [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [分層評估評分器（Tiered Eval Graders）](../ai-engineering/evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human)
 
 ---
 
@@ -178,7 +185,7 @@ tags:
 
 **標籤:** `testing` `golden-master` `regression`
 
-**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [測試治具](./test-architecture.md#測試治具-test-harness) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset)
+**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [測試治具](./test-architecture.md#測試治具-test-harness) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [評估軌跡審查與評分器校準（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -274,7 +281,7 @@ tags:
 
 **標籤:** `testing` `infrastructure` `automation`
 
-**相關術語:** [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation)
+**相關術語:** [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [長時程代理執行框架（Agent Harness）](../ai-engineering/agent-workflows.md#長時程代理執行框架agent-harness-long-running-agent-harness) · [內部開發者平台（平台工程黃金路徑）](../devops/deployment-and-release.md#內部開發者平台平台工程黃金路徑-internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -339,3 +346,115 @@ tags:
 **標籤:** `testing` `tdd` `acceptance`
 
 **相關術語:** [Given-When-Then 行為規格](./test-architecture.md#given-when-then-行為規格-given-when-then) · [倫敦學派 TDD](./test-architecture.md#倫敦學派-tdd-london-school-tdd) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing)
+
+---
+
+## 謙卑物件模式 (Humble Object Pattern)
+
+將難以測試的邊界元件（如 UI 框架、非同步排程或系統掛鉤）內所有條件分支與領域邏輯抽離至純粹的可測試協作者，只保留幾乎不含邏輯的薄包裝層。
+
+**Prompt 範例:**
+
+```text
+請以謙卑物件模式（Humble Object Pattern）重構 `CheckoutController`：將所有折扣、稅金與庫存判斷抽離至純函式化的 `CheckoutDecisionEngine` 並撰寫快速單元測試，讓路由處理器只剩薄薄的委派邏輯。
+```
+
+**標籤:** `testing` `architecture` `testability`
+
+**相關術語:** [測試接縫](./test-doubles-and-isolation.md#測試接縫-test-seam) · [孤立型單元測試](./test-architecture.md#孤立型單元測試-solitary-unit-test) · [皮下測試](./test-architecture.md#皮下測試-subcutaneous-test) · [六角形架構（埠與轉接器）](../backend/system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters) · [無頭元件模式](../frontend/rendering-and-architecture.md#無頭元件模式-headless-component-pattern)
+
+---
+
+## 皮下測試 (Subcutaneous Test)
+
+直接在 UI 層正下方（透過 Presenter、Controller 或應用服務介面）執行的功能測試，既能驗證端對端業務流程，又能避開瀏覽器與畫面渲染的緩慢與脆弱性。
+
+**Prompt 範例:**
+
+```text
+請將緩慢的批次發票核准 Playwright 測試改寫為皮下測試（Subcutaneous Test），直接以已驗證身分與真實測試資料庫呼叫 `InvoiceApplicationService`，只保留一條瀏覽器冒煙測試。
+```
+
+**標籤:** `testing` `architecture` `functional`
+
+**相關術語:** [謙卑物件模式](./test-architecture.md#謙卑物件模式-humble-object-pattern) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [寬堆疊測試](./test-architecture.md#寬堆疊測試-broad-stack-test) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [六角形架構（埠與轉接器）](../backend/system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters) · [無頭元件模式](../frontend/rendering-and-architecture.md#無頭元件模式-headless-component-pattern)
+
+---
+
+## 窄範圍整合測試 (Narrow Integration Test)
+
+將範圍精準鎖定在單一外部邊界（如單一 Repository 搭配本地資料庫容器，或單一 HTTP 用戶端搭配本地協定替身）的整合測試，無需啟動整套系統即可驗證查詢、序列化與錯誤映射。
+
+**Prompt 範例:**
+
+```text
+請為 `StripePaymentAdapter` 撰寫窄範圍整合測試（Narrow Integration Test）：以本地 WireMock 驗證冪等性標頭、429 Retry-After 解析與 Webhook 簽章驗證，無需啟動整個 API 伺服器。
+```
+
+**標籤:** `testing` `integration` `boundary`
+
+**相關術語:** [寬堆疊測試](./test-architecture.md#寬堆疊測試-broad-stack-test) · [元件測試（服務層級）](./test-architecture.md#元件測試服務層級-component-test) · [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [左移管線品質閘道](../devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates)
+
+---
+
+## 寬堆疊測試 (Broad-Stack Test)
+
+同時串聯執行應用程式絕大多數真實層級（UI、API 閘道、服務與資料庫）的全堆疊測試，用於捕捉跨層接線錯誤；因回饋慢且除錯範圍廣，應嚴格控制數量。
+
+**Prompt 範例:**
+
+```text
+請盤點 E2E 目錄並精簡重複的寬堆疊測試（Broad-Stack Test），只保留 5 條攸關營收的核心使用者旅程，將格式驗證與權限邊界案例下放至窄範圍整合測試與元件測試。
+```
+
+**標籤:** `testing` `e2e` `strategy`
+
+**相關術語:** [窄範圍整合測試](./test-architecture.md#窄範圍整合測試-narrow-integration-test) · [元件測試（服務層級）](./test-architecture.md#元件測試服務層級-component-test) · [皮下測試](./test-architecture.md#皮下測試-subcutaneous-test) · [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [冰淇淋甜筒反模式](./failure-modes-and-anti-patterns.md#冰淇淋甜筒反模式-ice-cream-cone-anti-pattern) · [臨時預覽環境](../devops/deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment) · [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring)
+
+---
+
+## 元件測試（服務層級） (Component Test)
+
+透過公開介面完整驗證單一內聚架構區塊或微服務的測試，並以測試替身取代外部下游服務，在行為真實度與執行速度之間取得最佳平衡。
+
+**Prompt 範例:**
+
+```text
+請為 `billing-service` 微服務新增行程內元件測試（Component Test）：啟動真實 HTTP API 與 Postgres 結構，並以本地 Stub 取代外部稅務與寄信服務。
+```
+
+**標籤:** `testing` `architecture` `microservices`
+
+**相關術語:** [窄範圍整合測試](./test-architecture.md#窄範圍整合測試-narrow-integration-test) · [寬堆疊測試](./test-architecture.md#寬堆疊測試-broad-stack-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [模組化單體架構（Modular Monolith）](../backend/system-architecture.md#模組化單體架構modular-monolith-modular-monolith) · [臨時預覽環境](../devops/deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment)
+
+---
+
+## 建立方法（委派前置準備） (Creation Method (Delegated Setup))
+
+具備明確意圖名稱的輔助函式，封裝繁瑣的物件建構細節且只接收該測試情境關心的參數，既能隔絕建構子變動造成的大量改動，又不隱藏因果輸入。
+
+**Prompt 範例:**
+
+```text
+請將 `billing.spec.ts` 中重複出現的 20 行 `new Subscription(...)` 準備程式碼，重構為具意圖名稱的建立方法（Creation Method），如 `createActiveSubscription({ plan: 'pro', seats: 5 })`，讓未來新增必填欄位時只需修改單一函式。
+```
+
+**標籤:** `testing` `fixtures` `maintainability`
+
+**相關術語:** [測試資料建構器](./test-architecture.md#測試資料建構器-test-data-builder) · [物件母體模式](./test-architecture.md#物件母體模式-object-mother) · [最小化測試裝置](./test-architecture.md#最小化測試裝置-minimal-fixture) · [神秘訪客反模式](./failure-modes-and-anti-patterns.md#神秘訪客反模式-mystery-guest-anti-pattern)
+
+---
+
+## 最小化測試裝置 (Minimal Fixture)
+
+每個測試案例只建立執行與驗證該情境絕對必要的最少物件、資料列與欄位，讓測試快速、易讀且不受無關資料表結構變動影響。
+
+**Prompt 範例:**
+
+```text
+請將 `shipping-rate.spec.ts` 的測試前置資料精簡為最小化測試裝置（Minimal Fixture）：只建構運費計算所需的目的地國家與包裹重量，不要預先灌入完整的客戶、付款與庫存資料表。
+```
+
+**標籤:** `testing` `fixtures` `readability`
+
+**相關術語:** [建立方法（委派前置準備）](./test-architecture.md#建立方法委派前置準備-creation-method-delegated-setup) · [測試資料建構器](./test-architecture.md#測試資料建構器-test-data-builder) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [神秘訪客反模式](./failure-modes-and-anti-patterns.md#神秘訪客反模式-mystery-guest-anti-pattern)

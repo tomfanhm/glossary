@@ -24,6 +24,7 @@ terms:
       - idempotency-testing
       - idempotent-tool-design
       - double-submit-race
+      - single-packet-limit-overrun
     translations:
       en:
         name: Idempotency
@@ -54,6 +55,10 @@ terms:
       - api-key-scoping
       - spike-load-testing
       - ip-spoofing-proxy-header-trust
+      - graphql-alias-batching-abuse
+      - credential-stuffing-and-bot-mitigation
+      - denial-of-wallet
+      - udp-packet-amplification-vulnerability
     translations:
       en:
         name: Rate Limiting
@@ -103,6 +108,7 @@ terms:
       - circuit-breaker
       - async-request-reply
       - webhook-signature-verification
+      - dns-rebinding-ssrf-bypass
     translations:
       en:
         name: Webhook
@@ -130,6 +136,7 @@ terms:
       - automated-rollback
       - fault-injection-stub
       - llm-fallback-chain
+      - service-discovery-dns
     translations:
       en:
         name: Circuit Breaker
@@ -156,6 +163,7 @@ terms:
       - structured-logging
       - correlation-id
       - schema-contract-validation
+      - structured-refusal-handling
     translations:
       en:
         name: Problem Details (RFC 9457)
@@ -182,6 +190,8 @@ terms:
       - request-coalescing
       - stale-while-revalidate
       - snapshot-delta-compression
+      - http-early-hints
+      - service-worker-caching-strategies
     translations:
       en:
         name: ETag & Conditional Requests
@@ -260,6 +270,8 @@ terms:
       - mass-assignment-protection
       - consumer-driven-contract-testing
       - schema-contract-validation
+      - narrow-integration-test
+      - specification-by-example
     translations:
       en:
         name: Contract-First API Design
@@ -357,6 +369,7 @@ terms:
       - request-coalescing
       - backend-for-frontend
       - graphql-query-depth-limiting
+      - graphql-alias-batching-abuse
     translations:
       en:
         name: DataLoader Batching
@@ -406,6 +419,7 @@ terms:
     related:
       - contract-first-api
       - server-sent-events
+      - grpc-message-and-stream-hardening
     translations:
       en:
         name: gRPC Streaming
@@ -591,6 +605,8 @@ terms:
       - graceful-degradation
       - gateway-routing
       - gateway-offloading
+      - service-discovery-dns
+      - request-waterfall-elimination
     translations:
       en:
         name: Gateway Aggregation Pattern
@@ -618,6 +634,13 @@ terms:
       - gateway-routing
       - gateway-aggregation
       - gatekeeper-pattern
+      - ingress-gateway-routing
+      - service-mesh-data-plane
+      - mtls
+      - http-security-headers
+      - oauth-token-exchange
+      - oauth-pushed-authorization-requests
+      - cookie-prefixes-hardening
     translations:
       en:
         name: Gateway Offloading Pattern
@@ -644,6 +667,10 @@ terms:
       - gateway-offloading
       - gateway-aggregation
       - strangler-fig-pattern
+      - ingress-gateway-routing
+      - progressive-delivery
+      - service-discovery-dns
+      - client-side-desync
     translations:
       en:
         name: Gateway Routing Pattern
@@ -670,6 +697,8 @@ terms:
       - principle-of-least-privilege
       - constant-memory-streaming
       - api-key-scoping
+      - short-lived-credentials
+      - artifact-pass-by-reference
     translations:
       en:
         name: Valet Key Pattern
@@ -697,6 +726,8 @@ terms:
       - synthetic-monitoring
       - graceful-degradation
       - circuit-breaker
+      - startup-probe
+      - slow-startup-disposability-violation
     translations:
       en:
         name: Health Endpoint Monitoring Pattern
@@ -724,6 +755,7 @@ terms:
       - gateway-offloading
       - ssrf-prevention
       - rate-limiting
+      - virtual-patching-waf-rules
     translations:
       en:
         name: Gatekeeper Pattern

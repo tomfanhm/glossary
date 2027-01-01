@@ -152,6 +152,7 @@ terms:
       - faceted-search
       - url-as-state
       - bfcache-invalidation
+      - accessible-feed-pattern
     translations:
       en:
         name: Pogo-Sticking
@@ -488,6 +489,8 @@ terms:
       - confirmation-fatigue
       - sheet-detents
       - undoable-action
+      - accessible-alert-dialog
+      - inert-attribute
     translations:
       en:
         name: Unjustified Modality (Overusing Blocking Dialogs)
@@ -512,6 +515,7 @@ terms:
       - contextual-permission-priming
       - anti-dark-pattern-design
       - contextual-onboarding
+      - principle-of-least-privilege
     translations:
       en:
         name: Premature Permission Wall
@@ -537,6 +541,9 @@ terms:
       - sheet-detents
       - popover-top-layer
       - focus-restoration
+      - stacking-context
+      - portal-event-bubbling-leak
+      - accessible-menu-button-pattern
     translations:
       en:
         name: Cascading Popover Trap

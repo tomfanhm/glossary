@@ -34,6 +34,8 @@ tags:
 - [隱性更新順序耦合（腳本執行競態） (Implicit Update-Order Coupling (Script Execution Race))](#隱性更新順序耦合腳本執行競態-implicit-update-order-coupling-script-execution-race)
 - [幀率相依邏輯（未解耦時間步長反模式） (Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern))](#幀率相依邏輯未解耦時間步長反模式-frame-rate-dependent-gameplay-uncoupled-delta-time-anti-pattern)
 - [進度軟鎖（Softlock）與穿牆脫出邊界 (Progression Softlock & Geometry Out-of-Bounds Clip)](#進度軟鎖softlock與穿牆脫出邊界-progression-softlock-geometry-out-of-bounds-clip)
+- [顯式歐拉能量爆炸（積分器發散） (Explicit Euler Energy Blowup (Integrator Instability))](#顯式歐拉能量爆炸積分器發散-explicit-euler-energy-blowup-integrator-instability)
+- [UDP 反射放大與偽造來源洪泛漏洞 (UDP Amplification & Spoofed-Source Flood)](#udp-反射放大與偽造來源洪泛漏洞-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -322,3 +324,35 @@ tags:
 **標籤:** `game-dev` `failure-modes` `mechanics` `edge-cases`
 
 **相關術語:** [狀態機](./mechanics.md#狀態機-state-machine) · [連續碰撞檢測（CCD）](./physics.md#連續碰撞檢測ccd-continuous-collision-detection-ccd) · [指令模式輸入與重播](./mechanics.md#指令模式輸入與重播-command-pattern-for-input-replays) · [模型導向／狀態機測試](../testing/boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing) · [冪等性](../backend/api-design.md#冪等性-idempotency)
+
+---
+
+## 顯式歐拉能量爆炸（積分器發散） (Explicit Euler Energy Blowup (Integrator Instability))
+
+在彈簧、軌道或高剛性力場中使用顯式歐拉積分（先以舊速度推進位置再更新速度：`x += v * dt; v += a * dt`），導致每步人為注入額外能量，最終使振幅指數發散並炸出 `NaN` 或無限大。
+
+**Prompt 範例:**
+
+```text
+請修復車輛懸吊彈簧與繩索振盪發散問題：將固定步長內的顯式歐拉（`x += v * dt; v += a * dt`）改為半隱式歐拉（`v += a * dt; x += v * dt`）或 Verlet 積分，並對每個子步的最大回復力做上限夾限。
+```
+
+**標籤:** `game-dev` `failure-modes` `physics` `simulation`
+
+**相關術語:** [半隱式（辛）歐拉積分](./physics.md#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration) · [四階龍格-庫塔積分（RK4）](./physics.md#四階龍格-庫塔積分rk4-runge-kutta-4th-order-rk4-integration) · [物理求解器爆炸與深穿透抖動](./failure-modes.md#物理求解器爆炸與深穿透抖動-solver-explosion-deep-penetration-jitter) · [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [性質導向測試（PBT）](../testing/boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [浮點數精確相等陷阱](../testing/failure-modes-and-anti-patterns.md#浮點數精確相等陷阱-floating-point-equality-trap)
+
+---
+
+## UDP 反射放大與偽造來源洪泛漏洞 (UDP Amplification & Spoofed-Source Flood)
+
+自訂 UDP 遊戲伺服器若對微小的未驗證請求回覆較大的交握或狀態封包，攻擊者即可偽造受害者 IP 將伺服器當成 DDoS 反射放大器，或迅速耗盡伺服器連線槽位的安全失效模式。
+
+**Prompt 範例:**
+
+```text
+請修補遊戲伺服器的 UDP 反射放大與連線槽耗盡漏洞：拒收小於 `1200` 位元組的未驗證連線請求（強制客戶端封包大於伺服器任何回應），並在驗證無狀態挑戰權杖通過前禁止配置任何客戶端記憶體。
+```
+
+**標籤:** `game-dev` `failure-modes` `networking` `security`
+
+**相關術語:** [UDP 連線權杖與挑戰回應交握](./networking.md#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake) · [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding) · [代理標頭 IP 偽造（盲信 `X-Forwarded-For`）](../security/failure-modes-and-anti-patterns.md#代理標頭-ip-偽造盲信-x-forwarded-for-proxy-header-spoofing-x-forwarded-for-trust) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [縱深防禦（Defense in Depth）](../security/hardening-and-supply-chain.md#縱深防禦defense-in-depth-defense-in-depth)

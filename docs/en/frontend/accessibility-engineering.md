@@ -34,6 +34,16 @@ tags:
 - [Programmatic Focus Restoration](#programmatic-focus-restoration)
 - [Scoped Keyboard Shortcuts](#scoped-keyboard-shortcuts)
 - [Accessible Data Table Semantics](#accessible-data-table-semantics)
+- [Accessible Combobox Pattern](#accessible-combobox-pattern)
+- [Tabs: Automatic vs. Manual Activation](#tabs-automatic-vs-manual-activation)
+- [Accessible Tree View & Treegrid Pattern](#accessible-tree-view-treegrid-pattern)
+- [Accessible Menu Button & Menubar Pattern](#accessible-menu-button-menubar-pattern)
+- [Alert Dialog vs. Standard Modal Dialog](#alert-dialog-vs-standard-modal-dialog)
+- [Accessible Infinite Feed Pattern (`role="feed"`)](#accessible-infinite-feed-pattern-rolefeed)
+- [Keyboard Type-Ahead Selection](#keyboard-type-ahead-selection)
+- [Accessible Slider & Multi-Thumb Range Pattern](#accessible-slider-multi-thumb-range-pattern)
+- [SPA Route-Change Focus & Announcement](#spa-route-change-focus-announcement)
+- [Current Item Indication (`aria-current`)](#current-item-indication-aria-current)
 
 ---
 
@@ -49,7 +59,7 @@ Implement a focus trap inside `<ConfirmDialog>` that moves initial focus to the 
 
 **Tags:** `frontend` `accessibility` `keyboard`
 
-**Related Terms:** [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing)
+**Related Terms:** [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Sheet Detents (Resizable Bottom Sheets)](../ui-ux/interaction-patterns.md#sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -129,7 +139,7 @@ Replace all `outline: none` resets with a global `:focus-visible` ring (`outline
 
 **Tags:** `frontend` `accessibility` `css`
 
-**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Forced Colors & High Contrast Support](./accessibility-engineering.md#forced-colors-high-contrast-support) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility)
+**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Forced Colors & High Contrast Support](./accessibility-engineering.md#forced-colors-high-contrast-support) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [State Layer Overlays](../ui-ux/information-architecture-and-systems.md#state-layer-overlays)
 
 ---
 
@@ -145,7 +155,7 @@ Toggle the `inert` attribute on the `#app-shell` container while the full-screen
 
 **Tags:** `frontend` `accessibility` `dom`
 
-**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer)
+**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Unjustified Modality (Overusing Blocking Dialogs)](../ui-ux/failure-modes-and-anti-patterns.md#unjustified-modality-overusing-blocking-dialogs)
 
 ---
 
@@ -161,7 +171,7 @@ Replace the generic layout `<div>`s with semantic landmarks (`<header>`, `<main>
 
 **Tags:** `frontend` `accessibility` `html`
 
-**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing)
+**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Adaptive Navigation Rail](../ui-ux/information-architecture-and-systems.md#adaptive-navigation-rail) · [Supporting Pane Canonical Layout](../ui-ux/visual-hierarchy-and-layout.md#supporting-pane-canonical-layout)
 
 ---
 
@@ -241,7 +251,7 @@ Make the custom toggle switch and button variants resilient to Forced Colors Mod
 
 **Tags:** `frontend` `accessibility` `css`
 
-**Related Terms:** [`:focus-visible` Focus Ring Styling](./accessibility-engineering.md#focus-visible-focus-ring-styling) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Semantic Color System](../ui-ux/visual-hierarchy-and-layout.md#semantic-color-system)
+**Related Terms:** [`:focus-visible` Focus Ring Styling](./accessibility-engineering.md#focus-visible-focus-ring-styling) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Semantic Color System](../ui-ux/visual-hierarchy-and-layout.md#semantic-color-system) · [State Layer Overlays](../ui-ux/information-architecture-and-systems.md#state-layer-overlays) · [Dynamic Color & Tonal Palettes](../ui-ux/information-architecture-and-systems.md#dynamic-color-tonal-palettes) · [Tonal Elevation & Surface Container Roles](../ui-ux/visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles)
 
 ---
 
@@ -273,7 +283,7 @@ Migrate the custom confirmation modal to native `<dialog>` invoked with `showMod
 
 **Tags:** `frontend` `accessibility` `html`
 
-**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Modal Stacking (Modal-on-Modal)](../ui-ux/failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal)
+**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Modal Stacking (Modal-on-Modal)](../ui-ux/failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal) · [Sheet Detents (Resizable Bottom Sheets)](../ui-ux/interaction-patterns.md#sheet-detents-resizable-bottom-sheets) · [Clickjacking & DoubleClickjacking Defense](../security/web-and-api-defense.md#clickjacking-doubleclickjacking-defense)
 
 ---
 
@@ -322,3 +332,163 @@ Refactor the div-based billing grid into a semantic `<table>` with a visually hi
 **Tags:** `frontend` `accessibility` `html`
 
 **Related Terms:** [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Roving tabindex](./accessibility-engineering.md#roving-tabindex)
+
+---
+
+## Accessible Combobox Pattern
+
+Implement editable or select-only autocomplete widgets with `role="combobox"`, `aria-expanded`, `aria-controls` pointing to a `listbox` or `grid` popup, `aria-autocomplete`, and `aria-activedescendant` plus full `ArrowDown`/`ArrowUp`/`Enter`/`Escape`/`Alt+ArrowDown` keyboard support.
+
+**Prompt Example:**
+
+```text
+Build the assignee picker following the WAI-ARIA APG Combobox pattern: bind `role="combobox"`, `aria-expanded`, `aria-controls`, `aria-autocomplete="list"`, and `aria-activedescendant` on the input, supporting Arrow navigation, `Enter` selection, and `Escape` dismissal.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [`aria-activedescendant` Virtual Focus](./accessibility-engineering.md#aria-activedescendant-virtual-focus) · [Keyboard Type-Ahead Selection](./accessibility-engineering.md#keyboard-type-ahead-selection) · [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern) · [IME Composition Edge Case (`isComposing`)](./failure-modes-and-anti-patterns.md#ime-composition-edge-case-iscomposing) · [Faceted Search](../ui-ux/interaction-patterns.md#faceted-search) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing)
+
+---
+
+## Tabs: Automatic vs. Manual Activation
+
+Choose between automatic tab activation (arrow keys immediately switch the visible `tabpanel` for instant local content) and manual activation (arrow keys move focus only; `Enter`/`Space` switches panels when tab content triggers network fetches or heavy renders).
+
+**Prompt Example:**
+
+```text
+Implement the analytics `<Tabs>` widget with manual activation per WAI-ARIA APG because each tab queries a heavy chart endpoint: Arrow keys move roving focus across `role="tab"` triggers, and `Enter` or `Space` commits `aria-selected="true"`.
+```
+
+**Tags:** `frontend` `accessibility` `keyboard`
+
+**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Compound Components](./rendering-and-architecture.md#compound-components) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Accessible Tree View & Treegrid Pattern
+
+Structure hierarchical navigators and expandable grids with `role="tree"`/`treeitem`/`treegrid`, `aria-expanded`, `aria-level`, `aria-posinset`, and `aria-setsize`, pairing `ArrowRight` to expand or enter children and `ArrowLeft` to collapse or jump to the parent node.
+
+**Prompt Example:**
+
+```text
+Refactor the file explorer sidebar to the WAI-ARIA APG Tree View pattern: wire `role="tree"`, `role="treeitem"`, `aria-expanded`, and `aria-level`, with `ArrowRight` expanding or descending into children and `ArrowLeft` collapsing or focusing the parent.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Disclosure & Accordion Semantics](./accessibility-engineering.md#disclosure-accordion-semantics) · [Keyboard Type-Ahead Selection](./accessibility-engineering.md#keyboard-type-ahead-selection) · [Accessible Data Table Semantics](./accessibility-engineering.md#accessible-data-table-semantics) · [Information Architecture](../ui-ux/information-architecture-and-systems.md#information-architecture) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Accessible Menu Button & Menubar Pattern
+
+Reserve `role="menu"` and `role="menuitem"` strictly for desktop-style application action menus triggered by a button with `aria-haspopup="menu"` (using arrow keys and `Escape`), rather than applying menu roles to website navigation link bars.
+
+**Prompt Example:**
+
+```text
+Implement the row actions dropdown using the WAI-ARIA APG Menu Button pattern (`aria-haspopup="menu"`, `aria-expanded`, `role="menu"`, `role="menuitem"`, Up/Down/Home/End navigation, and `Escape` restoring focus), while keeping the top navbar as plain `<nav>` links.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [Keyboard Type-Ahead Selection](./accessibility-engineering.md#keyboard-type-ahead-selection) · [Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)](./failure-modes-and-anti-patterns.md#div-soup-aria-over-engineering-first-rule-of-aria-violation) · [Contextual Toolbar](../ui-ux/interaction-patterns.md#contextual-toolbar) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap)
+
+---
+
+## Alert Dialog vs. Standard Modal Dialog
+
+Use `role="alertdialog"` with both `aria-labelledby` and `aria-describedby` strictly for urgent interruptions requiring immediate confirmation (such as destructive deletions), placing initial focus on the safest non-destructive control like Cancel.
+
+**Prompt Example:**
+
+```text
+Change the permanent workspace deletion modal to `role="alertdialog"` with `aria-modal="true"`, wire `aria-labelledby` to the title and `aria-describedby` to the warning copy, and place initial keyboard focus on the 'Cancel' button.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation) · [Unjustified Modality (Overusing Blocking Dialogs)](../ui-ux/failure-modes-and-anti-patterns.md#unjustified-modality-overusing-blocking-dialogs)
+
+---
+
+## Accessible Infinite Feed Pattern (`role="feed"`)
+
+Make dynamically appended infinite-scroll streams navigable for assistive technologies using `role="feed"`, toggling `aria-busy="true"` while fetching, marking each card `role="article"` with `aria-posinset`/`aria-setsize`, and supporting `PageUp`/`PageDown` article jumping.
+
+**Prompt Example:**
+
+```text
+Upgrade the activity timeline to the WAI-ARIA APG Feed pattern: wrap items in `role="feed"` with `aria-busy={isFetching}`, give each focusable `<article>` an `aria-labelledby`, `aria-posinset`, and `aria-setsize`, and support `PageDown`/`PageUp` navigation.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [ARIA Live Regions](./accessibility-engineering.md#aria-live-regions) · [Virtual Scrolling](./performance.md#virtual-scrolling) · [Scoped Keyboard Shortcuts](./accessibility-engineering.md#scoped-keyboard-shortcuts) · [Pogo-Sticking](../ui-ux/failure-modes-and-anti-patterns.md#pogo-sticking) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen)
+
+---
+
+## Keyboard Type-Ahead Selection
+
+Buffer printable character keystrokes (clearing after ~500ms of inactivity) inside listboxes, menus, trees, and select-only comboboxes so keyboard users can jump directly to matching options without pressing arrow keys dozens of times.
+
+**Prompt Example:**
+
+```text
+Add keyboard type-ahead to the custom `<Select>` listbox: accumulate printable keys within a 500ms debounce window to match option labels case-insensitively, cycling through matches when the same first letter is pressed repeatedly.
+```
+
+**Tags:** `frontend` `accessibility` `keyboard`
+
+**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Accessible Combobox Pattern](./accessibility-engineering.md#accessible-combobox-pattern) · [Accessible Menu Button & Menubar Pattern](./accessibility-engineering.md#accessible-menu-button-menubar-pattern) · [Accessible Tree View & Treegrid Pattern](./accessibility-engineering.md#accessible-tree-view-treegrid-pattern) · [Recognition Over Recall](../ui-ux/ux-psychology.md#recognition-over-recall) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility)
+
+---
+
+## Accessible Slider & Multi-Thumb Range Pattern
+
+Build custom single- or multi-thumb range sliders with `role="slider"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, human-readable `aria-valuetext` (e.g., `"$50"`), and `Arrow`/`PageUp`/`PageDown`/`Home`/`End` keyboard steps (preferring native `<input type="range">` for single thumbs).
+
+**Prompt Example:**
+
+```text
+Implement the dual-thumb price filter following the WAI-ARIA APG Multi-Thumb Slider pattern: give each thumb `role="slider"`, dynamic min/max bounds so thumbs cannot cross, `aria-valuetext` formatted as currency, and 10x step jumps on `PageUp`/`PageDown`.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [`:focus-visible` Focus Ring Styling](./accessibility-engineering.md#focus-visible-focus-ring-styling) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Direct Manipulation](../ui-ux/interaction-patterns.md#direct-manipulation) · [Touch Target Sizing](../ui-ux/information-architecture-and-systems.md#touch-target-sizing)
+
+---
+
+## SPA Route-Change Focus & Announcement
+
+Because client-side router transitions do not trigger full browser page reloads, explicitly update `document.title` and either move focus programmatically to the new route's `<h1>` / `<main tabindex="-1">` or announce the destination in a live region.
+
+**Prompt Example:**
+
+```text
+Add a router navigation effect that updates `document.title` on every client-side route change, moves focus to the new page's `<main tabindex="-1">` (or `<h1>`) without showing a mouse focus ring, and announces the page title via a polite live region.
+```
+
+**Tags:** `frontend` `accessibility` `keyboard`
+
+**Related Terms:** [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [ARIA Live Regions](./accessibility-engineering.md#aria-live-regions) · [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Semantic Landmark Regions](./accessibility-engineering.md#semantic-landmark-regions) · [Wayfinding](../ui-ux/information-architecture-and-systems.md#wayfinding) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing)
+
+---
+
+## Current Item Indication (`aria-current`)
+
+Convey the active item in navigation menus, breadcrumbs, pagination, calendars, or multi-step wizards programmatically with `aria-current="page"`, `"step"`, or `"date"` rather than relying solely on visual active CSS classes.
+
+**Prompt Example:**
+
+```text
+Update the sidebar navigation, breadcrumb trail, and checkout stepper to apply `aria-current="page"` on the active route link and `aria-current="step"` on the active wizard step instead of styling an `.is-active` class alone.
+```
+
+**Tags:** `frontend` `accessibility` `aria`
+
+**Related Terms:** [Semantic Landmark Regions](./accessibility-engineering.md#semantic-landmark-regions) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Wayfinding](../ui-ux/information-architecture-and-systems.md#wayfinding) · [Adaptive Navigation Rail](../ui-ux/information-architecture-and-systems.md#adaptive-navigation-rail)

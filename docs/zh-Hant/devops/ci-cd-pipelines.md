@@ -33,6 +33,10 @@ tags:
 - [Monorepo 受影響目標執行 (Monorepo Affected-Target Execution)](#monorepo-受影響目標執行-monorepo-affected-target-execution)
 - [遠端建置快取 (Remote Build Cache)](#遠端建置快取-remote-build-cache)
 - [左移管線品質閘道 (Shift-Left Pipeline Quality Gates)](#左移管線品質閘道-shift-left-pipeline-quality-gates)
+- [政策即程式碼（OPA / Kyverno 閘道） (Policy as Code (OPA / Kyverno Gates))](#政策即程式碼opa-kyverno-閘道-policy-as-code-opa-kyverno-gates)
+- [建置、發布、執行階段嚴格分離 (Strict Build, Release, Run Stage Separation)](#建置發布執行階段嚴格分離-strict-build-release-run-stage-separation)
+- [自動化金絲雀分析（ACA） (Automated Canary Analysis (ACA))](#自動化金絲雀分析aca-automated-canary-analysis-aca)
+- [綠燈自動發布（Push-on-Green） (Push-on-Green Continuous Release)](#綠燈自動發布push-on-green-push-on-green-continuous-release)
 
 ---
 
@@ -64,7 +68,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `performance` `caching`
 
-**相關術語:** [Docker 映像層快取](./containers-and-orchestration.md#docker-映像層快取-docker-layer-caching) · [遠端建置快取](./ci-cd-pipelines.md#遠端建置快取-remote-build-cache) · [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning)
+**相關術語:** [Docker 映像層快取](./containers-and-orchestration.md#docker-映像層快取-docker-layer-caching) · [遠端建置快取](./ci-cd-pipelines.md#遠端建置快取-remote-build-cache) · [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [PRPL 效能架構模式](../frontend/performance.md#prpl-效能架構模式-prpl-pattern)
 
 ---
 
@@ -176,7 +180,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `supply-chain` `security`
 
-**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [單次建置、跨環境晉升](./ci-cd-pipelines.md#單次建置跨環境晉升-build-once-promote-everywhere) · [映像檔摘要釘選](./containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) · [二進位授權與准入控制（Binary Authorization）](../security/hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) · [Ed25519 數位簽章](../security/cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures)
+**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [單次建置、跨環境晉升](./ci-cd-pipelines.md#單次建置跨環境晉升-build-once-promote-everywhere) · [映像檔摘要釘選](./containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) · [二進位授權與准入控制（Binary Authorization）](../security/hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) · [Ed25519 數位簽章](../security/cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) · [LLM 供應鏈漏洞（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-供應鏈漏洞owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 
 ---
 
@@ -224,7 +228,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `security` `infrastructure`
 
-**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [密封式測試](../testing/test-architecture.md#密封式測試-hermetic-test) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](../security/hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution)
+**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [密封式測試](../testing/test-architecture.md#密封式測試-hermetic-test) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](../security/hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) · [測試執行資源爭奪戰](../testing/failure-modes-and-anti-patterns.md#測試執行資源爭奪戰-test-run-war)
 
 ---
 
@@ -240,7 +244,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `deployment` `reliability`
 
-**相關術語:** [合併佇列](./ci-cd-pipelines.md#合併佇列-merge-queue) · [遠端狀態鎖定](./deployment-and-release.md#遠端狀態鎖定-remote-state-locking)
+**相關術語:** [合併佇列](./ci-cd-pipelines.md#合併佇列-merge-queue) · [遠端狀態鎖定](./deployment-and-release.md#遠端狀態鎖定-remote-state-locking) · [測試執行資源爭奪戰](../testing/failure-modes-and-anti-patterns.md#測試執行資源爭奪戰-test-run-war)
 
 ---
 
@@ -304,4 +308,68 @@ tags:
 
 **標籤:** `devops` `ci-cd` `quality` `security`
 
-**相關術語:** [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates) · [提交前機密掃描與推送保護](../security/cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
+**相關術語:** [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates) · [提交前機密掃描與推送保護](../security/cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [評估驅動開發（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評估驅動開發eval-driven-development-eval-driven-development-edd) · [窄範圍整合測試](../testing/test-architecture.md#窄範圍整合測試-narrow-integration-test)
+
+---
+
+## 政策即程式碼（OPA / Kyverno 閘道） (Policy as Code (OPA / Kyverno Gates))
+
+將安全、合規與維運護欄撰寫為受版本控制、可由機器自動評估的政策檔案（如 OPA Rego、Conftest、Kyverno），同時在 CI 階段驗證 Terraform/Kubernetes 清單並於叢集准入階段強制攔截違規部署。
+
+**Prompt 範例:**
+
+```text
+請撰寫 OPA Rego 規則以落實政策即程式碼（Policy as Code，於 CI 以 `conftest` 檢查並於叢集以 Gatekeeper/Kyverno 執行）：拒絕任何缺少 `runAsNonRoot: true`、`resources.limits` 或 `@sha256:` 摘要釘選的 Kubernetes Deployment。
+```
+
+**標籤:** `devops` `ci-cd` `security` `governance`
+
+**相關術語:** [左移管線品質閘道](./ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates) · [二進位授權與准入控制（Binary Authorization）](../security/hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) · [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [非 Root 容器執行身分](./containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [映像檔摘要釘選](./containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege)
+
+---
+
+## 建置、發布、執行階段嚴格分離 (Strict Build, Release, Run Stage Separation)
+
+在將原始碼編譯為建置產物（Build）、結合環境設定產生不可變版本編號的發布（Release）、以及啟動執行行程（Run）之間建立不可變邊界，嚴格禁止在執行階段修改程式碼或線上修補。
+
+**Prompt 範例:**
+
+```text
+請重構 CI/CD 流程以落實建置、發布、執行階段嚴格分離（Build, Release, Run Separation）：在 Build 階段編譯並推送不可變 OCI 映像檔、在 Release 階段綁定環境設定產生版本化發布清單，並禁止容器啟動腳本內執行 `npm install` 或編譯資產。
+```
+
+**標籤:** `devops` `ci-cd` `twelve-factor` `release-management`
+
+**相關術語:** [單次建置、跨環境晉升](./ci-cd-pipelines.md#單次建置跨環境晉升-build-once-promote-everywhere) · [環境變數注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [密封式建置](./ci-cd-pipelines.md#密封式建置-hermetic-build) · [建置產物與映像層密鑰外洩](../security/failure-modes-and-anti-patterns.md#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom)
+
+---
+
+## 自動化金絲雀分析（ACA） (Automated Canary Analysis (ACA))
+
+以自動化統計檢定（如透過 Kayenta 或 Argo Rollouts `AnalysisTemplate` 執行 Mann-Whitney U 檢定）取代人工盯盤，自動比對金絲雀與基準組 Pod 的延遲、錯誤率與飽和度 SLI，客觀決定晉升或中止回滾。
+
+**Prompt 範例:**
+
+```text
+請撰寫 Argo Rollouts `AnalysisTemplate` 實作自動化金絲雀分析（Automated Canary Analysis）：每隔 2 分鐘共 5 輪比對金絲雀與基準組的 Prometheus `http_request_duration_seconds` p99 與 5xx 錯誤率，偵測到統計顯著退化即自動中止並回滾。
+```
+
+**標籤:** `devops` `ci-cd` `sre` `progressive-delivery`
+
+**相關術語:** [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [漸進式交付](./deployment-and-release.md#漸進式交付-progressive-delivery) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [服務水準指標（SLI）](./observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [門檻測試（品質閘門）](../testing/reliability-and-test-quality.md#門檻測試品質閘門-threshold-test) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite)
+
+---
+
+## 綠燈自動發布（Push-on-Green） (Push-on-Green Continuous Release)
+
+每當提交通過完整的自動化測試與政策閘道即自動觸發建置、驗證與漸進式上線，將每次發布的變更批量維持在最小尺度，大幅縮短缺陷定位與回滾時間。
+
+**Prompt 範例:**
+
+```text
+請在 `main` 分支建置綠燈自動發布（Push-on-Green Release）管線：只要所有 PR 檢查、契約測試與錯誤預算閘道全數綠燈，即自動執行隔離建置並從 staging 漸進式發布至正式環境，移除人工發布列車簽核。
+```
+
+**標籤:** `devops` `ci-cd` `sre` `release-engineering`
+
+**相關術語:** [主幹開發模式](./ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [合併佇列](./ci-cd-pipelines.md#合併佇列-merge-queue) · [密封式建置](./ci-cd-pipelines.md#密封式建置-hermetic-build) · [自動化金絲雀分析（ACA）](./ci-cd-pipelines.md#自動化金絲雀分析aca-automated-canary-analysis-aca) · [錯誤預算政策與自動化發布凍結閘道](./observability-and-sre.md#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine)

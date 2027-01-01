@@ -34,6 +34,12 @@ tags:
 - [Sampling Parameters](#sampling-parameters)
 - [Instruction Hierarchy](#instruction-hierarchy)
 - [Model Distillation](#model-distillation)
+- [Predicted Outputs](#predicted-outputs)
+- [Reasoning Effort Tuning](#reasoning-effort-tuning)
+- [Structured Refusal Handling](#structured-refusal-handling)
+- [Reinforcement Fine-Tuning (RFT)](#reinforcement-fine-tuning-rft)
+- [Direct Preference Optimization (DPO)](#direct-preference-optimization-dpo)
+- [Deterministic Logic Offloading](#deterministic-logic-offloading)
 
 ---
 
@@ -322,3 +328,99 @@ Build a model distillation pipeline that logs verified frontier-model outputs fo
 **Tags:** `ai-engineering` `llm` `fine-tuning` `cost`
 
 **Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Batch Inference API](./llm-integration.md#batch-inference-api)
+
+---
+
+## Predicted Outputs
+
+Pass the known baseline text or code file alongside a generation request so the model's inference engine can validate unchanged spans in parallel and dramatically cut completion latency on localized edits and refactors.
+
+**Prompt Example:**
+
+```text
+Speed up our inline code-fix endpoint using Predicted Outputs: attach the current file contents in the `prediction` parameter when requesting targeted symbol renames, and measure p95 end-to-end latency against standard generation.
+```
+
+**Tags:** `ai-engineering` `llm` `performance`
+
+**Related Terms:** [Speculative Decoding](./llm-integration.md#speculative-decoding) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Token Streaming](./llm-integration.md#token-streaming) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
+
+---
+
+## Reasoning Effort Tuning
+
+Dynamically configure a reasoning model's internal thinking budget (such as `reasoning_effort` or thinking token limits) per route or task difficulty so routine queries stay fast while complex root-cause analysis gets deep deliberation.
+
+**Prompt Example:**
+
+```text
+Add per-route reasoning effort tuning to our LLM client: default to `low` reasoning effort for classification and formatting endpoints, escalate to `high` for multi-file debugging tasks, and log reasoning-token spend separately in telemetry.
+```
+
+**Tags:** `ai-engineering` `llm` `performance` `cost`
+
+**Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Agent Effort-Scaling Budget](./agent-workflows.md#agent-effort-scaling-budget) · [Graceful Degradation & Fallback](../backend/concurrency-resilience.md#graceful-degradation-fallback) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
+
+---
+
+## Structured Refusal Handling
+
+Explicitly inspect and branch on the model's dedicated `refusal` field when using schema-constrained Structured Outputs instead of assuming every HTTP 200 response contains a valid domain JSON payload.
+
+**Prompt Example:**
+
+```text
+Update our Structured Outputs wrapper to check `message.refusal` and `finish_reason === 'length'` before calling `JSON.parse`, mapping model refusals to a typed `PolicyRefusalError` with a safe user-facing fallback message.
+```
+
+**Tags:** `ai-engineering` `llm` `reliability`
+
+**Related Terms:** [Structured Outputs](./llm-integration.md#structured-outputs) · [Calibrated Abstention](./evaluation-and-guardrails.md#calibrated-abstention) · [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state)
+
+---
+
+## Reinforcement Fine-Tuning (RFT)
+
+Post-train a reasoning model using programmatic reward graders over verifiable tasks rather than static reference answers, enabling the model to learn domain-specific reasoning chains from relatively small labeled datasets.
+
+**Prompt Example:**
+
+```text
+Prepare a Reinforcement Fine-Tuning (RFT) training job for our compiler-error repair task: pair 300 real failing build prompts with a deterministic Python grader that scores candidate patches by unit-test pass rate and diff minimality.
+```
+
+**Tags:** `ai-engineering` `llm` `fine-tuning`
+
+**Related Terms:** [Model Distillation](./llm-integration.md#model-distillation) · [Tiered Eval Graders (Code, Model, Human)](./evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [Direct Preference Optimization (DPO)](./llm-integration.md#direct-preference-optimization-dpo)
+
+---
+
+## Direct Preference Optimization (DPO)
+
+Align a model's tone, formatting preferences, or policy boundaries directly from pairs of preferred and rejected completions without training a separate reward model or running unstable reinforcement learning loops.
+
+**Prompt Example:**
+
+```text
+Export a Direct Preference Optimization (DPO) dataset from our human-reviewed support replies—pairing each accepted concise answer (`preferred_output`) against the overly verbose draft (`non_preferred_output`)—and validate JSONL formatting before upload.
+```
+
+**Tags:** `ai-engineering` `llm` `fine-tuning`
+
+**Related Terms:** [Reinforcement Fine-Tuning (RFT)](./llm-integration.md#reinforcement-fine-tuning-rft) · [Model Distillation](./llm-integration.md#model-distillation) · [Pairwise Evaluation](./evaluation-and-guardrails.md#pairwise-evaluation)
+
+---
+
+## Deterministic Logic Offloading
+
+Replace unnecessary LLM calls with deterministic software—regexes, AST parsers, lookup tables, rule engines, or lightweight classifiers—wherever generative reasoning is unneeded, slashing latency, cost, and behavioral variance.
+
+**Prompt Example:**
+
+```text
+Audit our document-ingestion pipeline for deterministic logic offloading: replace the LLM-based date extraction, file-type routing, and invoice total verification steps with deterministic parsers and arithmetic assertions, reserving the LLM strictly for free-text clause summarization.
+```
+
+**Tags:** `ai-engineering` `llm` `performance` `architecture`
+
+**Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Pipes and Filters Pattern](../backend/system-architecture.md#pipes-and-filters-pattern) · [Property-Based Testing (PBT)](../testing/boundary-and-contract-testing.md#property-based-testing-pbt)

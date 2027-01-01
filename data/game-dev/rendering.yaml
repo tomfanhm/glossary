@@ -372,6 +372,7 @@ terms:
       - shader-variant-stripping
       - interaction-to-next-paint
       - gpu-composited-animations
+      - long-animation-frames-api
     translations:
       en:
         name: Frame Budget & Flamegraph Profiling

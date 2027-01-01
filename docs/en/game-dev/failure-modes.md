@@ -34,6 +34,8 @@ tags:
 - [Implicit Update-Order Coupling (Script Execution Race)](#implicit-update-order-coupling-script-execution-race)
 - [Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern)](#frame-rate-dependent-gameplay-uncoupled-delta-time-anti-pattern)
 - [Progression Softlock & Geometry Out-of-Bounds Clip](#progression-softlock-geometry-out-of-bounds-clip)
+- [Explicit Euler Energy Blowup (Integrator Instability)](#explicit-euler-energy-blowup-integrator-instability)
+- [UDP Amplification & Spoofed-Source Flood](#udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -322,3 +324,35 @@ Harden the quest and checkpoint systems against progression softlocks: make ques
 **Tags:** `game-dev` `failure-modes` `mechanics` `edge-cases`
 
 **Related Terms:** [State Machine](./mechanics.md#state-machine) · [Continuous Collision Detection (CCD)](./physics.md#continuous-collision-detection-ccd) · [Command Pattern for Input & Replays](./mechanics.md#command-pattern-for-input-replays) · [Model-Based / State Machine Testing](../testing/boundary-and-contract-testing.md#model-based-state-machine-testing) · [Idempotency](../backend/api-design.md#idempotency)
+
+---
+
+## Explicit Euler Energy Blowup (Integrator Instability)
+
+A numerical instability caused by advancing position with the old velocity before updating velocity (`x += v * dt; v += a * dt`) on springs, orbits, or stiff forces, artificially injecting energy every tick until oscillations diverge exponentially into `NaN` or infinity.
+
+**Prompt Example:**
+
+```text
+Fix the spring suspension and rope oscillation blowup by replacing explicit Euler (`x += v * dt; v += a * dt`) with semi-implicit Euler (`v += a * dt; x += v * dt`) or Verlet integration inside a fixed timestep, and clamp maximum restoring force per substep.
+```
+
+**Tags:** `game-dev` `failure-modes` `physics` `simulation`
+
+**Related Terms:** [Semi-Implicit (Symplectic) Euler Integration](./physics.md#semi-implicit-symplectic-euler-integration) · [Runge-Kutta 4th-Order (RK4) Integration](./physics.md#runge-kutta-4th-order-rk4-integration) · [Solver Explosion & Deep-Penetration Jitter](./failure-modes.md#solver-explosion-deep-penetration-jitter) · [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [Property-Based Testing (PBT)](../testing/boundary-and-contract-testing.md#property-based-testing-pbt) · [Floating-Point Equality Trap](../testing/failure-modes-and-anti-patterns.md#floating-point-equality-trap)
+
+---
+
+## UDP Amplification & Spoofed-Source Flood
+
+A network security failure where a custom UDP game server replies with a larger handshake or server-info packet to a small unauthenticated request—allowing attackers to spoof a victim's IP and abuse the game server as a DDoS reflection amplifier or exhaust server connection slots.
+
+**Prompt Example:**
+
+```text
+Eliminate UDP amplification and connection-slot exhaustion on the game server: reject unauthenticated connection requests smaller than `1200` bytes (forcing client padding larger than any server reply) and validate a stateless challenge token before allocating per-client memory.
+```
+
+**Tags:** `game-dev` `failure-modes` `networking` `security`
+
+**Related Terms:** [UDP Connect Token & Challenge-Response Handshake](./networking.md#udp-connect-token-challenge-response-handshake) · [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding) · [Proxy Header Spoofing (`X-Forwarded-For` Trust)](../security/failure-modes-and-anti-patterns.md#proxy-header-spoofing-x-forwarded-for-trust) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth)

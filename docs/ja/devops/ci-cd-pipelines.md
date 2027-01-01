@@ -33,6 +33,10 @@ tags:
 - [モノレポ影響範囲実行 (Monorepo Affected-Target Execution)](#モノレポ影響範囲実行-monorepo-affected-target-execution)
 - [リモートビルドキャッシュ (Remote Build Cache)](#リモートビルドキャッシュ-remote-build-cache)
 - [シフトレフト品質ゲート (Shift-Left Pipeline Quality Gates)](#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+- [Policy as Code（OPA／Kyvernoゲート） (Policy as Code (OPA / Kyverno Gates))](#policy-as-codeopakyvernoゲート-policy-as-code-opa-kyverno-gates)
+- [ビルド・リリース・実行ステージの厳格分離 (Strict Build, Release, Run Stage Separation)](#ビルドリリース実行ステージの厳格分離-strict-build-release-run-stage-separation)
+- [自動カナリア分析（ACA） (Automated Canary Analysis (ACA))](#自動カナリア分析aca-automated-canary-analysis-aca)
+- [プッシュオングリーン継続リリース（Push-on-Green） (Push-on-Green Continuous Release)](#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release)
 
 ---
 
@@ -64,7 +68,7 @@ GitHub Actionsで `actions/cache@v4` を使ったパイプラインキャッシ�
 
 **タグ:** `devops` `ci-cd` `performance` `caching`
 
-**関連用語:** [Dockerレイヤーキャッシュ](./containers-and-orchestration.md#dockerレイヤーキャッシュ-docker-layer-caching) · [リモートビルドキャッシュ](./ci-cd-pipelines.md#リモートビルドキャッシュ-remote-build-cache) · [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning)
+**関連用語:** [Dockerレイヤーキャッシュ](./containers-and-orchestration.md#dockerレイヤーキャッシュ-docker-layer-caching) · [リモートビルドキャッシュ](./ci-cd-pipelines.md#リモートビルドキャッシュ-remote-build-cache) · [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [PRPLパターン](../frontend/performance.md#prplパターン-prpl-pattern)
 
 ---
 
@@ -176,7 +180,7 @@ CIビルド時にコンテナイメージやバイナリへ暗号署名（OIDC�
 
 **タグ:** `devops` `ci-cd` `supply-chain` `security`
 
-**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [イメージダイジェスト固定](./containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [バイナリ認可とアドミッション制御](../security/hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [Ed25519デジタル署名](../security/cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures)
+**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [イメージダイジェスト固定](./containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [バイナリ認可とアドミッション制御](../security/hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [Ed25519デジタル署名](../security/cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [LLMサプライチェーン脆弱性（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 
 ---
 
@@ -224,7 +228,7 @@ Kubernetes上でGitHub Actions Runner Controller（ARC）の `AutoscalingRunnerS
 
 **タグ:** `devops` `ci-cd` `security` `infrastructure`
 
-**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [密閉テスト（Hermetic Test）](../testing/test-architecture.md#密閉テストhermetic-test-hermetic-test) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution)
+**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [密閉テスト（Hermetic Test）](../testing/test-architecture.md#密閉テストhermetic-test-hermetic-test) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [テスト実行競合（テストラン・ウォー）](../testing/failure-modes-and-anti-patterns.md#テスト実行競合テストランウォー-test-run-war)
 
 ---
 
@@ -240,7 +244,7 @@ GitHub Actionsにパイプライン同時実行制御（Pipeline Concurrency Con
 
 **タグ:** `devops` `ci-cd` `deployment` `reliability`
 
-**関連用語:** [マージキュー](./ci-cd-pipelines.md#マージキュー-merge-queue) · [リモートステートロック](./deployment-and-release.md#リモートステートロック-remote-state-locking)
+**関連用語:** [マージキュー](./ci-cd-pipelines.md#マージキュー-merge-queue) · [リモートステートロック](./deployment-and-release.md#リモートステートロック-remote-state-locking) · [テスト実行競合（テストラン・ウォー）](../testing/failure-modes-and-anti-patterns.md#テスト実行競合テストランウォー-test-run-war)
 
 ---
 
@@ -304,4 +308,68 @@ PR用CIにシフトレフト品質ゲート（Shift-Left Pipeline Quality Gates�
 
 **タグ:** `devops` `ci-cd` `quality` `security`
 
-**関連用語:** [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [プリコミットシークレットスキャンとプッシュ保護](../security/cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
+**関連用語:** [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [プリコミットシークレットスキャンとプッシュ保護](../security/cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [評価駆動開発（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評価駆動開発eval-driven-development-eval-driven-development-edd) · [ナロー統合テスト](../testing/test-architecture.md#ナロー統合テスト-narrow-integration-test)
+
+---
+
+## Policy as Code（OPA／Kyvernoゲート） (Policy as Code (OPA / Kyverno Gates))
+
+セキュリティ・コンプライアンス・運用ガードレールをバージョン管理された機械検証可能なポリシー（OPA Rego・Conftest・Kyverno）としてコード化し、CIでのIaC/マニフェスト検証とクラスタのアドミッション制御の双方で強制する手法。
+
+**プロンプト例:**
+
+```text
+Policy as CodeとしてOPA Regoポリシーを作成し、CIの `conftest` とクラスタ内Gatekeeper/Kyvernoの両方で `runAsNonRoot: true`・`resources.limits`・`@sha256:` ダイジェスト固定が欠落したKubernetes Deploymentを拒否してください。
+```
+
+**タグ:** `devops` `ci-cd` `security` `governance`
+
+**関連用語:** [シフトレフト品質ゲート](./ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates) · [バイナリ認可とアドミッション制御](../security/hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [非Rootコンテナ実行ユーザー](./containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [イメージダイジェスト固定](./containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege)
+
+---
+
+## ビルド・リリース・実行ステージの厳格分離 (Strict Build, Release, Run Stage Separation)
+
+ソースからビルド成果物を作る「ビルド」、環境設定と結合して一意の不変バージョンを作る「リリース」、プロセスを起動する「実行」の3段階を厳格に分離し、実行時のコード変更やホットパッチを禁止するTwelve-Factor原則。
+
+**プロンプト例:**
+
+```text
+CI/CDをビルド・リリース・実行ステージの厳格分離（Build, Release, Run Separation）へ再設計してください。Buildジョブで不変OCIイメージを生成し、Releaseジョブで環境ConfigMapと結合してバージョン付きリリースを作成し、コンテナ起動時の `npm install` やビルド処理を禁止してください。
+```
+
+**タグ:** `devops` `ci-cd` `twelve-factor` `release-management`
+
+**関連用語:** [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [ハーメティックビルド](./ci-cd-pipelines.md#ハーメティックビルド-hermetic-build) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom)
+
+---
+
+## 自動カナリア分析（ACA） (Automated Canary Analysis (ACA))
+
+カナリアリリース時の目視ダッシュボード確認を排し、カナリア群とベースライン群のレイテンシ・エラー率・飽和度SLIを統計検定（KayentaやArgo Rolloutsの `AnalysisTemplate` 等）で自動比較して昇格・ロールバックを判定する仕組み。
+
+**プロンプト例:**
+
+```text
+自動カナリア分析（Automated Canary Analysis）用のArgo Rollouts `AnalysisTemplate` を作成してください。カナリアとベースラインのPrometheus `http_request_duration_seconds` p99および5xx率を2分間隔で5回比較し、劣化検知時に自動ロールバックするようにしてください。
+```
+
+**タグ:** `devops` `ci-cd` `sre` `progressive-delivery`
+
+**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [プログレッシブデリバリー](./deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [サービスレベル指標（SLI）](./observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [しきい値テスト（スレッショルドテスト）](../testing/reliability-and-test-quality.md#しきい値テストスレッショルドテスト-threshold-test) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite)
+
+---
+
+## プッシュオングリーン継続リリース（Push-on-Green） (Push-on-Green Continuous Release)
+
+自動テストとポリシーゲートをすべて通過したコミットを人手承認なしで自動的にビルド・検証・段階リリースするSREリリース工学プラクティス。変更バッチを極小化し、障害切り分けとロールバックを高速化する。
+
+**プロンプト例:**
+
+```text
+`main` ブランチ向けにプッシュオングリーン継続リリース（Push-on-Green Release）パイプラインを構成してください。全PRチェック・コントラクトテスト・エラーバジェットゲートがグリーンなら、手動リリース承認なしでハーメチックビルドとstagingから本番への段階展開を自動実行してください。
+```
+
+**タグ:** `devops` `ci-cd` `sre` `release-engineering`
+
+**関連用語:** [トランクベース開発](./ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [マージキュー](./ci-cd-pipelines.md#マージキュー-merge-queue) · [ハーメティックビルド](./ci-cd-pipelines.md#ハーメティックビルド-hermetic-build) · [自動カナリア分析（ACA）](./ci-cd-pipelines.md#自動カナリア分析aca-automated-canary-analysis-aca) · [エラーバジェットポリシーと自動リリース凍結ゲート](./observability-and-sre.md#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine)

@@ -157,6 +157,7 @@ terms:
       - infrastructure-as-code
       - blue-green-deployment
       - drift-detection
+      - deployment-stamps
     translations:
       en:
         name: Immutable Infrastructure
@@ -207,6 +208,7 @@ terms:
       - infrastructure-as-code
       - gitops
       - declarative-reconciliation
+      - external-configuration-store
     translations:
       en:
         name: Infrastructure Drift Detection
@@ -232,6 +234,7 @@ terms:
       - remote-state-locking
       - drift-detection
       - immutable-infrastructure
+      - deployment-stamps
     translations:
       en:
         name: Infrastructure as Code (IaC)
@@ -282,6 +285,9 @@ terms:
       - gitops
       - helm-chart-templating
       - ephemeral-testcontainers
+      - broad-stack-test
+      - component-test
+      - automated-teardown
     translations:
       en:
         name: Ephemeral Preview Environment
@@ -334,6 +340,7 @@ terms:
       - feature-flags
       - automated-rollback
       - traffic-shadowing
+      - gateway-routing
     translations:
       en:
         name: Progressive Delivery
@@ -388,6 +395,10 @@ terms:
       - graceful-shutdown
       - secret-rotation
       - lock-queue-amplification
+      - geode-pattern
+      - virtual-patching-waf-rules
+      - incremental-static-regeneration
+      - service-worker-caching-strategies
     translations:
       en:
         name: Zero-Downtime Deployment
@@ -462,6 +473,8 @@ terms:
       - secrets-manager-injection
       - secrets-in-build-artifacts
       - immutable-infrastructure
+      - external-configuration-store
+      - secret-rotation
     translations:
       en:
         name: Environment-Injected Configuration (12-Factor Config)
@@ -487,6 +500,8 @@ terms:
       - twelve-factor-env-config
       - stateless-share-nothing-process
       - service-discovery-dns
+      - connection-pooling
+      - external-configuration-store
     translations:
       en:
         name: Backing Services as Attached Resources
@@ -513,6 +528,8 @@ terms:
       - ephemeral-testcontainers
       - database-dialect-parity-gap
       - ephemeral-environment
+      - database-sandbox
+      - chained-tests
     translations:
       en:
         name: Dev/Prod Environment Parity
@@ -539,6 +556,7 @@ terms:
       - immutable-infrastructure
       - twelve-factor-env-config
       - init-container
+      - idempotent-background-jobs
     translations:
       en:
         name: One-Off Admin & Migration Processes
@@ -565,6 +583,7 @@ terms:
       - infrastructure-as-code
       - helm-chart-templating
       - kubernetes-operator-pattern
+      - test-harness
     translations:
       en:
         name: Internal Developer Platform (Platform Engineering Golden Paths)

@@ -479,6 +479,8 @@ terms:
       - eval-gated-ci
       - pass-at-k
       - eval-driven-development
+      - regression-test-guard
+      - threshold-test
     translations:
       en:
         name: Capability vs. Regression Evals
@@ -504,6 +506,8 @@ terms:
       - trajectory-evaluation
       - judge-bias-in-evals
       - transcript-review-calibration
+      - test-oracle-problem
+      - testing-trophy
     translations:
       en:
         name: Tiered Eval Graders (Code, Model, Human)
@@ -529,6 +533,9 @@ terms:
       - eval-gated-ci
       - capability-vs-regression-evals
       - prompt-versioning
+      - specification-by-example
+      - regression-test-guard
+      - shift-left-pipeline-checks
     translations:
       en:
         name: Eval-Driven Development (EDD)
@@ -554,6 +561,9 @@ terms:
       - prompt-pii-redaction
       - eval-golden-dataset
       - capability-vs-regression-evals
+      - distributed-tracing
+      - opentelemetry-instrumentation
+      - regression-test-guard
     translations:
       en:
         name: Production-Trace Eval Flywheel
@@ -579,6 +589,10 @@ terms:
       - indirect-prompt-injection
       - structured-outputs
       - tool-sandboxing
+      - output-encoding-sanitization
+      - parameterized-queries
+      - command-injection-shell-interpolation
+      - trusted-types-dom-xss
     translations:
       en:
         name: Improper Output Handling Defense
@@ -604,6 +618,8 @@ terms:
       - tiered-eval-graders
       - judge-bias-in-evals
       - llm-tracing
+      - test-oracle-problem
+      - approval-testing
     translations:
       en:
         name: Eval Transcript Review & Grader Calibration

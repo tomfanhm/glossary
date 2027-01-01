@@ -200,6 +200,7 @@ terms:
       - principle-of-least-privilege
       - confused-deputy-problem
       - broken-function-level-authorization
+      - oauth-token-exchange
     translations:
       en:
         name: Confused Deputy in Agent Tooling
@@ -485,6 +486,8 @@ terms:
       - human-in-the-loop
       - tool-sandboxing
       - principle-of-least-privilege
+      - fail-closed-authorization
+      - oauth-token-exchange
     translations:
       en:
         name: Excessive Agency (OWASP LLM06)
@@ -510,6 +513,8 @@ terms:
       - instruction-hierarchy
       - prompt-injection-defense
       - input-output-guardrails
+      - secrets-manager-injection
+      - defense-in-depth
     translations:
       en:
         name: System Prompt Leakage (OWASP LLM07)
@@ -535,6 +540,8 @@ terms:
       - unbounded-fanout-cost-explosion
       - token-budgeting
       - rate-limiting
+      - graphql-query-depth-limiting
+      - resource-requests-and-limits
     translations:
       en:
         name: Unbounded Consumption & Denial of Wallet (OWASP LLM10)
@@ -560,6 +567,9 @@ terms:
       - indirect-prompt-injection
       - vector-and-embedding-security
       - eval-golden-dataset
+      - threat-modeling-stride
+      - tamper-evident-audit-log
+      - quarantine-pattern
     translations:
       en:
         name: Data & Model Poisoning (OWASP LLM04)
@@ -585,6 +595,9 @@ terms:
       - model-context-protocol
       - tool-sandboxing
       - sbom
+      - dependency-pinning-lockfile
+      - artifact-signing
+      - image-digest-pinning
     translations:
       en:
         name: LLM Supply Chain Vulnerabilities (OWASP LLM03)

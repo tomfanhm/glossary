@@ -34,6 +34,10 @@ tags:
 - [Mutable Tag Drift (`:latest` Anti-Pattern)](#mutable-tag-drift-latest-anti-pattern)
 - [CI Build Cache Poisoning & Cross-Branch Contamination](#ci-build-cache-poisoning-cross-branch-contamination)
 - [Clock Skew & Silent Certificate Expiry Cliff](#clock-skew-silent-certificate-expiry-cliff)
+- [Cascading Overload Failure (Domino Collapse)](#cascading-overload-failure-domino-collapse)
+- [Sticky-Session & Local-Disk State Coupling (Anti-Pattern)](#sticky-session-local-disk-state-coupling-anti-pattern)
+- [Slow Startup & Non-Disposable Process Anti-Pattern](#slow-startup-non-disposable-process-anti-pattern)
+- [Full-Mesh Connection Explosion (`M × N` Scaling Wall)](#full-mesh-connection-explosion-m-n-scaling-wall)
 
 ---
 
@@ -322,3 +326,67 @@ Eliminate clock skew and silent certificate expiry cliffs: verify chrony/NTP syn
 **Tags:** `devops` `sre` `security` `tls` `failure-mode`
 
 **Related Terms:** [Mutual TLS (mTLS)](../security/authentication-and-access-control.md#mutual-tls-mtls) · [Dead Man's Switch (Watchdog Alert)](./observability-and-sre.md#dead-mans-switch-watchdog-alert) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Clock Skew & Non-Monotonic Wall-Clock Bugs](../backend/concurrency-resilience.md#clock-skew-non-monotonic-wall-clock-bugs) · [Clock & Calendar Boundary Flakiness](../testing/failure-modes-and-anti-patterns.md#clock-calendar-boundary-flakiness)
+
+---
+
+## Cascading Overload Failure (Domino Collapse)
+
+When one replica or availability zone fails, traffic shifts onto remaining peers—pushing them past saturation into unbounded queue buildup, thread/GC exhaustion, and domino-style collapse across the entire fleet unless bounded queues, N+2 headroom, and load shedding intervene.
+
+**Prompt Example:**
+
+```text
+Harden our order-processing tier against cascading overload failure: enforce bounded in-memory request queues with immediate HTTP 503 rejection when full, propagate tight RPC deadlines, enable client-side adaptive throttling, and verify N+2 zone-loss capacity headroom.
+```
+
+**Tags:** `devops` `sre` `resilience` `overload-protection` `failure-mode`
+
+**Related Terms:** [Metastable Failure & Retry Amplification](./failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Load Shedding](../backend/concurrency-resilience.md#load-shedding) · [Client-Side Adaptive Throttling](./observability-and-sre.md#client-side-adaptive-throttling) · [Request Criticality Tiers & Priority Shedding](./observability-and-sre.md#request-criticality-tiers-priority-shedding) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Queue-Based Load Leveling Pattern](../backend/concurrency-resilience.md#queue-based-load-leveling-pattern) · [Bulkhead Isolation Pattern](../backend/concurrency-resilience.md#bulkhead-isolation-pattern) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget)
+
+---
+
+## Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
+
+Storing login sessions, uploaded files, or in-process locks inside container RAM or local disk forces sticky load-balancer routing and causes silent user logouts, data loss, and hot-spot skew whenever pods scale down, restart, or evict.
+
+**Prompt Example:**
+
+```text
+Audit our web backend for sticky-session and local-disk state coupling: remove cookie-affinity Ingress annotations, replace local `multer` disk uploads and in-memory rate-limit counters with S3 and Redis, and verify zero session drops during a rolling pod restart.
+```
+
+**Tags:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**Related Terms:** [Stateless Share-Nothing Process Architecture](./containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Backing Services as Attached Resources](./deployment-and-release.md#backing-services-as-attached-resources) · [Horizontal Pod Autoscaler (HPA)](./containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Rolling Update](./deployment-and-release.md#rolling-update) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading) · [Distributed Lock & Fencing Tokens](../backend/concurrency-resilience.md#distributed-lock-fencing-tokens)
+
+---
+
+## Slow Startup & Non-Disposable Process Anti-Pattern
+
+Processes that take minutes to boot (running inline DB migrations, synchronously warming giant caches, or compiling assets on startup) or ignore `SIGTERM` break elastic autoscaling, stall rolling deployments, and drop in-flight work during node drains.
+
+**Prompt Example:**
+
+```text
+Fix our slow-startup disposability violations: extract DB migrations into a pre-deploy `Job`, lazy-load ML/lookup caches in the background after serving health checks, and add a `SIGTERM` handler that stops accepting new work and drains in-flight requests within 15 seconds.
+```
+
+**Tags:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**Related Terms:** [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Startup Probe](./containers-and-orchestration.md#startup-probe) · [Pod Termination & Endpoint Drain Race Condition](./failure-modes-and-anti-patterns.md#pod-termination-endpoint-drain-race-condition) · [One-Off Admin & Migration Processes](./deployment-and-release.md#one-off-admin-migration-processes) · [Autoscaler Thundering Herd & Cold-Start Oscillation](./failure-modes-and-anti-patterns.md#autoscaler-thundering-herd-cold-start-oscillation) · [Health Endpoint Monitoring Pattern](../backend/api-design.md#health-endpoint-monitoring-pattern)
+
+---
+
+## Full-Mesh Connection Explosion (`M × N` Scaling Wall)
+
+When every client pod opens persistent HTTP/2, gRPC, or database connections to every backend replica, scaling both tiers creates quadratic (`M × N`) socket, TLS memory, and health-check overhead that exhausts file descriptors and crashes services.
+
+**Prompt Example:**
+
+```text
+Eliminate the full-mesh connection explosion between our 300 API pods and 250 backend pods: introduce deterministic backend subsetting (`subsetSize = 25`) in our gRPC/Envoy client config and place PgBouncer in transaction-pooling mode in front of PostgreSQL.
+```
+
+**Tags:** `devops` `sre` `networking` `scalability` `failure-mode`
+
+**Related Terms:** [Deterministic Backend Subsetting](./containers-and-orchestration.md#deterministic-backend-subsetting) · [Dynamic Service Discovery & Endpoint Resolution](./containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Connection Pool Exhaustion & Nested Checkout Deadlock](../backend/database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock)

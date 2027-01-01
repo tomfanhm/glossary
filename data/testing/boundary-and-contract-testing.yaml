@@ -96,6 +96,8 @@ terms:
       - counterexample-shrinking
       - round-trip-invariant
       - state-machine-testing
+      - deterministic-llm-offloading
+      - explicit-euler-energy-blowup
     translations:
       en:
         name: Property-Based Testing (PBT)
@@ -286,6 +288,7 @@ terms:
       - ui-state-machine
       - trajectory-evaluation
       - state-machine
+      - hierarchical-state-machine
     translations:
       en:
         name: Model-Based / State Machine Testing
@@ -442,6 +445,8 @@ terms:
       - color-independent-signifiers
       - touch-target-sizing
       - div-soup-aria-overuse
+      - accessible-combobox-pattern
+      - spa-route-focus-management
     translations:
       en:
         name: Automated Accessibility Testing
@@ -467,6 +472,8 @@ terms:
       - table-driven-testing
       - approval-testing
       - boundary-value-analysis
+      - eval-driven-development
+      - contract-first-api
     translations:
       en:
         name: Specification by Example (Tests as Data)

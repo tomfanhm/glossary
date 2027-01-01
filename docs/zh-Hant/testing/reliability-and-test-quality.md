@@ -31,6 +31,13 @@ tags:
 - [測試預言機設計 (Test Oracle Design)](#測試預言機設計-test-oracle-design)
 - [斷言輪盤反模式 (Assertion Roulette)](#斷言輪盤反模式-assertion-roulette)
 - [記憶體與資源洩漏測試 (Memory & Resource Leak Testing)](#記憶體與資源洩漏測試-memory-resource-leak-testing)
+- [狀態驗證與行為驗證 (State vs. Behavior Verification)](#狀態驗證與行為驗證-state-vs-behavior-verification)
+- [自訂領域斷言 (Custom Assertion)](#自訂領域斷言-custom-assertion)
+- [防護斷言（前置驗證） (Guard Assertion)](#防護斷言前置驗證-guard-assertion)
+- [差量斷言 (Delta Assertion)](#差量斷言-delta-assertion)
+- [門檻測試（品質閘門） (Threshold Test)](#門檻測試品質閘門-threshold-test)
+- [單槽資源池測試法 (Single-Slot Resource Pool Testing)](#單槽資源池測試法-single-slot-resource-pool-testing)
+- [自動化資源拆卸 (Automated Teardown)](#自動化資源拆卸-automated-teardown)
 
 ---
 
@@ -46,7 +53,7 @@ tags:
 
 **標籤:** `testing` `flakiness` `ci`
 
-**相關術語:** [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [非同步輪詢斷言](./test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [合併佇列](../devops/ci-cd-pipelines.md#合併佇列-merge-queue) · [主幹開發模式](../devops/ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [Pass@k 與 Pass^k 可靠度指標](../ai-engineering/evaluation-and-guardrails.md#passk-與-passk-可靠度指標-passk-passk-reliability)
+**相關術語:** [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [非同步輪詢斷言](./test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [合併佇列](../devops/ci-cd-pipelines.md#合併佇列-merge-queue) · [主幹開發模式](../devops/ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [Pass@k 與 Pass^k 可靠度指標](../ai-engineering/evaluation-and-guardrails.md#passk-與-passk-可靠度指標-passk-passk-reliability) · [綠燈自動發布（Push-on-Green）](../devops/ci-cd-pipelines.md#綠燈自動發布push-on-green-push-on-green-continuous-release) · [錯誤預算政策與自動化發布凍結閘道](../devops/observability-and-sre.md#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -206,7 +213,7 @@ tags:
 
 **標籤:** `testing` `deployment` `ci`
 
-**相關術語:** [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release)
+**相關術語:** [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release) · [自動化金絲雀分析（ACA）](../devops/ci-cd-pipelines.md#自動化金絲雀分析aca-automated-canary-analysis-aca) · [綠燈自動發布（Push-on-Green）](../devops/ci-cd-pipelines.md#綠燈自動發布push-on-green-push-on-green-continuous-release) · [症狀導向告警（黑箱與白箱監控分工）](../devops/observability-and-sre.md#症狀導向告警黑箱與白箱監控分工-symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -222,7 +229,7 @@ tags:
 
 **標籤:** `testing` `bug-fix` `workflow`
 
-**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd)
+**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [評估驅動開發（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評估驅動開發eval-driven-development-eval-driven-development-edd) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [線上追蹤評估飛輪（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel) · [錯誤預算政策與自動化發布凍結閘道](../devops/observability-and-sre.md#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -238,7 +245,7 @@ tags:
 
 **標籤:** `testing` `specification` `verification`
 
-**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference)
+**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [分層評估評分器（Tiered Eval Graders）](../ai-engineering/evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human) · [評估軌跡審查與評分器校準（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -271,3 +278,115 @@ tags:
 **標籤:** `testing` `memory` `reliability`
 
 **相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [測試治具](./test-architecture.md#測試治具-test-harness) · [訂閱與監聽器清理](../frontend/performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [游離 DOM 樹記憶體洩漏（Detached DOM Leak）](../frontend/failure-modes-and-anti-patterns.md#游離-dom-樹記憶體洩漏detached-dom-leak-detached-dom-tree-memory-leak) · [OOMKill（退出碼 137）與記憶體上限震盪](../devops/failure-modes-and-anti-patterns.md#oomkill退出碼-137與記憶體上限震盪-oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## 狀態驗證與行為驗證 (State vs. Behavior Verification)
+
+在驗證受測系統執行後的結果狀態與回傳值（狀態驗證），與驗證協作者方法是否以特定參數被呼叫（行為驗證）之間做取捨；通常優先採用狀態驗證以降低重構脆弱性。
+
+**Prompt 範例:**
+
+```text
+請重寫 `cart-service.spec.ts`，以狀態驗證取代過度行為驗證（State vs. Behavior Verification）：移除 `expect(repo.save).toHaveBeenCalledWith(...)` 斷言，改用記憶體內假 Repository 並驗證最終持久化的購物車總額與明細。
+```
+
+**標籤:** `testing` `verification` `refactoring`
+
+**相關術語:** [模擬物件](./test-doubles-and-isolation.md#模擬物件-mock-object) · [測試間諜](./test-doubles-and-isolation.md#測試間諜-test-spy) · [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test) · [孤立型單元測試](./test-architecture.md#孤立型單元測試-solitary-unit-test) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) · [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling)
+
+---
+
+## 自訂領域斷言 (Custom Assertion)
+
+以領域語意命名、封裝多欄位或不變量檢查並附帶精準失敗診斷訊息的斷言輔助函式或比對器，可消除重複驗證樣板並防止斷言輪盤。
+
+**Prompt 範例:**
+
+```text
+請在 `tests/assertions/money.ts` 抽出自訂領域斷言（Custom Assertion）`expectValidMoneySplit(parts, totalCents)`，統一檢查總額守恆、整數分位與最大 1 分尾差，並在失敗時輸出精確差異。
+```
+
+**標籤:** `testing` `assertions` `readability`
+
+**相關術語:** [斷言輪盤反模式](./reliability-and-test-quality.md#斷言輪盤反模式-assertion-roulette) · [準備-執行-斷言（AAA）](./test-architecture.md#準備-執行-斷言aaa-arrange-act-assert-aaa) · [測試預言機設計](./reliability-and-test-quality.md#測試預言機設計-test-oracle-design)
+
+---
+
+## 防護斷言（前置驗證） (Guard Assertion)
+
+在主要執行或驗證步驟前先執行的前置條件斷言：若測試裝置狀態不符預期立即以明確訊息失敗，取代會悄悄略過斷言或引發晦澀空指標錯誤的 `if` 判斷。
+
+**Prompt 範例:**
+
+```text
+請在 `activation.spec.ts` 呼叫 `activateUser(user.id)` 之前加上防護斷言（Guard Assertion）`expect(user.status).toBe('pending')`，避免前置資料異常時產生誤導性的啟用失敗訊息。
+```
+
+**標籤:** `testing` `assertions` `diagnostics`
+
+**相關術語:** [測試內條件分支邏輯](./failure-modes-and-anti-patterns.md#測試內條件分支邏輯-conditional-test-logic) · [準備-執行-斷言（AAA）](./test-architecture.md#準備-執行-斷言aaa-arrange-act-assert-aaa) · [自訂領域斷言](./reliability-and-test-quality.md#自訂領域斷言-custom-assertion)
+
+---
+
+## 差量斷言 (Delta Assertion)
+
+透過驗證操作前後的相對變化量（如 `afterCount - beforeCount === 1`）而非寫死絕對總數來驗證狀態變更，使測試在基準測試資料演進時依然穩健。
+
+**Prompt 範例:**
+
+```text
+請將稽核日誌整合測試重構為差量斷言（Delta Assertion）：在呼叫 `revokeApiKey()` 前先讀取該租戶的 `audit_events` 筆數，再斷言筆數精確增加 1，而非假設資料表原本為空。
+```
+
+**標籤:** `testing` `assertions` `maintainability`
+
+**相關術語:** [自訂領域斷言](./reliability-and-test-quality.md#自訂領域斷言-custom-assertion) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [回歸測試護欄](./reliability-and-test-quality.md#回歸測試護欄-regression-test-guard)
+
+---
+
+## 門檻測試（品質閘門） (Threshold Test)
+
+嵌入部署管線中的自動化量化檢查：量測 p95 延遲、SQL 查詢次數、記憶體用量或打包體積等指標，只要當前建置突破明確數值上限即讓建置失敗。
+
+**Prompt 範例:**
+
+```text
+請在 CI 管線為 `GET /v1/dashboard` 新增門檻測試（Threshold Test）：若在 500 筆資料下 SQL 查詢次數超過 6 次（防範 N+1 回歸）或中位數序列化時間超過 40ms，立即讓建置失敗。
+```
+
+**標籤:** `testing` `performance` `ci-cd`
+
+**相關術語:** [回歸測試護欄](./reliability-and-test-quality.md#回歸測試護欄-regression-test-guard) · [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [冒煙測試套件](./reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [服務水準目標（SLO）](../devops/observability-and-sre.md#服務水準目標slo-service-level-objective-slo) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [自動化金絲雀分析（ACA）](../devops/ci-cd-pipelines.md#自動化金絲雀分析aca-automated-canary-analysis-aca)
+
+---
+
+## 單槽資源池測試法 (Single-Slot Resource Pool Testing)
+
+在整合測試中刻意將資料庫連線池或工作執行緒池上限設為 1，讓任何忘記歸還資源或巢狀借用的程式碼路徑立刻觸發死鎖或逾時，避免洩漏潛伏到線上高流量才爆發。
+
+**Prompt 範例:**
+
+```text
+請將整合測試的 Postgres 連線池設為 `max: 1` 並加上 1 秒取得逾時（Single-Slot Resource Pool Testing），讓 `BillingRepository` 中任何未歸還連線或巢狀借用死鎖在第二次查詢時就立刻現形。
+```
+
+**標籤:** `testing` `concurrency` `resource-leaks`
+
+**相關術語:** [記憶體與資源洩漏測試](./reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [未等待非同步與開啟控制碼洩漏](./failure-modes-and-anti-patterns.md#未等待非同步與開啟控制碼洩漏-unawaited-async-open-handle-leak)
+
+---
+
+## 自動化資源拆卸 (Automated Teardown)
+
+在建立每個測試資源（暫存檔、資料庫紀錄、本地伺服器、計時器）的當下即向清理堆疊註冊銷毀回呼，確保即使測試因斷言失敗而提前中止，所有資源仍能依後進先出順序可靠回收。
+
+**Prompt 範例:**
+
+```text
+請改寫 `tests/helpers/resources.ts` 的輔助函式以採用自動化資源拆卸（Automated Teardown，如 Vitest `onTestFinished` 或 LIFO 清理堆疊），確保即使斷言失敗，暫存目錄與本地 HTTP 伺服器仍會完整清理。
+```
+
+**標籤:** `testing` `fixtures` `reliability`
+
+**相關術語:** [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [資料表清空拆卸策略](./test-doubles-and-isolation.md#資料表清空拆卸策略-table-truncation-teardown) · [未等待非同步與開啟控制碼洩漏](./failure-modes-and-anti-patterns.md#未等待非同步與開啟控制碼洩漏-unawaited-async-open-handle-leak) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [臨時預覽環境](../devops/deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown)

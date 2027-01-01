@@ -477,6 +477,9 @@ terms:
       - model-context-protocol
       - context-engineering
       - parallel-tool-execution
+      - sandboxed-code-execution
+      - pipes-and-filters
+      - gameplay-bytecode-vm
     translations:
       en:
         name: Programmatic Tool Calling
@@ -503,6 +506,8 @@ terms:
       - context-compaction
       - evaluator-optimizer-loop
       - premature-agent-completion
+      - test-harness
+      - idempotent-background-jobs
     translations:
       en:
         name: Long-Running Agent Harness
@@ -529,6 +534,8 @@ terms:
       - multi-agent-telephone-game
       - context-engineering
       - just-in-time-context-retrieval
+      - claim-check-pattern
+      - valet-key-pattern
     translations:
       en:
         name: Artifact Pass-by-Reference
@@ -606,6 +613,8 @@ terms:
       - loop-guard
       - token-budgeting
       - unbounded-fanout-cost-explosion
+      - deadline-propagation
+      - service-level-objective
     translations:
       en:
         name: Agent Effort-Scaling Budget

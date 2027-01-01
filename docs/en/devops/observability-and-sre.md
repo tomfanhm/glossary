@@ -34,6 +34,13 @@ tags:
 - [Dead Man's Switch (Watchdog Alert)](#dead-mans-switch-watchdog-alert)
 - [Chaos Engineering](#chaos-engineering)
 - [Actionable Runbook Automation](#actionable-runbook-automation)
+- [Symptom-Based Alerting (Black-Box vs. White-Box)](#symptom-based-alerting-black-box-vs-white-box)
+- [Client-Side Adaptive Throttling](#client-side-adaptive-throttling)
+- [Request Criticality Tiers & Priority Shedding](#request-criticality-tiers-priority-shedding)
+- [eBPF Kernel-Level Observability & Networking](#ebpf-kernel-level-observability-networking)
+- [Error Budget Policy & Automated Release Freeze](#error-budget-policy-automated-release-freeze)
+- [Automated Backup Restore Verification (Data Integrity Drill)](#automated-backup-restore-verification-data-integrity-drill)
+- [Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)](#log-stream-decoupling-unbuffered-stdoutstderr)
 
 ---
 
@@ -65,7 +72,7 @@ Instrument our HTTP handlers, Kafka producers/consumers, and PostgreSQL queries 
 
 **Tags:** `devops` `observability` `tracing` `microservices`
 
-**Related Terms:** [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Correlation ID Propagation](./observability-and-sre.md#correlation-id-propagation) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability) · [Trajectory Evaluation](../ai-engineering/evaluation-and-guardrails.md#trajectory-evaluation)
+**Related Terms:** [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Correlation ID Propagation](./observability-and-sre.md#correlation-id-propagation) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability) · [Trajectory Evaluation](../ai-engineering/evaluation-and-guardrails.md#trajectory-evaluation) · [Production-Trace Eval Flywheel](../ai-engineering/evaluation-and-guardrails.md#production-trace-eval-flywheel)
 
 ---
 
@@ -81,7 +88,7 @@ Bootstrap OpenTelemetry instrumentation (`@opentelemetry/sdk-node`) before app i
 
 **Tags:** `devops` `observability` `opentelemetry` `telemetry`
 
-**Related Terms:** [Distributed Tracing](./observability-and-sre.md#distributed-tracing) · [Structured Logging](./observability-and-sre.md#structured-logging) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability)
+**Related Terms:** [Distributed Tracing](./observability-and-sre.md#distributed-tracing) · [Structured Logging](./observability-and-sre.md#structured-logging) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability) · [Production-Trace Eval Flywheel](../ai-engineering/evaluation-and-guardrails.md#production-trace-eval-flywheel) · [Long Animation Frames (LoAF) API](../frontend/performance.md#long-animation-frames-loaf-api)
 
 ---
 
@@ -129,7 +136,7 @@ Write a Sloth/OpenSLO specification defining a 99.9% 30-day availability Service
 
 **Tags:** `devops` `sre` `reliability` `governance`
 
-**Related Terms:** [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Error Budget](./observability-and-sre.md#error-budget) · [Multi-Window Burn-Rate Alerting](./observability-and-sre.md#multi-window-burn-rate-alerting)
+**Related Terms:** [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Error Budget](./observability-and-sre.md#error-budget) · [Multi-Window Burn-Rate Alerting](./observability-and-sre.md#multi-window-burn-rate-alerting) · [Agent Effort-Scaling Budget](../ai-engineering/agent-workflows.md#agent-effort-scaling-budget) · [Threshold Test](../testing/reliability-and-test-quality.md#threshold-test)
 
 ---
 
@@ -225,7 +232,7 @@ Replace the average latency gauge with a Prometheus `Histogram` using SLO-aligne
 
 **Tags:** `devops` `observability` `metrics` `performance`
 
-**Related Terms:** [RED Method (Rate, Errors, Duration)](./observability-and-sre.md#red-method-rate-errors-duration) · [Four Golden Signals](./observability-and-sre.md#four-golden-signals) · [High-Cardinality Metric Guardrails](./observability-and-sre.md#high-cardinality-metric-guardrails) · [Soak (Endurance) Testing](../testing/reliability-and-test-quality.md#soak-endurance-testing) · [Time to First Token (TTFT)](../ai-engineering/llm-integration.md#time-to-first-token-ttft)
+**Related Terms:** [RED Method (Rate, Errors, Duration)](./observability-and-sre.md#red-method-rate-errors-duration) · [Four Golden Signals](./observability-and-sre.md#four-golden-signals) · [High-Cardinality Metric Guardrails](./observability-and-sre.md#high-cardinality-metric-guardrails) · [Soak (Endurance) Testing](../testing/reliability-and-test-quality.md#soak-endurance-testing) · [Time to First Token (TTFT)](../ai-engineering/llm-integration.md#time-to-first-token-ttft) · [Threshold Test](../testing/reliability-and-test-quality.md#threshold-test)
 
 ---
 
@@ -273,7 +280,7 @@ Add a scheduled Playwright synthetic monitoring probe running every 5 minutes fr
 
 **Tags:** `devops` `observability` `reliability` `testing`
 
-**Related Terms:** [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Dead Man's Switch (Watchdog Alert)](./observability-and-sre.md#dead-mans-switch-watchdog-alert) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)
+**Related Terms:** [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Dead Man's Switch (Watchdog Alert)](./observability-and-sre.md#dead-mans-switch-watchdog-alert) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Health Endpoint Monitoring Pattern](../backend/api-design.md#health-endpoint-monitoring-pattern) · [Broad-Stack Test](../testing/test-architecture.md#broad-stack-test)
 
 ---
 
@@ -322,3 +329,115 @@ Enforce a CI lint rule requiring every Prometheus alert rule to include a valid 
 **Tags:** `devops` `sre` `incident-response` `automation`
 
 **Related Terms:** [Multi-Window Burn-Rate Alerting](./observability-and-sre.md#multi-window-burn-rate-alerting) · [Automated Rollback](./deployment-and-release.md#automated-rollback)
+
+---
+
+## Symptom-Based Alerting (Black-Box vs. White-Box)
+
+Page on-call engineers exclusively on user-visible symptoms (elevated 5xx rates, SLO latency breaches, failing black-box probes) while keeping white-box internal cause metrics (CPU, queue depth, GC pauses) for dashboards and triage.
+
+**Prompt Example:**
+
+```text
+Audit our Prometheus alerting rules using symptom-based alerting: convert CPU and disk-I/O paging alerts into non-paging diagnostic panels, and replace them with black-box probe and HTTP 5xx/p99 latency symptom alerts tied to our checkout SLO.
+```
+
+**Tags:** `devops` `sre` `alerting` `observability`
+
+**Related Terms:** [Service Level Objective (SLO)](./observability-and-sre.md#service-level-objective-slo) · [Multi-Window Burn-Rate Alerting](./observability-and-sre.md#multi-window-burn-rate-alerting) · [Synthetic Monitoring](./observability-and-sre.md#synthetic-monitoring) · [Alert Fatigue & Flapping Alerts (Anti-Pattern)](./failure-modes-and-anti-patterns.md#alert-fatigue-flapping-alerts-anti-pattern) · [Four Golden Signals](./observability-and-sre.md#four-golden-signals) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)
+
+---
+
+## Client-Side Adaptive Throttling
+
+Track each client's recent request-to-accept ratio over a sliding window and probabilistically drop excess outbound requests locally (`max(0, (requests - K * accepts) / (requests + 1))`) so overloaded backends stop burning CPU rejecting traffic.
+
+**Prompt Example:**
+
+```text
+Implement Google SRE client-side adaptive throttling (`K = 2`, 2-minute sliding window) in our Go/TypeScript RPC client wrapper so clients shed traffic locally once backend rejection rates climb, without waiting for circuit-breaker trips.
+```
+
+**Tags:** `devops` `sre` `resilience` `overload-protection`
+
+**Related Terms:** [Load Shedding](../backend/concurrency-resilience.md#load-shedding) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Adaptive Concurrency Limiting](../backend/concurrency-resilience.md#adaptive-concurrency-limiting) · [Metastable Failure & Retry Amplification](./failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Binary Good/Bad Mode UDP Congestion Control](../game-dev/networking.md#binary-goodbad-mode-udp-congestion-control)
+
+---
+
+## Request Criticality Tiers & Priority Shedding
+
+Classify every request into explicit criticality levels (e.g., `CRITICAL_PLUS`, `CRITICAL`, `SHEDDABLE_PLUS`, `SHEDDABLE`) propagated across RPC headers so gateways and services drop low-priority traffic first under overload.
+
+**Prompt Example:**
+
+```text
+Add request criticality tier propagation (`X-Request-Criticality`: `CRITICAL`, `SHEDDABLE_PLUS`, `SHEDDABLE`) across our API gateway and gRPC interceptors, configuring Envoy and backend admission filters to shed `SHEDDABLE` analytics/batch calls before checkout traffic.
+```
+
+**Tags:** `devops` `sre` `resilience` `traffic-management`
+
+**Related Terms:** [Load Shedding](../backend/concurrency-resilience.md#load-shedding) · [Graceful Degradation & Fallback](../backend/concurrency-resilience.md#graceful-degradation-fallback) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Client-Side Adaptive Throttling](./observability-and-sre.md#client-side-adaptive-throttling) · [Priority Queue Pattern](../backend/concurrency-resilience.md#priority-queue-pattern) · [Priority Accumulator (Bandwidth-Capped Replication)](../game-dev/networking.md#priority-accumulator-bandwidth-capped-replication)
+
+---
+
+## eBPF Kernel-Level Observability & Networking
+
+Run verifier-sandboxed programs directly inside Linux kernel hooks (kprobes, tracepoints, socket filters) to capture zero-instrumentation L4/L7 telemetry, continuous profiling, and high-throughput CNI routing without sidecar proxy overhead.
+
+**Prompt Example:**
+
+```text
+Configure Cilium Hubble and OpenTelemetry eBPF Instrumentation (Beyla) in our Kubernetes cluster to collect zero-code HTTP/gRPC RED metrics, DNS lookup failures, and L3/L4 flow visibility across pods without injecting sidecar containers.
+```
+
+**Tags:** `devops` `observability` `networking` `linux`
+
+**Related Terms:** [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Distributed Tracing](./observability-and-sre.md#distributed-tracing) · [Kubernetes NetworkPolicy](./containers-and-orchestration.md#kubernetes-networkpolicy) · [Sidecar Pattern](./containers-and-orchestration.md#sidecar-pattern) · [Zero-Trust Service-to-Service Networking](../security/hardening-and-supply-chain.md#zero-trust-service-to-service-networking) · [Seccomp & Linux Capabilities Dropping](../security/hardening-and-supply-chain.md#seccomp-linux-capabilities-dropping)
+
+---
+
+## Error Budget Policy & Automated Release Freeze
+
+Codify binding organizational rules for what happens when an SLO error budget is exhausted—automatically freezing non-critical feature releases in CI/CD until reliability stabilizes, while permitting only P0 security and reliability fixes.
+
+**Prompt Example:**
+
+```text
+Add a CI/CD error budget policy gate that queries our Prometheus 28-day SLO remaining budget before production deploys; if remaining budget is `<= 0%`, block feature releases unless the PR carries an approved `reliability-fix` or `security-hotfix` override label.
+```
+
+**Tags:** `devops` `sre` `slo` `release-management`
+
+**Related Terms:** [Error Budget](./observability-and-sre.md#error-budget) · [Service Level Objective (SLO)](./observability-and-sre.md#service-level-objective-slo) · [Multi-Window Burn-Rate Alerting](./observability-and-sre.md#multi-window-burn-rate-alerting) · [Deployment Environment Approval Gate](./ci-cd-pipelines.md#deployment-environment-approval-gate) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)
+
+---
+
+## Automated Backup Restore Verification (Data Integrity Drill)
+
+Continuously prove backup recoverability by restoring production snapshots and WAL archives into isolated ephemeral environments on a schedule, verifying row-count/checksum invariants, and alerting on recovery time (RTO) or data integrity regressions.
+
+**Prompt Example:**
+
+```text
+Create a weekly Kubernetes `CronJob` for automated backup restore verification: restore the latest PostgreSQL point-in-time snapshot into an isolated namespace, run schema and ledger-checksum invariant queries, emit restore duration metrics (`RTO`), and page on failure.
+```
+
+**Tags:** `devops` `sre` `data-integrity` `disaster-recovery`
+
+**Related Terms:** [Chaos Engineering](./observability-and-sre.md#chaos-engineering) · [Actionable Runbook Automation](./observability-and-sre.md#actionable-runbook-automation) · [Dead Man's Switch (Watchdog Alert)](./observability-and-sre.md#dead-mans-switch-watchdog-alert) · [Horizontal Sharding Pattern](../backend/database-modeling.md#horizontal-sharding-pattern) · [Append-Only Audit Log](../backend/database-modeling.md#append-only-audit-log)
+
+---
+
+## Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)
+
+Treat logs as unbuffered event streams written directly to `stdout`/`stderr` rather than local rotating files, decoupling application code from log routing, disk management, and long-term archival handled by the execution platform.
+
+**Prompt Example:**
+
+```text
+Remove `winston-daily-rotate-file` and local `/var/log` writes from our Node.js service to enforce twelve-factor log-stream decoupling: stream unbuffered JSON logs to `stdout` and let our Fluent Bit DaemonSet ship them to OpenSearch.
+```
+
+**Tags:** `devops` `observability` `twelve-factor` `logging`
+
+**Related Terms:** [Structured Logging](./observability-and-sre.md#structured-logging) · [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging)

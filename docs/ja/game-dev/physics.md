@@ -34,6 +34,11 @@ tags:
 - [コリジョンレイヤーとビットマスク (Collision Layers & Bitmasks)](#コリジョンレイヤーとビットマスク-collision-layers-bitmasks)
 - [キネマティック・キャラクターコントローラー (Kinematic Character Controller)](#キネマティックキャラクターコントローラー-kinematic-character-controller)
 - [決定論的固定小数点シミュレーション (Deterministic Fixed-Point Simulation)](#決定論的固定小数点シミュレーション-deterministic-fixed-point-simulation)
+- [半陰的（シンプレクティック）オイラー法 (Semi-Implicit (Symplectic) Euler Integration)](#半陰的シンプレクティックオイラー法-semi-implicit-symplectic-euler-integration)
+- [4次ルンゲ＝クッタ法（RK4） (Runge-Kutta 4th-Order (RK4) Integration)](#4次ルンゲクッタ法rk4-runge-kutta-4th-order-rk4-integration)
+- [描画状態補間（アルファブレンド） (Render State Interpolation (Alpha Blending))](#描画状態補間アルファブレンド-render-state-interpolation-alpha-blending)
+- [慣性テンソルと角運動量積分 (Inertia Tensor & Angular Momentum Integration)](#慣性テンソルと角運動量積分-inertia-tensor-angular-momentum-integration)
+- [インパルス衝突応答とクーロン摩擦 (Impulse-Based Collision & Coulomb Friction)](#インパルス衝突応答とクーロン摩擦-impulse-based-collision-coulomb-friction)
 
 ---
 
@@ -322,3 +327,83 @@ O(n²)の敵同士の総当たり衝突ループを2D空間ハッシュグリッ
 **タグ:** `game-dev` `physics` `simulation`
 
 **関連用語:** [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [入力・リプレイ向けコマンドパターン](./mechanics.md#入力リプレイ向けコマンドパターン-command-pattern-for-input-replays) · [シード固定PRNG](../testing/test-doubles-and-isolation.md#シード固定prng-seeded-prng) · [フェイククロック／決定論的時刻制御](../testing/test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time)
+
+---
+
+## 半陰的（シンプレクティック）オイラー法 (Semi-Implicit (Symplectic) Euler Integration)
+
+加速度から速度を先に更新し、その新しい速度で位置を進める（`v += a * dt; x += v * dt`）数値積分法。陽的オイラー法と同じ `O(1)` 計算量ながらエネルギー発散を抑えるシンプレクティック性を備え、ゲーム物理の標準として広く使われる。
+
+**プロンプト例:**
+
+```text
+剛体とバネダンパーの積分器を陽的オイラーから半陰的オイラー法へ変更してください。固定タイムステップ内で先に `velocity += acceleration * dt` を計算し、その後で `position += velocity * dt` を更新してください。
+```
+
+**タグ:** `game-dev` `physics` `simulation`
+
+**関連用語:** [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [ベルレ積分（Verlet Integration）](./physics.md#ベルレ積分verlet-integration-verlet-integration) · [4次ルンゲ＝クッタ法（RK4）](./physics.md#4次ルンゲクッタ法rk4-runge-kutta-4th-order-rk4-integration) · [浮動小数点厳密比較の罠](../testing/failure-modes-and-anti-patterns.md#浮動小数点厳密比較の罠-floating-point-equality-trap)
+
+---
+
+## 4次ルンゲ＝クッタ法（RK4） (Runge-Kutta 4th-Order (RK4) Integration)
+
+1タイムステップ内で始点・2つの中点・終点の計4回の微分評価を行い `(a + 2b + 2c + d) / 6` で加重平均する4次精度の数値積分法。軌道計算や長距離弾道予測など高精度な連続力シミュレーションに適する。
+
+**プロンプト例:**
+
+```text
+宇宙船の軌道計算と長距離弾道予測ラインにRK4積分器を実装してください。極小のサブステップを使わずに数秒先の軌跡を高精度に算出できるようにしてください。
+```
+
+**タグ:** `game-dev` `physics` `simulation`
+
+**関連用語:** [半陰的（シンプレクティック）オイラー法](./physics.md#半陰的シンプレクティックオイラー法-semi-implicit-symplectic-euler-integration) · [ベルレ積分（Verlet Integration）](./physics.md#ベルレ積分verlet-integration-verlet-integration) · [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator)
+
+---
+
+## 描画状態補間（アルファブレンド） (Render State Interpolation (Alpha Blending))
+
+固定物理ステップの直前状態 `previousState` と現在状態 `currentState` を保持し、描画時に `alpha = accumulator / fixedDt` で補間することで、60Hz物理を120Hz/144Hzや可変リフレッシュ環境で描画する際の微細なカクつきを解消する手法。
+
+**プロンプト例:**
+
+```text
+高リフレッシュ環境での微細なカクつきを解消するため描画状態補間を実装してください。各60Hz物理ステップ前に `prevTransform` を保存し、描画時は `alpha = accumulator / FIXED_DT` で位置を `lerp`、回転を `slerp` してください。
+```
+
+**タグ:** `game-dev` `physics` `simulation`
+
+**関連用語:** [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [エンティティ補間](./networking.md#エンティティ補間-entity-interpolation) · [ダブルバッファ・シミュレーション状態](./engine-architecture.md#ダブルバッファシミュレーション状態-double-buffered-simulation-state) · [requestAnimationFrameスケジューリング](../frontend/performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling) · [モーションコレオグラフィ（動きの設計）](../ui-ux/information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography)
+
+---
+
+## 慣性テンソルと角運動量積分 (Inertia Tensor & Angular Momentum Integration)
+
+3D剛体の回転シミュレーションで角運動量（`L`）を主状態としてトルクを積分し、ボディ空間の逆慣性テンソルをワールド空間へ変換（`I^-1 = R * I_body^-1 * R^T`）して角速度（`w = I^-1 * L`）を導出し、クォータニオン姿勢を正確に更新する手法。
+
+**プロンプト例:**
+
+```text
+角運動量積分による3D剛体回転を実装してください。各ステップで `worldInvInertia = R * bodyInvInertia * transpose(R)` を求め、`angularVelocity = worldInvInertia * angularMomentum` からクォータニオン微分 `dq/dt = 0.5 * (0, w) * q` で姿勢を更新・正規化してください。
+```
+
+**タグ:** `game-dev` `physics` `simulation`
+
+**関連用語:** [半陰的（シンプレクティック）オイラー法](./physics.md#半陰的シンプレクティックオイラー法-semi-implicit-symplectic-euler-integration) · [ジンバルロック（オイラー角軸縮退）](./failure-modes.md#ジンバルロックオイラー角軸縮退-gimbal-lock-euler-axis-collapse) · [インパルス衝突応答とクーロン摩擦](./physics.md#インパルス衝突応答とクーロン摩擦-impulse-based-collision-coulomb-friction)
+
+---
+
+## インパルス衝突応答とクーロン摩擦 (Impulse-Based Collision & Coulomb Friction)
+
+剛体接触時に法線方向の反発インパルス（`j_n`）でめり込みを止め、接線方向の摩擦インパルスをクーロン摩擦円錐（`|j_t| <= mu * j_n`）内にクランプして静止摩擦と動摩擦を再現する衝突解決手法。
+
+**プロンプト例:**
+
+```text
+剛体ソルバーにクーロン摩擦付きインパルス衝突応答を実装してください。静止閾値未満で反発係数 `e` を0にする法線インパルス `j_n` を計算し、接線インパルスを静止・動摩擦係数に応じた `±mu * j_n` の範囲へクランプしてください。
+```
+
+**タグ:** `game-dev` `physics` `collision`
+
+**関連用語:** [慣性テンソルと角運動量積分](./physics.md#慣性テンソルと角運動量積分-inertia-tensor-angular-momentum-integration) · [GJK・EPA衝突アルゴリズム](./physics.md#gjkepa衝突アルゴリズム-gjk-epa-collision) · [物理ソルバー発散と深貫通ジッター](./failure-modes.md#物理ソルバー発散と深貫通ジッター-solver-explosion-deep-penetration-jitter)

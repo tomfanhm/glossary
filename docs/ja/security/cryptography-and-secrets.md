@@ -34,6 +34,10 @@ tags:
 - [OPAQUE／非対称PAKE認証 (OPAQUE / Asymmetric PAKE Authentication)](#opaque非対称pake認証-opaque-asymmetric-pake-authentication)
 - [HSM／KMSバックエンド非対称署名 (HSM / KMS-Backed Asymmetric Signing)](#hsmkmsバックエンド非対称署名-hsm-kms-backed-asymmetric-signing)
 - [構造化ログのPII・シークレットマスキング (Structured PII & Secret Redaction in Logs)](#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs)
+- [耐量子ハイブリッド鍵交換（ML-KEM） (Post-Quantum Hybrid Key Exchange (ML-KEM))](#耐量子ハイブリッド鍵交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem)
+- [暗号アジリティ（バージョン付き暗号文エンベロープ） (Cryptographic Agility (Versioned Ciphertext Envelopes))](#暗号アジリティバージョン付き暗号文エンベロープ-cryptographic-agility-versioned-ciphertext-envelopes)
+- [k-匿名性による漏洩パスワード検査 (k-Anonymity Breached Password Screening)](#k-匿名性による漏洩パスワード検査-k-anonymity-breached-password-screening)
+- [前方秘匿性（ECDHE） (Perfect Forward Secrecy (ECDHE))](#前方秘匿性ecdhe-perfect-forward-secrecy-ecdhe)
 
 ---
 
@@ -65,7 +69,7 @@ AES-256-GCM（AEAD）で `encryptRecord` と `decryptRecord` を実装してく�
 
 **タグ:** `security` `cryptography` `data-protection`
 
-**関連用語:** [Nonce一意性と再利用防止](./cryptography-and-secrets.md#nonce一意性と再利用防止-nonce-uniqueness-reuse-prevention) · [KMSを用いたエンベロープ暗号化](./cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption)
+**関連用語:** [Nonce一意性と再利用防止](./cryptography-and-secrets.md#nonce一意性と再利用防止-nonce-uniqueness-reuse-prevention) · [KMSを用いたエンベロープ暗号化](./cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption) · [UDP接続トークンとチャレンジレスポンス・ハンドシェイク](../game-dev/networking.md#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -81,7 +85,7 @@ AWS KMSを用いたエンベロープ暗号化モジュールを設計してく�
 
 **タグ:** `security` `cryptography` `kms`
 
-**関連用語:** [認証付き暗号（AEAD）](./cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption) · [ゼロダウンタイムシークレットローテーション](./cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
+**関連用語:** [認証付き暗号（AEAD）](./cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption) · [ゼロダウンタイムシークレットローテーション](./cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [クレームチェックパターン（Claim-Check Pattern）](../backend/system-architecture.md#クレームチェックパターンclaim-check-pattern-claim-check-pattern)
 
 ---
 
@@ -145,7 +149,7 @@ JWT署名とWebhook HMAC検証をゼロダウンタイムシークレットロ�
 
 **タグ:** `security` `secrets` `operations`
 
-**関連用語:** [KMSを用いたエンベロープ暗号化](./cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [ランタイムシークレット注入](./cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [宣言的リコンシリエーションループ](../devops/deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop)
+**関連用語:** [KMSを用いたエンベロープ暗号化](./cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [ランタイムシークレット注入](./cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [宣言的リコンシリエーションループ](../devops/deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop) · [環境変数注入設定（Twelve-Factor Config）](../devops/deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config)
 
 ---
 
@@ -161,7 +165,7 @@ JWT署名とWebhook HMAC検証をゼロダウンタイムシークレットロ�
 
 **タグ:** `security` `secrets` `cloud`
 
-**関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ゼロダウンタイムシークレットローテーション](./cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [Initコンテナ](../devops/containers-and-orchestration.md#initコンテナ-init-container)
+**関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ゼロダウンタイムシークレットローテーション](./cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [Initコンテナ](../devops/containers-and-orchestration.md#initコンテナ-init-container) · [環境変数注入設定（Twelve-Factor Config）](../devops/deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [システムプロンプト漏洩（OWASP LLM07）](../ai-engineering/failure-modes-and-anti-patterns.md#システムプロンプト漏洩owasp-llm07-system-prompt-leakage-owasp-llm07)
 
 ---
 
@@ -273,7 +277,7 @@ AES-GCMやChaCha20で同一鍵下のIV/Nonce再利用を絶対に防ぐ設計（
 
 **タグ:** `security` `cryptography` `aead`
 
-**関連用語:** [認証付き暗号（AEAD）](./cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [暗号論的擬似乱数生成器（CSPRNG）](./cryptography-and-secrets.md#暗号論的擬似乱数生成器csprng-cryptographically-secure-prng-csprng)
+**関連用語:** [認証付き暗号（AEAD）](./cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [暗号論的擬似乱数生成器（CSPRNG）](./cryptography-and-secrets.md#暗号論的擬似乱数生成器csprng-cryptographically-secure-prng-csprng) · [UDP接続トークンとチャレンジレスポンス・ハンドシェイク](../game-dev/networking.md#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -321,4 +325,68 @@ Pino構造化ロガーに厳格な `redact` パス（`req.headers.authorization`
 
 **タグ:** `security` `logging` `privacy`
 
-**関連用語:** [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging) · [OpenTelemetry（OTel）計装](../devops/observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [プロンプトPIIマスキング・トークン化](../ai-engineering/evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization)
+**関連用語:** [アプリケーション層フィールドレベル暗号化](./cryptography-and-secrets.md#アプリケーション層フィールドレベル暗号化-application-layer-field-level-encryption) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging) · [OpenTelemetry（OTel）計装](../devops/observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [プロンプトPIIマスキング・トークン化](../ai-engineering/evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization) · [ログストリーム分離（非バッファ `stdout`/`stderr` 出力）](../devops/observability-and-sre.md#ログストリーム分離非バッファ-stdoutstderr-出力-log-stream-decoupling-unbuffered-stdoutstderr) · [ベクトルおよび埋め込みの脆弱性（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
+
+---
+
+## 耐量子ハイブリッド鍵交換（ML-KEM） (Post-Quantum Hybrid Key Exchange (ML-KEM))
+
+TLS 1.3や鍵カプセル化において従来の楕円曲線鍵交換（X25519）とNIST標準の耐量子格子KEM（ML-KEM-768）を組み合わせ、従来暗号の安全性を維持しつつ「今盗んで後で復号（HNDL）」攻撃を防ぐ手法。
+
+**プロンプト例:**
+
+```text
+TLS 1.3エッジプロキシ設定を更新し、`X25519MLKEM768` を優先する耐量子ハイブリッド鍵交換を有効化してください（レガシークライアント向けに `X25519` へフォールバック）。CIでOpenSSL 3.5+を用いたハンドシェイク検証も追加してください。
+```
+
+**タグ:** `security` `cryptography` `tls`
+
+**関連用語:** [暗号アジリティ（バージョン付き暗号文エンベロープ）](./cryptography-and-secrets.md#暗号アジリティバージョン付き暗号文エンベロープ-cryptographic-agility-versioned-ciphertext-envelopes) · [前方秘匿性（ECDHE）](./cryptography-and-secrets.md#前方秘匿性ecdhe-perfect-forward-secrecy-ecdhe) · [鍵導出関数（HKDF）](./cryptography-and-secrets.md#鍵導出関数hkdf-key-derivation-function-hkdf)
+
+---
+
+## 暗号アジリティ（バージョン付き暗号文エンベロープ） (Cryptographic Agility (Versioned Ciphertext Envelopes))
+
+暗号文や署名にアルゴリズム識別子と鍵バージョンを明示的に埋め込み、抽象インターフェース越しに暗号処理を実装することで、無停止かつ段階的に旧アルゴリズム廃止や耐量子移行を行える設計。
+
+**プロンプト例:**
+
+```text
+暗号アジリティを意識して暗号化サービスをリファクタリングしてください。全暗号文を `version`・`alg`（例：`aes-256-gcm`）・`kid` を持つバージョン付きエンベロープにし、復号時は許可アルゴリズム一覧で検証したうえで振り分け、旧バージョンを再暗号化するバッチ処理を追加してください。
+```
+
+**タグ:** `security` `cryptography` `architecture`
+
+**関連用語:** [耐量子ハイブリッド鍵交換（ML-KEM）](./cryptography-and-secrets.md#耐量子ハイブリッド鍵交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem) · [KMSを用いたエンベロープ暗号化](./cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [ゼロダウンタイムシークレットローテーション](./cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [認証付き暗号（AEAD）](./cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead)
+
+---
+
+## k-匿名性による漏洩パスワード検査 (k-Anonymity Breached Password Screening)
+
+会員登録やパスワード変更時に候補パスワードのSHA-1ハッシュをローカル計算し、先頭5文字だけを漏洩データベースAPI（HIBP等）へ送信して残り接尾辞をメモリ内で照合することで、平文や完全ハッシュを送らずに侵害済みパスワードを拒否する手法。
+
+**プロンプト例:**
+
+```text
+登録・パスワード変更ハンドラにk-匿名性漏洩パスワード検査を追加してください。大文字SHA-1の先頭5文字を `Add-Padding: true` 付きで `https://api.pwnedpasswords.com/range/<prefix5>` へ問い合わせ、ローカルで接尾辞を照合して一致時は拒否し、1.5秒タイムアウト時は計測ログを残してフェイルオープンにしてください。
+```
+
+**タグ:** `security` `authentication` `privacy`
+
+**関連用語:** [Argon2idパスワードハッシュ](./cryptography-and-secrets.md#argon2idパスワードハッシュ-argon2id-password-hashing) · [暗号学的ソルトとサーバーサイドペッパー](./cryptography-and-secrets.md#暗号学的ソルトとサーバーサイドペッパー-cryptographic-salt-server-side-pepper) · [クレデンシャルスタッフィングおよび自動化悪用対策](./hardening-and-supply-chain.md#クレデンシャルスタッフィングおよび自動化悪用対策-credential-stuffing-automated-abuse-defense)
+
+---
+
+## 前方秘匿性（ECDHE） (Perfect Forward Secrecy (ECDHE))
+
+TLS 1.3やTLS 1.2のECDHEなど一時鍵交換を強制し、セッションごとに使い捨ての鍵を生成することで、将来サーバーの長期秘密鍵が漏洩しても過去に記録された通信を復号できないようにする暗号特性。
+
+**プロンプト例:**
+
+```text
+NginxとEnvoyのTLS設定を前方秘匿性（PFS）向けに強化してください。TLS 1.0/1.1と静的RSA鍵交換を無効化し、TLS 1.3を優先しつつTLS 1.2フォールバックは `ECDHE-*` のAEAD暗号スイートのみに限定し、セッションチケット鍵の長期使い回しを禁止してください。
+```
+
+**タグ:** `security` `cryptography` `tls`
+
+**関連用語:** [耐量子ハイブリッド鍵交換（ML-KEM）](./cryptography-and-secrets.md#耐量子ハイブリッド鍵交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem) · [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [証明書ピンニングと証明書の透明性](./cryptography-and-secrets.md#証明書ピンニングと証明書の透明性-certificate-pinning-transparency)

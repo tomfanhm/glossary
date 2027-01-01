@@ -34,6 +34,13 @@ tags:
 - [デッドマンズスイッチ（ウォッチドッグアラート） (Dead Man's Switch (Watchdog Alert))](#デッドマンズスイッチウォッチドッグアラート-dead-mans-switch-watchdog-alert)
 - [カオスエンジニアリング (Chaos Engineering)](#カオスエンジニアリング-chaos-engineering)
 - [ランブック自動化 (Actionable Runbook Automation)](#ランブック自動化-actionable-runbook-automation)
+- [症状ベースアラート（ブラックボックス／ホワイトボックス分離） (Symptom-Based Alerting (Black-Box vs. White-Box))](#症状ベースアラートブラックボックスホワイトボックス分離-symptom-based-alerting-black-box-vs-white-box)
+- [クライアント側アダプティブスロットリング (Client-Side Adaptive Throttling)](#クライアント側アダプティブスロットリング-client-side-adaptive-throttling)
+- [リクエスト重要度ティアと優先度ベース負荷制限 (Request Criticality Tiers & Priority Shedding)](#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding)
+- [eBPFカーネルレベル可観測性とネットワーキング (eBPF Kernel-Level Observability & Networking)](#ebpfカーネルレベル可観測性とネットワーキング-ebpf-kernel-level-observability-networking)
+- [エラーバジェットポリシーと自動リリース凍結ゲート (Error Budget Policy & Automated Release Freeze)](#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze)
+- [自動バックアップリストア検証（データ整合性訓練） (Automated Backup Restore Verification (Data Integrity Drill))](#自動バックアップリストア検証データ整合性訓練-automated-backup-restore-verification-data-integrity-drill)
+- [ログストリーム分離（非バッファ `stdout`/`stderr` 出力） (Log-Stream Decoupling (Unbuffered `stdout`/`stderr`))](#ログストリーム分離非バッファ-stdoutstderr-出力-log-stream-decoupling-unbuffered-stdoutstderr)
 
 ---
 
@@ -65,7 +72,7 @@ HTTPハンドラ、Kafkaプロデューサー/コンシューマー、PostgreSQL
 
 **タグ:** `devops` `observability` `tracing` `microservices`
 
-**関連用語:** [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [相関ID伝播](./observability-and-sre.md#相関id伝播-correlation-id-propagation) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [トラジェクトリ評価（実行軌跡評価）](../ai-engineering/evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation)
+**関連用語:** [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [相関ID伝播](./observability-and-sre.md#相関id伝播-correlation-id-propagation) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [トラジェクトリ評価（実行軌跡評価）](../ai-engineering/evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [本番トレース評価フライホイール（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel)
 
 ---
 
@@ -81,7 +88,7 @@ HTTPハンドラ、Kafkaプロデューサー/コンシューマー、PostgreSQL
 
 **タグ:** `devops` `observability` `opentelemetry` `telemetry`
 
-**関連用語:** [分散トレーシング](./observability-and-sre.md#分散トレーシング-distributed-tracing) · [構造化ロギング](./observability-and-sre.md#構造化ロギング-structured-logging) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability)
+**関連用語:** [分散トレーシング](./observability-and-sre.md#分散トレーシング-distributed-tracing) · [構造化ロギング](./observability-and-sre.md#構造化ロギング-structured-logging) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [本番トレース評価フライホイール（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel) · [Long Animation Frames（LoAF）API](../frontend/performance.md#long-animation-framesloafapi-long-animation-frames-loaf-api)
 
 ---
 
@@ -129,7 +136,7 @@ APIゲートウェイ向けにPromQLでサービスレベル指標（SLI）を�
 
 **タグ:** `devops` `sre` `reliability` `governance`
 
-**関連用語:** [サービスレベル指標（SLI）](./observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [エラーバジェット](./observability-and-sre.md#エラーバジェット-error-budget) · [マルチウィンドウ・バーンレートアラート](./observability-and-sre.md#マルチウィンドウバーンレートアラート-multi-window-burn-rate-alerting)
+**関連用語:** [サービスレベル指標（SLI）](./observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [エラーバジェット](./observability-and-sre.md#エラーバジェット-error-budget) · [マルチウィンドウ・バーンレートアラート](./observability-and-sre.md#マルチウィンドウバーンレートアラート-multi-window-burn-rate-alerting) · [エージェント労力スケーリング予算（Effort-Scaling Budget）](../ai-engineering/agent-workflows.md#エージェント労力スケーリング予算effort-scaling-budget-agent-effort-scaling-budget) · [しきい値テスト（スレッショルドテスト）](../testing/reliability-and-test-quality.md#しきい値テストスレッショルドテスト-threshold-test)
 
 ---
 
@@ -225,7 +232,7 @@ APIの健全性を一望できる4つのゴールデンシグナル（Four Golde
 
 **タグ:** `devops` `observability` `metrics` `performance`
 
-**関連用語:** [REDメソッド（Rate・Errors・Duration）](./observability-and-sre.md#redメソッドrateerrorsduration-red-method-rate-errors-duration) · [4つのゴールデンシグナル](./observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [高カーディナリティメトリクス対策](./observability-and-sre.md#高カーディナリティメトリクス対策-high-cardinality-metric-guardrails) · [ソーク（耐久）テスト](../testing/reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [初回トークン到達時間（TTFT）](../ai-engineering/llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft)
+**関連用語:** [REDメソッド（Rate・Errors・Duration）](./observability-and-sre.md#redメソッドrateerrorsduration-red-method-rate-errors-duration) · [4つのゴールデンシグナル](./observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [高カーディナリティメトリクス対策](./observability-and-sre.md#高カーディナリティメトリクス対策-high-cardinality-metric-guardrails) · [ソーク（耐久）テスト](../testing/reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [初回トークン到達時間（TTFT）](../ai-engineering/llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft) · [しきい値テスト（スレッショルドテスト）](../testing/reliability-and-test-quality.md#しきい値テストスレッショルドテスト-threshold-test)
 
 ---
 
@@ -273,7 +280,7 @@ OpenTelemetry Collectorに `tail_sampling` プロセッサを構成し、`status
 
 **タグ:** `devops` `observability` `reliability` `testing`
 
-**関連用語:** [サービスレベル指標（SLI）](./observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [デッドマンズスイッチ（ウォッチドッグアラート）](./observability-and-sre.md#デッドマンズスイッチウォッチドッグアラート-dead-mans-switch-watchdog-alert) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite)
+**関連用語:** [サービスレベル指標（SLI）](./observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [デッドマンズスイッチ（ウォッチドッグアラート）](./observability-and-sre.md#デッドマンズスイッチウォッチドッグアラート-dead-mans-switch-watchdog-alert) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [正常性エンドポイント監視パターン（Health Endpoint Monitoring）](../backend/api-design.md#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern) · [ブロードスタックテスト](../testing/test-architecture.md#ブロードスタックテスト-broad-stack-test)
 
 ---
 
@@ -322,3 +329,115 @@ staging環境向けにChaos Meshの `NetworkChaos` と `PodChaos` によるカ�
 **タグ:** `devops` `sre` `incident-response` `automation`
 
 **関連用語:** [マルチウィンドウ・バーンレートアラート](./observability-and-sre.md#マルチウィンドウバーンレートアラート-multi-window-burn-rate-alerting) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback)
+
+---
+
+## 症状ベースアラート（ブラックボックス／ホワイトボックス分離） (Symptom-Based Alerting (Black-Box vs. White-Box))
+
+オンコール通知はユーザー影響として現れる症状（5xx急増・SLOレイテンシ超過・外形監視失敗）のみに限定し、CPU使用率やキュー長などのホワイトボックス原因指標はダッシュボードと原因調査専用に分離する監視設計。
+
+**プロンプト例:**
+
+```text
+症状ベースアラート（Symptom-Based Alerting）の原則でPrometheusアラートルールを監査してください。CPUやディスクI/Oのページングアラートを診断用パネルへ移し、決済SLOに紐づく外形監視失敗とHTTP 5xx/p99遅延の症状アラートへ置き換えてください。
+```
+
+**タグ:** `devops` `sre` `alerting` `observability`
+
+**関連用語:** [サービスレベル目標（SLO）](./observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo) · [マルチウィンドウ・バーンレートアラート](./observability-and-sre.md#マルチウィンドウバーンレートアラート-multi-window-burn-rate-alerting) · [外形監視（シンセティックモニタリング）](./observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [アラート疲れとフラッピング（アンチパターン）](./failure-modes-and-anti-patterns.md#アラート疲れとフラッピングアンチパターン-alert-fatigue-flapping-alerts-anti-pattern) · [4つのゴールデンシグナル](./observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite)
+
+---
+
+## クライアント側アダプティブスロットリング (Client-Side Adaptive Throttling)
+
+クライアント自身がスライディングウィンドウ内の送信数と成功受理数の比率を監視し、バックエンド拒否率が上昇した際にローカルで確率的にリクエストを間引く（`max(0, (requests - K * accepts) / (requests + 1))`）ことで、過負荷サーバーの拒否処理負荷を断つ過負荷防御手法。
+
+**プロンプト例:**
+
+```text
+Go/TypeScriptのRPCクライアントラッパーにGoogle SRE式のクライアント側アダプティブスロットリング（Client-Side Adaptive Throttling、`K = 2`、2分ウィンドウ）を実装し、バックエンド拒否率上昇時にローカルでトラフィックを間引くようにしてください。
+```
+
+**タグ:** `devops` `sre` `resilience` `overload-protection`
+
+**関連用語:** [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [適応型同時実行数制限（Adaptive Concurrency Limiting）](../backend/concurrency-resilience.md#適応型同時実行数制限adaptive-concurrency-limiting-adaptive-concurrency-limiting) · [準安定障害（メタステーブル障害）とリトライ増幅](./failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [Good/Bad二状態UDP輻輳制御](../game-dev/networking.md#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control)
+
+---
+
+## リクエスト重要度ティアと優先度ベース負荷制限 (Request Criticality Tiers & Priority Shedding)
+
+全リクエストに明確な重要度レベル（`CRITICAL_PLUS`・`CRITICAL`・`SHEDDABLE_PLUS`・`SHEDDABLE`）を付与してRPCヘッダーで伝播させ、過負荷時にゲートウェイやサービスが低優先度トラフィックから段階的に遮断する設計。
+
+**プロンプト例:**
+
+```text
+APIゲートウェイとgRPCインターセプターにリクエスト重要度ティア（Request Criticality Tiers、`X-Request-Criticality` ヘッダー）の伝播を追加し、過負荷時に決済トラフィックより先に `SHEDDABLE` な分析・バッチ通信を落とす設定を実装してください。
+```
+
+**タグ:** `devops` `sre` `resilience` `traffic-management`
+
+**関連用語:** [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [グレースフルデグラデーション（段階的機能縮退）](../backend/concurrency-resilience.md#グレースフルデグラデーション段階的機能縮退-graceful-degradation-fallback) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [クライアント側アダプティブスロットリング](./observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling) · [優先度キューパターン（Priority Queue）](../backend/concurrency-resilience.md#優先度キューパターンpriority-queue-priority-queue-pattern) · [プライオリティ・アキュムレータ（帯域上限レプリケーション）](../game-dev/networking.md#プライオリティアキュムレータ帯域上限レプリケーション-priority-accumulator-bandwidth-capped-replication)
+
+---
+
+## eBPFカーネルレベル可観測性とネットワーキング (eBPF Kernel-Level Observability & Networking)
+
+Linuxカーネル内のフック（kprobes・tracepoints・ソケットフィルタ）で検証済みサンドボックスプログラムを実行し、サイドカー不要・コード変更なしでL4/L7テレメトリ収集、継続的プロファイリング、高速CNIルーティングを実現する技術。
+
+**プロンプト例:**
+
+```text
+KubernetesクラスタにCilium HubbleとOpenTelemetry eBPF計装（Beyla）を導入し、サイドカーを注入せずにeBPFカーネルレベル可観測性（eBPF Kernel-Level Observability）でHTTP/gRPCのREDメトリクス・DNS失敗・Pod間フローを可視化してください。
+```
+
+**タグ:** `devops` `observability` `networking` `linux`
+
+**関連用語:** [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [分散トレーシング](./observability-and-sre.md#分散トレーシング-distributed-tracing) · [Kubernetes NetworkPolicy](./containers-and-orchestration.md#kubernetes-networkpolicy) · [サイドカーパターン](./containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [SeccompとLinuxケーパビリティ削除](../security/hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping)
+
+---
+
+## エラーバジェットポリシーと自動リリース凍結ゲート (Error Budget Policy & Automated Release Freeze)
+
+SLOのエラーバジェット枯渇時の運用ルールを明文化・自動化し、残余バジェットが尽きたら信頼性が回復するまでCI/CDで通常機能リリースを自動凍結し、P0のセキュリティ修正と信頼性改善のみ許可する仕組み。
+
+**プロンプト例:**
+
+```text
+本番デプロイ前にPrometheusの28日間SLO残余バジェットを照会するエラーバジェットポリシーゲート（Error Budget Policy Gate）をCI/CDへ実装し、残量 `<= 0%` の場合は承認済み `reliability-fix` または `security-hotfix` ラベルがないPRのリリースを自動ブロックしてください。
+```
+
+**タグ:** `devops` `sre` `slo` `release-management`
+
+**関連用語:** [エラーバジェット](./observability-and-sre.md#エラーバジェット-error-budget) · [サービスレベル目標（SLO）](./observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo) · [マルチウィンドウ・バーンレートアラート](./observability-and-sre.md#マルチウィンドウバーンレートアラート-multi-window-burn-rate-alerting) · [デプロイ環境承認ゲート](./ci-cd-pipelines.md#デプロイ環境承認ゲート-deployment-environment-approval-gate) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [回帰テストガード](../testing/reliability-and-test-quality.md#回帰テストガード-regression-test-guard) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine)
+
+---
+
+## 自動バックアップリストア検証（データ整合性訓練） (Automated Backup Restore Verification (Data Integrity Drill))
+
+本番スナップショットとWALアーカイブを隔離された一時環境へ定期自動リストアし、レコード件数やチェックサムの不変条件とRTO（目標復旧時間）を継続検証することで、いざという時の復元失敗を防ぐSRE実践。
+
+**プロンプト例:**
+
+```text
+自動バックアップリストア検証（Automated Backup Restore Verification）用の週次Kubernetes `CronJob` を作成してください。最新PostgreSQL PITRスナップショットを隔離ネームスペースへ復元し、スキーマ・台帳チェックサム検証とRTOメトリクス出力、失敗時アラートを実装してください。
+```
+
+**タグ:** `devops` `sre` `data-integrity` `disaster-recovery`
+
+**関連用語:** [カオスエンジニアリング](./observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [ランブック自動化](./observability-and-sre.md#ランブック自動化-actionable-runbook-automation) · [デッドマンズスイッチ（ウォッチドッグアラート）](./observability-and-sre.md#デッドマンズスイッチウォッチドッグアラート-dead-mans-switch-watchdog-alert) · [水平シャーディングパターン](../backend/database-modeling.md#水平シャーディングパターン-horizontal-sharding-pattern) · [追記専用監査ログテーブル](../backend/database-modeling.md#追記専用監査ログテーブル-append-only-audit-log)
+
+---
+
+## ログストリーム分離（非バッファ `stdout`/`stderr` 出力） (Log-Stream Decoupling (Unbuffered `stdout`/`stderr`))
+
+Twelve-Factor原則に従い、アプリ内でのローカルファイル出力やローテーションを廃してログを非バッファのイベントストリームとして `stdout`/`stderr` へ流し、収集・ルーティング・保管を実行基盤側へ完全分離する設計。
+
+**プロンプト例:**
+
+```text
+Node.jsサービスから `winston-daily-rotate-file` とローカル `/var/log` 書き込みを削除し、ログストリーム分離（Log-Stream Decoupling）を適用してください。非バッファJSONログを `stdout` へ出力し、Fluent Bit DaemonSetでOpenSearchへ転送する構成にしてください。
+```
+
+**タグ:** `devops` `observability` `twelve-factor` `logging`
+
+**関連用語:** [構造化ロギング](./observability-and-sre.md#構造化ロギング-structured-logging) · [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging)

@@ -50,6 +50,7 @@ terms:
       - deadline-propagation
       - llm-tracing
       - trajectory-evaluation
+      - production-trace-flywheel
     translations:
       en:
         name: Distributed Tracing
@@ -77,6 +78,8 @@ terms:
       - log-sampling
       - pii-redaction-logging
       - llm-tracing
+      - production-trace-flywheel
+      - long-animation-frames-api
     translations:
       en:
         name: OpenTelemetry (OTel) Instrumentation
@@ -155,6 +158,8 @@ terms:
       - service-level-indicator
       - error-budget
       - multi-window-burn-rate-alert
+      - effort-scaling-budget
+      - threshold-test
     translations:
       en:
         name: Service Level Objective (SLO)
@@ -312,6 +317,7 @@ terms:
       - high-cardinality-metrics
       - soak-testing
       - time-to-first-token
+      - threshold-test
     translations:
       en:
         name: Latency Histogram Percentiles (p50/p95/p99)
@@ -386,6 +392,8 @@ terms:
       - service-level-indicator
       - dead-mans-switch-alert
       - smoke-test-suite
+      - health-endpoint-monitoring
+      - broad-stack-test
     translations:
       en:
         name: Synthetic Monitoring
@@ -490,6 +498,7 @@ terms:
       - synthetic-monitoring
       - alert-fatigue-and-flapping
       - golden-signals
+      - smoke-test-suite
     translations:
       en:
         name: Symptom-Based Alerting (Black-Box vs. White-Box)
@@ -517,6 +526,7 @@ terms:
       - exponential-backoff-jitter
       - adaptive-concurrency-limiting
       - metastable-failure
+      - udp-congestion-avoidance
     translations:
       en:
         name: Client-Side Adaptive Throttling
@@ -543,6 +553,8 @@ terms:
       - graceful-degradation
       - deadline-propagation
       - client-side-adaptive-throttling
+      - priority-queue-pattern
+      - priority-accumulator
     translations:
       en:
         name: Request Criticality Tiers & Priority Shedding
@@ -569,6 +581,8 @@ terms:
       - distributed-tracing
       - kubernetes-network-policy
       - sidecar-pattern
+      - zero-trust-networking
+      - seccomp-apparmor
     translations:
       en:
         name: eBPF Kernel-Level Observability & Networking
@@ -596,6 +610,8 @@ terms:
       - multi-window-burn-rate-alert
       - deployment-environment-gate
       - automated-rollback
+      - regression-test-guard
+      - flaky-test-quarantine
     translations:
       en:
         name: Error Budget Policy & Automated Release Freeze
@@ -621,6 +637,8 @@ terms:
       - chaos-engineering
       - runbook-automation
       - dead-mans-switch-alert
+      - database-sharding
+      - audit-log-table
     translations:
       en:
         name: Automated Backup Restore Verification (Data Integrity Drill)
@@ -647,6 +665,7 @@ terms:
       - opentelemetry-instrumentation
       - pii-redaction-logging
       - immutable-infrastructure
+      - tamper-evident-audit-log
     translations:
       en:
         name: Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)

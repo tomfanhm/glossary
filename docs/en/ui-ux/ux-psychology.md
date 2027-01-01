@@ -35,6 +35,13 @@ tags:
 - [Banner Blindness](#banner-blindness)
 - [Choice Overload](#choice-overload)
 - [Aesthetic-Usability Effect](#aesthetic-usability-effect)
+- [Goal-Gradient Effect](#goal-gradient-effect)
+- [Serial Position Effect](#serial-position-effect)
+- [Law of Uniform Connectedness](#law-of-uniform-connectedness)
+- [Law of Prägnanz (Good Figure)](#law-of-prägnanz-good-figure)
+- [Law of Similarity](#law-of-similarity)
+- [Paradox of the Active User](#paradox-of-the-active-user)
+- [Miller's Law](#millers-law)
 
 ---
 
@@ -114,7 +121,7 @@ Design the filter bar around recognition over recall: show recent queries, click
 
 **Tags:** `ux-psychology` `usability` `search`
 
-**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Cognitive Load](./ux-psychology.md#cognitive-load)
+**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Cognitive Load](./ux-psychology.md#cognitive-load) · [Keyboard Type-Ahead Selection](../frontend/accessibility-engineering.md#keyboard-type-ahead-selection)
 
 ---
 
@@ -130,7 +137,7 @@ Keep interactions inside the Doherty Threshold (<400ms): show an immediate press
 
 **Tags:** `ux-psychology` `perceived-performance` `feedback`
 
-**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](./ux-psychology.md#perceived-performance) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Time to First Token (TTFT)](../ai-engineering/llm-integration.md#time-to-first-token-ttft)
+**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](./ux-psychology.md#perceived-performance) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Time to First Token (TTFT)](../ai-engineering/llm-integration.md#time-to-first-token-ttft) · [Progressive Hydration](../frontend/rendering-and-architecture.md#progressive-hydration) · [Main-Thread Yielding (`scheduler.yield()`)](../frontend/performance.md#main-thread-yielding-scheduleryield) · [Reasoning Effort Tuning](../ai-engineering/llm-integration.md#reasoning-effort-tuning)
 
 ---
 
@@ -290,7 +297,7 @@ Improve perceived performance on the AI report generator: render the report head
 
 **Tags:** `ux-psychology` `loading` `feedback`
 
-**Related Terms:** [Doherty Threshold](./ux-psychology.md#doherty-threshold) · [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Speculative Prefetching](../frontend/performance.md#speculative-prefetching) · [Streaming SSR](../frontend/rendering-and-architecture.md#streaming-ssr)
+**Related Terms:** [Doherty Threshold](./ux-psychology.md#doherty-threshold) · [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Speculative Prefetching](../frontend/performance.md#speculative-prefetching) · [Streaming SSR](../frontend/rendering-and-architecture.md#streaming-ssr) · [LCP Sub-Parts Breakdown](../frontend/performance.md#lcp-sub-parts-breakdown) · [Third-Party Facade Pattern](../frontend/performance.md#third-party-facade-pattern) · [Progressive Hydration](../frontend/rendering-and-architecture.md#progressive-hydration) · [Critical Rendering Path & Render-Blocking Control](../frontend/rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [Import on Visibility](../frontend/performance.md#import-on-visibility) · [Resumability](../frontend/rendering-and-architecture.md#resumability) · [PRPL Pattern](../frontend/performance.md#prpl-pattern) · [Predicted Outputs](../ai-engineering/llm-integration.md#predicted-outputs)
 
 ---
 
@@ -339,3 +346,115 @@ Apply the Aesthetic-Usability Effect to the developer onboarding dashboard by un
 **Tags:** `ux-psychology` `visual-design` `trust`
 
 **Related Terms:** [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy) · [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Negative Space](./visual-hierarchy-and-layout.md#negative-space)
+
+---
+
+## Goal-Gradient Effect
+
+Users accelerate their effort as they perceive themselves getting closer to a goal; break long setups into visible milestones and pre-credit initial progress (such as account creation) to boost completion rates.
+
+**Prompt Example:**
+
+```text
+Apply the Goal-Gradient Effect to the 4-step workspace setup checklist: pre-check step 1 ('Account Created') so the progress bar starts at 25%, highlight the next concrete milestone, and celebrate completion on the final step.
+```
+
+**Tags:** `ux-psychology` `onboarding` `motivation`
+
+**Related Terms:** [Zeigarnik Effect](./ux-psychology.md#zeigarnik-effect) · [Perceived Performance](./ux-psychology.md#perceived-performance) · [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding)
+
+---
+
+## Serial Position Effect
+
+People best remember and locate the first and last items in a sequence (primacy and recency effects); anchor the highest-priority actions or destinations at the leading and trailing edges of navigation bars and lists.
+
+**Prompt Example:**
+
+```text
+Reorder the 5-item mobile bottom tab bar using the Serial Position Effect: place 'Home' in the first slot and the primary 'Profile / Account' hub in the last slot, tucking lower-frequency views into the middle slots.
+```
+
+**Tags:** `ux-psychology` `navigation` `memory`
+
+**Related Terms:** [Hick's Law](./ux-psychology.md#hicks-law) · [Von Restorff Effect](./ux-psychology.md#von-restorff-effect) · [Navigation Depth Balance](./information-architecture-and-systems.md#navigation-depth-balance)
+
+---
+
+## Law of Uniform Connectedness
+
+Elements linked by explicit visual connectors—such as lines, stepper tracks, or bracket rails—are perceived as more strongly related than elements grouped by proximity or similarity alone.
+
+**Prompt Example:**
+
+```text
+Use the Law of Uniform Connectedness in the CI/CD deployment timeline: draw a continuous vertical track connecting dependent pipeline stages with directional status nodes so users immediately trace execution order.
+```
+
+**Tags:** `ux-psychology` `gestalt` `visual-design`
+
+**Related Terms:** [Law of Proximity](./ux-psychology.md#law-of-proximity) · [Law of Common Region](./ux-psychology.md#law-of-common-region) · [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy)
+
+---
+
+## Law of Prägnanz (Good Figure)
+
+The human eye interprets complex or ambiguous visuals as the simplest possible symmetrical shapes to save mental effort; favor clean geometric primitives, unambiguous icons, and uncluttered overlays over ornate detail.
+
+**Prompt Example:**
+
+```text
+Apply the Law of Prägnanz to the analytics chart legend and custom status badges: replace intricate multi-layered icons with distinct simple geometric shapes (circle, triangle, square) so series remain instantly readable at small sizes.
+```
+
+**Tags:** `ux-psychology` `gestalt` `visual-design`
+
+**Related Terms:** [Cognitive Load](./ux-psychology.md#cognitive-load) · [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization)
+
+---
+
+## Law of Similarity
+
+Elements sharing visual traits—color, shape, border radius, or typography—are perceived as belonging to the same functional group even when separated; keep interactive controls visually distinct from static metadata tags.
+
+**Prompt Example:**
+
+```text
+Fix the Law of Similarity conflict on the issue card: give read-only status pills a subtle flat fill with rounded corners and reserve solid fills or outline borders exclusively for clickable filter buttons so users stop clicking static labels.
+```
+
+**Tags:** `ux-psychology` `gestalt` `visual-design`
+
+**Related Terms:** [Law of Proximity](./ux-psychology.md#law-of-proximity) · [Law of Common Region](./ux-psychology.md#law-of-common-region) · [Affordance](./interaction-patterns.md#affordance)
+
+---
+
+## Paradox of the Active User
+
+Users rarely read manuals or lengthy intro modals—they jump straight into doing real work; replace upfront instruction walls with self-evident controls, starter templates, and just-in-time contextual tips.
+
+**Prompt Example:**
+
+```text
+Design the workflow builder around the Paradox of the Active User: remove the 5-slide welcome modal and instead load a working sample pipeline with inline clickable hints that explain each node when first interacted with.
+```
+
+**Tags:** `ux-psychology` `onboarding` `usability`
+
+**Related Terms:** [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Miller's Law
+
+Human working memory holds roughly 7 (±2) meaningful chunks at once; cap ungrouped items per menu or dashboard strip and format long identifiers (API keys, card numbers, verification codes) into short spaced groups.
+
+**Prompt Example:**
+
+```text
+Apply Miller's Law to the billing and security settings: format 16-digit card inputs and 2FA recovery codes into 4-character spaced groups, and group the 14 uncategorized sidebar links into 3 labeled clusters of 4–5 items.
+```
+
+**Tags:** `ux-psychology` `memory` `information-architecture`
+
+**Related Terms:** [Chunking](./ux-psychology.md#chunking) · [Cognitive Load](./ux-psychology.md#cognitive-load) · [Hick's Law](./ux-psychology.md#hicks-law)

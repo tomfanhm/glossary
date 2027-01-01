@@ -38,6 +38,10 @@ tags:
 - [隊頭阻塞（Head-of-Line Blocking） (Head-of-Line (HoL) Blocking)](#隊頭阻塞head-of-line-blocking-head-of-line-hol-blocking)
 - [時鐘偏移與非單調系統時間缺陷 (Clock Skew & Non-Monotonic Wall-Clock Bugs)](#時鐘偏移與非單調系統時間缺陷-clock-skew-non-monotonic-wall-clock-bugs)
 - [事件迴圈飢餓與非同步執行緒阻塞 (Event Loop Starvation & Blocking Async Threads)](#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads)
+- [佇列負載平滑模式（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)](#佇列負載平滑模式queue-based-load-leveling-queue-based-load-leveling-pattern)
+- [優先權佇列模式（Priority Queue） (Priority Queue Pattern)](#優先權佇列模式priority-queue-priority-queue-pattern)
+- [循序車隊模式（Sequential Convoy） (Sequential Convoy Pattern)](#循序車隊模式sequential-convoy-sequential-convoy-pattern)
+- [排程器－代理－監督者模式（Scheduler Agent Supervisor） (Scheduler Agent Supervisor Pattern)](#排程器代理監督者模式scheduler-agent-supervisor-scheduler-agent-supervisor-pattern)
 
 ---
 
@@ -53,7 +57,7 @@ tags:
 
 **標籤:** `backend` `resilience` `concurrency`
 
-**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling)
+**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [級聯過載故障（骨牌式崩潰）](../devops/failure-modes-and-anti-patterns.md#級聯過載故障骨牌式崩潰-cascading-overload-failure-domino-collapse)
 
 ---
 
@@ -85,7 +89,7 @@ tags:
 
 **標籤:** `backend` `concurrency` `streaming` `resilience`
 
-**相關術語:** [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing)
+**相關術語:** [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [gRPC 傳輸、訊息大小與串流強化](../security/hardening-and-supply-chain.md#grpc-傳輸訊息大小與串流強化-grpc-transport-message-size-stream-hardening) · [二元好壞模式 UDP 擁塞控制](../game-dev/networking.md#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control) · [環形緩衝事件佇列與合併去重](../game-dev/engine-architecture.md#環形緩衝事件佇列與合併去重-ring-buffer-event-queue-coalescing)
 
 ---
 
@@ -101,7 +105,7 @@ tags:
 
 **標籤:** `backend` `resilience` `lifecycle`
 
-**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [就緒探針](../devops/containers-and-orchestration.md#就緒探針-readiness-probe) · [Pod 中斷預算（PDB）](../devops/containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [Pod 終止與端點摘除競爭條件](../devops/failure-modes-and-anti-patterns.md#pod-終止與端點摘除競爭條件-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）驅逐死鎖](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdb驅逐死鎖-poddisruptionbudget-pdb-drain-deadlock)
+**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [就緒探針](../devops/containers-and-orchestration.md#就緒探針-readiness-probe) · [Pod 中斷預算（PDB）](../devops/containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [Pod 終止與端點摘除競爭條件](../devops/failure-modes-and-anti-patterns.md#pod-終止與端點摘除競爭條件-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）驅逐死鎖](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdb驅逐死鎖-poddisruptionbudget-pdb-drain-deadlock) · [無狀態無共享行程架構](../devops/containers-and-orchestration.md#無狀態無共享行程架構-stateless-share-nothing-process-architecture) · [緩慢啟動與不可拋棄行程反模式](../devops/failure-modes-and-anti-patterns.md#緩慢啟動與不可拋棄行程反模式-slow-startup-non-disposable-process-anti-pattern) · [自動化資源拆卸](../testing/reliability-and-test-quality.md#自動化資源拆卸-automated-teardown)
 
 ---
 
@@ -117,7 +121,7 @@ tags:
 
 **標籤:** `backend` `resilience` `scalability`
 
-**相關術語:** [自適應併發限制](./concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) · [速率限制](./api-design.md#速率限制-rate-limiting) · [背壓控制（Backpressure）](./concurrency-resilience.md#背壓控制backpressure-backpressure) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [四大黃金訊號](../devops/observability-and-sre.md#四大黃金訊號-four-golden-signals) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing)
+**相關術語:** [自適應併發限制](./concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) · [速率限制](./api-design.md#速率限制-rate-limiting) · [背壓控制（Backpressure）](./concurrency-resilience.md#背壓控制backpressure-backpressure) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [四大黃金訊號](../devops/observability-and-sre.md#四大黃金訊號-four-golden-signals) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [級聯過載故障（骨牌式崩潰）](../devops/failure-modes-and-anti-patterns.md#級聯過載故障骨牌式崩潰-cascading-overload-failure-domino-collapse) · [用戶端自適應節流](../devops/observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling) · [請求關鍵度分級與優先權降載](../devops/observability-and-sre.md#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding)
 
 ---
 
@@ -133,7 +137,7 @@ tags:
 
 **標籤:** `backend` `concurrency` `distributed-systems`
 
-**相關術語:** [領導者選舉（Leader Election）](./concurrency-resilience.md#領導者選舉leader-election-leader-election) · [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked)
+**相關術語:** [領導者選舉（Leader Election）](./concurrency-resilience.md#領導者選舉leader-election-leader-election) · [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [黏性工作階段與本機磁碟狀態耦合（反模式）](../devops/failure-modes-and-anti-patterns.md#黏性工作階段與本機磁碟狀態耦合反模式-sticky-session-local-disk-state-coupling-anti-pattern)
 
 ---
 
@@ -165,7 +169,7 @@ tags:
 
 **標籤:** `backend` `resilience` `distributed-systems`
 
-**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [重試預算（Retry Budget）](./concurrency-resilience.md#重試預算retry-budget-retry-budget) · [請求取消（AbortController）](../frontend/state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [關聯 ID 傳遞](../devops/observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation)
+**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [重試預算（Retry Budget）](./concurrency-resilience.md#重試預算retry-budget-retry-budget) · [請求取消（AbortController）](../frontend/state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [關聯 ID 傳遞](../devops/observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) · [gRPC 傳輸、訊息大小與串流強化](../security/hardening-and-supply-chain.md#grpc-傳輸訊息大小與串流強化-grpc-transport-message-size-stream-hardening) · [代理投入度分級預算（Effort-Scaling Budget）](../ai-engineering/agent-workflows.md#代理投入度分級預算effort-scaling-budget-agent-effort-scaling-budget)
 
 ---
 
@@ -181,7 +185,7 @@ tags:
 
 **標籤:** `backend` `resilience` `distributed-systems`
 
-**相關術語:** [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification)
+**相關術語:** [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [級聯過載故障（骨牌式崩潰）](../devops/failure-modes-and-anti-patterns.md#級聯過載故障骨牌式崩潰-cascading-overload-failure-domino-collapse) · [用戶端自適應節流](../devops/observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling)
 
 ---
 
@@ -229,7 +233,7 @@ tags:
 
 **標籤:** `backend` `resilience` `architecture`
 
-**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [功能開關](../devops/deployment-and-release.md#功能開關-feature-flags) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [灰色故障（局部與非對稱劣化）](../devops/failure-modes-and-anti-patterns.md#灰色故障局部與非對稱劣化-grey-failure-partial-asymmetric-degradation)
+**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [功能開關](../devops/deployment-and-release.md#功能開關-feature-flags) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [灰色故障（局部與非對稱劣化）](../devops/failure-modes-and-anti-patterns.md#灰色故障局部與非對稱劣化-grey-failure-partial-asymmetric-degradation) · [推理力度調校（Reasoning Effort Tuning）](../ai-engineering/llm-integration.md#推理力度調校reasoning-effort-tuning-reasoning-effort-tuning)
 
 ---
 
@@ -261,7 +265,7 @@ tags:
 
 **標籤:** `backend` `resilience` `performance`
 
-**相關術語:** [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [速率限制](./api-design.md#速率限制-rate-limiting) · [背壓控制（Backpressure）](./concurrency-resilience.md#背壓控制backpressure-backpressure)
+**相關術語:** [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [速率限制](./api-design.md#速率限制-rate-limiting) · [背壓控制（Backpressure）](./concurrency-resilience.md#背壓控制backpressure-backpressure) · [用戶端自適應節流](../devops/observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling) · [二元好壞模式 UDP 擁塞控制](../game-dev/networking.md#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control)
 
 ---
 
@@ -293,7 +297,7 @@ tags:
 
 **標籤:** `backend` `concurrency` `reliability` `async`
 
-**相關術語:** [冪等性](./api-design.md#冪等性-idempotency) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [交易型收件箱模式（Transactional Inbox）](./system-architecture.md#交易型收件箱模式transactional-inbox-transactional-inbox-pattern) · [冪等工具設計](../ai-engineering/agent-workflows.md#冪等工具設計-idempotent-tool-design) · [持久化代理執行](../ai-engineering/agent-workflows.md#持久化代理執行-durable-agent-execution)
+**相關術語:** [冪等性](./api-design.md#冪等性-idempotency) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [交易型收件箱模式（Transactional Inbox）](./system-architecture.md#交易型收件箱模式transactional-inbox-transactional-inbox-pattern) · [冪等工具設計](../ai-engineering/agent-workflows.md#冪等工具設計-idempotent-tool-design) · [持久化代理執行](../ai-engineering/agent-workflows.md#持久化代理執行-durable-agent-execution) · [一次性維運與遷移行程](../devops/deployment-and-release.md#一次性維運與遷移行程-one-off-admin-migration-processes) · [長時程代理執行框架（Agent Harness）](../ai-engineering/agent-workflows.md#長時程代理執行框架agent-harness-long-running-agent-harness)
 
 ---
 
@@ -390,3 +394,67 @@ tags:
 **標籤:** `backend` `concurrency` `performance` `anti-pattern`
 
 **相關術語:** [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [CFS CPU 節流效應](../devops/failure-modes-and-anti-patterns.md#cfs-cpu-節流效應-cfs-cpu-throttling) · [存活探針死亡螺旋（反模式）](../devops/failure-modes-and-anti-patterns.md#存活探針死亡螺旋反模式-liveness-probe-death-spiral-anti-pattern)
+
+---
+
+## 佇列負載平滑模式（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)
+
+在突發流量生產者與固定容量的後端服務之間插入持久化訊息佇列作為緩衝，讓背景消費者以穩定且可承受的速率消化工作，避免尖峰流量直接壓垮下游資料庫。
+
+**Prompt 範例:**
+
+```text
+請以佇列負載平滑模式解耦 Webhook 接收端點與 Postgres 寫入層：驗證負載後立即寫入 SQS 並回傳 HTTP 202，由限速消費者池以每秒 200 筆的穩定速率消化寫入。
+```
+
+**標籤:** `backend` `resilience` `event-driven` `scalability`
+
+**相關術語:** [背壓控制（Backpressure）](./concurrency-resilience.md#背壓控制backpressure-backpressure) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [優先權佇列模式（Priority Queue）](./concurrency-resilience.md#優先權佇列模式priority-queue-priority-queue-pattern) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [級聯過載故障（骨牌式崩潰）](../devops/failure-modes-and-anti-patterns.md#級聯過載故障骨牌式崩潰-cascading-overload-failure-domino-collapse) · [環形緩衝事件佇列與合併去重](../game-dev/engine-architecture.md#環形緩衝事件佇列與合併去重-ring-buffer-event-queue-coalescing)
+
+---
+
+## 優先權佇列模式（Priority Queue） (Priority Queue Pattern)
+
+透過分層優先佇列或加權消費者輪詢，讓高 SLA 或延遲敏感任務優先於低優先批次作業執行，同時保留最低配額或老化提升機制以防止低優先任務飢餓。
+
+**Prompt 範例:**
+
+```text
+請以優先權佇列模式拆分單一通知佇列：將 OTP 驗證碼與異常警示路由至 `notifications-high`、行銷摘要路由至 `notifications-low`，並設定 80/20 加權輪詢以確保高優先 SLA 且避免批次任務飢餓。
+```
+
+**標籤:** `backend` `concurrency` `resilience` `event-driven`
+
+**相關術語:** [佇列負載平滑模式（Queue-Based Load Leveling）](./concurrency-resilience.md#佇列負載平滑模式queue-based-load-leveling-queue-based-load-leveling-pattern) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [隊頭阻塞（Head-of-Line Blocking）](./concurrency-resilience.md#隊頭阻塞head-of-line-blocking-head-of-line-hol-blocking) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [請求關鍵度分級與優先權降載](../devops/observability-and-sre.md#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding) · [優先度累加器（頻寬上限狀態複製）](../game-dev/networking.md#優先度累加器頻寬上限狀態複製-priority-accumulator-bandwidth-capped-replication)
+
+---
+
+## 循序車隊模式（Sequential Convoy） (Sequential Convoy Pattern)
+
+依實體鍵或工作階段鍵對佇列訊息進行分區，確保同一群組的關聯事件嚴格按先進先出（FIFO）順序單一處理，同時讓不同群組的訊息可在多個競爭消費者間水平並行處理。
+
+**Prompt 範例:**
+
+```text
+請為帳戶帳本事件實作循序車隊模式（Sequential Convoy）：以 `account_id` 作為 Kafka 分區鍵，讓單一消費者實例對各分區嚴格依序處理餘額變動，同時不阻塞其他帳戶的並行處理。
+```
+
+**標籤:** `backend` `concurrency` `event-driven` `distributed-systems`
+
+**相關術語:** [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [亂序事件投遞與過期狀態覆寫](./system-architecture.md#亂序事件投遞與過期狀態覆寫-out-of-order-event-delivery-stale-overwrite) · [隊頭阻塞（Head-of-Line Blocking）](./concurrency-resilience.md#隊頭阻塞head-of-line-blocking-head-of-line-hol-blocking) · [熱點分區（鍵值偏斜）瓶頸](./database-modeling.md#熱點分區鍵值偏斜瓶頸-hot-partition-key-skew-bottleneck) · [冪等背景任務與檢查點續跑](./concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
+
+---
+
+## 排程器－代理－監督者模式（Scheduler Agent Supervisor） (Scheduler Agent Supervisor Pattern)
+
+將跨不可靠遠端服務的多步驟流程拆分為三個職責：持久化狀態並派發步驟的排程器（Scheduler）、執行並重試遠端呼叫的代理（Agent），以及偵測逾時停滯並觸發恢復或補償的監督者（Supervisor）。
+
+**Prompt 範例:**
+
+```text
+請以排程器－代理－監督者模式重構跨供應商佈建流程：由排程器在資料表持久化各步驟狀態、由具冪等性的代理 worker 執行有上限重試，並由監督者定時掃描逾時步驟以重新派發或觸發補償。
+```
+
+**標籤:** `backend` `resilience` `distributed-systems` `architecture`
+
+**相關術語:** [Saga 分散式交易模式](./system-architecture.md#saga-分散式交易模式-saga-pattern-orchestration-choreography) · [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [冪等背景任務與檢查點續跑](./concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing) · [死信佇列（DLQ）](./system-architecture.md#死信佇列dlq-dead-letter-queue-dlq) · [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation)

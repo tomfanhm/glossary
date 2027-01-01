@@ -36,6 +36,12 @@ tags:
 - [Intersection Observer](#intersection-observer)
 - [Resize Observer](#resize-observer)
 - [Mutation Observer](#mutation-observer)
+- [Progressive Hydration](#progressive-hydration)
+- [Resumability](#resumability)
+- [Incremental Static Regeneration (ISR)](#incremental-static-regeneration-isr)
+- [Critical Rendering Path & Render-Blocking Control](#critical-rendering-path-render-blocking-control)
+- [Render Props (Inversion of Control)](#render-props-inversion-of-control)
+- [Service Worker Caching Strategies](#service-worker-caching-strategies)
 
 ---
 
@@ -195,7 +201,7 @@ Refactor the `<Accordion>` API from a `items` config prop into compound componen
 
 **Tags:** `frontend` `component-design` `architecture`
 
-**Related Terms:** [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern)
+**Related Terms:** [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern) · [Fragile Test](../testing/failure-modes-and-anti-patterns.md#fragile-test)
 
 ---
 
@@ -211,7 +217,7 @@ Extract the combobox's filtering, keyboard selection, and ARIA prop getters into
 
 **Tags:** `frontend` `component-design` `accessibility`
 
-**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components)
+**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components) · [Subcutaneous Test](../testing/test-architecture.md#subcutaneous-test) · [Humble Object Pattern](../testing/test-architecture.md#humble-object-pattern)
 
 ---
 
@@ -227,7 +233,7 @@ Package the embeddable support chat widget as a Web Component using open Shadow 
 
 **Tags:** `frontend` `web-components` `isolation`
 
-**Related Terms:** [CSS Cascade Layers](./rendering-and-architecture.md#css-cascade-layers) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation)
+**Related Terms:** [CSS Cascade Layers](./rendering-and-architecture.md#css-cascade-layers) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Trusted Types API for DOM XSS Prevention](../security/web-and-api-defense.md#trusted-types-api-for-dom-xss-prevention)
 
 ---
 
@@ -243,7 +249,7 @@ Add `isolation: isolate` to the `<Card>` root wrapper so its internal badge (`z-
 
 **Tags:** `frontend` `css` `layout`
 
-**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [CSS Containment](./rendering-and-architecture.md#css-containment)
+**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap) · [Tonal Elevation & Surface Container Roles](../ui-ux/visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles)
 
 ---
 
@@ -275,7 +281,7 @@ Refactor `<ProductCard>` to use CSS Container Queries (`container-type: inline-s
 
 **Tags:** `frontend` `css` `responsive-design`
 
-**Related Terms:** [CSS Containment](./rendering-and-architecture.md#css-containment) · [Content Priority Reflow](../ui-ux/visual-hierarchy-and-layout.md#content-priority-reflow) · [Bento Grid](../ui-ux/visual-hierarchy-and-layout.md#bento-grid)
+**Related Terms:** [CSS Containment](./rendering-and-architecture.md#css-containment) · [Content Priority Reflow](../ui-ux/visual-hierarchy-and-layout.md#content-priority-reflow) · [Bento Grid](../ui-ux/visual-hierarchy-and-layout.md#bento-grid) · [Window Size Classes (Adaptive Breakpoints)](../ui-ux/information-architecture-and-systems.md#window-size-classes-adaptive-breakpoints) · [Dynamic Type & Reflow Scaling](../ui-ux/visual-hierarchy-and-layout.md#dynamic-type-reflow-scaling) · [Supporting Pane Canonical Layout](../ui-ux/visual-hierarchy-and-layout.md#supporting-pane-canonical-layout)
 
 ---
 
@@ -307,7 +313,7 @@ Enhance the gallery-to-detail route change with the View Transitions API, assign
 
 **Tags:** `frontend` `animation` `browser-api`
 
-**Related Terms:** [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Spatial Continuity](../ui-ux/interaction-patterns.md#spatial-continuity)
+**Related Terms:** [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Spatial Continuity](../ui-ux/interaction-patterns.md#spatial-continuity) · [Container Transform Transition](../ui-ux/interaction-patterns.md#container-transform-transition) · [Shared Axis Transition](../ui-ux/interaction-patterns.md#shared-axis-transition) · [Predictive Back Navigation](../ui-ux/interaction-patterns.md#predictive-back-navigation)
 
 ---
 
@@ -339,7 +345,7 @@ Attach a `ResizeObserver` to the canvas wrapper so the chart resizes accurately 
 
 **Tags:** `frontend` `browser-api` `layout`
 
-**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup)
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Window Size Classes (Adaptive Breakpoints)](../ui-ux/information-architecture-and-systems.md#window-size-classes-adaptive-breakpoints)
 
 ---
 
@@ -356,3 +362,99 @@ Use a scoped `MutationObserver` watching `attributes: true` with `attributeFilte
 **Tags:** `frontend` `browser-api` `dom`
 
 **Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Shadow DOM Encapsulation](./rendering-and-architecture.md#shadow-dom-encapsulation)
+
+---
+
+## Progressive Hydration
+
+Hydrate server-rendered HTML incrementally rather than all at once—activating critical above-the-fold controls first while deferring lower-priority subtrees until they become visible, idle, or interacted with.
+
+**Prompt Example:**
+
+```text
+Apply progressive hydration to the product page so the header and add-to-cart controls hydrate immediately while the below-the-fold reviews and Q&A sections defer hydration until they enter the viewport.
+```
+
+**Tags:** `frontend` `ssr` `hydration`
+
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [Code Splitting](./performance.md#code-splitting) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
+
+---
+
+## Resumability
+
+A zero-hydration rendering model that serializes application state, component boundaries, and lazy event-handler references directly into server HTML so the client resumes execution on first user interaction without re-running component trees on load.
+
+**Prompt Example:**
+
+```text
+Design the storefront shell with resumability principles: serialize initial cart state and listener URLs into HTML attributes so zero component JavaScript downloads or executes until the user clicks an interactive control.
+```
+
+**Tags:** `frontend` `ssr` `architecture`
+
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
+
+---
+
+## Incremental Static Regeneration (ISR)
+
+Serve pre-rendered static pages directly from the edge cache while regenerating individual stale pages in the background on a time window or via on-demand webhook revalidation, avoiding full-site rebuilds.
+
+**Prompt Example:**
+
+```text
+Configure the catalog product routes with Incremental Static Regeneration: cache static HTML with a 300-second revalidation window and expose a signed webhook endpoint for on-demand cache tag invalidation when inventory changes.
+```
+
+**Tags:** `frontend` `ssr` `caching`
+
+**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Stale-While-Revalidate (SWR)](./state-and-data-fetching.md#stale-while-revalidate-swr) · [Query Cache Invalidation](./state-and-data-fetching.md#query-cache-invalidation) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment)
+
+---
+
+## Critical Rendering Path & Render-Blocking Control
+
+Minimize the steps from HTML/CSS/JS bytes to first painted pixels by inlining above-the-fold critical CSS, qualifying non-critical stylesheets with `media` attributes, deferring parser-blocking scripts, and using `blocking="render"` only when strictly required.
+
+**Prompt Example:**
+
+```text
+Optimize the document `<head>` for the Critical Rendering Path: inline critical above-the-fold CSS, load print/modal styles asynchronously, mark all app scripts `defer` or `type="module"`, and remove render-blocking third-party stylesheets.
+```
+
+**Tags:** `frontend` `rendering` `browser-engine`
+
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Font Loading Strategy](./performance.md#font-loading-strategy) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Above the Fold](../ui-ux/visual-hierarchy-and-layout.md#above-the-fold) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
+
+---
+
+## Render Props (Inversion of Control)
+
+Pass a function prop (or function-as-children) to a stateful container component so callers inject custom markup while reusing encapsulated state, keyboard bindings, or measurement logic without HOC prop collisions.
+
+**Prompt Example:**
+
+```text
+Expose a render-prop API on `<ComboboxField>` that supplies `{ inputProps, listProps, highlightedIndex, isOpen }` to its child function so design-system consumers can customize option rows without re-implementing ARIA state.
+```
+
+**Tags:** `frontend` `component-design` `architecture`
+
+**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components) · [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern)
+
+---
+
+## Service Worker Caching Strategies
+
+Match each request type to an explicit Cache Storage policy inside a Service Worker—Cache-First for content-hashed static bundles, Network-First with timeout fallback for HTML/APIs, and Stale-While-Revalidate for frequently updated media.
+
+**Prompt Example:**
+
+```text
+Configure Service Worker routing strategies: use Cache-First with versioned cache cleanup for hashed `/assets/*` bundles, Network-First with a 3-second fallback for navigation documents, and Stale-While-Revalidate for user avatars.
+```
+
+**Tags:** `frontend` `caching` `network`
+
+**Related Terms:** [Stale-While-Revalidate (SWR)](./state-and-data-fetching.md#stale-while-revalidate-swr) · [Offline Mutation Queue](./state-and-data-fetching.md#offline-mutation-queue) · [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [ETag & Conditional Requests](../backend/api-design.md#etag-conditional-requests) · [Fetch Metadata Resource Isolation (`Sec-Fetch-*`)](../security/web-and-api-defense.md#fetch-metadata-resource-isolation-sec-fetch-) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment)

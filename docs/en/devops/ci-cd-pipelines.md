@@ -33,6 +33,10 @@ tags:
 - [Monorepo Affected-Target Execution](#monorepo-affected-target-execution)
 - [Remote Build Cache](#remote-build-cache)
 - [Shift-Left Pipeline Quality Gates](#shift-left-pipeline-quality-gates)
+- [Policy as Code (OPA / Kyverno Gates)](#policy-as-code-opa-kyverno-gates)
+- [Strict Build, Release, Run Stage Separation](#strict-build-release-run-stage-separation)
+- [Automated Canary Analysis (ACA)](#automated-canary-analysis-aca)
+- [Push-on-Green Continuous Release](#push-on-green-continuous-release)
 
 ---
 
@@ -64,7 +68,7 @@ Configure pipeline artifact and dependency caching in GitHub Actions using `acti
 
 **Tags:** `devops` `ci-cd` `performance` `caching`
 
-**Related Terms:** [Docker Layer Caching](./containers-and-orchestration.md#docker-layer-caching) · [Remote Build Cache](./ci-cd-pipelines.md#remote-build-cache) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning)
+**Related Terms:** [Docker Layer Caching](./containers-and-orchestration.md#docker-layer-caching) · [Remote Build Cache](./ci-cd-pipelines.md#remote-build-cache) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [PRPL Pattern](../frontend/performance.md#prpl-pattern)
 
 ---
 
@@ -176,7 +180,7 @@ Add keyless artifact signing to our release workflow using `sigstore/cosign-inst
 
 **Tags:** `devops` `ci-cd` `supply-chain` `security`
 
-**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Binary Authorization & Admission Control](../security/hardening-and-supply-chain.md#binary-authorization-admission-control) · [Ed25519 Digital Signatures](../security/cryptography-and-secrets.md#ed25519-digital-signatures)
+**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Binary Authorization & Admission Control](../security/hardening-and-supply-chain.md#binary-authorization-admission-control) · [Ed25519 Digital Signatures](../security/cryptography-and-secrets.md#ed25519-digital-signatures) · [LLM Supply Chain Vulnerabilities (OWASP LLM03)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-supply-chain-vulnerabilities-owasp-llm03)
 
 ---
 
@@ -224,7 +228,7 @@ Deploy GitHub Actions Runner Controller (ARC) on Kubernetes using `AutoscalingRu
 
 **Tags:** `devops` `ci-cd` `security` `infrastructure`
 
-**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Network Egress Filtering](../security/hardening-and-supply-chain.md#network-egress-filtering) · [Hermetic Test](../testing/test-architecture.md#hermetic-test) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution)
+**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Network Egress Filtering](../security/hardening-and-supply-chain.md#network-egress-filtering) · [Hermetic Test](../testing/test-architecture.md#hermetic-test) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Test Run War](../testing/failure-modes-and-anti-patterns.md#test-run-war)
 
 ---
 
@@ -240,7 +244,7 @@ Add pipeline concurrency control to our GitHub Actions workflows: cancel stale P
 
 **Tags:** `devops` `ci-cd` `deployment` `reliability`
 
-**Related Terms:** [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Remote State Locking](./deployment-and-release.md#remote-state-locking)
+**Related Terms:** [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Remote State Locking](./deployment-and-release.md#remote-state-locking) · [Test Run War](../testing/failure-modes-and-anti-patterns.md#test-run-war)
 
 ---
 
@@ -304,4 +308,68 @@ Structure our PR CI pipeline with shift-left pipeline quality gates: run `gitlea
 
 **Tags:** `devops` `ci-cd` `quality` `security`
 
-**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
+**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Narrow Integration Test](../testing/test-architecture.md#narrow-integration-test)
+
+---
+
+## Policy as Code (OPA / Kyverno Gates)
+
+Express security, compliance, and operational guardrails as version-controlled, machine-evaluated policies (OPA Rego, Conftest, Kyverno) enforced both in CI against Terraform/K8s manifests and at cluster admission time.
+
+**Prompt Example:**
+
+```text
+Write OPA Rego policies (evaluated via `conftest` in CI and Gatekeeper/Kyverno in-cluster) enforcing policy as code: reject any Kubernetes Deployment missing `runAsNonRoot: true`, `resources.limits`, or pinned `@sha256:` image digests.
+```
+
+**Tags:** `devops` `ci-cd` `security` `governance`
+
+**Related Terms:** [Shift-Left Pipeline Quality Gates](./ci-cd-pipelines.md#shift-left-pipeline-quality-gates) · [Binary Authorization & Admission Control](../security/hardening-and-supply-chain.md#binary-authorization-admission-control) · [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Non-Root Container User](./containers-and-orchestration.md#non-root-container-user) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege)
+
+---
+
+## Strict Build, Release, Run Stage Separation
+
+Enforce an immutable boundary between compiling source into a build artifact, combining that build with environment config into a uniquely versioned release, and running processes—forbidding runtime code mutation or hot-patching.
+
+**Prompt Example:**
+
+```text
+Restructure our CI/CD workflow to enforce strict build, release, run separation: compile and push an immutable OCI image in the Build job, bind environment ConfigMaps into a versioned release manifest in the Release job, and forbid `npm install` or asset builds inside the container entrypoint.
+```
+
+**Tags:** `devops` `ci-cd` `twelve-factor` `release-management`
+
+**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Hermetic Build](./ci-cd-pipelines.md#hermetic-build) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom)
+
+---
+
+## Automated Canary Analysis (ACA)
+
+Replace manual dashboard eyeballing during canary rollouts with automated statistical comparison (e.g., Mann-Whitney U test via Kayenta or Argo Rollouts `AnalysisTemplate`) between canary and baseline pods across latency, error, and saturation SLIs to drive promote/abort decisions.
+
+**Prompt Example:**
+
+```text
+Define an Argo Rollouts `AnalysisTemplate` for automated canary analysis that compares canary vs. baseline Prometheus `http_request_duration_seconds` p99 and 5xx error rates every 2 minutes over 5 intervals, aborting and rolling back automatically on statistical regression.
+```
+
+**Tags:** `devops` `ci-cd` `sre` `progressive-delivery`
+
+**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Threshold Test](../testing/reliability-and-test-quality.md#threshold-test) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)
+
+---
+
+## Push-on-Green Continuous Release
+
+Automatically build, qualify, and progressively roll out every commit that passes the full automated test and policy suite—keeping release batch sizes tiny so regressions are trivial to isolate and roll back.
+
+**Prompt Example:**
+
+```text
+Implement a push-on-green release pipeline on `main` that triggers a hermetic build and progressive staging-to-production rollout automatically whenever all PR checks, contract tests, and error-budget gates are green, without manual release-train signoffs.
+```
+
+**Tags:** `devops` `ci-cd` `sre` `release-engineering`
+
+**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Hermetic Build](./ci-cd-pipelines.md#hermetic-build) · [Automated Canary Analysis (ACA)](./ci-cd-pipelines.md#automated-canary-analysis-aca) · [Error Budget Policy & Automated Release Freeze](./observability-and-sre.md#error-budget-policy-automated-release-freeze) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)

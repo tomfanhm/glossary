@@ -38,6 +38,12 @@ tags:
 - [無制限レスポンスとペイロード増幅 (Unbounded Collection & Payload Amplification)](#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification)
 - [意図しない破壊的スキーマ変更 (Accidental Breaking Schema Evolution)](#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
 - [バッチAPIの部分失敗セマンティクス (Partial Failure in Batch APIs)](#バッチapiの部分失敗セマンティクス-partial-failure-in-batch-apis)
+- [ゲートウェイ集約パターン（Gateway Aggregation） (Gateway Aggregation Pattern)](#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern)
+- [ゲートウェイオフロードパターン（Gateway Offloading） (Gateway Offloading Pattern)](#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
+- [ゲートウェイルーティングパターン（Gateway Routing） (Gateway Routing Pattern)](#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern)
+- [バレーキーパターン（Valet Key） (Valet Key Pattern)](#バレーキーパターンvalet-key-valet-key-pattern)
+- [正常性エンドポイント監視パターン（Health Endpoint Monitoring） (Health Endpoint Monitoring Pattern)](#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern)
+- [ゲートキーパーパターン（Gatekeeper） (Gatekeeper Pattern)](#ゲートキーパーパターンgatekeeper-gatekeeper-pattern)
 
 ---
 
@@ -53,7 +59,7 @@ tags:
 
 **タグ:** `backend` `api` `reliability`
 
-**関連用語:** [Webhook](./api-design.md#webhook) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [オフラインミューテーションキュー](../frontend/state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [二重送信レース（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#二重送信レースdouble-submit-race-double-submit-duplicate-mutation-race)
+**関連用語:** [Webhook](./api-design.md#webhook) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [オフラインミューテーションキュー](../frontend/state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [二重送信レース（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#二重送信レースdouble-submit-race-double-submit-duplicate-mutation-race) · [シングルパケット上限超過競合状態](../security/failure-modes-and-anti-patterns.md#シングルパケット上限超過競合状態-single-packet-limit-overrun-race-condition)
 
 ---
 
@@ -69,7 +75,7 @@ tags:
 
 **タグ:** `backend` `api` `resilience`
 
-**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [デバウンス](../frontend/performance.md#デバウンス-debounce) · [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [アカウント列挙対策](../security/web-and-api-defense.md#アカウント列挙対策-account-enumeration-defense) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [スコープ限定APIキーとプレフィックス設計](../security/authentication-and-access-control.md#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [プロキシヘッダーIP偽装（`X-Forwarded-For` の盲信）](../security/failure-modes-and-anti-patterns.md#プロキシヘッダーip偽装x-forwarded-for-の盲信-proxy-header-spoofing-x-forwarded-for-trust)
+**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [デバウンス](../frontend/performance.md#デバウンス-debounce) · [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [アカウント列挙対策](../security/web-and-api-defense.md#アカウント列挙対策-account-enumeration-defense) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [スコープ限定APIキーとプレフィックス設計](../security/authentication-and-access-control.md#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [プロキシヘッダーIP偽装（`X-Forwarded-For` の盲信）](../security/failure-modes-and-anti-patterns.md#プロキシヘッダーip偽装x-forwarded-for-の盲信-proxy-header-spoofing-x-forwarded-for-trust) · [GraphQLエイリアス・バッチングによるレート制限回避](../security/failure-modes-and-anti-patterns.md#graphqlエイリアスバッチングによるレート制限回避-graphql-alias-query-batching-rate-limit-bypass) · [クレデンシャルスタッフィングおよび自動化悪用対策](../security/hardening-and-supply-chain.md#クレデンシャルスタッフィングおよび自動化悪用対策-credential-stuffing-automated-abuse-defense) · [無制限消費とDenial of Wallet（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10) · [UDP増幅攻撃と送信元偽装フラッド脆弱性](../game-dev/failure-modes.md#udp増幅攻撃と送信元偽装フラッド脆弱性-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -101,7 +107,7 @@ tags:
 
 **タグ:** `backend` `api` `event-driven`
 
-**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection)
+**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [DNSリバインディングと検証時IPバイパス](../security/failure-modes-and-anti-patterns.md#dnsリバインディングと検証時ipバイパス-dns-rebinding-time-of-check-ip-bypass)
 
 ---
 
@@ -117,7 +123,7 @@ tags:
 
 **タグ:** `backend` `resilience` `distributed-systems`
 
-**関連用語:** [レート制限](./api-design.md#レート制限-rate-limiting) · [Webhook](./api-design.md#webhook) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [自動ロールバック](../devops/deployment-and-release.md#自動ロールバック-automated-rollback) · [フォールトインジェクションダブル](../testing/test-doubles-and-isolation.md#フォールトインジェクションダブル-fault-injection-double) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain)
+**関連用語:** [レート制限](./api-design.md#レート制限-rate-limiting) · [Webhook](./api-design.md#webhook) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [自動ロールバック](../devops/deployment-and-release.md#自動ロールバック-automated-rollback) · [フォールトインジェクションダブル](../testing/test-doubles-and-isolation.md#フォールトインジェクションダブル-fault-injection-double) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain) · [動的サービスディスカバリとエンドポイント解決](../devops/containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution)
 
 ---
 
@@ -133,7 +139,7 @@ tags:
 
 **タグ:** `backend` `api` `error-handling`
 
-**関連用語:** [コントラクトファーストAPI設計](./api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [レート制限](./api-design.md#レート制限-rate-limiting) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
+**関連用語:** [コントラクトファーストAPI設計](./api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [レート制限](./api-design.md#レート制限-rate-limiting) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [構造化拒否ハンドリング（Structured Refusal Handling）](../ai-engineering/llm-integration.md#構造化拒否ハンドリングstructured-refusal-handling-structured-refusal-handling)
 
 ---
 
@@ -149,7 +155,7 @@ tags:
 
 **タグ:** `backend` `api` `caching` `concurrency`
 
-**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [スナップショット差分圧縮](../game-dev/networking.md#スナップショット差分圧縮-snapshot-delta-compression)
+**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [スナップショット差分圧縮](../game-dev/networking.md#スナップショット差分圧縮-snapshot-delta-compression) · [HTTP 103 Early Hints](../frontend/performance.md#http-103-early-hints-103-early-hints) · [Service Workerキャッシュ戦略](../frontend/rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies)
 
 ---
 
@@ -197,7 +203,7 @@ tags:
 
 **タグ:** `backend` `api` `architecture`
 
-**関連用語:** [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [gRPCストリーミング](./api-design.md#grpcストリーミング-grpc-streaming) · [スキーマ駆動フォームバリデーション](../frontend/state-and-data-fetching.md#スキーマ駆動フォームバリデーション-schema-driven-form-validation) · [マスアサインメント対策](../security/web-and-api-defense.md#マスアサインメント対策-mass-assignment-protection) · [コンシューマー駆動契約テスト（CDCT）](../testing/boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
+**関連用語:** [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [gRPCストリーミング](./api-design.md#grpcストリーミング-grpc-streaming) · [スキーマ駆動フォームバリデーション](../frontend/state-and-data-fetching.md#スキーマ駆動フォームバリデーション-schema-driven-form-validation) · [マスアサインメント対策](../security/web-and-api-defense.md#マスアサインメント対策-mass-assignment-protection) · [コンシューマー駆動契約テスト（CDCT）](../testing/boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [ナロー統合テスト](../testing/test-architecture.md#ナロー統合テスト-narrow-integration-test) · [実例による仕様（テスト・アズ・データ）](../testing/boundary-and-contract-testing.md#実例による仕様テストアズデータ-specification-by-example-tests-as-data)
 
 ---
 
@@ -261,7 +267,7 @@ GraphQLコンテキストにリクエストスコープの `userById` DataLoader
 
 **タグ:** `backend` `api` `performance`
 
-**関連用語:** [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting)
+**関連用語:** [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [GraphQLエイリアス・バッチングによるレート制限回避](../security/failure-modes-and-anti-patterns.md#graphqlエイリアスバッチングによるレート制限回避-graphql-alias-query-batching-rate-limit-bypass)
 
 ---
 
@@ -293,7 +299,7 @@ Protobufで双方向gRPCストリーム `SyncInventory(stream InventoryDelta) re
 
 **タグ:** `backend` `api` `rpc` `streaming`
 
-**関連用語:** [コントラクトファーストAPI設計](./api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Server-Sent Events（SSE）](./api-design.md#server-sent-eventssse-server-sent-events-sse)
+**関連用語:** [コントラクトファーストAPI設計](./api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Server-Sent Events（SSE）](./api-design.md#server-sent-eventssse-server-sent-events-sse) · [gRPCトランスポート・メッセージサイズ・ストリーム強化](../security/hardening-and-supply-chain.md#grpcトランスポートメッセージサイズストリーム強化-grpc-transport-message-size-stream-hardening)
 
 ---
 
@@ -390,3 +396,99 @@ HTTPの `Accept`・`Accept-Encoding`・`Accept-Language` ヘッダーに応じ�
 **タグ:** `backend` `api` `reliability` `edge-case`
 
 **関連用語:** [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [べき等性](./api-design.md#べき等性-idempotency) · [一括操作](../ui-ux/interaction-patterns.md#一括操作-bulk-actions) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)
+
+---
+
+## ゲートウェイ集約パターン（Gateway Aggregation） (Gateway Aggregation Pattern)
+
+APIゲートウェイがクライアントからの1回のリクエストを受け、複数のバックエンドサービスへ並列ファンアウトして結果を統合返却することで、高遅延ネットワーク上の頻繁な往復通信を削減するパターン。
+
+**プロンプト例:**
+
+```text
+ゲートウェイ集約エンドポイント `GET /v1/dashboard` を実装してください。プロフィール・請求・通知の各サービスへ400msの個別タイムアウト付きで並列リクエストし、通知取得が失敗しても部分的なフォールバックで応答を返してください。
+```
+
+**タグ:** `backend` `api` `architecture` `performance`
+
+**関連用語:** [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [グレースフルデグラデーション（段階的機能縮退）](./concurrency-resilience.md#グレースフルデグラデーション段階的機能縮退-graceful-degradation-fallback) · [ゲートウェイルーティングパターン（Gateway Routing）](./api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [ゲートウェイオフロードパターン（Gateway Offloading）](./api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [動的サービスディスカバリとエンドポイント解決](../devops/containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [リクエストウォーターフォール解消](../frontend/state-and-data-fetching.md#リクエストウォーターフォール解消-request-waterfall-elimination)
+
+---
+
+## ゲートウェイオフロードパターン（Gateway Offloading） (Gateway Offloading Pattern)
+
+TLS終端・JWT検証・レスポンス圧縮・CORS制御・レート制限などの横断的関心事をAPIゲートウェイへ集約し、各バックエンドサービスをドメインロジックに専念させるパターン。
+
+**プロンプト例:**
+
+```text
+APIゲートウェイにゲートウェイオフロードを適用してください。TLS終端・OIDC JWT署名検証・gzip/brotli圧縮・テナント別レート制限をエッジへ集約し、外部からのなりすましヘッダーを除去した上で検証済みクレームを内部転送してください。
+```
+
+**タグ:** `backend` `api` `architecture` `security`
+
+**関連用語:** [レート制限](./api-design.md#レート制限-rate-limiting) · [厳格なCORSオリジン許可リスト](../security/web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [ゲートウェイルーティングパターン（Gateway Routing）](./api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [ゲートウェイ集約パターン（Gateway Aggregation）](./api-design.md#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern) · [ゲートキーパーパターン（Gatekeeper）](./api-design.md#ゲートキーパーパターンgatekeeper-gatekeeper-pattern) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing) · [サービスメッシュ（コントロールプレーン／データプレーン）](../devops/containers-and-orchestration.md#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane) · [相互TLS（mTLS）](../security/authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [HTTPセキュリティヘッダー強化](../security/web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693) · [OAuth 2.0 Pushed Authorization Requests（PAR）](../security/authentication-and-access-control.md#oauth-20-pushed-authorization-requestspar-oauth-20-pushed-authorization-requests-par) · [Cookieプレフィックス強化（`__Host-`・`__Secure-`）](../security/web-and-api-defense.md#cookieプレフィックス強化host-secure--cookie-prefixes-host--secure-)
+
+---
+
+## ゲートウェイルーティングパターン（Gateway Routing） (Gateway Routing Pattern)
+
+単一の公開エンドポイントでパス・ホスト・ヘッダーなどのL7ルールに基づき複数バックエンドサービスへリクエストを振り分け、クライアントを内部トポロジから疎結合化して無停止移行を可能にするパターン。
+
+**プロンプト例:**
+
+```text
+エッジプロキシにゲートウェイルーティングを設定してください。`/v2/orders/*` は新しいGo注文サービスへ、`/v1/orders/*` は既存モノリスへ振り分け、`X-Canary: true` ヘッダー付きリクエストはカナリア環境へルーティングしてください。
+```
+
+**タグ:** `backend` `api` `architecture`
+
+**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release) · [ゲートウェイオフロードパターン（Gateway Offloading）](./api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [ゲートウェイ集約パターン（Gateway Aggregation）](./api-design.md#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing) · [プログレッシブデリバリー](../devops/deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [動的サービスディスカバリとエンドポイント解決](../devops/containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [クライアントサイドデシンク（CSD）とポーズベースデシンク](../security/failure-modes-and-anti-patterns.md#クライアントサイドデシンクcsdとポーズベースデシンク-client-side-desync-csd-pause-based-desync)
+
+---
+
+## バレーキーパターン（Valet Key） (Valet Key Pattern)
+
+短命かつ最小権限に限定した署名付きURLやトークンを発行し、クライアントがオブジェクトストレージへ直接大容量ファイルを送受信できるようにして、アプリサーバーのI/O負荷を回避するパターン。
+
+**プロンプト例:**
+
+```text
+`POST /v1/videos/upload` をバレーキーパターンにリファクタリングしてください。認証後に有効期限5分・`Content-Type: video/mp4`・最大500MBに制限したS3署名付きPUT URLを発行し、オブジェクト作成イベントで完了を検証してください。
+```
+
+**タグ:** `backend` `api` `security` `performance`
+
+**関連用語:** [安全なファイルアップロード検証とサンドボックス化](../security/web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [スコープ限定APIキーとプレフィックス設計](../security/authentication-and-access-control.md#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [アーティファクト参照渡し（Artifact Pass-by-Reference）](../ai-engineering/agent-workflows.md#アーティファクト参照渡しartifact-pass-by-reference-artifact-pass-by-reference)
+
+---
+
+## 正常性エンドポイント監視パターン（Health Endpoint Monitoring） (Health Endpoint Monitoring Pattern)
+
+`/health/live` や `/health/ready` のような軽量・構造化されたヘルスチェックエンドポイントを公開し、厳格なタイムアウトと結果キャッシュ付きで依存先を検証することで、プローブ負荷を増幅させず異常インスタンスを検知するパターン。
+
+**プロンプト例:**
+
+```text
+APIサービスに正常性エンドポイント監視を実装してください。外部依存を持たない `/health/live` と、PostgresおよびRedisを500msタイムアウト＋5秒キャッシュ付きで検証する `/health/ready` を分離してください。
+```
+
+**タグ:** `backend` `api` `observability` `reliability`
+
+**関連用語:** [ライブネスプローブ](../devops/containers-and-orchestration.md#ライブネスプローブ-liveness-probe) · [レディネスプローブ](../devops/containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [グレースフルデグラデーション（段階的機能縮退）](./concurrency-resilience.md#グレースフルデグラデーション段階的機能縮退-graceful-degradation-fallback) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [スタートアッププローブ](../devops/containers-and-orchestration.md#スタートアッププローブ-startup-probe) · [低速起動・非使い捨てプロセスアンチパターン](../devops/failure-modes-and-anti-patterns.md#低速起動非使い捨てプロセスアンチパターン-slow-startup-non-disposable-process-anti-pattern)
+
+---
+
+## ゲートキーパーパターン（Gatekeeper） (Gatekeeper Pattern)
+
+高権限な内部ホストの前段に最小権限の専用エッジサービスを配置し、不正なリクエストを検証・サニタイズして遮断した上で、安全が確認されたペイロードのみを内部ネットワーク経由で転送するセキュリティパターン。
+
+**プロンプト例:**
+
+```text
+高権限な内部課金サービスの前段にゲートキーパーサービスを配置してください。ゲートキーパーにはDB認証情報を一切持たせず、厳格なJSONスキーマ検証とサイズ制限を通過した正規化コマンドのみを内部mTLS経由で転送してください。
+```
+
+**タグ:** `backend` `api` `security` `architecture`
+
+**関連用語:** [多層防御（Defense in Depth）](../security/hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [ゲートウェイオフロードパターン（Gateway Offloading）](./api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [SSRF対策と送信先許可リスト](../security/web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [レート制限](./api-design.md#レート制限-rate-limiting) · [仮想パッチとエッジ補償統制](../security/hardening-and-supply-chain.md#仮想パッチとエッジ補償統制-virtual-patching-compensating-edge-controls)

@@ -34,6 +34,12 @@ tags:
 - [浮動小数点厳密比較の罠 (Floating-Point Equality Trap)](#浮動小数点厳密比較の罠-floating-point-equality-trap)
 - [Unicode・ロケール境界テスト (Unicode & Locale Edge-Case Testing)](#unicodeロケール境界テスト-unicode-locale-edge-case-testing)
 - [テストDB方言ギャップ (Test-DB Dialect Parity Gap)](#テストdb方言ギャップ-test-db-dialect-parity-gap)
+- [脆いテスト（フラジャイルテスト） (Fragile Test)](#脆いテストフラジャイルテスト-fragile-test)
+- [過敏な等価検証（センシティブ・イクオリティ） (Sensitive Equality)](#過敏な等価検証センシティブイクオリティ-sensitive-equality)
+- [汎用フィクスチャ（肥大セットアップ） (General Fixture)](#汎用フィクスチャ肥大セットアップ-general-fixture)
+- [連鎖テスト（テスト間依存） (Chained Tests (Interacting Tests))](#連鎖テストテスト間依存-chained-tests-interacting-tests)
+- [バックドア操作（テストデータ直接操作） (Back Door Manipulation)](#バックドア操作テストデータ直接操作-back-door-manipulation)
+- [テスト実行競合（テストラン・ウォー） (Test Run War)](#テスト実行競合テストランウォー-test-run-war)
 
 ---
 
@@ -289,7 +295,7 @@ IEEE 754浮動小数点の演算結果を厳密な `===` で比較する（ま�
 
 **タグ:** `testing` `edge-case` `numerics`
 
-**関連用語:** [境界値分析（BVA）](./boundary-and-contract-testing.md#境界値分析bva-boundary-value-analysis-bva) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ラウンドトリップ特性](./boundary-and-contract-testing.md#ラウンドトリップ特性-round-trip-property) · [浮動小数点精度劣化（原点ジッター）](../game-dev/failure-modes.md#浮動小数点精度劣化原点ジッター-floating-point-precision-drift-origin-jitter) · [複式簿記レジャーモデリング](../backend/database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling)
+**関連用語:** [境界値分析（BVA）](./boundary-and-contract-testing.md#境界値分析bva-boundary-value-analysis-bva) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ラウンドトリップ特性](./boundary-and-contract-testing.md#ラウンドトリップ特性-round-trip-property) · [浮動小数点精度劣化（原点ジッター）](../game-dev/failure-modes.md#浮動小数点精度劣化原点ジッター-floating-point-precision-drift-origin-jitter) · [複式簿記レジャーモデリング](../backend/database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [陽的オイラー法のエネルギー発散（積分不安定化）](../game-dev/failure-modes.md#陽的オイラー法のエネルギー発散積分不安定化-explicit-euler-energy-blowup-integrator-instability) · [半陰的（シンプレクティック）オイラー法](../game-dev/physics.md#半陰的シンプレクティックオイラー法-semi-implicit-symplectic-euler-integration)
 
 ---
 
@@ -322,3 +328,99 @@ IEEE 754浮動小数点の演算結果を厳密な `===` で比較する（ま�
 **タグ:** `testing` `failure-mode` `database`
 
 **関連用語:** [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [リレーショナル×JSONBハイブリッドスキーマ](../backend/database-modeling.md#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
+
+---
+
+## 脆いテスト（フラジャイルテスト） (Fragile Test)
+
+振る舞いを変えないリファクタリングや無関係な変更のたびに壊れてしまうテストスメル。インターフェース・振る舞い・データ・環境への過剰な敏感さが原因となり、安全網ではなく保守負荷になる。
+
+**プロンプト例:**
+
+```text
+UI文言の微調整のたびに壊れる `checkout.spec.ts` の脆いテスト（Fragile Test）を改善してください。CSSクラスや完全一致テキストのセレクタをロールベースのアクセシブルクエリに置換し、内部呼び出し回数への結合を解いてください。
+```
+
+**タグ:** `testing` `anti-pattern` `maintainability`
+
+**関連用語:** [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility) · [過敏な等価検証（センシティブ・イクオリティ）](./failure-modes-and-anti-patterns.md#過敏な等価検証センシティブイクオリティ-sensitive-equality) · [状態検証と振る舞い検証](./reliability-and-test-quality.md#状態検証と振る舞い検証-state-vs-behavior-verification) · [コンパウンドコンポーネント](../frontend/rendering-and-architecture.md#コンパウンドコンポーネント-compound-components) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix)
+
+---
+
+## 過敏な等価検証（センシティブ・イクオリティ） (Sensitive Equality)
+
+構造化フィールドではなく `toString()`・整形済みJSON・生HTML・エラー文言全文の完全一致で検証してしまい、無害な書式や文言変更で偽の失敗を起こすテストスメル。
+
+**プロンプト例:**
+
+```text
+`error-formatter.spec.ts` の過敏な等価検証（Sensitive Equality）を解消してください。複数行エラー文言の完全一致比較をやめ、構造化された `error.code`・`error.field`・重要ドメイン値のみを検証してください。
+```
+
+**タグ:** `testing` `anti-pattern` `assertions`
+
+**関連用語:** [脆いテスト（フラジャイルテスト）](./failure-modes-and-anti-patterns.md#脆いテストフラジャイルテスト-fragile-test) · [スナップショットの形骸化（盲目更新）](./failure-modes-and-anti-patterns.md#スナップショットの形骸化盲目更新-snapshot-rubber-stamping) · [カスタムアサーション](./reliability-and-test-quality.md#カスタムアサーション-custom-assertion) · [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling)
+
+---
+
+## 汎用フィクスチャ（肥大セットアップ） (General Fixture)
+
+単一の肥大な `beforeEach` や共有セットアップで全テスト向けの巨大なオブジェクト群を構築してしまい、実行遅延・意図の不透明化・変更時の連鎖破損を招くテストスメル。
+
+**プロンプト例:**
+
+```text
+`orders.spec.ts` の140行に及ぶ汎用フィクスチャ（General Fixture）を解体してください。共通初期化を軽量な生成メソッドへ移し、各テストが自身の前提だけを最小フィクスチャで明示する構造にしてください。
+```
+
+**タグ:** `testing` `anti-pattern` `fixtures`
+
+**関連用語:** [最小フィクスチャ](./test-architecture.md#最小フィクスチャ-minimal-fixture) · [ミステリーゲスト・アンチパターン](./failure-modes-and-anti-patterns.md#ミステリーゲストアンチパターン-mystery-guest-anti-pattern) · [テストデータビルダー](./test-architecture.md#テストデータビルダー-test-data-builder) · [生成メソッド（委譲セットアップ）](./test-architecture.md#生成メソッド委譲セットアップ-creation-method-delegated-setup) · [脆いテスト（フラジャイルテスト）](./failure-modes-and-anti-patterns.md#脆いテストフラジャイルテスト-fragile-test)
+
+---
+
+## 連鎖テスト（テスト間依存） (Chained Tests (Interacting Tests))
+
+前のテストが残した状態変更やレコードに後続テストが依存するアンチパターン。単独実行・並列実行・順序ランダム化を行うと連鎖的に失敗する。
+
+**プロンプト例:**
+
+```text
+`project-crud.spec.ts` の連鎖テスト（Chained Tests）を解消してください。`update` と `delete` テストが `create` テストの残した `createdProjectId` に依存しないよう、各テストで独立したレコードを準備してください。
+```
+
+**タグ:** `testing` `anti-pattern` `determinism`
+
+**関連用語:** [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [開発／本番環境パリティ（Dev/Prod Parity）](../devops/deployment-and-release.md#開発本番環境パリティdevprod-parity-devprod-environment-parity)
+
+---
+
+## バックドア操作（テストデータ直接操作） (Back Door Manipulation)
+
+SUTの公開APIを経由せずDBへ直接レコードを投入したり内部テーブルを直接検証したりする手法。複雑な準備の短縮には有効だが、多用すると内部スキーマへの強い結合とテストの脆さを招く。
+
+**プロンプト例:**
+
+```text
+`subscription.integration.spec.ts` の過度なバックドア操作（Back Door Manipulation）を見直してください。レガシー移行の前提投入以外は生SQLをやめ、公開の `SubscriptionService` API経由のセットアップと検証に戻してください。
+```
+
+**タグ:** `testing` `fixtures` `coupling`
+
+**関連用語:** [脆いテスト（フラジャイルテスト）](./failure-modes-and-anti-patterns.md#脆いテストフラジャイルテスト-fragile-test) · [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [データベースサンドボックス](./test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox)
+
+---
+
+## テスト実行競合（テストラン・ウォー） (Test Run War)
+
+並列ワーカーや同時実行されるCIジョブが固定ポート・共有DBレコード・固定一時ファイルパスを取り合い、非決定的な失敗を引き起こす障害モード。
+
+**プロンプト例:**
+
+```text
+`webhook.spec.ts` のテスト実行競合（Test Run War）を解消してください。固定ポート `8085`・固定パス `/tmp/export.csv`・固定メール `admin@example.com` を、動的ポート `0`・`mkdtemp`・テスト毎のUUIDへ置き換えてください。
+```
+
+**タグ:** `testing` `concurrency` `flakiness`
+
+**関連用語:** [データベースサンドボックス](./test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [フレーキーテスト隔離（Quarantine）](./reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner) · [パイプライン同時実行制御](../devops/ci-cd-pipelines.md#パイプライン同時実行制御-pipeline-concurrency-control)

@@ -34,6 +34,8 @@ tags:
 - [埋め込みドリフトと再インデックス戦略 (Embedding Drift & Index Re-indexing)](#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing)
 - [近似最近傍（ANN）インデックス (Approximate Nearest Neighbor (ANN) Index)](#近似最近傍annインデックス-approximate-nearest-neighbor-ann-index)
 - [権限対応検索（ACL-Aware Retrieval） (ACL-Aware Retrieval)](#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
+- [ベクトルおよび埋め込みの脆弱性（OWASP LLM08） (Vector & Embedding Weaknesses (OWASP LLM08))](#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
+- [ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval） (Just-in-Time Context Retrieval)](#ジャストインタイムコンテキスト取得just-in-time-context-retrieval-just-in-time-context-retrieval)
 
 ---
 
@@ -322,3 +324,35 @@ HNSWやIVF-PQなどの専用ベクトルインデックス構造により、わ�
 **タグ:** `ai-engineering` `rag` `security`
 
 **関連用語:** [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](../security/authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)
+
+---
+
+## ベクトルおよび埋め込みの脆弱性（OWASP LLM08） (Vector & Embedding Weaknesses (OWASP LLM08))
+
+RAGのベクトルDBや埋め込みパイプラインに潜むセキュリティ欠陥。テナント間インデックス漏洩、生ベクトルから機密原文を復元する埋め込み反転攻撃、類似検索を乗っ取るコーパスポイズニングを含む。
+
+**プロンプト例:**
+
+```text
+RAGベクトルストアをOWASP LLM08のベクトル・埋め込み脆弱性（Vector & Embedding Weaknesses）から防御してください。インデックス単位でテナント名前空間を分離し、保存ベクトルを暗号化し、取り込み時に隠しプロンプト注入を除去し、公開APIからの生ベクトル返却を禁止してください。
+```
+
+**タグ:** `ai-engineering` `rag` `security` `embeddings`
+
+**関連用語:** [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [データおよびモデルポイズニング（OWASP LLM04）](./failure-modes-and-anti-patterns.md#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04) · [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs)
+
+---
+
+## ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval） (Just-in-Time Context Retrieval)
+
+エージェントの初期コンテキストにはファイルパス・スキーマ・IDなどの軽量ポインタのみを置き、実際に必要になった瞬間にツールで詳細内容を取得することで、事前RAG詰め込みによるコンテキスト劣化を防ぐ手法。
+
+**プロンプト例:**
+
+```text
+コードベースQ&Aエージェントをジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）へ変更してください。初期プロンプトにはリポジトリ構造とシンボル索引のみを与え、回答時に `read_file` や `grep` で該当行範囲だけを動的取得させてください。
+```
+
+**タグ:** `ai-engineering` `rag` `context` `agents`
+
+**関連用語:** [エージェンティックRAG（Agentic RAG）](./rag-and-retrieval.md#エージェンティックragagentic-rag-agentic-rag) · [コンテキストエンジニアリング](./agent-workflows.md#コンテキストエンジニアリング-context-engineering) · [アーティファクト参照渡し（Artifact Pass-by-Reference）](./agent-workflows.md#アーティファクト参照渡しartifact-pass-by-reference-artifact-pass-by-reference) · [検索ノイズによるコンテキスト溺没（Top-K詰め込み過ぎ）](./failure-modes-and-anti-patterns.md#検索ノイズによるコンテキスト溺没top-k詰め込み過ぎ-retrieval-noise-drowning-top-k-overstuffing) · [段階的開示](../ui-ux/interaction-patterns.md#段階的開示-progressive-disclosure) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)

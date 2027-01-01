@@ -195,7 +195,7 @@ Make the dashboard bfcache-compatible: replace `unload` with `pagehide`, close o
 
 **Tags:** `frontend` `browser` `edge-case`
 
-**Related Terms:** [Resilient WebSocket Client](./state-and-data-fetching.md#resilient-websocket-client) · [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup)
+**Related Terms:** [Resilient WebSocket Client](./state-and-data-fetching.md#resilient-websocket-client) · [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Predictive Back Navigation](../ui-ux/interaction-patterns.md#predictive-back-navigation) · [Cross-Site Leaks (XS-Leaks)](../security/failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks)
 
 ---
 
@@ -259,7 +259,7 @@ Fix the clipped bottom CTA on iOS Safari by replacing `height: 100vh` on the ful
 
 **Tags:** `frontend` `layout` `edge-case`
 
-**Related Terms:** [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Scroll Chaining & Background Scroll Bleed](./failure-modes-and-anti-patterns.md#scroll-chaining-background-scroll-bleed) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing) · [Sticky & Fixed Chrome Obstruction](../ui-ux/failure-modes-and-anti-patterns.md#sticky-fixed-chrome-obstruction)
+**Related Terms:** [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Scroll Chaining & Background Scroll Bleed](./failure-modes-and-anti-patterns.md#scroll-chaining-background-scroll-bleed) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing) · [Sticky & Fixed Chrome Obstruction](../ui-ux/failure-modes-and-anti-patterns.md#sticky-fixed-chrome-obstruction) · [Safe Area Insets](../ui-ux/visual-hierarchy-and-layout.md#safe-area-insets)
 
 ---
 
@@ -275,7 +275,7 @@ Stop scroll chaining and background scroll bleed in `FilterDrawer`: apply `overs
 
 **Tags:** `frontend` `layout` `edge-case`
 
-**Related Terms:** [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Mobile Viewport Height Trap (`100vh` vs `100dvh`)](./failure-modes-and-anti-patterns.md#mobile-viewport-height-trap-100vh-vs-100dvh) · [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Modal Stacking (Modal-on-Modal)](../ui-ux/failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal)
+**Related Terms:** [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Mobile Viewport Height Trap (`100vh` vs `100dvh`)](./failure-modes-and-anti-patterns.md#mobile-viewport-height-trap-100vh-vs-100dvh) · [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Modal Stacking (Modal-on-Modal)](../ui-ux/failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal) · [Sheet Detents (Resizable Bottom Sheets)](../ui-ux/interaction-patterns.md#sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -291,7 +291,7 @@ Eliminate the dark-mode theme flicker and auth flash: inject a tiny blocking `<h
 
 **Tags:** `frontend` `ssr` `failure-mode`
 
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner)
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner) · [Dynamic Color & Tonal Palettes](../ui-ux/information-architecture-and-systems.md#dynamic-color-tonal-palettes) · [Cookie Prefixes (`__Host-` & `__Secure-`)](../security/web-and-api-defense.md#cookie-prefixes-host--secure-)
 
 ---
 
@@ -307,7 +307,7 @@ Fix the bug where clicking inside the portaled `ConfirmDeleteDialog` navigates t
 
 **Tags:** `frontend` `events` `edge-case`
 
-**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer)
+**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap)
 
 ---
 
@@ -355,4 +355,4 @@ Harden `PricingCard` against i18n and RTL breakage: replace physical `margin-lef
 
 **Tags:** `frontend` `i18n` `edge-case`
 
-**Related Terms:** [CSS Cascade Layers](./rendering-and-architecture.md#css-cascade-layers) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing) · [RTL & Bidirectional (BiDi) Layout Breakage](../ui-ux/failure-modes-and-anti-patterns.md#rtl-bidirectional-bidi-layout-breakage) · [Unicode & Locale Edge-Case Testing](../testing/failure-modes-and-anti-patterns.md#unicode-locale-edge-case-testing)
+**Related Terms:** [CSS Cascade Layers](./rendering-and-architecture.md#css-cascade-layers) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing) · [RTL & Bidirectional (BiDi) Layout Breakage](../ui-ux/failure-modes-and-anti-patterns.md#rtl-bidirectional-bidi-layout-breakage) · [Unicode & Locale Edge-Case Testing](../testing/failure-modes-and-anti-patterns.md#unicode-locale-edge-case-testing) · [Dynamic Type & Reflow Scaling](../ui-ux/visual-hierarchy-and-layout.md#dynamic-type-reflow-scaling)

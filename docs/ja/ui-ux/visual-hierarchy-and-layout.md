@@ -35,6 +35,11 @@ tags:
 - [非対称バランス (Asymmetric Balance)](#非対称バランス-asymmetric-balance)
 - [UIクロームの最小化 (UI Chrome Minimization)](#uiクロームの最小化-ui-chrome-minimization)
 - [コンテンツ優先度リフロー (Content Priority Reflow)](#コンテンツ優先度リフロー-content-priority-reflow)
+- [トーナルエレベーションとサーフェスコンテナ役割 (Tonal Elevation & Surface Container Roles)](#トーナルエレベーションとサーフェスコンテナ役割-tonal-elevation-surface-container-roles)
+- [セーフエリアインセット (Safe Area Insets)](#セーフエリアインセット-safe-area-insets)
+- [ダイナミックタイプとリフロースケーリング (Dynamic Type & Reflow Scaling)](#ダイナミックタイプとリフロースケーリング-dynamic-type-reflow-scaling)
+- [半透明マテリアルとバイブランシー (Translucent Materials & Vibrancy)](#半透明マテリアルとバイブランシー-translucent-materials-vibrancy)
+- [サポーティングペイン・レイアウト (Supporting Pane Canonical Layout)](#サポーティングペインレイアウト-supporting-pane-canonical-layout)
 
 ---
 
@@ -82,7 +87,7 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 **タグ:** `visual-design` `layout` `conversion`
 
-**関連用語:** [F字型・Z字型スキャンパターン](./visual-hierarchy-and-layout.md#f字型z字型スキャンパターン-f-pattern-z-pattern-scanning) · [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization) · [レスポンシブ＆優先度付き画像読み込み](../frontend/performance.md#レスポンシブ優先度付き画像読み込み-responsive-priority-image-loading)
+**関連用語:** [F字型・Z字型スキャンパターン](./visual-hierarchy-and-layout.md#f字型z字型スキャンパターン-f-pattern-z-pattern-scanning) · [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization) · [レスポンシブ＆優先度付き画像読み込み](../frontend/performance.md#レスポンシブ優先度付き画像読み込み-responsive-priority-image-loading) · [LCPサブパート分解最適化](../frontend/performance.md#lcpサブパート分解最適化-lcp-sub-parts-breakdown) · [クリティカルレンダリングパスとレンダリングブロック制御](../frontend/rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control)
 
 ---
 
@@ -339,3 +344,83 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 **タグ:** `layout` `responsive-design` `mobile`
 
 **関連用語:** [情報密度](./visual-hierarchy-and-layout.md#情報密度-information-density) · [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [ファーストビュー](./visual-hierarchy-and-layout.md#ファーストビュー-above-the-fold) · [コンテナクエリ](../frontend/rendering-and-architecture.md#コンテナクエリ-container-queries)
+
+---
+
+## トーナルエレベーションとサーフェスコンテナ役割 (Tonal Elevation & Surface Container Roles)
+
+ドロップシャドウだけに頼らず、段階的なサーフェス色調トークン（最低〜最高コンテナ層）で奥行きと包含関係を表現する手法。影が見えにくくなるダークモードで特に威力を発揮する。
+
+**プロンプト例:**
+
+```text
+ダークモードのダッシュボードをトーナルエレベーション（Tonal Elevation）で整理してください。背景キャンバスをsurfaceContainerLowest、カードをsurfaceContainer、アクティブなドロワーをsurfaceContainerHighに割り当て、過剰な影を廃してください。
+```
+
+**タグ:** `visual-design` `color` `design-system`
+
+**関連用語:** [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support)
+
+---
+
+## セーフエリアインセット (Safe Area Insets)
+
+ノッチ・角丸・ホームインジケータなどのハードウェアやOS領域を避けて操作要素と本文を保護しつつ、背景やスクロール領域は画面端まで広げるレイアウト設計。
+
+**プロンプト例:**
+
+```text
+モバイル決済画面の固定フッターとヘッダーにセーフエリアインセット（Safe Area Insets）を適用してください。背景は端まで広げつつ、CTAボタンにenv(safe-area-inset-bottom)の余白を確保してホームバーとの重なりを防いでください。
+```
+
+**タグ:** `layout` `mobile` `ergonomics`
+
+**関連用語:** [サムゾーン（親指領域）エルゴノミクス](./information-architecture-and-systems.md#サムゾーン親指領域エルゴノミクス-thumb-zone-ergonomics) · [固定ヘッダー・スティッキー要素による遮蔽](./failure-modes-and-anti-patterns.md#固定ヘッダースティッキー要素による遮蔽-sticky-fixed-chrome-obstruction) · [モバイルビューポート高さの罠（`100vh` vs `100dvh`）](../frontend/failure-modes-and-anti-patterns.md#モバイルビューポート高さの罠100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh)
+
+---
+
+## ダイナミックタイプとリフロースケーリング (Dynamic Type & Reflow Scaling)
+
+OSやブラウザのユーザー文字サイズ設定に合わせて文字とコンテナを柔軟に拡大縮小させ、200%拡大時でも見切れや重なりを起こさず横並びから縦積みへ自動リフローさせる設計。
+
+**プロンプト例:**
+
+```text
+アカウント設定行をダイナミックタイプ（Dynamic Type Scaling）に対応させてください。remベースの文字スケールと単位なしline-heightを用い、文字倍率が150%を超えたら横並びのキー・値ペアを縦積みに切り替えてください。
+```
+
+**タグ:** `typography` `accessibility` `responsive-design`
+
+**関連用語:** [モジュラータイプスケール](./visual-hierarchy-and-layout.md#モジュラータイプスケール-modular-type-scale) · [コンテンツ優先度リフロー](./visual-hierarchy-and-layout.md#コンテンツ優先度リフロー-content-priority-reflow) · [エッジケースUIストレステスト](./information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [最適な行長（メジャー）](./visual-hierarchy-and-layout.md#最適な行長メジャー-optimal-line-length-measure) · [物理CSSと翻訳テキスト膨張によるレイアウト崩れ（i18n/RTLエッジケース）](../frontend/failure-modes-and-anti-patterns.md#物理cssと翻訳テキスト膨張によるレイアウト崩れi18nrtlエッジケース-physical-css-text-expansion-breakage-i18nrtl-edge-case) · [コンテナクエリ](../frontend/rendering-and-architecture.md#コンテナクエリ-container-queries)
+
+---
+
+## 半透明マテリアルとバイブランシー (Translucent Materials & Vibrancy)
+
+スクロールする背景の上にぼかし入り半透明サーフェスとコントラスト適応型の前景を重ねて空間文脈と奥行きを保つ設計。透明度を下げる設定時には不透明サーフェスへフォールバックする。
+
+**プロンプト例:**
+
+```text
+フローティングツールバーに半透明マテリアルとバイブランシー（Translucent Materials & Vibrancy）を適用してください。フロストガラスの背景ぼかしと高コントラストな前景トークンを使い、prefers-reduced-transparency有効時は不透明背景へフォールバックしてください。
+```
+
+**タグ:** `visual-design` `depth` `accessibility`
+
+**関連用語:** [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support)
+
+---
+
+## サポーティングペイン・レイアウト (Supporting Pane Canonical Layout)
+
+広い画面の約3分の2を主要ワークスペース、約3分の1を補助ペイン（コメント・インスペクタ・アウトライン）に割り当て、狭い画面では開閉可能なシートへ折りたたむ標準レイアウト。
+
+**プロンプト例:**
+
+```text
+ドキュメントエディタをサポーティングペイン・レイアウト（Supporting Pane Layout）で構成してください。広画面では本文70%・コメント／インスペクタ30%に配分し、840px未満では補助ペインを切替式ボトムシートに収めてください。
+```
+
+**タグ:** `layout` `responsive-design` `information-architecture`
+
+**関連用語:** [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [コンテンツ優先度リフロー](./visual-hierarchy-and-layout.md#コンテンツ優先度リフロー-content-priority-reflow) · [情報密度](./visual-hierarchy-and-layout.md#情報密度-information-density) · [コンテナクエリ](../frontend/rendering-and-architecture.md#コンテナクエリ-container-queries) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions)

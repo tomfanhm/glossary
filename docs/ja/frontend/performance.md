@@ -36,6 +36,15 @@ tags:
 - [フォント読み込み戦略 (Font Loading Strategy)](#フォント読み込み戦略-font-loading-strategy)
 - [GPUコンポジットアニメーション (GPU-Composited Animations)](#gpuコンポジットアニメーション-gpu-composited-animations)
 - [リスナー・購読のクリーンアップ (Subscription & Listener Cleanup)](#リスナー購読のクリーンアップ-subscription-listener-cleanup)
+- [メインスレッドへの制御返却（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))](#メインスレッドへの制御返却scheduleryield-main-thread-yielding-scheduleryield)
+- [Long Animation Frames（LoAF）API (Long Animation Frames (LoAF) API)](#long-animation-framesloafapi-long-animation-frames-loaf-api)
+- [HTTP 103 Early Hints (103 Early Hints)](#http-103-early-hints-103-early-hints)
+- [プリロードスキャナー発見性の最適化 (Preload Scanner Discoverability)](#プリロードスキャナー発見性の最適化-preload-scanner-discoverability)
+- [LCPサブパート分解最適化 (LCP Sub-Parts Breakdown)](#lcpサブパート分解最適化-lcp-sub-parts-breakdown)
+- [サードパーティファサードパターン (Third-Party Facade Pattern)](#サードパーティファサードパターン-third-party-facade-pattern)
+- [インタラクション時インポート（Import on Interaction） (Import on Interaction)](#インタラクション時インポートimport-on-interaction-import-on-interaction)
+- [可視時インポート（Import on Visibility） (Import on Visibility)](#可視時インポートimport-on-visibility-import-on-visibility)
+- [PRPLパターン (PRPL Pattern)](#prplパターン-prpl-pattern)
 
 ---
 
@@ -51,7 +60,7 @@ tags:
 
 **タグ:** `frontend` `state-management` `perceived-performance`
 
-**関連用語:** [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [マイクロインタラクション](../ui-ux/interaction-patterns.md#マイクロインタラクション-micro-interaction) · [べき等性](../backend/api-design.md#べき等性-idempotency) · [取り消し可能なアクション](../ui-ux/interaction-patterns.md#取り消し可能なアクション-undoable-action) · [楽観的ロック](../backend/database-modeling.md#楽観的ロック-optimistic-locking) · [クライアント側予測](../game-dev/networking.md#クライアント側予測-client-side-prediction)
+**関連用語:** [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [マイクロインタラクション](../ui-ux/interaction-patterns.md#マイクロインタラクション-micro-interaction) · [べき等性](../backend/api-design.md#べき等性-idempotency) · [取り消し可能なアクション](../ui-ux/interaction-patterns.md#取り消し可能なアクション-undoable-action) · [楽観的ロック](../backend/database-modeling.md#楽観的ロック-optimistic-locking) · [クライアント側予測](../game-dev/networking.md#クライアント側予測-client-side-prediction) · [予測出力（Predicted Outputs）](../ai-engineering/llm-integration.md#予測出力predicted-outputs-predicted-outputs) · [ハイブリッド状態同期（入力駆動＋権威補正）](../game-dev/networking.md#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -179,7 +188,7 @@ CSSの `content-visibility: auto` と `contain-intrinsic-size` を組み合わ�
 
 **タグ:** `frontend` `network` `loading`
 
-**関連用語:** [リソースヒント](./performance.md#リソースヒント-resource-hints) · [コード分割](./performance.md#コード分割-code-splitting) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [非同期アセットストリーミング](../game-dev/rendering.md#非同期アセットストリーミング-asynchronous-asset-streaming)
+**関連用語:** [リソースヒント](./performance.md#リソースヒント-resource-hints) · [コード分割](./performance.md#コード分割-code-splitting) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [非同期アセットストリーミング](../game-dev/rendering.md#非同期アセットストリーミング-asynchronous-asset-streaming) · [クロスサイトリーク（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#クロスサイトリークxs-leaks-cross-site-leaks-xs-leaks)
 
 ---
 
@@ -211,7 +220,7 @@ CSSの `content-visibility: auto` と `contain-intrinsic-size` を組み合わ�
 
 **タグ:** `frontend` `concurrency` `browser-engine`
 
-**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [アイドル時間スケジューリング](./performance.md#アイドル時間スケジューリング-idle-time-scheduling) · [イベントループ枯渇と非同期スレッドのブロッキング](../backend/concurrency-resilience.md#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads)
+**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [アイドル時間スケジューリング](./performance.md#アイドル時間スケジューリング-idle-time-scheduling) · [イベントループ枯渇と非同期スレッドのブロッキング](../backend/concurrency-resilience.md#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads) · [クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`）](../security/web-and-api-defense.md#クロスオリジン分離ヘッダーcoopcoepcorp-cross-origin-isolation-coop-coep-corp)
 
 ---
 
@@ -227,7 +236,7 @@ JavaScriptによる視覚更新をブラウザの画面リフレッシュ周期�
 
 **タグ:** `frontend` `rendering` `animation`
 
-**関連用語:** [レイアウトスラッシング](./performance.md#レイアウトスラッシング-layout-thrashing) · [GPUコンポジットアニメーション](./performance.md#gpuコンポジットアニメーション-gpu-composited-animations) · [スロットル](./performance.md#スロットル-throttle) · [固定タイムステップ・アキュムレータ](../game-dev/physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator)
+**関連用語:** [レイアウトスラッシング](./performance.md#レイアウトスラッシング-layout-thrashing) · [GPUコンポジットアニメーション](./performance.md#gpuコンポジットアニメーション-gpu-composited-animations) · [スロットル](./performance.md#スロットル-throttle) · [固定タイムステップ・アキュムレータ](../game-dev/physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [描画状態補間（アルファブレンド）](../game-dev/physics.md#描画状態補間アルファブレンド-render-state-interpolation-alpha-blending)
 
 ---
 
@@ -339,7 +348,7 @@ CDNオリジンに `preconnect` を追加し、ファーストビューのヒー
 
 **タグ:** `frontend` `animation` `rendering`
 
-**関連用語:** [レイアウトスラッシング](./performance.md#レイアウトスラッシング-layout-thrashing) · [requestAnimationFrameスケジューリング](./performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling) · [マイクロインタラクション](../ui-ux/interaction-patterns.md#マイクロインタラクション-micro-interaction) · [モーションコレオグラフィ（動きの設計）](../ui-ux/information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography) · [フレーム予算とフレームグラフプロファイリング](../game-dev/rendering.md#フレーム予算とフレームグラフプロファイリング-frame-budget-flamegraph-profiling)
+**関連用語:** [レイアウトスラッシング](./performance.md#レイアウトスラッシング-layout-thrashing) · [requestAnimationFrameスケジューリング](./performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling) · [マイクロインタラクション](../ui-ux/interaction-patterns.md#マイクロインタラクション-micro-interaction) · [モーションコレオグラフィ（動きの設計）](../ui-ux/information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography) · [フレーム予算とフレームグラフプロファイリング](../game-dev/rendering.md#フレーム予算とフレームグラフプロファイリング-frame-budget-flamegraph-profiling) · [コンテナトランスフォーム遷移](../ui-ux/interaction-patterns.md#コンテナトランスフォーム遷移-container-transform-transition)
 
 ---
 
@@ -356,3 +365,147 @@ CDNオリジンに `preconnect` を追加し、ファーストビューのヒー
 **タグ:** `frontend` `memory` `lifecycle`
 
 **関連用語:** [デバウンス](./performance.md#デバウンス-debounce) · [メモリ／リソースリークテスト](../testing/reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [オブジェクトプール](../game-dev/mechanics.md#オブジェクトプール-object-pooling)
+
+---
+
+## メインスレッドへの制御返却（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))
+
+重いJS処理を `await scheduler.yield()`（フォールバックは `setTimeout(0)`）で分割し、ユーザー入力やフレーム描画を優先処理させつつ後続処理の優先順位を維持するスケジューリング手法。
+
+**プロンプト例:**
+
+```text
+120msかかるテーブル絞り込み処理を複数ステップに分割し、各ステップ間で `scheduler.yield()`（未対応環境は `setTimeout` フォールバック）を `await` して選択チップの即時描画とINP改善を両立してください。
+```
+
+**タグ:** `frontend` `scheduling` `core-web-vitals`
+
+**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [アイドル時間スケジューリング](./performance.md#アイドル時間スケジューリング-idle-time-scheduling) · [Web Workerオフロード](./performance.md#web-workerオフロード-web-worker-offloading) · [Long Animation Frames（LoAF）API](./performance.md#long-animation-framesloafapi-long-animation-frames-loaf-api) · [ドハティのしきい値](../ui-ux/ux-psychology.md#ドハティのしきい値-doherty-threshold)
+
+---
+
+## Long Animation Frames（LoAF）API (Long Animation Frames (LoAF) API)
+
+従来のLong Tasks APIの後継となる `PerformanceObserver` 指標（`long-animation-frame`）。50ms超のフレーム遅延をスクリプト実行・スタイル/レイアウト計算・ソースURL単位で帰属させ、RUMでのINP診断を可能にする。
+
+**プロンプト例:**
+
+```text
+`long-animation-frame` を購読する `PerformanceObserver` を実装し、各エントリの `scripts` 帰属情報（URL・呼び出し元・実行時間）を遅いINPイベントと紐づけてRUMへ送信してください。
+```
+
+**タグ:** `frontend` `observability` `core-web-vitals`
+
+**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [メインスレッドへの制御返却（`scheduler.yield()`）](./performance.md#メインスレッドへの制御返却scheduleryield-main-thread-yielding-scheduleryield) · [フレーム予算とフレームグラフプロファイリング](../game-dev/rendering.md#フレーム予算とフレームグラフプロファイリング-frame-budget-flamegraph-profiling) · [サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF](./failure-modes-and-anti-patterns.md#サードパーティスクリプトによるメインスレッド占有とフロントエンドspof-third-party-script-main-thread-hijacking-frontend-spof) · [OpenTelemetry（OTel）計装](../devops/observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation)
+
+---
+
+## HTTP 103 Early Hints (103 Early Hints)
+
+オリジンサーバーが動的HTMLを生成している間に中間ステータス `103` と `Link: rel=preload`/`rel=preconnect` ヘッダを先行返却し、サーバー処理待ち時間中にブラウザが重要リソースの取得を始められる仕組み。
+
+**プロンプト例:**
+
+```text
+SSRオリジンがDBクエリを実行している間に、エッジプロキシから画像CDNへの `preconnect` とクリティカルCSSの `preload` を含むHTTP `103 Early Hints` を返すよう設定してください。
+```
+
+**タグ:** `frontend` `network` `loading`
+
+**関連用語:** [リソースヒント](./performance.md#リソースヒント-resource-hints) · [クリティカルレンダリングパスとレンダリングブロック制御](./rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [LCPサブパート分解最適化](./performance.md#lcpサブパート分解最適化-lcp-sub-parts-breakdown) · [クロスオリジン分離ヘッダー（`COOP`・`COEP`・`CORP`）](../security/web-and-api-defense.md#クロスオリジン分離ヘッダーcoopcoepcorp-cross-origin-isolation-coop-coep-corp) · [ETagと条件付きリクエスト](../backend/api-design.md#etagと条件付きリクエスト-etag-conditional-requests) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing)
+
+---
+
+## プリロードスキャナー発見性の最適化 (Preload Scanner Discoverability)
+
+LCP画像や重要CSS/JSをクライアントJSやCSSの `background-image` に隠さず初期HTMLへ静的記述し、ブラウザの投機的プリロードスキャナーが即座にダウンロードを開始できるようにする設計。
+
+**プロンプト例:**
+
+```text
+ヒーローバナーのプリロードスキャナー発見性を改善してください。CSSの `background-image` を初期SSR HTML内の標準 `<img>`（`fetchpriority="high"` 付き）へ変更し、CSSOM構築を待たずに取得できるようにしてください。
+```
+
+**タグ:** `frontend` `browser-engine` `loading`
+
+**関連用語:** [リソースヒント](./performance.md#リソースヒント-resource-hints) · [レスポンシブ＆優先度付き画像読み込み](./performance.md#レスポンシブ優先度付き画像読み込み-responsive-priority-image-loading) · [クリティカルレンダリングパスとレンダリングブロック制御](./rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [LCPサブパート分解最適化](./performance.md#lcpサブパート分解最適化-lcp-sub-parts-breakdown)
+
+---
+
+## LCPサブパート分解最適化 (LCP Sub-Parts Breakdown)
+
+LCPをTTFB・リソース読み込み遅延・リソース読み込み時間・要素描画遅延の4フェーズに分解計測し、闇雲な画像圧縮ではなく真のボトルネックを特定して改善するアプローチ。
+
+**プロンプト例:**
+
+```text
+web-vitals計測にLCPの4つのサブパート（TTFB・リソース読み込み遅延・読み込み時間・要素描画遅延）の出力を追加し、600ms発生しているリソース読み込み遅延を解消してください。
+```
+
+**タグ:** `frontend` `core-web-vitals` `observability`
+
+**関連用語:** [プリロードスキャナー発見性の最適化](./performance.md#プリロードスキャナー発見性の最適化-preload-scanner-discoverability) · [HTTP 103 Early Hints](./performance.md#http-103-early-hints-103-early-hints) · [レスポンシブ＆優先度付き画像読み込み](./performance.md#レスポンシブ優先度付き画像読み込み-responsive-priority-image-loading) · [クリティカルレンダリングパスとレンダリングブロック制御](./rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [ファーストビュー](../ui-ux/visual-hierarchy-and-layout.md#ファーストビュー-above-the-fold) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance)
+
+---
+
+## サードパーティファサードパターン (Third-Party Facade Pattern)
+
+YouTube・地図・チャットなどの重い外部埋め込みを最初から読み込まず、サムネイルとネイティブボタン等の軽量な静的UI（ファサード）を表示し、ユーザー操作時にのみ本番SDKを読み込む手法。
+
+**プロンプト例:**
+
+```text
+初期読み込みしているYouTubeの `<iframe>` をファサードコンポーネントに置き換え、静的サムネイルとアクセシブルな再生 `<button>` を描画し、クリック時にのみ実プレーヤーを注入してください。
+```
+
+**タグ:** `frontend` `loading` `performance`
+
+**関連用語:** [サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF](./failure-modes-and-anti-patterns.md#サードパーティスクリプトによるメインスレッド占有とフロントエンドspof-third-party-script-main-thread-hijacking-frontend-spof) · [インタラクション時インポート（Import on Interaction）](./performance.md#インタラクション時インポートimport-on-interaction-import-on-interaction) · [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [CLS（累積レイアウトシフト）対策](./performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen)
+
+---
+
+## インタラクション時インポート（Import on Interaction） (Import on Interaction)
+
+リッチテキストエディタ・絵文字ピッカー・PDF出力などの重い非クリティカル機能を初期バンドルから分離し、クリック・フォーカス・ホバーなどの明示的な操作を契機に動的 `import()` で読み込む手法。
+
+**プロンプト例:**
+
+```text
+コメント欄の絵文字ピッカーにImport on Interactionを適用し、初期チャンクから除外してホバー/フォーカス時にプリフェッチ、ボタンクリック時に動的 `import()` でマウントしてください。
+```
+
+**タグ:** `frontend` `bundling` `loading`
+
+**関連用語:** [コード分割](./performance.md#コード分割-code-splitting) · [サードパーティファサードパターン](./performance.md#サードパーティファサードパターン-third-party-facade-pattern) · [可視時インポート（Import on Visibility）](./performance.md#可視時インポートimport-on-visibility-import-on-visibility) · [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [段階的開示](../ui-ux/interaction-patterns.md#段階的開示-progressive-disclosure)
+
+---
+
+## 可視時インポート（Import on Visibility） (Import on Visibility)
+
+`IntersectionObserver` と動的 `import()` を組み合わせ、ファーストビュー外のインタラクティブコンポーネントを `rootMargin` 圏内へ近づくまで取得・解析・マウントしない遅延読み込み手法。
+
+**プロンプト例:**
+
+```text
+画面外のインタラクティブ料金チャートを `IntersectionObserver`（`rootMargin: '200px'`）と固定高さスケルトンを用いたImport on Visibility境界でラップし、スクロール到達までチャートJSを読み込まないようにしてください。
+```
+
+**タグ:** `frontend` `bundling` `loading`
+
+**関連用語:** [コード分割](./performance.md#コード分割-code-splitting) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [インタラクション時インポート（Import on Interaction）](./performance.md#インタラクション時インポートimport-on-interaction-import-on-interaction) · [プログレッシブハイドレーション](./rendering-and-architecture.md#プログレッシブハイドレーション-progressive-hydration) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance)
+
+---
+
+## PRPLパターン (PRPL Pattern)
+
+重要リソースのPreload、初期ルートの最速Render、Service Workerによる残りアセットのPre-cache、非クリティカルルートのLazy-loadを組み合わせ、初回表示と再訪時の遷移を高速化する配信設計指針。
+
+**プロンプト例:**
+
+```text
+PWAストアフロントをPRPLパターンに沿って最適化してください。LCP資産とシェルをPreloadし、最小JSで初期ルートを描画、Service Workerで他ルートをPre-cacheしつつ決済モジュールをLazy-loadしてください。
+```
+
+**タグ:** `frontend` `architecture` `loading`
+
+**関連用語:** [リソースヒント](./performance.md#リソースヒント-resource-hints) · [コード分割](./performance.md#コード分割-code-splitting) · [Service Workerキャッシュ戦略](./rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies) · [クリティカルレンダリングパスとレンダリングブロック制御](./rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [パイプラインキャッシュ戦略](../devops/ci-cd-pipelines.md#パイプラインキャッシュ戦略-pipeline-artifact-dependency-caching)

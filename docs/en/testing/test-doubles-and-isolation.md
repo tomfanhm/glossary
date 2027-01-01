@@ -34,6 +34,12 @@ tags:
 - [Sandboxed / Virtual Filesystem Testing](#sandboxed-virtual-filesystem-testing)
 - [Async Polling Assertion (Awaitility)](#async-polling-assertion-awaitility)
 - [Fault Injection Double](#fault-injection-double)
+- [Self-Initializing Fake](#self-initializing-fake)
+- [Dummy Object](#dummy-object)
+- [Test-Specific Subclass](#test-specific-subclass)
+- [Configurable Test Double](#configurable-test-double)
+- [Table Truncation Teardown](#table-truncation-teardown)
+- [Database Sandbox](#database-sandbox)
 
 ---
 
@@ -129,7 +135,7 @@ Introduce a test seam in `SessionManager` by accepting a `clock` and `tokenGener
 
 **Tags:** `testing` `refactoring` `dependency-injection`
 
-**Related Terms:** [Fake Clock / Deterministic Time](./test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Characterization Test](./test-architecture.md#characterization-test) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Hexagonal Architecture (Ports & Adapters)](../backend/system-architecture.md#hexagonal-architecture-ports-adapters)
+**Related Terms:** [Fake Clock / Deterministic Time](./test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Characterization Test](./test-architecture.md#characterization-test) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Hexagonal Architecture (Ports & Adapters)](../backend/system-architecture.md#hexagonal-architecture-ports-adapters) · [Service Locator with Null Service](../game-dev/engine-architecture.md#service-locator-with-null-service)
 
 ---
 
@@ -322,3 +328,99 @@ Add a fault-injection stub for the downstream inventory API that fails the first
 **Tags:** `testing` `resilience` `error-handling`
 
 **Related Terms:** [Test Stub](./test-doubles-and-isolation.md#test-stub) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Circuit Breaker](../backend/api-design.md#circuit-breaker) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Poison Pill Handling](../backend/concurrency-resilience.md#poison-pill-handling)
+
+---
+
+## Self-Initializing Fake
+
+A test double that forwards the first invocation to the real external dependency, persists the returned payload locally, and serves that cached response on subsequent runs for fast, deterministic tests grounded in real data.
+
+**Prompt Example:**
+
+```text
+Build a self-initializing fake for `GeoCodingClient` that calls the live API once when a local JSON fixture is missing, stores the normalized response under `tests/fixtures/geocode/`, and replays it offline on all subsequent CI runs.
+```
+
+**Tags:** `testing` `test-doubles` `caching`
+
+**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [In-Memory Fake](./test-doubles-and-isolation.md#in-memory-fake) · [Record-and-Replay (VCR)](./test-doubles-and-isolation.md#record-and-replay-vcr) · [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Anti-Corruption Layer (ACL)](../backend/system-architecture.md#anti-corruption-layer-acl)
+
+---
+
+## Dummy Object
+
+A placeholder argument passed solely to satisfy a method's type signature or non-null constraint without ever being called or inspected, explicitly signaling to readers that the dependency is irrelevant to the test case.
+
+**Prompt Example:**
+
+```text
+Replace the mocked `AuditLogger` in `price-calculator.spec.ts` with a strict `DummyAuditLogger` that throws if any method is invoked, making it explicit that price calculation must not interact with logging.
+```
+
+**Tags:** `testing` `test-doubles` `readability`
+
+**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [Test Stub](./test-doubles-and-isolation.md#test-stub) · [Test Spy](./test-doubles-and-isolation.md#test-spy) · [Mock Object](./test-doubles-and-isolation.md#mock-object) · [Service Locator with Null Service](../game-dev/engine-architecture.md#service-locator-with-null-service)
+
+---
+
+## Test-Specific Subclass
+
+Subclassing the System Under Test inside the test suite to override a single non-deterministic or external-facing protected method—or expose internal state—when full dependency injection refactoring is not yet safe in legacy code.
+
+**Prompt Example:**
+
+```text
+To add characterization tests around the legacy `ReportGenerator` without changing its public constructor, extract its `fetchExchangeRates()` call to a protected method and override it in a `TestableReportGenerator` test-specific subclass.
+```
+
+**Tags:** `testing` `legacy-code` `test-doubles`
+
+**Related Terms:** [Test Seam](./test-doubles-and-isolation.md#test-seam) · [Humble Object Pattern](./test-architecture.md#humble-object-pattern) · [Characterization Test](./test-architecture.md#characterization-test) · [Test Double](./test-doubles-and-isolation.md#test-double) · [Subclass Sandbox Pattern](../game-dev/engine-architecture.md#subclass-sandbox-pattern)
+
+---
+
+## Configurable Test Double
+
+A reusable test double whose canned responses, error modes, or expectations are configured inline during each test's Arrange phase rather than hard-coded in separate classes, preventing double-class proliferation while keeping behavior visible.
+
+**Prompt Example:**
+
+```text
+Consolidate `AlwaysAllowAuthStub`, `ExpiredTokenAuthStub`, and `RateLimitedAuthStub` into a single configurable test double `FakeAuthGateway` with `.respondWith({ status })` configured explicitly inside each test.
+```
+
+**Tags:** `testing` `test-doubles` `maintainability`
+
+**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [Test Stub](./test-doubles-and-isolation.md#test-stub) · [Mock Object](./test-doubles-and-isolation.md#mock-object) · [Fault Injection Double](./test-doubles-and-isolation.md#fault-injection-double)
+
+---
+
+## Table Truncation Teardown
+
+Resetting database state between integration tests by truncating mutated tables (`TRUNCATE ... RESTART IDENTITY CASCADE`) instead of rolling back a wrapping transaction—required when the SUT commits its own transactions or uses separate connections.
+
+**Prompt Example:**
+
+```text
+Switch `outbox-worker.integration.spec.ts` from transactional rollback to table truncation teardown using `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE` in `beforeEach` because the worker reads committed rows on a separate DB pool.
+```
+
+**Tags:** `testing` `database` `isolation`
+
+**Related Terms:** [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
+
+---
+
+## Database Sandbox
+
+Provisioning an isolated database instance or per-worker schema for each developer and parallel CI runner instead of sharing a single central test database, preventing cross-run data collisions and schema migration conflicts.
+
+**Prompt Example:**
+
+```text
+Configure the Jest/Vitest global setup to provision a per-worker Postgres database sandbox (`test_db_worker_${VITEST_POOL_ID}`) with migrations applied once per worker so parallel integration suites never collide.
+```
+
+**Tags:** `testing` `database` `concurrency`
+
+**Related Terms:** [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Table Truncation Teardown](./test-doubles-and-isolation.md#table-truncation-teardown) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Dev/Prod Environment Parity](../devops/deployment-and-release.md#devprod-environment-parity)

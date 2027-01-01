@@ -34,6 +34,12 @@ tags:
 - [サンドボックス／仮想ファイルシステムテスト (Sandboxed / Virtual Filesystem Testing)](#サンドボックス仮想ファイルシステムテスト-sandboxed-virtual-filesystem-testing)
 - [非同期ポーリングアサーション (Async Polling Assertion (Awaitility))](#非同期ポーリングアサーション-async-polling-assertion-awaitility)
 - [フォールトインジェクションダブル (Fault Injection Double)](#フォールトインジェクションダブル-fault-injection-double)
+- [自己初期化フェイク (Self-Initializing Fake)](#自己初期化フェイク-self-initializing-fake)
+- [ダミーオブジェクト (Dummy Object)](#ダミーオブジェクト-dummy-object)
+- [テスト専用サブクラス (Test-Specific Subclass)](#テスト専用サブクラス-test-specific-subclass)
+- [設定可能テストダブル (Configurable Test Double)](#設定可能テストダブル-configurable-test-double)
+- [テーブル切り捨てティアダウン (Table Truncation Teardown)](#テーブル切り捨てティアダウン-table-truncation-teardown)
+- [データベースサンドボックス (Database Sandbox)](#データベースサンドボックス-database-sandbox)
 
 ---
 
@@ -129,7 +135,7 @@ tags:
 
 **タグ:** `testing` `refactoring` `dependency-injection`
 
-**関連用語:** [フェイククロック／決定論的時刻制御](./test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time) · [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](../backend/system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters)
+**関連用語:** [フェイククロック／決定論的時刻制御](./test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time) · [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](../backend/system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [サービスロケータとNullサービス](../game-dev/engine-architecture.md#サービスロケータとnullサービス-service-locator-with-null-service)
 
 ---
 
@@ -322,3 +328,99 @@ CLIスキャフォルダーのテストを各ケース専用の `fs.mkdtemp` サ
 **タグ:** `testing` `resilience` `error-handling`
 
 **関連用語:** [テストスタブ](./test-doubles-and-isolation.md#テストスタブ-test-stub) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [ポイズンピル対策（Poison Pill Handling）](../backend/concurrency-resilience.md#ポイズンピル対策poison-pill-handling-poison-pill-handling)
+
+---
+
+## 自己初期化フェイク (Self-Initializing Fake)
+
+初回呼び出し時のみ実外部サービスへ問い合わせて応答をローカルに永続化し、2回目以降は保存済み応答を返すテストダブル。実データに基づく高速で決定的なテストを実現する。
+
+**プロンプト例:**
+
+```text
+`GeoCodingClient` に自己初期化フェイク（Self-Initializing Fake）を実装してください。ローカルJSONが存在しない初回のみ実APIを呼び出して `tests/fixtures/geocode/` に保存し、以降のCI実行ではオフライン再生してください。
+```
+
+**タグ:** `testing` `test-doubles` `caching`
+
+**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [インメモリフェイク](./test-doubles-and-isolation.md#インメモリフェイク-in-memory-fake) · [レコード＆リプレイ（VCR）](./test-doubles-and-isolation.md#レコードリプレイvcr-record-and-replay-vcr) · [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [腐敗防止層（Anti-Corruption Layer / ACL）](../backend/system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl)
+
+---
+
+## ダミーオブジェクト (Dummy Object)
+
+メソッドの引数型や非null制約を満たすためだけに渡され、テスト中に一度も呼ばれないプレースホルダー。その依存がこのテストケースに無関係であることを読み手に明示する。
+
+**プロンプト例:**
+
+```text
+`price-calculator.spec.ts` の過剰な `AuditLogger` モックを、どのメソッドが呼ばれても例外を投げる `DummyAuditLogger`（ダミーオブジェクト）に置き換え、価格計算がログ出力に依存しないことを明示してください。
+```
+
+**タグ:** `testing` `test-doubles` `readability`
+
+**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [テストスタブ](./test-doubles-and-isolation.md#テストスタブ-test-stub) · [テストスパイ](./test-doubles-and-isolation.md#テストスパイ-test-spy) · [モックオブジェクト](./test-doubles-and-isolation.md#モックオブジェクト-mock-object) · [サービスロケータとNullサービス](../game-dev/engine-architecture.md#サービスロケータとnullサービス-service-locator-with-null-service)
+
+---
+
+## テスト専用サブクラス (Test-Specific Subclass)
+
+レガシーコードで完全なDIリファクタリングがまだ安全でない場合に、テスト側でSUTを継承して非決定的な外部呼び出しメソッドだけをオーバーライドしテスト可能にする手法。
+
+**プロンプト例:**
+
+```text
+レガシーな `ReportGenerator` の公開コンストラクタを変えずに仕様化テストを書くため、`fetchExchangeRates()` をprotectedメソッドに抽出し、テスト専用サブクラス（Test-Specific Subclass）`TestableReportGenerator` で差し替えてください。
+```
+
+**タグ:** `testing` `legacy-code` `test-doubles`
+
+**関連用語:** [テストシーム（継ぎ目）](./test-doubles-and-isolation.md#テストシーム継ぎ目-test-seam) · [ハンブルオブジェクトパターン](./test-architecture.md#ハンブルオブジェクトパターン-humble-object-pattern) · [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [サブクラスサンドボックス・パターン](../game-dev/engine-architecture.md#サブクラスサンドボックスパターン-subclass-sandbox-pattern)
+
+---
+
+## 設定可能テストダブル (Configurable Test Double)
+
+テストごとに別クラスを増殖させるのではなく、各テストのArrangeフェーズで戻り値・例外・期待挙動をインライン設定できる再利用可能なテストダブル。
+
+**プロンプト例:**
+
+```text
+`AlwaysAllowAuthStub`・`ExpiredTokenAuthStub`・`RateLimitedAuthStub` を単一の設定可能テストダブル（Configurable Test Double）`FakeAuthGateway` に統合し、各テスト内で `.respondWith({ status })` を明示指定してください。
+```
+
+**タグ:** `testing` `test-doubles` `maintainability`
+
+**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [テストスタブ](./test-doubles-and-isolation.md#テストスタブ-test-stub) · [モックオブジェクト](./test-doubles-and-isolation.md#モックオブジェクト-mock-object) · [フォールトインジェクションダブル](./test-doubles-and-isolation.md#フォールトインジェクションダブル-fault-injection-double)
+
+---
+
+## テーブル切り捨てティアダウン (Table Truncation Teardown)
+
+外側トランザクションのロールバックではなく `TRUNCATE ... RESTART IDENTITY CASCADE` で変更テーブルを初期化してテスト間の分離を保つ手法。SUTが独自コミットや別接続を使う場合に必須となる。
+
+**プロンプト例:**
+
+```text
+バックグラウンドワーカーが別接続プールからコミット済み行を読むため、`outbox-worker.integration.spec.ts` をロールバック方式からテーブル切り捨てティアダウン（Table Truncation Teardown）へ変更し、`beforeEach` で `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE` を実行してください。
+```
+
+**タグ:** `testing` `database` `isolation`
+
+**関連用語:** [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
+
+---
+
+## データベースサンドボックス (Database Sandbox)
+
+単一の共有テストDBを使い回すのではなく、開発者や並列CIワーカーごとに独立したDBインスタンスまたは専用スキーマを割り当て、データ競合とマイグレーション衝突を根絶する分離手法。
+
+**プロンプト例:**
+
+```text
+Vitestのグローバルセットアップを変更し、ワーカーごとに独立したデータベースサンドボックス（`test_db_worker_${VITEST_POOL_ID}`）とマイグレーションを割り当て、並列統合テスト同士が衝突しないようにしてください。
+```
+
+**タグ:** `testing` `database` `concurrency`
+
+**関連用語:** [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テーブル切り捨てティアダウン](./test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [開発／本番環境パリティ（Dev/Prod Parity）](../devops/deployment-and-release.md#開発本番環境パリティdevprod-parity-devprod-environment-parity)

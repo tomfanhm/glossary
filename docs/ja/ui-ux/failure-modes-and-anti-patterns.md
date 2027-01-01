@@ -34,6 +34,9 @@ tags:
 - [盲目的なテキスト省略（復元不能な三点リーダー） (Blind Text Truncation (Unrecoverable Ellipsis))](#盲目的なテキスト省略復元不能な三点リーダー-blind-text-truncation-unrecoverable-ellipsis)
 - [理由不明の無効化ボタン (Disabled Control Without Explanation)](#理由不明の無効化ボタン-disabled-control-without-explanation)
 - [RTL・双方向テキスト（BiDi）レイアウト破綻 (RTL & Bidirectional (BiDi) Layout Breakage)](#rtl双方向テキストbidiレイアウト破綻-rtl-bidirectional-bidi-layout-breakage)
+- [過剰なモーダル化（ブロッキングダイアログの乱用） (Unjustified Modality (Overusing Blocking Dialogs))](#過剰なモーダル化ブロッキングダイアログの乱用-unjustified-modality-overusing-blocking-dialogs)
+- [早すぎる権限リクエストの壁 (Premature Permission Wall)](#早すぎる権限リクエストの壁-premature-permission-wall)
+- [連鎖ポップオーバートラップ (Cascading Popover Trap)](#連鎖ポップオーバートラップ-cascading-popover-trap)
 
 ---
 
@@ -129,7 +132,7 @@ tags:
 
 **タグ:** `failure-mode` `navigation` `search`
 
-**関連用語:** [情報の匂い（インフォメーションセント）](./information-architecture-and-systems.md#情報の匂いインフォメーションセント-information-scent) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [ファセット検索](./interaction-patterns.md#ファセット検索-faceted-search) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [bfcache（Back/Forward Cache）無効化・復元エッジケース](../frontend/failure-modes-and-anti-patterns.md#bfcachebackforward-cache無効化復元エッジケース-backforward-cache-bfcache-invalidation)
+**関連用語:** [情報の匂い（インフォメーションセント）](./information-architecture-and-systems.md#情報の匂いインフォメーションセント-information-scent) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [ファセット検索](./interaction-patterns.md#ファセット検索-faceted-search) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [bfcache（Back/Forward Cache）無効化・復元エッジケース](../frontend/failure-modes-and-anti-patterns.md#bfcachebackforward-cache無効化復元エッジケース-backforward-cache-bfcache-invalidation) · [アクセシブルな無限フィードパターン（`role="feed"`）](../frontend/accessibility-engineering.md#アクセシブルな無限フィードパターンrolefeed-accessible-infinite-feed-pattern-rolefeed)
 
 ---
 
@@ -322,3 +325,51 @@ tags:
 **タグ:** `edge-case` `internationalization` `layout`
 
 **関連用語:** [エッジケースUIストレステスト](./information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [光学的整列](./visual-hierarchy-and-layout.md#光学的整列-optical-alignment) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [コンテンツ優先度リフロー](./visual-hierarchy-and-layout.md#コンテンツ優先度リフロー-content-priority-reflow) · [物理CSSと翻訳テキスト膨張によるレイアウト崩れ（i18n/RTLエッジケース）](../frontend/failure-modes-and-anti-patterns.md#物理cssと翻訳テキスト膨張によるレイアウト崩れi18nrtlエッジケース-physical-css-text-expansion-breakage-i18nrtl-edge-case) · [Unicode・ロケール境界テスト](../testing/failure-modes-and-anti-patterns.md#unicodeロケール境界テスト-unicode-locale-edge-case-testing)
+
+---
+
+## 過剰なモーダル化（ブロッキングダイアログの乱用） (Unjustified Modality (Overusing Blocking Dialogs))
+
+アーカイブや保存完了通知など日常的・可逆的な操作にまで背景を遮断するモーダル警告やスクリム付きダイアログを乱用し、作業フローを不必要に分断してしまうアンチパターン。
+
+**プロンプト例:**
+
+```text
+受信トレイと設定画面の過剰なモーダル化（Unjustified Modality）を解消してください。「アーカイブしますか？」「保存しました」の遮断モーダルを廃し、即時反映＋取り消し可能なスナックバーへ置き換え、モーダルは不可逆な重要操作に限定してください。
+```
+
+**タグ:** `anti-pattern` `interaction` `ux`
+
+**関連用語:** [モーダルスタッキング（モーダル重ね）](./failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [確認ダイアログ疲れ（反射的承認）](./failure-modes-and-anti-patterns.md#確認ダイアログ疲れ反射的承認-confirmation-fatigue-reflexive-dismissal) · [シートディテント（可変高さボトムシート）](./interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets) · [取り消し可能なアクション](./interaction-patterns.md#取り消し可能なアクション-undoable-action) · [アラートダイアログと通常モーダルの使い分け](../frontend/accessibility-engineering.md#アラートダイアログと通常モーダルの使い分け-alert-dialog-vs-standard-modal-dialog) · [HTML `inert` 属性](../frontend/accessibility-engineering.md#html-inert-属性-html-inert-attribute)
+
+---
+
+## 早すぎる権限リクエストの壁 (Premature Permission Wall)
+
+初回起動直後に価値や文脈を示す前に通知・位置情報・カメラなどのOS権限ダイアログを連発し、反射的な拒否を招いて後から再許可を取り戻しにくくするアンチパターン。
+
+**プロンプト例:**
+
+```text
+初回起動時の早すぎる権限リクエストの壁（Premature Permission Wall）を撤廃してください。通知や位置情報の許可なしでも主要機能を使えるようにし、「現在地から探す」や「アラート購読」を押した瞬間にコンテキスト説明付きで要求してください。
+```
+
+**タグ:** `anti-pattern` `onboarding` `mobile`
+
+**関連用語:** [コンテキスト型パーミッション・プライミング](./interaction-patterns.md#コンテキスト型パーミッションプライミング-contextual-permission-priming) · [アンチ・ダークパターン設計](./information-architecture-and-systems.md#アンチダークパターン設計-anti-dark-pattern-design) · [コンテキストオンボーディング](./interaction-patterns.md#コンテキストオンボーディング-contextual-onboarding) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege)
+
+---
+
+## 連鎖ポップオーバートラップ (Cascading Popover Trap)
+
+開いているポップオーバーの中からさらに別のポップオーバーや浮動メニューを重ねて開き、外側クリックでの閉じ動作破綻・画面端見切れ・フォーカス復帰失敗を引き起こすアンチパターン。単一ポップオーバー内の画面遷移かシートへ切り替えるべき。
+
+**プロンプト例:**
+
+```text
+テーブル列ヘッダーメニューの連鎖ポップオーバートラップ（Cascading Popover Trap）を修正してください。フィルタ用ポップオーバーから別の日付ピッカー用ポップオーバーを開くのをやめ、同一ポップオーバー内で戻るヘッダー付きの子ビューへ遷移させてください。
+```
+
+**タグ:** `anti-pattern` `interaction` `layout`
+
+**関連用語:** [モーダルスタッキング（モーダル重ね）](./failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [シートディテント（可変高さボトムシート）](./interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [プログラム的フォーカス復元](../frontend/accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [Portal越しの合成イベントバブリング漏洩](../frontend/failure-modes-and-anti-patterns.md#portal越しの合成イベントバブリング漏洩-synthetic-event-bubbling-across-portals) · [アクセシブルなメニューボタンパターン](../frontend/accessibility-engineering.md#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern)

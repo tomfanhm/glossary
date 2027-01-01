@@ -241,6 +241,8 @@ terms:
       - websocket-reconnection
       - indexeddb-persistence
       - memory-leak-cleanup
+      - predictive-back-preview
+      - xs-leaks-side-channel
     translations:
       en:
         name: Back/Forward Cache (bfcache) Invalidation
@@ -340,6 +342,7 @@ terms:
       - scroll-chaining-bleed
       - edge-case-ui-stress-testing
       - sticky-header-obstruction
+      - safe-area-insets
     translations:
       en:
         name: Mobile Viewport Height Trap (`100vh` vs `100dvh`)
@@ -365,6 +368,7 @@ terms:
       - mobile-viewport-height-trap
       - cumulative-layout-shift
       - modal-stacking-anti-pattern
+      - sheet-detents
     translations:
       en:
         name: Scroll Chaining & Background Scroll Bleed
@@ -390,6 +394,8 @@ terms:
       - streaming-ssr
       - perceived-performance
       - loading-flicker
+      - dynamic-color-tonal-palettes
+      - cookie-prefixes-hardening
     translations:
       en:
         name: Theme & Auth Flicker (Client-Only Hydration Flash)
@@ -414,6 +420,7 @@ terms:
       - portal-rendering
       - stacking-context
       - popover-top-layer
+      - cascading-popover-trap
     translations:
       en:
         name: Synthetic Event Bubbling Across Portals
@@ -490,6 +497,7 @@ terms:
       - edge-case-ui-stress-testing
       - bidirectional-layout-breakage
       - unicode-locale-edge-cases
+      - dynamic-type-scaling
     translations:
       en:
         name: Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)

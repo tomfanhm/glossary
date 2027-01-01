@@ -33,6 +33,11 @@ tags:
 - [ゼロダウンタイムデプロイメント (Zero-Downtime Deployment)](#ゼロダウンタイムデプロイメント-zero-downtime-deployment)
 - [Helmチャートテンプレート化 (Helm Chart Templating)](#helmチャートテンプレート化-helm-chart-templating)
 - [Kustomizeオーバーレイ (Kustomize Overlays)](#kustomizeオーバーレイ-kustomize-overlays)
+- [環境変数注入設定（Twelve-Factor Config） (Environment-Injected Configuration (12-Factor Config))](#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config)
+- [バッキングサービスのアタッチドリソース化 (Backing Services as Attached Resources)](#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources)
+- [開発／本番環境パリティ（Dev/Prod Parity） (Dev/Prod Environment Parity)](#開発本番環境パリティdevprod-parity-devprod-environment-parity)
+- [ワンオフ管理・マイグレーションプロセス (One-Off Admin & Migration Processes)](#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes)
+- [内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス） (Internal Developer Platform (Platform Engineering Golden Paths))](#内部開発者プラットフォームプラットフォームエンジニアリングゴールデンパス-internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -128,7 +133,7 @@ Istioの `VirtualService` を構成し、本番の `GET /v1/search` リクエス
 
 **タグ:** `devops` `infrastructure` `reliability` `reproducibility`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [デプロイスタンプパターン（セルベースアーキテクチャ）](../backend/system-architecture.md#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern)
 
 ---
 
@@ -160,7 +165,7 @@ IaCの宣言状態と実際のクラウドリソースを定期比較し、コ�
 
 **タグ:** `devops` `iac` `reliability` `governance`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [宣言的リコンシリエーションループ](./deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [宣言的リコンシリエーションループ](./deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern)
 
 ---
 
@@ -176,7 +181,7 @@ IaCの宣言状態と実際のクラウドリソースを定期比較し、コ�
 
 **タグ:** `devops` `iac` `automation` `reproducibility`
 
-**関連用語:** [リモートステートロック](./deployment-and-release.md#リモートステートロック-remote-state-locking) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure)
+**関連用語:** [リモートステートロック](./deployment-and-release.md#リモートステートロック-remote-state-locking) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [デプロイスタンプパターン（セルベースアーキテクチャ）](../backend/system-architecture.md#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern)
 
 ---
 
@@ -208,7 +213,7 @@ PRごとにKubernetesネームスペース `pr-<number>` へエフェメラル�
 
 **タグ:** `devops` `deployment` `preview` `automation`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [ブロードスタックテスト](../testing/test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](../testing/test-architecture.md#コンポーネントテスト-component-test) · [自動ティアダウン](../testing/reliability-and-test-quality.md#自動ティアダウン-automated-teardown)
 
 ---
 
@@ -240,7 +245,7 @@ Argo Rolloutsのカナリアパイプラインに自動ロールバック（Auto
 
 **タグ:** `devops` `deployment` `release` `automation`
 
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [フィーチャーフラグ](./deployment-and-release.md#フィーチャーフラグ-feature-flags) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [トラフィックシャドーイング](./deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing)
+**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [フィーチャーフラグ](./deployment-and-release.md#フィーチャーフラグ-feature-flags) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [トラフィックシャドーイング](./deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [ゲートウェイルーティングパターン（Gateway Routing）](../backend/api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern)
 
 ---
 
@@ -272,7 +277,7 @@ Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等
 
 **タグ:** `devops` `deployment` `availability` `zero-downtime`
 
-**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [DDLロックキュー増幅](../backend/database-modeling.md#ddlロックキュー増幅-ddl-lock-queue-amplification)
+**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [DDLロックキュー増幅](../backend/database-modeling.md#ddlロックキュー増幅-ddl-lock-queue-amplification) · [ジオードパターン（Geode Pattern）](../backend/system-architecture.md#ジオードパターンgeode-pattern-geode-pattern) · [仮想パッチとエッジ補償統制](../security/hardening-and-supply-chain.md#仮想パッチとエッジ補償統制-virtual-patching-compensating-edge-controls) · [インクリメンタル静的再生成（ISR）](../frontend/rendering-and-architecture.md#インクリメンタル静的再生成isr-incremental-static-regeneration-isr) · [Service Workerキャッシュ戦略](../frontend/rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies)
 
 ---
 
@@ -305,3 +310,83 @@ APIサービス向けに本番品質のHelmチャート（Helm Chart Templating�
 **タグ:** `devops` `kubernetes` `gitops` `configuration`
 
 **関連用語:** [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [GitOps](./deployment-and-release.md#gitops)
+
+---
+
+## 環境変数注入設定（Twelve-Factor Config） (Environment-Injected Configuration (12-Factor Config))
+
+デプロイ環境ごとに変わる設定値（DB接続先・認証情報・ホスト名等）をコードから完全に分離し、環境変数として注入して起動時にスキーマ検証で即座にフェイルファストすることで、同一アーティファクトを全環境へ変更なしで展開する原則。
+
+**プロンプト例:**
+
+```text
+アプリ設定をTwelve-Factor環境変数注入設定（12-Factor Config）へリファクタリングしてください。`config/prod.json` や `NODE_ENV` 分岐定数を廃止し、起動時に必須環境変数を検証して不正時に非ゼロ終了するZodスキーマ（`env.ts`）を追加してください。
+```
+
+**タグ:** `devops` `twelve-factor` `configuration` `release-management`
+
+**関連用語:** [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [ランタイムシークレット注入](../security/cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
+
+---
+
+## バッキングサービスのアタッチドリソース化 (Backing Services as Attached Resources)
+
+DB・キャッシュ・メッセージキュー・SMTP・オブジェクトストレージ等の外部依存をすべて設定URLのみで接続する疎結合なアタッチドリソースとして扱い、コード変更なしでローカルコンテナとクラウドマネージドサービスを差し替え可能にするTwelve-Factor原則。
+
+**プロンプト例:**
+
+```text
+ストレージ層とキュー層をバッキングサービスのアタッチドリソース化（Attached Backing Services）へ整理してください。ハードコードされたAWS固有前提を廃し、`OBJECT_STORE_URL`（S3互換エンドポイント）と `REDIS_URL` だけでローカルMinIO/Redisとクラウド本番を無改変で切り替えられるようにしてください。
+```
+
+**タグ:** `devops` `twelve-factor` `architecture` `cloud-native`
+
+**関連用語:** [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [ステートレス・シェアナッシングプロセス設計](./containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [動的サービスディスカバリとエンドポイント解決](./containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern)
+
+---
+
+## 開発／本番環境パリティ（Dev/Prod Parity） (Dev/Prod Environment Parity)
+
+ローカル開発でSQLiteやインメモリモック等の軽量代替を使わず、本番と同一のDBエンジン・キャッシュバージョン・コンテナランタイムを動かすことで、環境差異に起因する本番限定バグを根絶するTwelve-Factor原則。
+
+**プロンプト例:**
+
+```text
+リポジトリに開発／本番環境パリティ（Dev/Prod Parity）を徹底してください。ローカルのSQLiteとインメモリRedisフォールバックを廃止し、本番と同一のPostgreSQL 16およびRedis 7イメージダイジェストを固定した `compose.yaml` と本番同一Node.js版のdevcontainerを整備してください。
+```
+
+**タグ:** `devops` `twelve-factor` `containers` `developer-experience`
+
+**関連用語:** [バッキングサービスのアタッチドリソース化](./deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テストDB方言ギャップ](../testing/failure-modes-and-anti-patterns.md#テストdb方言ギャップ-test-db-dialect-parity-gap) · [エフェメラルプレビュー環境](./deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [データベースサンドボックス](../testing/test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [連鎖テスト（テスト間依存）](../testing/failure-modes-and-anti-patterns.md#連鎖テストテスト間依存-chained-tests-interacting-tests)
+
+---
+
+## ワンオフ管理・マイグレーションプロセス (One-Off Admin & Migration Processes)
+
+DBマイグレーション、データバックフィル、保守スクリプトを本番コンテナへのSSHやアプリ起動時処理で行わず、本番と同一のリリースイメージ・設定を用いる隔離されたワンオフジョブ（Kubernetes `Job` やHelm `pre-upgrade` フック）として実行する原則。
+
+**プロンプト例:**
+
+```text
+ワンオフ管理プロセス（One-Off Admin Processes）に従い、Prisma/Flywayマイグレーションをコンテナのエントリポイントから分離してKubernetes `Job`（Helm `pre-upgrade` フック）化してください。同一イメージダイジェストを使い、`backoffLimit: 1` と `activeDeadlineSeconds: 600` を設定してください。
+```
+
+**タグ:** `devops` `twelve-factor` `kubernetes` `deployment`
+
+**関連用語:** [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [Initコンテナ](./containers-and-orchestration.md#initコンテナ-init-container) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
+
+---
+
+## 内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス） (Internal Developer Platform (Platform Engineering Golden Paths))
+
+サービス雛形、事前構成済みCI/CD、可観測性、準拠済みIaCモジュールをセルフサービスの「ゴールデンパス」として提供し、プロダクトチームが低レイヤーのクラウド設定を手組みせず安全に本番運用できる仕組み。
+
+**プロンプト例:**
+
+```text
+内部開発者プラットフォーム（Internal Developer Platform）向けにBackstageソフトウェアテンプレートと再利用可能なTerraform/Helmゴールデンパスモジュールを作成し、1フォームからOTel計装・Argo CD GitOps設定・NetworkPolicy・SLOアラート付きの新規マイクロサービスを生成できるようにしてください。
+```
+
+**タグ:** `devops` `platform-engineering` `cloud-native` `developer-experience`
+
+**関連用語:** [GitOps](./deployment-and-release.md#gitops) · [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [Kubernetes Operatorパターン（CRD＋コントローラー）](./containers-and-orchestration.md#kubernetes-operatorパターンcrdコントローラー-kubernetes-operator-pattern-crd-controller) · [テストハーネス](../testing/test-architecture.md#テストハーネス-test-harness)

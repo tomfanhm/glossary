@@ -34,6 +34,13 @@ tags:
 - [ホストマイグレーション (Host Migration)](#ホストマイグレーション-host-migration)
 - [NATトラバーサルとリレーフォールバック (NAT Punchthrough & Relay Fallback)](#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback)
 - [適応型ジッターバッファ (Adaptive Jitter Buffer)](#適応型ジッターバッファ-adaptive-jitter-buffer)
+- [ACKビットフィールドとシーケンス番号ラップアラウンド (Ack Bitfield & Sequence Wraparound)](#ackビットフィールドとシーケンス番号ラップアラウンド-ack-bitfield-sequence-wraparound)
+- [スモーレストスリー・クォータニオン圧縮 (Smallest-Three Quaternion Compression)](#スモーレストスリークォータニオン圧縮-smallest-three-quaternion-compression)
+- [プライオリティ・アキュムレータ（帯域上限レプリケーション） (Priority Accumulator (Bandwidth-Capped Replication))](#プライオリティアキュムレータ帯域上限レプリケーション-priority-accumulator-bandwidth-capped-replication)
+- [Good/Bad二状態UDP輻輳制御 (Binary Good/Bad Mode UDP Congestion Control)](#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control)
+- [UDP接続トークンとチャレンジレスポンス・ハンドシェイク (UDP Connect Token & Challenge-Response Handshake)](#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake)
+- [固定長パケット・シーケンスバッファ (Fixed-Size Packet Sequence Buffer)](#固定長パケットシーケンスバッファ-fixed-size-packet-sequence-buffer)
+- [ハイブリッド状態同期（入力駆動＋権威補正） (Hybrid State Synchronization (Input + Authoritative Correction))](#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -322,3 +329,115 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 **タグ:** `game-dev` `networking` `transport`
 
 **関連用語:** [エンティティ補間](./networking.md#エンティティ補間-entity-interpolation) · [デッドレコニングと外挿補間](./networking.md#デッドレコニングと外挿補間-dead-reckoning-extrapolation) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer)
+
+---
+
+## ACKビットフィールドとシーケンス番号ラップアラウンド (Ack Bitfield & Sequence Wraparound)
+
+各UDPヘッダに16ビットのシーケンス番号・最新 `ack`・32ビットの `ack_bitfield` を埋め込み、半空間モジュロ比較（`sequence_greater_than`）を使うことで、専用ACKパケットなしに過去33パケットを冗長確認しつつ16ビット桁あふれを安全に処理する手法。
+
+**プロンプト例:**
+
+```text
+独自UDPトランスポートにACKビットフィールド・ヘッダを実装してください。全パケットに `uint16 sequence`・`uint16 ack`・`uint32 ackBits` を含め、16ビット折り返し対応の順序比較と未確認パケットの損失通知を実装してください。
+```
+
+**タグ:** `game-dev` `networking` `transport`
+
+**関連用語:** [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [固定長パケット・シーケンスバッファ](./networking.md#固定長パケットシーケンスバッファ-fixed-size-packet-sequence-buffer) · [Good/Bad二状態UDP輻輳制御](./networking.md#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control) · [At-Least-Once配信とべき等コンシューマー](../backend/system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
+
+---
+
+## スモーレストスリー・クォータニオン圧縮 (Smallest-Three Quaternion Compression)
+
+単位クォータニオンのノルムが1であることを利用し、絶対値最大の成分を省略（2ビットのインデックスのみ送信し正符号へ正規化）して残り3成分を `[-1/sqrt(2), +1/sqrt(2)]` で量子化・復元することで、回転データを128ビットから約29〜32ビットへ圧縮する技法。
+
+**プロンプト例:**
+
+```text
+スナップショットのビットパッカーにスモーレストスリー・クォータニオン圧縮を実装してください。最大絶対値成分の2ビットインデックスを書き出し、負なら符号反転したうえで残り3成分を各9ビット（計29ビット）で量子化し、受信側で第4成分を復元してください。
+```
+
+**タグ:** `game-dev` `networking` `optimization`
+
+**関連用語:** [ビットパッキングと量子化](./networking.md#ビットパッキングと量子化-bit-packing-quantization) · [スナップショット差分圧縮](./networking.md#スナップショット差分圧縮-snapshot-delta-compression) · [スナップショットMTU分割と帯域フラッディング](./failure-modes.md#スナップショットmtu分割と帯域フラッディング-snapshot-mtu-fragmentation-bandwidth-flooding)
+
+---
+
+## プライオリティ・アキュムレータ（帯域上限レプリケーション） (Priority Accumulator (Bandwidth-Capped Replication))
+
+固定パケット帯域内で多数のオブジェクトを同期するため、各ティックで優先度を累積値へ加算し、降順ソートしてMTU上限まで詰めた送信済みオブジェクトの累積値のみ0へ戻すことで、低優先オブジェクトの飢餓を防ぎつつ重要オブジェクトを高頻度同期する手法。
+
+**プロンプト例:**
+
+```text
+サーバーのレプリケーションループにプライオリティ・アキュムレータを実装してください。毎ティック `computeEntityPriority(entity, client)` を `acc[entity]` へ加算し、降順ソートして `1200` バイトのMTU予算まで詰めた後、送信済みエンティティのみ `acc` を0へリセットしてください。
+```
+
+**タグ:** `game-dev` `networking` `optimization`
+
+**関連用語:** [インタレスト管理と関連性フィルタリング（AOI）](./networking.md#インタレスト管理と関連性フィルタリングaoi-interest-management-relevancy) · [ハイブリッド状態同期（入力駆動＋権威補正）](./networking.md#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction) · [スナップショットMTU分割と帯域フラッディング](./failure-modes.md#スナップショットmtu分割と帯域フラッディング-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先度キューパターン（Priority Queue）](../backend/concurrency-resilience.md#優先度キューパターンpriority-queue-priority-queue-pattern) · [リクエスト重要度ティアと優先度ベース負荷制限](../devops/observability-and-sre.md#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding)
+
+---
+
+## Good/Bad二状態UDP輻輳制御 (Binary Good/Bad Mode UDP Congestion Control)
+
+平滑化RTTを監視して通常送信レート（例：30Hz）と低速退避レート（例：10Hz）を切り替え、復帰直後に再輻輳した場合は待機時間を指数バックオフで延長することで、TCPのHOLブロッキングなしにルーターのバッファブロートを防ぐ制御方式。
+
+**プロンプト例:**
+
+```text
+ACKビットフィールドのRTT推定器にGood/Bad二状態UDP輻輳制御を追加してください。平滑化RTTが `250ms` を超えたら送信レートを `30Hz` から `10Hz` へ落とし、復帰後 `10秒` 以内に再発したら復帰待機時間を倍増（最大 `60秒`）させてください。
+```
+
+**タグ:** `game-dev` `networking` `transport`
+
+**関連用語:** [ACKビットフィールドとシーケンス番号ラップアラウンド](./networking.md#ackビットフィールドとシーケンス番号ラップアラウンド-ack-bitfield-sequence-wraparound) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [サーバーティックレートと送信レート](./networking.md#サーバーティックレートと送信レート-server-tick-rate-snapshot-send-rate) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure) · [適応型同時実行数制限（Adaptive Concurrency Limiting）](../backend/concurrency-resilience.md#適応型同時実行数制限adaptive-concurrency-limiting-adaptive-concurrency-limiting) · [クライアント側アダプティブスロットリング](../devops/observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling)
+
+---
+
+## UDP接続トークンとチャレンジレスポンス・ハンドシェイク (UDP Connect Token & Challenge-Response Handshake)
+
+HTTPS認証バックエンドが発行した短命AEAD暗号化接続トークンをパディング済みリクエストで提示させ、さらにサーバーがステートレスなチャレンジ応答で送信元IPの実在性を確認してからセッション領域を確保する安全なUDP接続手順。
+
+**プロンプト例:**
+
+```text
+netcode.io方式のUDPハンドシェイクを実装してください。`1200` バイト以上にパディングされた接続要求で短命AEAD接続トークンを検証し、送信元IP/ポートに紐づくステートレスな暗号化チャレンジを返送して応答確認後にのみプレイヤースロットを確保してください。
+```
+
+**タグ:** `game-dev` `networking` `security`
+
+**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [認証付き暗号（AEAD）](../security/cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [Nonce一意性と再利用防止](../security/cryptography-and-secrets.md#nonce一意性と再利用防止-nonce-uniqueness-reuse-prevention)
+
+---
+
+## 固定長パケット・シーケンスバッファ (Fixed-Size Packet Sequence Buffer)
+
+折り返す16ビットのパケットシーケンス番号を `seq % capacity` で固定長配列へマッピングし、並行する `entrySequence[]` 配列で有効性を管理することで、ゼロアロケーションかつ `O(1)` の参照・重複排除・古いスロット破棄を実現するデータ構造。
+
+**プロンプト例:**
+
+```text
+送受信UDPパケット追跡用の固定長 `SequenceBuffer<T, 256>` を実装してください。`seq & 255` でスロットを参照し、並行配列 `uint32 entrySeq[256]`（空は `0xFFFFFFFF`）を保持して `headSequence` 更新時にスキップ範囲を自動クリアしてください。
+```
+
+**タグ:** `game-dev` `networking` `memory`
+
+**関連用語:** [ACKビットフィールドとシーケンス番号ラップアラウンド](./networking.md#ackビットフィールドとシーケンス番号ラップアラウンド-ack-bitfield-sequence-wraparound) · [リングバッファ・イベントキューと統合（Coalescing）](./engine-architecture.md#リングバッファイベントキューと統合coalescing-ring-buffer-event-queue-coalescing) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [順序逆転イベント配信と古い状態の上書き](../backend/system-architecture.md#順序逆転イベント配信と古い状態の上書き-out-of-order-event-delivery-stale-overwrite)
+
+---
+
+## ハイブリッド状態同期（入力駆動＋権威補正） (Hybrid State Synchronization (Input + Authoritative Correction))
+
+クライアント側で入力に基づくローカル物理シミュレーションを常時実行しつつ、権威サーバーから優先度順に剛体状態（位置・クォータニオン・線速度・角速度）の補正を配信することで、完全な決定論なしに大規模な物理インタラクションを同期する設計。
+
+**プロンプト例:**
+
+```text
+マルチプレイの車両・木箱物理をハイブリッド状態同期で設計してください。クライアント側で全剛体をローカル模擬し、サーバーからプライオリティ順の補正状態（位置・圧縮回転・速度・角速度）を受信して100msかけて視覚誤差を滑らかに吸収してください。
+```
+
+**タグ:** `game-dev` `networking` `multiplayer`
+
+**関連用語:** [プライオリティ・アキュムレータ（帯域上限レプリケーション）](./networking.md#プライオリティアキュムレータ帯域上限レプリケーション-priority-accumulator-bandwidth-capped-replication) · [クライアント側予測](./networking.md#クライアント側予測-client-side-prediction) · [決定論的ロックステップ](./networking.md#決定論的ロックステップ-deterministic-lockstep) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [イベントソーシング](../backend/system-architecture.md#イベントソーシング-event-sourcing)

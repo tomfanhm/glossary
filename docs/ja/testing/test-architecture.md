@@ -35,6 +35,13 @@ tags:
 - [テストフィクスチャ分離 (Test Fixture Isolation)](#テストフィクスチャ分離-test-fixture-isolation)
 - [バーティカルスライステスト (Vertical Slice Testing)](#バーティカルスライステスト-vertical-slice-testing)
 - [アウトサイドインテスト (Outside-In Testing)](#アウトサイドインテスト-outside-in-testing)
+- [ハンブルオブジェクトパターン (Humble Object Pattern)](#ハンブルオブジェクトパターン-humble-object-pattern)
+- [皮下テスト（サブキューテニアステスト） (Subcutaneous Test)](#皮下テストサブキューテニアステスト-subcutaneous-test)
+- [ナロー統合テスト (Narrow Integration Test)](#ナロー統合テスト-narrow-integration-test)
+- [ブロードスタックテスト (Broad-Stack Test)](#ブロードスタックテスト-broad-stack-test)
+- [コンポーネントテスト (Component Test)](#コンポーネントテスト-component-test)
+- [生成メソッド（委譲セットアップ） (Creation Method (Delegated Setup))](#生成メソッド委譲セットアップ-creation-method-delegated-setup)
+- [最小フィクスチャ (Minimal Fixture)](#最小フィクスチャ-minimal-fixture)
 
 ---
 
@@ -50,7 +57,7 @@ tags:
 
 **タグ:** `testing` `strategy` `integration`
 
-**関連用語:** [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test)
+**関連用語:** [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [階層型評価グレーダー（Code・Model・Human）](../ai-engineering/evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human)
 
 ---
 
@@ -178,7 +185,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `golden-master` `regression`
 
-**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset)
+**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [評価トランスクリプト監査とグレーダー較正（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -274,7 +281,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `infrastructure` `automation`
 
-**関連用語:** [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation)
+**関連用語:** [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [長時間実行エージェントハーネス（Agent Harness）](../ai-engineering/agent-workflows.md#長時間実行エージェントハーネスagent-harness-long-running-agent-harness) · [内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス）](../devops/deployment-and-release.md#内部開発者プラットフォームプラットフォームエンジニアリングゴールデンパス-internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -339,3 +346,115 @@ HTTPエンドポイントからバリデーション、ドメインロジック�
 **タグ:** `testing` `tdd` `acceptance`
 
 **関連用語:** [Given-When-Then記法](./test-architecture.md#given-when-then記法-given-when-then) · [ロンドン学派TDD](./test-architecture.md#ロンドン学派tdd-london-school-tdd) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing)
+
+---
+
+## ハンブルオブジェクトパターン (Humble Object Pattern)
+
+UIフレームワークや非同期ランタイムなどテスト困難な境界から分岐・ドメインロジックをすべて純粋な協調オブジェクトへ抽出し、元の境界をロジックを持たない薄いラッパーにする設計パターン。
+
+**プロンプト例:**
+
+```text
+`CheckoutController` をハンブルオブジェクトパターン（Humble Object Pattern）でリファクタリングしてください。割引・税計算・在庫判定を純粋な `CheckoutDecisionEngine` へ移して単体テストを書き、ルートハンドラは薄い委譲だけにしてください。
+```
+
+**タグ:** `testing` `architecture` `testability`
+
+**関連用語:** [テストシーム（継ぎ目）](./test-doubles-and-isolation.md#テストシーム継ぎ目-test-seam) · [孤立的単体テスト（Solitary Unit Test）](./test-architecture.md#孤立的単体テストsolitary-unit-test-solitary-unit-test) · [皮下テスト（サブキューテニアステスト）](./test-architecture.md#皮下テストサブキューテニアステスト-subcutaneous-test) · [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](../backend/system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [ヘッドレスコンポーネントパターン](../frontend/rendering-and-architecture.md#ヘッドレスコンポーネントパターン-headless-component-pattern)
+
+---
+
+## 皮下テスト（サブキューテニアステスト） (Subcutaneous Test)
+
+UI層のすぐ下（プレゼンター、コントローラー、アプリケーションサービス層）から直接業務フローを検証する機能テスト。ブラウザ操作の脆さや実行コストを避けつつ高い信頼性を得る。
+
+**プロンプト例:**
+
+```text
+一括請求承認の遅いPlaywrightテストを皮下テスト（Subcutaneous Test）へ置き換えてください。認証済みコンテキストとテストDBで `InvoiceApplicationService` を直接呼び出し、ブラウザテストは1件のスモーク確認のみに絞ってください。
+```
+
+**タグ:** `testing` `architecture` `functional`
+
+**関連用語:** [ハンブルオブジェクトパターン](./test-architecture.md#ハンブルオブジェクトパターン-humble-object-pattern) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [ブロードスタックテスト](./test-architecture.md#ブロードスタックテスト-broad-stack-test) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](../backend/system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [ヘッドレスコンポーネントパターン](../frontend/rendering-and-architecture.md#ヘッドレスコンポーネントパターン-headless-component-pattern)
+
+---
+
+## ナロー統合テスト (Narrow Integration Test)
+
+単一の外部境界（1つのリポジトリとローカルDBコンテナ、または1つのHTTPクライアントとローカルスタブなど）だけに範囲を絞り、システム全体を起動せずにSQLやシリアライズ、エラー変換を検証する統合テスト。
+
+**プロンプト例:**
+
+```text
+`StripePaymentAdapter` のナロー統合テスト（Narrow Integration Test）を作成してください。APIサーバー全体は起動せず、ローカルのWireMockに対して冪等性ヘッダー、429 Retry-After解析、Webhook署名検証を確認してください。
+```
+
+**タグ:** `testing` `integration` `boundary`
+
+**関連用語:** [ブロードスタックテスト](./test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](./test-architecture.md#コンポーネントテスト-component-test) · [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+
+---
+
+## ブロードスタックテスト (Broad-Stack Test)
+
+UI・API・サービス・永続化層などアプリケーションのほぼ全層を通して実行するフルスタックテスト。層間の結線不具合を検出できる反面、遅く原因特定が難しいため必要最小限に抑える。
+
+**プロンプト例:**
+
+```text
+E2Eディレクトリを精査し、冗長なブロードスタックテスト（Broad-Stack Test）を収益直結の5つのユーザージャーニーに絞り込み、入力検証や権限のエッジケースはナロー統合テストやコンポーネントテストへ移してください。
+```
+
+**タグ:** `testing` `e2e` `strategy`
+
+**関連用語:** [ナロー統合テスト](./test-architecture.md#ナロー統合テスト-narrow-integration-test) · [コンポーネントテスト](./test-architecture.md#コンポーネントテスト-component-test) · [皮下テスト（サブキューテニアステスト）](./test-architecture.md#皮下テストサブキューテニアステスト-subcutaneous-test) · [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [アイスクリームコーン・アンチパターン](./failure-modes-and-anti-patterns.md#アイスクリームコーンアンチパターン-ice-cream-cone-anti-pattern) · [エフェメラルプレビュー環境](../devops/deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring)
+
+---
+
+## コンポーネントテスト (Component Test)
+
+外部の下流サービスをテストダブルに置き換えつつ、1つの凝集したアーキテクチャ単位やマイクロサービスを公開境界越しに丸ごと検証するテスト。振る舞いの忠実さと実行速度を両立する。
+
+**プロンプト例:**
+
+```text
+`billing-service` マイクロサービスのプロセス内コンポーネントテスト（Component Test）を追加してください。HTTP APIと実Postgresスキーマを起動し、外部の税計算・メール送信サービスのみローカルスタブに差し替えてください。
+```
+
+**タグ:** `testing` `architecture` `microservices`
+
+**関連用語:** [ナロー統合テスト](./test-architecture.md#ナロー統合テスト-narrow-integration-test) · [ブロードスタックテスト](./test-architecture.md#ブロードスタックテスト-broad-stack-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [モジュラーモノリス](../backend/system-architecture.md#モジュラーモノリス-modular-monolith) · [エフェメラルプレビュー環境](../devops/deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment)
+
+---
+
+## 生成メソッド（委譲セットアップ） (Creation Method (Delegated Setup))
+
+テストシナリオに関係する引数だけを受け取って有効なフィクスチャを生成する意図明示的なヘルパー関数。因果入力を隠さずにコンストラクタやスキーマ変更の波及を1箇所に封じ込める。
+
+**プロンプト例:**
+
+```text
+`billing.spec.ts` に散在する20行の `new Subscription(...)` 初期化を、`createActiveSubscription({ plan: 'pro', seats: 5 })` のような生成メソッド（Creation Method）へ集約し、必須引数追加時の修正箇所を1箇所にしてください。
+```
+
+**タグ:** `testing` `fixtures` `maintainability`
+
+**関連用語:** [テストデータビルダー](./test-architecture.md#テストデータビルダー-test-data-builder) · [オブジェクトマザー](./test-architecture.md#オブジェクトマザー-object-mother) · [最小フィクスチャ](./test-architecture.md#最小フィクスチャ-minimal-fixture) · [ミステリーゲスト・アンチパターン](./failure-modes-and-anti-patterns.md#ミステリーゲストアンチパターン-mystery-guest-anti-pattern)
+
+---
+
+## 最小フィクスチャ (Minimal Fixture)
+
+単一テストケースの実行と検証に厳密に必要な最小限のオブジェクト・レコード・属性だけを構築する方針。テストを高速・自明に保ち、無関係なスキーマ変更の影響を断つ。
+
+**プロンプト例:**
+
+```text
+`shipping-rate.spec.ts` のセットアップを最小フィクスチャ（Minimal Fixture）に絞り込んでください。顧客・決済・在庫テーブル一式をシードするのをやめ、送料計算に必要な配送先国と荷物重量だけを構築してください。
+```
+
+**タグ:** `testing` `fixtures` `readability`
+
+**関連用語:** [生成メソッド（委譲セットアップ）](./test-architecture.md#生成メソッド委譲セットアップ-creation-method-delegated-setup) · [テストデータビルダー](./test-architecture.md#テストデータビルダー-test-data-builder) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [ミステリーゲスト・アンチパターン](./failure-modes-and-anti-patterns.md#ミステリーゲストアンチパターン-mystery-guest-anti-pattern)

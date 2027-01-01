@@ -289,7 +289,7 @@ tags:
 
 **標籤:** `game-dev` `performance` `tooling`
 
-**相關術語:** [陣列結構佈局（SoA）](./rendering.md#陣列結構佈局soa-structure-of-arrays-soa) · [交換鏈緩衝與幀節奏控制](./rendering.md#交換鏈緩衝與幀節奏控制-swapchain-buffering-frame-pacing) · [著色器變體裁剪與 PSO 預熱](./rendering.md#著色器變體裁剪與-pso-預熱-shader-variant-stripping-pso-prewarming) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations)
+**相關術語:** [陣列結構佈局（SoA）](./rendering.md#陣列結構佈局soa-structure-of-arrays-soa) · [交換鏈緩衝與幀節奏控制](./rendering.md#交換鏈緩衝與幀節奏控制-swapchain-buffering-frame-pacing) · [著色器變體裁剪與 PSO 預熱](./rendering.md#著色器變體裁剪與-pso-預熱-shader-variant-stripping-pso-prewarming) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations) · [長動畫影格（LoAF）API](../frontend/performance.md#長動畫影格loafapi-long-animation-frames-loaf-api)
 
 ---
 

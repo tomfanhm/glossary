@@ -34,6 +34,11 @@ tags:
 - [碰撞層與位元遮罩 (Collision Layers & Bitmasks)](#碰撞層與位元遮罩-collision-layers-bitmasks)
 - [運動學角色控制器 (Kinematic Character Controller)](#運動學角色控制器-kinematic-character-controller)
 - [確定性定點數模擬 (Deterministic Fixed-Point Simulation)](#確定性定點數模擬-deterministic-fixed-point-simulation)
+- [半隱式（辛）歐拉積分 (Semi-Implicit (Symplectic) Euler Integration)](#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration)
+- [四階龍格-庫塔積分（RK4） (Runge-Kutta 4th-Order (RK4) Integration)](#四階龍格-庫塔積分rk4-runge-kutta-4th-order-rk4-integration)
+- [渲染狀態插值（Alpha 混合） (Render State Interpolation (Alpha Blending))](#渲染狀態插值alpha-混合-render-state-interpolation-alpha-blending)
+- [慣性張量與角動量積分 (Inertia Tensor & Angular Momentum Integration)](#慣性張量與角動量積分-inertia-tensor-angular-momentum-integration)
+- [衝量碰撞響應與庫侖摩擦 (Impulse-Based Collision & Coulomb Friction)](#衝量碰撞響應與庫侖摩擦-impulse-based-collision-coulomb-friction)
 
 ---
 
@@ -322,3 +327,83 @@ tags:
 **標籤:** `game-dev` `physics` `simulation`
 
 **相關術語:** [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [指令模式輸入與重播](./mechanics.md#指令模式輸入與重播-command-pattern-for-input-replays) · [固定種子偽隨機產生器](../testing/test-doubles-and-isolation.md#固定種子偽隨機產生器-seeded-prng) · [虛擬時鐘／確定性時間](../testing/test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time)
+
+---
+
+## 半隱式（辛）歐拉積分 (Semi-Implicit (Symplectic) Euler Integration)
+
+先以加速度更新速度、再以更新後的新速度推進位置（`v += a * dt; x += v * dt`）；以與顯式歐拉相同的 `O(1)` 成本提供辛積分能量有界穩定性，是即時遊戲物理引擎最常用的標準積分器。
+
+**Prompt 範例:**
+
+```text
+請將剛體與彈簧阻尼的數值積分器由顯式歐拉改為半隱式歐拉積分（Semi-Implicit Euler）：在固定時間步長迴圈內先計算 `velocity += acceleration * dt`，再以新速度更新 `position += velocity * dt`。
+```
+
+**標籤:** `game-dev` `physics` `simulation`
+
+**相關術語:** [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [韋爾萊積分（Verlet Integration）](./physics.md#韋爾萊積分verlet-integration-verlet-integration) · [四階龍格-庫塔積分（RK4）](./physics.md#四階龍格-庫塔積分rk4-runge-kutta-4th-order-rk4-integration) · [浮點數精確相等陷阱](../testing/failure-modes-and-anti-patterns.md#浮點數精確相等陷阱-floating-point-equality-trap)
+
+---
+
+## 四階龍格-庫塔積分（RK4） (Runge-Kutta 4th-Order (RK4) Integration)
+
+在每個時間步長內於起點、兩次中點與終點共取樣四次導數並以 `(a + 2b + 2c + d) / 6` 加權平均的四階數值積分器，適用於彈道預測、軌道力學與高精度的連續力場模擬。
+
+**Prompt 範例:**
+
+```text
+請為太空船軌道與長距離彈道預覽線實作四階龍格-庫塔積分（RK4），在不需極小微步長的情況下，確保數秒飛行後的落點預測依然精準無漂移。
+```
+
+**標籤:** `game-dev` `physics` `simulation`
+
+**相關術語:** [半隱式（辛）歐拉積分](./physics.md#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration) · [韋爾萊積分（Verlet Integration）](./physics.md#韋爾萊積分verlet-integration-verlet-integration) · [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator)
+
+---
+
+## 渲染狀態插值（Alpha 混合） (Render State Interpolation (Alpha Blending))
+
+在固定頻率物理步進前後保存 `previousState` 與 `currentState`，並於每個繪製幀以 `alpha = accumulator / fixedDt` 進行插值繪製，徹底消除 60 Hz 物理模擬在 120 Hz、144 Hz 或可變更新率螢幕上的微卡頓。
+
+**Prompt 範例:**
+
+```text
+請實作渲染狀態插值（Render State Interpolation）以消除高更新率螢幕微卡頓：每次 60 Hz 物理步進前備份 `prevTransform`，繪製時以 `alpha = accumulator / FIXED_DT` 對位置做 `lerp`、對旋轉四元數做 `slerp`。
+```
+
+**標籤:** `game-dev` `physics` `simulation`
+
+**相關術語:** [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [實體插值](./networking.md#實體插值-entity-interpolation) · [雙緩衝模擬狀態](./engine-architecture.md#雙緩衝模擬狀態-double-buffered-simulation-state) · [requestAnimationFrame 排程](../frontend/performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [動態編排](../ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography)
+
+---
+
+## 慣性張量與角動量積分 (Inertia Tensor & Angular Momentum Integration)
+
+在 3D 剛體模擬中以角動量（`L`）作為主狀態累積力矩，每步將局部逆慣性張量轉至世界空間（`I^-1 = R * I_body^-1 * R^T`）再導出角速度（`w = I^-1 * L`）以更新旋轉四元數，實現真實的非對稱翻滾力學。
+
+**Prompt 範例:**
+
+```text
+請以角動量積分實作 3D 剛體旋轉動力學：每步計算 `worldInvInertia = R * bodyInvInertia * transpose(R)`、由 `angularVelocity = worldInvInertia * angularMomentum` 取得角速度，並透過四元數導數 `dq/dt = 0.5 * (0, w) * q` 更新朝向後正規化。
+```
+
+**標籤:** `game-dev` `physics` `simulation`
+
+**相關術語:** [半隱式（辛）歐拉積分](./physics.md#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration) · [萬向節鎖死（歐拉角軸塌縮）](./failure-modes.md#萬向節鎖死歐拉角軸塌縮-gimbal-lock-euler-axis-collapse) · [衝量碰撞響應與庫侖摩擦](./physics.md#衝量碰撞響應與庫侖摩擦-impulse-based-collision-coulomb-friction)
+
+---
+
+## 衝量碰撞響應與庫侖摩擦 (Impulse-Based Collision & Coulomb Friction)
+
+在剛體接觸瞬間施加法向恢復衝量（`j_n`）消除穿透，並施加受限於庫侖摩擦錐（`|j_t| <= mu * j_n`）的切向摩擦衝量以區分靜摩擦與動摩擦，避免罰函數彈簧造成的軟彈與滑動抖動。
+
+**Prompt 範例:**
+
+```text
+請在剛體解算器中實作衝量碰撞響應與庫侖摩擦（Coulomb Friction）：先依恢復係數 `e`（低於靜止速度閾值時歸零）計算並施加法向衝量 `j_n`，再依靜／動摩擦係數將切向衝量夾限在 `±mu * j_n` 內。
+```
+
+**標籤:** `game-dev` `physics` `collision`
+
+**相關術語:** [慣性張量與角動量積分](./physics.md#慣性張量與角動量積分-inertia-tensor-angular-momentum-integration) · [GJK 與 EPA 碰撞演算法](./physics.md#gjk-與-epa-碰撞演算法-gjk-epa-collision) · [物理求解器爆炸與深穿透抖動](./failure-modes.md#物理求解器爆炸與深穿透抖動-solver-explosion-deep-penetration-jitter)

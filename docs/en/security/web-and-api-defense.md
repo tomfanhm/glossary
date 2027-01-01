@@ -34,6 +34,12 @@ tags:
 - [Account Enumeration Defense](#account-enumeration-defense)
 - [Secure File Upload Validation & Sandboxing](#secure-file-upload-validation-sandboxing)
 - [Subresource Integrity (SRI)](#subresource-integrity-sri)
+- [Trusted Types API for DOM XSS Prevention](#trusted-types-api-for-dom-xss-prevention)
+- [Cookie Prefixes (`__Host-` & `__Secure-`)](#cookie-prefixes-host--secure-)
+- [Fetch Metadata Resource Isolation (`Sec-Fetch-*`)](#fetch-metadata-resource-isolation-sec-fetch-)
+- [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](#cross-origin-isolation-coop-coep-corp)
+- [Clickjacking & DoubleClickjacking Defense](#clickjacking-doubleclickjacking-defense)
+- [WebSocket Origin & CSWSH Defense](#websocket-origin-cswsh-defense)
 
 ---
 
@@ -81,7 +87,7 @@ Harden the webhook delivery and URL preview fetcher against SSRF: allow only `ht
 
 **Tags:** `security` `api` `network`
 
-**Related Terms:** [Webhook HMAC Signature & Replay Protection](./web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Open Redirect Prevention](./web-and-api-defense.md#open-redirect-prevention) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection)
+**Related Terms:** [Webhook HMAC Signature & Replay Protection](./web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Open Redirect Prevention](./web-and-api-defense.md#open-redirect-prevention) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection) · [Gatekeeper Pattern](../backend/api-design.md#gatekeeper-pattern)
 
 ---
 
@@ -129,7 +135,7 @@ Audit all raw database queries in `src/repositories/`: convert every string-inte
 
 **Tags:** `security` `database` `injection`
 
-**Related Terms:** [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [Context-Aware Output Encoding & HTML Sanitization](./web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Structured Query Filtering & Sorting](../backend/api-design.md#structured-query-filtering-sorting)
+**Related Terms:** [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [Context-Aware Output Encoding & HTML Sanitization](./web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Structured Query Filtering & Sorting](../backend/api-design.md#structured-query-filtering-sorting) · [Improper Output Handling Defense](../ai-engineering/evaluation-and-guardrails.md#improper-output-handling-defense)
 
 ---
 
@@ -145,7 +151,7 @@ Fix the CORS middleware to enforce strict origin allowlisting: compare `req.head
 
 **Tags:** `security` `web` `api`
 
-**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening)
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
 
 ---
 
@@ -177,7 +183,7 @@ Add a security headers middleware applying `Strict-Transport-Security: max-age=6
 
 **Tags:** `security` `web` `headers`
 
-**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri)
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
 
 ---
 
@@ -193,7 +199,7 @@ Replace raw `dangerouslySetInnerHTML` in the markdown preview with strict HTML s
 
 **Tags:** `security` `web` `xss`
 
-**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Parameterized Queries & SQL Injection Defense](./web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection)
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Parameterized Queries & SQL Injection Defense](./web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection) · [Improper Output Handling Defense](../ai-engineering/evaluation-and-guardrails.md#improper-output-handling-defense)
 
 ---
 
@@ -241,7 +247,7 @@ Add GraphQL query protection plugins before execution: cap query depth at 6, enf
 
 **Tags:** `security` `graphql` `api`
 
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [DataLoader Batching](../backend/api-design.md#dataloader-batching) · [Unbounded Collection & Payload Amplification](../backend/api-design.md#unbounded-collection-payload-amplification)
+**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [DataLoader Batching](../backend/api-design.md#dataloader-batching) · [Unbounded Collection & Payload Amplification](../backend/api-design.md#unbounded-collection-payload-amplification) · [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -305,7 +311,7 @@ Harden the avatar and attachment upload pipeline: enforce a 5 MB max stream limi
 
 **Tags:** `security` `web` `storage`
 
-**Related Terms:** [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io)
+**Related Terms:** [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io) · [Valet Key Pattern](../backend/api-design.md#valet-key-pattern) · [Quarantine Pattern](../backend/system-architecture.md#quarantine-pattern) · [Claim-Check Pattern](../backend/system-architecture.md#claim-check-pattern)
 
 ---
 
@@ -322,3 +328,99 @@ Configure our Vite/Webpack build to automatically generate SHA-384 Subresource I
 **Tags:** `security` `web` `supply-chain`
 
 **Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Resource Hints](../frontend/performance.md#resource-hints) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](../frontend/failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof)
+
+---
+
+## Trusted Types API for DOM XSS Prevention
+
+A browser-enforced CSP mechanism (`require-trusted-types-for 'script'`) that locks down dangerous DOM injection sinks (`innerHTML`, `document.write`, `eval`) so they reject raw strings and only accept typed objects produced by audited `TrustedTypePolicy` sanitizers.
+
+**Prompt Example:**
+
+```text
+Enable Trusted Types across our web app: add `require-trusted-types-for 'script'; trusted-types dompurify-policy` to the CSP header, wrap all DOMPurify HTML sanitization calls in a single `window.trustedTypes.createPolicy('dompurify-policy', ...)` module, and remove direct `innerHTML` string assignments.
+```
+
+**Tags:** `security` `web` `xss`
+
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Context-Aware Output Encoding & HTML Sanitization](./web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [DOM Clobbering](./failure-modes-and-anti-patterns.md#dom-clobbering) · [Improper Output Handling Defense](../ai-engineering/evaluation-and-guardrails.md#improper-output-handling-defense) · [Shadow DOM Encapsulation](../frontend/rendering-and-architecture.md#shadow-dom-encapsulation) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation)
+
+---
+
+## Cookie Prefixes (`__Host-` & `__Secure-`)
+
+Browser-enforced cookie naming conventions—especially `__Host-`, which mandates `Secure`, `Path=/`, and no `Domain` attribute—preventing compromised sibling subdomains or insecure HTTP origins from tossing or shadowing session and CSRF cookies.
+
+**Prompt Example:**
+
+```text
+Rename our session and CSRF cookies to `__Host-session` and `__Host-csrf`: enforce `Secure`, `HttpOnly` (for session), `SameSite=Lax`, `Path=/`, and omit the `Domain` attribute so sibling subdomains cannot overwrite them via cookie tossing, and add a unit test asserting exact `Set-Cookie` attributes.
+```
+
+**Tags:** `security` `cookies` `web`
+
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Subdomain Takeover (Dangling DNS)](./failure-modes-and-anti-patterns.md#subdomain-takeover-dangling-dns) · [Device-Bound Session Credentials (DBSC)](./authentication-and-access-control.md#device-bound-session-credentials-dbsc) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern) · [Theme & Auth Flicker (Client-Only Hydration Flash)](../frontend/failure-modes-and-anti-patterns.md#theme-auth-flicker-client-only-hydration-flash)
+
+---
+
+## Fetch Metadata Resource Isolation (`Sec-Fetch-*`)
+
+Inspect browser-controlled, JavaScript-immutable `Sec-Fetch-Site`, `Sec-Fetch-Mode`, and `Sec-Fetch-Dest` headers in server middleware to reject unexpected cross-site requests before reaching application logic, defending statelessly against CSRF, XSSI, and XS-Leaks.
+
+**Prompt Example:**
+
+```text
+Add a Fetch Metadata resource isolation middleware ahead of our API routes: allow requests where `Sec-Fetch-Site` is `same-origin`, `same-site`, or `none`, allow simple top-level `GET` navigations (`Sec-Fetch-Mode: navigate` and `Sec-Fetch-Dest: document`), and return `403 Forbidden` for all other cross-site requests unless explicitly opted in.
+```
+
+**Tags:** `security` `web` `csrf`
+
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Cross-Site Leaks (XS-Leaks)](./failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks) · [Service Worker Caching Strategies](../frontend/rendering-and-architecture.md#service-worker-caching-strategies)
+
+---
+
+## Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)
+
+Configure `Cross-Origin-Opener-Policy`, `Cross-Origin-Embedder-Policy`, and `Cross-Origin-Resource-Policy` headers to place documents in dedicated browsing context groups, sever cross-origin `window.opener` handles, and block unauthorized cross-origin resource reads or side-channel leaks.
+
+**Prompt Example:**
+
+```text
+Harden our authenticated web app with cross-origin isolation headers: set `Cross-Origin-Opener-Policy: same-origin`, `Cross-Origin-Resource-Policy: same-origin` on sensitive API and user-asset responses, and `Cross-Origin-Embedder-Policy: credentialless` (or `require-corp`) where `SharedArrayBuffer` or strict process isolation is needed.
+```
+
+**Tags:** `security` `web` `browser`
+
+**Related Terms:** [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Cross-Site Leaks (XS-Leaks)](./failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks) · [Insecure `postMessage` Origin Handling](./failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling) · [Web Worker Offloading](../frontend/performance.md#web-worker-offloading) · [103 Early Hints](../frontend/performance.md#103-early-hints)
+
+---
+
+## Clickjacking & DoubleClickjacking Defense
+
+Prevent UI redressing attacks by setting CSP `frame-ancestors 'none'` (with `X-Frame-Options: DENY` for legacy browsers) to block hidden iframes, and protect high-value buttons (such as OAuth consent or payouts) against DoubleClickjacking by disabling action controls when the window loses focus until a fresh explicit gesture occurs.
+
+**Prompt Example:**
+
+```text
+Protect our OAuth consent and billing confirmation pages against both Clickjacking and DoubleClickjacking: send `Content-Security-Policy: frame-ancestors 'none'` and `X-Frame-Options: DENY`, and disable the confirm button on `window.blur` or tab visibility changes, re-enabling it only after a short delay plus fresh pointer movement inside the focused window.
+```
+
+**Tags:** `security` `web` `browser`
+
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](./web-and-api-defense.md#cross-origin-isolation-coop-coep-corp) · [Anti-Dark-Pattern Design](../ui-ux/information-architecture-and-systems.md#anti-dark-pattern-design) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer)
+
+---
+
+## WebSocket Origin & CSWSH Defense
+
+Defend against Cross-Site WebSocket Hijacking (CSWSH)—where browsers attach session cookies to cross-origin WebSocket upgrades without CORS—by strictly validating the `Origin` header on handshake, requiring a single-use short-lived handshake ticket, and enforcing per-message authorization and payload size limits.
+
+**Prompt Example:**
+
+```text
+Harden our `/ws` WebSocket upgrade handler against CSWSH: reject upgrades whose `Origin` header is not an exact match in our allowlist, issue a 30-second single-use ticket from an authenticated `POST /api/ws-ticket` endpoint instead of trusting cookies alone, enforce a 64 KB max message size, and re-verify permissions on subscribed channels.
+```
+
+**Tags:** `security` `websockets` `api`
+
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Resilient WebSocket Client](../frontend/state-and-data-fetching.md#resilient-websocket-client) · [Rate Limiting](../backend/api-design.md#rate-limiting)

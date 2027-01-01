@@ -34,6 +34,10 @@ tags:
 - [可變標籤漂移（`:latest` 反模式） (Mutable Tag Drift (`:latest` Anti-Pattern))](#可變標籤漂移latest-反模式-mutable-tag-drift-latest-anti-pattern)
 - [CI 建置快取投毒與跨分支汙染 (CI Build Cache Poisoning & Cross-Branch Contamination)](#ci-建置快取投毒與跨分支汙染-ci-build-cache-poisoning-cross-branch-contamination)
 - [時鐘偏移與憑證靜默過期懸崖 (Clock Skew & Silent Certificate Expiry Cliff)](#時鐘偏移與憑證靜默過期懸崖-clock-skew-silent-certificate-expiry-cliff)
+- [級聯過載故障（骨牌式崩潰） (Cascading Overload Failure (Domino Collapse))](#級聯過載故障骨牌式崩潰-cascading-overload-failure-domino-collapse)
+- [黏性工作階段與本機磁碟狀態耦合（反模式） (Sticky-Session & Local-Disk State Coupling (Anti-Pattern))](#黏性工作階段與本機磁碟狀態耦合反模式-sticky-session-local-disk-state-coupling-anti-pattern)
+- [緩慢啟動與不可拋棄行程反模式 (Slow Startup & Non-Disposable Process Anti-Pattern)](#緩慢啟動與不可拋棄行程反模式-slow-startup-non-disposable-process-anti-pattern)
+- [全網格連線數爆炸（`M × N` 擴展瓶頸） (Full-Mesh Connection Explosion (`M × N` Scaling Wall))](#全網格連線數爆炸m-n-擴展瓶頸-full-mesh-connection-explosion-m-n-scaling-wall)
 
 ---
 
@@ -322,3 +326,67 @@ Kubernetes 預設的 `/etc/resolv.conf` `ndots:5` 會把每次外部網域查詢
 **標籤:** `devops` `sre` `security` `tls` `failure-mode`
 
 **相關術語:** [雙向 TLS（mTLS）](../security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [失能開關告警（看門狗告警）](./observability-and-sre.md#失能開關告警看門狗告警-dead-mans-switch-watchdog-alert) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [時鐘偏移與非單調系統時間缺陷](../backend/concurrency-resilience.md#時鐘偏移與非單調系統時間缺陷-clock-skew-non-monotonic-wall-clock-bugs) · [時鐘與曆法邊界不穩定性](../testing/failure-modes-and-anti-patterns.md#時鐘與曆法邊界不穩定性-clock-calendar-boundary-flakiness)
+
+---
+
+## 級聯過載故障（骨牌式崩潰） (Cascading Overload Failure (Domino Collapse))
+
+當單一副本或可用區故障時，流量湧向其餘節點並將其推過飽和點，引發無上限佇列堆積、執行緒與 GC 耗盡，最終導致全叢集如骨牌般接連崩潰，必須以有界佇列、N+2 容量餘裕與主動降載阻斷。
+
+**Prompt 範例:**
+
+```text
+請強化訂單處理層以防範級聯過載故障（Cascading Overload Failure）：限制記憶體請求佇列上限並在滿載時立即回傳 HTTP 503、全程傳遞嚴格 RPC 截止時間、啟用用戶端自適應節流，並驗證單區失效下的 N+2 容量餘裕。
+```
+
+**標籤:** `devops` `sre` `resilience` `overload-protection` `failure-mode`
+
+**相關術語:** [亞穩態失效與重試放大風暴](./failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [用戶端自適應節流](./observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling) · [請求關鍵度分級與優先權降載](./observability-and-sre.md#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [佇列負載平滑模式（Queue-Based Load Leveling）](../backend/concurrency-resilience.md#佇列負載平滑模式queue-based-load-leveling-queue-based-load-leveling-pattern) · [艙壁隔離模式（Bulkhead）](../backend/concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget)
+
+---
+
+## 黏性工作階段與本機磁碟狀態耦合（反模式） (Sticky-Session & Local-Disk State Coupling (Anti-Pattern))
+
+將登入工作階段、上傳暫存檔或行程內鎖定存放在容器記憶體或本機磁碟，會迫使負載平衡器啟用黏性路由，並在 Pod 縮容、重啟或驅逐時引發使用者無預警登出、資料遺失與節點熱點傾斜。
+
+**Prompt 範例:**
+
+```text
+請審查 Web 後端是否存在黏性工作階段與本機磁碟狀態耦合（Sticky-Session & Local-Disk State Coupling）：移除 Ingress 的 Cookie 親和性註解、將本機 `multer` 磁碟上傳與記憶體限流計數器改移至 S3 與 Redis，並驗證滾動重啟期間零工作階段中斷。
+```
+
+**標籤:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**相關術語:** [無狀態無共享行程架構](./containers-and-orchestration.md#無狀態無共享行程架構-stateless-share-nothing-process-architecture) · [後端支援服務附掛資源化](./deployment-and-release.md#後端支援服務附掛資源化-backing-services-as-attached-resources) · [水平 Pod 自動擴縮器（HPA）](./containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [滾動更新](./deployment-and-release.md#滾動更新-rolling-update) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [分散式鎖與隔離權杖（Fencing Token）](../backend/concurrency-resilience.md#分散式鎖與隔離權杖fencing-token-distributed-lock-fencing-tokens)
+
+---
+
+## 緩慢啟動與不可拋棄行程反模式 (Slow Startup & Non-Disposable Process Anti-Pattern)
+
+應用程式啟動耗時數分鐘（例如開機時同步執行資料庫遷移、預熱龐大快取或編譯資源）或忽略 `SIGTERM` 訊號，會破壞彈性自動擴縮、拖垮滾動部署速度，並在節點排空時硬生生中斷進行中的請求。
+
+**Prompt 範例:**
+
+```text
+請修正緩慢啟動與不可拋棄行程反模式（Slow Startup & Non-Disposable Process）：將資料庫遷移抽離至部署前 `Job`、把大型快取預熱改為非同步延遲載入，並實作 `SIGTERM` 處理器在 15 秒內拒收新連線並優雅排空處理中請求。
+```
+
+**標籤:** `devops` `twelve-factor` `containers` `anti-pattern` `failure-mode`
+
+**相關術語:** [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [啟動探針](./containers-and-orchestration.md#啟動探針-startup-probe) · [Pod 終止與端點摘除競爭條件](./failure-modes-and-anti-patterns.md#pod-終止與端點摘除競爭條件-pod-termination-endpoint-drain-race-condition) · [一次性維運與遷移行程](./deployment-and-release.md#一次性維運與遷移行程-one-off-admin-migration-processes) · [自動擴縮容驚群與冷啟動震盪](./failure-modes-and-anti-patterns.md#自動擴縮容驚群與冷啟動震盪-autoscaler-thundering-herd-cold-start-oscillation) · [健康端點監控模式（Health Endpoint Monitoring）](../backend/api-design.md#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern)
+
+---
+
+## 全網格連線數爆炸（`M × N` 擴展瓶頸） (Full-Mesh Connection Explosion (`M × N` Scaling Wall))
+
+當每個用戶端 Pod 都向所有後端副本建立持久 HTTP/2、gRPC 或資料庫連線時，雙層水平擴展會導致 Socket、TLS 記憶體與健康檢查開銷呈平方級（`M × N`）暴增，最終耗盡檔案描述子並壓垮服務。
+
+**Prompt 範例:**
+
+```text
+請消除 300 個 API Pod 與 250 個後端 Pod 之間的全網格連線數爆炸（Full-Mesh Connection Explosion）：在 gRPC/Envoy 用戶端啟用決定性後端連線子集化（`subsetSize = 25`），並在 PostgreSQL 前端部署交易池模式的 PgBouncer。
+```
+
+**標籤:** `devops` `sre` `networking` `scalability` `failure-mode`
+
+**相關術語:** [決定性後端連線子集化](./containers-and-orchestration.md#決定性後端連線子集化-deterministic-backend-subsetting) · [動態服務探索與端點解析](./containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)

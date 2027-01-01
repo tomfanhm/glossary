@@ -36,6 +36,15 @@ tags:
 - [Font Loading Strategy](#font-loading-strategy)
 - [GPU-Composited Animations](#gpu-composited-animations)
 - [Subscription & Listener Cleanup](#subscription-listener-cleanup)
+- [Main-Thread Yielding (`scheduler.yield()`)](#main-thread-yielding-scheduleryield)
+- [Long Animation Frames (LoAF) API](#long-animation-frames-loaf-api)
+- [103 Early Hints](#103-early-hints)
+- [Preload Scanner Discoverability](#preload-scanner-discoverability)
+- [LCP Sub-Parts Breakdown](#lcp-sub-parts-breakdown)
+- [Third-Party Facade Pattern](#third-party-facade-pattern)
+- [Import on Interaction](#import-on-interaction)
+- [Import on Visibility](#import-on-visibility)
+- [PRPL Pattern](#prpl-pattern)
 
 ---
 
@@ -51,7 +60,7 @@ Implement optimistic UI for the comment like button: increment the count and fil
 
 **Tags:** `frontend` `state-management` `perceived-performance`
 
-**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Idempotency](../backend/api-design.md#idempotency) · [Undoable Action](../ui-ux/interaction-patterns.md#undoable-action) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Client-Side Prediction](../game-dev/networking.md#client-side-prediction)
+**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Idempotency](../backend/api-design.md#idempotency) · [Undoable Action](../ui-ux/interaction-patterns.md#undoable-action) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Client-Side Prediction](../game-dev/networking.md#client-side-prediction) · [Predicted Outputs](../ai-engineering/llm-integration.md#predicted-outputs) · [Hybrid State Synchronization (Input + Authoritative Correction)](../game-dev/networking.md#hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -179,7 +188,7 @@ Add speculative prefetching to navigation links using a 65ms hover/focus intent 
 
 **Tags:** `frontend` `network` `loading`
 
-**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Code Splitting](./performance.md#code-splitting) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Asynchronous Asset Streaming](../game-dev/rendering.md#asynchronous-asset-streaming)
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Code Splitting](./performance.md#code-splitting) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Asynchronous Asset Streaming](../game-dev/rendering.md#asynchronous-asset-streaming) · [Cross-Site Leaks (XS-Leaks)](../security/failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks)
 
 ---
 
@@ -211,7 +220,7 @@ Offload the 20MB CSV import parser to a dedicated Web Worker and pass the `Array
 
 **Tags:** `frontend` `concurrency` `browser-engine`
 
-**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Idle-Time Scheduling](./performance.md#idle-time-scheduling) · [Event Loop Starvation & Blocking Async Threads](../backend/concurrency-resilience.md#event-loop-starvation-blocking-async-threads)
+**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Idle-Time Scheduling](./performance.md#idle-time-scheduling) · [Event Loop Starvation & Blocking Async Threads](../backend/concurrency-resilience.md#event-loop-starvation-blocking-async-threads) · [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](../security/web-and-api-defense.md#cross-origin-isolation-coop-coep-corp)
 
 ---
 
@@ -227,7 +236,7 @@ Wrap the drag-and-drop position updates in a `requestAnimationFrame` scheduler t
 
 **Tags:** `frontend` `rendering` `animation`
 
-**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Throttle](./performance.md#throttle) · [Fixed Timestep Accumulator](../game-dev/physics.md#fixed-timestep-accumulator)
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Throttle](./performance.md#throttle) · [Fixed Timestep Accumulator](../game-dev/physics.md#fixed-timestep-accumulator) · [Render State Interpolation (Alpha Blending)](../game-dev/physics.md#render-state-interpolation-alpha-blending)
 
 ---
 
@@ -339,7 +348,7 @@ Refactor the slide-over drawer animation from animating `right` and `width` to G
 
 **Tags:** `frontend` `animation` `rendering`
 
-**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [requestAnimationFrame Scheduling](./performance.md#requestanimationframe-scheduling) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Motion Choreography](../ui-ux/information-architecture-and-systems.md#motion-choreography) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling)
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [requestAnimationFrame Scheduling](./performance.md#requestanimationframe-scheduling) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Motion Choreography](../ui-ux/information-architecture-and-systems.md#motion-choreography) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling) · [Container Transform Transition](../ui-ux/interaction-patterns.md#container-transform-transition)
 
 ---
 
@@ -356,3 +365,147 @@ Pass a shared `AbortController.signal` to all `window` and `document` event list
 **Tags:** `frontend` `memory` `lifecycle`
 
 **Related Terms:** [Debounce](./performance.md#debounce) · [Memory & Resource Leak Testing](../testing/reliability-and-test-quality.md#memory-resource-leak-testing) · [Object Pooling](../game-dev/mechanics.md#object-pooling)
+
+---
+
+## Main-Thread Yielding (`scheduler.yield()`)
+
+Break long JavaScript tasks into smaller chunks with `await scheduler.yield()` (falling back to `setTimeout(0)`) so the browser can process urgent user input and paint frames while keeping the remaining work at prioritized continuation order.
+
+**Prompt Example:**
+
+```text
+Refactor the 120ms table filter pipeline into chunked steps that `await yieldToMain()` (using `scheduler.yield()` with a `setTimeout` fallback) between heavy stages so the active filter chip paints immediately without blocking INP.
+```
+
+**Tags:** `frontend` `scheduling` `core-web-vitals`
+
+**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Idle-Time Scheduling](./performance.md#idle-time-scheduling) · [Web Worker Offloading](./performance.md#web-worker-offloading) · [Long Animation Frames (LoAF) API](./performance.md#long-animation-frames-loaf-api) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
+
+---
+
+## Long Animation Frames (LoAF) API
+
+A modern `PerformanceObserver` entry type (`long-animation-frame`) replacing Long Tasks that attributes frames exceeding 50ms across script execution, style/layout recalculation, and exact source URLs for real-user INP diagnostics.
+
+**Prompt Example:**
+
+```text
+Add a `PerformanceObserver` subscribing to `long-animation-frame` entries and correlate each entry's `scripts` attribution (source URL, invoker, execution duration) with slow INP events in our RUM telemetry.
+```
+
+**Tags:** `frontend` `observability` `core-web-vitals`
+
+**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Main-Thread Yielding (`scheduler.yield()`)](./performance.md#main-thread-yielding-scheduleryield) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](./failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation)
+
+---
+
+## 103 Early Hints
+
+An interim HTTP `103` response sent while the origin server is still generating dynamic HTML, carrying `Link: rel=preload` or `rel=preconnect` headers so the browser starts fetching critical CSS, fonts, or LCP images during server think time.
+
+**Prompt Example:**
+
+```text
+Configure our edge proxy to emit an HTTP `103 Early Hints` response with `Link` headers preconnecting to the image CDN and preloading the critical stylesheet while the SSR origin queries the database.
+```
+
+**Tags:** `frontend` `network` `loading`
+
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [LCP Sub-Parts Breakdown](./performance.md#lcp-sub-parts-breakdown) · [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](../security/web-and-api-defense.md#cross-origin-isolation-coop-coep-corp) · [ETag & Conditional Requests](../backend/api-design.md#etag-conditional-requests) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing)
+
+---
+
+## Preload Scanner Discoverability
+
+Keep critical LCP images, stylesheets, and module scripts statically discoverable in the initial HTML markup instead of hiding them inside CSS `background-image` or client-side JavaScript so the browser's speculative preload scanner starts fetching them immediately.
+
+**Prompt Example:**
+
+```text
+Audit the hero banner for preload scanner discoverability: convert the CSS `background-image` hero into a standard `<img>` element in the initial SSR HTML with `fetchpriority="high"` so the browser discovers it without waiting for CSSOM.
+```
+
+**Tags:** `frontend` `browser-engine` `loading`
+
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Responsive & Priority Image Loading](./performance.md#responsive-priority-image-loading) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [LCP Sub-Parts Breakdown](./performance.md#lcp-sub-parts-breakdown)
+
+---
+
+## LCP Sub-Parts Breakdown
+
+Decompose Largest Contentful Paint into four measurable phases—Time to First Byte (TTFB), Resource Load Delay, Resource Load Duration, and Element Render Delay—so performance fixes target the dominant bottleneck rather than blindly compressing images.
+
+**Prompt Example:**
+
+```text
+Instrument our web-vitals collector to report all four LCP sub-parts (TTFB, resource load delay, resource load duration, element render delay) and optimize the hero template to eliminate the 600ms resource load delay.
+```
+
+**Tags:** `frontend` `core-web-vitals` `observability`
+
+**Related Terms:** [Preload Scanner Discoverability](./performance.md#preload-scanner-discoverability) · [103 Early Hints](./performance.md#103-early-hints) · [Responsive & Priority Image Loading](./performance.md#responsive-priority-image-loading) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [Above the Fold](../ui-ux/visual-hierarchy-and-layout.md#above-the-fold) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
+
+---
+
+## Third-Party Facade Pattern
+
+Render a lightweight, accessible static placeholder (such as a poster image with a native play button) in place of heavy third-party embeds like YouTube players, maps, or chat widgets, hydrating the real vendor SDK only when the user interacts.
+
+**Prompt Example:**
+
+```text
+Replace the eager YouTube `<iframe>` embed with a third-party facade component that renders a static thumbnail and accessible `<button>` play overlay, injecting the real player iframe only on click or hover-warmed preconnect.
+```
+
+**Tags:** `frontend` `loading` `performance`
+
+**Related Terms:** [Third-Party Script Main-Thread Hijacking & Frontend SPOF](./failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof) · [Import on Interaction](./performance.md#import-on-interaction) · [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen)
+
+---
+
+## Import on Interaction
+
+Defer downloading heavy non-critical first-party feature bundles—such as rich-text editors, emoji pickers, or PDF exporters—via dynamic `import()` until an explicit user intent event (click, focus, or hover) triggers them.
+
+**Prompt Example:**
+
+```text
+Apply import on interaction to the comment composer's emoji picker: keep its bundle out of the initial chunk, prefetch on pointer hover/focus, and dynamically `import()` it when the user clicks the emoji trigger button.
+```
+
+**Tags:** `frontend` `bundling` `loading`
+
+**Related Terms:** [Code Splitting](./performance.md#code-splitting) · [Third-Party Facade Pattern](./performance.md#third-party-facade-pattern) · [Import on Visibility](./performance.md#import-on-visibility) · [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+
+---
+
+## Import on Visibility
+
+Combine `IntersectionObserver` with dynamic `import()` to defer fetching, parsing, and mounting below-the-fold interactive components until their placeholder container approaches the viewport with a configurable `rootMargin`.
+
+**Prompt Example:**
+
+```text
+Wrap the below-the-fold interactive pricing chart in an import-on-visibility boundary using `IntersectionObserver` (`rootMargin: '200px'`) with a fixed-height skeleton fallback so zero chart JS loads until the user scrolls near it.
+```
+
+**Tags:** `frontend` `bundling` `loading`
+
+**Related Terms:** [Code Splitting](./performance.md#code-splitting) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [Import on Interaction](./performance.md#import-on-interaction) · [Progressive Hydration](./rendering-and-architecture.md#progressive-hydration) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
+
+---
+
+## PRPL Pattern
+
+A web delivery blueprint—Preload the most important resources, Render the initial route as soon as possible, Pre-cache remaining assets via a Service Worker, and Lazy-load non-critical routes—to achieve fast first loads and instant repeat navigations.
+
+**Prompt Example:**
+
+```text
+Audit our PWA storefront against the PRPL pattern: preload the hero LCP asset and shell bundle, render the initial route with minimal JS, pre-cache secondary route chunks in the Service Worker, and lazy-load checkout modules.
+```
+
+**Tags:** `frontend` `architecture` `loading`
+
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Code Splitting](./performance.md#code-splitting) · [Service Worker Caching Strategies](./rendering-and-architecture.md#service-worker-caching-strategies) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Pipeline Artifact & Dependency Caching](../devops/ci-cd-pipelines.md#pipeline-artifact-dependency-caching)

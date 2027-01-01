@@ -34,6 +34,12 @@ tags:
 - [浮點數精確相等陷阱 (Floating-Point Equality Trap)](#浮點數精確相等陷阱-floating-point-equality-trap)
 - [Unicode 與語系邊界測試 (Unicode & Locale Edge-Case Testing)](#unicode-與語系邊界測試-unicode-locale-edge-case-testing)
 - [測試資料庫方言落差 (Test-DB Dialect Parity Gap)](#測試資料庫方言落差-test-db-dialect-parity-gap)
+- [脆弱測試 (Fragile Test)](#脆弱測試-fragile-test)
+- [敏感相等斷言 (Sensitive Equality)](#敏感相等斷言-sensitive-equality)
+- [泛用肥大測試裝置 (General Fixture)](#泛用肥大測試裝置-general-fixture)
+- [鏈式相依測試 (Chained Tests (Interacting Tests))](#鏈式相依測試-chained-tests-interacting-tests)
+- [後門狀態操作 (Back Door Manipulation)](#後門狀態操作-back-door-manipulation)
+- [測試執行資源爭奪戰 (Test Run War)](#測試執行資源爭奪戰-test-run-war)
 
 ---
 
@@ -289,7 +295,7 @@ tags:
 
 **標籤:** `testing` `edge-case` `numerics`
 
-**相關術語:** [邊界值分析（BVA）](./boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [往返不變性](./boundary-and-contract-testing.md#往返不變性-round-trip-property) · [浮點精度漂移（遠離原點抖動）](../game-dev/failure-modes.md#浮點精度漂移遠離原點抖動-floating-point-precision-drift-origin-jitter) · [複式記帳總帳建模](../backend/database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling)
+**相關術語:** [邊界值分析（BVA）](./boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [往返不變性](./boundary-and-contract-testing.md#往返不變性-round-trip-property) · [浮點精度漂移（遠離原點抖動）](../game-dev/failure-modes.md#浮點精度漂移遠離原點抖動-floating-point-precision-drift-origin-jitter) · [複式記帳總帳建模](../backend/database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [顯式歐拉能量爆炸（積分器發散）](../game-dev/failure-modes.md#顯式歐拉能量爆炸積分器發散-explicit-euler-energy-blowup-integrator-instability) · [半隱式（辛）歐拉積分](../game-dev/physics.md#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration)
 
 ---
 
@@ -322,3 +328,99 @@ tags:
 **標籤:** `testing` `failure-mode` `database`
 
 **相關術語:** [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [關聯與 JSONB 混合結構](../backend/database-modeling.md#關聯與-jsonb-混合結構-hybrid-relational-jsonb-schema)
+
+---
+
+## 脆弱測試 (Fragile Test)
+
+在不改變外部行為的重構或無關變更下就會破損的測試（源於介面、行為、資料或環境過度敏感），使測試套件從重構安全網淪為沉重維護負擔。
+
+**Prompt 範例:**
+
+```text
+請診斷 `checkout.spec.ts` 每次調整介面文案就大面積失敗的脆弱測試（Fragile Test）問題：將 CSS 類別與完整字串選取器改為無障礙角色查詢，並移除對內部輔助函式呼叫次數的耦合斷言。
+```
+
+**標籤:** `testing` `anti-pattern` `maintainability`
+
+**相關術語:** [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) · [敏感相等斷言](./failure-modes-and-anti-patterns.md#敏感相等斷言-sensitive-equality) · [狀態驗證與行為驗證](./reliability-and-test-quality.md#狀態驗證與行為驗證-state-vs-behavior-verification) · [複合元件模式](../frontend/rendering-and-architecture.md#複合元件模式-compound-components) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix)
+
+---
+
+## 敏感相等斷言 (Sensitive Equality)
+
+測試直接比對整段序列化字串（如 `toString()`、排版後的 JSON、原始 HTML 或完整錯誤文案）而非結構化欄位，只要無傷大雅的縮排、欄位順序或措辭改變便引發誤報失敗。
+
+**Prompt 範例:**
+
+```text
+請消除 `error-formatter.spec.ts` 中的敏感相等斷言（Sensitive Equality）：停止比對完整多行錯誤文案字串，改為驗證結構化的 `error.code`、`error.field` 與關鍵領域數值。
+```
+
+**標籤:** `testing` `anti-pattern` `assertions`
+
+**相關術語:** [脆弱測試](./failure-modes-and-anti-patterns.md#脆弱測試-fragile-test) · [快照橡皮圖章化（盲目更新）](./failure-modes-and-anti-patterns.md#快照橡皮圖章化盲目更新-snapshot-rubber-stamping) · [自訂領域斷言](./reliability-and-test-quality.md#自訂領域斷言-custom-assertion) · [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling)
+
+---
+
+## 泛用肥大測試裝置 (General Fixture)
+
+單一臃腫的 `beforeEach` 或共用前置區塊建立龐大物件圖來迎合整份檔案的所有測試，導致執行變慢、因果輸入不明，且一改動就波及無關測試的壞味道。
+
+**Prompt 範例:**
+
+```text
+請拆解 `orders.spec.ts` 中長達 140 行的泛用肥大測試裝置（General Fixture）：將共用邏輯改為輕量建立方法，讓每個測試各自以最小化裝置明確宣告其前置條件。
+```
+
+**標籤:** `testing` `anti-pattern` `fixtures`
+
+**相關術語:** [最小化測試裝置](./test-architecture.md#最小化測試裝置-minimal-fixture) · [神秘訪客反模式](./failure-modes-and-anti-patterns.md#神秘訪客反模式-mystery-guest-anti-pattern) · [測試資料建構器](./test-architecture.md#測試資料建構器-test-data-builder) · [建立方法（委派前置準備）](./test-architecture.md#建立方法委派前置準備-creation-method-delegated-setup) · [脆弱測試](./failure-modes-and-anti-patterns.md#脆弱測試-fragile-test)
+
+---
+
+## 鏈式相依測試 (Chained Tests (Interacting Tests))
+
+後續測試仰賴前面測試所遺留的狀態變更或建立的資料，必須依照固定順序執行才會通過；一旦單獨執行、並行跑或隨機排序就會引發連鎖失敗。
+
+**Prompt 範例:**
+
+```text
+請拆開 `project-crud.spec.ts` 中的鏈式相依測試（Chained Tests），消除 `update` 與 `delete` 測試對 `create` 測試所遺留 `createdProjectId` 的依賴，讓每個測試各自建立獨立資料。
+```
+
+**標籤:** `testing` `anti-pattern` `determinism`
+
+**相關術語:** [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [開發與正式環境一致性（Dev/Prod Parity）](../devops/deployment-and-release.md#開發與正式環境一致性devprod-parity-devprod-environment-parity)
+
+---
+
+## 後門狀態操作 (Back Door Manipulation)
+
+繞過受測系統公開 API，直接寫入底層資料庫建立測試資料或查詢內部資料表來驗證結果；偶爾可加速複雜前置準備，但濫用會讓測試緊密耦合於內部結構。
+
+**Prompt 範例:**
+
+```text
+請檢視 `subscription.integration.spec.ts` 是否濫用後門狀態操作（Back Door Manipulation）：僅在遺留資料遷移情境保留原始 SQL 種資料，其餘工作流程準備與驗證一律改回透過公開的 `SubscriptionService` API。
+```
+
+**標籤:** `testing` `fixtures` `coupling`
+
+**相關術語:** [脆弱測試](./failure-modes-and-anti-patterns.md#脆弱測試-fragile-test) · [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [資料庫沙盒隔離](./test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox)
+
+---
+
+## 測試執行資源爭奪戰 (Test Run War)
+
+多個並行測試執行緒、重疊的 CI 建置或不同開發者同時搶用固定通訊埠、共享資料庫列或固定暫存檔路徑，導致彼此互相覆寫並產生隨機失敗的失效模式。
+
+**Prompt 範例:**
+
+```text
+請消除 `webhook.spec.ts` 中的測試執行資源爭奪戰（Test Run War）：將寫死的通訊埠 `8085`、固定路徑 `/tmp/export.csv` 與固定信箱 `admin@example.com` 改為動態埠 `0`、`mkdtemp` 與每測試獨立 UUID。
+```
+
+**標籤:** `testing` `concurrency` `flakiness`
+
+**相關術語:** [資料庫沙盒隔離](./test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [不穩定測試隔離區](./reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) · [管線併發控制](../devops/ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control)

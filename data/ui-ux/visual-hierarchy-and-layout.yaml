@@ -68,6 +68,8 @@ terms:
       - focal-point
       - chrome-minimization
       - image-decoding-priority
+      - lcp-subparts-optimization
+      - critical-rendering-path
     translations:
       en:
         name: Above the Fold
@@ -479,6 +481,8 @@ terms:
       - semantic-color-system
       - design-tokens
       - figure-ground-separation
+      - stacking-context
+      - forced-colors-mode
     translations:
       en:
         name: Tonal Elevation & Surface Container Roles
@@ -528,6 +532,8 @@ terms:
       - responsive-reflow-priority
       - edge-case-ui-stress-testing
       - measure-and-line-length
+      - logical-css-i18n-breakage
+      - container-queries
     translations:
       en:
         name: Dynamic Type & Reflow Scaling
@@ -578,6 +584,7 @@ terms:
       - responsive-reflow-priority
       - information-density
       - container-queries
+      - semantic-landmarks
     translations:
       en:
         name: Supporting Pane Canonical Layout

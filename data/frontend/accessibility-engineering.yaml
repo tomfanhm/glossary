@@ -21,6 +21,7 @@ terms:
       - popover-top-layer
       - keyboard-flow-and-focus-visibility
       - accessibility-conformance-testing
+      - sheet-detents
     translations:
       en:
         name: Focus Trap
@@ -139,6 +140,7 @@ terms:
       - skip-navigation-link
       - forced-colors-mode
       - keyboard-flow-and-focus-visibility
+      - state-layer-overlays
     translations:
       en:
         name: "`:focus-visible` Focus Ring Styling"
@@ -162,6 +164,7 @@ terms:
     related:
       - focus-trap
       - popover-top-layer
+      - unjustified-modality
     translations:
       en:
         name: "HTML `inert` Attribute"
@@ -186,6 +189,8 @@ terms:
       - skip-navigation-link
       - accessible-name-computation
       - accessibility-conformance-testing
+      - adaptive-navigation-rail
+      - supporting-pane-layout
     translations:
       en:
         name: Semantic Landmark Regions
@@ -308,6 +313,9 @@ terms:
       - focus-visible-styling
       - color-independent-signifiers
       - semantic-color-system
+      - state-layer-overlays
+      - dynamic-color-tonal-palettes
+      - tonal-elevation-surfaces
     translations:
       en:
         name: Forced Colors & High Contrast Support
@@ -356,6 +364,8 @@ terms:
       - inert-attribute
       - stacking-context
       - modal-stacking-anti-pattern
+      - sheet-detents
+      - clickjacking-frame-ancestors
     translations:
       en:
         name: Native Popover & `<dialog>` Top Layer
@@ -452,6 +462,9 @@ terms:
       - accessible-type-ahead
       - headless-component
       - ime-composition-edge-case
+      - faceted-search
+      - keyboard-flow-and-focus-visibility
+      - accessibility-conformance-testing
     translations:
       en:
         name: Accessible Combobox Pattern
@@ -476,6 +489,8 @@ terms:
       - roving-tabindex
       - compound-components
       - accessible-name-computation
+      - keyboard-flow-and-focus-visibility
+      - progressive-disclosure
     translations:
       en:
         name: "Tabs: Automatic vs. Manual Activation"
@@ -501,6 +516,8 @@ terms:
       - aria-expanded-controls
       - accessible-type-ahead
       - accessible-data-table
+      - information-architecture
+      - progressive-disclosure
     translations:
       en:
         name: Accessible Tree View & Treegrid Pattern
@@ -526,6 +543,8 @@ terms:
       - focus-restoration
       - accessible-type-ahead
       - div-soup-aria-overuse
+      - contextual-toolbar
+      - cascading-popover-trap
     translations:
       en:
         name: Accessible Menu Button & Menubar Pattern
@@ -551,6 +570,7 @@ terms:
       - focus-restoration
       - popover-top-layer
       - destructive-confirmation
+      - unjustified-modality
     translations:
       en:
         name: Alert Dialog vs. Standard Modal Dialog
@@ -575,6 +595,8 @@ terms:
       - aria-live-region
       - virtual-scrolling
       - keyboard-shortcut-scoping
+      - pogo-sticking
+      - skeleton-screen
     translations:
       en:
         name: "Accessible Infinite Feed Pattern (`role=\"feed\"`)"
@@ -600,6 +622,8 @@ terms:
       - accessible-combobox-pattern
       - accessible-menu-button-pattern
       - accessible-treeview-pattern
+      - recognition-over-recall
+      - keyboard-flow-and-focus-visibility
     translations:
       en:
         name: Keyboard Type-Ahead Selection
@@ -624,6 +648,8 @@ terms:
       - accessible-name-computation
       - focus-visible-styling
       - keyboard-flow-and-focus-visibility
+      - direct-manipulation
+      - touch-target-sizing
     translations:
       en:
         name: Accessible Slider & Multi-Thumb Range Pattern
@@ -649,6 +675,9 @@ terms:
       - aria-live-region
       - skip-navigation-link
       - semantic-landmarks
+      - wayfinding
+      - keyboard-flow-and-focus-visibility
+      - accessibility-conformance-testing
     translations:
       en:
         name: SPA Route-Change Focus & Announcement
@@ -673,6 +702,7 @@ terms:
       - semantic-landmarks
       - accessible-name-computation
       - wayfinding
+      - adaptive-navigation-rail
     translations:
       en:
         name: "Current Item Indication (`aria-current`)"

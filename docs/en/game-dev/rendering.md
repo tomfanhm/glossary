@@ -289,7 +289,7 @@ Add lightweight scoped CPU/GPU profiler markers (`Physics`, `AI`, `Culling`, `Re
 
 **Tags:** `game-dev` `performance` `tooling`
 
-**Related Terms:** [Structure of Arrays (SoA)](./rendering.md#structure-of-arrays-soa) · [Swapchain Buffering & Frame Pacing](./rendering.md#swapchain-buffering-frame-pacing) · [Shader Variant Stripping & PSO Prewarming](./rendering.md#shader-variant-stripping-pso-prewarming) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations)
+**Related Terms:** [Structure of Arrays (SoA)](./rendering.md#structure-of-arrays-soa) · [Swapchain Buffering & Frame Pacing](./rendering.md#swapchain-buffering-frame-pacing) · [Shader Variant Stripping & PSO Prewarming](./rendering.md#shader-variant-stripping-pso-prewarming) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations) · [Long Animation Frames (LoAF) API](../frontend/performance.md#long-animation-frames-loaf-api)
 
 ---
 

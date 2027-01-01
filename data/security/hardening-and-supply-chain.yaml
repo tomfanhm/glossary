@@ -23,6 +23,9 @@ terms:
       - non-root-container
       - prompt-injection-defense
       - model-context-protocol
+      - premature-permission-wall
+      - policy-as-code-admission
+      - excessive-agency
     translations:
       en:
         name: Principle of Least Privilege
@@ -48,6 +51,9 @@ terms:
       - row-level-security
       - content-security-policy
       - prompt-injection-defense
+      - gatekeeper-pattern
+      - system-prompt-leakage
+      - udp-packet-amplification-vulnerability
     translations:
       en:
         name: Defense in Depth
@@ -74,6 +80,8 @@ terms:
       - sast-dast-pipeline
       - image-digest-pinning
       - shift-left-pipeline-checks
+      - build-release-run-separation
+      - llm-supply-chain-tampering
     translations:
       en:
         name: Software Bill of Materials (SBOM)
@@ -101,6 +109,7 @@ terms:
       - hermetic-build
       - pipeline-artifact-caching
       - shift-left-pipeline-checks
+      - llm-supply-chain-tampering
     translations:
       en:
         name: Strict Lockfile & Hash Pinning
@@ -127,6 +136,7 @@ terms:
       - principle-of-least-privilege
       - non-root-container
       - tool-sandboxing
+      - ebpf-kernel-observability
     translations:
       en:
         name: Seccomp & Linux Capabilities Dropping
@@ -178,6 +188,7 @@ terms:
       - supply-chain-action-pinning
       - artifact-signing
       - mutable-tag-dependency-drift
+      - policy-as-code-admission
     translations:
       en:
         name: Binary Authorization & Admission Control
@@ -229,6 +240,8 @@ terms:
       - pii-redaction-logging
       - audit-log-table
       - double-entry-ledger
+      - log-stream-stdout-decoupling
+      - data-and-model-poisoning
     translations:
       en:
         name: Tamper-Evident Audit Logging
@@ -255,6 +268,7 @@ terms:
       - defense-in-depth
       - kubernetes-network-policy
       - sidecar-pattern
+      - ebpf-kernel-observability
     translations:
       en:
         name: Zero-Trust Service-to-Service Networking
@@ -306,6 +320,8 @@ terms:
       - egress-filtering
       - principle-of-least-privilege
       - tool-sandboxing
+      - programmatic-tool-calling
+      - gameplay-bytecode-vm
     translations:
       en:
         name: Sandboxed Untrusted Code Execution
@@ -330,6 +346,7 @@ terms:
       - defense-in-depth
       - sast-dast-pipeline
       - red-teaming-llm
+      - data-and-model-poisoning
     translations:
       en:
         name: STRIDE Threat Modeling
@@ -453,6 +470,9 @@ terms:
       - ssrf-prevention
       - egress-filtering
       - seccomp-apparmor
+      - quarantine-pattern
+      - non-root-container
+      - distroless-image
     translations:
       en:
         name: Server-Side Document & Media Renderer Sandboxing
@@ -478,6 +498,8 @@ terms:
       - fail-closed-authorization
       - grpc-streaming
       - rate-limiting
+      - deadline-propagation
+      - backpressure
     translations:
       en:
         name: gRPC Transport, Message-Size & Stream Hardening
@@ -503,6 +525,7 @@ terms:
       - k-anonymity-breached-password-check
       - webauthn-passkeys
       - rate-limiting
+      - ingress-gateway-routing
     translations:
       en:
         name: Credential Stuffing & Automated Abuse Defense
@@ -527,6 +550,9 @@ terms:
       - defense-in-depth
       - sast-dast-pipeline
       - http-security-headers
+      - gatekeeper-pattern
+      - ingress-gateway-routing
+      - zero-downtime-deployment
     translations:
       en:
         name: Virtual Patching & Compensating Edge Controls

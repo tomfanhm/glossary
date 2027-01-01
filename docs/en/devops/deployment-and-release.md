@@ -33,6 +33,11 @@ tags:
 - [Zero-Downtime Deployment](#zero-downtime-deployment)
 - [Helm Chart Templating](#helm-chart-templating)
 - [Kustomize Overlays](#kustomize-overlays)
+- [Environment-Injected Configuration (12-Factor Config)](#environment-injected-configuration-12-factor-config)
+- [Backing Services as Attached Resources](#backing-services-as-attached-resources)
+- [Dev/Prod Environment Parity](#devprod-environment-parity)
+- [One-Off Admin & Migration Processes](#one-off-admin-migration-processes)
+- [Internal Developer Platform (Platform Engineering Golden Paths)](#internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -128,7 +133,7 @@ Replace the Ansible in-place patching playbook with a Packer template that bakes
 
 **Tags:** `devops` `infrastructure` `reliability` `reproducibility`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Deployment Stamps Pattern](../backend/system-architecture.md#deployment-stamps-pattern)
 
 ---
 
@@ -160,7 +165,7 @@ Add a scheduled GitHub Actions workflow that runs `terraform plan -detailed-exit
 
 **Tags:** `devops` `iac` `reliability` `governance`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Declarative Reconciliation Loop](./deployment-and-release.md#declarative-reconciliation-loop)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Declarative Reconciliation Loop](./deployment-and-release.md#declarative-reconciliation-loop) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern)
 
 ---
 
@@ -176,7 +181,7 @@ Structure this AWS VPC and RDS setup as reusable Terraform Infrastructure as Cod
 
 **Tags:** `devops` `iac` `automation` `reproducibility`
 
-**Related Terms:** [Remote State Locking](./deployment-and-release.md#remote-state-locking) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure)
+**Related Terms:** [Remote State Locking](./deployment-and-release.md#remote-state-locking) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Deployment Stamps Pattern](../backend/system-architecture.md#deployment-stamps-pattern)
 
 ---
 
@@ -208,7 +213,7 @@ Create a GitHub Actions workflow that provisions an ephemeral preview environmen
 
 **Tags:** `devops` `deployment` `preview` `automation`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Broad-Stack Test](../testing/test-architecture.md#broad-stack-test) · [Component Test](../testing/test-architecture.md#component-test) · [Automated Teardown](../testing/reliability-and-test-quality.md#automated-teardown)
 
 ---
 
@@ -240,7 +245,7 @@ Design a progressive delivery workflow for our checkout API: deploy dark behind 
 
 **Tags:** `devops` `deployment` `release` `automation`
 
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Feature Flags](./deployment-and-release.md#feature-flags) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Traffic Shadowing](./deployment-and-release.md#traffic-shadowing)
+**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Feature Flags](./deployment-and-release.md#feature-flags) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Traffic Shadowing](./deployment-and-release.md#traffic-shadowing) · [Gateway Routing Pattern](../backend/api-design.md#gateway-routing-pattern)
 
 ---
 
@@ -272,7 +277,7 @@ Audit our deployment pipeline for zero-downtime deployment gaps: verify `readine
 
 **Tags:** `devops` `deployment` `availability` `zero-downtime`
 
-**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [DDL Lock Queue Amplification](../backend/database-modeling.md#ddl-lock-queue-amplification)
+**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [DDL Lock Queue Amplification](../backend/database-modeling.md#ddl-lock-queue-amplification) · [Geode Pattern](../backend/system-architecture.md#geode-pattern) · [Virtual Patching & Compensating Edge Controls](../security/hardening-and-supply-chain.md#virtual-patching-compensating-edge-controls) · [Incremental Static Regeneration (ISR)](../frontend/rendering-and-architecture.md#incremental-static-regeneration-isr) · [Service Worker Caching Strategies](../frontend/rendering-and-architecture.md#service-worker-caching-strategies)
 
 ---
 
@@ -305,3 +310,83 @@ Refactor our duplicated Kubernetes YAML folders into Kustomize overlays: put sha
 **Tags:** `devops` `kubernetes` `gitops` `configuration`
 
 **Related Terms:** [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [GitOps](./deployment-and-release.md#gitops)
+
+---
+
+## Environment-Injected Configuration (12-Factor Config)
+
+Strictly separate deploy-varying configuration (resource URLs, credentials, hostnames) from code by injecting values via environment variables and fail-fast schema validation at startup, so the exact same artifact promotes unchanged across environments.
+
+**Prompt Example:**
+
+```text
+Refactor our app configuration to follow 12-Factor environment-injected config: remove `config/prod.json` and `NODE_ENV`-branched constants, and add a Zod startup schema (`env.ts`) that validates required environment variables and exits non-zero on missing or malformed values.
+```
+
+**Tags:** `devops` `twelve-factor` `configuration` `release-management`
+
+**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Runtime Secrets Injection](../security/cryptography-and-secrets.md#runtime-secrets-injection) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation)
+
+---
+
+## Backing Services as Attached Resources
+
+Treat every network-consumed dependency—databases, caches, message brokers, SMTP relays, object stores—as a loosely coupled attached resource addressed solely by URL/credentials in config, enabling swaps between local containers and managed cloud services with zero code changes.
+
+**Prompt Example:**
+
+```text
+Decouple our storage and queue layers to treat backing services as attached resources: replace hardcoded AWS SDK region/bucket assumptions with a standard S3-compatible endpoint URL (`OBJECT_STORE_URL`) and `REDIS_URL` so local MinIO/Redis swaps cleanly to managed cloud services.
+```
+
+**Tags:** `devops` `twelve-factor` `architecture` `cloud-native`
+
+**Related Terms:** [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Stateless Share-Nothing Process Architecture](./containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Dynamic Service Discovery & Endpoint Resolution](./containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern)
+
+---
+
+## Dev/Prod Environment Parity
+
+Eliminate the tools, time, and backing-service gap between local development and production by running identical database engines, cache versions, and containerized runtimes locally instead of lightweight substitutes like SQLite or in-memory mocks.
+
+**Prompt Example:**
+
+```text
+Enforce dev/prod parity in our repository: replace the local SQLite and in-memory Redis fallbacks with a `compose.yaml` pinning the exact production PostgreSQL 16 and Redis 7 image digests, plus a devcontainer matching our production Node.js runtime.
+```
+
+**Tags:** `devops` `twelve-factor` `containers` `developer-experience`
+
+**Related Terms:** [Backing Services as Attached Resources](./deployment-and-release.md#backing-services-as-attached-resources) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Test-DB Dialect Parity Gap](../testing/failure-modes-and-anti-patterns.md#test-db-dialect-parity-gap) · [Ephemeral Preview Environment](./deployment-and-release.md#ephemeral-preview-environment) · [Database Sandbox](../testing/test-doubles-and-isolation.md#database-sandbox) · [Chained Tests (Interacting Tests)](../testing/failure-modes-and-anti-patterns.md#chained-tests-interacting-tests)
+
+---
+
+## One-Off Admin & Migration Processes
+
+Run database schema migrations, data backfills, and operational maintenance scripts as isolated one-off processes (e.g., Kubernetes `Job` or Helm pre-upgrade hook) using the exact same release image and config rather than SSHing into live containers or running migrations inside app startup.
+
+**Prompt Example:**
+
+```text
+Move Prisma/Flyway migrations out of the container entrypoint into a dedicated Kubernetes `Job` (Helm `pre-upgrade` hook) following the one-off admin processes pattern, using the exact release image digest, `backoffLimit: 1`, and `activeDeadlineSeconds: 600`.
+```
+
+**Tags:** `devops` `twelve-factor` `kubernetes` `deployment`
+
+**Related Terms:** [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Init Container](./containers-and-orchestration.md#init-container) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+
+---
+
+## Internal Developer Platform (Platform Engineering Golden Paths)
+
+Build self-service, opinionated "golden path" templates and abstractions (service scaffolding, pre-wired CI/CD, observability, compliant IaC modules) so product teams provision and operate production services without manually stitching low-level cloud primitives.
+
+**Prompt Example:**
+
+```text
+Create a Backstage Software Template and reusable Terraform/Helm golden-path module for our Internal Developer Platform that scaffolds a new Node.js microservice with pre-wired OTel tracing, GitOps Argo CD manifest, NetworkPolicy, and SLO burn-rate alerts in one self-service form.
+```
+
+**Tags:** `devops` `platform-engineering` `cloud-native` `developer-experience`
+
+**Related Terms:** [GitOps](./deployment-and-release.md#gitops) · [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [Kubernetes Operator Pattern (CRD + Controller)](./containers-and-orchestration.md#kubernetes-operator-pattern-crd-controller) · [Test Harness](../testing/test-architecture.md#test-harness)

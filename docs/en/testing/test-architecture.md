@@ -35,6 +35,13 @@ tags:
 - [Test Fixture Isolation](#test-fixture-isolation)
 - [Vertical Slice Testing](#vertical-slice-testing)
 - [Outside-In Testing](#outside-in-testing)
+- [Humble Object Pattern](#humble-object-pattern)
+- [Subcutaneous Test](#subcutaneous-test)
+- [Narrow Integration Test](#narrow-integration-test)
+- [Broad-Stack Test](#broad-stack-test)
+- [Component Test](#component-test)
+- [Creation Method (Delegated Setup)](#creation-method-delegated-setup)
+- [Minimal Fixture](#minimal-fixture)
 
 ---
 
@@ -50,7 +57,7 @@ Structure the test suite following the Testing Trophy: rely on TypeScript static
 
 **Tags:** `testing` `strategy` `integration`
 
-**Related Terms:** [Sociable Unit Test](./test-architecture.md#sociable-unit-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Hermetic Test](./test-architecture.md#hermetic-test)
+**Related Terms:** [Sociable Unit Test](./test-architecture.md#sociable-unit-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Tiered Eval Graders (Code, Model, Human)](../ai-engineering/evaluation-and-guardrails.md#tiered-eval-graders-code-model-human)
 
 ---
 
@@ -178,7 +185,7 @@ Use approval testing for the monthly billing statement generator: normalize time
 
 **Tags:** `testing` `golden-master` `regression`
 
-**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Test Harness](./test-architecture.md#test-harness) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset)
+**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Test Harness](./test-architecture.md#test-harness) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval Transcript Review & Grader Calibration](../ai-engineering/evaluation-and-guardrails.md#eval-transcript-review-grader-calibration)
 
 ---
 
@@ -274,7 +281,7 @@ Build a reusable `AppTestHarness` that boots the HTTP server on an ephemeral por
 
 **Tags:** `testing` `infrastructure` `automation`
 
-**Related Terms:** [Hermetic Test](./test-architecture.md#hermetic-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation)
+**Related Terms:** [Hermetic Test](./test-architecture.md#hermetic-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Long-Running Agent Harness](../ai-engineering/agent-workflows.md#long-running-agent-harness) · [Internal Developer Platform (Platform Engineering Golden Paths)](../devops/deployment-and-release.md#internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -339,3 +346,115 @@ Develop the password-reset flow using Outside-In Testing: first write a failing 
 **Tags:** `testing` `tdd` `acceptance`
 
 **Related Terms:** [Given-When-Then](./test-architecture.md#given-when-then) · [London School TDD](./test-architecture.md#london-school-tdd) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing)
+
+---
+
+## Humble Object Pattern
+
+Extracting all branching and domain logic out of hard-to-test boundaries (UI frameworks, async runtimes, or OS hooks) into a pure testable collaborator, leaving a thin logic-free wrapper that needs no unit tests.
+
+**Prompt Example:**
+
+```text
+Refactor `CheckoutController` using the Humble Object pattern: move all discount, tax, and inventory branching into a pure `CheckoutDecisionEngine` class with fast unit tests, leaving the Express route handler as a thin delegation shell.
+```
+
+**Tags:** `testing` `architecture` `testability`
+
+**Related Terms:** [Test Seam](./test-doubles-and-isolation.md#test-seam) · [Solitary Unit Test](./test-architecture.md#solitary-unit-test) · [Subcutaneous Test](./test-architecture.md#subcutaneous-test) · [Hexagonal Architecture (Ports & Adapters)](../backend/system-architecture.md#hexagonal-architecture-ports-adapters) · [Headless Component Pattern](../frontend/rendering-and-architecture.md#headless-component-pattern)
+
+---
+
+## Subcutaneous Test
+
+A functional test operating just beneath the user interface—invoking presenters, controllers, or application service endpoints directly—to verify end-to-end workflows without browser flakiness or UI rendering overhead.
+
+**Prompt Example:**
+
+```text
+Replace the slow Playwright tests for bulk invoice approval with subcutaneous tests that call the `InvoiceApplicationService` directly with an authenticated principal and real test database, reserving the browser suite for a single smoke check.
+```
+
+**Tags:** `testing` `architecture` `functional`
+
+**Related Terms:** [Humble Object Pattern](./test-architecture.md#humble-object-pattern) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Broad-Stack Test](./test-architecture.md#broad-stack-test) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Hexagonal Architecture (Ports & Adapters)](../backend/system-architecture.md#hexagonal-architecture-ports-adapters) · [Headless Component Pattern](../frontend/rendering-and-architecture.md#headless-component-pattern)
+
+---
+
+## Narrow Integration Test
+
+An integration test scoped to a single external boundary—such as one repository against a local database container or one HTTP client against a local wire stub—verifying queries, serialization, and error mapping without booting the whole system.
+
+**Prompt Example:**
+
+```text
+Write narrow integration tests for `StripePaymentAdapter` using a local WireMock server to verify idempotency headers, 429 retry-after parsing, and webhook signature verification without starting the full API server.
+```
+
+**Tags:** `testing` `integration` `boundary`
+
+**Related Terms:** [Broad-Stack Test](./test-architecture.md#broad-stack-test) · [Component Test](./test-architecture.md#component-test) · [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
+
+---
+
+## Broad-Stack Test
+
+A full-stack test exercising most or all live layers of an application together—UI, API gateway, services, and persistence—to catch cross-layer wiring defects, intentionally kept scarce due to slow feedback and ambiguous failure localization.
+
+**Prompt Example:**
+
+```text
+Audit our E2E folder and trim redundant broad-stack tests down to the 5 revenue-critical user journeys, pushing validation and permission edge cases down to narrow integration and component tests.
+```
+
+**Tags:** `testing` `e2e` `strategy`
+
+**Related Terms:** [Narrow Integration Test](./test-architecture.md#narrow-integration-test) · [Component Test](./test-architecture.md#component-test) · [Subcutaneous Test](./test-architecture.md#subcutaneous-test) · [Testing Trophy](./test-architecture.md#testing-trophy) · [Ice-Cream Cone Anti-Pattern](./failure-modes-and-anti-patterns.md#ice-cream-cone-anti-pattern) · [Ephemeral Preview Environment](../devops/deployment-and-release.md#ephemeral-preview-environment) · [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring)
+
+---
+
+## Component Test
+
+A test that exercises an entire cohesive architectural slice or microservice through its public boundary while substituting external downstream services with test doubles, balancing behavioral fidelity with execution speed.
+
+**Prompt Example:**
+
+```text
+Add an in-process component test suite for the `billing-service` microservice that boots its HTTP API and real Postgres schema while replacing the external tax and email services with local stubs.
+```
+
+**Tags:** `testing` `architecture` `microservices`
+
+**Related Terms:** [Narrow Integration Test](./test-architecture.md#narrow-integration-test) · [Broad-Stack Test](./test-architecture.md#broad-stack-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Test Double](./test-doubles-and-isolation.md#test-double) · [Modular Monolith](../backend/system-architecture.md#modular-monolith) · [Ephemeral Preview Environment](../devops/deployment-and-release.md#ephemeral-preview-environment)
+
+---
+
+## Creation Method (Delegated Setup)
+
+An intent-revealing helper function that constructs valid test fixtures while accepting only the parameters relevant to a test's scenario, insulating the test suite from constructor or schema refactors without hiding causal inputs.
+
+**Prompt Example:**
+
+```text
+Replace the repeated 20-line `new Subscription(...)` setup blocks across `billing.spec.ts` with intent-revealing creation methods like `createActiveSubscription({ plan: 'pro', seats: 5 })` so adding a required constructor field only touches one helper.
+```
+
+**Tags:** `testing` `fixtures` `maintainability`
+
+**Related Terms:** [Test Data Builder](./test-architecture.md#test-data-builder) · [Object Mother](./test-architecture.md#object-mother) · [Minimal Fixture](./test-architecture.md#minimal-fixture) · [Mystery Guest Anti-Pattern](./failure-modes-and-anti-patterns.md#mystery-guest-anti-pattern)
+
+---
+
+## Minimal Fixture
+
+Constructing only the smallest subset of objects, records, and attributes strictly necessary to exercise and verify a single test case, keeping tests fast, self-explanatory, and immune to unrelated schema drift.
+
+**Prompt Example:**
+
+```text
+Trim the test fixture in `shipping-rate.spec.ts` down to a minimal fixture: construct only the destination country and parcel weight needed by the rate calculator instead of seeding full customer, payment, and inventory tables.
+```
+
+**Tags:** `testing` `fixtures` `readability`
+
+**Related Terms:** [Creation Method (Delegated Setup)](./test-architecture.md#creation-method-delegated-setup) · [Test Data Builder](./test-architecture.md#test-data-builder) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Mystery Guest Anti-Pattern](./failure-modes-and-anti-patterns.md#mystery-guest-anti-pattern)

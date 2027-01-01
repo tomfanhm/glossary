@@ -131,7 +131,7 @@ tags:
 
 **タグ:** `frontend` `state-management` `architecture`
 
-**関連用語:** [判別可能なユニオン状態](./state-and-data-fetching.md#判別可能なユニオン状態-discriminated-union-state) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [モデルベース／ステートマシンテスト](../testing/boundary-and-contract-testing.md#モデルベースステートマシンテスト-model-based-state-machine-testing) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine)
+**関連用語:** [判別可能なユニオン状態](./state-and-data-fetching.md#判別可能なユニオン状態-discriminated-union-state) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [モデルベース／ステートマシンテスト](../testing/boundary-and-contract-testing.md#モデルベースステートマシンテスト-model-based-state-machine-testing) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine) · [階層型ステートマシン（HSM）](../game-dev/engine-architecture.md#階層型ステートマシンhsm-hierarchical-state-machine-hsm) · [プッシュダウンオートマトン（ステートスタック）](../game-dev/engine-architecture.md#プッシュダウンオートマトンステートスタック-pushdown-automaton-state-stack)
 
 ---
 
@@ -211,7 +211,7 @@ tags:
 
 **タグ:** `frontend` `performance` `data-fetching`
 
-**関連用語:** [リクエスト重複排除](./state-and-data-fetching.md#リクエスト重複排除-request-deduplication) · [Suspense境界](./rendering-and-architecture.md#suspense境界-suspense-boundary) · [投機的プリフェッチ](./performance.md#投機的プリフェッチ-speculative-prefetching)
+**関連用語:** [リクエスト重複排除](./state-and-data-fetching.md#リクエスト重複排除-request-deduplication) · [Suspense境界](./rendering-and-architecture.md#suspense境界-suspense-boundary) · [投機的プリフェッチ](./performance.md#投機的プリフェッチ-speculative-prefetching) · [ゲートウェイ集約パターン（Gateway Aggregation）](../backend/api-design.md#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern)
 
 ---
 
@@ -243,7 +243,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `forms` `typescript`
 
-**関連用語:** [制御コンポーネントと非制御コンポーネント](./state-and-data-fetching.md#制御コンポーネントと非制御コンポーネント-controlled-vs-uncontrolled-inputs) · [インラインバリデーション](../ui-ux/interaction-patterns.md#インラインバリデーション-inline-validation) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [早すぎるバリデーション（早褒め・遅叱り原則）](../ui-ux/failure-modes-and-anti-patterns.md#早すぎるバリデーション早褒め遅叱り原則-premature-validation-reward-early-punish-late) · [未保存変更の喪失（ダーティステート保護）](../ui-ux/failure-modes-and-anti-patterns.md#未保存変更の喪失ダーティステート保護-unsaved-changes-loss-dirty-state-guard)
+**関連用語:** [制御コンポーネントと非制御コンポーネント](./state-and-data-fetching.md#制御コンポーネントと非制御コンポーネント-controlled-vs-uncontrolled-inputs) · [インラインバリデーション](../ui-ux/interaction-patterns.md#インラインバリデーション-inline-validation) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [早すぎるバリデーション（早褒め・遅叱り原則）](../ui-ux/failure-modes-and-anti-patterns.md#早すぎるバリデーション早褒め遅叱り原則-premature-validation-reward-early-punish-late) · [未保存変更の喪失（ダーティステート保護）](../ui-ux/failure-modes-and-anti-patterns.md#未保存変更の喪失ダーティステート保護-unsaved-changes-loss-dirty-state-guard) · [DOM XSS対策のTrusted Types API](../security/web-and-api-defense.md#dom-xss対策のtrusted-types-api-trusted-types-api-for-dom-xss-prevention)
 
 ---
 
@@ -291,7 +291,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `browser-api` `state-management`
 
-**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [安全でない `postMessage` オリジン検証](../security/failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling)
+**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [安全でない `postMessage` オリジン検証](../security/failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling) · [デバイスバインドセッション資格情報（DBSC）](../security/authentication-and-access-control.md#デバイスバインドセッション資格情報dbsc-device-bound-session-credentials-dbsc)
 
 ---
 
@@ -355,4 +355,4 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `realtime` `resilience`
 
-**関連用語:** [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [オフラインミューテーションキュー](./state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [リライアブルUDP（カスタム信頼性レイヤー）](../game-dev/networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)
+**関連用語:** [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [オフラインミューテーションキュー](./state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [リライアブルUDP（カスタム信頼性レイヤー）](../game-dev/networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui) · [WebSocket Origin検証とCSWSH対策](../security/web-and-api-defense.md#websocket-origin検証とcswsh対策-websocket-origin-cswsh-defense)

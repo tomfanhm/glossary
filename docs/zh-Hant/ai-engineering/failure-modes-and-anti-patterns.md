@@ -34,6 +34,12 @@ tags:
 - [提示詞過度擬合與評估汙染 (Prompt Overfitting & Eval Contamination)](#提示詞過度擬合與評估汙染-prompt-overfitting-eval-contamination)
 - [靜默模型漂移（未鎖定快照變動） (Silent Model Drift (Unpinned Snapshot Mutation))](#靜默模型漂移未鎖定快照變動-silent-model-drift-unpinned-snapshot-mutation)
 - [無界代理扇出與成本暴衝 (Unbounded Agentic Fan-Out (Token & Cost Explosion))](#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion)
+- [過度代理權限（OWASP LLM06） (Excessive Agency (OWASP LLM06))](#過度代理權限owasp-llm06-excessive-agency-owasp-llm06)
+- [系統提示詞外洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))](#系統提示詞外洩owasp-llm07-system-prompt-leakage-owasp-llm07)
+- [無界資源消耗與荷包阻斷攻擊（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))](#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
+- [資料與模型下毒（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))](#資料與模型下毒owasp-llm04-data-model-poisoning-owasp-llm04)
+- [LLM 供應鏈漏洞（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))](#llm-供應鏈漏洞owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
+- [代理過早宣告完成與一次硬幹反模式 (Premature Completion & One-Shotting Anti-Pattern)](#代理過早宣告完成與一次硬幹反模式-premature-completion-one-shotting-anti-pattern)
 
 ---
 
@@ -161,7 +167,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `security` `failure-mode`
 
-**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [困惑代理人問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#困惑代理人問題confused-deputy-problem-confused-deputy-problem) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)
+**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [困惑代理人問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#困惑代理人問題confused-deputy-problem-confused-deputy-problem) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
 
 ---
 
@@ -322,3 +328,99 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 **標籤:** `ai-engineering` `agents` `cost` `failure-mode`
 
 **相關術語:** [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [艙壁隔離模式（Bulkhead）](../backend/concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern)
+
+---
+
+## 過度代理權限（OWASP LLM06） (Excessive Agency (OWASP LLM06))
+
+賦予 LLM 代理過於寬泛的工具功能、過高的系統權限或缺乏審批的自主執行權，導致單一次幻覺或提示詞注入就能觸發具破壞性且未授權的外部操作。
+
+**Prompt 範例:**
+
+```text
+請針對 OWASP LLM06 過度代理權限（Excessive Agency）稽核客服代理：將萬用資料庫工具拆分為狹義唯讀查詢工具、從代理服務權杖移除刪除與管理權限，並對超過 50 美元的退款強制加入人工審批閘道。
+```
+
+**標籤:** `ai-engineering` `security` `agents` `failure-modes`
+
+**相關術語:** [代理工具混淆代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#代理工具混淆代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+
+---
+
+## 系統提示詞外洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))
+
+攻擊者透過對抗性提問誘使 LLM 吐露隱藏的系統指令、專有商業邏輯，甚至誤植於提示詞中的機密金鑰與存取控制規則，進而暴露後端防禦弱點的安全漏洞。
+
+**Prompt 範例:**
+
+```text
+請修復代理服務的 OWASP LLM07 系統提示詞外洩（System Prompt Leakage）風險：從系統提示詞移除所有 API 金鑰、內部資料表名稱與角色檢查邏輯，將授權嚴格移至後端中介層，並在 CI 加入提示詞套取紅隊測試。
+```
+
+**標籤:** `ai-engineering` `security` `prompting` `failure-modes`
+
+**相關術語:** [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [提示注入防禦](./evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) · [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [執行期機密注入（Runtime Secrets Injection）](../security/cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [縱深防禦（Defense in Depth）](../security/hardening-and-supply-chain.md#縱深防禦defense-in-depth-defense-in-depth)
+
+---
+
+## 無界資源消耗與荷包阻斷攻擊（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))
+
+未設限流的 LLM 端點遭惡意或失控用戶端以超大輸入、誘發超長輸出或高頻請求灌爆，導致運算配額耗盡、服務降級與劇烈帳單暴衝的安全與維運失效模式。
+
+**Prompt 範例:**
+
+```text
+請保護公開 AI 對話端點免受 OWASP LLM10 荷包阻斷攻擊（Denial of Wallet）：實作逐使用者的滑動視窗 Token 配額、在分詞前先限制輸入位元組長度與 `max_tokens` 上限、設置費用熔斷告警，並對高成本推理路由強制要求登入驗證。
+```
+
+**標籤:** `ai-engineering` `security` `cost` `failure-modes`
+
+**相關術語:** [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [資源請求與上限](../devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits)
+
+---
+
+## 資料與模型下毒（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))
+
+透過惡意或意外污染預訓練語料、微調資料集或 RAG 知識庫，在模型行為中植入後門、休眠觸發條件或蓄意事實扭曲的安全威脅。
+
+**Prompt 範例:**
+
+```text
+請為微調與 RAG 匯入管線加入資料下毒（Data & Model Poisoning）防禦：對訓練資料集執行來源雜湊驗證、在索引前隔離未經審核的使用者提交文件，並在釋出任何微調權重前執行觸發詞敏感度評估。
+```
+
+**標籤:** `ai-engineering` `security` `data` `failure-modes`
+
+**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [向量與嵌入弱點（OWASP LLM08）](./rag-and-retrieval.md#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [STRIDE 威脅建模（Threat Modeling）](../security/hardening-and-supply-chain.md#stride-威脅建模threat-modeling-stride-threat-modeling) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [隔離檢疫模式（Quarantine Pattern）](../backend/system-architecture.md#隔離檢疫模式quarantine-pattern-quarantine-pattern)
+
+---
+
+## LLM 供應鏈漏洞（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))
+
+透過不受信任的第三方模型檔案（如具任意程式執行風險的 pickle 權重）、遭竄改的 LoRA 配接器、惡意 MCP 伺服器或未鎖定版本的提示與代理套件入侵 AI 系統的風險。
+
+**Prompt 範例:**
+
+```text
+請強化 ML 部署管線以防範 OWASP LLM03 供應鏈漏洞（LLM Supply Chain Vulnerabilities）：強制僅允許載入 `safetensors` 權重（拒絕 `.pkl`/`.bin`）、將所有 MCP 伺服器與提示套件鎖定至精確 commit SHA，並在 CI 產出 AI-BOM。
+```
+
+**標籤:** `ai-engineering` `security` `architecture` `failure-modes`
+
+**相關術語:** [模型上下文協定（MCP）](./agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [產物數位簽章](../devops/ci-cd-pipelines.md#產物數位簽章-artifact-signing) · [映像檔摘要釘選](../devops/containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning)
+
+---
+
+## 代理過早宣告完成與一次硬幹反模式 (Premature Completion & One-Shotting Anti-Pattern)
+
+長時程代理常見的失效模式：模型企圖在單一上下文視窗內一次做完龐大規格導致中途耗盡上下文，或在寫完程式碼後未執行端對端驗證便逕自宣告任務完成。
+
+**Prompt 範例:**
+
+```text
+請在寫碼代理框架中防範過早宣告完成反模式（Premature Agent Completion）：採用預設失敗（default-FAIL）的功能清單，規定每次會話僅實作單一功能，且必須附上通過的端對端測試輸出才能將狀態改為 `passing`。
+```
+
+**標籤:** `ai-engineering` `agents` `failure-modes`
+
+**相關術語:** [長時程代理執行框架（Agent Harness）](./agent-workflows.md#長時程代理執行框架agent-harness-long-running-agent-harness) · [代理重試死亡迴圈（Agent Doom Loop）](./failure-modes-and-anti-patterns.md#代理重試死亡迴圈agent-doom-loop-agent-retry-error-doom-loop) · [反思與自我修正](./agent-workflows.md#反思與自我修正-reflection-self-correction) · [分層評估評分器（Tiered Eval Graders）](./evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human)

@@ -33,6 +33,10 @@ tags:
 - [依存関係混乱（Dependency Confusion）対策 (Dependency Confusion Defense)](#依存関係混乱dependency-confusion対策-dependency-confusion-defense)
 - [ReDoS対策と有界正規表現 (ReDoS Prevention & Bounded Regex)](#redos対策と有界正規表現-redos-prevention-bounded-regex)
 - [CI/CDアクションのSHA固定とOIDCフェデレーション (CI/CD Action SHA Pinning & OIDC Federation)](#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation)
+- [サーバー側ドキュメント・メディアレンダラーのサンドボックス化 (Server-Side Document & Media Renderer Sandboxing)](#サーバー側ドキュメントメディアレンダラーのサンドボックス化-server-side-document-media-renderer-sandboxing)
+- [gRPCトランスポート・メッセージサイズ・ストリーム強化 (gRPC Transport, Message-Size & Stream Hardening)](#grpcトランスポートメッセージサイズストリーム強化-grpc-transport-message-size-stream-hardening)
+- [クレデンシャルスタッフィングおよび自動化悪用対策 (Credential Stuffing & Automated Abuse Defense)](#クレデンシャルスタッフィングおよび自動化悪用対策-credential-stuffing-automated-abuse-defense)
+- [仮想パッチとエッジ補償統制 (Virtual Patching & Compensating Edge Controls)](#仮想パッチとエッジ補償統制-virtual-patching-compensating-edge-controls)
 
 ---
 
@@ -48,7 +52,7 @@ tags:
 
 **タグ:** `security` `architecture` `iam`
 
-**関連用語:** [ロールベースアクセス制御（RBAC）](./authentication-and-access-control.md#ロールベースアクセス制御rbac-role-based-access-control-rbac) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [ディストロレスイメージ](../devops/containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [非Rootコンテナ実行ユーザー](../devops/containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [プロンプトインジェクション防御](../ai-engineering/evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [モデルコンテキストプロトコル（MCP）](../ai-engineering/agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp)
+**関連用語:** [ロールベースアクセス制御（RBAC）](./authentication-and-access-control.md#ロールベースアクセス制御rbac-role-based-access-control-rbac) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [ディストロレスイメージ](../devops/containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [非Rootコンテナ実行ユーザー](../devops/containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [プロンプトインジェクション防御](../ai-engineering/evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [モデルコンテキストプロトコル（MCP）](../ai-engineering/agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [早すぎる権限リクエストの壁](../ui-ux/failure-modes-and-anti-patterns.md#早すぎる権限リクエストの壁-premature-permission-wall) · [Policy as Code（OPA／Kyvernoゲート）](../devops/ci-cd-pipelines.md#policy-as-codeopakyvernoゲート-policy-as-code-opa-kyverno-gates) · [過剰なエージェンシー（OWASP LLM06）](../ai-engineering/failure-modes-and-anti-patterns.md#過剰なエージェンシーowasp-llm06-excessive-agency-owasp-llm06)
 
 ---
 
@@ -64,7 +68,7 @@ tags:
 
 **タグ:** `security` `architecture` `hardening`
 
-**関連用語:** [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [プロンプトインジェクション防御](../ai-engineering/evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense)
+**関連用語:** [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [プロンプトインジェクション防御](../ai-engineering/evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [ゲートキーパーパターン（Gatekeeper）](../backend/api-design.md#ゲートキーパーパターンgatekeeper-gatekeeper-pattern) · [システムプロンプト漏洩（OWASP LLM07）](../ai-engineering/failure-modes-and-anti-patterns.md#システムプロンプト漏洩owasp-llm07-system-prompt-leakage-owasp-llm07) · [UDP増幅攻撃と送信元偽装フラッド脆弱性](../game-dev/failure-modes.md#udp増幅攻撃と送信元偽装フラッド脆弱性-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -80,7 +84,7 @@ tags:
 
 **タグ:** `security` `supply-chain` `compliance`
 
-**関連用語:** [厳格なロックファイルとハッシュ固定](./hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [バイナリ認可とアドミッション制御](./hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [SAST・DASTセキュリティゲート](./hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [イメージダイジェスト固定](../devops/containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+**関連用語:** [厳格なロックファイルとハッシュ固定](./hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [バイナリ認可とアドミッション制御](./hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [SAST・DASTセキュリティゲート](./hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [イメージダイジェスト固定](../devops/containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates) · [ビルド・リリース・実行ステージの厳格分離](../devops/ci-cd-pipelines.md#ビルドリリース実行ステージの厳格分離-strict-build-release-run-stage-separation) · [LLMサプライチェーン脆弱性（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 
 ---
 
@@ -96,7 +100,7 @@ DockerfileとCIの依存関係インストールを強化してください。`n
 
 **タグ:** `security` `supply-chain` `ci-cd`
 
-**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [依存関係混乱（Dependency Confusion）対策](./hardening-and-supply-chain.md#依存関係混乱dependency-confusion対策-dependency-confusion-defense) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [ハーメティックビルド](../devops/ci-cd-pipelines.md#ハーメティックビルド-hermetic-build) · [パイプラインキャッシュ戦略](../devops/ci-cd-pipelines.md#パイプラインキャッシュ戦略-pipeline-artifact-dependency-caching) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [依存関係混乱（Dependency Confusion）対策](./hardening-and-supply-chain.md#依存関係混乱dependency-confusion対策-dependency-confusion-defense) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [ハーメティックビルド](../devops/ci-cd-pipelines.md#ハーメティックビルド-hermetic-build) · [パイプラインキャッシュ戦略](../devops/ci-cd-pipelines.md#パイプラインキャッシュ戦略-pipeline-artifact-dependency-caching) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates) · [LLMサプライチェーン脆弱性（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 
 ---
 
@@ -112,7 +116,7 @@ Kubernetes Deploymentの全コンテナの `securityContext` を強化してく�
 
 **タグ:** `security` `containers` `kernel`
 
-**関連用語:** [ディストロレスイメージ](../devops/containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [信頼できないコードのサンドボックス実行](./hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [非Rootコンテナ実行ユーザー](../devops/containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [ツール実行サンドボックス隔離](../ai-engineering/agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing)
+**関連用語:** [ディストロレスイメージ](../devops/containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [信頼できないコードのサンドボックス実行](./hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [非Rootコンテナ実行ユーザー](../devops/containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [ツール実行サンドボックス隔離](../ai-engineering/agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [eBPFカーネルレベル可観測性とネットワーキング](../devops/observability-and-sre.md#ebpfカーネルレベル可観測性とネットワーキング-ebpf-kernel-level-observability-networking)
 
 ---
 
@@ -144,7 +148,7 @@ Kubernetes Deploymentの全コンテナの `securityContext` を強化してく�
 
 **タグ:** `security` `supply-chain` `zero-trust`
 
-**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [可変タグドリフト（`:latest` アンチパターン）](../devops/failure-modes-and-anti-patterns.md#可変タグドリフトlatest-アンチパターン-mutable-tag-drift-latest-anti-pattern)
+**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [可変タグドリフト（`:latest` アンチパターン）](../devops/failure-modes-and-anti-patterns.md#可変タグドリフトlatest-アンチパターン-mutable-tag-drift-latest-anti-pattern) · [Policy as Code（OPA／Kyvernoゲート）](../devops/ci-cd-pipelines.md#policy-as-codeopakyvernoゲート-policy-as-code-opa-kyverno-gates)
 
 ---
 
@@ -176,7 +180,7 @@ PRのブロッキングチェックとしてSemgrep（OWASP Top 10およびカ�
 
 **タグ:** `security` `auditing` `compliance`
 
-**関連用語:** [スコープ限定なりすましと監査証跡](./authentication-and-access-control.md#スコープ限定なりすましと監査証跡-scoped-impersonation-audit-trail) · [構造化ログのPII・シークレットマスキング](./cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [追記専用監査ログテーブル](../backend/database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [複式簿記レジャーモデリング](../backend/database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling)
+**関連用語:** [スコープ限定なりすましと監査証跡](./authentication-and-access-control.md#スコープ限定なりすましと監査証跡-scoped-impersonation-audit-trail) · [構造化ログのPII・シークレットマスキング](./cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [追記専用監査ログテーブル](../backend/database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [複式簿記レジャーモデリング](../backend/database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [ログストリーム分離（非バッファ `stdout`/`stderr` 出力）](../devops/observability-and-sre.md#ログストリーム分離非バッファ-stdoutstderr-出力-log-stream-decoupling-unbuffered-stdoutstderr) · [データおよびモデルポイズニング（OWASP LLM04）](../ai-engineering/failure-modes-and-anti-patterns.md#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04)
 
 ---
 
@@ -192,7 +196,7 @@ Kubernetes名前空間にゼロトラストネットワーキングを適用し�
 
 **タグ:** `security` `network` `zero-trust`
 
-**関連用語:** [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [Kubernetes NetworkPolicy](../devops/containers-and-orchestration.md#kubernetes-networkpolicy) · [サイドカーパターン](../devops/containers-and-orchestration.md#サイドカーパターン-sidecar-pattern)
+**関連用語:** [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [Kubernetes NetworkPolicy](../devops/containers-and-orchestration.md#kubernetes-networkpolicy) · [サイドカーパターン](../devops/containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [eBPFカーネルレベル可観測性とネットワーキング](../devops/observability-and-sre.md#ebpfカーネルレベル可観測性とネットワーキング-ebpf-kernel-level-observability-networking)
 
 ---
 
@@ -224,7 +228,7 @@ Kubernetes名前空間にゼロトラストネットワーキングを適用し�
 
 **タグ:** `security` `isolation` `runtime`
 
-**関連用語:** [SeccompとLinuxケーパビリティ削除](./hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [ツール実行サンドボックス隔離](../ai-engineering/agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing)
+**関連用語:** [SeccompとLinuxケーパビリティ削除](./hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [ツール実行サンドボックス隔離](../ai-engineering/agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [プログラマティックツール呼び出し（Programmatic Tool Calling）](../ai-engineering/agent-workflows.md#プログラマティックツール呼び出しprogrammatic-tool-calling-programmatic-tool-calling) · [ゲームプレイ・バイトコードVM](../game-dev/engine-architecture.md#ゲームプレイバイトコードvm-gameplay-bytecode-vm)
 
 ---
 
@@ -240,7 +244,7 @@ Webhookおよび課金アーキテクチャの実装前に、すべての信頼�
 
 **タグ:** `security` `architecture` `threat-modeling`
 
-**関連用語:** [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [SAST・DASTセキュリティゲート](./hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [自動レッドチーミング](../ai-engineering/evaluation-and-guardrails.md#自動レッドチーミング-automated-red-teaming)
+**関連用語:** [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [SAST・DASTセキュリティゲート](./hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [自動レッドチーミング](../ai-engineering/evaluation-and-guardrails.md#自動レッドチーミング-automated-red-teaming) · [データおよびモデルポイズニング（OWASP LLM04）](../ai-engineering/failure-modes-and-anti-patterns.md#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04)
 
 ---
 
@@ -305,3 +309,67 @@ RFC 9116準拠の `/.well-known/security.txt` をHTTPS・`Content-Type: text/pla
 **タグ:** `security` `ci-cd` `supply-chain`
 
 **関連用語:** [バイナリ認可とアドミッション制御](./hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [OIDCワークロードID連携](../devops/ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [CIビルドキャッシュ汚染とブランチ間混入](../devops/failure-modes-and-anti-patterns.md#ciビルドキャッシュ汚染とブランチ間混入-ci-build-cache-poisoning-cross-branch-contamination)
+
+---
+
+## サーバー側ドキュメント・メディアレンダラーのサンドボックス化 (Server-Side Document & Media Renderer Sandboxing)
+
+信頼できないHTML→PDF・SVG・Office・画像・動画変換エンジン（Headless Chromium・ImageMagick・Ghostscript・FFmpeg等）を、外部通信遮断・ローカルファイル参照無効・厳格なCPU/メモリ/時間上限付きの一時サンドボックスへ隔離し、SSRFやパーサーRCEを防ぐ手法。
+
+**プロンプト例:**
+
+```text
+HTML→PDF生成と画像処理ワーカーをサンドボックス化してください。Headless ChromiumとImageMagickを外部通信・メタデータ遮断の一時コンテナで実行し、リクエスト遮断と厳格な `policy.xml` で `file://`・外部URL取得を禁止し、読み取り専用ルートFSと10秒タイムアウト・512MB上限を強制してください。
+```
+
+**タグ:** `security` `sandboxing` `infrastructure`
+
+**関連用語:** [信頼できないコードのサンドボックス実行](./hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [安全なファイルアップロード検証とサンドボックス化](./web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [SSRF対策と送信先許可リスト](./web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [SeccompとLinuxケーパビリティ削除](./hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [検疫パターン（Quarantine Pattern）](../backend/system-architecture.md#検疫パターンquarantine-pattern-quarantine-pattern) · [非Rootコンテナ実行ユーザー](../devops/containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [ディストロレスイメージ](../devops/containers-and-orchestration.md#ディストロレスイメージ-distroless-image)
+
+---
+
+## gRPCトランスポート・メッセージサイズ・ストリーム強化 (gRPC Transport, Message-Size & Stream Hardening)
+
+従来のHTTP WAFが効かないgRPCサービスに対し、TLS/mTLSの強制、UnaryとStreaming両方のフェイルクローズ認可インターセプタ、`MaxRecvMsgSize`・同時ストリーム数上限、Protobuf検証、本番環境でのリフレクション無効化を徹底する手法。
+
+**プロンプト例:**
+
+```text
+gRPCサーバーをハードニングしてください。mTLSを強制し、Unary・Stream両方のインターセプタで呼び出し元認証とメソッド単位の認可を検証し、`MaxRecvMsgSize` を2MB・`MaxConcurrentStreams` を100に制限し、全RPCにデッドラインと `protovalidate` 検証を必須化、本番ではリフレクションを無効化してください。
+```
+
+**タグ:** `security` `grpc` `api`
+
+**関連用語:** [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [gRPCストリーミング](../backend/api-design.md#grpcストリーミング-grpc-streaming) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure)
+
+---
+
+## クレデンシャルスタッフィングおよび自動化悪用対策 (Credential Stuffing & Automated Abuse Defense)
+
+分散型ボットネットによるリスト型攻撃に対し、アカウント・IP・サブネット単位のスライディングウィンドウ制限、段階的遅延、漏洩パスワード検査、TLS/クライアント指紋分析、MFA/パスキーを多層適用し、正規ユーザーのロックアウトDoSを避けつつ防御する設計。
+
+**プロンプト例:**
+
+```text
+`POST /auth/login` に多層クレデンシャルスタッフィング対策を実装してください。永久ロックアウトを避けて `(ip, subnet, normalized_email)` 単位のスライディングウィンドウ制限と指数バックオフを適用し、異常なASN・端末指紋ではMFA/WebAuthnを要求し、k-匿名性漏洩パスワード拒否と構造化メトリクスを追加してください。
+```
+
+**タグ:** `security` `authentication` `anti-abuse`
+
+**関連用語:** [アカウント列挙対策](./web-and-api-defense.md#アカウント列挙対策-account-enumeration-defense) · [k-匿名性による漏洩パスワード検査](./cryptography-and-secrets.md#k-匿名性による漏洩パスワード検査-k-anonymity-breached-password-screening) · [WebAuthnとパスキー（Passkeys）](./authentication-and-access-control.md#webauthnとパスキーpasskeys-webauthn-passkeys) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing)
+
+---
+
+## 仮想パッチとエッジ補償統制 (Virtual Patching & Compensating Edge Controls)
+
+新規公表された脆弱性（CVE）の根本修正を開発・検証・展開する間、WAF・APIゲートウェイ・リバースプロキシへ限定的な一時検査ルールを即時適用して悪用を遮断し、必ず失効チケットを紐付けて技術的負債化を防ぐ運用手法。
+
+**プロンプト例:**
+
+```text
+`/api/v1/export` のCVE-YYYY-NNNN悪用を遮断するCloudflare WAF／Envoy向け仮想パッチルールを作成してください。攻撃シグネチャに合致する不正 `template` パラメータをまず `log` モードと擬似攻撃テストで検証してから `block` へ切り替え、根本修正PRに紐づく削除期限を付与してください。
+```
+
+**タグ:** `security` `waf` `incident-response`
+
+**関連用語:** [多層防御（Defense in Depth）](./hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [SAST・DASTセキュリティゲート](./hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [ゲートキーパーパターン（Gatekeeper）](../backend/api-design.md#ゲートキーパーパターンgatekeeper-gatekeeper-pattern) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment)

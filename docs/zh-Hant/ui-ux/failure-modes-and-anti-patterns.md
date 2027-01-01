@@ -34,6 +34,9 @@ tags:
 - [盲目文字截斷（無法還原的省略號） (Blind Text Truncation (Unrecoverable Ellipsis))](#盲目文字截斷無法還原的省略號-blind-text-truncation-unrecoverable-ellipsis)
 - [無說明停用按鈕之謎 (Disabled Control Without Explanation)](#無說明停用按鈕之謎-disabled-control-without-explanation)
 - [RTL 與雙向文字排版破版 (RTL & Bidirectional (BiDi) Layout Breakage)](#rtl-與雙向文字排版破版-rtl-bidirectional-bidi-layout-breakage)
+- [過度模態化（濫用阻斷式對話框） (Unjustified Modality (Overusing Blocking Dialogs))](#過度模態化濫用阻斷式對話框-unjustified-modality-overusing-blocking-dialogs)
+- [過早權限請求牆 (Premature Permission Wall)](#過早權限請求牆-premature-permission-wall)
+- [連鎖氣泡彈窗陷阱 (Cascading Popover Trap)](#連鎖氣泡彈窗陷阱-cascading-popover-trap)
 
 ---
 
@@ -129,7 +132,7 @@ tags:
 
 **標籤:** `failure-mode` `navigation` `search`
 
-**相關術語:** [資訊氣味](./information-architecture-and-systems.md#資訊氣味-information-scent) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [分面搜尋](./interaction-patterns.md#分面搜尋-faceted-search) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) · [前進後退快取失效與恢復陷阱（bfcache Invalidation）](../frontend/failure-modes-and-anti-patterns.md#前進後退快取失效與恢復陷阱bfcache-invalidation-backforward-cache-bfcache-invalidation)
+**相關術語:** [資訊氣味](./information-architecture-and-systems.md#資訊氣味-information-scent) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [分面搜尋](./interaction-patterns.md#分面搜尋-faceted-search) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) · [前進後退快取失效與恢復陷阱（bfcache Invalidation）](../frontend/failure-modes-and-anti-patterns.md#前進後退快取失效與恢復陷阱bfcache-invalidation-backforward-cache-bfcache-invalidation) · [無障礙無限動態流模式（`role="feed"`）](../frontend/accessibility-engineering.md#無障礙無限動態流模式rolefeed-accessible-infinite-feed-pattern-rolefeed)
 
 ---
 
@@ -322,3 +325,51 @@ tags:
 **標籤:** `edge-case` `internationalization` `layout`
 
 **相關術語:** [極端邊界介面壓力測試](./information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [視覺對齊](./visual-hierarchy-and-layout.md#視覺對齊-optical-alignment) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [內容優先級重排](./visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) · [物理方向 CSS 與譯文膨脹破版（i18n／RTL 邊界案例）](../frontend/failure-modes-and-anti-patterns.md#物理方向-css-與譯文膨脹破版i18nrtl-邊界案例-physical-css-text-expansion-breakage-i18nrtl-edge-case) · [Unicode 與語系邊界測試](../testing/failure-modes-and-anti-patterns.md#unicode-與語系邊界測試-unicode-locale-edge-case-testing)
+
+---
+
+## 過度模態化（濫用阻斷式對話框） (Unjustified Modality (Overusing Blocking Dialogs))
+
+對日常、非關鍵或可復原的操作（例如封存項目或顯示一般通知）濫用會鎖定背景的模態警告框或遮罩視窗，強行打斷使用者節奏，而未採用非模態工作表、行內回饋或可復原提示條。
+
+**Prompt 範例:**
+
+```text
+請消除收件匣與設定流程中的過度模態化（Unjustified Modality）：將「確定封存信件？」與「儲存成功！」等阻斷式彈窗改為即時更新並搭配可復原提示條，僅對不可逆的高風險操作保留模態警告。
+```
+
+**標籤:** `anti-pattern` `interaction` `ux`
+
+**相關術語:** [彈窗疊彈窗反模式](./failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal) · [確認疲勞（反射性略過）](./failure-modes-and-anti-patterns.md#確認疲勞反射性略過-confirmation-fatigue-reflexive-dismissal) · [工作表停靠點（可調高度底部工作表）](./interaction-patterns.md#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets) · [可復原操作](./interaction-patterns.md#可復原操作-undoable-action) · [警示對話框（Alert Dialog）與一般彈窗區分](../frontend/accessibility-engineering.md#警示對話框alert-dialog與一般彈窗區分-alert-dialog-vs-standard-modal-dialog) · [HTML `inert` 惰性屬性](../frontend/accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute)
+
+---
+
+## 過早權限請求牆 (Premature Permission Wall)
+
+在使用者首次開啟應用、尚未體驗核心價值或理解用途前就連續彈出系統權限要求（通知、定位、相機、聯絡人），導致使用者反射性拒絕且後續極難從系統設定重新引導開啟。
+
+**Prompt 範例:**
+
+```text
+請移除應用首次啟動時的過早權限請求牆（Premature Permission Wall）：允許使用者在不授權通知與定位的情況下先瀏覽核心功能，僅於使用者主動點擊「附近據點」或「訂閱提醒」時再進行情境式權限引導。
+```
+
+**標籤:** `anti-pattern` `onboarding` `mobile`
+
+**相關術語:** [情境式權限引導](./interaction-patterns.md#情境式權限引導-contextual-permission-priming) · [反暗黑模式設計](./information-architecture-and-systems.md#反暗黑模式設計-anti-dark-pattern-design) · [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege)
+
+---
+
+## 連鎖氣泡彈窗陷阱 (Cascading Popover Trap)
+
+從已開啟的氣泡彈窗（Popover）內部再觸發第二個浮動氣泡或選單，導致點擊外部關閉錯亂、邊緣裁切與鍵盤焦點還原失效；應在單一彈窗內切換子視圖或升級為專用工作表。
+
+**Prompt 範例:**
+
+```text
+請修正表格欄標題選單的連鎖氣泡彈窗陷阱（Cascading Popover Trap）：不要在篩選氣泡內再開啟第二個浮動日期選擇器，改為在同一個氣泡容器內切換附帶返回列表的子視圖，並確保按 Escape 能正確還原焦點。
+```
+
+**標籤:** `anti-pattern` `interaction` `layout`
+
+**相關術語:** [彈窗疊彈窗反模式](./failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal) · [工作表停靠點（可調高度底部工作表）](./interaction-patterns.md#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](../frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [程式化焦點復原](../frontend/accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [堆疊上下文隔離](../frontend/rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [跨 Portal 合成事件冒泡洩漏（Portal Event Bubbling Leak）](../frontend/failure-modes-and-anti-patterns.md#跨-portal-合成事件冒泡洩漏portal-event-bubbling-leak-synthetic-event-bubbling-across-portals) · [無障礙選單按鈕模式（Menu Button）](../frontend/accessibility-engineering.md#無障礙選單按鈕模式menu-button-accessible-menu-button-menubar-pattern)

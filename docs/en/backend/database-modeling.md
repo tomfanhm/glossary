@@ -38,6 +38,8 @@ tags:
 - [DDL Lock Queue Amplification](#ddl-lock-queue-amplification)
 - [Hot Partition (Key Skew) Bottleneck](#hot-partition-key-skew-bottleneck)
 - [Connection Pool Exhaustion & Nested Checkout Deadlock](#connection-pool-exhaustion-nested-checkout-deadlock)
+- [Horizontal Sharding Pattern](#horizontal-sharding-pattern)
+- [Index Table Pattern](#index-table-pattern)
 
 ---
 
@@ -69,7 +71,7 @@ Create a covering index `CREATE INDEX idx_invoices_lookup ON invoices (account_i
 
 **Tags:** `backend` `database` `indexing` `performance`
 
-**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Partial Index](./database-modeling.md#partial-index) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets)
+**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Partial Index](./database-modeling.md#partial-index) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [Hot/Cold Data Splitting](../game-dev/engine-architecture.md#hotcold-data-splitting)
 
 ---
 
@@ -117,7 +119,7 @@ Add an integer `version` column to `inventory_items` and implement optimistic lo
 
 **Tags:** `backend` `database` `concurrency`
 
-**Related Terms:** [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [ETag & Conditional Requests](./api-design.md#etag-conditional-requests) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Deterministic Concurrency Testing](../testing/reliability-and-test-quality.md#deterministic-concurrency-testing)
+**Related Terms:** [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [ETag & Conditional Requests](./api-design.md#etag-conditional-requests) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Deterministic Concurrency Testing](../testing/reliability-and-test-quality.md#deterministic-concurrency-testing) · [Single-Packet Limit-Overrun Race Condition](../security/failure-modes-and-anti-patterns.md#single-packet-limit-overrun-race-condition)
 
 ---
 
@@ -133,7 +135,7 @@ Implement the job-claimer query using `SELECT id, payload FROM jobs WHERE status
 
 **Tags:** `backend` `database` `concurrency`
 
-**Related Terms:** [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling)
+**Related Terms:** [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Single-Packet Limit-Overrun Race Condition](../security/failure-modes-and-anti-patterns.md#single-packet-limit-overrun-race-condition)
 
 ---
 
@@ -149,7 +151,7 @@ Run the seat-reservation transaction at `SERIALIZABLE` isolation to prevent doub
 
 **Tags:** `backend` `database` `transactions` `concurrency`
 
-**Related Terms:** [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Transactional Test Rollback](../testing/test-doubles-and-isolation.md#transactional-test-rollback)
+**Related Terms:** [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Transactional Test Rollback](../testing/test-doubles-and-isolation.md#transactional-test-rollback) · [Database Sandbox](../testing/test-doubles-and-isolation.md#database-sandbox)
 
 ---
 
@@ -165,7 +167,7 @@ Plan an expand-and-contract migration to split `users.full_name` into `first_nam
 
 **Tags:** `backend` `database` `migrations` `reliability`
 
-**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew)
+**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [One-Off Admin & Migration Processes](../devops/deployment-and-release.md#one-off-admin-migration-processes) · [Table Truncation Teardown](../testing/test-doubles-and-isolation.md#table-truncation-teardown)
 
 ---
 
@@ -197,7 +199,7 @@ Design an append-only `audit_logs` table storing `(id, tenant_id, actor_id, enti
 
 **Tags:** `backend` `database` `compliance` `modeling`
 
-**Related Terms:** [Soft Delete](./database-modeling.md#soft-delete) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Table Partitioning](./database-modeling.md#table-partitioning) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging) · [Scoped Impersonation & Audit Trail](../security/authentication-and-access-control.md#scoped-impersonation-audit-trail)
+**Related Terms:** [Soft Delete](./database-modeling.md#soft-delete) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Table Partitioning](./database-modeling.md#table-partitioning) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging) · [Scoped Impersonation & Audit Trail](../security/authentication-and-access-control.md#scoped-impersonation-audit-trail) · [Automated Backup Restore Verification (Data Integrity Drill)](../devops/observability-and-sre.md#automated-backup-restore-verification-data-integrity-drill)
 
 ---
 
@@ -245,7 +247,7 @@ Configure database connection pooling with explicit `max`, `idleTimeoutMillis`, 
 
 **Tags:** `backend` `database` `scalability` `reliability`
 
-**Related Terms:** [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits) · [Object Pooling](../game-dev/mechanics.md#object-pooling)
+**Related Terms:** [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits) · [Object Pooling](../game-dev/mechanics.md#object-pooling) · [Backing Services as Attached Resources](../devops/deployment-and-release.md#backing-services-as-attached-resources) · [Deterministic Backend Subsetting](../devops/containers-and-orchestration.md#deterministic-backend-subsetting) · [Full-Mesh Connection Explosion (`M × N` Scaling Wall)](../devops/failure-modes-and-anti-patterns.md#full-mesh-connection-explosion-m-n-scaling-wall) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)
 
 ---
 
@@ -293,7 +295,7 @@ Model `catalog_items` with typed columns for `(id, tenant_id, sku, price_cents)`
 
 **Tags:** `backend` `database` `modeling` `indexing`
 
-**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting)
+**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting) · [Type Object Pattern (Data-Driven Archetypes)](../game-dev/engine-architecture.md#type-object-pattern-data-driven-archetypes)
 
 ---
 
@@ -389,4 +391,36 @@ Audit `OrderService` for connection pool exhaustion and nested checkout deadlock
 
 **Tags:** `backend` `database` `concurrency` `anti-pattern`
 
-**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Deadlock Prevention & Canonical Lock Ordering](./concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [MVCC Bloat & Vacuum Starvation](./database-modeling.md#mvcc-bloat-vacuum-starvation) · [Conntrack Exhaustion & `ndots:5` DNS Amplification](../devops/failure-modes-and-anti-patterns.md#conntrack-exhaustion-ndots5-dns-amplification)
+**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Deadlock Prevention & Canonical Lock Ordering](./concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [MVCC Bloat & Vacuum Starvation](./database-modeling.md#mvcc-bloat-vacuum-starvation) · [Conntrack Exhaustion & `ndots:5` DNS Amplification](../devops/failure-modes-and-anti-patterns.md#conntrack-exhaustion-ndots5-dns-amplification) · [Deterministic Backend Subsetting](../devops/containers-and-orchestration.md#deterministic-backend-subsetting) · [Full-Mesh Connection Explosion (`M × N` Scaling Wall)](../devops/failure-modes-and-anti-patterns.md#full-mesh-connection-explosion-m-n-scaling-wall) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)
+
+---
+
+## Horizontal Sharding Pattern
+
+Distribute a dataset horizontally across multiple independent database instances (shards) using a shard key and lookup, range, or hash routing strategy to scale write throughput and storage beyond a single node.
+
+**Prompt Example:**
+
+```text
+Design a horizontal sharding layer for `tenant_events` using a lookup shard map keyed by `tenant_id`, routing single-tenant queries directly to the owning shard and rejecting cross-shard joins at the repository layer.
+```
+
+**Tags:** `backend` `database` `scalability` `distributed-systems`
+
+**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning) · [Hot Partition (Key Skew) Bottleneck](./database-modeling.md#hot-partition-key-skew-bottleneck) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Kubernetes Operator Pattern (CRD + Controller)](../devops/containers-and-orchestration.md#kubernetes-operator-pattern-crd-controller) · [Automated Backup Restore Verification (Data Integrity Drill)](../devops/observability-and-sre.md#automated-backup-restore-verification-data-integrity-drill)
+
+---
+
+## Index Table Pattern
+
+Maintain dedicated secondary lookup tables keyed by alternate query attributes when using key-value, wide-column, or sharded stores that lack native secondary indexes, trading write amplification for predictable O(1) reads.
+
+**Prompt Example:**
+
+```text
+Implement the index table pattern for our DynamoDB `orders` table: maintain an `orders_by_customer_status` lookup table updated via DynamoDB Streams so support queries by `(customer_id, status)` avoid full-table scans.
+```
+
+**Tags:** `backend` `database` `performance`
+
+**Related Terms:** [Materialized View](./database-modeling.md#materialized-view) · [Covering Index (Index-Only Scan)](./database-modeling.md#covering-index-index-only-scan) · [CQRS (Command Query Responsibility Segregation)](./system-architecture.md#cqrs-command-query-responsibility-segregation) · [Horizontal Sharding Pattern](./database-modeling.md#horizontal-sharding-pattern)

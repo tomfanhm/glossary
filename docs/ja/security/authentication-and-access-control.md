@@ -34,6 +34,11 @@ tags:
 - [スコープ限定なりすましと監査証跡 (Scoped Impersonation & Audit Trail)](#スコープ限定なりすましと監査証跡-scoped-impersonation-audit-trail)
 - [マルチテナント分離 (Multi-Tenant Isolation)](#マルチテナント分離-multi-tenant-isolation)
 - [スコープ限定APIキーとプレフィックス設計 (Scoped API Keys & Prefixing)](#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing)
+- [OAuth 2.0 Pushed Authorization Requests（PAR） (OAuth 2.0 Pushed Authorization Requests (PAR))](#oauth-20-pushed-authorization-requestspar-oauth-20-pushed-authorization-requests-par)
+- [OAuth 2.0 トークン交換（RFC 8693） (OAuth 2.0 Token Exchange (RFC 8693))](#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+- [トランザクション認可とダイナミックリンキング (Transaction Authorization & Dynamic Linking)](#トランザクション認可とダイナミックリンキング-transaction-authorization-dynamic-linking)
+- [デバイスバインドセッション資格情報（DBSC） (Device-Bound Session Credentials (DBSC))](#デバイスバインドセッション資格情報dbsc-device-bound-session-credentials-dbsc)
+- [厳格なSAMLアサーションおよび署名検証 (Strict SAML Assertion & Signature Validation)](#厳格なsamlアサーションおよび署名検証-strict-saml-assertion-signature-validation)
 
 ---
 
@@ -161,7 +166,7 @@ WebAuthnパスキーの登録・ログインエンドポイントを実装して
 
 **タグ:** `security` `tls` `authentication`
 
-**関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [トークンバインディング（DPoP）](./authentication-and-access-control.md#トークンバインディングdpop-token-binding-dpop) · [サイドカーパターン](../devops/containers-and-orchestration.md#サイドカーパターン-sidecar-pattern)
+**関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [トークンバインディング（DPoP）](./authentication-and-access-control.md#トークンバインディングdpop-token-binding-dpop) · [サイドカーパターン](../devops/containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -193,7 +198,7 @@ OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション
 
 **タグ:** `security` `database` `multi-tenancy`
 
-**関連用語:** [マルチテナント分離](./authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [複合インデックス（左端一致の原則）](../backend/database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
+**関連用語:** [マルチテナント分離](./authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [複合インデックス（左端一致の原則）](../backend/database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [ベクトルおよび埋め込みの脆弱性（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -209,7 +214,7 @@ OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション
 
 **タグ:** `security` `authentication` `mfa`
 
-**関連用語:** [WebAuthnとパスキー（Passkeys）](./authentication-and-access-control.md#webauthnとパスキーpasskeys-webauthn-passkeys) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [破壊的操作の確認](../ui-ux/interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](../ai-engineering/agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval)
+**関連用語:** [WebAuthnとパスキー（Passkeys）](./authentication-and-access-control.md#webauthnとパスキーpasskeys-webauthn-passkeys) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [破壊的操作の確認](../ui-ux/interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](../ai-engineering/agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [コンテキスト型パーミッション・プライミング](../ui-ux/interaction-patterns.md#コンテキスト型パーミッションプライミング-contextual-permission-priming)
 
 ---
 
@@ -225,7 +230,7 @@ OIDCディスカバリとキャッシュ付きJWKS（`kid` ローテーション
 
 **タグ:** `security` `credentials` `zero-trust`
 
-**関連用語:** [リフレッシュトークンローテーションと再利用検知](./authentication-and-access-control.md#リフレッシュトークンローテーションと再利用検知-refresh-token-rotation-reuse-detection) · [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [OIDCワークロードID連携](../devops/ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner)
+**関連用語:** [リフレッシュトークンローテーションと再利用検知](./authentication-and-access-control.md#リフレッシュトークンローテーションと再利用検知-refresh-token-rotation-reuse-detection) · [相互TLS（mTLS）](./authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [OIDCワークロードID連携](../devops/ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner) · [バレーキーパターン（Valet Key）](../backend/api-design.md#バレーキーパターンvalet-key-valet-key-pattern) · [UDP接続トークンとチャレンジレスポンス・ハンドシェイク](../game-dev/networking.md#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -257,7 +262,7 @@ RFC 9449のDPoP証明によりOAuthアクセストークンやリフレッシュ
 
 **タグ:** `security` `authorization` `architecture`
 
-**関連用語:** [ロールベースアクセス制御（RBAC）](./authentication-and-access-control.md#ロールベースアクセス制御rbac-role-based-access-control-rbac) · [属性ベースアクセス制御（ABAC）](./authentication-and-access-control.md#属性ベースアクセス制御abac-attribute-based-access-control-abac) · [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
+**関連用語:** [ロールベースアクセス制御（RBAC）](./authentication-and-access-control.md#ロールベースアクセス制御rbac-role-based-access-control-rbac) · [属性ベースアクセス制御（ABAC）](./authentication-and-access-control.md#属性ベースアクセス制御abac-attribute-based-access-control-abac) · [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [過剰なエージェンシー（OWASP LLM06）](../ai-engineering/failure-modes-and-anti-patterns.md#過剰なエージェンシーowasp-llm06-excessive-agency-owasp-llm06)
 
 ---
 
@@ -305,7 +310,7 @@ RFC 8693の `act` クレームを用いて管理者なりすまし機能（Scope
 
 **タグ:** `security` `multi-tenancy` `architecture`
 
-**関連用語:** [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](./authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](../backend/system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
+**関連用語:** [行レベルセキュリティ（RLS）](./authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](./authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [フェイルクローズ認可](./authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](../backend/system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [権限対応検索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [ベクトルおよび埋め込みの脆弱性（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -322,3 +327,83 @@ RFC 8693の `act` クレームを用いて管理者なりすまし機能（Scope
 **タグ:** `security` `api` `authentication`
 
 **関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ロールベースアクセス制御（RBAC）](./authentication-and-access-control.md#ロールベースアクセス制御rbac-role-based-access-control-rbac) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [モデルコンテキストプロトコル（MCP）](../ai-engineering/agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp)
+
+---
+
+## OAuth 2.0 Pushed Authorization Requests（PAR） (OAuth 2.0 Pushed Authorization Requests (PAR))
+
+クライアントが認証済みバックチャネルの `/par` エンドポイントへ認可パラメータを事前送信し、ブラウザのリダイレクトには短命で不透明な `request_uri` のみを使うことでフロントチャネル改ざんを防ぐOAuth 2.0拡張（RFC 9126）。
+
+**プロンプト例:**
+
+```text
+OAuth 2.0ログインフローをPushed Authorization Requests（PAR）対応にしてください。クライアント認証付きで `client_id`・`redirect_uri`・`scope`・`state`・PKCE `code_challenge` を `pushed_authorization_request_endpoint` へPOSTし、ブラウザには `client_id` と返却された `request_uri` のみでリダイレクトしてください。
+```
+
+**タグ:** `security` `oauth` `authentication`
+
+**関連用語:** [PKCE（Proof Key for Code Exchange）](./authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [OAuthミックスアップ攻撃とログインCSRF](./failure-modes-and-anti-patterns.md#oauthミックスアップ攻撃とログインcsrf-oauth-mix-up-login-csrf) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
+
+---
+
+## OAuth 2.0 トークン交換（RFC 8693） (OAuth 2.0 Token Exchange (RFC 8693))
+
+受信したエンドユーザーのアクセストークンをSTSで受け渡し先限定の最小権限トークンへ交換する標準プロトコル。マイクロサービス間での過剰権限トークン転送や混乱した代理人問題を防止する。
+
+**プロンプト例:**
+
+```text
+APIゲートウェイから請求サービスへの生Bearerトークン転送をOAuth 2.0 Token Exchange（RFC 8693）に置き換えてください。受信JWTを `aud: billing-service` と `scope: invoices:read` に限定した有効期限2分のトークンへ交換し、呼び出し元サービスを `act` クレームに記録してください。
+```
+
+**タグ:** `security` `oauth` `microservices`
+
+**関連用語:** [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [混乱した使節問題（Confused Deputy Problem）](./failure-modes-and-anti-patterns.md#混乱した使節問題confused-deputy-problem-confused-deputy-problem) · [スコープ限定なりすましと監査証跡](./authentication-and-access-control.md#スコープ限定なりすましと監査証跡-scoped-impersonation-audit-trail) · [ゼロトラストサービス間ネットワーキング](./hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [サービスメッシュ（コントロールプレーン／データプレーン）](../devops/containers-and-orchestration.md#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane) · [過剰なエージェンシー（OWASP LLM06）](../ai-engineering/failure-modes-and-anti-patterns.md#過剰なエージェンシーowasp-llm06-excessive-agency-owasp-llm06) · [エージェントツールの混乱した代理人問題（Confused Deputy）](../ai-engineering/failure-modes-and-anti-patterns.md#エージェントツールの混乱した代理人問題confused-deputy-confused-deputy-in-agent-tooling)
+
+---
+
+## トランザクション認可とダイナミックリンキング (Transaction Authorization & Dynamic Linking)
+
+送金先・金額・通貨・Nonceなどの高リスク取引パラメータそのものに一回限りの暗号学的承認（WebAuthnチャレンジや署名付きOTP）を紐付け、承認後のパラメータ改ざんを構造的に防ぐ仕組み。
+
+**プロンプト例:**
+
+```text
+送金処理にダイナミックリンキングを実装してください。サーバー側で `SHA-256(transferId || payeeId || amountCents || currency || nonce)` からWebAuthnチャレンジを生成し、承認画面に取引内容を明示したうえで、実行前に署名済みチャレンジと未確定トランザクションの一致を検証してください。
+```
+
+**タグ:** `security` `authentication` `payments`
+
+**関連用語:** [ステップアップ認証](./authentication-and-access-control.md#ステップアップ認証-step-up-authentication) · [WebAuthnとパスキー（Passkeys）](./authentication-and-access-control.md#webauthnとパスキーpasskeys-webauthn-passkeys) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures)
+
+---
+
+## デバイスバインドセッション資格情報（DBSC） (Device-Bound Session Credentials (DBSC))
+
+短命なセッションCookieをユーザー端末のハードウェア保護された非対称鍵ペアに紐付け、セッション更新時に署名付き所持証明を要求することで、インフォスティーラー等によるCookie窃取・再利用を無力化する防御技術。
+
+**プロンプト例:**
+
+```text
+短命セッションCookieと組み合わせてDBSC（Device-Bound Session Credentials）を実装してください。ログイン時に `Sec-Session-Registration` で端末公開鍵を登録し、有効期限10分のCookieを発行し、`/auth/session-refresh` で署名済みチャレンジを検証したときのみ更新してください。
+```
+
+**タグ:** `security` `session-management` `authentication`
+
+**関連用語:** [トークンバインディング（DPoP）](./authentication-and-access-control.md#トークンバインディングdpop-token-binding-dpop) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [Cookieプレフィックス強化（`__Host-`・`__Secure-`）](./web-and-api-defense.md#cookieプレフィックス強化host-secure--cookie-prefixes-host--secure-) · [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [タブ間状態同期](../frontend/state-and-data-fetching.md#タブ間状態同期-cross-tab-state-synchronization)
+
+---
+
+## 厳格なSAMLアサーションおよび署名検証 (Strict SAML Assertion & Signature Validation)
+
+エンタープライズSAML SSOにおけるXML署名ラッピング（XSW）、コメント挿入によるなりすまし、アサーションリプレイを防ぐため、実際に参照する `<Assertion>` ノードへの署名範囲確認と `InResponseTo`・`Audience`・`NotOnOrAfter`・リプレイキャッシュ検証を徹底する対策。
+
+**プロンプト例:**
+
+```text
+SAML 2.0 SPのコールバック処理を強化してください。外部XMLエンティティを無効化し、固定したIdP証明書で実際にID抽出に使う `<Assertion>` ノードのXMLDSig署名を検証し、`NameID` 内のコメントを拒否、`Audience`・`Recipient`・`NotOnOrAfter` とRedisによるAssertion IDリプレイ防止を実装してください。
+```
+
+**タグ:** `security` `sso` `authentication`
+
+**関連用語:** [XXE（XML外部エンティティ攻撃）とBillion Laughs](./failure-modes-and-anti-patterns.md#xxexml外部エンティティ攻撃とbillion-laughs-xxe-xml-external-entity-billion-laughs) · [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection)

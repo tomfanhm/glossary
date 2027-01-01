@@ -459,6 +459,9 @@ terms:
       - data-and-model-poisoning
       - metadata-filtering
       - indirect-prompt-injection
+      - tenant-isolation
+      - row-level-security
+      - pii-redaction-logging
     translations:
       en:
         name: Vector & Embedding Weaknesses (OWASP LLM08)
@@ -485,6 +488,8 @@ terms:
       - context-engineering
       - artifact-pass-by-reference
       - retrieval-noise-drowning
+      - progressive-disclosure
+      - cache-aside
     translations:
       en:
         name: Just-in-Time Context Retrieval

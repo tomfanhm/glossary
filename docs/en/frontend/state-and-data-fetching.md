@@ -131,7 +131,7 @@ Replace the five boolean flags in the multi-step payment modal with an explicit 
 
 **Tags:** `frontend` `state-management` `architecture`
 
-**Related Terms:** [Discriminated Union State](./state-and-data-fetching.md#discriminated-union-state) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix) · [Model-Based / State Machine Testing](../testing/boundary-and-contract-testing.md#model-based-state-machine-testing) · [State Machine](../game-dev/mechanics.md#state-machine)
+**Related Terms:** [Discriminated Union State](./state-and-data-fetching.md#discriminated-union-state) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix) · [Model-Based / State Machine Testing](../testing/boundary-and-contract-testing.md#model-based-state-machine-testing) · [State Machine](../game-dev/mechanics.md#state-machine) · [Hierarchical State Machine (HSM)](../game-dev/engine-architecture.md#hierarchical-state-machine-hsm) · [Pushdown Automaton (State Stack)](../game-dev/engine-architecture.md#pushdown-automaton-state-stack)
 
 ---
 
@@ -211,7 +211,7 @@ Eliminate the 3-step request waterfall on `/projects/:id` by hoisting the projec
 
 **Tags:** `frontend` `performance` `data-fetching`
 
-**Related Terms:** [Request Deduplication](./state-and-data-fetching.md#request-deduplication) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Speculative Prefetching](./performance.md#speculative-prefetching)
+**Related Terms:** [Request Deduplication](./state-and-data-fetching.md#request-deduplication) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Speculative Prefetching](./performance.md#speculative-prefetching) · [Gateway Aggregation Pattern](../backend/api-design.md#gateway-aggregation-pattern)
 
 ---
 
@@ -243,7 +243,7 @@ Implement schema-driven validation for the signup form using a shared Zod schema
 
 **Tags:** `frontend` `forms` `typescript`
 
-**Related Terms:** [Controlled vs. Uncontrolled Inputs](./state-and-data-fetching.md#controlled-vs-uncontrolled-inputs) · [Inline Validation](../ui-ux/interaction-patterns.md#inline-validation) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Premature Validation (Reward Early, Punish Late)](../ui-ux/failure-modes-and-anti-patterns.md#premature-validation-reward-early-punish-late) · [Unsaved Changes Loss (Dirty-State Guard)](../ui-ux/failure-modes-and-anti-patterns.md#unsaved-changes-loss-dirty-state-guard)
+**Related Terms:** [Controlled vs. Uncontrolled Inputs](./state-and-data-fetching.md#controlled-vs-uncontrolled-inputs) · [Inline Validation](../ui-ux/interaction-patterns.md#inline-validation) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Premature Validation (Reward Early, Punish Late)](../ui-ux/failure-modes-and-anti-patterns.md#premature-validation-reward-early-punish-late) · [Unsaved Changes Loss (Dirty-State Guard)](../ui-ux/failure-modes-and-anti-patterns.md#unsaved-changes-loss-dirty-state-guard) · [Trusted Types API for DOM XSS Prevention](../security/web-and-api-defense.md#trusted-types-api-for-dom-xss-prevention)
 
 ---
 
@@ -291,7 +291,7 @@ Add cross-tab state synchronization via `BroadcastChannel('auth-sync')` so signi
 
 **Tags:** `frontend` `browser-api` `state-management`
 
-**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Insecure `postMessage` Origin Handling](../security/failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling)
+**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Insecure `postMessage` Origin Handling](../security/failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling) · [Device-Bound Session Credentials (DBSC)](../security/authentication-and-access-control.md#device-bound-session-credentials-dbsc)
 
 ---
 
@@ -355,4 +355,4 @@ Build a resilient WebSocket client for live order-book updates with 15s heartbea
 
 **Tags:** `frontend` `realtime` `resilience`
 
-**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Offline Mutation Queue](./state-and-data-fetching.md#offline-mutation-queue) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Reliable UDP (Custom Reliability Layer)](../game-dev/networking.md#reliable-udp-custom-reliability-layer) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
+**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Offline Mutation Queue](./state-and-data-fetching.md#offline-mutation-queue) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Reliable UDP (Custom Reliability Layer)](../game-dev/networking.md#reliable-udp-custom-reliability-layer) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui) · [WebSocket Origin & CSWSH Defense](../security/web-and-api-defense.md#websocket-origin-cswsh-defense)

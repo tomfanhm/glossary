@@ -487,6 +487,8 @@ terms:
       - rk4-integration
       - physics-explosion-and-penetration-jitter
       - fixed-timestep-accumulator
+      - property-based-testing
+      - floating-point-equality-trap
     translations:
       en:
         name: Explicit Euler Energy Blowup (Integrator Instability)
@@ -512,6 +514,9 @@ terms:
       - udp-connect-token-and-challenge
       - authoritative-server
       - bandwidth-flooding-and-packet-fragmentation
+      - ip-spoofing-proxy-header-trust
+      - rate-limiting
+      - defense-in-depth
     translations:
       en:
         name: UDP Amplification & Spoofed-Source Flood

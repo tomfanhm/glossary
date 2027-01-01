@@ -36,6 +36,12 @@ tags:
 - [Inline Validation](#inline-validation)
 - [Actionable Error State](#actionable-error-state)
 - [Spatial Continuity](#spatial-continuity)
+- [Sheet Detents (Resizable Bottom Sheets)](#sheet-detents-resizable-bottom-sheets)
+- [Container Transform Transition](#container-transform-transition)
+- [Shared Axis Transition](#shared-axis-transition)
+- [Predictive Back Navigation](#predictive-back-navigation)
+- [Spring-Loaded Navigation Targets](#spring-loaded-navigation-targets)
+- [Contextual Permission Priming](#contextual-permission-priming)
 
 ---
 
@@ -51,7 +57,7 @@ Refactor the settings form using progressive disclosure: show only the 3 basic f
 
 **Tags:** `ux` `information-architecture` `forms`
 
-**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Empty State](./interaction-patterns.md#empty-state) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Disclosure & Accordion Semantics](../frontend/accessibility-engineering.md#disclosure-accordion-semantics) · [Progressive Tool Disclosure](../ai-engineering/agent-workflows.md#progressive-tool-disclosure)
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Empty State](./interaction-patterns.md#empty-state) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Disclosure & Accordion Semantics](../frontend/accessibility-engineering.md#disclosure-accordion-semantics) · [Progressive Tool Disclosure](../ai-engineering/agent-workflows.md#progressive-tool-disclosure) · [Tabs: Automatic vs. Manual Activation](../frontend/accessibility-engineering.md#tabs-automatic-vs-manual-activation) · [Accessible Tree View & Treegrid Pattern](../frontend/accessibility-engineering.md#accessible-tree-view-treegrid-pattern) · [Import on Interaction](../frontend/performance.md#import-on-interaction) · [Just-in-Time Context Retrieval](../ai-engineering/rag-and-retrieval.md#just-in-time-context-retrieval)
 
 ---
 
@@ -83,7 +89,7 @@ Replace the full-page loading spinner on the user profile page with a skeleton s
 
 **Tags:** `ux` `loading` `perceived-performance`
 
-**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Suspense Boundary](../frontend/rendering-and-architecture.md#suspense-boundary)
+**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Suspense Boundary](../frontend/rendering-and-architecture.md#suspense-boundary) · [Accessible Infinite Feed Pattern (`role="feed"`)](../frontend/accessibility-engineering.md#accessible-infinite-feed-pattern-rolefeed) · [Third-Party Facade Pattern](../frontend/performance.md#third-party-facade-pattern)
 
 ---
 
@@ -163,7 +169,7 @@ Add a contextual toolbar above selected text in the rich-text editor offering bo
 
 **Tags:** `ux` `editing` `progressive-disclosure`
 
-**Related Terms:** [Bulk Actions](./interaction-patterns.md#bulk-actions) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure)
+**Related Terms:** [Bulk Actions](./interaction-patterns.md#bulk-actions) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Accessible Menu Button & Menubar Pattern](../frontend/accessibility-engineering.md#accessible-menu-button-menubar-pattern)
 
 ---
 
@@ -179,7 +185,7 @@ Implement a destructive confirmation dialog for deleting a workspace: require th
 
 **Tags:** `ux` `safety` `friction`
 
-**Related Terms:** [Undoable Action](./interaction-patterns.md#undoable-action) · [Actionable Error State](./interaction-patterns.md#actionable-error-state) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Human-in-the-Loop (HITL) Approval](../ai-engineering/agent-workflows.md#human-in-the-loop-hitl-approval)
+**Related Terms:** [Undoable Action](./interaction-patterns.md#undoable-action) · [Actionable Error State](./interaction-patterns.md#actionable-error-state) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Human-in-the-Loop (HITL) Approval](../ai-engineering/agent-workflows.md#human-in-the-loop-hitl-approval) · [Alert Dialog vs. Standard Modal Dialog](../frontend/accessibility-engineering.md#alert-dialog-vs-standard-modal-dialog)
 
 ---
 
@@ -211,7 +217,7 @@ Upgrade the calendar scheduler with direct manipulation so users can drag event 
 
 **Tags:** `ux` `interaction` `usability`
 
-**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Spatial Continuity](./interaction-patterns.md#spatial-continuity)
+**Related Terms:** [Affordance](./interaction-patterns.md#affordance) · [Inline Editing](./interaction-patterns.md#inline-editing) · [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Accessible Slider & Multi-Thumb Range Pattern](../frontend/accessibility-engineering.md#accessible-slider-multi-thumb-range-pattern)
 
 ---
 
@@ -243,7 +249,7 @@ Build a faceted search sidebar for the catalog with multi-select category, price
 
 **Tags:** `ux` `search` `filtering`
 
-**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Empty State](./interaction-patterns.md#empty-state) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Structured Query Filtering & Sorting](../backend/api-design.md#structured-query-filtering-sorting)
+**Related Terms:** [Command Palette](./interaction-patterns.md#command-palette) · [Empty State](./interaction-patterns.md#empty-state) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Structured Query Filtering & Sorting](../backend/api-design.md#structured-query-filtering-sorting) · [Accessible Combobox Pattern](../frontend/accessibility-engineering.md#accessible-combobox-pattern)
 
 ---
 
@@ -339,7 +345,7 @@ Replace the generic 'Something went wrong (500)' alert on checkout with an actio
 
 **Tags:** `ux` `feedback` `resilience`
 
-**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Empty State](./interaction-patterns.md#empty-state) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Error Boundary](../frontend/rendering-and-architecture.md#error-boundary) · [ARIA Live Regions](../frontend/accessibility-engineering.md#aria-live-regions) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457)
+**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Empty State](./interaction-patterns.md#empty-state) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Error Boundary](../frontend/rendering-and-architecture.md#error-boundary) · [ARIA Live Regions](../frontend/accessibility-engineering.md#aria-live-regions) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Structured Refusal Handling](../ai-engineering/llm-integration.md#structured-refusal-handling)
 
 ---
 
@@ -356,3 +362,99 @@ Use spatial continuity when opening a photo gallery item: smoothly expand the th
 **Tags:** `ux` `animation` `navigation`
 
 **Related Terms:** [Micro-interaction](./interaction-patterns.md#micro-interaction) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## Sheet Detents (Resizable Bottom Sheets)
+
+Defining discrete resting heights (e.g., peek, medium, full) with a top grabber handle so users can drag a bottom sheet to expand details or collapse it while keeping the background canvas visible and interactive in nonmodal mode.
+
+**Prompt Example:**
+
+```text
+Implement sheet detents for the mobile map inspector: open nonmodally at a 40% medium detent so the map remains pannable above it, include a visible drag grabber, and snap smoothly between 20% peek, 45% medium, and 92% full detents.
+```
+
+**Tags:** `ux` `mobile` `interaction`
+
+**Related Terms:** [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Supporting Pane Canonical Layout](./visual-hierarchy-and-layout.md#supporting-pane-canonical-layout) · [Safe Area Insets](./visual-hierarchy-and-layout.md#safe-area-insets) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Scroll Chaining & Background Scroll Bleed](../frontend/failure-modes-and-anti-patterns.md#scroll-chaining-background-scroll-bleed)
+
+---
+
+## Container Transform Transition
+
+Morphing a persistent triggering container—such as a card, list item, or floating action button—directly into the destination screen's bounds and layout so users visually track where the opened view originated.
+
+**Prompt Example:**
+
+```text
+Use a container transform transition when opening a note card or tapping the 'Compose' FAB: smoothly interpolate the element's bounds, corner radius, and surface elevation into the full editor view, falling back to a quick cross-fade when prefers-reduced-motion is active.
+```
+
+**Tags:** `ux` `animation` `navigation`
+
+**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [Reduced Motion Adaptation](../frontend/accessibility-engineering.md#reduced-motion-adaptation) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations)
+
+---
+
+## Shared Axis Transition
+
+Animating related views along a unified X, Y, or Z spatial axis—horizontal slides for sequential wizard steps or peer tabs, and subtle Z-axis scale-fades for parent-child drill-downs—to reinforce navigational direction.
+
+**Prompt Example:**
+
+```text
+Apply a shared-axis transition to the multi-step onboarding wizard: slide outgoing and incoming steps together along the X axis with synchronized opacity fades (reversing direction on Back), and keep transitions instant when reduced motion is preferred.
+```
+
+**Tags:** `ux` `animation` `navigation`
+
+**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Reduced Motion Adaptation](../frontend/accessibility-engineering.md#reduced-motion-adaptation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## Predictive Back Navigation
+
+Allowing an in-progress edge-swipe back gesture to interactively scale down the current screen and reveal the previous destination underneath before release, letting users verify or cancel the navigation mid-gesture.
+
+**Prompt Example:**
+
+```text
+Support predictive back navigation in the mobile detail route: bind the horizontal edge-swipe progress to smoothly scale and translate the active view while revealing the previous list view underneath, committing navigation only past a 35% threshold.
+```
+
+**Tags:** `ux` `mobile` `navigation`
+
+**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [Back/Forward Cache (bfcache) Invalidation](../frontend/failure-modes-and-anti-patterns.md#backforward-cache-bfcache-invalidation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## Spring-Loaded Navigation Targets
+
+Enabling drag-and-drop targets—such as collapsed folders, sidebar tabs, or segmented calendar periods—to automatically open or activate after a brief hover dwell while holding a dragged item, eliminating awkward drop-navigate-redrag cycles.
+
+**Prompt Example:**
+
+```text
+Add spring-loaded navigation targets to the file manager sidebar: when a user drags a document over a collapsed folder or workspace tab and hovers for 600ms, pulse the target and auto-expand it so the user can drop directly inside.
+```
+
+**Tags:** `ux` `interaction` `ergonomics`
+
+**Related Terms:** [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Affordance](./interaction-patterns.md#affordance) · [Micro-interaction](./interaction-patterns.md#micro-interaction)
+
+---
+
+## Contextual Permission Priming
+
+Deferring OS or browser permission prompts (camera, notifications, location) until the exact moment the user invokes a dependent feature, preceded by a brief in-app rationale explaining the benefit and offering a graceful decline path.
+
+**Prompt Example:**
+
+```text
+Implement contextual permission priming for push notifications: do not request browser notification access on signup; instead, after the user subscribes to a deployment alert, show a brief inline card explaining why notifications help with 'Enable Alerts' and 'Not Now' actions.
+```
+
+**Tags:** `ux` `onboarding` `trust`
+
+**Related Terms:** [Contextual Onboarding](./interaction-patterns.md#contextual-onboarding) · [UX Microcopy](./information-architecture-and-systems.md#ux-microcopy) · [Anti-Dark-Pattern Design](./information-architecture-and-systems.md#anti-dark-pattern-design) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication)

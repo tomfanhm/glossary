@@ -69,6 +69,7 @@ terms:
       - webhook-signature-verification
       - open-redirect-prevention
       - indirect-prompt-injection
+      - gatekeeper-pattern
     translations:
       en:
         name: SSRF Prevention & Egress Allowlisting
@@ -142,6 +143,7 @@ terms:
       - row-level-security
       - output-encoding-sanitization
       - structured-query-filtering
+      - improper-output-handling
     translations:
       en:
         name: Parameterized Queries & SQL Injection Defense
@@ -165,6 +167,7 @@ terms:
     related:
       - csrf-synchronizer-token
       - http-security-headers
+      - gateway-offloading
     translations:
       en:
         name: Strict CORS Origin Allowlisting
@@ -213,6 +216,7 @@ terms:
       - content-security-policy
       - cors-strict-origin
       - subresource-integrity
+      - gateway-offloading
     translations:
       en:
         name: HTTP Security Headers Hardening
@@ -238,6 +242,7 @@ terms:
       - parameterized-queries
       - form-schema-validation
       - indirect-prompt-injection
+      - improper-output-handling
     translations:
       en:
         name: Context-Aware Output Encoding & HTML Sanitization
@@ -310,6 +315,7 @@ terms:
       - bola-idor-prevention
       - dataloader-batching
       - unbounded-response-payload
+      - denial-of-wallet
     translations:
       en:
         name: GraphQL Depth & Complexity Limiting
@@ -403,6 +409,9 @@ terms:
       - path-traversal-prevention
       - content-security-policy
       - constant-memory-streaming
+      - valet-key-pattern
+      - quarantine-pattern
+      - claim-check-pattern
     translations:
       en:
         name: Secure File Upload Validation & Sandboxing
@@ -452,6 +461,9 @@ terms:
       - content-security-policy
       - output-encoding-sanitization
       - dom-clobbering
+      - improper-output-handling
+      - shadow-dom-encapsulation
+      - form-schema-validation
     translations:
       en:
         name: Trusted Types API for DOM XSS Prevention
@@ -477,6 +489,8 @@ terms:
       - session-fixation-protection
       - subdomain-takeover
       - device-bound-session-credentials
+      - gateway-offloading
+      - theme-and-auth-flicker
     translations:
       en:
         name: Cookie Prefixes (`__Host-` & `__Secure-`)
@@ -501,6 +515,7 @@ terms:
       - csrf-synchronizer-token
       - cors-strict-origin
       - xs-leaks-side-channel
+      - service-worker-caching-strategies
     translations:
       en:
         name: Fetch Metadata Resource Isolation (`Sec-Fetch-*`)
@@ -525,6 +540,8 @@ terms:
       - http-security-headers
       - xs-leaks-side-channel
       - postmessage-origin-bypass
+      - web-worker-offloading
+      - http-early-hints
     translations:
       en:
         name: Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)
@@ -549,6 +566,8 @@ terms:
       - content-security-policy
       - http-security-headers
       - cross-origin-isolation-headers
+      - anti-dark-pattern-design
+      - popover-top-layer
     translations:
       en:
         name: Clickjacking & DoubleClickjacking Defense

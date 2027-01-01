@@ -442,6 +442,7 @@ terms:
       - fixed-timestep-accumulator
       - verlet-integration
       - rk4-integration
+      - floating-point-equality-trap
     translations:
       en:
         name: Semi-Implicit (Symplectic) Euler Integration
@@ -490,6 +491,8 @@ terms:
       - fixed-timestep-accumulator
       - entity-interpolation
       - double-buffered-simulation
+      - request-animation-frame
+      - motion-choreography
     translations:
       en:
         name: Render State Interpolation (Alpha Blending)

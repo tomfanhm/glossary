@@ -36,6 +36,12 @@ tags:
 - [Broken Function Level Authorization (BFLA)](#broken-function-level-authorization-bfla)
 - [Secrets Leakage in Client Bundles & Image Layers](#secrets-leakage-in-client-bundles-image-layers)
 - [Subdomain Takeover (Dangling DNS)](#subdomain-takeover-dangling-dns)
+- [JWT Header Parameter Injection (`jku`, `kid`, `jwk`)](#jwt-header-parameter-injection-jku-kid-jwk)
+- [Client-Side Desync (CSD) & Pause-Based Desync](#client-side-desync-csd-pause-based-desync)
+- [Single-Packet Limit-Overrun Race Condition](#single-packet-limit-overrun-race-condition)
+- [GraphQL Alias & Query Batching Rate-Limit Bypass](#graphql-alias-query-batching-rate-limit-bypass)
+- [Cross-Site Leaks (XS-Leaks)](#cross-site-leaks-xs-leaks)
+- [DNS Rebinding & Time-of-Check IP Bypass](#dns-rebinding-time-of-check-ip-bypass)
 
 ---
 
@@ -147,7 +153,7 @@ Eliminate OS command injection and argument injection in the media converter and
 
 **Tags:** `security` `injection` `anti-pattern`
 
-**Related Terms:** [Parameterized Queries & SQL Injection Defense](./web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [Sandboxed Untrusted Code Execution](./hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Distroless Image](../devops/containers-and-orchestration.md#distroless-image) · [Tool Execution Sandboxing](../ai-engineering/agent-workflows.md#tool-execution-sandboxing)
+**Related Terms:** [Parameterized Queries & SQL Injection Defense](./web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [Sandboxed Untrusted Code Execution](./hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Distroless Image](../devops/containers-and-orchestration.md#distroless-image) · [Tool Execution Sandboxing](../ai-engineering/agent-workflows.md#tool-execution-sandboxing) · [Improper Output Handling Defense](../ai-engineering/evaluation-and-guardrails.md#improper-output-handling-defense)
 
 ---
 
@@ -195,7 +201,7 @@ Harden the archive import extractor against Zip Slip and Decompression Bombs: re
 
 **Tags:** `security` `filesystem` `denial-of-service`
 
-**Related Terms:** [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Secure File Upload Validation & Sandboxing](./web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [Safe Deserialization & Format Hardening](./hardening-and-supply-chain.md#safe-deserialization-format-hardening) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io) · [Non-Root Container User](../devops/containers-and-orchestration.md#non-root-container-user)
+**Related Terms:** [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization) · [Secure File Upload Validation & Sandboxing](./web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [Safe Deserialization & Format Hardening](./hardening-and-supply-chain.md#safe-deserialization-format-hardening) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io) · [Non-Root Container User](../devops/containers-and-orchestration.md#non-root-container-user) · [Quarantine Pattern](../backend/system-architecture.md#quarantine-pattern)
 
 ---
 
@@ -259,7 +265,7 @@ Fix `X-Forwarded-For` IP spoofing in our rate limiter and IP allowlist middlewar
 
 **Tags:** `security` `network` `anti-pattern`
 
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [Tamper-Evident Audit Logging](./hardening-and-supply-chain.md#tamper-evident-audit-logging) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging)
+**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [Tamper-Evident Audit Logging](./hardening-and-supply-chain.md#tamper-evident-audit-logging) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging) · [UDP Amplification & Spoofed-Source Flood](../game-dev/failure-modes.md#udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -339,7 +345,7 @@ Audit our frontend build and Dockerfile for secrets leakage in build artifacts: 
 
 **Tags:** `security` `secrets` `anti-pattern`
 
-**Related Terms:** [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Multi-Stage Docker Build](../devops/containers-and-orchestration.md#multi-stage-docker-build) · [Structured PII & Secret Redaction in Logs](./cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs)
+**Related Terms:** [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Multi-Stage Docker Build](../devops/containers-and-orchestration.md#multi-stage-docker-build) · [Structured PII & Secret Redaction in Logs](./cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [Strict Build, Release, Run Stage Separation](../devops/ci-cd-pipelines.md#strict-build-release-run-stage-separation)
 
 ---
 
@@ -356,3 +362,99 @@ Audit our DNS zones and IaC teardown scripts for Subdomain Takeover risk: remove
 **Tags:** `security` `infrastructure` `edge-case`
 
 **Related Terms:** [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Infrastructure Drift Detection](../devops/deployment-and-release.md#infrastructure-drift-detection) · [Infrastructure as Code (IaC)](../devops/deployment-and-release.md#infrastructure-as-code-iac)
+
+---
+
+## JWT Header Parameter Injection (`jku`, `kid`, `jwk`)
+
+A JWT verification failure mode where a server blindly trusts attacker-controlled header parameters—verifying signatures with an embedded `jwk`, fetching untrusted remote `jku`/`x5u` URLs, or interpolating `kid` into filesystem paths or SQL queries to forge tokens or trigger SSRF/injection.
+
+**Prompt Example:**
+
+```text
+Audit our JWT verification middleware for `jku`, `jwk`, `x5u`, and `kid` header injection: ignore embedded `jwk` and untrusted `jku`/`x5u` headers entirely, resolve signing keys only from a preconfigured allowlisted JWKS map keyed by strict alphanumeric `kid` values, and reject unknown `kid`s immediately.
+```
+
+**Tags:** `security` `jwt` `failure-mode`
+
+**Related Terms:** [JWT Algorithm Confusion (`alg: none` & Key Confusion)](./failure-modes-and-anti-patterns.md#jwt-algorithm-confusion-alg-none-key-confusion) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [SSRF Prevention & Egress Allowlisting](./web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [Path Traversal Prevention & Canonicalization](./web-and-api-defense.md#path-traversal-prevention-canonicalization)
+
+---
+
+## Client-Side Desync (CSD) & Pause-Based Desync
+
+A browser-powered request smuggling failure mode that works even without a reverse proxy: when an endpoint ignores the `Content-Length` body of an HTTP/1.1 request (such as a redirect or static route) and keeps the connection alive, leftover bytes poison the victim browser's subsequent request on the same socket.
+
+**Prompt Example:**
+
+```text
+Audit our HTTP/1.1 edge server and custom handlers for Client-Side Desync: ensure every handler either drains the full request body before responding or sends `Connection: close` on early error/redirect responses, reject bodies on `GET`/`HEAD` requests, and prefer HTTP/2 end-to-end.
+```
+
+**Tags:** `security` `http` `failure-mode`
+
+**Related Terms:** [HTTP Request Smuggling Mitigation](./web-and-api-defense.md#http-request-smuggling-mitigation) · [Web Cache Poisoning & Cache Deception](./failure-modes-and-anti-patterns.md#web-cache-poisoning-cache-deception) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Gateway Routing Pattern](../backend/api-design.md#gateway-routing-pattern) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing)
+
+---
+
+## Single-Packet Limit-Overrun Race Condition
+
+A business-logic concurrency failure where an attacker multiplexes dozens of HTTP/2 requests into a single TCP packet to eliminate network jitter and arrive simultaneously, bypassing non-atomic read-check-write guards on single-use coupons, account balances, MFA attempts, or rate limits.
+
+**Prompt Example:**
+
+```text
+Eliminate single-packet limit-overrun race conditions in coupon redemption and wallet transfers: replace application-level read-then-update checks with an atomic SQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *` (or `SERIALIZABLE` / `SELECT ... FOR UPDATE`), plus a unique constraint on `(user_id, coupon_id)`, and add a concurrent burst test.
+```
+
+**Tags:** `security` `concurrency` `failure-mode`
+
+**Related Terms:** [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](./failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](../backend/database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Idempotency](../backend/api-design.md#idempotency)
+
+---
+
+## GraphQL Alias & Query Batching Rate-Limit Bypass
+
+A GraphQL API abuse failure mode where attackers bypass HTTP-request-level rate limits and brute-force protections by packing hundreds of aliased mutations (e.g., `a1: login(...)`, `a2: login(...)`) or JSON-array batched operations into a single shallow `POST /graphql` request.
+
+**Prompt Example:**
+
+```text
+Harden our GraphQL server against alias and query batching abuse: disable HTTP JSON-array query batching (or cap batch length to 5), add a validation rule rejecting queries with more than 10 aliases or repeated sensitive mutations (`login`, `verifyOtp`), and enforce cost-based rate limiting per resolver invocation rather than per HTTP request.
+```
+
+**Tags:** `security` `graphql` `failure-mode`
+
+**Related Terms:** [GraphQL Depth & Complexity Limiting](./web-and-api-defense.md#graphql-depth-complexity-limiting) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Credential Stuffing & Automated Abuse Defense](./hardening-and-supply-chain.md#credential-stuffing-automated-abuse-defense) · [DataLoader Batching](../backend/api-design.md#dataloader-batching)
+
+---
+
+## Cross-Site Leaks (XS-Leaks)
+
+A class of browser side-channel attacks where a malicious origin infers sensitive cross-origin user state (such as search-result existence, login status, or record counts) by observing indirect browser signals like iframe counts (`window.length`), `onload`/`onerror` events, redirect behavior, or cache timing.
+
+**Prompt Example:**
+
+```text
+Audit our authenticated search and profile endpoints for Cross-Site Leaks (XS-Leaks): enforce `SameSite=Lax` cookies, add `Cross-Origin-Resource-Policy: same-origin` and `Cross-Origin-Opener-Policy: same-origin`, reject cross-site subresource fetches via `Sec-Fetch-Site`, and ensure error/empty states return uniform status codes without leaking record existence.
+```
+
+**Tags:** `security` `browser` `failure-mode`
+
+**Related Terms:** [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](./web-and-api-defense.md#cross-origin-isolation-coop-coep-corp) · [Fetch Metadata Resource Isolation (`Sec-Fetch-*`)](./web-and-api-defense.md#fetch-metadata-resource-isolation-sec-fetch-) · [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Insecure `postMessage` Origin Handling](./failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling) · [Back/Forward Cache (bfcache) Invalidation](../frontend/failure-modes-and-anti-patterns.md#backforward-cache-bfcache-invalidation) · [Speculative Prefetching](../frontend/performance.md#speculative-prefetching)
+
+---
+
+## DNS Rebinding & Time-of-Check IP Bypass
+
+An SSRF defense failure mode where an application validates a hostname's resolved IP against a private-network blocklist and then lets the HTTP client resolve the hostname a second time—allowing an attacker's TTL=0 DNS server to return a public IP during validation and `127.0.0.1` or `169.254.169.254` during connection.
+
+**Prompt Example:**
+
+```text
+Fix the DNS rebinding TOCTOU gap in our outbound URL fetcher: perform DNS resolution once inside a custom `http.Agent` `lookup` hook, validate all returned IPv4/IPv6 addresses against private, loopback, and link-local CIDRs, connect directly to the validated IP while preserving the original hostname for TLS SNI and the `Host` header, and re-run the same hook on redirects.
+```
+
+**Tags:** `security` `ssrf` `failure-mode`
+
+**Related Terms:** [SSRF Prevention & Egress Allowlisting](./web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](./failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Network Egress Filtering](./hardening-and-supply-chain.md#network-egress-filtering) · [Webhook](../backend/api-design.md#webhook) · [Kubernetes NetworkPolicy](../devops/containers-and-orchestration.md#kubernetes-networkpolicy)

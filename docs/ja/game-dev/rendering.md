@@ -289,7 +289,7 @@ FIFO VSyncやメールボックス型トリプルバッファリング、同時�
 
 **タグ:** `game-dev` `performance` `tooling`
 
-**関連用語:** [配列の構造体（SoA）](./rendering.md#配列の構造体soa-structure-of-arrays-soa) · [スワップチェーンバッファリングとフレームペーシング](./rendering.md#スワップチェーンバッファリングとフレームペーシング-swapchain-buffering-frame-pacing) · [シェーダーバリアント削減とPSOプリウォーム](./rendering.md#シェーダーバリアント削減とpsoプリウォーム-shader-variant-stripping-pso-prewarming) · [INP（Interaction to Next Paint）最適化](../frontend/performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [GPUコンポジットアニメーション](../frontend/performance.md#gpuコンポジットアニメーション-gpu-composited-animations)
+**関連用語:** [配列の構造体（SoA）](./rendering.md#配列の構造体soa-structure-of-arrays-soa) · [スワップチェーンバッファリングとフレームペーシング](./rendering.md#スワップチェーンバッファリングとフレームペーシング-swapchain-buffering-frame-pacing) · [シェーダーバリアント削減とPSOプリウォーム](./rendering.md#シェーダーバリアント削減とpsoプリウォーム-shader-variant-stripping-pso-prewarming) · [INP（Interaction to Next Paint）最適化](../frontend/performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [GPUコンポジットアニメーション](../frontend/performance.md#gpuコンポジットアニメーション-gpu-composited-animations) · [Long Animation Frames（LoAF）API](../frontend/performance.md#long-animation-framesloafapi-long-animation-frames-loaf-api)
 
 ---
 

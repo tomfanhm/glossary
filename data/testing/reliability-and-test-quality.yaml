@@ -22,6 +22,8 @@ terms:
       - merge-queue
       - trunk-based-development
       - pass-at-k
+      - push-on-green-release
+      - error-budget-policy-gate
     translations:
       en:
         name: Flaky Test Quarantine
@@ -275,6 +277,9 @@ terms:
       - vertical-slice-testing
       - blue-green-deployment
       - canary-release
+      - automated-canary-analysis
+      - push-on-green-release
+      - symptom-based-alerting
     translations:
       en:
         name: Smoke Test Suite
@@ -299,6 +304,10 @@ terms:
       - characterization-test
       - counterexample-shrinking
       - eval-gated-ci
+      - eval-driven-development
+      - capability-vs-regression-evals
+      - production-trace-flywheel
+      - error-budget-policy-gate
     translations:
       en:
         name: Regression Test Guard
@@ -326,6 +335,8 @@ terms:
       - eval-golden-dataset
       - llm-as-a-judge
       - judge-bias-in-evals
+      - tiered-eval-graders
+      - transcript-review-calibration
     translations:
       en:
         name: Test Oracle Design
@@ -499,6 +510,10 @@ terms:
       - soak-testing
       - spike-load-testing
       - smoke-test-suite
+      - capability-vs-regression-evals
+      - service-level-objective
+      - histogram-percentiles
+      - automated-canary-analysis
     translations:
       en:
         name: Threshold Test
@@ -549,6 +564,8 @@ terms:
       - table-truncation-teardown
       - unawaited-async-leak
       - ambient-state-leakage
+      - ephemeral-environment
+      - graceful-shutdown
     translations:
       en:
         name: Automated Teardown

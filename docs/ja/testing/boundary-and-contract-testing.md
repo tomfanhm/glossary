@@ -34,6 +34,7 @@ tags:
 - [構造スナップショットテスト (Structural Snapshot Testing)](#構造スナップショットテスト-structural-snapshot-testing)
 - [ビジュアルリグレッションテスト (Visual Regression Testing)](#ビジュアルリグレッションテスト-visual-regression-testing)
 - [自動アクセシビリティテスト (Automated Accessibility Testing)](#自動アクセシビリティテスト-automated-accessibility-testing)
+- [実例による仕様（テスト・アズ・データ） (Specification by Example (Tests as Data))](#実例による仕様テストアズデータ-specification-by-example-tests-as-data)
 
 ---
 
@@ -97,7 +98,7 @@ HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract
 
 **タグ:** `testing` `invariants` `generative`
 
-**関連用語:** [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [ラウンドトリップ特性](./boundary-and-contract-testing.md#ラウンドトリップ特性-round-trip-property) · [モデルベース／ステートマシンテスト](./boundary-and-contract-testing.md#モデルベースステートマシンテスト-model-based-state-machine-testing)
+**関連用語:** [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [ラウンドトリップ特性](./boundary-and-contract-testing.md#ラウンドトリップ特性-round-trip-property) · [モデルベース／ステートマシンテスト](./boundary-and-contract-testing.md#モデルベースステートマシンテスト-model-based-state-machine-testing) · [決定的ロジックへのオフロード（Deterministic Logic Offloading）](../ai-engineering/llm-integration.md#決定的ロジックへのオフロードdeterministic-logic-offloading-deterministic-logic-offloading) · [陽的オイラー法のエネルギー発散（積分不安定化）](../game-dev/failure-modes.md#陽的オイラー法のエネルギー発散積分不安定化-explicit-euler-energy-blowup-integrator-instability)
 
 ---
 
@@ -225,7 +226,7 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 
 **タグ:** `testing` `pbt` `stateful`
 
-**関連用語:** [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [UIステートマシン](../frontend/state-and-data-fetching.md#uiステートマシン-ui-state-machine) · [トラジェクトリ評価（実行軌跡評価）](../ai-engineering/evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine)
+**関連用語:** [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [UIステートマシン](../frontend/state-and-data-fetching.md#uiステートマシン-ui-state-machine) · [トラジェクトリ評価（実行軌跡評価）](../ai-engineering/evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine) · [階層型ステートマシン（HSM）](../game-dev/engine-architecture.md#階層型ステートマシンhsm-hierarchical-state-machine-hsm)
 
 ---
 
@@ -321,4 +322,20 @@ AST・生成SQL・エラー構造・限定DOMサブツリーなどの小さく�
 
 **タグ:** `testing` `accessibility` `ui`
 
-**関連用語:** [ビジュアルリグレッションテスト](./boundary-and-contract-testing.md#ビジュアルリグレッションテスト-visual-regression-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [タッチターゲットサイズ](../ui-ux/information-architecture-and-systems.md#タッチターゲットサイズ-touch-target-sizing) · [DivスープとARIA過剰設計（ARIA第一原則違反）](../frontend/failure-modes-and-anti-patterns.md#divスープとaria過剰設計aria第一原則違反-div-soup-aria-over-engineering-first-rule-of-aria-violation)
+**関連用語:** [ビジュアルリグレッションテスト](./boundary-and-contract-testing.md#ビジュアルリグレッションテスト-visual-regression-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [タッチターゲットサイズ](../ui-ux/information-architecture-and-systems.md#タッチターゲットサイズ-touch-target-sizing) · [DivスープとARIA過剰設計（ARIA第一原則違反）](../frontend/failure-modes-and-anti-patterns.md#divスープとaria過剰設計aria第一原則違反-div-soup-aria-over-engineering-first-rule-of-aria-violation) · [アクセシブルなコンボボックスパターン](../frontend/accessibility-engineering.md#アクセシブルなコンボボックスパターン-accessible-combobox-pattern) · [SPAルート遷移時のフォーカス管理と通知](../frontend/accessibility-engineering.md#spaルート遷移時のフォーカス管理と通知-spa-route-change-focus-announcement)
+
+---
+
+## 実例による仕様（テスト・アズ・データ） (Specification by Example (Tests as Data))
+
+複雑な業務ルールをテスト実行コードから分離した構造化テーブルや宣言的データとして記述し、ドメイン専門家と自動テストが単一の実行可能な仕様を共有する手法。
+
+**プロンプト例:**
+
+```text
+累進課税ロジックのテストを実例による仕様（Specification by Example / Tests as Data）へリファクタリングしてください。入力と期待結果のシナリオを宣言的な `tax-scenarios.json` へ分離し、薄い汎用ランナーで検証して新規ルール追加時のテストコード重複をなくしてください。
+```
+
+**タグ:** `testing` `specification` `domain-rules`
+
+**関連用語:** [Given-When-Then記法](./test-architecture.md#given-when-then記法-given-when-then) · [テーブル駆動テスト](./test-architecture.md#テーブル駆動テスト-table-driven-testing) · [承認テスト（Approval Testing）](./test-architecture.md#承認テストapproval-testing-approval-testing) · [境界値分析（BVA）](./boundary-and-contract-testing.md#境界値分析bva-boundary-value-analysis-bva) · [評価駆動開発（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評価駆動開発eval-driven-development-eval-driven-development-edd) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design)

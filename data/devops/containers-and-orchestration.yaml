@@ -47,6 +47,7 @@ terms:
       - ephemeral-debug-container
       - seccomp-apparmor
       - principle-of-least-privilege
+      - server-side-document-renderer-sandboxing
     translations:
       en:
         name: Distroless Image
@@ -96,6 +97,7 @@ terms:
       - ephemeral-debug-container
       - seccomp-apparmor
       - principle-of-least-privilege
+      - server-side-document-renderer-sandboxing
     translations:
       en:
         name: Non-Root Container User
@@ -144,6 +146,7 @@ terms:
     related:
       - readiness-probe
       - startup-probe
+      - health-endpoint-monitoring
     translations:
       en:
         name: Liveness Probe
@@ -169,6 +172,7 @@ terms:
       - liveness-probe
       - startup-probe
       - graceful-shutdown
+      - health-endpoint-monitoring
     translations:
       en:
         name: Readiness Probe
@@ -193,6 +197,7 @@ terms:
     related:
       - liveness-probe
       - readiness-probe
+      - health-endpoint-monitoring
     translations:
       en:
         name: Startup Probe
@@ -221,6 +226,8 @@ terms:
       - backpressure
       - competing-consumers
       - spike-load-testing
+      - compute-resource-consolidation
+      - queue-based-load-leveling
     translations:
       en:
         name: Horizontal Pod Autoscaler (HPA)
@@ -271,6 +278,8 @@ terms:
       - horizontal-pod-autoscaler
       - connection-pooling
       - stress-breakpoint-testing
+      - compute-resource-consolidation
+      - denial-of-wallet
     translations:
       en:
         name: Resource Requests and Limits
@@ -296,6 +305,7 @@ terms:
       - init-container
       - mtls
       - zero-trust-networking
+      - ambassador-pattern
     translations:
       en:
         name: Sidecar Pattern
@@ -372,6 +382,7 @@ terms:
       - sidecar-pattern
       - zero-trust-networking
       - egress-filtering
+      - dns-rebinding-ssrf-bypass
     translations:
       en:
         name: Kubernetes NetworkPolicy
@@ -397,6 +408,7 @@ terms:
       - distroless-image
       - sbom
       - silent-model-drift
+      - llm-supply-chain-tampering
     translations:
       en:
         name: Image Digest Pinning
@@ -423,6 +435,7 @@ terms:
       - gitops
       - pod-disruption-budget
       - automated-restore-verification
+      - database-sharding
     translations:
       en:
         name: Kubernetes Operator Pattern (CRD + Controller)
@@ -450,6 +463,9 @@ terms:
       - zero-trust-networking
       - ebpf-kernel-observability
       - canary-release
+      - gateway-offloading
+      - ambassador-pattern
+      - oauth-token-exchange
     translations:
       en:
         name: Service Mesh (Control Plane & Data Plane)
@@ -476,6 +492,12 @@ terms:
       - canary-release
       - traffic-shadowing
       - kubernetes-network-policy
+      - gateway-routing
+      - gateway-offloading
+      - client-side-desync
+      - virtual-patching-waf-rules
+      - credential-stuffing-and-bot-mitigation
+      - http-early-hints
     translations:
       en:
         name: Kubernetes Ingress & Gateway API Routing
@@ -502,6 +524,10 @@ terms:
       - prestop-endpoint-drain-race
       - conntrack-and-dns-ndots-exhaustion
       - service-mesh-data-plane
+      - gateway-aggregation
+      - geode-pattern
+      - gateway-routing
+      - circuit-breaker
     translations:
       en:
         name: Dynamic Service Discovery & Endpoint Resolution
@@ -527,6 +553,7 @@ terms:
       - service-discovery-dns
       - connection-pooling
       - client-side-adaptive-throttling
+      - connection-pool-exhaustion
     translations:
       en:
         name: Deterministic Backend Subsetting
@@ -552,6 +579,7 @@ terms:
       - horizontal-pod-autoscaler
       - immutable-infrastructure
       - graceful-shutdown
+      - cache-aside
     translations:
       en:
         name: Stateless Share-Nothing Process Architecture

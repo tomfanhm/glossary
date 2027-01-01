@@ -115,6 +115,7 @@ terms:
       - command-palette
       - smart-defaults
       - cognitive-load
+      - accessible-type-ahead
     translations:
       en:
         name: Recognition Over Recall
@@ -141,6 +142,9 @@ terms:
       - perceived-performance
       - interaction-to-next-paint
       - time-to-first-token
+      - progressive-hydration
+      - scheduler-yield
+      - reasoning-effort-tuning
     translations:
       en:
         name: Doherty Threshold
@@ -381,6 +385,14 @@ terms:
       - interaction-to-next-paint
       - speculative-prefetching
       - streaming-ssr
+      - lcp-subparts-optimization
+      - third-party-facade
+      - progressive-hydration
+      - critical-rendering-path
+      - import-on-visibility
+      - resumability
+      - prpl-pattern
+      - predicted-outputs
     translations:
       en:
         name: Perceived Performance

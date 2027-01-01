@@ -34,6 +34,11 @@ tags:
 - [Scoped Impersonation & Audit Trail](#scoped-impersonation-audit-trail)
 - [Multi-Tenant Isolation](#multi-tenant-isolation)
 - [Scoped API Keys & Prefixing](#scoped-api-keys-prefixing)
+- [OAuth 2.0 Pushed Authorization Requests (PAR)](#oauth-20-pushed-authorization-requests-par)
+- [OAuth 2.0 Token Exchange (RFC 8693)](#oauth-20-token-exchange-rfc-8693)
+- [Transaction Authorization & Dynamic Linking](#transaction-authorization-dynamic-linking)
+- [Device-Bound Session Credentials (DBSC)](#device-bound-session-credentials-dbsc)
+- [Strict SAML Assertion & Signature Validation](#strict-saml-assertion-signature-validation)
 
 ---
 
@@ -161,7 +166,7 @@ Configure the internal gRPC server to enforce mTLS using our internal CA bundle,
 
 **Tags:** `security` `tls` `authentication`
 
-**Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Token Binding (DPoP)](./authentication-and-access-control.md#token-binding-dpop) · [Sidecar Pattern](../devops/containers-and-orchestration.md#sidecar-pattern)
+**Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Token Binding (DPoP)](./authentication-and-access-control.md#token-binding-dpop) · [Sidecar Pattern](../devops/containers-and-orchestration.md#sidecar-pattern) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
 
 ---
 
@@ -193,7 +198,7 @@ Enable PostgreSQL Row-Level Security (`FORCE ROW LEVEL SECURITY`) on all tenant-
 
 **Tags:** `security` `database` `multi-tenancy`
 
-**Related Terms:** [Multi-Tenant Isolation](./authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Composite Index (Leftmost Prefix)](../backend/database-modeling.md#composite-index-leftmost-prefix) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval)
+**Related Terms:** [Multi-Tenant Isolation](./authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Composite Index (Leftmost Prefix)](../backend/database-modeling.md#composite-index-leftmost-prefix) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval) · [Vector & Embedding Weaknesses (OWASP LLM08)](../ai-engineering/rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -209,7 +214,7 @@ Guard `POST /v1/payout-methods` with step-up authentication middleware that chec
 
 **Tags:** `security` `authentication` `mfa`
 
-**Related Terms:** [WebAuthn & Passkeys](./authentication-and-access-control.md#webauthn-passkeys) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation) · [Human-in-the-Loop (HITL) Approval](../ai-engineering/agent-workflows.md#human-in-the-loop-hitl-approval)
+**Related Terms:** [WebAuthn & Passkeys](./authentication-and-access-control.md#webauthn-passkeys) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation) · [Human-in-the-Loop (HITL) Approval](../ai-engineering/agent-workflows.md#human-in-the-loop-hitl-approval) · [Contextual Permission Priming](../ui-ux/interaction-patterns.md#contextual-permission-priming)
 
 ---
 
@@ -225,7 +230,7 @@ Replace static IAM access keys in the worker service with short-lived ephemeral 
 
 **Tags:** `security` `credentials` `zero-trust`
 
-**Related Terms:** [Refresh Token Rotation & Reuse Detection](./authentication-and-access-control.md#refresh-token-rotation-reuse-detection) · [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [OIDC Workload Identity Federation](../devops/ci-cd-pipelines.md#oidc-workload-identity-federation) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner)
+**Related Terms:** [Refresh Token Rotation & Reuse Detection](./authentication-and-access-control.md#refresh-token-rotation-reuse-detection) · [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [OIDC Workload Identity Federation](../devops/ci-cd-pipelines.md#oidc-workload-identity-federation) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner) · [Valet Key Pattern](../backend/api-design.md#valet-key-pattern) · [UDP Connect Token & Challenge-Response Handshake](../game-dev/networking.md#udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -257,7 +262,7 @@ Enforce fail-closed authorization across all API routes: register a global middl
 
 **Tags:** `security` `authorization` `architecture`
 
-**Related Terms:** [Role-Based Access Control (RBAC)](./authentication-and-access-control.md#role-based-access-control-rbac) · [Attribute-Based Access Control (ABAC)](./authentication-and-access-control.md#attribute-based-access-control-abac) · [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval)
+**Related Terms:** [Role-Based Access Control (RBAC)](./authentication-and-access-control.md#role-based-access-control-rbac) · [Attribute-Based Access Control (ABAC)](./authentication-and-access-control.md#attribute-based-access-control-abac) · [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval) · [Excessive Agency (OWASP LLM06)](../ai-engineering/failure-modes-and-anti-patterns.md#excessive-agency-owasp-llm06)
 
 ---
 
@@ -305,7 +310,7 @@ Audit and enforce multi-tenant isolation across the stack: derive `tenant_id` ex
 
 **Tags:** `security` `multi-tenancy` `architecture`
 
-**Related Terms:** [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](./authentication-and-access-control.md#relationship-based-access-control-rebac) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Competing Consumers Pattern](../backend/system-architecture.md#competing-consumers-pattern) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval)
+**Related Terms:** [Row-Level Security (RLS)](./authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](./authentication-and-access-control.md#relationship-based-access-control-rebac) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [Competing Consumers Pattern](../backend/system-architecture.md#competing-consumers-pattern) · [ACL-Aware Retrieval](../ai-engineering/rag-and-retrieval.md#acl-aware-retrieval) · [Vector & Embedding Weaknesses (OWASP LLM08)](../ai-engineering/rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -322,3 +327,83 @@ Design an API key service that generates keys formatted as `sk_live_<32-byte-bas
 **Tags:** `security` `api` `authentication`
 
 **Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Role-Based Access Control (RBAC)](./authentication-and-access-control.md#role-based-access-control-rbac) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Model Context Protocol (MCP)](../ai-engineering/agent-workflows.md#model-context-protocol-mcp)
+
+---
+
+## OAuth 2.0 Pushed Authorization Requests (PAR)
+
+An OAuth 2.0 extension (RFC 9126) where the client authenticates and sends authorization parameters directly to the authorization server over a back-channel `/par` endpoint, then redirects the browser with only a short-lived opaque `request_uri` to prevent front-channel parameter tampering.
+
+**Prompt Example:**
+
+```text
+Upgrade our OAuth 2.0 login flow to use Pushed Authorization Requests (PAR): POST `client_id`, `redirect_uri`, `scope`, `state`, and PKCE `code_challenge` to the IdP's `pushed_authorization_request_endpoint` with client authentication, then redirect the user agent using only `client_id` and the returned `request_uri`.
+```
+
+**Tags:** `security` `oauth` `authentication`
+
+**Related Terms:** [PKCE (Proof Key for Code Exchange)](./authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [OAuth Mix-Up & Login CSRF](./failure-modes-and-anti-patterns.md#oauth-mix-up-login-csrf) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
+
+---
+
+## OAuth 2.0 Token Exchange (RFC 8693)
+
+A standardized protocol for trading an incoming end-user access token at a security token service for a newly minted, audience-restricted, least-privilege downstream token—preventing over-scoped token forwarding across internal microservices.
+
+**Prompt Example:**
+
+```text
+Replace raw Bearer token forwarding between our API gateway and billing service with OAuth 2.0 Token Exchange (RFC 8693): exchange the user's incoming JWT for a 2-minute token scoped strictly to `aud: billing-service` and `scope: invoices:read`, preserving the calling service in the `act` claim.
+```
+
+**Tags:** `security` `oauth` `microservices`
+
+**Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Confused Deputy Problem](./failure-modes-and-anti-patterns.md#confused-deputy-problem) · [Scoped Impersonation & Audit Trail](./authentication-and-access-control.md#scoped-impersonation-audit-trail) · [Zero-Trust Service-to-Service Networking](./hardening-and-supply-chain.md#zero-trust-service-to-service-networking) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern) · [Service Mesh (Control Plane & Data Plane)](../devops/containers-and-orchestration.md#service-mesh-control-plane-data-plane) · [Excessive Agency (OWASP LLM06)](../ai-engineering/failure-modes-and-anti-patterns.md#excessive-agency-owasp-llm06) · [Confused Deputy in Agent Tooling](../ai-engineering/failure-modes-and-anti-patterns.md#confused-deputy-in-agent-tooling)
+
+---
+
+## Transaction Authorization & Dynamic Linking
+
+Bind a one-time cryptographic approval (such as a WebAuthn challenge or signed OTP) directly to the exact high-risk transaction payload—recipient, amount, currency, and nonce—so an attacker with an active session cannot alter parameters after user consent.
+
+**Prompt Example:**
+
+```text
+Implement dynamic linking for wire transfers: generate a server-side WebAuthn challenge derived from `SHA-256(transferId || payeeId || amountCents || currency || nonce)`, display the exact summary during approval, and verify on the server that the signed challenge matches the immutable pending transaction before execution.
+```
+
+**Tags:** `security` `authentication` `payments`
+
+**Related Terms:** [Step-Up Authentication](./authentication-and-access-control.md#step-up-authentication) · [WebAuthn & Passkeys](./authentication-and-access-control.md#webauthn-passkeys) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures)
+
+---
+
+## Device-Bound Session Credentials (DBSC)
+
+A defense against post-login cookie theft and infostealers that binds short-lived session cookies to a hardware-backed asymmetric key pair stored on the user's device, requiring signed proof-of-possession challenges to refresh the session.
+
+**Prompt Example:**
+
+```text
+Add Device-Bound Session Credentials (DBSC) support alongside short-lived session cookies: register the client's device-bound public key at login via `Sec-Session-Registration`, issue 10-minute session cookies, and require a signed JWT challenge proof on the `/auth/session-refresh` endpoint to mint a fresh cookie.
+```
+
+**Tags:** `security` `session-management` `authentication`
+
+**Related Terms:** [Token Binding (DPoP)](./authentication-and-access-control.md#token-binding-dpop) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Cookie Prefixes (`__Host-` & `__Secure-`)](./web-and-api-defense.md#cookie-prefixes-host--secure-) · [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Cross-Tab State Synchronization](../frontend/state-and-data-fetching.md#cross-tab-state-synchronization)
+
+---
+
+## Strict SAML Assertion & Signature Validation
+
+Prevent XML Signature Wrapping (XSW), comment-truncation spoofing, and assertion replay in enterprise SAML SSO by validating XML schemas, verifying the cryptographic signature covers the exact parsed `<Assertion>` or `<Response>` element, and enforcing `InResponseTo`, `Audience`, `Recipient`, `NotOnOrAfter`, and a replay cache.
+
+**Prompt Example:**
+
+```text
+Harden our SAML 2.0 Service Provider callback handler: disable external XML entities, verify the XMLDSig signature against the pinned IdP X.509 certificate on the exact assertion node used for identity extraction, reject comments inside `NameID`, enforce `Audience`, `Recipient`, and `NotOnOrAfter`, and store consumed Assertion IDs in Redis until expiration.
+```
+
+**Tags:** `security` `sso` `authentication`
+
+**Related Terms:** [XXE (XML External Entity) & Billion Laughs](./failure-modes-and-anti-patterns.md#xxe-xml-external-entity-billion-laughs) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection)

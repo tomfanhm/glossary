@@ -34,6 +34,10 @@ tags:
 - [OPAQUE 非對稱密碼認證金鑰交換（aPAKE） (OPAQUE / Asymmetric PAKE Authentication)](#opaque-非對稱密碼認證金鑰交換apake-opaque-asymmetric-pake-authentication)
 - [HSM／KMS 託管非對稱簽章 (HSM / KMS-Backed Asymmetric Signing)](#hsmkms-託管非對稱簽章-hsm-kms-backed-asymmetric-signing)
 - [結構化日誌個資與機密遮罩 (Structured PII & Secret Redaction in Logs)](#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs)
+- [後量子混合金鑰交換（ML-KEM） (Post-Quantum Hybrid Key Exchange (ML-KEM))](#後量子混合金鑰交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem)
+- [密碼敏捷性（版本化密文封包） (Cryptographic Agility (Versioned Ciphertext Envelopes))](#密碼敏捷性版本化密文封包-cryptographic-agility-versioned-ciphertext-envelopes)
+- [k-匿名外洩密碼篩檢 (k-Anonymity Breached Password Screening)](#k-匿名外洩密碼篩檢-k-anonymity-breached-password-screening)
+- [完全前向保密（ECDHE） (Perfect Forward Secrecy (ECDHE))](#完全前向保密ecdhe-perfect-forward-secrecy-ecdhe)
 
 ---
 
@@ -65,7 +69,7 @@ tags:
 
 **標籤:** `security` `cryptography` `data-protection`
 
-**相關術語:** [Nonce 唯一性與防重用](./cryptography-and-secrets.md#nonce-唯一性與防重用-nonce-uniqueness-reuse-prevention) · [搭配 KMS 的信封加密（Envelope Encryption）](./cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) · [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption)
+**相關術語:** [Nonce 唯一性與防重用](./cryptography-and-secrets.md#nonce-唯一性與防重用-nonce-uniqueness-reuse-prevention) · [搭配 KMS 的信封加密（Envelope Encryption）](./cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) · [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) · [UDP 連線權杖與挑戰回應交握](../game-dev/networking.md#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -81,7 +85,7 @@ tags:
 
 **標籤:** `security` `cryptography` `kms`
 
-**相關術語:** [驗證加密（AEAD）](./cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) · [零停機機密輪換（Zero-Downtime Secret Rotation）](./cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation)
+**相關術語:** [驗證加密（AEAD）](./cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) · [零停機機密輪換（Zero-Downtime Secret Rotation）](./cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [領取單模式（Claim-Check Pattern）](../backend/system-architecture.md#領取單模式claim-check-pattern-claim-check-pattern)
 
 ---
 
@@ -145,7 +149,7 @@ tags:
 
 **標籤:** `security` `secrets` `operations`
 
-**相關術語:** [搭配 KMS 的信封加密（Envelope Encryption）](./cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) · [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [宣告式協調迴圈](../devops/deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop)
+**相關術語:** [搭配 KMS 的信封加密（Envelope Encryption）](./cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) · [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [宣告式協調迴圈](../devops/deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop) · [環境變數注入設定（Twelve-Factor Config）](../devops/deployment-and-release.md#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config)
 
 ---
 
@@ -161,7 +165,7 @@ tags:
 
 **標籤:** `security` `secrets` `cloud`
 
-**相關術語:** [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [零停機機密輪換（Zero-Downtime Secret Rotation）](./cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [初始化容器](../devops/containers-and-orchestration.md#初始化容器-init-container)
+**相關術語:** [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [零停機機密輪換（Zero-Downtime Secret Rotation）](./cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [初始化容器](../devops/containers-and-orchestration.md#初始化容器-init-container) · [環境變數注入設定（Twelve-Factor Config）](../devops/deployment-and-release.md#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [系統提示詞外洩（OWASP LLM07）](../ai-engineering/failure-modes-and-anti-patterns.md#系統提示詞外洩owasp-llm07-system-prompt-leakage-owasp-llm07)
 
 ---
 
@@ -273,7 +277,7 @@ tags:
 
 **標籤:** `security` `cryptography` `aead`
 
-**相關術語:** [驗證加密（AEAD）](./cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [密碼學安全偽亂數產生器（CSPRNG）](./cryptography-and-secrets.md#密碼學安全偽亂數產生器csprng-cryptographically-secure-prng-csprng)
+**相關術語:** [驗證加密（AEAD）](./cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [密碼學安全偽亂數產生器（CSPRNG）](./cryptography-and-secrets.md#密碼學安全偽亂數產生器csprng-cryptographically-secure-prng-csprng) · [UDP 連線權杖與挑戰回應交握](../game-dev/networking.md#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake)
 
 ---
 
@@ -321,4 +325,68 @@ tags:
 
 **標籤:** `security` `logging` `privacy`
 
-**相關術語:** [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [提示個資遮罩與代幣化](../ai-engineering/evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization)
+**相關術語:** [應用層欄位級加密（Field-Level Encryption）](./cryptography-and-secrets.md#應用層欄位級加密field-level-encryption-application-layer-field-level-encryption) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [提示個資遮罩與代幣化](../ai-engineering/evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) · [日誌串流解耦（無緩衝 `stdout`/`stderr` 輸出）](../devops/observability-and-sre.md#日誌串流解耦無緩衝-stdoutstderr-輸出-log-stream-decoupling-unbuffered-stdoutstderr) · [向量與嵌入弱點（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
+
+---
+
+## 後量子混合金鑰交換（ML-KEM） (Post-Quantum Hybrid Key Exchange (ML-KEM))
+
+在 TLS 1.3 或金鑰封裝流程中結合經典橢圓曲線金鑰協議（X25519）與 NIST 標準化後量子格基 KEM（ML-KEM-768），在維持經典加密安全性的同時防範「現在攔截、日後解密」威脅。
+
+**Prompt 範例:**
+
+```text
+請更新 TLS 1.3 入口代理設定以啟用後量子混合金鑰交換（優先使用 `X25519MLKEM768`，對舊版客戶端退回 `X25519`），於 CI 中以 OpenSSL 3.5+ 驗證交握協商結果，並記錄長期機密資料的遷移規劃。
+```
+
+**標籤:** `security` `cryptography` `tls`
+
+**相關術語:** [密碼敏捷性（版本化密文封包）](./cryptography-and-secrets.md#密碼敏捷性版本化密文封包-cryptographic-agility-versioned-ciphertext-envelopes) · [完全前向保密（ECDHE）](./cryptography-and-secrets.md#完全前向保密ecdhe-perfect-forward-secrecy-ecdhe) · [金鑰衍生函式（HKDF）](./cryptography-and-secrets.md#金鑰衍生函式hkdf-key-derivation-function-hkdf)
+
+---
+
+## 密碼敏捷性（版本化密文封包） (Cryptographic Agility (Versioned Ciphertext Envelopes))
+
+在密文、簽章與權杖格式中明確嵌入演算法識別與金鑰版本中繼資料，並透過抽象介面隔離底層密碼原語，讓系統能在不中斷服務、不鎖表全量重加密的情況下平滑汰換舊演算法或升級後量子密碼。
+
+**Prompt 範例:**
+
+```text
+請重構加密服務以具備密碼敏捷性：將所有密文包裝為含 `version`、`alg`（如 `aes-256-gcm`）與 `kid` 的版本化封包，解密時依封包中繼資料並比對允許演算法清單進行分派，同時建立背景重加密工作以淘汰舊版本。
+```
+
+**標籤:** `security` `cryptography` `architecture`
+
+**相關術語:** [後量子混合金鑰交換（ML-KEM）](./cryptography-and-secrets.md#後量子混合金鑰交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem) · [搭配 KMS 的信封加密（Envelope Encryption）](./cryptography-and-secrets.md#搭配-kms-的信封加密envelope-encryption-envelope-encryption-with-kms) · [零停機機密輪換（Zero-Downtime Secret Rotation）](./cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [驗證加密（AEAD）](./cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead)
+
+---
+
+## k-匿名外洩密碼篩檢 (k-Anonymity Breached Password Screening)
+
+於註冊與重設密碼時在本機計算候選密碼的 SHA-1 雜湊，僅將前 5 碼送往外洩密碼查詢介面（如 HIBP）並於記憶體中比對剩餘後綴，在不外傳明文或完整雜湊的前提下攔截已知外洩密碼。
+
+**Prompt 範例:**
+
+```text
+請為註冊與變更密碼流程加入 k-匿名外洩密碼篩檢：在本機計算大寫 SHA-1 雜湊、攜帶 `Add-Padding: true` 查詢 `https://api.pwnedpasswords.com/range/<前5碼>`，於本機比對後綴並拒絕已外洩密碼；設定 1.5 秒逾時，若上游無法連線則記錄遙測並優雅降級。
+```
+
+**標籤:** `security` `authentication` `privacy`
+
+**相關術語:** [Argon2id 密碼雜湊](./cryptography-and-secrets.md#argon2id-密碼雜湊-argon2id-password-hashing) · [密碼學鹽值與伺服器端胡椒（Salt & Pepper）](./cryptography-and-secrets.md#密碼學鹽值與伺服器端胡椒salt-pepper-cryptographic-salt-server-side-pepper) · [撞庫攻擊與自動化濫用防禦](./hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense)
+
+---
+
+## 完全前向保密（ECDHE） (Perfect Forward Secrecy (ECDHE))
+
+強制使用臨時金鑰交換套件（TLS 1.3 或 TLS 1.2 ECDHE），讓每次連線協商出獨立且用畢即銷毀的工作階段金鑰，即使伺服器長期私鑰日後外洩也無法解密過去側錄的流量。
+
+**Prompt 範例:**
+
+```text
+請強化 Nginx 與 Envoy 的 TLS 監聽設定以確保完全前向保密：停用 TLS 1.0/1.1 與靜態 RSA 金鑰交換、優先採用 TLS 1.3、將 TLS 1.2 退回套件限縮至 `ECDHE-*` AEAD 加密套件，並定期輪換 TLS Session Ticket 金鑰。
+```
+
+**標籤:** `security` `cryptography` `tls`
+
+**相關術語:** [後量子混合金鑰交換（ML-KEM）](./cryptography-and-secrets.md#後量子混合金鑰交換ml-kem-post-quantum-hybrid-key-exchange-ml-kem) · [雙向 TLS（mTLS）](./authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [憑證釘選與憑證透明度（Certificate Pinning）](./cryptography-and-secrets.md#憑證釘選與憑證透明度certificate-pinning-certificate-pinning-transparency)

@@ -195,7 +195,7 @@ tags:
 
 **タグ:** `frontend` `browser` `edge-case`
 
-**関連用語:** [耐障害WebSocketクライアント](./state-and-data-fetching.md#耐障害websocketクライアント-resilient-websocket-client) · [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup)
+**関連用語:** [耐障害WebSocketクライアント](./state-and-data-fetching.md#耐障害websocketクライアント-resilient-websocket-client) · [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [予測型バックナビゲーション](../ui-ux/interaction-patterns.md#予測型バックナビゲーション-predictive-back-navigation) · [クロスサイトリーク（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#クロスサイトリークxs-leaks-cross-site-leaks-xs-leaks)
 
 ---
 
@@ -259,7 +259,7 @@ iOS Safariで全画面ドロワーの下部CTAが見切れる問題を修正し�
 
 **タグ:** `frontend` `layout` `edge-case`
 
-**関連用語:** [CLS（累積レイアウトシフト）対策](./performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [スクロールチェーンと背景スクロール貫通](./failure-modes-and-anti-patterns.md#スクロールチェーンと背景スクロール貫通-scroll-chaining-background-scroll-bleed) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [固定ヘッダー・スティッキー要素による遮蔽](../ui-ux/failure-modes-and-anti-patterns.md#固定ヘッダースティッキー要素による遮蔽-sticky-fixed-chrome-obstruction)
+**関連用語:** [CLS（累積レイアウトシフト）対策](./performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [スクロールチェーンと背景スクロール貫通](./failure-modes-and-anti-patterns.md#スクロールチェーンと背景スクロール貫通-scroll-chaining-background-scroll-bleed) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [固定ヘッダー・スティッキー要素による遮蔽](../ui-ux/failure-modes-and-anti-patterns.md#固定ヘッダースティッキー要素による遮蔽-sticky-fixed-chrome-obstruction) · [セーフエリアインセット](../ui-ux/visual-hierarchy-and-layout.md#セーフエリアインセット-safe-area-insets)
 
 ---
 
@@ -275,7 +275,7 @@ iOS Safariで全画面ドロワーの下部CTAが見切れる問題を修正し�
 
 **タグ:** `frontend` `layout` `edge-case`
 
-**関連用語:** [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [モバイルビューポート高さの罠（`100vh` vs `100dvh`）](./failure-modes-and-anti-patterns.md#モバイルビューポート高さの罠100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh) · [CLS（累積レイアウトシフト）対策](./performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [モーダルスタッキング（モーダル重ね）](../ui-ux/failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal)
+**関連用語:** [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [モバイルビューポート高さの罠（`100vh` vs `100dvh`）](./failure-modes-and-anti-patterns.md#モバイルビューポート高さの罠100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh) · [CLS（累積レイアウトシフト）対策](./performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [モーダルスタッキング（モーダル重ね）](../ui-ux/failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [シートディテント（可変高さボトムシート）](../ui-ux/interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -291,7 +291,7 @@ iOS Safariで全画面ドロワーの下部CTAが見切れる問題を修正し�
 
 **タグ:** `frontend` `ssr` `failure-mode`
 
-**関連用語:** [ハイドレーション](./rendering-and-architecture.md#ハイドレーション-hydration) · [ストリーミングSSR](./rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [ローディングフリッカー（スピナーのちらつき）](../ui-ux/failure-modes-and-anti-patterns.md#ローディングフリッカースピナーのちらつき-loading-state-flicker-flash-of-spinner)
+**関連用語:** [ハイドレーション](./rendering-and-architecture.md#ハイドレーション-hydration) · [ストリーミングSSR](./rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance) · [ローディングフリッカー（スピナーのちらつき）](../ui-ux/failure-modes-and-anti-patterns.md#ローディングフリッカースピナーのちらつき-loading-state-flicker-flash-of-spinner) · [ダイナミックカラーとトーナルパレット](../ui-ux/information-architecture-and-systems.md#ダイナミックカラーとトーナルパレット-dynamic-color-tonal-palettes) · [Cookieプレフィックス強化（`__Host-`・`__Secure-`）](../security/web-and-api-defense.md#cookieプレフィックス強化host-secure--cookie-prefixes-host--secure-)
 
 ---
 
@@ -307,7 +307,7 @@ Portal描画された `ConfirmDeleteDialog` 内のクリックで親の `Project
 
 **タグ:** `frontend` `events` `edge-case`
 
-**関連用語:** [ポータルレンダリング](./rendering-and-architecture.md#ポータルレンダリング-portal-rendering) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer)
+**関連用語:** [ポータルレンダリング](./rendering-and-architecture.md#ポータルレンダリング-portal-rendering) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [ネイティブPopover・`<dialog>` トップレイヤー](./accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [連鎖ポップオーバートラップ](../ui-ux/failure-modes-and-anti-patterns.md#連鎖ポップオーバートラップ-cascading-popover-trap)
 
 ---
 
@@ -355,4 +355,4 @@ Portal描画された `ConfirmDeleteDialog` 内のクリックで親の `Project
 
 **タグ:** `frontend` `i18n` `edge-case`
 
-**関連用語:** [CSSカスケードレイヤー](./rendering-and-architecture.md#cssカスケードレイヤー-css-cascade-layers) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [RTL・双方向テキスト（BiDi）レイアウト破綻](../ui-ux/failure-modes-and-anti-patterns.md#rtl双方向テキストbidiレイアウト破綻-rtl-bidirectional-bidi-layout-breakage) · [Unicode・ロケール境界テスト](../testing/failure-modes-and-anti-patterns.md#unicodeロケール境界テスト-unicode-locale-edge-case-testing)
+**関連用語:** [CSSカスケードレイヤー](./rendering-and-architecture.md#cssカスケードレイヤー-css-cascade-layers) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [RTL・双方向テキスト（BiDi）レイアウト破綻](../ui-ux/failure-modes-and-anti-patterns.md#rtl双方向テキストbidiレイアウト破綻-rtl-bidirectional-bidi-layout-breakage) · [Unicode・ロケール境界テスト](../testing/failure-modes-and-anti-patterns.md#unicodeロケール境界テスト-unicode-locale-edge-case-testing) · [ダイナミックタイプとリフロースケーリング](../ui-ux/visual-hierarchy-and-layout.md#ダイナミックタイプとリフロースケーリング-dynamic-type-reflow-scaling)

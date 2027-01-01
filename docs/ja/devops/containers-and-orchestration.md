@@ -32,6 +32,12 @@ tags:
 - [Podアンチアフィニティ (Pod Anti-Affinity)](#podアンチアフィニティ-pod-anti-affinity)
 - [Kubernetes NetworkPolicy](#kubernetes-networkpolicy)
 - [イメージダイジェスト固定 (Image Digest Pinning)](#イメージダイジェスト固定-image-digest-pinning)
+- [Kubernetes Operatorパターン（CRD＋コントローラー） (Kubernetes Operator Pattern (CRD + Controller))](#kubernetes-operatorパターンcrdコントローラー-kubernetes-operator-pattern-crd-controller)
+- [サービスメッシュ（コントロールプレーン／データプレーン） (Service Mesh (Control Plane & Data Plane))](#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane)
+- [Kubernetes Ingress・Gateway APIルーティング (Kubernetes Ingress & Gateway API Routing)](#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing)
+- [動的サービスディスカバリとエンドポイント解決 (Dynamic Service Discovery & Endpoint Resolution)](#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution)
+- [決定的バックエンドサブセッティング (Deterministic Backend Subsetting)](#決定的バックエンドサブセッティング-deterministic-backend-subsetting)
+- [ステートレス・シェアナッシングプロセス設計 (Stateless Share-Nothing Process Architecture)](#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture)
 
 ---
 
@@ -63,7 +69,7 @@ GoサービスのDockerfileの最終ステージをディストロレスイメ�
 
 **タグ:** `devops` `containers` `security` `hardening`
 
-**関連用語:** [マルチステージDockerビルド](./containers-and-orchestration.md#マルチステージdockerビルド-multi-stage-docker-build) · [非Rootコンテナ実行ユーザー](./containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [エフェメラルデバッグコンテナ](./containers-and-orchestration.md#エフェメラルデバッグコンテナ-ephemeral-debug-container) · [SeccompとLinuxケーパビリティ削除](../security/hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege)
+**関連用語:** [マルチステージDockerビルド](./containers-and-orchestration.md#マルチステージdockerビルド-multi-stage-docker-build) · [非Rootコンテナ実行ユーザー](./containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [エフェメラルデバッグコンテナ](./containers-and-orchestration.md#エフェメラルデバッグコンテナ-ephemeral-debug-container) · [SeccompとLinuxケーパビリティ削除](../security/hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [サーバー側ドキュメント・メディアレンダラーのサンドボックス化](../security/hardening-and-supply-chain.md#サーバー側ドキュメントメディアレンダラーのサンドボックス化-server-side-document-media-renderer-sandboxing)
 
 ---
 
@@ -95,7 +101,7 @@ DockerfileとKubernetes Deploymentを非Rootコンテナ実行ユーザー（UID
 
 **タグ:** `devops` `containers` `security` `kubernetes`
 
-**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [エフェメラルデバッグコンテナ](./containers-and-orchestration.md#エフェメラルデバッグコンテナ-ephemeral-debug-container) · [SeccompとLinuxケーパビリティ削除](../security/hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege)
+**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [エフェメラルデバッグコンテナ](./containers-and-orchestration.md#エフェメラルデバッグコンテナ-ephemeral-debug-container) · [SeccompとLinuxケーパビリティ削除](../security/hardening-and-supply-chain.md#seccompとlinuxケーパビリティ削除-seccomp-linux-capabilities-dropping) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [サーバー側ドキュメント・メディアレンダラーのサンドボックス化](../security/hardening-and-supply-chain.md#サーバー側ドキュメントメディアレンダラーのサンドボックス化-server-side-document-media-renderer-sandboxing)
 
 ---
 
@@ -127,7 +133,7 @@ DockerfileとKubernetes Deploymentを非Rootコンテナ実行ユーザー（UID
 
 **タグ:** `devops` `kubernetes` `reliability` `health-checks`
 
-**関連用語:** [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [スタートアッププローブ](./containers-and-orchestration.md#スタートアッププローブ-startup-probe)
+**関連用語:** [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [スタートアッププローブ](./containers-and-orchestration.md#スタートアッププローブ-startup-probe) · [正常性エンドポイント監視パターン（Health Endpoint Monitoring）](../backend/api-design.md#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -143,7 +149,7 @@ DBコネクションプールとキャッシュの初期化完了を確認する
 
 **タグ:** `devops` `kubernetes` `reliability` `health-checks`
 
-**関連用語:** [ライブネスプローブ](./containers-and-orchestration.md#ライブネスプローブ-liveness-probe) · [スタートアッププローブ](./containers-and-orchestration.md#スタートアッププローブ-startup-probe) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown)
+**関連用語:** [ライブネスプローブ](./containers-and-orchestration.md#ライブネスプローブ-liveness-probe) · [スタートアッププローブ](./containers-and-orchestration.md#スタートアッププローブ-startup-probe) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [正常性エンドポイント監視パターン（Health Endpoint Monitoring）](../backend/api-design.md#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -159,7 +165,7 @@ JVMサービスの起動に最大150秒確保できるよう、`/healthz/live` �
 
 **タグ:** `devops` `kubernetes` `reliability` `health-checks`
 
-**関連用語:** [ライブネスプローブ](./containers-and-orchestration.md#ライブネスプローブ-liveness-probe) · [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe)
+**関連用語:** [ライブネスプローブ](./containers-and-orchestration.md#ライブネスプローブ-liveness-probe) · [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [正常性エンドポイント監視パターン（Health Endpoint Monitoring）](../backend/api-design.md#正常性エンドポイント監視パターンhealth-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -175,7 +181,7 @@ Worker Deploymentを3〜25レプリカの範囲で自動スケーリングする
 
 **タグ:** `devops` `kubernetes` `autoscaling` `capacity`
 
-**関連用語:** [リソースリクエストとリミット](./containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits) · [Pod Disruption Budget（PDB）](./containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure) · [競合コンシューマーパターン（Competing Consumers）](../backend/system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing)
+**関連用語:** [リソースリクエストとリミット](./containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits) · [Pod Disruption Budget（PDB）](./containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure) · [競合コンシューマーパターン（Competing Consumers）](../backend/system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [コンピューティングリソース統合パターン](../backend/system-architecture.md#コンピューティングリソース統合パターン-compute-resource-consolidation-pattern) · [キューベース負荷平準化パターン（Queue-Based Load Leveling）](../backend/concurrency-resilience.md#キューベース負荷平準化パターンqueue-based-load-leveling-queue-based-load-leveling-pattern)
 
 ---
 
@@ -207,7 +213,7 @@ Kubernetes Podに明示的なリソースリクエスト（`cpu: 250m`, `memory:
 
 **タグ:** `devops` `kubernetes` `scheduling` `performance`
 
-**関連用語:** [Horizontal Pod Autoscaler（HPA）](./containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [ストレス／ブレークポイントテスト](../testing/reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing)
+**関連用語:** [Horizontal Pod Autoscaler（HPA）](./containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [ストレス／ブレークポイントテスト](../testing/reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [コンピューティングリソース統合パターン](../backend/system-architecture.md#コンピューティングリソース統合パターン-compute-resource-consolidation-pattern) · [無制限消費とDenial of Wallet（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -223,7 +229,7 @@ Kubernetesネイティブのサイドカーパターン（`initContainers` に `
 
 **タグ:** `devops` `kubernetes` `architecture` `containers`
 
-**関連用語:** [Initコンテナ](./containers-and-orchestration.md#initコンテナ-init-container) · [相互TLS（mTLS）](../security/authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking)
+**関連用語:** [Initコンテナ](./containers-and-orchestration.md#initコンテナ-init-container) · [相互TLS（mTLS）](../security/authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [アンバサダーパターン（Ambassador Pattern）](../backend/system-architecture.md#アンバサダーパターンambassador-pattern-ambassador-pattern)
 
 ---
 
@@ -271,7 +277,7 @@ Kubernetes上でL3/L4のファイアウォール規則を宣言的に定義し�
 
 **タグ:** `devops` `kubernetes` `security` `networking`
 
-**関連用語:** [非Rootコンテナ実行ユーザー](./containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [サイドカーパターン](./containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering)
+**関連用語:** [非Rootコンテナ実行ユーザー](./containers-and-orchestration.md#非rootコンテナ実行ユーザー-non-root-container-user) · [サイドカーパターン](./containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [DNSリバインディングと検証時IPバイパス](../security/failure-modes-and-anti-patterns.md#dnsリバインディングと検証時ipバイパス-dns-rebinding-time-of-check-ip-bypass)
 
 ---
 
@@ -287,4 +293,100 @@ Dockerfileの全 `FROM` ベースイメージとHelmの `values.yaml` を可変�
 
 **タグ:** `devops` `containers` `supply-chain` `reproducibility`
 
-**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [サイレントモデルドリフト（未固定スナップショット変動）](../ai-engineering/failure-modes-and-anti-patterns.md#サイレントモデルドリフト未固定スナップショット変動-silent-model-drift-unpinned-snapshot-mutation)
+**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [サイレントモデルドリフト（未固定スナップショット変動）](../ai-engineering/failure-modes-and-anti-patterns.md#サイレントモデルドリフト未固定スナップショット変動-silent-model-drift-unpinned-snapshot-mutation) · [LLMサプライチェーン脆弱性（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
+
+---
+
+## Kubernetes Operatorパターン（CRD＋コントローラー） (Kubernetes Operator Pattern (CRD + Controller))
+
+フェイルオーバー、バージョンアップ、バックアップ運用といった有状態ワークロード固有の運用知識をCustom Resource Definition（CRD）と調整コントローラーへコード化し、宣言的に自律運用するパターン。
+
+**プロンプト例:**
+
+```text
+Kubebuilderを使って `TenantCluster` CRD向けのKubernetes Operatorパターン（Operator Pattern）をGoで実装してください。べき等なファイナライザーを用い、StatefulSetの更新・自動スナップショット・Status条件更新を `Reconcile` ループで管理してください。
+```
+
+**タグ:** `devops` `kubernetes` `automation` `cloud-native`
+
+**関連用語:** [宣言的リコンシリエーションループ](./deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop) · [GitOps](./deployment-and-release.md#gitops) · [Pod Disruption Budget（PDB）](./containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [自動バックアップリストア検証（データ整合性訓練）](./observability-and-sre.md#自動バックアップリストア検証データ整合性訓練-automated-backup-restore-verification-data-integrity-drill) · [水平シャーディングパターン](../backend/database-modeling.md#水平シャーディングパターン-horizontal-sharding-pattern)
+
+---
+
+## サービスメッシュ（コントロールプレーン／データプレーン） (Service Mesh (Control Plane & Data Plane))
+
+mTLS認証、L7トラフィック分割、リトライ、テレメトリ収集といったサービス間通信の横断的関心事をアプリコードから切り離し、中央制御されるプロキシ基盤（EnvoyサイドカーやAmbient/eBPF）へ委譲するアーキテクチャ。
+
+**プロンプト例:**
+
+```text
+`checkout` ネームスペース向けにIstio/Ciliumサービスメッシュ（Service Mesh）を構成してください。厳格な `PeerAuthentication` mTLS、明示的なL7 `AuthorizationPolicy`、および90/10のカナリア重み付け `VirtualService` を定義してください。
+```
+
+**タグ:** `devops` `networking` `kubernetes` `cloud-native`
+
+**関連用語:** [サイドカーパターン](./containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [相互TLS（mTLS）](../security/authentication-and-access-control.md#相互tlsmtls-mutual-tls-mtls) · [ゼロトラストサービス間ネットワーキング](../security/hardening-and-supply-chain.md#ゼロトラストサービス間ネットワーキング-zero-trust-service-to-service-networking) · [eBPFカーネルレベル可観測性とネットワーキング](./observability-and-sre.md#ebpfカーネルレベル可観測性とネットワーキング-ebpf-kernel-level-observability-networking) · [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [アンバサダーパターン（Ambassador Pattern）](../backend/system-architecture.md#アンバサダーパターンambassador-pattern-ambassador-pattern) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+
+---
+
+## Kubernetes Ingress・Gateway APIルーティング (Kubernetes Ingress & Gateway API Routing)
+
+TLS終端、ホスト・パスルーティング、ヘッダー書き換え、重み付けトラフィック分割を統一されたL7エントリポイント（Gateway APIの `Gateway`/`HTTPRoute` やIngress）で宣言的に管理し、クラスタ内サービスを外部公開する仕組み。
+
+**プロンプト例:**
+
+```text
+既存のNGINX IngressアノテーションをKubernetes Gateway API（`Gateway` と `HTTPRoute`）へ移行してください。cert-managerによるTLS終端、`/api/v2` のパスプレフィックスルーティング、および95/5のカナリア重み付けバックエンドを定義してください。
+```
+
+**タグ:** `devops` `kubernetes` `networking` `traffic-management`
+
+**関連用語:** [サービスメッシュ（コントロールプレーン／データプレーン）](./containers-and-orchestration.md#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane) · [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [トラフィックシャドーイング](./deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [Kubernetes NetworkPolicy](./containers-and-orchestration.md#kubernetes-networkpolicy) · [ゲートウェイルーティングパターン（Gateway Routing）](../backend/api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [クライアントサイドデシンク（CSD）とポーズベースデシンク](../security/failure-modes-and-anti-patterns.md#クライアントサイドデシンクcsdとポーズベースデシンク-client-side-desync-csd-pause-based-desync) · [仮想パッチとエッジ補償統制](../security/hardening-and-supply-chain.md#仮想パッチとエッジ補償統制-virtual-patching-compensating-edge-controls) · [クレデンシャルスタッフィングおよび自動化悪用対策](../security/hardening-and-supply-chain.md#クレデンシャルスタッフィングおよび自動化悪用対策-credential-stuffing-automated-abuse-defense) · [HTTP 103 Early Hints](../frontend/performance.md#http-103-early-hints-103-early-hints)
+
+---
+
+## 動的サービスディスカバリとエンドポイント解決 (Dynamic Service Discovery & Endpoint Resolution)
+
+固定IPをハードコードせず、クラスタDNS・Headless ServiceのSRVレコード・ヘルス連動レジストリを通じて、頻繁に入れ替わるコンテナやPodのIPアドレスを実行時に動的に解決する仕組み。
+
+**プロンプト例:**
+
+```text
+gRPCクライアントにKubernetes Headless Serviceを用いた動的サービスディスカバリ（Service Discovery、`dns:///orders-headless.prod.svc.cluster.local:50051`）とクライアント側ラウンドロビン負荷分散を構成し、L4コネクション偏りを解消してください。
+```
+
+**タグ:** `devops` `networking` `kubernetes` `microservices`
+
+**関連用語:** [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [Pod終了とエンドポイント切り離しの競合状態](./failure-modes-and-anti-patterns.md#pod終了とエンドポイント切り離しの競合状態-pod-termination-endpoint-drain-race-condition) · [Conntrack枯渇と `ndots:5` DNS増幅](./failure-modes-and-anti-patterns.md#conntrack枯渇と-ndots5-dns増幅-conntrack-exhaustion-ndots5-dns-amplification) · [サービスメッシュ（コントロールプレーン／データプレーン）](./containers-and-orchestration.md#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane) · [ゲートウェイ集約パターン（Gateway Aggregation）](../backend/api-design.md#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern) · [ジオードパターン（Geode Pattern）](../backend/system-architecture.md#ジオードパターンgeode-pattern-geode-pattern) · [ゲートウェイルーティングパターン（Gateway Routing）](../backend/api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker)
+
+---
+
+## 決定的バックエンドサブセッティング (Deterministic Backend Subsetting)
+
+各クライアントが全 `N` 台のバックエンドへ接続するのではなく、決定的なアルゴリズムで均等に割り当てた `K` 台（通常20〜100台）のサブセットのみへ接続することで、大規模クラスタでの `M × N` コネクション爆発とメモリ枯渇を防ぐ負荷分散手法。
+
+**プロンプト例:**
+
+```text
+Envoy/gRPCクライアントのサービスディスカバリ解決処理にGoogle SRE式の決定的バックエンドサブセッティング（Deterministic Backend Subsetting、`subsetSize = 32`）を実装し、500フロントエンドPodから400バックエンドPodへのフルメッシュ接続を防いでください。
+```
+
+**タグ:** `devops` `sre` `networking` `load-balancing`
+
+**関連用語:** [動的サービスディスカバリとエンドポイント解決](./containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [クライアント側アダプティブスロットリング](./observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
+
+---
+
+## ステートレス・シェアナッシングプロセス設計 (Stateless Share-Nothing Process Architecture)
+
+セッション情報・アップロードファイル・再起動をまたぐキャッシュをコンテナ内のメモリやローカルディスクに一切保持せず、永続状態をすべて外部バッキングサービスへ逃がすことで、任意のレプリカを即座に増減・置換可能にするTwelve-Factor原則。
+
+**プロンプト例:**
+
+```text
+Express APIをステートレス・シェアナッシングプロセス設計（Stateless Share-Nothing Process）へリファクタリングしてください。`express-session` をRedisへ移行し、ファイルアップロードを `/tmp` 経由からS3署名付きURL直転送へ変更したうえで `readOnlyRootFilesystem: true` を有効化してください。
+```
+
+**タグ:** `devops` `twelve-factor` `containers` `scalability`
+
+**関連用語:** [Horizontal Pod Autoscaler（HPA）](./containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)

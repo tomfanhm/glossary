@@ -525,6 +525,9 @@ terms:
       - client-side-adaptive-throttling
       - request-criticality-tiers
       - deadline-propagation
+      - queue-based-load-leveling
+      - bulkhead-pattern
+      - retry-budget
     translations:
       en:
         name: Cascading Overload Failure (Domino Collapse)
@@ -552,6 +555,8 @@ terms:
       - attached-backing-services
       - horizontal-pod-autoscaler
       - rolling-update
+      - cache-aside
+      - distributed-lock
     translations:
       en:
         name: Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
@@ -580,6 +585,7 @@ terms:
       - prestop-endpoint-drain-race
       - one-off-admin-processes
       - thundering-herd-cold-start
+      - health-endpoint-monitoring
     translations:
       en:
         name: Slow Startup & Non-Disposable Process Anti-Pattern

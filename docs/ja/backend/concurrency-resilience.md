@@ -38,6 +38,10 @@ tags:
 - [ヘッドオブライン（HoL）ブロッキング (Head-of-Line (HoL) Blocking)](#ヘッドオブラインholブロッキング-head-of-line-hol-blocking)
 - [クロックスキューと非単調ウォールクロックのバグ (Clock Skew & Non-Monotonic Wall-Clock Bugs)](#クロックスキューと非単調ウォールクロックのバグ-clock-skew-non-monotonic-wall-clock-bugs)
 - [イベントループ枯渇と非同期スレッドのブロッキング (Event Loop Starvation & Blocking Async Threads)](#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads)
+- [キューベース負荷平準化パターン（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)](#キューベース負荷平準化パターンqueue-based-load-leveling-queue-based-load-leveling-pattern)
+- [優先度キューパターン（Priority Queue） (Priority Queue Pattern)](#優先度キューパターンpriority-queue-priority-queue-pattern)
+- [シーケンシャルコンボイパターン（Sequential Convoy） (Sequential Convoy Pattern)](#シーケンシャルコンボイパターンsequential-convoy-sequential-convoy-pattern)
+- [スケジューラー・エージェント・スーパーバイザーパターン (Scheduler Agent Supervisor Pattern)](#スケジューラーエージェントスーパーバイザーパターン-scheduler-agent-supervisor-pattern)
 
 ---
 
@@ -53,7 +57,7 @@ tags:
 
 **タグ:** `backend` `resilience` `concurrency`
 
-**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling)
+**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [カスケード過負荷障害（ドミノ崩壊）](../devops/failure-modes-and-anti-patterns.md#カスケード過負荷障害ドミノ崩壊-cascading-overload-failure-domino-collapse)
 
 ---
 
@@ -85,7 +89,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `concurrency` `streaming` `resilience`
 
-**関連用語:** [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing)
+**関連用語:** [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [gRPCトランスポート・メッセージサイズ・ストリーム強化](../security/hardening-and-supply-chain.md#grpcトランスポートメッセージサイズストリーム強化-grpc-transport-message-size-stream-hardening) · [Good/Bad二状態UDP輻輳制御](../game-dev/networking.md#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control) · [リングバッファ・イベントキューと統合（Coalescing）](../game-dev/engine-architecture.md#リングバッファイベントキューと統合coalescing-ring-buffer-event-queue-coalescing)
 
 ---
 
@@ -101,7 +105,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `lifecycle`
 
-**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [レディネスプローブ](../devops/containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [Pod Disruption Budget（PDB）](../devops/containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [Pod終了とエンドポイント切り離しの競合状態](../devops/failure-modes-and-anti-patterns.md#pod終了とエンドポイント切り離しの競合状態-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）ドレインデッドロック](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdbドレインデッドロック-poddisruptionbudget-pdb-drain-deadlock)
+**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [レディネスプローブ](../devops/containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [Pod Disruption Budget（PDB）](../devops/containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [Pod終了とエンドポイント切り離しの競合状態](../devops/failure-modes-and-anti-patterns.md#pod終了とエンドポイント切り離しの競合状態-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）ドレインデッドロック](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdbドレインデッドロック-poddisruptionbudget-pdb-drain-deadlock) · [ステートレス・シェアナッシングプロセス設計](../devops/containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [低速起動・非使い捨てプロセスアンチパターン](../devops/failure-modes-and-anti-patterns.md#低速起動非使い捨てプロセスアンチパターン-slow-startup-non-disposable-process-anti-pattern) · [自動ティアダウン](../testing/reliability-and-test-quality.md#自動ティアダウン-automated-teardown)
 
 ---
 
@@ -117,7 +121,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `scalability`
 
-**関連用語:** [適応型同時実行数制限（Adaptive Concurrency Limiting）](./concurrency-resilience.md#適応型同時実行数制限adaptive-concurrency-limiting-adaptive-concurrency-limiting) · [レート制限](./api-design.md#レート制限-rate-limiting) · [バックプレッシャー](./concurrency-resilience.md#バックプレッシャー-backpressure) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [4つのゴールデンシグナル](../devops/observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing)
+**関連用語:** [適応型同時実行数制限（Adaptive Concurrency Limiting）](./concurrency-resilience.md#適応型同時実行数制限adaptive-concurrency-limiting-adaptive-concurrency-limiting) · [レート制限](./api-design.md#レート制限-rate-limiting) · [バックプレッシャー](./concurrency-resilience.md#バックプレッシャー-backpressure) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [4つのゴールデンシグナル](../devops/observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [カスケード過負荷障害（ドミノ崩壊）](../devops/failure-modes-and-anti-patterns.md#カスケード過負荷障害ドミノ崩壊-cascading-overload-failure-domino-collapse) · [クライアント側アダプティブスロットリング](../devops/observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling) · [リクエスト重要度ティアと優先度ベース負荷制限](../devops/observability-and-sre.md#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding)
 
 ---
 
@@ -133,7 +137,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `concurrency` `distributed-systems`
 
-**関連用語:** [リーダー選出（Leader Election）](./concurrency-resilience.md#リーダー選出leader-election-leader-election) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked)
+**関連用語:** [リーダー選出（Leader Election）](./concurrency-resilience.md#リーダー選出leader-election-leader-election) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [スティッキーセッション・ローカルディスク状態結合（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#スティッキーセッションローカルディスク状態結合アンチパターン-sticky-session-local-disk-state-coupling-anti-pattern)
 
 ---
 
@@ -165,7 +169,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `distributed-systems`
 
-**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [リトライバジェット（Retry Budget）](./concurrency-resilience.md#リトライバジェットretry-budget-retry-budget) · [リクエストキャンセル（AbortController）](../frontend/state-and-data-fetching.md#リクエストキャンセルabortcontroller-request-cancellation-abortcontroller) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation)
+**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [リトライバジェット（Retry Budget）](./concurrency-resilience.md#リトライバジェットretry-budget-retry-budget) · [リクエストキャンセル（AbortController）](../frontend/state-and-data-fetching.md#リクエストキャンセルabortcontroller-request-cancellation-abortcontroller) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation) · [gRPCトランスポート・メッセージサイズ・ストリーム強化](../security/hardening-and-supply-chain.md#grpcトランスポートメッセージサイズストリーム強化-grpc-transport-message-size-stream-hardening) · [エージェント労力スケーリング予算（Effort-Scaling Budget）](../ai-engineering/agent-workflows.md#エージェント労力スケーリング予算effort-scaling-budget-agent-effort-scaling-budget)
 
 ---
 
@@ -181,7 +185,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `distributed-systems`
 
-**関連用語:** [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification)
+**関連用語:** [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [カスケード過負荷障害（ドミノ崩壊）](../devops/failure-modes-and-anti-patterns.md#カスケード過負荷障害ドミノ崩壊-cascading-overload-failure-domino-collapse) · [クライアント側アダプティブスロットリング](../devops/observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling)
 
 ---
 
@@ -229,7 +233,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `architecture`
 
-**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [フィーチャーフラグ](../devops/deployment-and-release.md#フィーチャーフラグ-feature-flags) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain) · [グレー障害（部分的・非対称劣化）](../devops/failure-modes-and-anti-patterns.md#グレー障害部分的非対称劣化-grey-failure-partial-asymmetric-degradation)
+**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [フィーチャーフラグ](../devops/deployment-and-release.md#フィーチャーフラグ-feature-flags) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain) · [グレー障害（部分的・非対称劣化）](../devops/failure-modes-and-anti-patterns.md#グレー障害部分的非対称劣化-grey-failure-partial-asymmetric-degradation) · [推論エフォート調整（Reasoning Effort Tuning）](../ai-engineering/llm-integration.md#推論エフォート調整reasoning-effort-tuning-reasoning-effort-tuning)
 
 ---
 
@@ -261,7 +265,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `performance`
 
-**関連用語:** [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [レート制限](./api-design.md#レート制限-rate-limiting) · [バックプレッシャー](./concurrency-resilience.md#バックプレッシャー-backpressure)
+**関連用語:** [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [レート制限](./api-design.md#レート制限-rate-limiting) · [バックプレッシャー](./concurrency-resilience.md#バックプレッシャー-backpressure) · [クライアント側アダプティブスロットリング](../devops/observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling) · [Good/Bad二状態UDP輻輳制御](../game-dev/networking.md#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control)
 
 ---
 
@@ -293,7 +297,7 @@ Kafkaコンシューマーにポイズンピル対策を導入し、デシリア
 
 **タグ:** `backend` `concurrency` `reliability` `async`
 
-**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [トランザクショナルインボックスパターン](./system-architecture.md#トランザクショナルインボックスパターン-transactional-inbox-pattern) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [永続エージェント実行（Durable Execution）](../ai-engineering/agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution)
+**関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [トランザクショナルインボックスパターン](./system-architecture.md#トランザクショナルインボックスパターン-transactional-inbox-pattern) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [永続エージェント実行（Durable Execution）](../ai-engineering/agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ワンオフ管理・マイグレーションプロセス](../devops/deployment-and-release.md#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes) · [長時間実行エージェントハーネス（Agent Harness）](../ai-engineering/agent-workflows.md#長時間実行エージェントハーネスagent-harness-long-running-agent-harness)
 
 ---
 
@@ -390,3 +394,67 @@ Node.js APIのイベントループ枯渇を監査してください。PDF生成
 **タグ:** `backend` `concurrency` `performance` `anti-pattern`
 
 **関連用語:** [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [CFS CPUスロットリング](../devops/failure-modes-and-anti-patterns.md#cfs-cpuスロットリング-cfs-cpu-throttling) · [Livenessプローブのデススパイラル（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#livenessプローブのデススパイラルアンチパターン-liveness-probe-death-spiral-anti-pattern)
+
+---
+
+## キューベース負荷平準化パターン（Queue-Based Load Leveling） (Queue-Based Load Leveling Pattern)
+
+バースト的なトラフィックを発生させるプロデューサーと固定容量のバックエンドの間に永続キューを緩衝材として挟み、ワーカーが安定した持続可能な速度で処理することで下流DBの過負荷を防ぐパターン。
+
+**プロンプト例:**
+
+```text
+キューベース負荷平準化でWebhook受信エンドポイントとPostgres書き込みを疎結合化してください。検証済みペイロードをSQSへ投入して即座にHTTP 202を返し、秒間200件に制限したワーカープールで安定消化してください。
+```
+
+**タグ:** `backend` `resilience` `event-driven` `scalability`
+
+**関連用語:** [バックプレッシャー](./concurrency-resilience.md#バックプレッシャー-backpressure) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [優先度キューパターン（Priority Queue）](./concurrency-resilience.md#優先度キューパターンpriority-queue-priority-queue-pattern) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [カスケード過負荷障害（ドミノ崩壊）](../devops/failure-modes-and-anti-patterns.md#カスケード過負荷障害ドミノ崩壊-cascading-overload-failure-domino-collapse) · [リングバッファ・イベントキューと統合（Coalescing）](../game-dev/engine-architecture.md#リングバッファイベントキューと統合coalescing-ring-buffer-event-queue-coalescing)
+
+---
+
+## 優先度キューパターン（Priority Queue） (Priority Queue Pattern)
+
+優先度別の複数キューや重み付きポーリングを用いて高SLA・低遅延要件のジョブを低優先バッチ処理より先に実行し、最低枠確保やエイジングで低優先タスクの飢餓も防ぐパターン。
+
+**プロンプト例:**
+
+```text
+単一の通知キューを優先度キューパターンで分割してください。OTPや不正検知アラートを `notifications-high`、マーケティング要約を `notifications-low` へ振り分け、80/20の重み付きポーリングで飢餓を防ぎつつSLAを守ってください。
+```
+
+**タグ:** `backend` `concurrency` `resilience` `event-driven`
+
+**関連用語:** [キューベース負荷平準化パターン（Queue-Based Load Leveling）](./concurrency-resilience.md#キューベース負荷平準化パターンqueue-based-load-leveling-queue-based-load-leveling-pattern) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [ヘッドオブライン（HoL）ブロッキング](./concurrency-resilience.md#ヘッドオブラインholブロッキング-head-of-line-hol-blocking) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [リクエスト重要度ティアと優先度ベース負荷制限](../devops/observability-and-sre.md#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding) · [プライオリティ・アキュムレータ（帯域上限レプリケーション）](../game-dev/networking.md#プライオリティアキュムレータ帯域上限レプリケーション-priority-accumulator-bandwidth-capped-replication)
+
+---
+
+## シーケンシャルコンボイパターン（Sequential Convoy） (Sequential Convoy Pattern)
+
+エンティティIDやセッションキー単位でキューをパーティショニングし、関連メッセージ群は厳密なFIFO順序で直列処理しつつ、無関係なキー同士は競合コンシューマー間で水平並列処理するパターン。
+
+**プロンプト例:**
+
+```text
+口座元帳イベントにシーケンシャルコンボイパターンを実装してください。Kafkaメッセージを `account_id` でパーティショニングし、同一口座内の残高遷移は厳密に順序保証しつつ他口座の処理をブロックしないようにしてください。
+```
+
+**タグ:** `backend` `concurrency` `event-driven` `distributed-systems`
+
+**関連用語:** [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [順序逆転イベント配信と古い状態の上書き](./system-architecture.md#順序逆転イベント配信と古い状態の上書き-out-of-order-event-delivery-stale-overwrite) · [ヘッドオブライン（HoL）ブロッキング](./concurrency-resilience.md#ヘッドオブラインholブロッキング-head-of-line-hol-blocking) · [ホットパーティション（キー偏り）ボトルネック](./database-modeling.md#ホットパーティションキー偏りボトルネック-hot-partition-key-skew-bottleneck) · [べき等バックグラウンドジョブとチェックポイント再開](./concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
+
+---
+
+## スケジューラー・エージェント・スーパーバイザーパターン (Scheduler Agent Supervisor Pattern)
+
+不安定なリモートサービスを跨ぐ複数ステップ処理を、状態管理と手順発行を担うスケジューラー、リトライ付きで実行するエージェント、停滞・タイムアウトを検知し復旧や補償を起動するスーパーバイザーの3役割へ分離するパターン。
+
+**プロンプト例:**
+
+```text
+複数ベンダー連携のプロビジョニング処理をスケジューラー・エージェント・スーパーバイザーパターンで再設計してください。スケジューラーでステップ状態を永続化し、べき等なエージェントが上限付きリトライを実行し、スーパーバイザーがタイムアウト検知時に再投入またはロールバックを起動してください。
+```
+
+**タグ:** `backend` `resilience` `distributed-systems` `architecture`
+
+**関連用語:** [Sagaパターン（オーケストレーション＆コレオグラフィ）](./system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography) · [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [べき等バックグラウンドジョブとチェックポイント再開](./concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing) · [デッドレターキュー（DLQ）](./system-architecture.md#デッドレターキューdlq-dead-letter-queue-dlq) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation)

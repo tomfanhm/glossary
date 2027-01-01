@@ -19,6 +19,7 @@ terms:
       - circuit-breaker
       - bounded-worker-pool
       - connection-pooling
+      - cascading-failure-overload
     translations:
       en:
         name: Bulkhead Isolation Pattern
@@ -74,6 +75,9 @@ terms:
       - use-metrics
       - horizontal-pod-autoscaler
       - spike-load-testing
+      - grpc-message-and-stream-hardening
+      - udp-congestion-avoidance
+      - ring-buffer-event-queue
     translations:
       en:
         name: Backpressure
@@ -104,6 +108,9 @@ terms:
       - zero-downtime-deployment
       - prestop-endpoint-drain-race
       - pdb-drain-deadlock
+      - stateless-share-nothing-process
+      - slow-startup-disposability-violation
+      - automated-teardown
     translations:
       en:
         name: Graceful Shutdown
@@ -131,6 +138,9 @@ terms:
       - horizontal-pod-autoscaler
       - golden-signals
       - spike-load-testing
+      - cascading-failure-overload
+      - client-side-adaptive-throttling
+      - request-criticality-tiers
     translations:
       en:
         name: Load Shedding
@@ -155,6 +165,7 @@ terms:
       - leader-election
       - optimistic-locking
       - pessimistic-locking
+      - sticky-session-state-coupling
     translations:
       en:
         name: Distributed Lock & Fencing Tokens
@@ -209,6 +220,8 @@ terms:
       - abort-controller-cancellation
       - distributed-tracing
       - correlation-id
+      - grpc-message-and-stream-hardening
+      - effort-scaling-budget
     translations:
       en:
         name: Timeout & Deadline Propagation
@@ -234,6 +247,8 @@ terms:
       - circuit-breaker
       - load-shedding
       - metastable-failure
+      - cascading-failure-overload
+      - client-side-adaptive-throttling
     translations:
       en:
         name: Retry Budget
@@ -312,6 +327,7 @@ terms:
       - chaos-engineering
       - llm-fallback-chain
       - grey-failure
+      - reasoning-effort-tuning
     translations:
       en:
         name: Graceful Degradation & Fallback
@@ -361,6 +377,8 @@ terms:
       - load-shedding
       - rate-limiting
       - backpressure
+      - client-side-adaptive-throttling
+      - udp-congestion-avoidance
     translations:
       en:
         name: Adaptive Concurrency Limiting
@@ -413,6 +431,8 @@ terms:
       - transactional-inbox
       - idempotent-tool-design
       - durable-agent-execution
+      - one-off-admin-processes
+      - agent-harness
     translations:
       en:
         name: Idempotent Background Jobs & Checkpointing
@@ -602,6 +622,9 @@ terms:
       - load-shedding
       - bulkhead-pattern
       - priority-queue-pattern
+      - horizontal-pod-autoscaler
+      - cascading-failure-overload
+      - ring-buffer-event-queue
     translations:
       en:
         name: Queue-Based Load Leveling Pattern
@@ -629,6 +652,8 @@ terms:
       - head-of-line-blocking
       - load-shedding
       - bulkhead-pattern
+      - request-criticality-tiers
+      - priority-accumulator
     translations:
       en:
         name: Priority Queue Pattern

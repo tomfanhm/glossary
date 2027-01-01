@@ -237,6 +237,7 @@ terms:
       - architecture
     related:
       - headless-component
+      - fragile-test
     translations:
       en:
         name: Compound Components
@@ -259,6 +260,8 @@ terms:
       - accessibility
     related:
       - compound-components
+      - subcutaneous-test
+      - humble-object
     translations:
       en:
         name: Headless Component Pattern
@@ -282,6 +285,7 @@ terms:
     related:
       - css-cascade-layers
       - stacking-context
+      - trusted-types-dom-xss
     translations:
       en:
         name: Shadow DOM Encapsulation
@@ -305,6 +309,8 @@ terms:
     related:
       - portal-rendering
       - css-containment
+      - cascading-popover-trap
+      - tonal-elevation-surfaces
     translations:
       en:
         name: Stacking Context Isolation
@@ -353,6 +359,9 @@ terms:
       - css-containment
       - responsive-reflow-priority
       - bento-grid
+      - window-size-classes
+      - dynamic-type-scaling
+      - supporting-pane-layout
     translations:
       en:
         name: Container Queries
@@ -400,6 +409,9 @@ terms:
       - gpu-composited-animations
       - micro-interaction
       - spatial-continuity
+      - container-transform-transition
+      - shared-axis-transition
+      - predictive-back-preview
     translations:
       en:
         name: View Transitions API
@@ -447,6 +459,7 @@ terms:
     related:
       - layout-thrashing
       - memory-leak-cleanup
+      - window-size-classes
     translations:
       en:
         name: Resize Observer
@@ -496,6 +509,8 @@ terms:
       - islands-architecture
       - intersection-observer
       - code-splitting
+      - perceived-performance
+      - doherty-threshold
     translations:
       en:
         name: Progressive Hydration
@@ -520,6 +535,7 @@ terms:
       - hydration
       - islands-architecture
       - streaming-ssr
+      - perceived-performance
     translations:
       en:
         name: Resumability
@@ -544,6 +560,8 @@ terms:
       - streaming-ssr
       - stale-while-revalidate
       - cache-invalidation-tags
+      - cache-aside
+      - zero-downtime-deployment
     translations:
       en:
         name: Incremental Static Regeneration (ISR)
@@ -569,6 +587,8 @@ terms:
       - cumulative-layout-shift
       - font-display-swap
       - streaming-ssr
+      - above-the-fold
+      - perceived-performance
     translations:
       en:
         name: Critical Rendering Path & Render-Blocking Control
@@ -617,6 +637,8 @@ terms:
       - offline-mutation-queue
       - indexeddb-persistence
       - etag-conditional-requests
+      - fetch-metadata-request-isolation
+      - zero-downtime-deployment
     translations:
       en:
         name: Service Worker Caching Strategies

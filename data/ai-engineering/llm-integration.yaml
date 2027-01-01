@@ -461,6 +461,8 @@ terms:
       - speculative-decoding
       - time-to-first-token
       - token-streaming
+      - optimistic-ui
+      - perceived-performance
     translations:
       en:
         name: Predicted Outputs
@@ -487,6 +489,8 @@ terms:
       - token-budgeting
       - time-to-first-token
       - effort-scaling-budget
+      - graceful-degradation
+      - doherty-threshold
     translations:
       en:
         name: Reasoning Effort Tuning
@@ -511,6 +515,8 @@ terms:
       - structured-outputs
       - calibrated-abstention
       - input-output-guardrails
+      - problem-details
+      - actionable-error-state
     translations:
       en:
         name: Structured Refusal Handling
@@ -585,6 +591,8 @@ terms:
       - structured-agent-state
       - time-to-first-token
       - token-budgeting
+      - pipes-and-filters
+      - property-based-testing
     translations:
       en:
         name: Deterministic Logic Offloading

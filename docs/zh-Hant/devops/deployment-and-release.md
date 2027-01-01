@@ -33,6 +33,11 @@ tags:
 - [零停機部署 (Zero-Downtime Deployment)](#零停機部署-zero-downtime-deployment)
 - [Helm Chart 範本化封裝 (Helm Chart Templating)](#helm-chart-範本化封裝-helm-chart-templating)
 - [Kustomize 環境疊加層 (Kustomize Overlays)](#kustomize-環境疊加層-kustomize-overlays)
+- [環境變數注入設定（Twelve-Factor Config） (Environment-Injected Configuration (12-Factor Config))](#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config)
+- [後端支援服務附掛資源化 (Backing Services as Attached Resources)](#後端支援服務附掛資源化-backing-services-as-attached-resources)
+- [開發與正式環境一致性（Dev/Prod Parity） (Dev/Prod Environment Parity)](#開發與正式環境一致性devprod-parity-devprod-environment-parity)
+- [一次性維運與遷移行程 (One-Off Admin & Migration Processes)](#一次性維運與遷移行程-one-off-admin-migration-processes)
+- [內部開發者平台（平台工程黃金路徑） (Internal Developer Platform (Platform Engineering Golden Paths))](#內部開發者平台平台工程黃金路徑-internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -128,7 +133,7 @@ tags:
 
 **標籤:** `devops` `infrastructure` `reliability` `reproducibility`
 
-**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [基礎設施漂移偵測](./deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection)
+**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [基礎設施漂移偵測](./deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection) · [部署印記模式（Deployment Stamps／單元架構）](../backend/system-architecture.md#部署印記模式deployment-stamps單元架構-deployment-stamps-pattern)
 
 ---
 
@@ -160,7 +165,7 @@ tags:
 
 **標籤:** `devops` `iac` `reliability` `governance`
 
-**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [宣告式協調迴圈](./deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop)
+**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [宣告式協調迴圈](./deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop) · [外部組態存放區模式（External Configuration Store）](../backend/system-architecture.md#外部組態存放區模式external-configuration-store-external-configuration-store-pattern)
 
 ---
 
@@ -176,7 +181,7 @@ tags:
 
 **標籤:** `devops` `iac` `automation` `reproducibility`
 
-**相關術語:** [遠端狀態鎖定](./deployment-and-release.md#遠端狀態鎖定-remote-state-locking) · [基礎設施漂移偵測](./deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure)
+**相關術語:** [遠端狀態鎖定](./deployment-and-release.md#遠端狀態鎖定-remote-state-locking) · [基礎設施漂移偵測](./deployment-and-release.md#基礎設施漂移偵測-infrastructure-drift-detection) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [部署印記模式（Deployment Stamps／單元架構）](../backend/system-architecture.md#部署印記模式deployment-stamps單元架構-deployment-stamps-pattern)
 
 ---
 
@@ -208,7 +213,7 @@ tags:
 
 **標籤:** `devops` `deployment` `preview` `automation`
 
-**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helm Chart 範本化封裝](./deployment-and-release.md#helm-chart-範本化封裝-helm-chart-templating) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers)
+**相關術語:** [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helm Chart 範本化封裝](./deployment-and-release.md#helm-chart-範本化封裝-helm-chart-templating) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [寬堆疊測試](../testing/test-architecture.md#寬堆疊測試-broad-stack-test) · [元件測試（服務層級）](../testing/test-architecture.md#元件測試服務層級-component-test) · [自動化資源拆卸](../testing/reliability-and-test-quality.md#自動化資源拆卸-automated-teardown)
 
 ---
 
@@ -240,7 +245,7 @@ tags:
 
 **標籤:** `devops` `deployment` `release` `automation`
 
-**相關術語:** [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [功能開關](./deployment-and-release.md#功能開關-feature-flags) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [流量鏡像（影子流量）](./deployment-and-release.md#流量鏡像影子流量-traffic-shadowing)
+**相關術語:** [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [功能開關](./deployment-and-release.md#功能開關-feature-flags) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [流量鏡像（影子流量）](./deployment-and-release.md#流量鏡像影子流量-traffic-shadowing) · [閘道路由模式（Gateway Routing）](../backend/api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern)
 
 ---
 
@@ -272,7 +277,7 @@ tags:
 
 **標籤:** `devops` `deployment` `availability` `zero-downtime`
 
-**相關術語:** [滾動更新](./deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [DDL 鎖佇列放大效應](../backend/database-modeling.md#ddl-鎖佇列放大效應-ddl-lock-queue-amplification)
+**相關術語:** [滾動更新](./deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [DDL 鎖佇列放大效應](../backend/database-modeling.md#ddl-鎖佇列放大效應-ddl-lock-queue-amplification) · [晶洞模式（Geode Pattern／全球雙活架構）](../backend/system-architecture.md#晶洞模式geode-pattern全球雙活架構-geode-pattern) · [虛擬修補與邊緣補償控制](../security/hardening-and-supply-chain.md#虛擬修補與邊緣補償控制-virtual-patching-compensating-edge-controls) · [增量靜態生成（ISR）](../frontend/rendering-and-architecture.md#增量靜態生成isr-incremental-static-regeneration-isr) · [Service Worker 快取策略](../frontend/rendering-and-architecture.md#service-worker-快取策略-service-worker-caching-strategies)
 
 ---
 
@@ -305,3 +310,83 @@ tags:
 **標籤:** `devops` `kubernetes` `gitops` `configuration`
 
 **相關術語:** [Helm Chart 範本化封裝](./deployment-and-release.md#helm-chart-範本化封裝-helm-chart-templating) · [GitOps](./deployment-and-release.md#gitops)
+
+---
+
+## 環境變數注入設定（Twelve-Factor Config） (Environment-Injected Configuration (12-Factor Config))
+
+將隨部署環境變動的設定（如資料庫連線字串、外部 API 位址與憑證）與程式碼嚴格分離，於啟動時透過環境變數注入並進行快速失敗的結構驗證，確保同一建置產物無需重編即可跨環境晉升。
+
+**Prompt 範例:**
+
+```text
+請將應用程式設定重構為 Twelve-Factor 環境變數注入設定（12-Factor Config）：移除 `config/prod.json` 與依 `NODE_ENV` 分支的常數，並新增啟動時執行的 Zod 結構驗證（`env.ts`），於必要環境變數缺失或格式錯誤時立即以非零狀態碼終止。
+```
+
+**標籤:** `devops` `twelve-factor` `configuration` `release-management`
+
+**相關術語:** [單次建置、跨環境晉升](./ci-cd-pipelines.md#單次建置跨環境晉升-build-once-promote-everywhere) · [執行期機密注入（Runtime Secrets Injection）](../security/cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [建置產物與映像層密鑰外洩](../security/failure-modes-and-anti-patterns.md#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [外部組態存放區模式（External Configuration Store）](../backend/system-architecture.md#外部組態存放區模式external-configuration-store-external-configuration-store-pattern) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation)
+
+---
+
+## 後端支援服務附掛資源化 (Backing Services as Attached Resources)
+
+將所有經網路存取的外部依賴（資料庫、快取、訊息佇列、SMTP、物件儲存）一律視為鬆耦合的附掛資源，僅透過設定中的連線 URL 與憑證掛載，使本機容器與雲端託管服務之間可零程式碼修改無縫切換。
+
+**Prompt 範例:**
+
+```text
+請將儲存與佇列層重構為後端支援服務附掛資源化（Attached Backing Services）：移除寫死的 AWS 區域與儲存桶假設，改由標準相容端點（`OBJECT_STORE_URL`）與 `REDIS_URL` 設定注入，讓本機 MinIO/Redis 與雲端託管服務可零改碼互換。
+```
+
+**標籤:** `devops` `twelve-factor` `architecture` `cloud-native`
+
+**相關術語:** [環境變數注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [無狀態無共享行程架構](./containers-and-orchestration.md#無狀態無共享行程架構-stateless-share-nothing-process-architecture) · [動態服務探索與端點解析](./containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [外部組態存放區模式（External Configuration Store）](../backend/system-architecture.md#外部組態存放區模式external-configuration-store-external-configuration-store-pattern)
+
+---
+
+## 開發與正式環境一致性（Dev/Prod Parity） (Dev/Prod Environment Parity)
+
+透過在本機執行與正式環境完全相同的資料庫引擎、快取版本與容器執行時期（而非以 SQLite 或記憶體模擬替代），消除開發與正式環境間的工具、時間與底層行為落差，杜絕「本機正常、上線爆雷」的環境專屬缺陷。
+
+**Prompt 範例:**
+
+```text
+請在專案中落實開發與正式環境一致性（Dev/Prod Parity）：移除本機 SQLite 與記憶體 Redis 替代方案，改以 `compose.yaml` 釘選與正式環境一致的 PostgreSQL 16 與 Redis 7 映像檔摘要，並配置對應正式 Node.js 版本的 devcontainer。
+```
+
+**標籤:** `devops` `twelve-factor` `containers` `developer-experience`
+
+**相關術語:** [後端支援服務附掛資源化](./deployment-and-release.md#後端支援服務附掛資源化-backing-services-as-attached-resources) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [測試資料庫方言落差](../testing/failure-modes-and-anti-patterns.md#測試資料庫方言落差-test-db-dialect-parity-gap) · [臨時預覽環境](./deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment) · [資料庫沙盒隔離](../testing/test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox) · [鏈式相依測試](../testing/failure-modes-and-anti-patterns.md#鏈式相依測試-chained-tests-interacting-tests)
+
+---
+
+## 一次性維運與遷移行程 (One-Off Admin & Migration Processes)
+
+將資料庫結構遷移、資料回補與維護腳本以獨立的一次性行程（如 Kubernetes `Job` 或 Helm 升級前掛鉤）執行，使用與正式服務完全相同的發布映像檔與設定，而非 SSH 進入線上容器或在應用程式啟動時併發執行遷移。
+
+**Prompt 範例:**
+
+```text
+請依一次性維運行程（One-Off Admin Processes）模式，將 Prisma/Flyway 資料庫遷移移出容器啟動腳本，改為獨立的 Kubernetes `Job`（Helm `pre-upgrade` hook），沿用相同發布映像檔摘要並設定 `backoffLimit: 1` 與 `activeDeadlineSeconds: 600`。
+```
+
+**標籤:** `devops` `twelve-factor` `kubernetes` `deployment`
+
+**相關術語:** [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [環境變數注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境變數注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [初始化容器](./containers-and-orchestration.md#初始化容器-init-container) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
+
+---
+
+## 內部開發者平台（平台工程黃金路徑） (Internal Developer Platform (Platform Engineering Golden Paths))
+
+建置自助式、具意見性的「黃金路徑（Golden Path）」範本與平台抽象（涵蓋服務腳手架、預接 CI/CD、可觀測性與合規 IaC 模組），讓產品團隊無需手動拼裝底層雲端元件即可快速上線符合規範的服務。
+
+**Prompt 範例:**
+
+```text
+請為內部開發者平台（Internal Developer Platform）建立 Backstage 軟體範本與可重用的 Terraform/Helm 黃金路徑模組，讓工程師填寫單一自助表單即可產生預接 OTel 追蹤、Argo CD GitOps 清單、NetworkPolicy 與 SLO 燃燒率告警的新微服務。
+```
+
+**標籤:** `devops` `platform-engineering` `cloud-native` `developer-experience`
+
+**相關術語:** [GitOps](./deployment-and-release.md#gitops) · [基礎設施即程式碼（IaC）](./deployment-and-release.md#基礎設施即程式碼iac-infrastructure-as-code-iac) · [Helm Chart 範本化封裝](./deployment-and-release.md#helm-chart-範本化封裝-helm-chart-templating) · [Kubernetes Operator 模式（CRD 與控制器）](./containers-and-orchestration.md#kubernetes-operator-模式crd-與控制器-kubernetes-operator-pattern-crd-controller) · [測試治具](../testing/test-architecture.md#測試治具-test-harness)

@@ -34,6 +34,13 @@ tags:
 - [Host Migration](#host-migration)
 - [NAT Punchthrough & Relay Fallback](#nat-punchthrough-relay-fallback)
 - [Adaptive Jitter Buffer](#adaptive-jitter-buffer)
+- [Ack Bitfield & Sequence Wraparound](#ack-bitfield-sequence-wraparound)
+- [Smallest-Three Quaternion Compression](#smallest-three-quaternion-compression)
+- [Priority Accumulator (Bandwidth-Capped Replication)](#priority-accumulator-bandwidth-capped-replication)
+- [Binary Good/Bad Mode UDP Congestion Control](#binary-goodbad-mode-udp-congestion-control)
+- [UDP Connect Token & Challenge-Response Handshake](#udp-connect-token-challenge-response-handshake)
+- [Fixed-Size Packet Sequence Buffer](#fixed-size-packet-sequence-buffer)
+- [Hybrid State Synchronization (Input + Authoritative Correction)](#hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -322,3 +329,115 @@ Implement an adaptive jitter buffer for incoming server snapshots: compute rolli
 **Tags:** `game-dev` `networking` `transport`
 
 **Related Terms:** [Entity Interpolation](./networking.md#entity-interpolation) · [Dead Reckoning & Extrapolation](./networking.md#dead-reckoning-extrapolation) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer)
+
+---
+
+## Ack Bitfield & Sequence Wraparound
+
+Embedding a 16-bit packet sequence number, latest `ack`, and a 32-bit `ack_bitfield` in every UDP header using modular half-range comparison (`sequence_greater_than`) so each packet redundantly acknowledges 33 prior packets without separate ACK frames and survives 16-bit wraparound cleanly.
+
+**Prompt Example:**
+
+```text
+Add an ack-bitfield reliability header to our custom UDP transport: pack `uint16 sequence`, `uint16 ack`, and `uint32 ackBits` in every packet, implement half-range modular comparison for 16-bit wraparound, and trigger packet-loss callbacks when unacked entries age out.
+```
+
+**Tags:** `game-dev` `networking` `transport`
+
+**Related Terms:** [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Fixed-Size Packet Sequence Buffer](./networking.md#fixed-size-packet-sequence-buffer) · [Binary Good/Bad Mode UDP Congestion Control](./networking.md#binary-goodbad-mode-udp-congestion-control) · [At-Least-Once Delivery & Idempotent Consumer](../backend/system-architecture.md#at-least-once-delivery-idempotent-consumer)
+
+---
+
+## Smallest-Three Quaternion Compression
+
+Compressing unit rotation quaternions from 128 bits down to ~29–32 bits by dropping the largest-magnitude component (sending its 2-bit index), flipping signs so it is positive, quantizing the remaining three components in `[-1/sqrt(2), +1/sqrt(2)]`, and reconstructing the omitted component via `sqrt(1 - a^2 - b^2 - c^2)`.
+
+**Prompt Example:**
+
+```text
+Implement smallest-three quaternion compression in the snapshot bit-packer: write the 2-bit index of the largest absolute component, negate the quaternion if that component is negative, quantize the other three to 9 bits each (29 bits total), and reconstruct the fourth component on decode.
+```
+
+**Tags:** `game-dev` `networking` `optimization`
+
+**Related Terms:** [Bit Packing & Quantization](./networking.md#bit-packing-quantization) · [Snapshot Delta Compression](./networking.md#snapshot-delta-compression) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding)
+
+---
+
+## Priority Accumulator (Bandwidth-Capped Replication)
+
+Allocating a fixed per-packet bandwidth budget across hundreds of replicated objects by adding each object's base priority to a persistent accumulator every tick, sorting descending to pack the highest-priority objects that fit, and resetting sent objects' accumulators to zero so low-priority entities never starve.
+
+**Prompt Example:**
+
+```text
+Implement a priority accumulator in the server replication loop: each tick add `computeEntityPriority(entity, client)` to `acc[entity]`, sort descending, serialize entities until hitting the `1200`-byte MTU budget, and reset `acc[entity] = 0` for every entity included.
+```
+
+**Tags:** `game-dev` `networking` `optimization`
+
+**Related Terms:** [Interest Management & Relevancy](./networking.md#interest-management-relevancy) · [Hybrid State Synchronization (Input + Authoritative Correction)](./networking.md#hybrid-state-synchronization-input-authoritative-correction) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding) · [Priority Queue Pattern](../backend/concurrency-resilience.md#priority-queue-pattern) · [Request Criticality Tiers & Priority Shedding](../devops/observability-and-sre.md#request-criticality-tiers-priority-shedding)
+
+---
+
+## Binary Good/Bad Mode UDP Congestion Control
+
+Protecting real-time UDP game streams from router bufferbloat without TCP's head-of-line blocking by tracking smoothed RTT and switching between a "good" send rate (e.g., 30 Hz) and a "bad" fallback rate (e.g., 10 Hz) with exponential penalty backoff if connections flap back into congestion.
+
+**Prompt Example:**
+
+```text
+Add binary good/bad mode UDP congestion control on top of the ack-bitfield RTT estimator: drop the client send rate from `30 Hz` to `10 Hz` whenever smoothed RTT exceeds `250ms`, and double the recovery hold timer (up to `60s`) if congestion recurs within `10s` of upgrading.
+```
+
+**Tags:** `game-dev` `networking` `transport`
+
+**Related Terms:** [Ack Bitfield & Sequence Wraparound](./networking.md#ack-bitfield-sequence-wraparound) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Server Tick Rate & Snapshot Send Rate](./networking.md#server-tick-rate-snapshot-send-rate) · [Backpressure](../backend/concurrency-resilience.md#backpressure) · [Adaptive Concurrency Limiting](../backend/concurrency-resilience.md#adaptive-concurrency-limiting) · [Client-Side Adaptive Throttling](../devops/observability-and-sre.md#client-side-adaptive-throttling)
+
+---
+
+## UDP Connect Token & Challenge-Response Handshake
+
+Securing dedicated UDP game servers by having an HTTPS auth backend mint a short-lived AEAD-encrypted Connect Token that clients present inside a padded connection request, followed by a stateless server Challenge-Response verifying the client's return IP before allocating any session state.
+
+**Prompt Example:**
+
+```text
+Implement a netcode.io-style UDP handshake: verify the backend-signed, short-lived AEAD Connect Token on padded `>= 1200`-byte connection requests, reply with an encrypted stateless Challenge Token bound to the source IP/port, and allocate a player slot only after receiving the echoed challenge.
+```
+
+**Tags:** `game-dev` `networking` `security`
+
+**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Authenticated Encryption (AEAD)](../security/cryptography-and-secrets.md#authenticated-encryption-aead) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Nonce Uniqueness & Reuse Prevention](../security/cryptography-and-secrets.md#nonce-uniqueness-reuse-prevention)
+
+---
+
+## Fixed-Size Packet Sequence Buffer
+
+Mapping wrapping 16-bit packet sequence numbers into a pre-allocated ring array indexed by `seq % capacity` alongside a parallel `entrySequence[]` array, delivering `O(1)` lookup, duplicate packet rejection, and automatic stale-slot eviction with zero per-packet heap allocations.
+
+**Prompt Example:**
+
+```text
+Implement a fixed-size `SequenceBuffer<T, 256>` for tracking sent/received UDP packets: index slots via `seq & 255`, store a parallel `uint32 entrySeq[256]` sentinel array (`0xFFFFFFFF` for empty), and clear skipped slots whenever `headSequence` advances.
+```
+
+**Tags:** `game-dev` `networking` `memory`
+
+**Related Terms:** [Ack Bitfield & Sequence Wraparound](./networking.md#ack-bitfield-sequence-wraparound) · [Ring-Buffer Event Queue & Coalescing](./engine-architecture.md#ring-buffer-event-queue-coalescing) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Out-of-Order Event Delivery & Stale Overwrite](../backend/system-architecture.md#out-of-order-event-delivery-stale-overwrite)
+
+---
+
+## Hybrid State Synchronization (Input + Authoritative Correction)
+
+A networked-physics architecture where clients run a full local physics simulation fed by player inputs while the authoritative server streams priority-ordered rigidbody state corrections (position, quaternion, linear/angular velocity), enabling dense interactive physics scenes without strict cross-machine determinism.
+
+**Prompt Example:**
+
+```text
+Architect the multiplayer vehicle and crate physics using hybrid state synchronization: simulate all rigidbodies locally on the client from inputs, stream priority-accumulated server state corrections (`pos`, `smallest-three quat`, `vel`, `angVel`), and smoothly blend visual error over 100ms.
+```
+
+**Tags:** `game-dev` `networking` `multiplayer`
+
+**Related Terms:** [Priority Accumulator (Bandwidth-Capped Replication)](./networking.md#priority-accumulator-bandwidth-capped-replication) · [Client-Side Prediction](./networking.md#client-side-prediction) · [Deterministic Lockstep](./networking.md#deterministic-lockstep) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Event Sourcing](../backend/system-architecture.md#event-sourcing)

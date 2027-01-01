@@ -34,6 +34,12 @@ tags:
 - [Floating-Point Equality Trap](#floating-point-equality-trap)
 - [Unicode & Locale Edge-Case Testing](#unicode-locale-edge-case-testing)
 - [Test-DB Dialect Parity Gap](#test-db-dialect-parity-gap)
+- [Fragile Test](#fragile-test)
+- [Sensitive Equality](#sensitive-equality)
+- [General Fixture](#general-fixture)
+- [Chained Tests (Interacting Tests)](#chained-tests-interacting-tests)
+- [Back Door Manipulation](#back-door-manipulation)
+- [Test Run War](#test-run-war)
 
 ---
 
@@ -289,7 +295,7 @@ Audit numeric assertions in `analytics.spec.ts` for the floating-point equality 
 
 **Tags:** `testing` `edge-case` `numerics`
 
-**Related Terms:** [Boundary Value Analysis (BVA)](./boundary-and-contract-testing.md#boundary-value-analysis-bva) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Round-Trip Property](./boundary-and-contract-testing.md#round-trip-property) · [Floating-Point Precision Drift (Origin Jitter)](../game-dev/failure-modes.md#floating-point-precision-drift-origin-jitter) · [Double-Entry Ledger Modeling](../backend/database-modeling.md#double-entry-ledger-modeling)
+**Related Terms:** [Boundary Value Analysis (BVA)](./boundary-and-contract-testing.md#boundary-value-analysis-bva) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Round-Trip Property](./boundary-and-contract-testing.md#round-trip-property) · [Floating-Point Precision Drift (Origin Jitter)](../game-dev/failure-modes.md#floating-point-precision-drift-origin-jitter) · [Double-Entry Ledger Modeling](../backend/database-modeling.md#double-entry-ledger-modeling) · [Explicit Euler Energy Blowup (Integrator Instability)](../game-dev/failure-modes.md#explicit-euler-energy-blowup-integrator-instability) · [Semi-Implicit (Symplectic) Euler Integration](../game-dev/physics.md#semi-implicit-symplectic-euler-integration)
 
 ---
 
@@ -322,3 +328,99 @@ Close the test-DB dialect parity gap in `orders.integration.spec.ts`: replace th
 **Tags:** `testing` `failure-mode` `database`
 
 **Related Terms:** [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](../backend/database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Hybrid Relational-JSONB Schema](../backend/database-modeling.md#hybrid-relational-jsonb-schema)
+
+---
+
+## Fragile Test
+
+A test that breaks during behavior-preserving refactors or unrelated changes—due to interface, behavior, data, or context sensitivity—turning the test suite from a refactoring safety net into a maintenance tax.
+
+**Prompt Example:**
+
+```text
+Diagnose why `checkout.spec.ts` suffers from Fragile Tests across every UI copy tweak: replace CSS-class and exact-text selectors with accessible role queries, and decouple assertions from internal helper call counts.
+```
+
+**Tags:** `testing` `anti-pattern` `maintainability`
+
+**Related Terms:** [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility) · [Sensitive Equality](./failure-modes-and-anti-patterns.md#sensitive-equality) · [State vs. Behavior Verification](./reliability-and-test-quality.md#state-vs-behavior-verification) · [Compound Components](../frontend/rendering-and-architecture.md#compound-components) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix)
+
+---
+
+## Sensitive Equality
+
+A test smell where assertions compare whole serialized strings (`toString()`, pretty-printed JSON, raw HTML, or exact error prose) instead of structured fields, causing false failures whenever harmless formatting or copy changes occur.
+
+**Prompt Example:**
+
+```text
+Eliminate Sensitive Equality in `error-formatter.spec.ts`: stop asserting exact multi-line error prose strings and instead assert the structured `error.code`, `error.field`, and key domain values.
+```
+
+**Tags:** `testing` `anti-pattern` `assertions`
+
+**Related Terms:** [Fragile Test](./failure-modes-and-anti-patterns.md#fragile-test) · [Snapshot Rubber-Stamping](./failure-modes-and-anti-patterns.md#snapshot-rubber-stamping) · [Custom Assertion](./reliability-and-test-quality.md#custom-assertion) · [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling)
+
+---
+
+## General Fixture
+
+A test smell where a single bloated `beforeEach` or shared setup constructs a massive graph of objects to satisfy every test in a file, slowing execution, obscuring causal inputs, and breaking unrelated tests when modified.
+
+**Prompt Example:**
+
+```text
+Break apart the 140-line General Fixture in `beforeEach` of `orders.spec.ts`: move only the truly common setup into lightweight creation methods and let each test build a minimal fixture declaring its exact preconditions.
+```
+
+**Tags:** `testing` `anti-pattern` `fixtures`
+
+**Related Terms:** [Minimal Fixture](./test-architecture.md#minimal-fixture) · [Mystery Guest Anti-Pattern](./failure-modes-and-anti-patterns.md#mystery-guest-anti-pattern) · [Test Data Builder](./test-architecture.md#test-data-builder) · [Creation Method (Delegated Setup)](./test-architecture.md#creation-method-delegated-setup) · [Fragile Test](./failure-modes-and-anti-patterns.md#fragile-test)
+
+---
+
+## Chained Tests (Interacting Tests)
+
+An erratic-test anti-pattern where a test relies on state mutated or created by a preceding test in a fixed execution order, causing cascading failures whenever tests run singly, in parallel, or in randomized order.
+
+**Prompt Example:**
+
+```text
+Untangle the chained tests in `project-crud.spec.ts` where `test('update project')` and `test('delete project')` reuse the `createdProjectId` left by `test('create project')`; make each test self-contained with its own seeded record.
+```
+
+**Tags:** `testing` `anti-pattern` `determinism`
+
+**Related Terms:** [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Dev/Prod Environment Parity](../devops/deployment-and-release.md#devprod-environment-parity)
+
+---
+
+## Back Door Manipulation
+
+Bypassing the SUT's public API to insert fixture rows directly into storage or query private tables for verification—useful sparingly to speed up complex setup, but hazardous when overused because it couples tests tightly to internal schemas.
+
+**Prompt Example:**
+
+```text
+Audit `subscription.integration.spec.ts` for excessive Back Door Manipulation: keep raw SQL seeding only for legacy migration fixtures, and switch active-workflow setup and assertions back to the public `SubscriptionService` API.
+```
+
+**Tags:** `testing` `fixtures` `coupling`
+
+**Related Terms:** [Fragile Test](./failure-modes-and-anti-patterns.md#fragile-test) · [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Database Sandbox](./test-doubles-and-isolation.md#database-sandbox)
+
+---
+
+## Test Run War
+
+A non-deterministic failure mode where concurrent test runs—parallel workers, overlapping CI pipelines, or multiple developers—collide over a shared external resource such as a fixed port, shared database row, or static temp file path.
+
+**Prompt Example:**
+
+```text
+Eliminate the Test Run War in `webhook.spec.ts`: replace the hardcoded port `8085`, static `/tmp/export.csv` path, and fixed `admin@example.com` fixture email with ephemeral port `0`, `mkdtemp`, and per-test UUIDs.
+```
+
+**Tags:** `testing` `concurrency` `flakiness`
+
+**Related Terms:** [Database Sandbox](./test-doubles-and-isolation.md#database-sandbox) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Flaky Test Quarantine](./reliability-and-test-quality.md#flaky-test-quarantine) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner) · [Pipeline Concurrency Control](../devops/ci-cd-pipelines.md#pipeline-concurrency-control)

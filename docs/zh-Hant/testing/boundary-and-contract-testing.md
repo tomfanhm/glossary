@@ -34,6 +34,7 @@ tags:
 - [結構化快照測試 (Structural Snapshot Testing)](#結構化快照測試-structural-snapshot-testing)
 - [視覺回歸測試 (Visual Regression Testing)](#視覺回歸測試-visual-regression-testing)
 - [自動化無障礙測試 (Automated Accessibility Testing)](#自動化無障礙測試-automated-accessibility-testing)
+- [實例化規格（測試即資料） (Specification by Example (Tests as Data))](#實例化規格測試即資料-specification-by-example-tests-as-data)
 
 ---
 
@@ -97,7 +98,7 @@ tags:
 
 **標籤:** `testing` `invariants` `generative`
 
-**相關術語:** [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [往返不變性](./boundary-and-contract-testing.md#往返不變性-round-trip-property) · [模型導向／狀態機測試](./boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing)
+**相關術語:** [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [往返不變性](./boundary-and-contract-testing.md#往返不變性-round-trip-property) · [模型導向／狀態機測試](./boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing) · [確定性邏輯分流（Deterministic Logic Offloading）](../ai-engineering/llm-integration.md#確定性邏輯分流deterministic-logic-offloading-deterministic-logic-offloading) · [顯式歐拉能量爆炸（積分器發散）](../game-dev/failure-modes.md#顯式歐拉能量爆炸積分器發散-explicit-euler-energy-blowup-integrator-instability)
 
 ---
 
@@ -225,7 +226,7 @@ tags:
 
 **標籤:** `testing` `pbt` `stateful`
 
-**相關術語:** [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine) · [執行軌跡評估](../ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine)
+**相關術語:** [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine) · [執行軌跡評估](../ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine) · [階層式狀態機（HSM）](../game-dev/engine-architecture.md#階層式狀態機hsm-hierarchical-state-machine-hsm)
 
 ---
 
@@ -321,4 +322,20 @@ tags:
 
 **標籤:** `testing` `accessibility` `ui`
 
-**相關術語:** [視覺回歸測試](./boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [觸控目標尺寸](../ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing) · [Div 湯與過度 ARIA 化（違反 ARIA 第一原則）](../frontend/failure-modes-and-anti-patterns.md#div-湯與過度-aria-化違反-aria-第一原則-div-soup-aria-over-engineering-first-rule-of-aria-violation)
+**相關術語:** [視覺回歸測試](./boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [觸控目標尺寸](../ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing) · [Div 湯與過度 ARIA 化（違反 ARIA 第一原則）](../frontend/failure-modes-and-anti-patterns.md#div-湯與過度-aria-化違反-aria-第一原則-div-soup-aria-over-engineering-first-rule-of-aria-violation) · [無障礙組合框模式（Combobox Pattern）](../frontend/accessibility-engineering.md#無障礙組合框模式combobox-pattern-accessible-combobox-pattern) · [SPA 路由切換焦點與朗讀管理](../frontend/accessibility-engineering.md#spa-路由切換焦點與朗讀管理-spa-route-change-focus-announcement)
+
+---
+
+## 實例化規格（測試即資料） (Specification by Example (Tests as Data))
+
+將複雜業務規則以結構化、人類可讀的範例表格或宣告式資料檔表達，並與測試執行管線徹底分離，讓領域專家與自動化測試共用單一可執行的真理來源。
+
+**Prompt 範例:**
+
+```text
+請以實例化規格（Specification by Example / Tests as Data）重構累進稅率測試：將輸入與預期結果抽成精簡的宣告式 `tax-scenarios.json` 表格並由單一薄型執行器驅動，讓新增地區規則無需撰寫重複測試程式碼。
+```
+
+**標籤:** `testing` `specification` `domain-rules`
+
+**相關術語:** [Given-When-Then 行為規格](./test-architecture.md#given-when-then-行為規格-given-when-then) · [表格驅動測試](./test-architecture.md#表格驅動測試-table-driven-testing) · [核准測試](./test-architecture.md#核准測試-approval-testing) · [邊界值分析（BVA）](./boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva) · [評估驅動開發（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評估驅動開發eval-driven-development-eval-driven-development-edd) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design)

@@ -34,6 +34,12 @@ tags:
 - [沙盒／虛擬檔案系統測試 (Sandboxed / Virtual Filesystem Testing)](#沙盒虛擬檔案系統測試-sandboxed-virtual-filesystem-testing)
 - [非同步輪詢斷言 (Async Polling Assertion (Awaitility))](#非同步輪詢斷言-async-polling-assertion-awaitility)
 - [故障注入測試替身 (Fault Injection Double)](#故障注入測試替身-fault-injection-double)
+- [自我初始化假物件 (Self-Initializing Fake)](#自我初始化假物件-self-initializing-fake)
+- [啞物件（佔位替身） (Dummy Object)](#啞物件佔位替身-dummy-object)
+- [測試專用子類別 (Test-Specific Subclass)](#測試專用子類別-test-specific-subclass)
+- [可組態測試替身 (Configurable Test Double)](#可組態測試替身-configurable-test-double)
+- [資料表清空拆卸策略 (Table Truncation Teardown)](#資料表清空拆卸策略-table-truncation-teardown)
+- [資料庫沙盒隔離 (Database Sandbox)](#資料庫沙盒隔離-database-sandbox)
 
 ---
 
@@ -129,7 +135,7 @@ tags:
 
 **標籤:** `testing` `refactoring` `dependency-injection`
 
-**相關術語:** [虛擬時鐘／確定性時間](./test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time) · [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [六角形架構（埠與轉接器）](../backend/system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters)
+**相關術語:** [虛擬時鐘／確定性時間](./test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time) · [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [六角形架構（埠與轉接器）](../backend/system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters) · [服務定位器與空服務（Null Service）](../game-dev/engine-architecture.md#服務定位器與空服務null-service-service-locator-with-null-service)
 
 ---
 
@@ -322,3 +328,99 @@ tags:
 **標籤:** `testing` `resilience` `error-handling`
 
 **相關術語:** [測試樁](./test-doubles-and-isolation.md#測試樁-test-stub) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [斷路器](../backend/api-design.md#斷路器-circuit-breaker) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [毒藥訊息處理（Poison Pill Handling）](../backend/concurrency-resilience.md#毒藥訊息處理poison-pill-handling-poison-pill-handling)
+
+---
+
+## 自我初始化假物件 (Self-Initializing Fake)
+
+首次呼叫時將請求轉發至真實外部相依並把回傳資料持久化於本地，後續測試直接回傳快取結果的測試替身，兼顧真實資料載荷與快速確定性。
+
+**Prompt 範例:**
+
+```text
+請為 `GeoCodingClient` 實作自我初始化假物件（Self-Initializing Fake）：本地 JSON Fixture 缺失時呼叫一次真實 API 並存入 `tests/fixtures/geocode/`，之後在 CI 中完全離線重播。
+```
+
+**標籤:** `testing` `test-doubles` `caching`
+
+**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [記憶體假物件](./test-doubles-and-isolation.md#記憶體假物件-in-memory-fake) · [錄製重播測試（VCR）](./test-doubles-and-isolation.md#錄製重播測試vcr-record-and-replay-vcr) · [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [防腐層（Anti-Corruption Layer）](../backend/system-architecture.md#防腐層anti-corruption-layer-anti-corruption-layer-acl)
+
+---
+
+## 啞物件（佔位替身） (Dummy Object)
+
+僅用來滿足函式參數型別或非空約束、在測試過程中永遠不會被呼叫或讀取的佔位物件，明確向閱讀者傳達該相依與此測試情境無關。
+
+**Prompt 範例:**
+
+```text
+請將 `price-calculator.spec.ts` 中過度設定的 `AuditLogger` Mock 替換為啞物件（Dummy Object）`DummyAuditLogger`，只要任何方法被呼叫就直接拋錯，藉此明確表達計價邏輯不應觸發稽核記錄。
+```
+
+**標籤:** `testing` `test-doubles` `readability`
+
+**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [測試樁](./test-doubles-and-isolation.md#測試樁-test-stub) · [測試間諜](./test-doubles-and-isolation.md#測試間諜-test-spy) · [模擬物件](./test-doubles-and-isolation.md#模擬物件-mock-object) · [服務定位器與空服務（Null Service）](../game-dev/engine-architecture.md#服務定位器與空服務null-service-service-locator-with-null-service)
+
+---
+
+## 測試專用子類別 (Test-Specific Subclass)
+
+在尚未安全重構為完整相依注入的遺留程式碼中，於測試套件內繼承受測類別並覆寫單一非確定性或外部互動的受保護方法，以建立最小侵入的測試接縫。
+
+**Prompt 範例:**
+
+```text
+為了在不改動遺留 `ReportGenerator` 公開建構子的前提下補齊特徵測試，請將 `fetchExchangeRates()` 抽成 protected 方法，並在測試中以測試專用子類別（Test-Specific Subclass）`TestableReportGenerator` 覆寫它。
+```
+
+**標籤:** `testing` `legacy-code` `test-doubles`
+
+**相關術語:** [測試接縫](./test-doubles-and-isolation.md#測試接縫-test-seam) · [謙卑物件模式](./test-architecture.md#謙卑物件模式-humble-object-pattern) · [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [子類別沙盒模式](../game-dev/engine-architecture.md#子類別沙盒模式-subclass-sandbox-pattern)
+
+---
+
+## 可組態測試替身 (Configurable Test Double)
+
+在每個測試的準備階段動態設定回傳值、錯誤情境或驗證規則的可重用測試替身，避免為每種情境建立大量寫死的替身類別，同時讓測試意圖留在測試本體內。
+
+**Prompt 範例:**
+
+```text
+請將 `AlwaysAllowAuthStub`、`ExpiredTokenAuthStub` 與 `RateLimitedAuthStub` 整併為單一可組態測試替身（Configurable Test Double）`FakeAuthGateway`，並在各測試內以 `.respondWith({ status })` 明確設定行為。
+```
+
+**標籤:** `testing` `test-doubles` `maintainability`
+
+**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [測試樁](./test-doubles-and-isolation.md#測試樁-test-stub) · [模擬物件](./test-doubles-and-isolation.md#模擬物件-mock-object) · [故障注入測試替身](./test-doubles-and-isolation.md#故障注入測試替身-fault-injection-double)
+
+---
+
+## 資料表清空拆卸策略 (Table Truncation Teardown)
+
+在整合測試之間以 `TRUNCATE ... RESTART IDENTITY CASCADE` 清空受影響資料表來重置狀態，而非依賴外層交易回滾；當受測程式自行提交交易或跨連線讀取時尤其必要。
+
+**Prompt 範例:**
+
+```text
+由於背景 Worker 會透過獨立連線池讀取已提交資料，請將 `outbox-worker.integration.spec.ts` 從交易回滾改為資料表清空拆卸策略（Table Truncation Teardown），於 `beforeEach` 執行 `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE`。
+```
+
+**標籤:** `testing` `database` `isolation`
+
+**相關術語:** [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
+
+---
+
+## 資料庫沙盒隔離 (Database Sandbox)
+
+為每位開發者或每個並行 CI 工作執行緒配置獨立的資料庫實例或專屬 Schema，取代共享單一中央測試資料庫，徹底消除跨執行資料碰撞與遷移衝突。
+
+**Prompt 範例:**
+
+```text
+請調整 Vitest 全域設定，為每個並行 Worker 建立獨立的資料庫沙盒（Database Sandbox，如 `test_db_worker_${VITEST_POOL_ID}`）並預先套用遷移，確保並行整合測試彼此互不干擾。
+```
+
+**標籤:** `testing` `database` `concurrency`
+
+**相關術語:** [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [資料表清空拆卸策略](./test-doubles-and-isolation.md#資料表清空拆卸策略-table-truncation-teardown) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [開發與正式環境一致性（Dev/Prod Parity）](../devops/deployment-and-release.md#開發與正式環境一致性devprod-parity-devprod-environment-parity)

@@ -34,6 +34,12 @@ tags:
 - [Prompt Overfitting & Eval Contamination](#prompt-overfitting-eval-contamination)
 - [Silent Model Drift (Unpinned Snapshot Mutation)](#silent-model-drift-unpinned-snapshot-mutation)
 - [Unbounded Agentic Fan-Out (Token & Cost Explosion)](#unbounded-agentic-fan-out-token-cost-explosion)
+- [Excessive Agency (OWASP LLM06)](#excessive-agency-owasp-llm06)
+- [System Prompt Leakage (OWASP LLM07)](#system-prompt-leakage-owasp-llm07)
+- [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](#unbounded-consumption-denial-of-wallet-owasp-llm10)
+- [Data & Model Poisoning (OWASP LLM04)](#data-model-poisoning-owasp-llm04)
+- [LLM Supply Chain Vulnerabilities (OWASP LLM03)](#llm-supply-chain-vulnerabilities-owasp-llm03)
+- [Premature Completion & One-Shotting Anti-Pattern](#premature-completion-one-shotting-anti-pattern)
 
 ---
 
@@ -161,7 +167,7 @@ Eliminate the confused deputy vulnerability in our support agent: replace the sh
 
 **Tags:** `ai-engineering` `agents` `security` `failure-mode`
 
-**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Confused Deputy Problem](../security/failure-modes-and-anti-patterns.md#confused-deputy-problem) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)
+**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Confused Deputy Problem](../security/failure-modes-and-anti-patterns.md#confused-deputy-problem) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla) · [OAuth 2.0 Token Exchange (RFC 8693)](../security/authentication-and-access-control.md#oauth-20-token-exchange-rfc-8693)
 
 ---
 
@@ -322,3 +328,99 @@ Prevent unbounded agentic fan-out in our orchestrator: enforce a shared per-requ
 **Tags:** `ai-engineering` `agents` `cost` `failure-mode`
 
 **Related Terms:** [Token Budgeting](./llm-integration.md#token-budgeting) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Metastable Failure & Retry Amplification](../devops/failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Bulkhead Isolation Pattern](../backend/concurrency-resilience.md#bulkhead-isolation-pattern)
+
+---
+
+## Excessive Agency (OWASP LLM06)
+
+A security failure mode where an LLM agent is granted overly broad tool functionality, elevated credentials, or unchecked autonomy so a hallucination or prompt injection can trigger destructive, unauthorized downstream actions.
+
+**Prompt Example:**
+
+```text
+Audit our support agent for OWASP LLM06 Excessive Agency: split the monolithic database tool into narrow read-only query tools, remove delete/admin capabilities from the agent's service token, and require explicit human-in-the-loop approval for refunds over $50.
+```
+
+**Tags:** `ai-engineering` `security` `agents` `failure-modes`
+
+**Related Terms:** [Confused Deputy in Agent Tooling](./failure-modes-and-anti-patterns.md#confused-deputy-in-agent-tooling) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [OAuth 2.0 Token Exchange (RFC 8693)](../security/authentication-and-access-control.md#oauth-20-token-exchange-rfc-8693)
+
+---
+
+## System Prompt Leakage (OWASP LLM07)
+
+A vulnerability where adversarial queries coax an LLM into revealing its hidden system instructions, proprietary business logic, or—worst of all—hardcoded secrets and authorization checks that should never live in prompts.
+
+**Prompt Example:**
+
+```text
+Remediate OWASP LLM07 System Prompt Leakage across our agent services: remove all API keys, internal table names, and role-check rules from system prompts, move authorization strictly to backend middleware, and add prompt-extraction red-team tests to CI.
+```
+
+**Tags:** `ai-engineering` `security` `prompting` `failure-modes`
+
+**Related Terms:** [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Prompt Injection Defense](./evaluation-and-guardrails.md#prompt-injection-defense) · [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [Runtime Secrets Injection](../security/cryptography-and-secrets.md#runtime-secrets-injection) · [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth)
+
+---
+
+## Unbounded Consumption & Denial of Wallet (OWASP LLM10)
+
+An operational and security failure where unthrottled LLM endpoints allow malicious or runaway clients to submit oversized inputs, output-maximizing prompts, or rapid request floods—exhausting compute quotas and causing severe billing spikes.
+
+**Prompt Example:**
+
+```text
+Protect our public AI chat endpoint against OWASP LLM10 Denial of Wallet: enforce per-user sliding-window token quotas, cap `max_tokens` and input byte length before tokenization, add circuit-breaker spend alerts, and require authenticated sessions for expensive reasoning routes.
+```
+
+**Tags:** `ai-engineering` `security` `cost` `failure-modes`
+
+**Related Terms:** [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits)
+
+---
+
+## Data & Model Poisoning (OWASP LLM04)
+
+Malicious or accidental contamination of pre-training corpora, fine-tuning datasets, or RAG knowledge bases that plants backdoors, sleeper triggers, or targeted factual corruption into model outputs.
+
+**Prompt Example:**
+
+```text
+Add data-poisoning defenses to our fine-tuning and RAG ingestion pipelines: require cryptographic provenance checks on training datasets, quarantine untrusted user-submitted documents before indexing, and run trigger-sensitivity evals before promoting any fine-tuned checkpoint.
+```
+
+**Tags:** `ai-engineering` `security` `data` `failure-modes`
+
+**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Vector & Embedding Weaknesses (OWASP LLM08)](./rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [STRIDE Threat Modeling](../security/hardening-and-supply-chain.md#stride-threat-modeling) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging) · [Quarantine Pattern](../backend/system-architecture.md#quarantine-pattern)
+
+---
+
+## LLM Supply Chain Vulnerabilities (OWASP LLM03)
+
+Compromising an AI system through untrusted third-party model artifacts (such as unsafe pickle weight files), tampered LoRA adapters, malicious MCP servers, or unpinned prompt/agent libraries.
+
+**Prompt Example:**
+
+```text
+Harden our ML deployment pipeline against OWASP LLM03 Supply Chain Vulnerabilities: enforce `safetensors`-only model loading (rejecting `.pkl`/`.bin`), pin exact commit SHAs for all MCP servers and prompt packages, and generate an AI-BOM in CI.
+```
+
+**Tags:** `ai-engineering` `security` `architecture` `failure-modes`
+
+**Related Terms:** [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Artifact Signing](../devops/ci-cd-pipelines.md#artifact-signing) · [Image Digest Pinning](../devops/containers-and-orchestration.md#image-digest-pinning)
+
+---
+
+## Premature Completion & One-Shotting Anti-Pattern
+
+A long-running agent failure mode where the model either tries to implement an entire multi-feature spec in a single context window (running out of context mid-edit) or declares victory after writing code without running end-to-end verification.
+
+**Prompt Example:**
+
+```text
+Prevent premature agent completion in our coding harness: enforce a default-FAIL feature checklist where the agent must work on one feature per session and attach passing end-to-end test output before any item can flip from `failing` to `passing`.
+```
+
+**Tags:** `ai-engineering` `agents` `failure-modes`
+
+**Related Terms:** [Long-Running Agent Harness](./agent-workflows.md#long-running-agent-harness) · [Agent Retry & Error Doom Loop](./failure-modes-and-anti-patterns.md#agent-retry-error-doom-loop) · [Reflection & Self-Correction](./agent-workflows.md#reflection-self-correction) · [Tiered Eval Graders (Code, Model, Human)](./evaluation-and-guardrails.md#tiered-eval-graders-code-model-human)

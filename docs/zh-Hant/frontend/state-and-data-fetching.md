@@ -131,7 +131,7 @@ tags:
 
 **標籤:** `frontend` `state-management` `architecture`
 
-**相關術語:** [可辨識聯集狀態（Discriminated Union）](./state-and-data-fetching.md#可辨識聯集狀態discriminated-union-discriminated-union-state) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [模型導向／狀態機測試](../testing/boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine)
+**相關術語:** [可辨識聯集狀態（Discriminated Union）](./state-and-data-fetching.md#可辨識聯集狀態discriminated-union-discriminated-union-state) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [模型導向／狀態機測試](../testing/boundary-and-contract-testing.md#模型導向狀態機測試-model-based-state-machine-testing) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine) · [階層式狀態機（HSM）](../game-dev/engine-architecture.md#階層式狀態機hsm-hierarchical-state-machine-hsm) · [下推自動機（狀態堆疊）](../game-dev/engine-architecture.md#下推自動機狀態堆疊-pushdown-automaton-state-stack)
 
 ---
 
@@ -211,7 +211,7 @@ tags:
 
 **標籤:** `frontend` `performance` `data-fetching`
 
-**相關術語:** [請求去重](./state-and-data-fetching.md#請求去重-request-deduplication) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [推測性預取](./performance.md#推測性預取-speculative-prefetching)
+**相關術語:** [請求去重](./state-and-data-fetching.md#請求去重-request-deduplication) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [推測性預取](./performance.md#推測性預取-speculative-prefetching) · [閘道聚合模式（Gateway Aggregation）](../backend/api-design.md#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern)
 
 ---
 
@@ -243,7 +243,7 @@ tags:
 
 **標籤:** `frontend` `forms` `typescript`
 
-**相關術語:** [受控與非受控表單輸入](./state-and-data-fetching.md#受控與非受控表單輸入-controlled-vs-uncontrolled-inputs) · [行內驗證](../ui-ux/interaction-patterns.md#行內驗證-inline-validation) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [過早驗證（早獎勵、晚懲罰原則）](../ui-ux/failure-modes-and-anti-patterns.md#過早驗證早獎勵晚懲罰原則-premature-validation-reward-early-punish-late) · [未儲存變更遺失（髒狀態防護）](../ui-ux/failure-modes-and-anti-patterns.md#未儲存變更遺失髒狀態防護-unsaved-changes-loss-dirty-state-guard)
+**相關術語:** [受控與非受控表單輸入](./state-and-data-fetching.md#受控與非受控表單輸入-controlled-vs-uncontrolled-inputs) · [行內驗證](../ui-ux/interaction-patterns.md#行內驗證-inline-validation) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [過早驗證（早獎勵、晚懲罰原則）](../ui-ux/failure-modes-and-anti-patterns.md#過早驗證早獎勵晚懲罰原則-premature-validation-reward-early-punish-late) · [未儲存變更遺失（髒狀態防護）](../ui-ux/failure-modes-and-anti-patterns.md#未儲存變更遺失髒狀態防護-unsaved-changes-loss-dirty-state-guard) · [防範 DOM XSS 的 Trusted Types API](../security/web-and-api-defense.md#防範-dom-xss-的-trusted-types-api-trusted-types-api-for-dom-xss-prevention)
 
 ---
 
@@ -291,7 +291,7 @@ tags:
 
 **標籤:** `frontend` `browser-api` `state-management`
 
-**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [不安全的 `postMessage` 來源驗證](../security/failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling)
+**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [不安全的 `postMessage` 來源驗證](../security/failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling) · [裝置綁定工作階段憑證（DBSC）](../security/authentication-and-access-control.md#裝置綁定工作階段憑證dbsc-device-bound-session-credentials-dbsc)
 
 ---
 
@@ -355,4 +355,4 @@ tags:
 
 **標籤:** `frontend` `realtime` `resilience`
 
-**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [離線變更佇列](./state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [可靠 UDP（自訂可靠性傳輸層）](../game-dev/networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)
+**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [離線變更佇列](./state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [可靠 UDP（自訂可靠性傳輸層）](../game-dev/networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui) · [WebSocket 來源驗證與 CSWSH 防禦](../security/web-and-api-defense.md#websocket-來源驗證與-cswsh-防禦-websocket-origin-cswsh-defense)

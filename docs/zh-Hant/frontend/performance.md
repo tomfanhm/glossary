@@ -36,6 +36,15 @@ tags:
 - [字型載入策略 (Font Loading Strategy)](#字型載入策略-font-loading-strategy)
 - [GPU 合成層動畫 (GPU-Composited Animations)](#gpu-合成層動畫-gpu-composited-animations)
 - [訂閱與監聽器清理 (Subscription & Listener Cleanup)](#訂閱與監聽器清理-subscription-listener-cleanup)
+- [主執行緒讓出（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))](#主執行緒讓出scheduleryield-main-thread-yielding-scheduleryield)
+- [長動畫影格（LoAF）API (Long Animation Frames (LoAF) API)](#長動畫影格loafapi-long-animation-frames-loaf-api)
+- [HTTP 103 Early Hints 早期提示 (103 Early Hints)](#http-103-early-hints-早期提示-103-early-hints)
+- [預載掃描器可發現性優化 (Preload Scanner Discoverability)](#預載掃描器可發現性優化-preload-scanner-discoverability)
+- [LCP 四階段拆解優化 (LCP Sub-Parts Breakdown)](#lcp-四階段拆解優化-lcp-sub-parts-breakdown)
+- [第三方元件外觀模式（Facade） (Third-Party Facade Pattern)](#第三方元件外觀模式facade-third-party-facade-pattern)
+- [互動時動態載入（Import on Interaction） (Import on Interaction)](#互動時動態載入import-on-interaction-import-on-interaction)
+- [可見時動態載入（Import on Visibility） (Import on Visibility)](#可見時動態載入import-on-visibility-import-on-visibility)
+- [PRPL 效能架構模式 (PRPL Pattern)](#prpl-效能架構模式-prpl-pattern)
 
 ---
 
@@ -51,7 +60,7 @@ tags:
 
 **標籤:** `frontend` `state-management` `perceived-performance`
 
-**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [可復原操作](../ui-ux/interaction-patterns.md#可復原操作-undoable-action) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [客戶端預測](../game-dev/networking.md#客戶端預測-client-side-prediction)
+**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [可復原操作](../ui-ux/interaction-patterns.md#可復原操作-undoable-action) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [客戶端預測](../game-dev/networking.md#客戶端預測-client-side-prediction) · [預測性輸出（Predicted Outputs）](../ai-engineering/llm-integration.md#預測性輸出predicted-outputs-predicted-outputs) · [混合狀態同步（輸入預測＋權威狀態校正）](../game-dev/networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -179,7 +188,7 @@ tags:
 
 **標籤:** `frontend` `network` `loading`
 
-**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [非同步資源串流](../game-dev/rendering.md#非同步資源串流-asynchronous-asset-streaming)
+**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [非同步資源串流](../game-dev/rendering.md#非同步資源串流-asynchronous-asset-streaming) · [跨站側通道資訊洩漏（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
 
 ---
 
@@ -211,7 +220,7 @@ tags:
 
 **標籤:** `frontend` `concurrency` `browser-engine`
 
-**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [閒置時間排程](./performance.md#閒置時間排程-idle-time-scheduling) · [事件迴圈飢餓與非同步執行緒阻塞](../backend/concurrency-resilience.md#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads)
+**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [閒置時間排程](./performance.md#閒置時間排程-idle-time-scheduling) · [事件迴圈飢餓與非同步執行緒阻塞](../backend/concurrency-resilience.md#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads) · [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](../security/web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp)
 
 ---
 
@@ -227,7 +236,7 @@ tags:
 
 **標籤:** `frontend` `rendering` `animation`
 
-**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [GPU 合成層動畫](./performance.md#gpu-合成層動畫-gpu-composited-animations) · [節流](./performance.md#節流-throttle) · [固定時間步長累加器](../game-dev/physics.md#固定時間步長累加器-fixed-timestep-accumulator)
+**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [GPU 合成層動畫](./performance.md#gpu-合成層動畫-gpu-composited-animations) · [節流](./performance.md#節流-throttle) · [固定時間步長累加器](../game-dev/physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [渲染狀態插值（Alpha 混合）](../game-dev/physics.md#渲染狀態插值alpha-混合-render-state-interpolation-alpha-blending)
 
 ---
 
@@ -339,7 +348,7 @@ tags:
 
 **標籤:** `frontend` `animation` `rendering`
 
-**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [requestAnimationFrame 排程](./performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [動態編排](../ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling)
+**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [requestAnimationFrame 排程](./performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [動態編排](../ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [容器變形轉場](../ui-ux/interaction-patterns.md#容器變形轉場-container-transform-transition)
 
 ---
 
@@ -356,3 +365,147 @@ tags:
 **標籤:** `frontend` `memory` `lifecycle`
 
 **相關術語:** [防抖](./performance.md#防抖-debounce) · [記憶體與資源洩漏測試](../testing/reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [物件池](../game-dev/mechanics.md#物件池-object-pooling)
+
+---
+
+## 主執行緒讓出（`scheduler.yield()`） (Main-Thread Yielding (`scheduler.yield()`))
+
+透過 `await scheduler.yield()`（搭配 `setTimeout(0)` 備援）將長任務切分為小區塊，讓瀏覽器能優先處理使用者輸入與畫面繪製，同時保留後續任務的佇列優先權而不被擠到隊尾。
+
+**Prompt 範例:**
+
+```text
+請將耗時 120ms 的表格篩選流程拆分為多個階段，並在階段間呼叫 `await yieldToMain()`（優先使用 `scheduler.yield()` 並提供 `setTimeout` 備援），確保篩選標籤能即時繪製且不拖慢 INP。
+```
+
+**標籤:** `frontend` `scheduling` `core-web-vitals`
+
+**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [閒置時間排程](./performance.md#閒置時間排程-idle-time-scheduling) · [Web Worker 分流](./performance.md#web-worker-分流-web-worker-offloading) · [長動畫影格（LoAF）API](./performance.md#長動畫影格loafapi-long-animation-frames-loaf-api) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
+
+---
+
+## 長動畫影格（LoAF）API (Long Animation Frames (LoAF) API)
+
+取代舊版 Long Tasks API 的現代 `PerformanceObserver` 介面（`long-animation-frame`），能將超過 50ms 的卡頓影格細分至腳本執行、樣式排版與具體來源 URL，精準診斷真實使用者的 INP 瓶頸。
+
+**Prompt 範例:**
+
+```text
+請加入訂閱 `long-animation-frame` 的 `PerformanceObserver`，將每筆長影格的 `scripts` 歸因資訊（來源 URL、觸發者與執行時間）關聯至慢速 INP 遙測事件。
+```
+
+**標籤:** `frontend` `observability` `core-web-vitals`
+
+**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [主執行緒讓出（`scheduler.yield()`）](./performance.md#主執行緒讓出scheduleryield-main-thread-yielding-scheduleryield) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](./failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation)
+
+---
+
+## HTTP 103 Early Hints 早期提示 (103 Early Hints)
+
+在源站伺服器仍在動態組裝 HTML 期間先送出暫時性 HTTP `103` 回應，夾帶 `Link: rel=preload` 與 `rel=preconnect` 標頭，讓瀏覽器利用伺服器等待時間提前抓取關鍵樣式、字型或主視覺圖。
+
+**Prompt 範例:**
+
+```text
+請在邊緣代理層設定於 SSR 源站查詢資料庫期間先回傳 HTTP `103 Early Hints`，透過 `Link` 標頭預先對圖片 CDN 執行 `preconnect` 並 `preload` 關鍵樣式表。
+```
+
+**標籤:** `frontend` `network` `loading`
+
+**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [LCP 四階段拆解優化](./performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](../security/web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp) · [ETag 與條件式請求](../backend/api-design.md#etag-與條件式請求-etag-conditional-requests) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing)
+
+---
+
+## 預載掃描器可發現性優化 (Preload Scanner Discoverability)
+
+將關鍵 LCP 圖片、樣式表與腳本直接以靜態 URL 呈現於初始 HTML 中，避免藏在 CSS `background-image` 或客戶端 JS 裡，讓瀏覽器的預載掃描器（Preload Scanner）在解析主執行緒前就能提前抓檔。
+
+**Prompt 範例:**
+
+```text
+請檢查首屏橫幅的預載掃描器可發現性：將原本寫在 CSS `background-image` 的主視覺圖改為初始 SSR HTML 中的標準 `<img>` 並加上 `fetchpriority="high"`，不須等待 CSSOM 即可開始下載。
+```
+
+**標籤:** `frontend` `browser-engine` `loading`
+
+**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [響應式與優先級圖片載入](./performance.md#響應式與優先級圖片載入-responsive-priority-image-loading) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [LCP 四階段拆解優化](./performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown)
+
+---
+
+## LCP 四階段拆解優化 (LCP Sub-Parts Breakdown)
+
+將最大內容繪製（LCP）拆解為四個可量測階段——TTFB、資源載入延遲、資源下載耗時與元素渲染延遲——讓優化精準對準主要瓶頸，而非盲目壓縮圖片。
+
+**Prompt 範例:**
+
+```text
+請擴充 web-vitals 收集器以記錄 LCP 的四個子階段（TTFB、資源載入延遲、資源下載耗時、元素渲染延遲），並針對首屏模板消除高達 600ms 的資源載入延遲。
+```
+
+**標籤:** `frontend` `core-web-vitals` `observability`
+
+**相關術語:** [預載掃描器可發現性優化](./performance.md#預載掃描器可發現性優化-preload-scanner-discoverability) · [HTTP 103 Early Hints 早期提示](./performance.md#http-103-early-hints-早期提示-103-early-hints) · [響應式與優先級圖片載入](./performance.md#響應式與優先級圖片載入-responsive-priority-image-loading) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [首屏可視區](../ui-ux/visual-hierarchy-and-layout.md#首屏可視區-above-the-fold) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
+
+---
+
+## 第三方元件外觀模式（Facade） (Third-Party Facade Pattern)
+
+以輕量且無障礙的靜態佔位介面（例如縮圖搭配原生播放按鈕）取代沉重的第三方嵌入元件（如 YouTube 播放器、地圖或客服視窗），直到使用者點擊互動時才真正載入外部 SDK。
+
+**Prompt 範例:**
+
+```text
+請將預設載入的 YouTube `<iframe>` 替換為第三方外觀元件（Facade）：先顯示靜態縮圖與無障礙 `<button>` 播放鍵，僅在使用者點擊時才注入真正的播放器 iframe。
+```
+
+**標籤:** `frontend` `loading` `performance`
+
+**相關術語:** [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](./failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof) · [互動時動態載入（Import on Interaction）](./performance.md#互動時動態載入import-on-interaction-import-on-interaction) · [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen)
+
+---
+
+## 互動時動態載入（Import on Interaction） (Import on Interaction)
+
+將非關鍵的重型自製功能模組（如富文本編輯器、表情符號選擇器或 PDF 匯出器）以動態 `import()` 延後載入，直到使用者點擊、聚焦或懸停展現明確意圖時才下載執行。
+
+**Prompt 範例:**
+
+```text
+請對留言編輯器的表情符號選擇器套用互動時載入（Import on Interaction）：將其排除在初始套件外，於游標懸停或聚焦時預取，點擊按鈕時再動態 `import()` 掛載。
+```
+
+**標籤:** `frontend` `bundling` `loading`
+
+**相關術語:** [程式碼分割](./performance.md#程式碼分割-code-splitting) · [第三方元件外觀模式（Facade）](./performance.md#第三方元件外觀模式facade-third-party-facade-pattern) · [可見時動態載入（Import on Visibility）](./performance.md#可見時動態載入import-on-visibility-import-on-visibility) · [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [漸進式揭露](../ui-ux/interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 可見時動態載入（Import on Visibility） (Import on Visibility)
+
+結合 `IntersectionObserver` 與動態 `import()`，將折疊線以下的互動元件延後至佔位容器進入設定的 `rootMargin` 緩衝區時才下載、解析並掛載，同時以固定高度骨架避免 CLS。
+
+**Prompt 範例:**
+
+```text
+請用可見時載入（Import on Visibility）邊界包裹折疊線以下的互動定價圖表，透過 `IntersectionObserver`（`rootMargin: '200px'`）與固定高度骨架屏確保使用者捲動接近前不載入圖表 JS。
+```
+
+**標籤:** `frontend` `bundling` `loading`
+
+**相關術語:** [程式碼分割](./performance.md#程式碼分割-code-splitting) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [互動時動態載入（Import on Interaction）](./performance.md#互動時動態載入import-on-interaction-import-on-interaction) · [漸進式水合（Progressive Hydration）](./rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
+
+---
+
+## PRPL 效能架構模式 (PRPL Pattern)
+
+打造高速網頁應用的交付藍圖：預載（Preload）關鍵資源、盡速渲染（Render）初始路由、透過 Service Worker 預先快取（Pre-cache）其餘資源，並延遲載入（Lazy-load）非關鍵路由。
+
+**Prompt 範例:**
+
+```text
+請依 PRPL 模式檢視 PWA 商店架構：預載首屏 LCP 資源與外殼套件、以最小 JS 渲染初始路由、在 Service Worker 預先快取次要路由區塊，並延遲載入結帳模組。
+```
+
+**標籤:** `frontend` `architecture` `loading`
+
+**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [Service Worker 快取策略](./rendering-and-architecture.md#service-worker-快取策略-service-worker-caching-strategies) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [管線產物與相依快取](../devops/ci-cd-pipelines.md#管線產物與相依快取-pipeline-artifact-dependency-caching)

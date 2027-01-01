@@ -143,6 +143,8 @@ terms:
       - component-state-matrix
       - state-machine-testing
       - state-machine
+      - hierarchical-state-machine
+      - pushdown-automaton
     translations:
       en:
         name: UI State Machine
@@ -264,6 +266,7 @@ terms:
       - request-deduplication
       - suspense-boundary
       - speculative-prefetching
+      - gateway-aggregation
     translations:
       en:
         name: Request Waterfall Elimination
@@ -314,6 +317,7 @@ terms:
       - output-encoding-sanitization
       - premature-validation
       - unsaved-changes-trap
+      - trusted-types-dom-xss
     translations:
       en:
         name: Schema-Driven Form Validation
@@ -386,6 +390,7 @@ terms:
       - memory-leak-cleanup
       - pkce
       - postmessage-origin-bypass
+      - device-bound-session-credentials
     translations:
       en:
         name: Cross-Tab State Synchronization
@@ -487,6 +492,7 @@ terms:
       - exponential-backoff-jitter
       - reliable-udp
       - partial-failure-ui
+      - websocket-origin-and-cswsh-defense
     translations:
       en:
         name: Resilient WebSocket Client

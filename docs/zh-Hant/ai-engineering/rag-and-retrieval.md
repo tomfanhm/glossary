@@ -34,6 +34,8 @@ tags:
 - [嵌入向量漂移與重建索引 (Embedding Drift & Index Re-indexing)](#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing)
 - [近似最近鄰（ANN）索引 (Approximate Nearest Neighbor (ANN) Index)](#近似最近鄰ann索引-approximate-nearest-neighbor-ann-index)
 - [權限感知檢索（ACL-Aware Retrieval） (ACL-Aware Retrieval)](#權限感知檢索acl-aware-retrieval-acl-aware-retrieval)
+- [向量與嵌入弱點（OWASP LLM08） (Vector & Embedding Weaknesses (OWASP LLM08))](#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
+- [即時上下文檢索（Just-in-Time Context Retrieval） (Just-in-Time Context Retrieval)](#即時上下文檢索just-in-time-context-retrieval-just-in-time-context-retrieval)
 
 ---
 
@@ -322,3 +324,35 @@ tags:
 **標籤:** `ai-engineering` `rag` `security`
 
 **相關術語:** [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [關聯型存取控制（ReBAC）](../security/authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)
+
+---
+
+## 向量與嵌入弱點（OWASP LLM08） (Vector & Embedding Weaknesses (OWASP LLM08))
+
+RAG 向量資料庫與嵌入管線中的安全風險，涵蓋跨租戶索引資料外洩、從原始向量反推機密原文的嵌入反演攻擊，以及蓄意污染語料以劫持相似度檢索的攻擊手法。
+
+**Prompt 範例:**
+
+```text
+請針對 OWASP LLM08 向量與嵌入弱點（Vector & Embedding Weaknesses）強化 RAG 向量庫：在索引層級隔離租戶命名空間、靜態加密儲存向量、匯入時剝除隱藏提示注入標記，並禁止公開 API 回傳原始向量浮點陣列。
+```
+
+**標籤:** `ai-engineering` `rag` `security` `embeddings`
+
+**相關術語:** [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [資料與模型下毒（OWASP LLM04）](./failure-modes-and-anti-patterns.md#資料與模型下毒owasp-llm04-data-model-poisoning-owasp-llm04) · [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs)
+
+---
+
+## 即時上下文檢索（Just-in-Time Context Retrieval） (Just-in-Time Context Retrieval)
+
+僅在代理初始上下文保留輕量指標（檔案路徑、資料表結構、文件識別碼），等到任務真正需要時才透過精準工具動態載入完整內容，避免前期過度塞入 RAG 片段而引發上下文腐化。
+
+**Prompt 範例:**
+
+```text
+請將程式碼庫問答代理重構為即時上下文檢索（Just-in-Time Context Retrieval）：初始提示僅提供目錄樹與符號索引，讓代理在回答具體問題時才透過 `read_file` 與 `grep` 工具動態讀取特定行號區段。
+```
+
+**標籤:** `ai-engineering` `rag` `context` `agents`
+
+**相關術語:** [代理式 RAG（Agentic RAG）](./rag-and-retrieval.md#代理式-ragagentic-rag-agentic-rag) · [上下文工程](./agent-workflows.md#上下文工程-context-engineering) · [產物參照傳遞（Artifact Pass-by-Reference）](./agent-workflows.md#產物參照傳遞artifact-pass-by-reference-artifact-pass-by-reference) · [檢索雜訊淹沒（Top-K 過度填充）](./failure-modes-and-anti-patterns.md#檢索雜訊淹沒top-k-過度填充-retrieval-noise-drowning-top-k-overstuffing) · [漸進式揭露](../ui-ux/interaction-patterns.md#漸進式揭露-progressive-disclosure) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading)

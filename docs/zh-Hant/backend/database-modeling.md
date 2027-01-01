@@ -38,6 +38,8 @@ tags:
 - [DDL 鎖佇列放大效應 (DDL Lock Queue Amplification)](#ddl-鎖佇列放大效應-ddl-lock-queue-amplification)
 - [熱點分區（鍵值偏斜）瓶頸 (Hot Partition (Key Skew) Bottleneck)](#熱點分區鍵值偏斜瓶頸-hot-partition-key-skew-bottleneck)
 - [連線池耗盡與巢狀借用死鎖 (Connection Pool Exhaustion & Nested Checkout Deadlock)](#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
+- [水平分片模式（Horizontal Sharding） (Horizontal Sharding Pattern)](#水平分片模式horizontal-sharding-horizontal-sharding-pattern)
+- [索引表模式（Index Table） (Index Table Pattern)](#索引表模式index-table-index-table-pattern)
 
 ---
 
@@ -69,7 +71,7 @@ tags:
 
 **標籤:** `backend` `database` `indexing` `performance`
 
-**相關術語:** [複合索引（最左前綴原則）](./database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) · [部分索引](./database-modeling.md#部分索引-partial-index) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets)
+**相關術語:** [複合索引（最左前綴原則）](./database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) · [部分索引](./database-modeling.md#部分索引-partial-index) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [冷熱資料分離（Hot/Cold Splitting）](../game-dev/engine-architecture.md#冷熱資料分離hotcold-splitting-hotcold-data-splitting)
 
 ---
 
@@ -117,7 +119,7 @@ tags:
 
 **標籤:** `backend` `database` `concurrency`
 
-**相關術語:** [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [ETag 與條件式請求](./api-design.md#etag-與條件式請求-etag-conditional-requests) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [確定性併發測試](../testing/reliability-and-test-quality.md#確定性併發測試-deterministic-concurrency-testing)
+**相關術語:** [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [ETag 與條件式請求](./api-design.md#etag-與條件式請求-etag-conditional-requests) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [確定性併發測試](../testing/reliability-and-test-quality.md#確定性併發測試-deterministic-concurrency-testing) · [單封包超限競爭條件](../security/failure-modes-and-anti-patterns.md#單封包超限競爭條件-single-packet-limit-overrun-race-condition)
 
 ---
 
@@ -133,7 +135,7 @@ tags:
 
 **標籤:** `backend` `database` `concurrency`
 
-**相關術語:** [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling)
+**相關術語:** [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [單封包超限競爭條件](../security/failure-modes-and-anti-patterns.md#單封包超限競爭條件-single-packet-limit-overrun-race-condition)
 
 ---
 
@@ -149,7 +151,7 @@ tags:
 
 **標籤:** `backend` `database` `transactions` `concurrency`
 
-**相關術語:** [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [交易回滾測試隔離](../testing/test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback)
+**相關術語:** [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [交易回滾測試隔離](../testing/test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [資料庫沙盒隔離](../testing/test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox)
 
 ---
 
@@ -165,7 +167,7 @@ tags:
 
 **標籤:** `backend` `database` `migrations` `reliability`
 
-**相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [原子性寫入更新（Upsert）](./database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew)
+**相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [原子性寫入更新（Upsert）](./database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew) · [一次性維運與遷移行程](../devops/deployment-and-release.md#一次性維運與遷移行程-one-off-admin-migration-processes) · [資料表清空拆卸策略](../testing/test-doubles-and-isolation.md#資料表清空拆卸策略-table-truncation-teardown)
 
 ---
 
@@ -197,7 +199,7 @@ tags:
 
 **標籤:** `backend` `database` `compliance` `modeling`
 
-**相關術語:** [軟刪除](./database-modeling.md#軟刪除-soft-delete) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [資料表分區](./database-modeling.md#資料表分區-table-partitioning) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [受限權限模擬與稽核軌跡](../security/authentication-and-access-control.md#受限權限模擬與稽核軌跡-scoped-impersonation-audit-trail)
+**相關術語:** [軟刪除](./database-modeling.md#軟刪除-soft-delete) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [資料表分區](./database-modeling.md#資料表分區-table-partitioning) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [受限權限模擬與稽核軌跡](../security/authentication-and-access-control.md#受限權限模擬與稽核軌跡-scoped-impersonation-audit-trail) · [自動化備份還原驗證（資料完整性演練）](../devops/observability-and-sre.md#自動化備份還原驗證資料完整性演練-automated-backup-restore-verification-data-integrity-drill)
 
 ---
 
@@ -245,7 +247,7 @@ tags:
 
 **標籤:** `backend` `database` `scalability` `reliability`
 
-**相關術語:** [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [唯讀副本路由與複製延遲處理](./database-modeling.md#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) · [資源請求與上限](../devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits) · [物件池](../game-dev/mechanics.md#物件池-object-pooling)
+**相關術語:** [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [唯讀副本路由與複製延遲處理](./database-modeling.md#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) · [資源請求與上限](../devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits) · [物件池](../game-dev/mechanics.md#物件池-object-pooling) · [後端支援服務附掛資源化](../devops/deployment-and-release.md#後端支援服務附掛資源化-backing-services-as-attached-resources) · [決定性後端連線子集化](../devops/containers-and-orchestration.md#決定性後端連線子集化-deterministic-backend-subsetting) · [全網格連線數爆炸（`M × N` 擴展瓶頸）](../devops/failure-modes-and-anti-patterns.md#全網格連線數爆炸m-n-擴展瓶頸-full-mesh-connection-explosion-m-n-scaling-wall) · [單槽資源池測試法](../testing/reliability-and-test-quality.md#單槽資源池測試法-single-slot-resource-pool-testing)
 
 ---
 
@@ -293,7 +295,7 @@ tags:
 
 **標籤:** `backend` `database` `modeling` `indexing`
 
-**相關術語:** [複合索引（最左前綴原則）](./database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) · [結構化查詢篩選與排序](./api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting)
+**相關術語:** [複合索引（最左前綴原則）](./database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) · [結構化查詢篩選與排序](./api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting) · [類型物件模式（資料驅動原型）](../game-dev/engine-architecture.md#類型物件模式資料驅動原型-type-object-pattern-data-driven-archetypes)
 
 ---
 
@@ -389,4 +391,36 @@ tags:
 
 **標籤:** `backend` `database` `concurrency` `anti-pattern`
 
-**相關術語:** [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [死鎖預防與一致加鎖順序](./concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) · [MVCC 膨脹與 Vacuum 飢餓](./database-modeling.md#mvcc-膨脹與-vacuum-飢餓-mvcc-bloat-vacuum-starvation) · [Conntrack 連線追蹤耗盡與 `ndots:5` DNS 放大效應](../devops/failure-modes-and-anti-patterns.md#conntrack-連線追蹤耗盡與-ndots5-dns-放大效應-conntrack-exhaustion-ndots5-dns-amplification)
+**相關術語:** [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [死鎖預防與一致加鎖順序](./concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) · [MVCC 膨脹與 Vacuum 飢餓](./database-modeling.md#mvcc-膨脹與-vacuum-飢餓-mvcc-bloat-vacuum-starvation) · [Conntrack 連線追蹤耗盡與 `ndots:5` DNS 放大效應](../devops/failure-modes-and-anti-patterns.md#conntrack-連線追蹤耗盡與-ndots5-dns-放大效應-conntrack-exhaustion-ndots5-dns-amplification) · [決定性後端連線子集化](../devops/containers-and-orchestration.md#決定性後端連線子集化-deterministic-backend-subsetting) · [全網格連線數爆炸（`M × N` 擴展瓶頸）](../devops/failure-modes-and-anti-patterns.md#全網格連線數爆炸m-n-擴展瓶頸-full-mesh-connection-explosion-m-n-scaling-wall) · [單槽資源池測試法](../testing/reliability-and-test-quality.md#單槽資源池測試法-single-slot-resource-pool-testing)
+
+---
+
+## 水平分片模式（Horizontal Sharding） (Horizontal Sharding Pattern)
+
+依據分片鍵與查表、範圍或雜湊路由策略，將資料水平切分至多個獨立資料庫執行個體（Shard），藉此突破單節點的寫入吞吐量與儲存容量上限。
+
+**Prompt 範例:**
+
+```text
+請為 `tenant_events` 設計水平分片（Horizontal Sharding）層：以 `tenant_id` 建立查表式分片對照表，將單一租戶查詢直接路由至所屬分片，並在 repository 層禁止跨分片 JOIN。
+```
+
+**標籤:** `backend` `database` `scalability` `distributed-systems`
+
+**相關術語:** [資料表分區](./database-modeling.md#資料表分區-table-partitioning) · [熱點分區（鍵值偏斜）瓶頸](./database-modeling.md#熱點分區鍵值偏斜瓶頸-hot-partition-key-skew-bottleneck) · [唯讀副本路由與複製延遲處理](./database-modeling.md#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [Kubernetes Operator 模式（CRD 與控制器）](../devops/containers-and-orchestration.md#kubernetes-operator-模式crd-與控制器-kubernetes-operator-pattern-crd-controller) · [自動化備份還原驗證（資料完整性演練）](../devops/observability-and-sre.md#自動化備份還原驗證資料完整性演練-automated-backup-restore-verification-data-integrity-drill)
+
+---
+
+## 索引表模式（Index Table） (Index Table Pattern)
+
+在缺乏原生二級索引的鍵值型、寬欄式或分片資料庫中，針對常見查詢欄位額外維護專屬的次要查表，以可控的寫入放大換取可預期的 O(1) 查詢效能。
+
+**Prompt 範例:**
+
+```text
+請為 DynamoDB 的 `orders` 資料表實作索引表模式（Index Table）：透過 DynamoDB Streams 同步維護 `orders_by_customer_status` 查詢表，讓客服依 `(customer_id, status)` 查詢時完全避免全表掃描。
+```
+
+**標籤:** `backend` `database` `performance`
+
+**相關術語:** [實體化檢視表](./database-modeling.md#實體化檢視表-materialized-view) · [覆蓋索引（僅掃描索引）](./database-modeling.md#覆蓋索引僅掃描索引-covering-index-index-only-scan) · [命令查詢職責分離（CQRS）](./system-architecture.md#命令查詢職責分離cqrs-cqrs-command-query-responsibility-segregation) · [水平分片模式（Horizontal Sharding）](./database-modeling.md#水平分片模式horizontal-sharding-horizontal-sharding-pattern)

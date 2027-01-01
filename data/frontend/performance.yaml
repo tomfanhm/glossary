@@ -22,6 +22,8 @@ terms:
       - undoable-action
       - optimistic-locking
       - client-side-prediction
+      - predicted-outputs
+      - state-synchronization-hybrid
     translations:
       en:
         name: Optimistic UI
@@ -216,6 +218,7 @@ terms:
       - code-splitting
       - perceived-performance
       - asset-streaming
+      - xs-leaks-side-channel
     translations:
       en:
         name: Speculative Prefetching
@@ -262,6 +265,7 @@ terms:
       - interaction-to-next-paint
       - request-idle-callback
       - event-loop-starvation
+      - cross-origin-isolation-headers
     translations:
       en:
         name: Web Worker Offloading
@@ -287,6 +291,7 @@ terms:
       - gpu-composited-animations
       - throttle
       - fixed-timestep-accumulator
+      - render-state-interpolation
     translations:
       en:
         name: requestAnimationFrame Scheduling
@@ -458,6 +463,7 @@ terms:
       - micro-interaction
       - motion-choreography
       - frame-budget-profiling
+      - container-transform-transition
     translations:
       en:
         name: GPU-Composited Animations
@@ -507,6 +513,7 @@ terms:
       - request-idle-callback
       - web-worker-offloading
       - long-animation-frames-api
+      - doherty-threshold
     translations:
       en:
         name: "Main-Thread Yielding (`scheduler.yield()`)"
@@ -532,6 +539,7 @@ terms:
       - scheduler-yield
       - frame-budget-profiling
       - third-party-script-spof
+      - opentelemetry-instrumentation
     translations:
       en:
         name: Long Animation Frames (LoAF) API
@@ -556,6 +564,9 @@ terms:
       - resource-hints
       - critical-rendering-path
       - lcp-subparts-optimization
+      - cross-origin-isolation-headers
+      - etag-conditional-requests
+      - ingress-gateway-routing
     translations:
       en:
         name: 103 Early Hints
@@ -606,6 +617,8 @@ terms:
       - http-early-hints
       - image-decoding-priority
       - critical-rendering-path
+      - above-the-fold
+      - perceived-performance
     translations:
       en:
         name: LCP Sub-Parts Breakdown
@@ -631,6 +644,8 @@ terms:
       - import-on-interaction
       - interaction-to-next-paint
       - cumulative-layout-shift
+      - perceived-performance
+      - skeleton-screen
     translations:
       en:
         name: Third-Party Facade Pattern
@@ -656,6 +671,7 @@ terms:
       - third-party-facade
       - import-on-visibility
       - interaction-to-next-paint
+      - progressive-disclosure
     translations:
       en:
         name: Import on Interaction
@@ -681,6 +697,7 @@ terms:
       - intersection-observer
       - import-on-interaction
       - progressive-hydration
+      - perceived-performance
     translations:
       en:
         name: Import on Visibility
@@ -706,6 +723,8 @@ terms:
       - code-splitting
       - service-worker-caching-strategies
       - critical-rendering-path
+      - perceived-performance
+      - pipeline-artifact-caching
     translations:
       en:
         name: PRPL Pattern

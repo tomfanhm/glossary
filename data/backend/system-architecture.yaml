@@ -97,6 +97,7 @@ terms:
       - event-sourcing
       - materialized-view
       - read-replica-routing
+      - double-buffered-simulation
     translations:
       en:
         name: CQRS (Command Query Responsibility Segregation)
@@ -123,6 +124,7 @@ terms:
       - double-entry-ledger
       - optimistic-locking
       - command-pattern-input
+      - state-synchronization-hybrid
     translations:
       en:
         name: Event Sourcing
@@ -198,6 +200,9 @@ terms:
       - ddd-aggregate-root
       - anti-corruption-layer
       - test-seam
+      - subcutaneous-test
+      - humble-object
+      - service-locator-null-service
     translations:
       en:
         name: Hexagonal Architecture (Ports & Adapters)
@@ -277,6 +282,10 @@ terms:
       - stale-while-revalidate
       - semantic-caching
       - web-cache-poisoning-and-deception
+      - stateless-share-nothing-process
+      - sticky-session-state-coupling
+      - just-in-time-context-retrieval
+      - incremental-static-regeneration
     translations:
       en:
         name: Cache-Aside (Lazy Loading)
@@ -353,6 +362,7 @@ terms:
       - ddd-aggregate-root
       - strangler-fig-pattern
       - sociable-unit-test
+      - component-test
     translations:
       en:
         name: Modular Monolith
@@ -434,6 +444,7 @@ terms:
       - idempotency
       - dead-letter-queue
       - idempotency-testing
+      - ack-bitfield-protocol
     translations:
       en:
         name: At-Least-Once Delivery & Idempotent Consumer
@@ -458,6 +469,7 @@ terms:
       - hexagonal-architecture
       - strangler-fig-pattern
       - ddd-aggregate-root
+      - self-initializing-fake
     translations:
       en:
         name: Anti-Corruption Layer (ACL)
@@ -565,6 +577,7 @@ terms:
       - optimistic-locking
       - event-driven-fanout
       - desync-and-state-divergence
+      - packet-sequence-buffer
     translations:
       en:
         name: Out-of-Order Event Delivery & Stale Overwrite
@@ -592,6 +605,7 @@ terms:
       - exponential-backoff-jitter
       - gateway-offloading
       - anti-corruption-layer
+      - service-mesh-data-plane
     translations:
       en:
         name: Ambassador Pattern
@@ -619,6 +633,9 @@ terms:
       - competing-consumers
       - queue-based-load-leveling
       - unbounded-response-payload
+      - file-upload-validation
+      - envelope-encryption
+      - artifact-pass-by-reference
     translations:
       en:
         name: Claim-Check Pattern
@@ -671,6 +688,8 @@ terms:
       - distributed-monolith
       - bulkhead-pattern
       - bounded-worker-pool
+      - resource-requests-and-limits
+      - horizontal-pod-autoscaler
     translations:
       en:
         name: Compute Resource Consolidation Pattern
@@ -698,6 +717,8 @@ terms:
       - geode-pattern
       - bulkhead-pattern
       - gateway-routing
+      - infrastructure-as-code
+      - immutable-infrastructure
     translations:
       en:
         name: Deployment Stamps Pattern
@@ -723,6 +744,9 @@ terms:
       - secrets-manager-injection
       - snowflake-server
       - zero-downtime-deployment
+      - twelve-factor-env-config
+      - drift-detection
+      - attached-backing-services
     translations:
       en:
         name: External Configuration Store Pattern
@@ -749,6 +773,8 @@ terms:
       - database-sharding
       - read-replica-routing
       - gateway-routing
+      - service-discovery-dns
+      - zero-downtime-deployment
     translations:
       en:
         name: Geode Pattern
@@ -803,6 +829,8 @@ terms:
       - backpressure
       - dead-letter-queue
       - claim-check-pattern
+      - programmatic-tool-calling
+      - deterministic-llm-offloading
     translations:
       en:
         name: Pipes and Filters Pattern
@@ -830,6 +858,9 @@ terms:
       - valet-key-pattern
       - defense-in-depth
       - pipes-and-filters
+      - server-side-document-renderer-sandboxing
+      - zip-slip-and-decompression-bomb
+      - data-and-model-poisoning
     translations:
       en:
         name: Quarantine Pattern

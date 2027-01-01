@@ -34,6 +34,12 @@ tags:
 - [Automated Red Teaming](#automated-red-teaming)
 - [Eval-Gated CI/CD](#eval-gated-cicd)
 - [Calibrated Abstention](#calibrated-abstention)
+- [Capability vs. Regression Evals](#capability-vs-regression-evals)
+- [Tiered Eval Graders (Code, Model, Human)](#tiered-eval-graders-code-model-human)
+- [Eval-Driven Development (EDD)](#eval-driven-development-edd)
+- [Production-Trace Eval Flywheel](#production-trace-eval-flywheel)
+- [Improper Output Handling Defense](#improper-output-handling-defense)
+- [Eval Transcript Review & Grader Calibration](#eval-transcript-review-grader-calibration)
 
 ---
 
@@ -322,3 +328,99 @@ Implement calibrated abstention in our compliance Q&A bot: if the top reranked c
 **Tags:** `ai-engineering` `guardrails` `reliability`
 
 **Related Terms:** [Faithfulness & Groundedness Eval](./evaluation-and-guardrails.md#faithfulness-groundedness-eval) · [Hallucination Detection](./evaluation-and-guardrails.md#hallucination-detection) · [Logprobs](./llm-integration.md#logprobs) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
+
+---
+
+## Capability vs. Regression Evals
+
+Separate agent benchmarks into capability evals (hard tasks starting with low pass rates to guide hill-climbing) and regression evals (near-100% pass rate gates blocking backsliding), graduating solved capability tasks into the regression suite.
+
+**Prompt Example:**
+
+```text
+Split our coding-agent eval suite into `evals/regression/` (must stay >=98% pass in CI) and `evals/capability/` (tracking frontier multi-file refactors), and add a script to promote tasks that reach 95% pass@1 for three consecutive runs into the regression suite.
+```
+
+**Tags:** `ai-engineering` `evaluation` `testing`
+
+**Related Terms:** [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [Pass@k & Pass^k Reliability](./evaluation-and-guardrails.md#passk-passk-reliability) · [Eval-Driven Development (EDD)](./evaluation-and-guardrails.md#eval-driven-development-edd) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard) · [Threshold Test](../testing/reliability-and-test-quality.md#threshold-test)
+
+---
+
+## Tiered Eval Graders (Code, Model, Human)
+
+Layer fast deterministic code graders (unit tests, exit codes, schema/state assertions) first, rubric-driven model graders for nuanced open-ended quality second, and periodic human grading to calibrate automated judges.
+
+**Prompt Example:**
+
+```text
+Implement a tiered eval grader pipeline for our SQL agent: run deterministic query-execution and result-set equality checks first, invoke a rubric-based LLM judge only on explanation clarity for passing queries, and sample 5% of runs for weekly human calibration.
+```
+
+**Tags:** `ai-engineering` `evaluation` `reliability`
+
+**Related Terms:** [LLM-as-a-Judge](./evaluation-and-guardrails.md#llm-as-a-judge) · [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](./failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Eval Transcript Review & Grader Calibration](./evaluation-and-guardrails.md#eval-transcript-review-grader-calibration) · [Test Oracle Design](../testing/reliability-and-test-quality.md#test-oracle-design) · [Testing Trophy](../testing/test-architecture.md#testing-trophy)
+
+---
+
+## Eval-Driven Development (EDD)
+
+Define task-specific evaluation datasets, scoring criteria, and baseline metrics before iterating on prompts, tools, or model selection, requiring measurable eval improvements rather than ad-hoc spot checks to ship changes.
+
+**Prompt Example:**
+
+```text
+Before rewriting the ticket-routing prompt, apply Eval-Driven Development: create a 50-case labeled JSONL benchmark covering ambiguous intents, record the current baseline F1 and latency, and gate our prompt/model iterations on beating that baseline.
+```
+
+**Tags:** `ai-engineering` `evaluation` `workflows`
+
+**Related Terms:** [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [Capability vs. Regression Evals](./evaluation-and-guardrails.md#capability-vs-regression-evals) · [Prompt Versioning & Registry](./evaluation-and-guardrails.md#prompt-versioning-registry) · [Specification by Example (Tests as Data)](../testing/boundary-and-contract-testing.md#specification-by-example-tests-as-data) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
+
+---
+
+## Production-Trace Eval Flywheel
+
+Continuously harvest failed, thumbs-down, or edge-case production LLM traces, scrub PII, label expected behavior, and promote them into regression eval suites so live failure modes permanently harden future releases.
+
+**Prompt Example:**
+
+```text
+Build a production-trace eval flywheel job that exports flagged traces with user thumbs-down or tool errors from OpenTelemetry, redacts PII, formats them as draft golden test cases, and opens a weekly PR to append approved cases to `evals/regression.jsonl`.
+```
+
+**Tags:** `ai-engineering` `evaluation` `observability`
+
+**Related Terms:** [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [PII Redaction & Tokenization](./evaluation-and-guardrails.md#pii-redaction-tokenization) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Capability vs. Regression Evals](./evaluation-and-guardrails.md#capability-vs-regression-evals) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard)
+
+---
+
+## Improper Output Handling Defense
+
+Treat all LLM-generated text as untrusted user input—applying context-aware HTML/Markdown sanitization, strict schema validation, and parameterized queries before rendering in browsers or passing outputs to databases, shells, or downstream APIs (OWASP LLM05).
+
+**Prompt Example:**
+
+```text
+Harden our AI report renderer against OWASP LLM05 Improper Output Handling: sanitize LLM Markdown with DOMPurify blocking raw HTML and `javascript:` links, validate chart configs against a strict Zod schema, and never interpolate model output into raw SQL or `eval`.
+```
+
+**Tags:** `ai-engineering` `security` `guardrails`
+
+**Related Terms:** [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Structured Outputs](./llm-integration.md#structured-outputs) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Parameterized Queries & SQL Injection Defense](../security/web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [OS Command Injection & Argument Injection](../security/failure-modes-and-anti-patterns.md#os-command-injection-argument-injection) · [Trusted Types API for DOM XSS Prevention](../security/web-and-api-defense.md#trusted-types-api-for-dom-xss-prevention)
+
+---
+
+## Eval Transcript Review & Grader Calibration
+
+Systematically inspect raw multi-turn agent transcripts alongside grader verdicts to expose flawed rubrics, reward hacking, environment bugs, and subtle failure patterns hidden behind aggregate pass-rate numbers.
+
+**Prompt Example:**
+
+```text
+Add a transcript review CLI command that exports the full tool-call trace, final state diff, and grader rationale for all failed and borderline eval runs as a compact Markdown bundle so engineers can audit grader accuracy before trusting score changes.
+```
+
+**Tags:** `ai-engineering` `evaluation` `observability`
+
+**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Tiered Eval Graders (Code, Model, Human)](./evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](./failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [Test Oracle Design](../testing/reliability-and-test-quality.md#test-oracle-design) · [Approval Testing](../testing/test-architecture.md#approval-testing)

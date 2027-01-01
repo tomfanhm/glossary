@@ -48,6 +48,7 @@ terms:
       - composite-index
       - partial-index
       - sparse-fieldsets
+      - hot-cold-data-splitting
     translations:
       en:
         name: Covering Index (Index-Only Scan)
@@ -125,6 +126,7 @@ terms:
       - transaction-isolation-levels
       - optimistic-ui
       - deterministic-concurrency-testing
+      - single-packet-limit-overrun
     translations:
       en:
         name: Optimistic Locking
@@ -149,6 +151,7 @@ terms:
       - optimistic-locking
       - transaction-isolation-levels
       - double-entry-ledger
+      - single-packet-limit-overrun
     translations:
       en:
         name: Pessimistic Locking (FOR UPDATE / SKIP LOCKED)
@@ -175,6 +178,7 @@ terms:
       - pessimistic-locking
       - double-entry-ledger
       - transactional-test-rollback
+      - database-sandbox
     translations:
       en:
         name: Transaction Isolation Levels
@@ -204,6 +208,8 @@ terms:
       - blue-green-deployment
       - ephemeral-testcontainers
       - poisoned-rollback-schema-skew
+      - one-off-admin-processes
+      - table-truncation-teardown
     translations:
       en:
         name: Expand-and-Contract Migration
@@ -254,6 +260,7 @@ terms:
       - table-partitioning
       - tamper-evident-audit-log
       - impersonation-audit-trail
+      - automated-restore-verification
     translations:
       en:
         name: Append-Only Audit Log
@@ -331,6 +338,10 @@ terms:
       - use-metrics
       - resource-requests-and-limits
       - object-pooling
+      - attached-backing-services
+      - deterministic-backend-subsetting
+      - full-mesh-connection-explosion
+      - resource-pool-size-one-testing
     translations:
       en:
         name: Connection Pooling
@@ -402,6 +413,7 @@ terms:
     related:
       - composite-index
       - structured-query-filtering
+      - type-object-pattern
     translations:
       en:
         name: Hybrid Relational-JSONB Schema
@@ -564,6 +576,9 @@ terms:
       - deadlock-prevention
       - mvcc-bloat-and-vacuum-starvation
       - conntrack-and-dns-ndots-exhaustion
+      - deterministic-backend-subsetting
+      - full-mesh-connection-explosion
+      - resource-pool-size-one-testing
     translations:
       en:
         name: Connection Pool Exhaustion & Nested Checkout Deadlock
@@ -590,6 +605,8 @@ terms:
       - hot-partition-skew
       - read-replica-routing
       - connection-pooling
+      - kubernetes-operator-pattern
+      - automated-restore-verification
     translations:
       en:
         name: Horizontal Sharding Pattern

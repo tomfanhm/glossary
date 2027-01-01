@@ -32,6 +32,12 @@ tags:
 - [Pod 反親和性 (Pod Anti-Affinity)](#pod-反親和性-pod-anti-affinity)
 - [Kubernetes 網路原則 (Kubernetes NetworkPolicy)](#kubernetes-網路原則-kubernetes-networkpolicy)
 - [映像檔摘要釘選 (Image Digest Pinning)](#映像檔摘要釘選-image-digest-pinning)
+- [Kubernetes Operator 模式（CRD 與控制器） (Kubernetes Operator Pattern (CRD + Controller))](#kubernetes-operator-模式crd-與控制器-kubernetes-operator-pattern-crd-controller)
+- [服務網格（控制平面與資料平面） (Service Mesh (Control Plane & Data Plane))](#服務網格控制平面與資料平面-service-mesh-control-plane-data-plane)
+- [Kubernetes Ingress 與 Gateway API 路由 (Kubernetes Ingress & Gateway API Routing)](#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing)
+- [動態服務探索與端點解析 (Dynamic Service Discovery & Endpoint Resolution)](#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution)
+- [決定性後端連線子集化 (Deterministic Backend Subsetting)](#決定性後端連線子集化-deterministic-backend-subsetting)
+- [無狀態無共享行程架構 (Stateless Share-Nothing Process Architecture)](#無狀態無共享行程架構-stateless-share-nothing-process-architecture)
 
 ---
 
@@ -63,7 +69,7 @@ tags:
 
 **標籤:** `devops` `containers` `security` `hardening`
 
-**相關術語:** [多階段 Docker 建置](./containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [非 Root 容器執行身分](./containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [臨時除錯容器](./containers-and-orchestration.md#臨時除錯容器-ephemeral-debug-container) · [Seccomp 系統呼叫過濾與 Linux 權能移除](../security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege)
+**相關術語:** [多階段 Docker 建置](./containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [非 Root 容器執行身分](./containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [臨時除錯容器](./containers-and-orchestration.md#臨時除錯容器-ephemeral-debug-container) · [Seccomp 系統呼叫過濾與 Linux 權能移除](../security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [伺服器端文件與媒體算繪沙盒化](../security/hardening-and-supply-chain.md#伺服器端文件與媒體算繪沙盒化-server-side-document-media-renderer-sandboxing)
 
 ---
 
@@ -95,7 +101,7 @@ tags:
 
 **標籤:** `devops` `containers` `security` `kubernetes`
 
-**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [臨時除錯容器](./containers-and-orchestration.md#臨時除錯容器-ephemeral-debug-container) · [Seccomp 系統呼叫過濾與 Linux 權能移除](../security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege)
+**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [臨時除錯容器](./containers-and-orchestration.md#臨時除錯容器-ephemeral-debug-container) · [Seccomp 系統呼叫過濾與 Linux 權能移除](../security/hardening-and-supply-chain.md#seccomp-系統呼叫過濾與-linux-權能移除-seccomp-linux-capabilities-dropping) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [伺服器端文件與媒體算繪沙盒化](../security/hardening-and-supply-chain.md#伺服器端文件與媒體算繪沙盒化-server-side-document-media-renderer-sandboxing)
 
 ---
 
@@ -127,7 +133,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `reliability` `health-checks`
 
-**相關術語:** [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [啟動探針](./containers-and-orchestration.md#啟動探針-startup-probe)
+**相關術語:** [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [啟動探針](./containers-and-orchestration.md#啟動探針-startup-probe) · [健康端點監控模式（Health Endpoint Monitoring）](../backend/api-design.md#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -143,7 +149,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `reliability` `health-checks`
 
-**相關術語:** [存活探針](./containers-and-orchestration.md#存活探針-liveness-probe) · [啟動探針](./containers-and-orchestration.md#啟動探針-startup-probe) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown)
+**相關術語:** [存活探針](./containers-and-orchestration.md#存活探針-liveness-probe) · [啟動探針](./containers-and-orchestration.md#啟動探針-startup-probe) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [健康端點監控模式（Health Endpoint Monitoring）](../backend/api-design.md#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -159,7 +165,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `reliability` `health-checks`
 
-**相關術語:** [存活探針](./containers-and-orchestration.md#存活探針-liveness-probe) · [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe)
+**相關術語:** [存活探針](./containers-and-orchestration.md#存活探針-liveness-probe) · [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [健康端點監控模式（Health Endpoint Monitoring）](../backend/api-design.md#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern)
 
 ---
 
@@ -175,7 +181,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `autoscaling` `capacity`
 
-**相關術語:** [資源請求與上限](./containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits) · [Pod 中斷預算（PDB）](./containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing)
+**相關術語:** [資源請求與上限](./containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits) · [Pod 中斷預算（PDB）](./containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [運算資源整合模式（Compute Resource Consolidation）](../backend/system-architecture.md#運算資源整合模式compute-resource-consolidation-compute-resource-consolidation-pattern) · [佇列負載平滑模式（Queue-Based Load Leveling）](../backend/concurrency-resilience.md#佇列負載平滑模式queue-based-load-leveling-queue-based-load-leveling-pattern)
 
 ---
 
@@ -207,7 +213,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `scheduling` `performance`
 
-**相關術語:** [水平 Pod 自動擴縮器（HPA）](./containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [壓力與崩潰點測試](../testing/reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing)
+**相關術語:** [水平 Pod 自動擴縮器（HPA）](./containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [壓力與崩潰點測試](../testing/reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [運算資源整合模式（Compute Resource Consolidation）](../backend/system-architecture.md#運算資源整合模式compute-resource-consolidation-compute-resource-consolidation-pattern) · [無界資源消耗與荷包阻斷攻擊（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -223,7 +229,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `architecture` `containers`
 
-**相關術語:** [初始化容器](./containers-and-orchestration.md#初始化容器-init-container) · [雙向 TLS（mTLS）](../security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking)
+**相關術語:** [初始化容器](./containers-and-orchestration.md#初始化容器-init-container) · [雙向 TLS（mTLS）](../security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [大使模式（Ambassador Pattern）](../backend/system-architecture.md#大使模式ambassador-pattern-ambassador-pattern)
 
 ---
 
@@ -271,7 +277,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `security` `networking`
 
-**相關術語:** [非 Root 容器執行身分](./containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [邊車模式](./containers-and-orchestration.md#邊車模式-sidecar-pattern) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering)
+**相關術語:** [非 Root 容器執行身分](./containers-and-orchestration.md#非-root-容器執行身分-non-root-container-user) · [邊車模式](./containers-and-orchestration.md#邊車模式-sidecar-pattern) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [DNS 重綁定與檢查期 IP 繞過](../security/failure-modes-and-anti-patterns.md#dns-重綁定與檢查期-ip-繞過-dns-rebinding-time-of-check-ip-bypass)
 
 ---
 
@@ -287,4 +293,100 @@ tags:
 
 **標籤:** `devops` `containers` `supply-chain` `reproducibility`
 
-**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [靜默模型漂移（未鎖定快照變動）](../ai-engineering/failure-modes-and-anti-patterns.md#靜默模型漂移未鎖定快照變動-silent-model-drift-unpinned-snapshot-mutation)
+**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [靜默模型漂移（未鎖定快照變動）](../ai-engineering/failure-modes-and-anti-patterns.md#靜默模型漂移未鎖定快照變動-silent-model-drift-unpinned-snapshot-mutation) · [LLM 供應鏈漏洞（OWASP LLM03）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-供應鏈漏洞owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
+
+---
+
+## Kubernetes Operator 模式（CRD 與控制器） (Kubernetes Operator Pattern (CRD + Controller))
+
+將複雜有狀態服務的領域維運知識（如故障轉移、版本升級、備份輪替）封裝為自訂資源定義（CRD）與持續協調控制器，讓叢集能以宣告式自動執行原本仰賴人工的維運操作。
+
+**Prompt 範例:**
+
+```text
+請使用 Kubebuilder 以 Go 建立 `TenantCluster` CRD 的 Kubernetes Operator 模式（Operator Pattern）控制器，讓 `Reconcile` 迴圈透過具冪等性的 Finalizer 自動管理 StatefulSet 升級、定期快照備份與狀態回報。
+```
+
+**標籤:** `devops` `kubernetes` `automation` `cloud-native`
+
+**相關術語:** [宣告式協調迴圈](./deployment-and-release.md#宣告式協調迴圈-declarative-reconciliation-loop) · [GitOps](./deployment-and-release.md#gitops) · [Pod 中斷預算（PDB）](./containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [自動化備份還原驗證（資料完整性演練）](./observability-and-sre.md#自動化備份還原驗證資料完整性演練-automated-backup-restore-verification-data-integrity-drill) · [水平分片模式（Horizontal Sharding）](../backend/database-modeling.md#水平分片模式horizontal-sharding-horizontal-sharding-pattern)
+
+---
+
+## 服務網格（控制平面與資料平面） (Service Mesh (Control Plane & Data Plane))
+
+將服務間的 mTLS 身分驗證、L7 流量切分、重試與黃金訊號遙測等橫切面邏輯從應用程式碼抽離，交由集中控制平面驅動的底層代理資料平面（Envoy 邊車或 Ambient/eBPF）統一執行。
+
+**Prompt 範例:**
+
+```text
+請為 `checkout` 命名空間設定 Istio/Cilium 服務網格（Service Mesh）：強制啟用嚴格 `PeerAuthentication` mTLS、撰寫明確的 L7 `AuthorizationPolicy` 權限原則，並配置 90/10 權重的 `VirtualService` 金絲雀路由。
+```
+
+**標籤:** `devops` `networking` `kubernetes` `cloud-native`
+
+**相關術語:** [邊車模式](./containers-and-orchestration.md#邊車模式-sidecar-pattern) · [雙向 TLS（mTLS）](../security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [零信任服務間網路（Zero-Trust Networking）](../security/hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [eBPF 核心層可觀測性與網路加速](./observability-and-sre.md#ebpf-核心層可觀測性與網路加速-ebpf-kernel-level-observability-networking) · [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [大使模式（Ambassador Pattern）](../backend/system-architecture.md#大使模式ambassador-pattern-ambassador-pattern) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+
+---
+
+## Kubernetes Ingress 與 Gateway API 路由 (Kubernetes Ingress & Gateway API Routing)
+
+透過統一且分權的 L7 入口抽象（Gateway API `Gateway`/`HTTPRoute` 或 Ingress）對外暴露叢集內部服務，集中處理 TLS 終止、網域與路徑路由、標頭改寫及權重式流量切分。
+
+**Prompt 範例:**
+
+```text
+請將舊版 NGINX Ingress 註解遷移至 Kubernetes Gateway API（`Gateway` 與 `HTTPRoute`），整合 cert-manager 進行 TLS 終止、設定 `/api/v2` 路徑前綴路由，並以 95/5 權重配置金絲雀後端目標。
+```
+
+**標籤:** `devops` `kubernetes` `networking` `traffic-management`
+
+**相關術語:** [服務網格（控制平面與資料平面）](./containers-and-orchestration.md#服務網格控制平面與資料平面-service-mesh-control-plane-data-plane) · [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [流量鏡像（影子流量）](./deployment-and-release.md#流量鏡像影子流量-traffic-shadowing) · [Kubernetes 網路原則](./containers-and-orchestration.md#kubernetes-網路原則-kubernetes-networkpolicy) · [閘道路由模式（Gateway Routing）](../backend/api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [客戶端不同步攻擊（CSD）與暫停式不同步](../security/failure-modes-and-anti-patterns.md#客戶端不同步攻擊csd與暫停式不同步-client-side-desync-csd-pause-based-desync) · [虛擬修補與邊緣補償控制](../security/hardening-and-supply-chain.md#虛擬修補與邊緣補償控制-virtual-patching-compensating-edge-controls) · [撞庫攻擊與自動化濫用防禦](../security/hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense) · [HTTP 103 Early Hints 早期提示](../frontend/performance.md#http-103-early-hints-早期提示-103-early-hints)
+
+---
+
+## 動態服務探索與端點解析 (Dynamic Service Discovery & Endpoint Resolution)
+
+在執行期透過叢集 DNS、Headless Service SRV 記錄或具備健康感知的服務註冊表動態解析短生命週期容器與 Pod 的 IP，避免寫死靜態主機位址並在縮放或重建時自動更新端點。
+
+**Prompt 範例:**
+
+```text
+請設定 gRPC 用戶端採用 Kubernetes Headless Service 動態服務探索（Service Discovery，`dns:///orders-headless.prod.svc.cluster.local:50051`），搭配用戶端輪詢負載平衡，讓新增與移除的 Pod IP 自動生效並避免 L4 長連線分布不均。
+```
+
+**標籤:** `devops` `networking` `kubernetes` `microservices`
+
+**相關術語:** [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [Pod 終止與端點摘除競爭條件](./failure-modes-and-anti-patterns.md#pod-終止與端點摘除競爭條件-pod-termination-endpoint-drain-race-condition) · [Conntrack 連線追蹤耗盡與 `ndots:5` DNS 放大效應](./failure-modes-and-anti-patterns.md#conntrack-連線追蹤耗盡與-ndots5-dns-放大效應-conntrack-exhaustion-ndots5-dns-amplification) · [服務網格（控制平面與資料平面）](./containers-and-orchestration.md#服務網格控制平面與資料平面-service-mesh-control-plane-data-plane) · [閘道聚合模式（Gateway Aggregation）](../backend/api-design.md#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern) · [晶洞模式（Geode Pattern／全球雙活架構）](../backend/system-architecture.md#晶洞模式geode-pattern全球雙活架構-geode-pattern) · [閘道路由模式（Gateway Routing）](../backend/api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [斷路器](../backend/api-design.md#斷路器-circuit-breaker)
+
+---
+
+## 決定性後端連線子集化 (Deterministic Backend Subsetting)
+
+將每個用戶端實例決定性地分配至固定大小 `K`（通常為 20–100）的均衡後端副本子集，而非連向全部 `N` 個後端，在維持負載均勻的前提下避免大規模叢集發生 `M × N` 連線與記憶體耗盡。
+
+**Prompt 範例:**
+
+```text
+請在我們的 Envoy/gRPC 服務探索解析器中實作 Google SRE 決定性後端連線子集化（Deterministic Backend Subsetting，`subsetSize = 32`），透過分輪決定性洗牌避免 500 個前端 Pod 與 400 個後端 Pod 建立全網格長連線。
+```
+
+**標籤:** `devops` `sre` `networking` `load-balancing`
+
+**相關術語:** [動態服務探索與端點解析](./containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [用戶端自適應節流](./observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
+
+---
+
+## 無狀態無共享行程架構 (Stateless Share-Nothing Process Architecture)
+
+讓應用程式行程保持完全無狀態，絕不將使用者工作階段、上傳檔案或需跨重啟保存的快取留在容器本機磁碟或記憶體中，所有持久狀態皆外置於後端服務，確保任一副本可隨時被銷毀與水平擴展。
+
+**Prompt 範例:**
+
+```text
+請將 Express API 重構為無狀態無共享行程架構（Stateless Share-Nothing Process）：將 `express-session` 改存於 Redis、檔案上傳改以 S3 預簽章網址直傳而非暫存於 `/tmp`，並在 Kubernetes 啟用 `readOnlyRootFilesystem: true`。
+```
+
+**標籤:** `devops` `twelve-factor` `containers` `scalability`
+
+**相關術語:** [水平 Pod 自動擴縮器（HPA）](./containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading)

@@ -31,6 +31,13 @@ tags:
 - [テストオラクル設計 (Test Oracle Design)](#テストオラクル設計-test-oracle-design)
 - [アサーションルーレット (Assertion Roulette)](#アサーションルーレット-assertion-roulette)
 - [メモリ／リソースリークテスト (Memory & Resource Leak Testing)](#メモリリソースリークテスト-memory-resource-leak-testing)
+- [状態検証と振る舞い検証 (State vs. Behavior Verification)](#状態検証と振る舞い検証-state-vs-behavior-verification)
+- [カスタムアサーション (Custom Assertion)](#カスタムアサーション-custom-assertion)
+- [ガードアサーション (Guard Assertion)](#ガードアサーション-guard-assertion)
+- [デルタアサーション（差分検証） (Delta Assertion)](#デルタアサーション差分検証-delta-assertion)
+- [しきい値テスト（スレッショルドテスト） (Threshold Test)](#しきい値テストスレッショルドテスト-threshold-test)
+- [プールサイズ1テスト（リソースリーク検出） (Single-Slot Resource Pool Testing)](#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)
+- [自動ティアダウン (Automated Teardown)](#自動ティアダウン-automated-teardown)
 
 ---
 
@@ -46,7 +53,7 @@ tags:
 
 **タグ:** `testing` `flakiness` `ci`
 
-**関連用語:** [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [非同期ポーリングアサーション](./test-doubles-and-isolation.md#非同期ポーリングアサーション-async-polling-assertion-awaitility) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [マージキュー](../devops/ci-cd-pipelines.md#マージキュー-merge-queue) · [トランクベース開発](../devops/ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [Pass@k と Pass^k 信頼性指標](../ai-engineering/evaluation-and-guardrails.md#passk-と-passk-信頼性指標-passk-passk-reliability)
+**関連用語:** [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [非同期ポーリングアサーション](./test-doubles-and-isolation.md#非同期ポーリングアサーション-async-polling-assertion-awaitility) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [マージキュー](../devops/ci-cd-pipelines.md#マージキュー-merge-queue) · [トランクベース開発](../devops/ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [Pass@k と Pass^k 信頼性指標](../ai-engineering/evaluation-and-guardrails.md#passk-と-passk-信頼性指標-passk-passk-reliability) · [プッシュオングリーン継続リリース（Push-on-Green）](../devops/ci-cd-pipelines.md#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release) · [エラーバジェットポリシーと自動リリース凍結ゲート](../devops/observability-and-sre.md#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -206,7 +213,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `deployment` `ci`
 
-**関連用語:** [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release)
+**関連用語:** [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release) · [自動カナリア分析（ACA）](../devops/ci-cd-pipelines.md#自動カナリア分析aca-automated-canary-analysis-aca) · [プッシュオングリーン継続リリース（Push-on-Green）](../devops/ci-cd-pipelines.md#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release) · [症状ベースアラート（ブラックボックス／ホワイトボックス分離）](../devops/observability-and-sre.md#症状ベースアラートブラックボックスホワイトボックス分離-symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -222,7 +229,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `bug-fix` `workflow`
 
-**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd)
+**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [評価駆動開発（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評価駆動開発eval-driven-development-eval-driven-development-edd) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [本番トレース評価フライホイール（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel) · [エラーバジェットポリシーと自動リリース凍結ゲート](../devops/observability-and-sre.md#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -238,7 +245,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `specification` `verification`
 
-**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM評価者バイアス（位置・冗長性・自己選好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference)
+**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM評価者バイアス（位置・冗長性・自己選好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [階層型評価グレーダー（Code・Model・Human）](../ai-engineering/evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human) · [評価トランスクリプト監査とグレーダー較正（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -271,3 +278,115 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 **タグ:** `testing` `memory` `reliability`
 
 **関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [リスナー・購読のクリーンアップ](../frontend/performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [デタッチドDOMツリーメモリリーク](../frontend/failure-modes-and-anti-patterns.md#デタッチドdomツリーメモリリーク-detached-dom-tree-memory-leak) · [OOMKill（終了コード137）とメモリ上限スラッシング](../devops/failure-modes-and-anti-patterns.md#oomkill終了コード137とメモリ上限スラッシング-oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## 状態検証と振る舞い検証 (State vs. Behavior Verification)
+
+SUT実行後の状態や戻り値を検証する「状態検証」と、協調オブジェクトへのメソッド呼び出し履歴を検証する「振る舞い検証」の使い分け。リファクタリング耐性を高めるため、副作用自体が仕様でない限り状態検証を優先する。
+
+**プロンプト例:**
+
+```text
+`cart-service.spec.ts` を振る舞い検証から状態検証（State vs. Behavior Verification）へ書き換えてください。`expect(repo.save).toHaveBeenCalledWith(...)` をインメモリフェイクに置き換え、永続化されたカート合計と明細を検証してください。
+```
+
+**タグ:** `testing` `verification` `refactoring`
+
+**関連用語:** [モックオブジェクト](./test-doubles-and-isolation.md#モックオブジェクト-mock-object) · [テストスパイ](./test-doubles-and-isolation.md#テストスパイ-test-spy) · [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [孤立的単体テスト（Solitary Unit Test）](./test-architecture.md#孤立的単体テストsolitary-unit-test-solitary-unit-test) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility) · [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling)
+
+---
+
+## カスタムアサーション (Custom Assertion)
+
+複数フィールドやドメイン不変条件の検証を意図明示的な名前と詳細な診断メッセージでカプセル化した専用アサーションヘルパー。重複検証とアサーションルーレットを防ぐ。
+
+**プロンプト例:**
+
+```text
+`tests/assertions/money.ts` にカスタムアサーション（Custom Assertion）`expectValidMoneySplit(parts, totalCents)` を作成し、合計保存・整数セント・最大1セント丸め誤差を一括検証して失敗時に差分を出力してください。
+```
+
+**タグ:** `testing` `assertions` `readability`
+
+**関連用語:** [アサーションルーレット](./reliability-and-test-quality.md#アサーションルーレット-assertion-roulette) · [Arrange-Act-Assert（AAAパターン）](./test-architecture.md#arrange-act-assertaaaパターン-arrange-act-assert-aaa) · [テストオラクル設計](./reliability-and-test-quality.md#テストオラクル設計-test-oracle-design)
+
+---
+
+## ガードアサーション (Guard Assertion)
+
+主なActや検証の前に前提条件を確認し、フィクスチャが期待状態と異なれば明確なメッセージで即座に失敗させるアサーション。暗黙スキップや不可解なNull例外を招く `if` 分岐を置き換える。
+
+**プロンプト例:**
+
+```text
+`activation.spec.ts` で `activateUser(user.id)` を呼ぶ直前にガードアサーション（Guard Assertion）`expect(user.status).toBe('pending')` を追加し、フィクスチャ不備を前提段階で即座に検出してください。
+```
+
+**タグ:** `testing` `assertions` `diagnostics`
+
+**関連用語:** [条件分岐テストロジック](./failure-modes-and-anti-patterns.md#条件分岐テストロジック-conditional-test-logic) · [Arrange-Act-Assert（AAAパターン）](./test-architecture.md#arrange-act-assertaaaパターン-arrange-act-assert-aaa) · [カスタムアサーション](./reliability-and-test-quality.md#カスタムアサーション-custom-assertion)
+
+---
+
+## デルタアサーション（差分検証） (Delta Assertion)
+
+絶対件数をハードコードするのではなく、操作前後の相対変化量（例：`afterCount - beforeCount === 1`）を検証することで、ベースラインデータの変化に強いテストを書く手法。
+
+**プロンプト例:**
+
+```text
+監査ログの統合テストをデルタアサーション（Delta Assertion）に書き換えてください。`revokeApiKey()` 実行前の該当テナントの `audit_events` 件数を取得し、空テーブルを前提にせず正確に+1増えたことを検証してください。
+```
+
+**タグ:** `testing` `assertions` `maintainability`
+
+**関連用語:** [カスタムアサーション](./reliability-and-test-quality.md#カスタムアサーション-custom-assertion) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [回帰テストガード](./reliability-and-test-quality.md#回帰テストガード-regression-test-guard)
+
+---
+
+## しきい値テスト（スレッショルドテスト） (Threshold Test)
+
+p95レイテンシ・SQLクエリ数・メモリ使用量・バンドルサイズなどの定量指標をデプロイパイプラインで計測し、明示的な上限値を超えたらビルドを失敗させる自動ゲートテスト。
+
+**プロンプト例:**
+
+```text
+CIパイプラインに `GET /v1/dashboard` のしきい値テスト（Threshold Test）を追加してください。500件フィクスチャでSQLクエリ数が6回を超えた場合（N+1退行防止）やシリアライズ中央値が40msを超えた場合にビルドを失敗させてください。
+```
+
+**タグ:** `testing` `performance` `ci-cd`
+
+**関連用語:** [回帰テストガード](./reliability-and-test-quality.md#回帰テストガード-regression-test-guard) · [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [スモークテストスイート](./reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [サービスレベル目標（SLO）](../devops/observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [自動カナリア分析（ACA）](../devops/ci-cd-pipelines.md#自動カナリア分析aca-automated-canary-analysis-aca)
+
+---
+
+## プールサイズ1テスト（リソースリーク検出） (Single-Slot Resource Pool Testing)
+
+統合テストでDBコネクションプール等の最大サイズを意図的に1に設定し、リソース返却漏れやネスト取得によるデッドロックを本番枯渇前に即座に顕在化させる手法。
+
+**プロンプト例:**
+
+```text
+統合テストのPostgres接続プールを `max: 1`・取得タイムアウト1秒に設定し（Single-Slot Resource Pool Testing）、`BillingRepository` の接続返却漏れやネスト取得デッドロックが2回目のクエリで即失敗するようにしてください。
+```
+
+**タグ:** `testing` `concurrency` `resource-leaks`
+
+**関連用語:** [メモリ／リソースリークテスト](./reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [未待機非同期・オープンハンドルリーク](./failure-modes-and-anti-patterns.md#未待機非同期オープンハンドルリーク-unawaited-async-open-handle-leak)
+
+---
+
+## 自動ティアダウン (Automated Teardown)
+
+一時ファイル・DB行・モックサーバーなどのテスト資源を生成時にクリーンアップスタックへ登録し、アサーション失敗でテストが途中終了してもLIFO順で確実に解放するパターン。
+
+**プロンプト例:**
+
+```text
+`tests/helpers/resources.ts` のヘルパーを自動ティアダウン（Automated Teardown：Vitestの `onTestFinished` やLIFO破棄スタック）に対応させ、アサーション失敗時でも一時ディレクトリとローカルHTTPサーバーが必ず解放されるようにしてください。
+```
+
+**タグ:** `testing` `fixtures` `reliability`
+
+**関連用語:** [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [テーブル切り捨てティアダウン](./test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown) · [未待機非同期・オープンハンドルリーク](./failure-modes-and-anti-patterns.md#未待機非同期オープンハンドルリーク-unawaited-async-open-handle-leak) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [エフェメラルプレビュー環境](../devops/deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown)

@@ -34,6 +34,12 @@ tags:
 - [冪等工具設計 (Idempotent Tool Design)](#冪等工具設計-idempotent-tool-design)
 - [並行工具執行 (Parallel Tool Execution)](#並行工具執行-parallel-tool-execution)
 - [型別化狀態圖 (Typed State Graph)](#型別化狀態圖-typed-state-graph)
+- [程式化工具呼叫（Programmatic Tool Calling） (Programmatic Tool Calling)](#程式化工具呼叫programmatic-tool-calling-programmatic-tool-calling)
+- [長時程代理執行框架（Agent Harness） (Long-Running Agent Harness)](#長時程代理執行框架agent-harness-long-running-agent-harness)
+- [產物參照傳遞（Artifact Pass-by-Reference） (Artifact Pass-by-Reference)](#產物參照傳遞artifact-pass-by-reference-artifact-pass-by-reference)
+- [代理技能模組（Agent Skills） (Agent Skills (Procedural Playbooks))](#代理技能模組agent-skills-agent-skills-procedural-playbooks)
+- [工具呼叫範例（Tool Use Examples） (Tool Use Examples (Few-Shot Tool Schemas))](#工具呼叫範例tool-use-examples-tool-use-examples-few-shot-tool-schemas)
+- [代理投入度分級預算（Effort-Scaling Budget） (Agent Effort-Scaling Budget)](#代理投入度分級預算effort-scaling-budget-agent-effort-scaling-budget)
 
 ---
 
@@ -322,3 +328,99 @@ tags:
 **標籤:** `ai-engineering` `agents` `architecture`
 
 **相關術語:** [規劃與執行分離模式](./agent-workflows.md#規劃與執行分離模式-plan-and-execute-pattern) · [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine)
+
+---
+
+## 程式化工具呼叫（Programmatic Tool Calling） (Programmatic Tool Calling)
+
+讓模型在沙箱環境中撰寫並執行腳本來非同步呼叫工具、進行迴圈與過濾聚合，將龐大的中間結果留在程式記憶體內，僅把精煉後的最終輸出回傳至模型上下文。
+
+**Prompt 範例:**
+
+```text
+請將分析代理重構為程式化工具呼叫（Programmatic Tool Calling）：在沙箱 Python 容器內將帳單與用量 MCP 端點封裝為非同步函式，讓模型以程式碼過濾並彙總 500 筆資料，避免把原始 JSON 塞爆上下文視窗。
+```
+
+**標籤:** `ai-engineering` `agents` `tools` `context`
+
+**相關術語:** [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [模型上下文協定（MCP）](./agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) · [上下文工程](./agent-workflows.md#上下文工程-context-engineering) · [並行工具執行](./agent-workflows.md#並行工具執行-parallel-tool-execution) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](../security/hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) · [管線與過濾器模式（Pipes and Filters）](../backend/system-architecture.md#管線與過濾器模式pipes-and-filters-pipes-and-filters-pattern) · [遊戲邏輯位元組碼虛擬機](../game-dev/engine-architecture.md#遊戲邏輯位元組碼虛擬機-gameplay-bytecode-vm)
+
+---
+
+## 長時程代理執行框架（Agent Harness） (Long-Running Agent Harness)
+
+包覆在多會話代理外層的執行腳手架，透過結構化交接產物（進度日誌、功能檢核表、Git 提交紀錄）與跨會話的全新上下文驗證，讓代理能跨越多次上下文視窗穩定推進大型任務。
+
+**Prompt 範例:**
+
+```text
+請為夜間重構管線設計長時程代理執行框架（Long-Running Agent Harness）：初始化機器可讀的 `feature_list.json` 與僅附加的 `progress.md`，每完成一項驗證即提交 Git，並在標記完成前啟動全新上下文的驗證會話。
+```
+
+**標籤:** `ai-engineering` `agents` `workflows` `architecture`
+
+**相關術語:** [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [上下文壓縮](./llm-integration.md#上下文壓縮-context-compaction) · [評估—優化循環](./agent-workflows.md#評估優化循環-evaluator-optimizer-loop) · [代理過早宣告完成與一次硬幹反模式](./failure-modes-and-anti-patterns.md#代理過早宣告完成與一次硬幹反模式-premature-completion-one-shotting-anti-pattern) · [測試治具](../testing/test-architecture.md#測試治具-test-harness) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
+
+---
+
+## 產物參照傳遞（Artifact Pass-by-Reference） (Artifact Pass-by-Reference)
+
+讓子代理將龐大的輸出、工具回傳或生成文件直接寫入共享外部儲存空間，代理之間僅傳遞輕量參照（檔案路徑、識別碼與精簡摘要），避免上下文膨脹與多層轉述失真。
+
+**Prompt 範例:**
+
+```text
+請將多代理研究工作流改為產物參照傳遞（Artifact Pass-by-Reference）：讓各子代理把完整調查結果寫入 `artifacts/<task_id>.md`，並僅回傳 `{ artifact_path, key_claims, citation_count }` 給主編排代理。
+```
+
+**標籤:** `ai-engineering` `agents` `context` `architecture`
+
+**相關術語:** [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [多代理傳話失真效應（Multi-Agent Telephone Effect）](./failure-modes-and-anti-patterns.md#多代理傳話失真效應multi-agent-telephone-effect-multi-agent-telephone-effect) · [上下文工程](./agent-workflows.md#上下文工程-context-engineering) · [即時上下文檢索（Just-in-Time Context Retrieval）](./rag-and-retrieval.md#即時上下文檢索just-in-time-context-retrieval-just-in-time-context-retrieval) · [領取單模式（Claim-Check Pattern）](../backend/system-architecture.md#領取單模式claim-check-pattern-claim-check-pattern) · [代客泊車金鑰模式（Valet Key）](../backend/api-design.md#代客泊車金鑰模式valet-key-valet-key-pattern)
+
+---
+
+## 代理技能模組（Agent Skills） (Agent Skills (Procedural Playbooks))
+
+將精簡的操作手冊（如 `SKILL.md`）、參考文件與輔助腳本封裝成獨立且可版本控管的目錄，讓代理在需要時按需載入領域工作流，而不必將所有規範塞入常駐系統提示詞。
+
+**Prompt 範例:**
+
+```text
+請將我們的資料庫遷移規範封裝為按需載入的代理技能模組（Agent Skill），放置於 `.agents/skills/db-migrations/SKILL.md`，包含精簡的觸發描述、回滾檢核清單與預演驗證腳本。
+```
+
+**標籤:** `ai-engineering` `agents` `context` `workflows`
+
+**相關術語:** [漸進式工具揭露](./agent-workflows.md#漸進式工具揭露-progressive-tool-disclosure) · [上下文工程](./agent-workflows.md#上下文工程-context-engineering) · [模型上下文協定（MCP）](./agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) · [工具定義膨脹（Tool Definition Bloat）](./failure-modes-and-anti-patterns.md#工具定義膨脹tool-definition-bloat-tool-definition-bloat)
+
+---
+
+## 工具呼叫範例（Tool Use Examples） (Tool Use Examples (Few-Shot Tool Schemas))
+
+在工具的 JSON Schema 定義之外附上具體且具代表性的呼叫範例，示範參數格式、日期與識別碼慣例及選填欄位組合，顯著降低格式錯誤或語意偏差的工具呼叫。
+
+**Prompt 範例:**
+
+```text
+請為 `create_support_ticket` 工具定義補上 3 組具體的 `input_examples`（基本工單、升級 SLA、多附件），讓模型不再臆造無效的優先權字串與時間戳記格式。
+```
+
+**標籤:** `ai-engineering` `agents` `tools` `prompting`
+
+**相關術語:** [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [工具參數幻覺（Tool Argument Hallucination）](./failure-modes-and-anti-patterns.md#工具參數幻覺tool-argument-hallucination-tool-argument-hallucination)
+
+---
+
+## 代理投入度分級預算（Effort-Scaling Budget） (Agent Effort-Scaling Budget)
+
+在編排器提示詞與執行期控制器中明定任務複雜度分級與資源上限（子代理數量、工具呼叫次數、檢索深度），讓簡單查詢保持低成本高速回應，複雜調查則按比例擴展投入。
+
+**Prompt 範例:**
+
+```text
+請為研究編排器加入代理投入度分級預算（Effort-Scaling Budget）：將查詢分為 `quick`（1 代理、最多 3 次呼叫）、`standard`（2–3 子代理、各最多 8 次）與 `deep`（最多 5 子代理、各最多 15 次），並在執行期中介層強制控管上限。
+```
+
+**標籤:** `ai-engineering` `agents` `workflows` `cost`
+
+**相關術語:** [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [服務水準目標（SLO）](../devops/observability-and-sre.md#服務水準目標slo-service-level-objective-slo)

@@ -36,6 +36,12 @@ tags:
 - [インラインバリデーション (Inline Validation)](#インラインバリデーション-inline-validation)
 - [アクション可能なエラー状態 (Actionable Error State)](#アクション可能なエラー状態-actionable-error-state)
 - [空間的連続性 (Spatial Continuity)](#空間的連続性-spatial-continuity)
+- [シートディテント（可変高さボトムシート） (Sheet Detents (Resizable Bottom Sheets))](#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets)
+- [コンテナトランスフォーム遷移 (Container Transform Transition)](#コンテナトランスフォーム遷移-container-transform-transition)
+- [共有軸トランジション（Shared Axis） (Shared Axis Transition)](#共有軸トランジションshared-axis-shared-axis-transition)
+- [予測型バックナビゲーション (Predictive Back Navigation)](#予測型バックナビゲーション-predictive-back-navigation)
+- [スプリングローディング操作 (Spring-Loaded Navigation Targets)](#スプリングローディング操作-spring-loaded-navigation-targets)
+- [コンテキスト型パーミッション・プライミング (Contextual Permission Priming)](#コンテキスト型パーミッションプライミング-contextual-permission-priming)
 
 ---
 
@@ -51,7 +57,7 @@ tags:
 
 **タグ:** `ux` `information-architecture` `forms`
 
-**関連用語:** [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults) · [開閉・アコーディオンのセマンティクス](../frontend/accessibility-engineering.md#開閉アコーディオンのセマンティクス-disclosure-accordion-semantics) · [段階的ツール開示（Progressive Tool Disclosure）](../ai-engineering/agent-workflows.md#段階的ツール開示progressive-tool-disclosure-progressive-tool-disclosure)
+**関連用語:** [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults) · [開閉・アコーディオンのセマンティクス](../frontend/accessibility-engineering.md#開閉アコーディオンのセマンティクス-disclosure-accordion-semantics) · [段階的ツール開示（Progressive Tool Disclosure）](../ai-engineering/agent-workflows.md#段階的ツール開示progressive-tool-disclosure-progressive-tool-disclosure) · [タブの自動有効化と手動有効化](../frontend/accessibility-engineering.md#タブの自動有効化と手動有効化-tabs-automatic-vs-manual-activation) · [アクセシブルなツリービュー・ツリーグリッドパターン](../frontend/accessibility-engineering.md#アクセシブルなツリービューツリーグリッドパターン-accessible-tree-view-treegrid-pattern) · [インタラクション時インポート（Import on Interaction）](../frontend/performance.md#インタラクション時インポートimport-on-interaction-import-on-interaction) · [ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）](../ai-engineering/rag-and-retrieval.md#ジャストインタイムコンテキスト取得just-in-time-context-retrieval-just-in-time-context-retrieval)
 
 ---
 
@@ -83,7 +89,7 @@ tags:
 
 **タグ:** `ux` `loading` `perceived-performance`
 
-**関連用語:** [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [CLS（累積レイアウトシフト）対策](../frontend/performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [Suspense境界](../frontend/rendering-and-architecture.md#suspense境界-suspense-boundary)
+**関連用語:** [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [CLS（累積レイアウトシフト）対策](../frontend/performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [Suspense境界](../frontend/rendering-and-architecture.md#suspense境界-suspense-boundary) · [アクセシブルな無限フィードパターン（`role="feed"`）](../frontend/accessibility-engineering.md#アクセシブルな無限フィードパターンrolefeed-accessible-infinite-feed-pattern-rolefeed) · [サードパーティファサードパターン](../frontend/performance.md#サードパーティファサードパターン-third-party-facade-pattern)
 
 ---
 
@@ -163,7 +169,7 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 **タグ:** `ux` `editing` `progressive-disclosure`
 
-**関連用語:** [一括操作](./interaction-patterns.md#一括操作-bulk-actions) · [インライン編集](./interaction-patterns.md#インライン編集-inline-editing) · [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure)
+**関連用語:** [一括操作](./interaction-patterns.md#一括操作-bulk-actions) · [インライン編集](./interaction-patterns.md#インライン編集-inline-editing) · [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure) · [アクセシブルなメニューボタンパターン](../frontend/accessibility-engineering.md#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern)
 
 ---
 
@@ -179,7 +185,7 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 **タグ:** `ux` `safety` `friction`
 
-**関連用語:** [取り消し可能なアクション](./interaction-patterns.md#取り消し可能なアクション-undoable-action) · [アクション可能なエラー状態](./interaction-patterns.md#アクション可能なエラー状態-actionable-error-state) · [ステップアップ認証](../security/authentication-and-access-control.md#ステップアップ認証-step-up-authentication) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](../ai-engineering/agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval)
+**関連用語:** [取り消し可能なアクション](./interaction-patterns.md#取り消し可能なアクション-undoable-action) · [アクション可能なエラー状態](./interaction-patterns.md#アクション可能なエラー状態-actionable-error-state) · [ステップアップ認証](../security/authentication-and-access-control.md#ステップアップ認証-step-up-authentication) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](../ai-engineering/agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [アラートダイアログと通常モーダルの使い分け](../frontend/accessibility-engineering.md#アラートダイアログと通常モーダルの使い分け-alert-dialog-vs-standard-modal-dialog)
 
 ---
 
@@ -211,7 +217,7 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 **タグ:** `ux` `interaction` `usability`
 
-**関連用語:** [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [インライン編集](./interaction-patterns.md#インライン編集-inline-editing) · [空間的連続性](./interaction-patterns.md#空間的連続性-spatial-continuity)
+**関連用語:** [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [インライン編集](./interaction-patterns.md#インライン編集-inline-editing) · [空間的連続性](./interaction-patterns.md#空間的連続性-spatial-continuity) · [アクセシブルなスライダー・マルチサム範囲パターン](../frontend/accessibility-engineering.md#アクセシブルなスライダーマルチサム範囲パターン-accessible-slider-multi-thumb-range-pattern)
 
 ---
 
@@ -243,7 +249,7 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 **タグ:** `ux` `search` `filtering`
 
-**関連用語:** [コマンドパレット](./interaction-patterns.md#コマンドパレット-command-palette) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [構造化クエリフィルタリング＆ソート](../backend/api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting)
+**関連用語:** [コマンドパレット](./interaction-patterns.md#コマンドパレット-command-palette) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [構造化クエリフィルタリング＆ソート](../backend/api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting) · [アクセシブルなコンボボックスパターン](../frontend/accessibility-engineering.md#アクセシブルなコンボボックスパターン-accessible-combobox-pattern)
 
 ---
 
@@ -339,7 +345,7 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 
 **タグ:** `ux` `feedback` `resilience`
 
-**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [エラーバウンダリ](../frontend/rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [ARIAライブリージョン](../frontend/accessibility-engineering.md#ariaライブリージョン-aria-live-regions) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457)
+**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [エラーバウンダリ](../frontend/rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [ARIAライブリージョン](../frontend/accessibility-engineering.md#ariaライブリージョン-aria-live-regions) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [構造化拒否ハンドリング（Structured Refusal Handling）](../ai-engineering/llm-integration.md#構造化拒否ハンドリングstructured-refusal-handling-structured-refusal-handling)
 
 ---
 
@@ -356,3 +362,99 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 **タグ:** `ux` `animation` `navigation`
 
 **関連用語:** [マイクロインタラクション](./interaction-patterns.md#マイクロインタラクション-micro-interaction) · [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## シートディテント（可変高さボトムシート） (Sheet Detents (Resizable Bottom Sheets))
+
+ボトムシートに離散的な停止高さ（ピーク・ミディアム・フルなど）とグラバーハンドルを設け、非モーダル時は背後のキャンバスを操作可能なまま高さ調整できるようにするパターン。
+
+**プロンプト例:**
+
+```text
+モバイル地図インスペクタにシートディテント（Sheet Detents）を実装してください。初期表示は背面地図を操作できる40%の非モーダル高さとし、グラバー付きで20%・45%・92%の3段階へ滑らかにスナップさせてください。
+```
+
+**タグ:** `ux` `mobile` `interaction`
+
+**関連用語:** [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [サポーティングペイン・レイアウト](./visual-hierarchy-and-layout.md#サポーティングペインレイアウト-supporting-pane-canonical-layout) · [セーフエリアインセット](./visual-hierarchy-and-layout.md#セーフエリアインセット-safe-area-insets) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [スクロールチェーンと背景スクロール貫通](../frontend/failure-modes-and-anti-patterns.md#スクロールチェーンと背景スクロール貫通-scroll-chaining-background-scroll-bleed)
+
+---
+
+## コンテナトランスフォーム遷移 (Container Transform Transition)
+
+カード・リスト項目・FABといったトリガー元のコンテナ自体を遷移先画面の枠とレイアウトへ連続変形させ、新しいビューがどこから開いたかを直感的に伝える遷移パターン。
+
+**プロンプト例:**
+
+```text
+ノートカードや作成FABからの遷移にコンテナトランスフォーム（Container Transform Transition）を実装してください。元のサイズ・角丸・高さを編集画面へ滑らかに補間し、prefers-reduced-motion時は短いクロスフェードに切り替えてください。
+```
+
+**タグ:** `ux` `animation` `navigation`
+
+**関連用語:** [空間的連続性](./interaction-patterns.md#空間的連続性-spatial-continuity) · [モーションコレオグラフィ（動きの設計）](./information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [視差・モーション軽減対応（prefers-reduced-motion）](../frontend/accessibility-engineering.md#視差モーション軽減対応prefers-reduced-motion-reduced-motion-adaptation) · [GPUコンポジットアニメーション](../frontend/performance.md#gpuコンポジットアニメーション-gpu-composited-animations)
+
+---
+
+## 共有軸トランジション（Shared Axis） (Shared Axis Transition)
+
+ウィザードの前後ステップやタブ切替はX軸、親子階層のドリルダウンはZ軸というように、関係のある画面同士を共通の空間軸に沿って同期遷移させ、移動方向を明確にする手法。
+
+**プロンプト例:**
+
+```text
+マルチステップのオンボーディングに共有軸トランジション（Shared Axis Transition）を適用してください。進む／戻るに応じて新旧ステップをX軸方向へ同期スライド＋フェードさせ、動きを減らす設定時は移動を省略してください。
+```
+
+**タグ:** `ux` `animation` `navigation`
+
+**関連用語:** [空間的連続性](./interaction-patterns.md#空間的連続性-spatial-continuity) · [モーションコレオグラフィ（動きの設計）](./information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [視差・モーション軽減対応（prefers-reduced-motion）](../frontend/accessibility-engineering.md#視差モーション軽減対応prefers-reduced-motion-reduced-motion-adaptation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## 予測型バックナビゲーション (Predictive Back Navigation)
+
+画面端からの戻るスワイプの途中で現在の画面をインタラクティブに縮小し、背後の遷移先を先行プレビューさせることで、指を離す前に戻り先を確認・キャンセルできるナビゲーション。
+
+**プロンプト例:**
+
+```text
+モバイル詳細画面に予測型バックナビゲーション（Predictive Back Navigation）を組み込んでください。端スワイプの進行度に合わせて現在画面を縮小・移動しつつ背後の一覧画面を覗かせ、35%以上のスワイプでのみ戻りを確定してください。
+```
+
+**タグ:** `ux` `mobile` `navigation`
+
+**関連用語:** [空間的連続性](./interaction-patterns.md#空間的連続性-spatial-continuity) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [モーションコレオグラフィ（動きの設計）](./information-architecture-and-systems.md#モーションコレオグラフィ動きの設計-motion-choreography) · [bfcache（Back/Forward Cache）無効化・復元エッジケース](../frontend/failure-modes-and-anti-patterns.md#bfcachebackforward-cache無効化復元エッジケース-backforward-cache-bfcache-invalidation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+
+---
+
+## スプリングローディング操作 (Spring-Loaded Navigation Targets)
+
+ドラッグ中の項目を折りたたまれたフォルダやタブ、セグメント上に一定時間ホバーすると自動的に開く・切り替わるインタラクション。途中でドロップし直す手間を省ける。
+
+**プロンプト例:**
+
+```text
+ファイル管理サイドバーにスプリングローディング（Spring-Loaded Navigation Targets）を実装してください。ファイルをドラッグしたまま閉じたフォルダやタブ上で600msホバーしたら強調フィードバック後に自動展開し、そのままドロップできるようにしてください。
+```
+
+**タグ:** `ux` `interaction` `ergonomics`
+
+**関連用語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [マイクロインタラクション](./interaction-patterns.md#マイクロインタラクション-micro-interaction)
+
+---
+
+## コンテキスト型パーミッション・プライミング (Contextual Permission Priming)
+
+カメラ・通知・位置情報などのOS／ブラウザ権限リクエストを起動直後に求めず、依存機能を使う瞬間に短い事前説明カードで利点と保留選択肢を提示してから正式プロンプトを出す手法。
+
+**プロンプト例:**
+
+```text
+プッシュ通知にコンテキスト型パーミッション・プライミング（Contextual Permission Priming）を導入してください。登録直後の権限要求をやめ、ユーザーがデプロイ通知を購読したタイミングで利点を簡潔に示す事前カード（「有効にする」「今はしない」）を挟んでください。
+```
+
+**タグ:** `ux` `onboarding` `trust`
+
+**関連用語:** [コンテキストオンボーディング](./interaction-patterns.md#コンテキストオンボーディング-contextual-onboarding) · [UXマイクロコピー](./information-architecture-and-systems.md#uxマイクロコピー-ux-microcopy) · [アンチ・ダークパターン設計](./information-architecture-and-systems.md#アンチダークパターン設計-anti-dark-pattern-design) · [ステップアップ認証](../security/authentication-and-access-control.md#ステップアップ認証-step-up-authentication)

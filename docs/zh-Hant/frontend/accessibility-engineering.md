@@ -34,6 +34,16 @@ tags:
 - [程式化焦點復原 (Programmatic Focus Restoration)](#程式化焦點復原-programmatic-focus-restoration)
 - [作用域受控的鍵盤快捷鍵 (Scoped Keyboard Shortcuts)](#作用域受控的鍵盤快捷鍵-scoped-keyboard-shortcuts)
 - [無障礙資料表格語意 (Accessible Data Table Semantics)](#無障礙資料表格語意-accessible-data-table-semantics)
+- [無障礙組合框模式（Combobox Pattern） (Accessible Combobox Pattern)](#無障礙組合框模式combobox-pattern-accessible-combobox-pattern)
+- [分頁自動與手動啟用模式（Tabs Activation） (Tabs: Automatic vs. Manual Activation)](#分頁自動與手動啟用模式tabs-activation-tabs-automatic-vs-manual-activation)
+- [無障礙樹狀檢視與樹狀格線模式（Tree View / Treegrid） (Accessible Tree View & Treegrid Pattern)](#無障礙樹狀檢視與樹狀格線模式tree-view-treegrid-accessible-tree-view-treegrid-pattern)
+- [無障礙選單按鈕模式（Menu Button） (Accessible Menu Button & Menubar Pattern)](#無障礙選單按鈕模式menu-button-accessible-menu-button-menubar-pattern)
+- [警示對話框（Alert Dialog）與一般彈窗區分 (Alert Dialog vs. Standard Modal Dialog)](#警示對話框alert-dialog與一般彈窗區分-alert-dialog-vs-standard-modal-dialog)
+- [無障礙無限動態流模式（`role="feed"`） (Accessible Infinite Feed Pattern (`role="feed"`))](#無障礙無限動態流模式rolefeed-accessible-infinite-feed-pattern-rolefeed)
+- [鍵盤輸入跳轉選取（Type-Ahead） (Keyboard Type-Ahead Selection)](#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection)
+- [無障礙滑桿與雙滑塊區間模式（Slider Pattern） (Accessible Slider & Multi-Thumb Range Pattern)](#無障礙滑桿與雙滑塊區間模式slider-pattern-accessible-slider-multi-thumb-range-pattern)
+- [SPA 路由切換焦點與朗讀管理 (SPA Route-Change Focus & Announcement)](#spa-路由切換焦點與朗讀管理-spa-route-change-focus-announcement)
+- [目前項目語意標示（`aria-current`） (Current Item Indication (`aria-current`))](#目前項目語意標示aria-current-current-item-indication-aria-current)
 
 ---
 
@@ -49,7 +59,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `keyboard`
 
-**相關術語:** [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing)
+**相關術語:** [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [工作表停靠點（可調高度底部工作表）](../ui-ux/interaction-patterns.md#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -129,7 +139,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `css`
 
-**相關術語:** [跳過導覽連結（Skip Link）](./accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) · [強制色彩與高對比模式支援](./accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility)
+**相關術語:** [跳過導覽連結（Skip Link）](./accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) · [強制色彩與高對比模式支援](./accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [狀態圖層疊加](../ui-ux/information-architecture-and-systems.md#狀態圖層疊加-state-layer-overlays)
 
 ---
 
@@ -145,7 +155,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `dom`
 
-**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer)
+**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [過度模態化（濫用阻斷式對話框）](../ui-ux/failure-modes-and-anti-patterns.md#過度模態化濫用阻斷式對話框-unjustified-modality-overusing-blocking-dialogs)
 
 ---
 
@@ -161,7 +171,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `html`
 
-**相關術語:** [跳過導覽連結（Skip Link）](./accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) · [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing)
+**相關術語:** [跳過導覽連結（Skip Link）](./accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) · [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [自適應導覽軌](../ui-ux/information-architecture-and-systems.md#自適應導覽軌-adaptive-navigation-rail) · [輔助窗格標準版面](../ui-ux/visual-hierarchy-and-layout.md#輔助窗格標準版面-supporting-pane-canonical-layout)
 
 ---
 
@@ -241,7 +251,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `css`
 
-**相關術語:** [`:focus-visible` 鍵盤焦點樣式](./accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [語意化色彩系統](../ui-ux/visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system)
+**相關術語:** [`:focus-visible` 鍵盤焦點樣式](./accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [語意化色彩系統](../ui-ux/visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [狀態圖層疊加](../ui-ux/information-architecture-and-systems.md#狀態圖層疊加-state-layer-overlays) · [動態色彩與色階調色盤](../ui-ux/information-architecture-and-systems.md#動態色彩與色階調色盤-dynamic-color-tonal-palettes) · [色調海拔與表面容器階層](../ui-ux/visual-hierarchy-and-layout.md#色調海拔與表面容器階層-tonal-elevation-surface-container-roles)
 
 ---
 
@@ -273,7 +283,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `html`
 
-**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [彈窗疊彈窗反模式](../ui-ux/failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal)
+**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [彈窗疊彈窗反模式](../ui-ux/failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal) · [工作表停靠點（可調高度底部工作表）](../ui-ux/interaction-patterns.md#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets) · [點擊劫持與雙擊劫持防禦](../security/web-and-api-defense.md#點擊劫持與雙擊劫持防禦-clickjacking-doubleclickjacking-defense)
 
 ---
 
@@ -322,3 +332,163 @@ tags:
 **標籤:** `frontend` `accessibility` `html`
 
 **相關術語:** [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [流動 tabindex（Roving tabindex）](./accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex)
+
+---
+
+## 無障礙組合框模式（Combobox Pattern） (Accessible Combobox Pattern)
+
+依 WAI-ARIA APG 實作可輸入或純選取的自動補全元件：在輸入框上維護 `role="combobox"`、`aria-expanded`、`aria-controls`、`aria-autocomplete` 與 `aria-activedescendant`，並完整支援方向鍵、`Enter`、`Escape` 與 `Alt+ArrowDown` 鍵盤互動。
+
+**Prompt 範例:**
+
+```text
+請依 WAI-ARIA APG Combobox 模式實作指派對象選擇器：在輸入框設定 `role="combobox"`、`aria-expanded`、`aria-controls`、`aria-autocomplete="list"` 與 `aria-activedescendant`，並支援方向鍵、`Enter` 選取與 `Escape` 關閉。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [`aria-activedescendant` 虛擬焦點](./accessibility-engineering.md#aria-activedescendant-虛擬焦點-aria-activedescendant-virtual-focus) · [鍵盤輸入跳轉選取（Type-Ahead）](./accessibility-engineering.md#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection) · [無頭元件模式](./rendering-and-architecture.md#無頭元件模式-headless-component-pattern) · [輸入法組字邊界問題（IME `isComposing`）](./failure-modes-and-anti-patterns.md#輸入法組字邊界問題ime-iscomposing-ime-composition-edge-case-iscomposing) · [分面搜尋](../ui-ux/interaction-patterns.md#分面搜尋-faceted-search) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing)
+
+---
+
+## 分頁自動與手動啟用模式（Tabs Activation） (Tabs: Automatic vs. Manual Activation)
+
+依內容載入成本決定分頁鍵盤行為：本機即時內容採「自動啟用」（方向鍵移動焦點即切換面板），若切換會觸發網路請求或重度渲染則採「手動啟用」（方向鍵只移焦點，按 `Enter`/`Space` 才切換）。
+
+**Prompt 範例:**
+
+```text
+由於分析儀表板的每個分頁都會請求大型圖表 API，請依 WAI-ARIA APG 實作手動啟用模式（Manual Activation）：方向鍵僅在 `role="tab"` 間移動流動焦點，按下 `Enter` 或 `Space` 才切換 `aria-selected="true"` 並載入面板。
+```
+
+**標籤:** `frontend` `accessibility` `keyboard`
+
+**相關術語:** [流動 tabindex（Roving tabindex）](./accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex) · [複合元件模式](./rendering-and-architecture.md#複合元件模式-compound-components) · [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [漸進式揭露](../ui-ux/interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 無障礙樹狀檢視與樹狀格線模式（Tree View / Treegrid） (Accessible Tree View & Treegrid Pattern)
+
+使用 `role="tree"`/`treeitem`/`treegrid` 搭配 `aria-expanded`、`aria-level`、`aria-posinset` 與 `aria-setsize` 表達階層結構，並實作 `ArrowRight` 展開或進入子節點、`ArrowLeft` 收合或跳回父節點的鍵盤操作。
+
+**Prompt 範例:**
+
+```text
+請依 WAI-ARIA APG Tree View 模式重構檔案總管側欄：設定 `role="tree"`、`role="treeitem"`、`aria-expanded` 與 `aria-level`，並讓 `ArrowRight` 展開或移至首個子項、`ArrowLeft` 收合或返回父節點。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [流動 tabindex（Roving tabindex）](./accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex) · [展開與折疊語意（Disclosure Semantics）](./accessibility-engineering.md#展開與折疊語意disclosure-semantics-disclosure-accordion-semantics) · [鍵盤輸入跳轉選取（Type-Ahead）](./accessibility-engineering.md#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection) · [無障礙資料表格語意](./accessibility-engineering.md#無障礙資料表格語意-accessible-data-table-semantics) · [資訊架構](../ui-ux/information-architecture-and-systems.md#資訊架構-information-architecture) · [漸進式揭露](../ui-ux/interaction-patterns.md#漸進式揭露-progressive-disclosure)
+
+---
+
+## 無障礙選單按鈕模式（Menu Button） (Accessible Menu Button & Menubar Pattern)
+
+將 `role="menu"` 與 `role="menuitem"` 嚴格限定於由 `aria-haspopup="menu"` 按鈕觸發的應用程式動作選單（支援方向鍵與 `Escape` 關閉），切勿誤用於一般網站導覽列連結。
+
+**Prompt 範例:**
+
+```text
+請依 WAI-ARIA APG Menu Button 模式實作資料列操作下拉選單（`aria-haspopup="menu"`、`aria-expanded`、`role="menu"`、`role="menuitem"`、方向鍵與 `Escape` 復原焦點），並維持頁首導覽列為標準 `<nav>` 連結。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [流動 tabindex（Roving tabindex）](./accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex) · [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [鍵盤輸入跳轉選取（Type-Ahead）](./accessibility-engineering.md#鍵盤輸入跳轉選取type-ahead-keyboard-type-ahead-selection) · [Div 湯與過度 ARIA 化（違反 ARIA 第一原則）](./failure-modes-and-anti-patterns.md#div-湯與過度-aria-化違反-aria-第一原則-div-soup-aria-over-engineering-first-rule-of-aria-violation) · [情境工具列](../ui-ux/interaction-patterns.md#情境工具列-contextual-toolbar) · [連鎖氣泡彈窗陷阱](../ui-ux/failure-modes-and-anti-patterns.md#連鎖氣泡彈窗陷阱-cascading-popover-trap)
+
+---
+
+## 警示對話框（Alert Dialog）與一般彈窗區分 (Alert Dialog vs. Standard Modal Dialog)
+
+將 `role="alertdialog"` 搭配 `aria-labelledby` 與 `aria-describedby` 專用於需立即確認的緊急中斷操作（如永久刪除），並將初始焦點放在最安全的非破壞性按鈕（如「取消」）上。
+
+**Prompt 範例:**
+
+```text
+請將永久刪除工作區的確認彈窗改為 `role="alertdialog"` 並加上 `aria-modal="true"`，以 `aria-labelledby` 連結標題、`aria-describedby` 連結警告說明，且開啟時將初始焦點置於「取消」按鈕。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [破壞性操作確認](../ui-ux/interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [過度模態化（濫用阻斷式對話框）](../ui-ux/failure-modes-and-anti-patterns.md#過度模態化濫用阻斷式對話框-unjustified-modality-overusing-blocking-dialogs)
+
+---
+
+## 無障礙無限動態流模式（`role="feed"`） (Accessible Infinite Feed Pattern (`role="feed"`))
+
+使用 `role="feed"` 讓動態載入的無限捲動清單可被輔助科技順暢瀏覽：抓資料時切換 `aria-busy="true"`、為每張卡片加上 `role="article"` 與 `aria-posinset`/`aria-setsize`，並支援 `PageUp`/`PageDown` 跨則跳轉。
+
+**Prompt 範例:**
+
+```text
+請依 WAI-ARIA APG Feed 模式升級動態時間軸：外層加上 `role="feed"` 與 `aria-busy={isFetching}`，每則可聚焦 `<article>` 補齊 `aria-labelledby`、`aria-posinset` 與 `aria-setsize`，並支援 `PageDown`/`PageUp` 跳轉。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [ARIA 即時區域（Live Region）](./accessibility-engineering.md#aria-即時區域live-region-aria-live-regions) · [虛擬捲動](./performance.md#虛擬捲動-virtual-scrolling) · [作用域受控的鍵盤快捷鍵](./accessibility-engineering.md#作用域受控的鍵盤快捷鍵-scoped-keyboard-shortcuts) · [跳跳桿效應（反覆進出列表）](../ui-ux/failure-modes-and-anti-patterns.md#跳跳桿效應反覆進出列表-pogo-sticking) · [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen)
+
+---
+
+## 鍵盤輸入跳轉選取（Type-Ahead） (Keyboard Type-Ahead Selection)
+
+在清單框、選單、樹狀檢視或純選取組合框中暫存連續可列印字元（約 500ms 無輸入後重置），讓鍵盤使用者可直接打字跳轉至符合的選項，不必反覆按數十次方向鍵。
+
+**Prompt 範例:**
+
+```text
+請為自訂 `<Select>` 清單加上鍵盤輸入跳轉（Type-Ahead）：在 500ms 視窗內累加按鍵字元進行不分大小寫前綴比對，且連續按同一字母時依序循環符合的選項。
+```
+
+**標籤:** `frontend` `accessibility` `keyboard`
+
+**相關術語:** [流動 tabindex（Roving tabindex）](./accessibility-engineering.md#流動-tabindexroving-tabindex-roving-tabindex) · [無障礙組合框模式（Combobox Pattern）](./accessibility-engineering.md#無障礙組合框模式combobox-pattern-accessible-combobox-pattern) · [無障礙選單按鈕模式（Menu Button）](./accessibility-engineering.md#無障礙選單按鈕模式menu-button-accessible-menu-button-menubar-pattern) · [無障礙樹狀檢視與樹狀格線模式（Tree View / Treegrid）](./accessibility-engineering.md#無障礙樹狀檢視與樹狀格線模式tree-view-treegrid-accessible-tree-view-treegrid-pattern) · [辨識優於回憶](../ui-ux/ux-psychology.md#辨識優於回憶-recognition-over-recall) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility)
+
+---
+
+## 無障礙滑桿與雙滑塊區間模式（Slider Pattern） (Accessible Slider & Multi-Thumb Range Pattern)
+
+自訂單滑塊或雙滑塊範圍選擇器時（單滑塊優先用原生 `<input type="range">`），維護 `role="slider"`、`aria-valuemin`/`max`/`now`、易讀的 `aria-valuetext`（如 `"$50"`），並支援方向鍵、`PageUp`/`PageDown` 與 `Home`/`End`。
+
+**Prompt 範例:**
+
+```text
+請依 WAI-ARIA APG Multi-Thumb Slider 模式實作雙滑塊價格篩選器：每個滑塊設為 `role="slider"`、動態更新不互越的上下界、以貨幣格式提供 `aria-valuetext`，並支援 `PageUp`/`PageDown` 十倍步進。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [`:focus-visible` 鍵盤焦點樣式](./accessibility-engineering.md#focus-visible-鍵盤焦點樣式-focus-visible-focus-ring-styling) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [直接操作](../ui-ux/interaction-patterns.md#直接操作-direct-manipulation) · [觸控目標尺寸](../ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing)
+
+---
+
+## SPA 路由切換焦點與朗讀管理 (SPA Route-Change Focus & Announcement)
+
+由於單頁應用的前端路由切換不會觸發瀏覽器整頁重載，切換路由後必須主動更新 `document.title`，並將焦點程式化移至新頁面的 `<h1>` 或 `<main tabindex="-1">`（或透過即時區域朗讀新頁面名稱）。
+
+**Prompt 範例:**
+
+```text
+請在前端路由器加入導覽後副作用：每次路由切換時更新 `document.title`、將焦點程式化移至新頁面的 `<main tabindex="-1">`（且不對滑鼠顯示焦點外框），並透過 `aria-live="polite"` 朗讀新頁面標題。
+```
+
+**標籤:** `frontend` `accessibility` `keyboard`
+
+**相關術語:** [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [ARIA 即時區域（Live Region）](./accessibility-engineering.md#aria-即時區域live-region-aria-live-regions) · [跳過導覽連結（Skip Link）](./accessibility-engineering.md#跳過導覽連結skip-link-skip-navigation-link) · [語意化地標區域（Landmarks）](./accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [尋路引導](../ui-ux/information-architecture-and-systems.md#尋路引導-wayfinding) · [鍵盤動線與焦點可見性](../ui-ux/information-architecture-and-systems.md#鍵盤動線與焦點可見性-keyboard-flow-focus-visibility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing)
+
+---
+
+## 目前項目語意標示（`aria-current`） (Current Item Indication (`aria-current`))
+
+在導覽選單、麵包屑、分頁列、日曆或步驟條中，使用 `aria-current="page"`、`"step"` 或 `"date"` 程式化標示目前所在項目，而非僅依賴視覺上的 active CSS 樣式。
+
+**Prompt 範例:**
+
+```text
+請更新側欄導覽、麵包屑與結帳步驟條：除了視覺樣式外，為目前路由連結加上 `aria-current="page"`，為進行中的步驟加上 `aria-current="step"`。
+```
+
+**標籤:** `frontend` `accessibility` `aria`
+
+**相關術語:** [語意化地標區域（Landmarks）](./accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [無障礙名稱計算（Accessible Name）](./accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [尋路引導](../ui-ux/information-architecture-and-systems.md#尋路引導-wayfinding) · [自適應導覽軌](../ui-ux/information-architecture-and-systems.md#自適應導覽軌-adaptive-navigation-rail)

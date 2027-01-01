@@ -21,6 +21,10 @@ terms:
       - smart-defaults
       - aria-expanded-controls
       - progressive-tool-disclosure
+      - tabs-activation-modes
+      - accessible-treeview-pattern
+      - import-on-interaction
+      - just-in-time-context-retrieval
     translations:
       en:
         name: Progressive Disclosure
@@ -70,6 +74,8 @@ terms:
       - empty-state
       - cumulative-layout-shift
       - suspense-boundary
+      - accessible-feed-pattern
+      - third-party-facade
     translations:
       en:
         name: Skeleton Screen
@@ -195,6 +201,7 @@ terms:
       - bulk-actions
       - inline-editing
       - progressive-disclosure
+      - accessible-menu-button-pattern
     translations:
       en:
         name: Contextual Toolbar
@@ -220,6 +227,7 @@ terms:
       - actionable-error-state
       - step-up-authentication
       - human-in-the-loop
+      - accessible-alert-dialog
     translations:
       en:
         name: Destructive Confirmation
@@ -269,6 +277,7 @@ terms:
       - affordance
       - inline-editing
       - spatial-continuity
+      - accessible-slider-pattern
     translations:
       en:
         name: Direct Manipulation
@@ -317,6 +326,7 @@ terms:
       - empty-state
       - url-as-state
       - structured-query-filtering
+      - accessible-combobox-pattern
     translations:
       en:
         name: Faceted Search
@@ -466,6 +476,7 @@ terms:
       - error-boundary
       - aria-live-region
       - problem-details
+      - structured-refusal-handling
     translations:
       en:
         name: Actionable Error State
@@ -516,6 +527,9 @@ terms:
       - direct-manipulation
       - supporting-pane-layout
       - safe-area-insets
+      - popover-top-layer
+      - focus-trap
+      - scroll-chaining-bleed
     translations:
       en:
         name: Sheet Detents (Resizable Bottom Sheets)
@@ -541,6 +555,7 @@ terms:
       - motion-choreography
       - view-transitions-api
       - prefers-reduced-motion
+      - gpu-composited-animations
     translations:
       en:
         name: Container Transform Transition
@@ -566,6 +581,7 @@ terms:
       - motion-choreography
       - wayfinding
       - prefers-reduced-motion
+      - view-transitions-api
     translations:
       en:
         name: Shared Axis Transition
@@ -591,6 +607,8 @@ terms:
       - direct-manipulation
       - wayfinding
       - motion-choreography
+      - bfcache-invalidation
+      - view-transitions-api
     translations:
       en:
         name: Predictive Back Navigation
@@ -639,6 +657,7 @@ terms:
       - contextual-onboarding
       - ux-microcopy
       - anti-dark-pattern-design
+      - step-up-authentication
     translations:
       en:
         name: Contextual Permission Priming

@@ -34,6 +34,12 @@ tags:
 - [プロンプト過学習と評価データ汚染 (Prompt Overfitting & Eval Contamination)](#プロンプト過学習と評価データ汚染-prompt-overfitting-eval-contamination)
 - [サイレントモデルドリフト（未固定スナップショット変動） (Silent Model Drift (Unpinned Snapshot Mutation))](#サイレントモデルドリフト未固定スナップショット変動-silent-model-drift-unpinned-snapshot-mutation)
 - [無制限エージェントファンアウト（コスト爆発） (Unbounded Agentic Fan-Out (Token & Cost Explosion))](#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion)
+- [過剰なエージェンシー（OWASP LLM06） (Excessive Agency (OWASP LLM06))](#過剰なエージェンシーowasp-llm06-excessive-agency-owasp-llm06)
+- [システムプロンプト漏洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))](#システムプロンプト漏洩owasp-llm07-system-prompt-leakage-owasp-llm07)
+- [無制限消費とDenial of Wallet（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))](#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
+- [データおよびモデルポイズニング（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))](#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04)
+- [LLMサプライチェーン脆弱性（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))](#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
+- [早期完了宣言・ワンショット強行アンチパターン (Premature Completion & One-Shotting Anti-Pattern)](#早期完了宣言ワンショット強行アンチパターン-premature-completion-one-shotting-anti-pattern)
 
 ---
 
@@ -161,7 +167,7 @@ MCP連携のツール定義の肥大化（Tool Definition Bloat）を解消し�
 
 **タグ:** `ai-engineering` `agents` `security` `failure-mode`
 
-**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [混乱した使節問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#混乱した使節問題confused-deputy-problem-confused-deputy-problem) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)
+**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [混乱した使節問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#混乱した使節問題confused-deputy-problem-confused-deputy-problem) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
 
 ---
 
@@ -322,3 +328,99 @@ LLMクライアント設定のサイレントモデルドリフト（Silent Mode
 **タグ:** `ai-engineering` `agents` `cost` `failure-mode`
 
 **関連用語:** [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [バルクヘッド分離パターン（Bulkhead）](../backend/concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern)
+
+---
+
+## 過剰なエージェンシー（OWASP LLM06） (Excessive Agency (OWASP LLM06))
+
+LLMエージェントに過度に広いツール機能・高権限クレデンシャル・承認なしの自律実行権を与えてしまい、ハルシネーションやプロンプトインジェクションで破壊的な不正操作を引き起こすセキュリティ障害モード。
+
+**プロンプト例:**
+
+```text
+サポートエージェントのOWASP LLM06過剰なエージェンシー（Excessive Agency）を監査してください。汎用DBツールを限定的な読み取り専用ツールに分割し、サービストークンから削除・管理権限を剥奪し、50ドル超の返金には人間承認を必須化してください。
+```
+
+**タグ:** `ai-engineering` `security` `agents` `failure-modes`
+
+**関連用語:** [エージェントツールの混乱した代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#エージェントツールの混乱した代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+
+---
+
+## システムプロンプト漏洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))
+
+敵対的クエリによりLLMが秘匿すべきシステム指示・独自ロジック・プロンプト内に誤って埋め込まれた機密情報や認可ルールを開示してしまい、二次攻撃の足掛かりを与える脆弱性。
+
+**プロンプト例:**
+
+```text
+エージェントサービスのOWASP LLM07システムプロンプト漏洩（System Prompt Leakage）を対策してください。システムプロンプトからAPIキー・内部テーブル名・権限判定ロジックを全面撤去してバックエンドミドルウェアへ移し、CIにプロンプト抽出レッドチームテストを追加してください。
+```
+
+**タグ:** `ai-engineering` `security` `prompting` `failure-modes`
+
+**関連用語:** [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [プロンプトインジェクション防御](./evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [入出力ガードレール](./evaluation-and-guardrails.md#入出力ガードレール-inputoutput-guardrails) · [ランタイムシークレット注入](../security/cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [多層防御（Defense in Depth）](../security/hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth)
+
+---
+
+## 無制限消費とDenial of Wallet（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))
+
+レート・トークン制限のないLLMエンドポイントに対し、巨大入力や長文誘発プロンプト・高頻度リクエストを送りつけることで、計算資源の枯渇と深刻な従量課金スパイクを引き起こす障害・攻撃モード。
+
+**プロンプト例:**
+
+```text
+公開AIチャットAPIをOWASP LLM10のDenial of Walletから保護してください。ユーザー単位のスライディングウィンドウ・トークン上限を設け、トークン化前に最大バイト数と `max_tokens` を制限し、課金サーキットブレーカーと高コスト推論ルートの認証必須化を実装してください。
+```
+
+**タグ:** `ai-engineering` `security` `cost` `failure-modes`
+
+**関連用語:** [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits)
+
+---
+
+## データおよびモデルポイズニング（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))
+
+事前学習コーパス・ファインチューニング用データセット・RAG知識ベースに悪意あるデータを混入させ、バックドアや特定トリガーによる誤動作・意図的な誤情報生成を仕込む攻撃モード。
+
+**プロンプト例:**
+
+```text
+ファインチューニングとRAG取り込みパイプラインにデータポイズニング対策を追加してください。学習データの出所ハッシュ検証を必須化し、未検証ユーザー投稿文書をインデックス前に隔離し、微調整チェックポイント昇格前にトリガー感度評価を実行してください。
+```
+
+**タグ:** `ai-engineering` `security` `data` `failure-modes`
+
+**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ベクトルおよび埋め込みの脆弱性（OWASP LLM08）](./rag-and-retrieval.md#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [STRIDE脅威モデリング](../security/hardening-and-supply-chain.md#stride脅威モデリング-stride-threat-modeling) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging) · [検疫パターン（Quarantine Pattern）](../backend/system-architecture.md#検疫パターンquarantine-pattern-quarantine-pattern)
+
+---
+
+## LLMサプライチェーン脆弱性（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))
+
+任意コード実行を招くpickle形式のモデル重み、改ざんされたLoRAアダプタ、悪意あるMCPサーバー、バージョン未固定のプロンプト・エージェントライブラリ経由でAIシステムが侵害される脆弱性。
+
+**プロンプト例:**
+
+```text
+MLデプロイパイプラインのOWASP LLM03サプライチェーン脆弱性を対策してください。モデル読み込みを `safetensors` のみに制限（`.pkl`/`.bin` 拒否）し、全MCPサーバーとプロンプトパッケージを厳密なコミットSHAで固定し、CIでAI-BOMを生成してください。
+```
+
+**タグ:** `ai-engineering` `security` `architecture` `failure-modes`
+
+**関連用語:** [モデルコンテキストプロトコル（MCP）](./agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [イメージダイジェスト固定](../devops/containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning)
+
+---
+
+## 早期完了宣言・ワンショット強行アンチパターン (Premature Completion & One-Shotting Anti-Pattern)
+
+長時間エージェントが巨大な要件を1コンテキストで一気に実装しようとして途中で破綻する、あるいはコードを書いただけでE2E検証を行わずに完了宣言してしまう失敗パターン。
+
+**プロンプト例:**
+
+```text
+コーディングハーネスで早期完了宣言アンチパターン（Premature Agent Completion）を防いでください。デフォルトFAILの機能チェックリストを導入し、1セッション1機能に制限しつつ、E2Eテスト合格ログを添付するまで `passing` に変更できない制御を入れてください。
+```
+
+**タグ:** `ai-engineering` `agents` `failure-modes`
+
+**関連用語:** [長時間実行エージェントハーネス（Agent Harness）](./agent-workflows.md#長時間実行エージェントハーネスagent-harness-long-running-agent-harness) · [エージェントの無限リトライループ（Doom Loop）](./failure-modes-and-anti-patterns.md#エージェントの無限リトライループdoom-loop-agent-retry-error-doom-loop) · [リフレクションと自己修正](./agent-workflows.md#リフレクションと自己修正-reflection-self-correction) · [階層型評価グレーダー（Code・Model・Human）](./evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human)

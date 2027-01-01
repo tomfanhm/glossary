@@ -195,7 +195,7 @@ tags:
 
 **標籤:** `frontend` `browser` `edge-case`
 
-**相關術語:** [高韌性 WebSocket 客戶端](./state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup)
+**相關術語:** [高韌性 WebSocket 客戶端](./state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [預測式返回導覽](../ui-ux/interaction-patterns.md#預測式返回導覽-predictive-back-navigation) · [跨站側通道資訊洩漏（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
 
 ---
 
@@ -259,7 +259,7 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `layout` `edge-case`
 
-**相關術語:** [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [捲動穿透與背景捲動外溢（Scroll Chaining & Bleed）](./failure-modes-and-anti-patterns.md#捲動穿透與背景捲動外溢scroll-chaining-bleed-scroll-chaining-background-scroll-bleed) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [固定導覽列與懸浮元件遮擋](../ui-ux/failure-modes-and-anti-patterns.md#固定導覽列與懸浮元件遮擋-sticky-fixed-chrome-obstruction)
+**相關術語:** [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [捲動穿透與背景捲動外溢（Scroll Chaining & Bleed）](./failure-modes-and-anti-patterns.md#捲動穿透與背景捲動外溢scroll-chaining-bleed-scroll-chaining-background-scroll-bleed) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [固定導覽列與懸浮元件遮擋](../ui-ux/failure-modes-and-anti-patterns.md#固定導覽列與懸浮元件遮擋-sticky-fixed-chrome-obstruction) · [安全區域內距](../ui-ux/visual-hierarchy-and-layout.md#安全區域內距-safe-area-insets)
 
 ---
 
@@ -275,7 +275,7 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `layout` `edge-case`
 
-**相關術語:** [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [行動裝置視埠高度陷阱（`100vh` vs `100dvh`）](./failure-modes-and-anti-patterns.md#行動裝置視埠高度陷阱100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh) · [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [彈窗疊彈窗反模式](../ui-ux/failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal)
+**相關術語:** [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [行動裝置視埠高度陷阱（`100vh` vs `100dvh`）](./failure-modes-and-anti-patterns.md#行動裝置視埠高度陷阱100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh) · [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [彈窗疊彈窗反模式](../ui-ux/failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal) · [工作表停靠點（可調高度底部工作表）](../ui-ux/interaction-patterns.md#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets)
 
 ---
 
@@ -291,7 +291,7 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `ssr` `failure-mode`
 
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner)
+**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner) · [動態色彩與色階調色盤](../ui-ux/information-architecture-and-systems.md#動態色彩與色階調色盤-dynamic-color-tonal-palettes) · [Cookie 前綴強化（`__Host-` 與 `__Secure-`）](../security/web-and-api-defense.md#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-)
 
 ---
 
@@ -307,7 +307,7 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `events` `edge-case`
 
-**相關術語:** [傳送門渲染（Portal）](./rendering-and-architecture.md#傳送門渲染portal-portal-rendering) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer)
+**相關術語:** [傳送門渲染（Portal）](./rendering-and-architecture.md#傳送門渲染portal-portal-rendering) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [連鎖氣泡彈窗陷阱](../ui-ux/failure-modes-and-anti-patterns.md#連鎖氣泡彈窗陷阱-cascading-popover-trap)
 
 ---
 
@@ -355,4 +355,4 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `i18n` `edge-case`
 
-**相關術語:** [CSS 層疊圖層（Cascade Layers）](./rendering-and-architecture.md#css-層疊圖層cascade-layers-css-cascade-layers) · [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [RTL 與雙向文字排版破版](../ui-ux/failure-modes-and-anti-patterns.md#rtl-與雙向文字排版破版-rtl-bidirectional-bidi-layout-breakage) · [Unicode 與語系邊界測試](../testing/failure-modes-and-anti-patterns.md#unicode-與語系邊界測試-unicode-locale-edge-case-testing)
+**相關術語:** [CSS 層疊圖層（Cascade Layers）](./rendering-and-architecture.md#css-層疊圖層cascade-layers-css-cascade-layers) · [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [RTL 與雙向文字排版破版](../ui-ux/failure-modes-and-anti-patterns.md#rtl-與雙向文字排版破版-rtl-bidirectional-bidi-layout-breakage) · [Unicode 與語系邊界測試](../testing/failure-modes-and-anti-patterns.md#unicode-與語系邊界測試-unicode-locale-edge-case-testing) · [動態字級與自適應重排](../ui-ux/visual-hierarchy-and-layout.md#動態字級與自適應重排-dynamic-type-reflow-scaling)
