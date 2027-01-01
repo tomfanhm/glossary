@@ -450,3 +450,151 @@ terms:
         name: モデル蒸留
         summary: フロンティア教師モデルが生成し自動検証を通過した高品質な入出力ペアを収集し、特定タスク向けに小型・高速・低コストな生徒モデルをファインチューニングする手法。
         prompt_example: "SQL生成タスク向けにモデル蒸留（Model Distillation）パイプラインを構築してください。フロンティアモデルの出力をテストDBで実行検証して合格分のみ抽出し、小型生徒モデル学習用のJSONLデータセットを出力してください。"
+
+  - id: predicted-outputs
+    term: Predicted Outputs
+    tags:
+      - ai-engineering
+      - llm
+      - performance
+    related:
+      - speculative-decoding
+      - time-to-first-token
+      - token-streaming
+    translations:
+      en:
+        name: Predicted Outputs
+        summary: Pass the known baseline text or code file alongside a generation request so the model's inference engine can validate unchanged spans in parallel and dramatically cut completion latency on localized edits and refactors.
+        prompt_example: "Speed up our inline code-fix endpoint using Predicted Outputs: attach the current file contents in the `prediction` parameter when requesting targeted symbol renames, and measure p95 end-to-end latency against standard generation."
+      zh-Hant:
+        name: 預測性輸出（Predicted Outputs）
+        summary: 在生成請求中一併傳入已知的基準文本或原始程式碼，讓推論引擎能平行驗證未變動的區段，在局部修改與重構情境下大幅縮短完成延遲。
+        prompt_example: "請使用預測性輸出（Predicted Outputs）加速行內程式碼修復端點：在請求局部符號重新命名時透過 `prediction` 參數傳入現行檔案內容，並量測相較標準生成的 p95 端對端延遲改善幅度。"
+      ja:
+        name: 予測出力（Predicted Outputs）
+        summary: 既存のベースライン文書やソースコードをリクエストに添えて渡すことで、変更のないトークン区間を推論エンジン側で並列検証し、局所的な編集やリファクタリングの生成レイテンシを大幅に短縮する機能。
+        prompt_example: "インラインコード修正エンドポイントを予測出力（Predicted Outputs）で高速化してください。局所的なシンボルリネーム要求時に現行ファイル内容を `prediction` パラメータへ渡し、通常生成とp95レイテンシを比較計測してください。"
+
+  - id: reasoning-effort-tuning
+    term: Reasoning Effort Tuning
+    tags:
+      - ai-engineering
+      - llm
+      - performance
+      - cost
+    related:
+      - model-routing
+      - token-budgeting
+      - time-to-first-token
+      - effort-scaling-budget
+    translations:
+      en:
+        name: Reasoning Effort Tuning
+        summary: Dynamically configure a reasoning model's internal thinking budget (such as `reasoning_effort` or thinking token limits) per route or task difficulty so routine queries stay fast while complex root-cause analysis gets deep deliberation.
+        prompt_example: "Add per-route reasoning effort tuning to our LLM client: default to `low` reasoning effort for classification and formatting endpoints, escalate to `high` for multi-file debugging tasks, and log reasoning-token spend separately in telemetry."
+      zh-Hant:
+        name: 推理力度調校（Reasoning Effort Tuning）
+        summary: 依路由或任務難度動態調整推理模型的內部思考預算（如 `reasoning_effort` 或思考 Token 上限），讓例行請求維持低延遲與低成本，複雜除錯則獲得充裕的深度推演。
+        prompt_example: "請在 LLM 用戶端加入分路由的推理力度調校（Reasoning Effort Tuning）：分類與格式化端點預設使用 `low` 推理力度，跨檔除錯任務則升級為 `high`，並在遙測指標中獨立記錄推理 Token 消耗。"
+      ja:
+        name: 推論エフォート調整（Reasoning Effort Tuning）
+        summary: ルートやタスク難易度に応じて推論モデルの内部思考予算（`reasoning_effort` や思考トークン上限）を動的に切り替え、定型処理の高速・低コスト化と難問の深い推論を両立する最適化手法。
+        prompt_example: "LLMクライアントにルート別の推論エフォート調整（Reasoning Effort Tuning）を実装してください。分類・整形APIは `low`、複数ファイルデバッグは `high` を指定し、思考トークン消費量をテレメトリで別集計してください。"
+
+  - id: structured-refusal-handling
+    term: Structured Refusal Handling
+    tags:
+      - ai-engineering
+      - llm
+      - reliability
+    related:
+      - structured-outputs
+      - calibrated-abstention
+      - input-output-guardrails
+    translations:
+      en:
+        name: Structured Refusal Handling
+        summary: Explicitly inspect and branch on the model's dedicated `refusal` field when using schema-constrained Structured Outputs instead of assuming every HTTP 200 response contains a valid domain JSON payload.
+        prompt_example: "Update our Structured Outputs wrapper to check `message.refusal` and `finish_reason === 'length'` before calling `JSON.parse`, mapping model refusals to a typed `PolicyRefusalError` with a safe user-facing fallback message."
+      zh-Hant:
+        name: 結構化拒答處理（Structured Refusal Handling）
+        summary: 使用受結構描述約束的結構化輸出時，於反序列化前明確檢查模型專屬的 `refusal` 欄位並分支處理，避免假設每個 HTTP 200 回應都能解析為合法的領域 JSON 物件。
+        prompt_example: "請更新結構化輸出（Structured Outputs）封裝層：在呼叫 `JSON.parse` 前先檢查 `message.refusal` 與 `finish_reason === 'length'`，並將模型拒答映射為具型別的 `PolicyRefusalError` 與安全的使用者提示訊息。"
+      ja:
+        name: 構造化拒否ハンドリング（Structured Refusal Handling）
+        summary: スキーマ制約付きのStructured Outputs利用時に、全HTTP 200応答が正常なドメインJSONであると仮定せず、モデル専用の `refusal` フィールドや途中打ち切りを明示的に検査・分岐処理する実装パターン。
+        prompt_example: "Structured Outputsラッパーを更新し、`JSON.parse` の前に `message.refusal` と `finish_reason === 'length'` を検査して、拒否応答を型付きの `PolicyRefusalError` と安全なユーザー向けフォールバック文言へ変換してください。"
+
+  - id: reinforcement-fine-tuning
+    term: Reinforcement Fine-Tuning (RFT)
+    tags:
+      - ai-engineering
+      - llm
+      - fine-tuning
+    related:
+      - model-distillation
+      - tiered-eval-graders
+      - direct-preference-optimization
+    translations:
+      en:
+        name: Reinforcement Fine-Tuning (RFT)
+        summary: Post-train a reasoning model using programmatic reward graders over verifiable tasks rather than static reference answers, enabling the model to learn domain-specific reasoning chains from relatively small labeled datasets.
+        prompt_example: "Prepare a Reinforcement Fine-Tuning (RFT) training job for our compiler-error repair task: pair 300 real failing build prompts with a deterministic Python grader that scores candidate patches by unit-test pass rate and diff minimality."
+      zh-Hant:
+        name: 強化式微調（Reinforcement Fine-Tuning, RFT）
+        summary: 不依賴靜態標準答案，而是透過可驗證任務的程式化獎勵評分器對推理模型進行後訓練，讓模型以相對精簡的標註資料習得領域專屬的高準確度推理策略。
+        prompt_example: "請為編譯錯誤修復任務準備強化式微調（Reinforcement Fine-Tuning, RFT）訓練流程：將 300 筆真實建置失敗提示詞搭配確定性 Python 獎勵評分器，依據單元測試通過率與最小差異度給分。"
+      ja:
+        name: 強化学習ファインチューニング（RFT）
+        summary: 静的な正解テキストの模倣ではなく、検証可能タスクに対するプログラム的な報酬グレーダーで推論モデルを事後学習させ、少量データからドメイン特有の推論戦略を獲得させる手法。
+        prompt_example: "コンパイルエラー修正タスク向けに強化学習ファインチューニング（RFT）ジョブを準備してください。300件のビルド失敗プロンプトに対し、単体テスト合格率と差分の最小性で採点する決定的Pythonグレーダーを組み合わせてください。"
+
+  - id: direct-preference-optimization
+    term: Direct Preference Optimization (DPO)
+    tags:
+      - ai-engineering
+      - llm
+      - fine-tuning
+    related:
+      - reinforcement-fine-tuning
+      - model-distillation
+      - pairwise-evaluation
+    translations:
+      en:
+        name: Direct Preference Optimization (DPO)
+        summary: Align a model's tone, formatting preferences, or policy boundaries directly from pairs of preferred and rejected completions without training a separate reward model or running unstable reinforcement learning loops.
+        prompt_example: "Export a Direct Preference Optimization (DPO) dataset from our human-reviewed support replies—pairing each accepted concise answer (`preferred_output`) against the overly verbose draft (`non_preferred_output`)—and validate JSONL formatting before upload."
+      zh-Hant:
+        name: 直接偏好最佳化（Direct Preference Optimization, DPO）
+        summary: 直接利用「較佳回應 vs. 較差回應」的成對偏好資料對齊模型的語氣、格式習慣或政策邊界，無需額外訓練獎勵模型或執行複雜不穩定的強化學習迴圈。
+        prompt_example: "請從人工審核過的客服回覆中匯出直接偏好最佳化（Direct Preference Optimization, DPO）資料集，將核准的精簡回覆（`preferred_output`）與冗長草稿（`non_preferred_output`）成對封裝，並於上傳前驗證 JSONL 格式。"
+      ja:
+        name: 直接選好最適化（Direct Preference Optimization, DPO）
+        summary: 別途報酬モデルを学習したり複雑な強化学習ループを回したりせず、望ましい応答と望ましくない応答のペアデータから直接モデルのトーン・書式・ポリシー順守を最適化する手法。
+        prompt_example: "人間レビュー済みのサポート返信から直接選好最適化（DPO）用データセットを出力してください。採用された簡潔な回答（`preferred_output`）と冗長な下書き（`non_preferred_output`）をペアにし、アップロード前にJSONL形式を検証してください。"
+
+  - id: deterministic-llm-offloading
+    term: Deterministic Logic Offloading
+    tags:
+      - ai-engineering
+      - llm
+      - performance
+      - architecture
+    related:
+      - model-routing
+      - structured-agent-state
+      - time-to-first-token
+      - token-budgeting
+    translations:
+      en:
+        name: Deterministic Logic Offloading
+        summary: Replace unnecessary LLM calls with deterministic software—regexes, AST parsers, lookup tables, rule engines, or lightweight classifiers—wherever generative reasoning is unneeded, slashing latency, cost, and behavioral variance.
+        prompt_example: "Audit our document-ingestion pipeline for deterministic logic offloading: replace the LLM-based date extraction, file-type routing, and invoice total verification steps with deterministic parsers and arithmetic assertions, reserving the LLM strictly for free-text clause summarization."
+      zh-Hant:
+        name: 確定性邏輯分流（Deterministic Logic Offloading）
+        summary: 在不需要生成式推理的環節以確定性程式（正規表達式、AST 解析器、查表、規則引擎或輕量分類器）取代 LLM 呼叫，大幅降低延遲、成本與非確定性變異。
+        prompt_example: "請盤點文件匯入管線以實施確定性邏輯分流（Deterministic Logic Offloading）：將日期擷取、檔案類型路由與發票總額驗算改以確定性解析器與算術斷言實作，僅在自由文字條款摘要階段呼叫 LLM。"
+      ja:
+        name: 決定的ロジックへのオフロード（Deterministic Logic Offloading）
+        summary: 生成的推論が不要な処理（正規表現・AST解析・ルールエンジン・算術検証・軽量分類器）をLLM呼び出しから決定的なコードへ置き換え、レイテンシ・コスト・出力の揺らぎを大幅に削減する設計原則。
+        prompt_example: "文書取り込みパイプラインを監査して決定的ロジックへのオフロード（Deterministic Logic Offloading）を適用してください。日付抽出・ファイル種別ルーティング・請求額検算を決定的パーサーと算術アサーションに置き換え、LLMは自由記述条項の要約のみに限定してください。"

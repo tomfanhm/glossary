@@ -446,3 +446,55 @@ terms:
         name: 権限対応検索（ACL-Aware Retrieval）
         summary: 検索クエリ実行時にソース文書のアクセス制御リスト（ユーザー・グループ・テナント境界）を厳格に適用し、権限のない機密文書をLLMに一切渡さないセキュリティ設計。
         prompt_example: "社内Wikiアシスタントに権限対応検索（ACL-Aware Retrieval）を実装してください。各チャンクに `allowed_principals` 配列を同期し、全検索リクエストで認証済みユーザーのJWTグループ一覧との積集合フィルタを必須適用してください。"
+
+  - id: vector-and-embedding-security
+    term: Vector & Embedding Weaknesses (OWASP LLM08)
+    tags:
+      - ai-engineering
+      - rag
+      - security
+      - embeddings
+    related:
+      - acl-aware-retrieval
+      - data-and-model-poisoning
+      - metadata-filtering
+      - indirect-prompt-injection
+    translations:
+      en:
+        name: Vector & Embedding Weaknesses (OWASP LLM08)
+        summary: Security flaws in RAG vector stores and embedding pipelines—including cross-tenant index leakage, embedding inversion attacks that reconstruct sensitive source text from raw vectors, and adversarial corpus poisoning that hijacks nearest-neighbor retrieval.
+        prompt_example: "Harden our RAG vector store against OWASP LLM08 Vector & Embedding Weaknesses: isolate tenant namespaces at the index level, encrypt stored embeddings at rest, strip hidden prompt-injection markup during ingestion, and forbid returning raw vector floats via public APIs."
+      zh-Hant:
+        name: 向量與嵌入弱點（OWASP LLM08）
+        summary: RAG 向量資料庫與嵌入管線中的安全風險，涵蓋跨租戶索引資料外洩、從原始向量反推機密原文的嵌入反演攻擊，以及蓄意污染語料以劫持相似度檢索的攻擊手法。
+        prompt_example: "請針對 OWASP LLM08 向量與嵌入弱點（Vector & Embedding Weaknesses）強化 RAG 向量庫：在索引層級隔離租戶命名空間、靜態加密儲存向量、匯入時剝除隱藏提示注入標記，並禁止公開 API 回傳原始向量浮點陣列。"
+      ja:
+        name: ベクトルおよび埋め込みの脆弱性（OWASP LLM08）
+        summary: RAGのベクトルDBや埋め込みパイプラインに潜むセキュリティ欠陥。テナント間インデックス漏洩、生ベクトルから機密原文を復元する埋め込み反転攻撃、類似検索を乗っ取るコーパスポイズニングを含む。
+        prompt_example: "RAGベクトルストアをOWASP LLM08のベクトル・埋め込み脆弱性（Vector & Embedding Weaknesses）から防御してください。インデックス単位でテナント名前空間を分離し、保存ベクトルを暗号化し、取り込み時に隠しプロンプト注入を除去し、公開APIからの生ベクトル返却を禁止してください。"
+
+  - id: just-in-time-context-retrieval
+    term: Just-in-Time Context Retrieval
+    tags:
+      - ai-engineering
+      - rag
+      - context
+      - agents
+    related:
+      - agentic-rag
+      - context-engineering
+      - artifact-pass-by-reference
+      - retrieval-noise-drowning
+    translations:
+      en:
+        name: Just-in-Time Context Retrieval
+        summary: Keep only lightweight pointers (file paths, table schemas, document IDs) in the agent's initial context and fetch full content dynamically via targeted tools at the exact moment it is needed, avoiding upfront RAG overstuffing and context rot.
+        prompt_example: "Refactor our codebase Q&A agent to use just-in-time context retrieval: seed the prompt with only the repository tree and symbol index, and let the agent pull specific line ranges via `read_file` and `grep` tools only when answering a concrete question."
+      zh-Hant:
+        name: 即時上下文檢索（Just-in-Time Context Retrieval）
+        summary: 僅在代理初始上下文保留輕量指標（檔案路徑、資料表結構、文件識別碼），等到任務真正需要時才透過精準工具動態載入完整內容，避免前期過度塞入 RAG 片段而引發上下文腐化。
+        prompt_example: "請將程式碼庫問答代理重構為即時上下文檢索（Just-in-Time Context Retrieval）：初始提示僅提供目錄樹與符號索引，讓代理在回答具體問題時才透過 `read_file` 與 `grep` 工具動態讀取特定行號區段。"
+      ja:
+        name: ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）
+        summary: エージェントの初期コンテキストにはファイルパス・スキーマ・IDなどの軽量ポインタのみを置き、実際に必要になった瞬間にツールで詳細内容を取得することで、事前RAG詰め込みによるコンテキスト劣化を防ぐ手法。
+        prompt_example: "コードベースQ&Aエージェントをジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）へ変更してください。初期プロンプトにはリポジトリ構造とシンボル索引のみを与え、回答時に `read_file` や `grep` で該当行範囲だけを動的取得させてください。"

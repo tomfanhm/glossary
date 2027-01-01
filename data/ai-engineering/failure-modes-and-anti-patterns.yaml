@@ -472,3 +472,154 @@ terms:
         name: 無制限エージェントファンアウト（コスト爆発）
         summary: 再帰的なサブエージェント生成、上限なしの並列ツール実行、連鎖リトライによって1リクエストあたりのトークン消費が超線形に膨張し、単一のエッジケース入力で課金爆発やレート制限障害を引き起こす障害モード。
         prompt_example: "オーケストレーターの無制限ファンアウト（Unbounded Agentic Fan-Out）を防いでください。全子エージェントで共有するリクエスト単位のトークン・金額予算を伝播し、再帰深度を2・並列数を5に制限し、予算85%消費時点で途中要約を返して打ち切ってください。"
+
+  - id: excessive-agency
+    term: Excessive Agency (OWASP LLM06)
+    tags:
+      - ai-engineering
+      - security
+      - agents
+      - failure-modes
+    related:
+      - confused-deputy-agent
+      - human-in-the-loop
+      - tool-sandboxing
+      - principle-of-least-privilege
+    translations:
+      en:
+        name: Excessive Agency (OWASP LLM06)
+        summary: A security failure mode where an LLM agent is granted overly broad tool functionality, elevated credentials, or unchecked autonomy so a hallucination or prompt injection can trigger destructive, unauthorized downstream actions.
+        prompt_example: "Audit our support agent for OWASP LLM06 Excessive Agency: split the monolithic database tool into narrow read-only query tools, remove delete/admin capabilities from the agent's service token, and require explicit human-in-the-loop approval for refunds over $50."
+      zh-Hant:
+        name: 過度代理權限（OWASP LLM06）
+        summary: 賦予 LLM 代理過於寬泛的工具功能、過高的系統權限或缺乏審批的自主執行權，導致單一次幻覺或提示詞注入就能觸發具破壞性且未授權的外部操作。
+        prompt_example: "請針對 OWASP LLM06 過度代理權限（Excessive Agency）稽核客服代理：將萬用資料庫工具拆分為狹義唯讀查詢工具、從代理服務權杖移除刪除與管理權限，並對超過 50 美元的退款強制加入人工審批閘道。"
+      ja:
+        name: 過剰なエージェンシー（OWASP LLM06）
+        summary: LLMエージェントに過度に広いツール機能・高権限クレデンシャル・承認なしの自律実行権を与えてしまい、ハルシネーションやプロンプトインジェクションで破壊的な不正操作を引き起こすセキュリティ障害モード。
+        prompt_example: "サポートエージェントのOWASP LLM06過剰なエージェンシー（Excessive Agency）を監査してください。汎用DBツールを限定的な読み取り専用ツールに分割し、サービストークンから削除・管理権限を剥奪し、50ドル超の返金には人間承認を必須化してください。"
+
+  - id: system-prompt-leakage
+    term: System Prompt Leakage (OWASP LLM07)
+    tags:
+      - ai-engineering
+      - security
+      - prompting
+      - failure-modes
+    related:
+      - instruction-hierarchy
+      - prompt-injection-defense
+      - input-output-guardrails
+    translations:
+      en:
+        name: System Prompt Leakage (OWASP LLM07)
+        summary: A vulnerability where adversarial queries coax an LLM into revealing its hidden system instructions, proprietary business logic, or—worst of all—hardcoded secrets and authorization checks that should never live in prompts.
+        prompt_example: "Remediate OWASP LLM07 System Prompt Leakage across our agent services: remove all API keys, internal table names, and role-check rules from system prompts, move authorization strictly to backend middleware, and add prompt-extraction red-team tests to CI."
+      zh-Hant:
+        name: 系統提示詞外洩（OWASP LLM07）
+        summary: 攻擊者透過對抗性提問誘使 LLM 吐露隱藏的系統指令、專有商業邏輯，甚至誤植於提示詞中的機密金鑰與存取控制規則，進而暴露後端防禦弱點的安全漏洞。
+        prompt_example: "請修復代理服務的 OWASP LLM07 系統提示詞外洩（System Prompt Leakage）風險：從系統提示詞移除所有 API 金鑰、內部資料表名稱與角色檢查邏輯，將授權嚴格移至後端中介層，並在 CI 加入提示詞套取紅隊測試。"
+      ja:
+        name: システムプロンプト漏洩（OWASP LLM07）
+        summary: 敵対的クエリによりLLMが秘匿すべきシステム指示・独自ロジック・プロンプト内に誤って埋め込まれた機密情報や認可ルールを開示してしまい、二次攻撃の足掛かりを与える脆弱性。
+        prompt_example: "エージェントサービスのOWASP LLM07システムプロンプト漏洩（System Prompt Leakage）を対策してください。システムプロンプトからAPIキー・内部テーブル名・権限判定ロジックを全面撤去してバックエンドミドルウェアへ移し、CIにプロンプト抽出レッドチームテストを追加してください。"
+
+  - id: denial-of-wallet
+    term: Unbounded Consumption & Denial of Wallet (OWASP LLM10)
+    tags:
+      - ai-engineering
+      - security
+      - cost
+      - failure-modes
+    related:
+      - unbounded-fanout-cost-explosion
+      - token-budgeting
+      - rate-limiting
+    translations:
+      en:
+        name: Unbounded Consumption & Denial of Wallet (OWASP LLM10)
+        summary: An operational and security failure where unthrottled LLM endpoints allow malicious or runaway clients to submit oversized inputs, output-maximizing prompts, or rapid request floods—exhausting compute quotas and causing severe billing spikes.
+        prompt_example: "Protect our public AI chat endpoint against OWASP LLM10 Denial of Wallet: enforce per-user sliding-window token quotas, cap `max_tokens` and input byte length before tokenization, add circuit-breaker spend alerts, and require authenticated sessions for expensive reasoning routes."
+      zh-Hant:
+        name: 無界資源消耗與荷包阻斷攻擊（OWASP LLM10）
+        summary: 未設限流的 LLM 端點遭惡意或失控用戶端以超大輸入、誘發超長輸出或高頻請求灌爆，導致運算配額耗盡、服務降級與劇烈帳單暴衝的安全與維運失效模式。
+        prompt_example: "請保護公開 AI 對話端點免受 OWASP LLM10 荷包阻斷攻擊（Denial of Wallet）：實作逐使用者的滑動視窗 Token 配額、在分詞前先限制輸入位元組長度與 `max_tokens` 上限、設置費用熔斷告警，並對高成本推理路由強制要求登入驗證。"
+      ja:
+        name: 無制限消費とDenial of Wallet（OWASP LLM10）
+        summary: レート・トークン制限のないLLMエンドポイントに対し、巨大入力や長文誘発プロンプト・高頻度リクエストを送りつけることで、計算資源の枯渇と深刻な従量課金スパイクを引き起こす障害・攻撃モード。
+        prompt_example: "公開AIチャットAPIをOWASP LLM10のDenial of Walletから保護してください。ユーザー単位のスライディングウィンドウ・トークン上限を設け、トークン化前に最大バイト数と `max_tokens` を制限し、課金サーキットブレーカーと高コスト推論ルートの認証必須化を実装してください。"
+
+  - id: data-and-model-poisoning
+    term: Data & Model Poisoning (OWASP LLM04)
+    tags:
+      - ai-engineering
+      - security
+      - data
+      - failure-modes
+    related:
+      - indirect-prompt-injection
+      - vector-and-embedding-security
+      - eval-golden-dataset
+    translations:
+      en:
+        name: Data & Model Poisoning (OWASP LLM04)
+        summary: Malicious or accidental contamination of pre-training corpora, fine-tuning datasets, or RAG knowledge bases that plants backdoors, sleeper triggers, or targeted factual corruption into model outputs.
+        prompt_example: "Add data-poisoning defenses to our fine-tuning and RAG ingestion pipelines: require cryptographic provenance checks on training datasets, quarantine untrusted user-submitted documents before indexing, and run trigger-sensitivity evals before promoting any fine-tuned checkpoint."
+      zh-Hant:
+        name: 資料與模型下毒（OWASP LLM04）
+        summary: 透過惡意或意外污染預訓練語料、微調資料集或 RAG 知識庫，在模型行為中植入後門、休眠觸發條件或蓄意事實扭曲的安全威脅。
+        prompt_example: "請為微調與 RAG 匯入管線加入資料下毒（Data & Model Poisoning）防禦：對訓練資料集執行來源雜湊驗證、在索引前隔離未經審核的使用者提交文件，並在釋出任何微調權重前執行觸發詞敏感度評估。"
+      ja:
+        name: データおよびモデルポイズニング（OWASP LLM04）
+        summary: 事前学習コーパス・ファインチューニング用データセット・RAG知識ベースに悪意あるデータを混入させ、バックドアや特定トリガーによる誤動作・意図的な誤情報生成を仕込む攻撃モード。
+        prompt_example: "ファインチューニングとRAG取り込みパイプラインにデータポイズニング対策を追加してください。学習データの出所ハッシュ検証を必須化し、未検証ユーザー投稿文書をインデックス前に隔離し、微調整チェックポイント昇格前にトリガー感度評価を実行してください。"
+
+  - id: llm-supply-chain-tampering
+    term: LLM Supply Chain Vulnerabilities (OWASP LLM03)
+    tags:
+      - ai-engineering
+      - security
+      - architecture
+      - failure-modes
+    related:
+      - model-context-protocol
+      - tool-sandboxing
+      - sbom
+    translations:
+      en:
+        name: LLM Supply Chain Vulnerabilities (OWASP LLM03)
+        summary: Compromising an AI system through untrusted third-party model artifacts (such as unsafe pickle weight files), tampered LoRA adapters, malicious MCP servers, or unpinned prompt/agent libraries.
+        prompt_example: "Harden our ML deployment pipeline against OWASP LLM03 Supply Chain Vulnerabilities: enforce `safetensors`-only model loading (rejecting `.pkl`/`.bin`), pin exact commit SHAs for all MCP servers and prompt packages, and generate an AI-BOM in CI."
+      zh-Hant:
+        name: LLM 供應鏈漏洞（OWASP LLM03）
+        summary: 透過不受信任的第三方模型檔案（如具任意程式執行風險的 pickle 權重）、遭竄改的 LoRA 配接器、惡意 MCP 伺服器或未鎖定版本的提示與代理套件入侵 AI 系統的風險。
+        prompt_example: "請強化 ML 部署管線以防範 OWASP LLM03 供應鏈漏洞（LLM Supply Chain Vulnerabilities）：強制僅允許載入 `safetensors` 權重（拒絕 `.pkl`/`.bin`）、將所有 MCP 伺服器與提示套件鎖定至精確 commit SHA，並在 CI 產出 AI-BOM。"
+      ja:
+        name: LLMサプライチェーン脆弱性（OWASP LLM03）
+        summary: 任意コード実行を招くpickle形式のモデル重み、改ざんされたLoRAアダプタ、悪意あるMCPサーバー、バージョン未固定のプロンプト・エージェントライブラリ経由でAIシステムが侵害される脆弱性。
+        prompt_example: "MLデプロイパイプラインのOWASP LLM03サプライチェーン脆弱性を対策してください。モデル読み込みを `safetensors` のみに制限（`.pkl`/`.bin` 拒否）し、全MCPサーバーとプロンプトパッケージを厳密なコミットSHAで固定し、CIでAI-BOMを生成してください。"
+
+  - id: premature-agent-completion
+    term: Premature Completion & One-Shotting Anti-Pattern
+    tags:
+      - ai-engineering
+      - agents
+      - failure-modes
+    related:
+      - agent-harness
+      - agent-doom-loop
+      - reflection-and-self-correction
+      - tiered-eval-graders
+    translations:
+      en:
+        name: Premature Completion & One-Shotting Anti-Pattern
+        summary: A long-running agent failure mode where the model either tries to implement an entire multi-feature spec in a single context window (running out of context mid-edit) or declares victory after writing code without running end-to-end verification.
+        prompt_example: "Prevent premature agent completion in our coding harness: enforce a default-FAIL feature checklist where the agent must work on one feature per session and attach passing end-to-end test output before any item can flip from `failing` to `passing`."
+      zh-Hant:
+        name: 代理過早宣告完成與一次硬幹反模式
+        summary: 長時程代理常見的失效模式：模型企圖在單一上下文視窗內一次做完龐大規格導致中途耗盡上下文，或在寫完程式碼後未執行端對端驗證便逕自宣告任務完成。
+        prompt_example: "請在寫碼代理框架中防範過早宣告完成反模式（Premature Agent Completion）：採用預設失敗（default-FAIL）的功能清單，規定每次會話僅實作單一功能，且必須附上通過的端對端測試輸出才能將狀態改為 `passing`。"
+      ja:
+        name: 早期完了宣言・ワンショット強行アンチパターン
+        summary: 長時間エージェントが巨大な要件を1コンテキストで一気に実装しようとして途中で破綻する、あるいはコードを書いただけでE2E検証を行わずに完了宣言してしまう失敗パターン。
+        prompt_example: "コーディングハーネスで早期完了宣言アンチパターン（Premature Agent Completion）を防いでください。デフォルトFAILの機能チェックリストを導入し、1セッション1機能に制限しつつ、E2Eテスト合格ログを添付するまで `passing` に変更できない制御を入れてください。"
