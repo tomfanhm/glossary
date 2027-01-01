@@ -6,6 +6,7 @@
   "private": true,
   "scripts": {
     "validate": "node scripts/validate.mjs",
+    "inventory": "node scripts/inventory.mjs",
     "build": "node scripts/build-docs.mjs",
     "build:obsidian": "node scripts/build-obsidian.mjs"
   },
