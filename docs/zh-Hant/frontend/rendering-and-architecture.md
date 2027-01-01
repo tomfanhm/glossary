@@ -163,7 +163,7 @@ tags:
 
 **標籤:** `frontend` `resilience` `architecture`
 
-**相關術語:** [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state)
+**相關術語:** [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [靜默失敗](../ui-ux/failure-modes-and-anti-patterns.md#靜默失敗-silent-failure) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)
 
 ---
 
@@ -179,7 +179,7 @@ tags:
 
 **標籤:** `frontend` `async-ui` `rendering`
 
-**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [錯誤邊界](./rendering-and-architecture.md#錯誤邊界-error-boundary) · [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen)
+**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [錯誤邊界](./rendering-and-architecture.md#錯誤邊界-error-boundary) · [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner)
 
 ---
 

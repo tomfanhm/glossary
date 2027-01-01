@@ -312,6 +312,8 @@ terms:
       - inline-validation
       - contract-first-api
       - output-encoding-sanitization
+      - premature-validation
+      - unsaved-changes-trap
     translations:
       en:
         name: Schema-Driven Form Validation
@@ -383,6 +385,7 @@ terms:
       - indexeddb-persistence
       - memory-leak-cleanup
       - pkce
+      - postmessage-origin-bypass
     translations:
       en:
         name: Cross-Tab State Synchronization
@@ -432,6 +435,7 @@ terms:
       - idempotency
       - autosave-with-status
       - network-interception-mock
+      - idempotency-testing
     translations:
       en:
         name: Offline Mutation Queue
@@ -482,6 +486,7 @@ terms:
       - offline-mutation-queue
       - exponential-backoff-jitter
       - reliable-udp
+      - partial-failure-ui
     translations:
       en:
         name: Resilient WebSocket Client

@@ -128,7 +128,7 @@ Update our GitHub Actions CI workflow to trigger on `merge_group` in addition to
 
 **Tags:** `devops` `ci-cd` `git-workflow` `reliability`
 
-**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Pipeline Concurrency Control](./ci-cd-pipelines.md#pipeline-concurrency-control) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)
+**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Pipeline Concurrency Control](./ci-cd-pipelines.md#pipeline-concurrency-control) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine) · [Flaky Retry Masking](../testing/failure-modes-and-anti-patterns.md#flaky-retry-masking)
 
 ---
 
@@ -192,7 +192,7 @@ Refactor our CD pipeline to follow build-once, promote-everywhere: build and pus
 
 **Tags:** `devops` `ci-cd` `deployment` `reproducibility`
 
-**Related Terms:** [Artifact Signing](./ci-cd-pipelines.md#artifact-signing) · [Reproducible Build](./ci-cd-pipelines.md#reproducible-build) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Deployment Environment Approval Gate](./ci-cd-pipelines.md#deployment-environment-approval-gate)
+**Related Terms:** [Artifact Signing](./ci-cd-pipelines.md#artifact-signing) · [Reproducible Build](./ci-cd-pipelines.md#reproducible-build) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Deployment Environment Approval Gate](./ci-cd-pipelines.md#deployment-environment-approval-gate) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -224,7 +224,7 @@ Deploy GitHub Actions Runner Controller (ARC) on Kubernetes using `AutoscalingRu
 
 **Tags:** `devops` `ci-cd` `security` `infrastructure`
 
-**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Network Egress Filtering](../security/hardening-and-supply-chain.md#network-egress-filtering) · [Hermetic Test](../testing/test-architecture.md#hermetic-test)
+**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Network Egress Filtering](../security/hardening-and-supply-chain.md#network-egress-filtering) · [Hermetic Test](../testing/test-architecture.md#hermetic-test) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution)
 
 ---
 
@@ -304,4 +304,4 @@ Structure our PR CI pipeline with shift-left pipeline quality gates: run `gitlea
 
 **Tags:** `devops` `ci-cd` `quality` `security`
 
-**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd)
+**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)

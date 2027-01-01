@@ -163,7 +163,7 @@ Markdownレンダラーとシンタックスハイライターをサーバーコ
 
 **タグ:** `frontend` `resilience` `architecture`
 
-**関連用語:** [Suspense境界](./rendering-and-architecture.md#suspense境界-suspense-boundary) · [アクション可能なエラー状態](../ui-ux/interaction-patterns.md#アクション可能なエラー状態-actionable-error-state)
+**関連用語:** [Suspense境界](./rendering-and-architecture.md#suspense境界-suspense-boundary) · [アクション可能なエラー状態](../ui-ux/interaction-patterns.md#アクション可能なエラー状態-actionable-error-state) · [サイレントフェイル（無言の失敗）](../ui-ux/failure-modes-and-anti-patterns.md#サイレントフェイル無言の失敗-silent-failure) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)
 
 ---
 
@@ -179,7 +179,7 @@ Markdownレンダラーとシンタックスハイライターをサーバーコ
 
 **タグ:** `frontend` `async-ui` `rendering`
 
-**関連用語:** [ストリーミングSSR](./rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [選択的ハイドレーション](./rendering-and-architecture.md#選択的ハイドレーション-selective-hydration) · [エラーバウンダリ](./rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen)
+**関連用語:** [ストリーミングSSR](./rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [選択的ハイドレーション](./rendering-and-architecture.md#選択的ハイドレーション-selective-hydration) · [エラーバウンダリ](./rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [ローディングフリッカー（スピナーのちらつき）](../ui-ux/failure-modes-and-anti-patterns.md#ローディングフリッカースピナーのちらつき-loading-state-flicker-flash-of-spinner)
 
 ---
 

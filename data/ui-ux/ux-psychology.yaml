@@ -139,6 +139,8 @@ terms:
       - skeleton-screen
       - optimistic-ui
       - perceived-performance
+      - interaction-to-next-paint
+      - time-to-first-token
     translations:
       en:
         name: Doherty Threshold
@@ -328,6 +330,7 @@ terms:
       - inline-validation
       - destructive-confirmation
       - smart-defaults
+      - double-submit-race
     translations:
       en:
         name: Poka-Yoke (Error Prevention)

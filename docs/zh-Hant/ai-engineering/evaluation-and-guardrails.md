@@ -129,7 +129,7 @@ tags:
 
 **標籤:** `ai-engineering` `evaluation` `agents`
 
-**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [採樣參數](./llm-integration.md#採樣參數-sampling-parameters) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine)
+**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [採樣參數](./llm-integration.md#採樣參數-sampling-parameters) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [不穩定測試重試遮蔽](../testing/failure-modes-and-anti-patterns.md#不穩定測試重試遮蔽-flaky-retry-masking)
 
 ---
 
@@ -177,7 +177,7 @@ tags:
 
 **標籤:** `ai-engineering` `security` `rag` `agents`
 
-**相關術語:** [提示注入防禦](./evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [SSRF 防護與對外連線白名單](../security/web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting)
+**相關術語:** [提示注入防禦](./evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [SSRF 防護與對外連線白名單](../security/web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [二階注入（Second-Order Injection）](../security/failure-modes-and-anti-patterns.md#二階注入second-order-injection-second-order-injection)
 
 ---
 
@@ -257,7 +257,7 @@ tags:
 
 **標籤:** `ai-engineering` `operations` `governance`
 
-**相關術語:** [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [影子評估（Shadow Evaluation）](./evaluation-and-guardrails.md#影子評估shadow-evaluation-shadow-evaluation)
+**相關術語:** [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [影子評估（Shadow Evaluation）](./evaluation-and-guardrails.md#影子評估shadow-evaluation-shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
 
 ---
 
@@ -321,4 +321,4 @@ tags:
 
 **標籤:** `ai-engineering` `guardrails` `reliability`
 
-**相關術語:** [忠實度與依據性評估](./evaluation-and-guardrails.md#忠實度與依據性評估-faithfulness-groundedness-eval) · [幻覺偵測](./evaluation-and-guardrails.md#幻覺偵測-hallucination-detection) · [對數機率（Logprobs）](./llm-integration.md#對數機率logprobs-logprobs)
+**相關術語:** [忠實度與依據性評估](./evaluation-and-guardrails.md#忠實度與依據性評估-faithfulness-groundedness-eval) · [幻覺偵測](./evaluation-and-guardrails.md#幻覺偵測-hallucination-detection) · [對數機率（Logprobs）](./llm-integration.md#對數機率logprobs-logprobs) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)

@@ -49,7 +49,7 @@ tags:
 
 **タグ:** `game-dev` `physics` `simulation`
 
-**関連用語:** [決定論的固定小数点シミュレーション](./physics.md#決定論的固定小数点シミュレーション-deterministic-fixed-point-simulation) · [スプリングダンパー補間](./mechanics.md#スプリングダンパー補間-spring-damper-smoothing) · [requestAnimationFrameスケジューリング](../frontend/performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling)
+**関連用語:** [決定論的固定小数点シミュレーション](./physics.md#決定論的固定小数点シミュレーション-deterministic-fixed-point-simulation) · [スプリングダンパー補間](./mechanics.md#スプリングダンパー補間-spring-damper-smoothing) · [requestAnimationFrameスケジューリング](../frontend/performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling) · [フェイククロック／決定論的時刻制御](../testing/test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time)
 
 ---
 

@@ -49,7 +49,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `tools`
 
-**相關術語:** [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [並行工具執行](./agent-workflows.md#並行工具執行-parallel-tool-execution) · [冪等工具設計](./agent-workflows.md#冪等工具設計-idempotent-tool-design)
+**相關術語:** [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [並行工具執行](./agent-workflows.md#並行工具執行-parallel-tool-execution) · [冪等工具設計](./agent-workflows.md#冪等工具設計-idempotent-tool-design) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
 
 ---
 
@@ -145,7 +145,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `safety`
 
-**相關術語:** [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [型別化狀態圖](./agent-workflows.md#型別化狀態圖-typed-state-graph) · [進階升級驗證（Step-Up Authentication）](../security/authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) · [破壞性操作確認](../ui-ux/interaction-patterns.md#破壞性操作確認-destructive-confirmation)
+**相關術語:** [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [型別化狀態圖](./agent-workflows.md#型別化狀態圖-typed-state-graph) · [進階升級驗證（Step-Up Authentication）](../security/authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) · [破壞性操作確認](../ui-ux/interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [確認疲勞（反射性略過）](../ui-ux/failure-modes-and-anti-patterns.md#確認疲勞反射性略過-confirmation-fatigue-reflexive-dismissal)
 
 ---
 
@@ -273,7 +273,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `safety` `cost`
 
-**相關術語:** [ReAct 迴圈](./agent-workflows.md#react-迴圈-react-loop) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing)
+**相關術語:** [ReAct 迴圈](./agent-workflows.md#react-迴圈-react-loop) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget)
 
 ---
 
@@ -289,7 +289,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `tools` `reliability`
 
-**相關術語:** [冪等性](../backend/api-design.md#冪等性-idempotency) · [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
+**相關術語:** [冪等性](../backend/api-design.md#冪等性-idempotency) · [工具呼叫（Tool Calling）](./agent-workflows.md#工具呼叫tool-calling-tool-calling-function-calling) · [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing) · [冪等性測試](../testing/boundary-and-contract-testing.md#冪等性測試-idempotency-testing)
 
 ---
 
@@ -321,4 +321,4 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `architecture`
 
-**相關術語:** [規劃與執行分離模式](./agent-workflows.md#規劃與執行分離模式-plan-and-execute-pattern) · [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine)
+**相關術語:** [規劃與執行分離模式](./agent-workflows.md#規劃與執行分離模式-plan-and-execute-pattern) · [持久化代理執行](./agent-workflows.md#持久化代理執行-durable-agent-execution) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [狀態機](../game-dev/mechanics.md#狀態機-state-machine) · [UI 狀態機](../frontend/state-and-data-fetching.md#ui-狀態機-ui-state-machine)

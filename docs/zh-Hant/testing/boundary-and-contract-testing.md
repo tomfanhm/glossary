@@ -49,7 +49,7 @@ tags:
 
 **標籤:** `testing` `contract-testing` `microservices`
 
-**相關術語:** [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [OpenAPI／結構合約驗證](./boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design)
+**相關術語:** [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [OpenAPI／結構合約驗證](./boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [意外破壞性結構演進](../backend/api-design.md#意外破壞性結構演進-accidental-breaking-schema-evolution)
 
 ---
 
@@ -81,7 +81,7 @@ tags:
 
 **標籤:** `testing` `contract-testing` `api`
 
-**相關術語:** [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457)
+**相關術語:** [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [意外破壞性結構演進](../backend/api-design.md#意外破壞性結構演進-accidental-breaking-schema-evolution)
 
 ---
 
@@ -209,7 +209,7 @@ tags:
 
 **標籤:** `testing` `combinatorial` `test-design`
 
-**相關術語:** [等價類劃分](./boundary-and-contract-testing.md#等價類劃分-equivalence-partitioning) · [表格驅動測試](./test-architecture.md#表格驅動測試-table-driven-testing)
+**相關術語:** [等價類劃分](./boundary-and-contract-testing.md#等價類劃分-equivalence-partitioning) · [表格驅動測試](./test-architecture.md#表格驅動測試-table-driven-testing) · [功能旗標技術債與組合爆炸（反模式）](../devops/failure-modes-and-anti-patterns.md#功能旗標技術債與組合爆炸反模式-feature-flag-debt-combinatorial-explosion-anti-pattern)
 
 ---
 
@@ -305,7 +305,7 @@ tags:
 
 **標籤:** `testing` `ui` `e2e`
 
-**相關術語:** [結構化快照測試](./boundary-and-contract-testing.md#結構化快照測試-structural-snapshot-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [自動化無障礙測試](./boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [累積版面配置位移（CLS）防護](../frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing)
+**相關術語:** [結構化快照測試](./boundary-and-contract-testing.md#結構化快照測試-structural-snapshot-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [自動化無障礙測試](./boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [累積版面配置位移（CLS）防護](../frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix) · [極端邊界介面壓力測試](../ui-ux/information-architecture-and-systems.md#極端邊界介面壓力測試-edge-case-ui-stress-testing) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner)
 
 ---
 
@@ -321,4 +321,4 @@ tags:
 
 **標籤:** `testing` `accessibility` `ui`
 
-**相關術語:** [視覺回歸測試](./boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [觸控目標尺寸](../ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing)
+**相關術語:** [視覺回歸測試](./boundary-and-contract-testing.md#視覺回歸測試-visual-regression-testing) · [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [非色彩依賴標示](../ui-ux/information-architecture-and-systems.md#非色彩依賴標示-color-independent-signifiers) · [觸控目標尺寸](../ui-ux/information-architecture-and-systems.md#觸控目標尺寸-touch-target-sizing) · [Div 湯與過度 ARIA 化（違反 ARIA 第一原則）](../frontend/failure-modes-and-anti-patterns.md#div-湯與過度-aria-化違反-aria-第一原則-div-soup-aria-over-engineering-first-rule-of-aria-violation)

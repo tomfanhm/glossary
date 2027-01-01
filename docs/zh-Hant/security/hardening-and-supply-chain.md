@@ -128,7 +128,7 @@ tags:
 
 **標籤:** `security` `hardening` `parsing`
 
-**相關術語:** [原型鏈汙染防禦（Prototype Pollution Defense）](./web-and-api-defense.md#原型鏈汙染防禦prototype-pollution-defense-prototype-pollution-defense) · [大量指派防護（Mass Assignment Protection）](./web-and-api-defense.md#大量指派防護mass-assignment-protection-mass-assignment-protection) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](./hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution)
+**相關術語:** [原型鏈汙染防禦（Prototype Pollution Defense）](./web-and-api-defense.md#原型鏈汙染防禦prototype-pollution-defense-prototype-pollution-defense) · [大量指派防護（Mass Assignment Protection）](./web-and-api-defense.md#大量指派防護mass-assignment-protection-mass-assignment-protection) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](./hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution) · [性質導向測試（PBT）](../testing/boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt)
 
 ---
 
@@ -144,7 +144,7 @@ tags:
 
 **標籤:** `security` `supply-chain` `zero-trust`
 
-**相關術語:** [軟體物料清單（SBOM）](./hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) · [CI/CD Action SHA 釘選與 OIDC 聯邦驗證](./hardening-and-supply-chain.md#cicd-action-sha-釘選與-oidc-聯邦驗證-cicd-action-sha-pinning-oidc-federation) · [產物數位簽章](../devops/ci-cd-pipelines.md#產物數位簽章-artifact-signing)
+**相關術語:** [軟體物料清單（SBOM）](./hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) · [CI/CD Action SHA 釘選與 OIDC 聯邦驗證](./hardening-and-supply-chain.md#cicd-action-sha-釘選與-oidc-聯邦驗證-cicd-action-sha-pinning-oidc-federation) · [產物數位簽章](../devops/ci-cd-pipelines.md#產物數位簽章-artifact-signing) · [可變標籤漂移（`:latest` 反模式）](../devops/failure-modes-and-anti-patterns.md#可變標籤漂移latest-反模式-mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -272,7 +272,7 @@ tags:
 
 **標籤:** `security` `supply-chain` `packages`
 
-**相關術語:** [嚴格鎖定檔與雜湊釘選](./hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](./hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom)
+**相關術語:** [嚴格鎖定檔與雜湊釘選](./hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](./hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [可變標籤漂移（`:latest` 反模式）](../devops/failure-modes-and-anti-patterns.md#可變標籤漂移latest-反模式-mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -288,7 +288,7 @@ tags:
 
 **標籤:** `security` `api` `denial-of-service`
 
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [GraphQL 查詢深度與複雜度限制](./web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting)
+**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [GraphQL 查詢深度與複雜度限制](./web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [事件迴圈飢餓與非同步執行緒阻塞](../backend/concurrency-resilience.md#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -304,4 +304,4 @@ tags:
 
 **標籤:** `security` `ci-cd` `supply-chain`
 
-**相關術語:** [二進位授權與准入控制（Binary Authorization）](./hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) · [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [最小權限原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [OIDC 工作負載身分聯合](../devops/ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation)
+**相關術語:** [二進位授權與准入控制（Binary Authorization）](./hardening-and-supply-chain.md#二進位授權與准入控制binary-authorization-binary-authorization-admission-control) · [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [最小權限原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [OIDC 工作負載身分聯合](../devops/ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [CI 建置快取投毒與跨分支汙染](../devops/failure-modes-and-anti-patterns.md#ci-建置快取投毒與跨分支汙染-ci-build-cache-poisoning-cross-branch-contamination)

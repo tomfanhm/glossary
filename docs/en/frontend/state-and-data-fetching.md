@@ -243,7 +243,7 @@ Implement schema-driven validation for the signup form using a shared Zod schema
 
 **Tags:** `frontend` `forms` `typescript`
 
-**Related Terms:** [Controlled vs. Uncontrolled Inputs](./state-and-data-fetching.md#controlled-vs-uncontrolled-inputs) · [Inline Validation](../ui-ux/interaction-patterns.md#inline-validation) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization)
+**Related Terms:** [Controlled vs. Uncontrolled Inputs](./state-and-data-fetching.md#controlled-vs-uncontrolled-inputs) · [Inline Validation](../ui-ux/interaction-patterns.md#inline-validation) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Premature Validation (Reward Early, Punish Late)](../ui-ux/failure-modes-and-anti-patterns.md#premature-validation-reward-early-punish-late) · [Unsaved Changes Loss (Dirty-State Guard)](../ui-ux/failure-modes-and-anti-patterns.md#unsaved-changes-loss-dirty-state-guard)
 
 ---
 
@@ -291,7 +291,7 @@ Add cross-tab state synchronization via `BroadcastChannel('auth-sync')` so signi
 
 **Tags:** `frontend` `browser-api` `state-management`
 
-**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange)
+**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Insecure `postMessage` Origin Handling](../security/failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling)
 
 ---
 
@@ -323,7 +323,7 @@ Build an offline mutation queue backed by IndexedDB for the field inspection app
 
 **Tags:** `frontend` `offline` `resilience`
 
-**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Optimistic UI](./performance.md#optimistic-ui) · [Idempotency](../backend/api-design.md#idempotency) · [Autosave with Status Indicator](../ui-ux/interaction-patterns.md#autosave-with-status-indicator) · [Network Interception Mocking](../testing/test-doubles-and-isolation.md#network-interception-mocking)
+**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Optimistic UI](./performance.md#optimistic-ui) · [Idempotency](../backend/api-design.md#idempotency) · [Autosave with Status Indicator](../ui-ux/interaction-patterns.md#autosave-with-status-indicator) · [Network Interception Mocking](../testing/test-doubles-and-isolation.md#network-interception-mocking) · [Idempotency Testing](../testing/boundary-and-contract-testing.md#idempotency-testing)
 
 ---
 
@@ -355,4 +355,4 @@ Build a resilient WebSocket client for live order-book updates with 15s heartbea
 
 **Tags:** `frontend` `realtime` `resilience`
 
-**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Offline Mutation Queue](./state-and-data-fetching.md#offline-mutation-queue) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Reliable UDP (Custom Reliability Layer)](../game-dev/networking.md#reliable-udp-custom-reliability-layer)
+**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Offline Mutation Queue](./state-and-data-fetching.md#offline-mutation-queue) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Reliable UDP (Custom Reliability Layer)](../game-dev/networking.md#reliable-udp-custom-reliability-layer) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)

@@ -43,6 +43,7 @@ terms:
     related:
       - client-side-prediction
       - authoritative-server
+      - optimistic-rollback-desync
     translations:
       en:
         name: Server Reconciliation
@@ -261,6 +262,7 @@ terms:
       - rpc-vs-state-replication
       - network-jitter-buffer
       - websocket-reconnection
+      - head-of-line-blocking
     translations:
       en:
         name: Reliable UDP (Custom Reliability Layer)
@@ -376,6 +378,7 @@ terms:
     related:
       - authoritative-server
       - nat-punchthrough-and-relay
+      - leader-election
     translations:
       en:
         name: Host Migration

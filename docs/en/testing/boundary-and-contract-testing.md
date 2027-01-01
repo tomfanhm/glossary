@@ -49,7 +49,7 @@ Add Pact consumer-driven contract tests for the `BillingClient` calling `GET /v1
 
 **Tags:** `testing` `contract-testing` `microservices`
 
-**Related Terms:** [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [OpenAPI / Schema Contract Validation](./boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design)
+**Related Terms:** [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [OpenAPI / Schema Contract Validation](./boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Accidental Breaking Schema Evolution](../backend/api-design.md#accidental-breaking-schema-evolution)
 
 ---
 
@@ -81,7 +81,7 @@ Add an OpenAPI response-validator assertion to our HTTP integration harness so e
 
 **Tags:** `testing` `contract-testing` `api`
 
-**Related Terms:** [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457)
+**Related Terms:** [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Accidental Breaking Schema Evolution](../backend/api-design.md#accidental-breaking-schema-evolution)
 
 ---
 
@@ -209,7 +209,7 @@ Generate a pairwise (all-pairs) test matrix for the checkout configuration acros
 
 **Tags:** `testing` `combinatorial` `test-design`
 
-**Related Terms:** [Equivalence Partitioning](./boundary-and-contract-testing.md#equivalence-partitioning) · [Table-Driven Testing](./test-architecture.md#table-driven-testing)
+**Related Terms:** [Equivalence Partitioning](./boundary-and-contract-testing.md#equivalence-partitioning) · [Table-Driven Testing](./test-architecture.md#table-driven-testing) · [Feature Flag Debt & Combinatorial Explosion (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#feature-flag-debt-combinatorial-explosion-anti-pattern)
 
 ---
 
@@ -305,7 +305,7 @@ Add Playwright `toHaveScreenshot` visual regression tests for the pricing table 
 
 **Tags:** `testing` `ui` `e2e`
 
-**Related Terms:** [Structural Snapshot Testing](./boundary-and-contract-testing.md#structural-snapshot-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Automated Accessibility Testing](./boundary-and-contract-testing.md#automated-accessibility-testing) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing)
+**Related Terms:** [Structural Snapshot Testing](./boundary-and-contract-testing.md#structural-snapshot-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Automated Accessibility Testing](./boundary-and-contract-testing.md#automated-accessibility-testing) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix) · [Edge-Case UI Stress Testing](../ui-ux/information-architecture-and-systems.md#edge-case-ui-stress-testing) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner)
 
 ---
 
@@ -321,4 +321,4 @@ Integrate `@axe-core/playwright` into the modal dialog E2E tests to fail on any 
 
 **Tags:** `testing` `accessibility` `ui`
 
-**Related Terms:** [Visual Regression Testing](./boundary-and-contract-testing.md#visual-regression-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Touch Target Sizing](../ui-ux/information-architecture-and-systems.md#touch-target-sizing)
+**Related Terms:** [Visual Regression Testing](./boundary-and-contract-testing.md#visual-regression-testing) · [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Touch Target Sizing](../ui-ux/information-architecture-and-systems.md#touch-target-sizing) · [Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)](../frontend/failure-modes-and-anti-patterns.md#div-soup-aria-over-engineering-first-rule-of-aria-violation)

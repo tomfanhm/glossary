@@ -211,6 +211,7 @@ terms:
       - visually-hidden-sr-only
       - accessibility-conformance-testing
       - page-object-model
+      - mystery-meat-navigation
     translations:
       en:
         name: Accessible Name Computation
@@ -354,6 +355,7 @@ terms:
       - focus-trap
       - inert-attribute
       - stacking-context
+      - modal-stacking-anti-pattern
     translations:
       en:
         name: Native Popover & `<dialog>` Top Layer

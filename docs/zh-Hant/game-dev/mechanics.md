@@ -179,7 +179,7 @@ tags:
 
 **標籤:** `game-dev` `game-feel` `camera`
 
-**相關術語:** [頓幀](./mechanics.md#頓幀-hitstop) · [彈簧阻尼平滑](./mechanics.md#彈簧阻尼平滑-spring-damper-smoothing)
+**相關術語:** [頓幀](./mechanics.md#頓幀-hitstop) · [彈簧阻尼平滑](./mechanics.md#彈簧阻尼平滑-spring-damper-smoothing) · [減少動態效果適配（prefers-reduced-motion）](../frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation)
 
 ---
 
@@ -355,4 +355,4 @@ tags:
 
 **標籤:** `game-dev` `economy` `progression`
 
-**相關術語:** [AI 導演系統](./mechanics.md#ai-導演系統-ai-director)
+**相關術語:** [AI 導演系統](./mechanics.md#ai-導演系統-ai-director) · [固定種子偽隨機產生器](../testing/test-doubles-and-isolation.md#固定種子偽隨機產生器-seeded-prng) · [密碼學安全偽亂數產生器（CSPRNG）](../security/cryptography-and-secrets.md#密碼學安全偽亂數產生器csprng-cryptographically-secure-prng-csprng)

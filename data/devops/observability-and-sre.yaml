@@ -49,6 +49,7 @@ terms:
       - log-sampling
       - deadline-propagation
       - llm-tracing
+      - trajectory-evaluation
     translations:
       en:
         name: Distributed Tracing
@@ -335,6 +336,7 @@ terms:
     related:
       - histogram-percentiles
       - opentelemetry-instrumentation
+      - unbounded-fanout-cost-explosion
     translations:
       en:
         name: High-Cardinality Metric Guardrails

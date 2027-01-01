@@ -177,7 +177,7 @@ Audit all icon-only toolbar buttons to ensure each has a concise `aria-label` (e
 
 **Tags:** `frontend` `accessibility` `aria`
 
-**Related Terms:** [Semantic Landmark Regions](./accessibility-engineering.md#semantic-landmark-regions) · [Visually Hidden (`sr-only`) Utility](./accessibility-engineering.md#visually-hidden-sr-only-utility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Page Object Model (POM)](../testing/test-architecture.md#page-object-model-pom)
+**Related Terms:** [Semantic Landmark Regions](./accessibility-engineering.md#semantic-landmark-regions) · [Visually Hidden (`sr-only`) Utility](./accessibility-engineering.md#visually-hidden-sr-only-utility) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Page Object Model (POM)](../testing/test-architecture.md#page-object-model-pom) · [Mystery Meat Navigation (Icon-Only Ambiguity)](../ui-ux/failure-modes-and-anti-patterns.md#mystery-meat-navigation-icon-only-ambiguity)
 
 ---
 
@@ -273,7 +273,7 @@ Migrate the custom confirmation modal to native `<dialog>` invoked with `showMod
 
 **Tags:** `frontend` `accessibility` `html`
 
-**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation)
+**Related Terms:** [Focus Trap](./accessibility-engineering.md#focus-trap) · [HTML `inert` Attribute](./accessibility-engineering.md#html-inert-attribute) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Modal Stacking (Modal-on-Modal)](../ui-ux/failure-modes-and-anti-patterns.md#modal-stacking-modal-on-modal)
 
 ---
 

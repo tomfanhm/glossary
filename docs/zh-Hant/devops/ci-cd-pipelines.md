@@ -128,7 +128,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `git-workflow` `reliability`
 
-**相關術語:** [主幹開發模式](./ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [管線併發控制](./ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine)
+**相關術語:** [主幹開發模式](./ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [管線併發控制](./ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [不穩定測試重試遮蔽](../testing/failure-modes-and-anti-patterns.md#不穩定測試重試遮蔽-flaky-retry-masking)
 
 ---
 
@@ -192,7 +192,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `deployment` `reproducibility`
 
-**相關術語:** [產物數位簽章](./ci-cd-pipelines.md#產物數位簽章-artifact-signing) · [可重現建置](./ci-cd-pipelines.md#可重現建置-reproducible-build) · [映像檔摘要釘選](./containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) · [部署環境核准閘道](./ci-cd-pipelines.md#部署環境核准閘道-deployment-environment-approval-gate)
+**相關術語:** [產物數位簽章](./ci-cd-pipelines.md#產物數位簽章-artifact-signing) · [可重現建置](./ci-cd-pipelines.md#可重現建置-reproducible-build) · [映像檔摘要釘選](./containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning) · [部署環境核准閘道](./ci-cd-pipelines.md#部署環境核准閘道-deployment-environment-approval-gate) · [建置產物與映像層密鑰外洩](../security/failure-modes-and-anti-patterns.md#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -224,7 +224,7 @@ tags:
 
 **標籤:** `devops` `ci-cd` `security` `infrastructure`
 
-**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [密封式測試](../testing/test-architecture.md#密封式測試-hermetic-test)
+**相關術語:** [OIDC 工作負載身分聯合](./ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [不可變基礎設施](./deployment-and-release.md#不可變基礎設施-immutable-infrastructure) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [網路出站過濾（Network Egress Filtering）](../security/hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [密封式測試](../testing/test-architecture.md#密封式測試-hermetic-test) · [不可信程式碼沙箱執行（Sandboxed Code Execution）](../security/hardening-and-supply-chain.md#不可信程式碼沙箱執行sandboxed-code-execution-sandboxed-untrusted-code-execution)
 
 ---
 
@@ -304,4 +304,4 @@ tags:
 
 **標籤:** `devops` `ci-cd` `quality` `security`
 
-**相關術語:** [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates) · [提交前機密掃描與推送保護](../security/cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd)
+**相關術語:** [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates) · [提交前機密掃描與推送保護](../security/cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)

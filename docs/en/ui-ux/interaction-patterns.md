@@ -147,7 +147,7 @@ Enable inline editing for task titles and due dates on the issue detail view: cl
 
 **Tags:** `ux` `forms` `productivity`
 
-**Related Terms:** [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Affordance](./interaction-patterns.md#affordance)
+**Related Terms:** [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Affordance](./interaction-patterns.md#affordance) · [IME Composition Edge Case (`isComposing`)](../frontend/failure-modes-and-anti-patterns.md#ime-composition-edge-case-iscomposing)
 
 ---
 
@@ -259,7 +259,7 @@ Add bulk actions to the notifications table: support checkbox selection with Shi
 
 **Tags:** `ux` `tables` `productivity`
 
-**Related Terms:** [Contextual Toolbar](./interaction-patterns.md#contextual-toolbar) · [Undoable Action](./interaction-patterns.md#undoable-action)
+**Related Terms:** [Contextual Toolbar](./interaction-patterns.md#contextual-toolbar) · [Undoable Action](./interaction-patterns.md#undoable-action) · [Partial Failure in Batch APIs](../backend/api-design.md#partial-failure-in-batch-apis) · [Accessible Data Table Semantics](../frontend/accessibility-engineering.md#accessible-data-table-semantics)
 
 ---
 
@@ -339,7 +339,7 @@ Replace the generic 'Something went wrong (500)' alert on checkout with an actio
 
 **Tags:** `ux` `feedback` `resilience`
 
-**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Empty State](./interaction-patterns.md#empty-state) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Error Boundary](../frontend/rendering-and-architecture.md#error-boundary) · [ARIA Live Regions](../frontend/accessibility-engineering.md#aria-live-regions)
+**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Empty State](./interaction-patterns.md#empty-state) · [Autosave with Status Indicator](./interaction-patterns.md#autosave-with-status-indicator) · [Error Boundary](../frontend/rendering-and-architecture.md#error-boundary) · [ARIA Live Regions](../frontend/accessibility-engineering.md#aria-live-regions) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457)
 
 ---
 

@@ -146,6 +146,7 @@ terms:
       - trunk-based-development
       - pipeline-concurrency-control
       - flaky-test-quarantine
+      - flaky-retry-masking
     translations:
       en:
         name: Merge Queue
@@ -250,6 +251,7 @@ terms:
       - reproducible-build
       - image-digest-pinning
       - deployment-environment-gate
+      - secrets-in-build-artifacts
     translations:
       en:
         name: Build-Once, Promote-Everywhere
@@ -301,6 +303,7 @@ terms:
       - short-lived-credentials
       - egress-filtering
       - hermetic-test
+      - sandboxed-code-execution
     translations:
       en:
         name: Ephemeral CI Runner
@@ -427,6 +430,7 @@ terms:
       - sast-dast-pipeline
       - secret-scanning-precommit
       - eval-gated-ci
+      - schema-contract-validation
     translations:
       en:
         name: Shift-Left Pipeline Quality Gates

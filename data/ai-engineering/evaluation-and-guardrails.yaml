@@ -144,6 +144,7 @@ terms:
       - eval-golden-dataset
       - sampling-parameters
       - flaky-test-quarantine
+      - flaky-retry-masking
     translations:
       en:
         name: Pass@k & Pass^k Reliability
@@ -222,6 +223,7 @@ terms:
       - human-in-the-loop
       - output-encoding-sanitization
       - ssrf-prevention
+      - second-order-injection
     translations:
       en:
         name: Indirect Prompt Injection
@@ -347,6 +349,7 @@ terms:
       - eval-gated-ci
       - llm-tracing
       - shadow-evaluation-llm
+      - gitops
     translations:
       en:
         name: Prompt Versioning & Registry
@@ -450,6 +453,7 @@ terms:
       - faithfulness-eval
       - hallucination-detection
       - logprobs
+      - partial-failure-ui
     translations:
       en:
         name: Calibrated Abstention

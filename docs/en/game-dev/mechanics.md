@@ -179,7 +179,7 @@ Implement a trauma-based screen shake module where impacts call `addTrauma(amoun
 
 **Tags:** `game-dev` `game-feel` `camera`
 
-**Related Terms:** [Hitstop](./mechanics.md#hitstop) · [Spring-Damper Smoothing](./mechanics.md#spring-damper-smoothing)
+**Related Terms:** [Hitstop](./mechanics.md#hitstop) · [Spring-Damper Smoothing](./mechanics.md#spring-damper-smoothing) · [Reduced Motion Adaptation](../frontend/accessibility-engineering.md#reduced-motion-adaptation)
 
 ---
 
@@ -355,4 +355,4 @@ Implement a data-driven weighted loot table with a persisted pity counter: incre
 
 **Tags:** `game-dev` `economy` `progression`
 
-**Related Terms:** [AI Director](./mechanics.md#ai-director)
+**Related Terms:** [AI Director](./mechanics.md#ai-director) · [Seeded PRNG](../testing/test-doubles-and-isolation.md#seeded-prng) · [Cryptographically Secure PRNG (CSPRNG)](../security/cryptography-and-secrets.md#cryptographically-secure-prng-csprng)

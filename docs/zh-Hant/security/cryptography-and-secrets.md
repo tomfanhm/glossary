@@ -225,7 +225,7 @@ tags:
 
 **標籤:** `security` `tls` `mobile`
 
-**相關術語:** [雙向 TLS（mTLS）](./authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures)
+**相關術語:** [雙向 TLS（mTLS）](./authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) · [時鐘偏移與憑證靜默過期懸崖](../devops/failure-modes-and-anti-patterns.md#時鐘偏移與憑證靜默過期懸崖-clock-skew-silent-certificate-expiry-cliff)
 
 ---
 

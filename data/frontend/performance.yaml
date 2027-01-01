@@ -97,6 +97,7 @@ terms:
       - memoization
       - tree-shaking
       - asset-streaming
+      - secrets-in-build-artifacts
     translations:
       en:
         name: Code Splitting
@@ -260,6 +261,7 @@ terms:
     related:
       - interaction-to-next-paint
       - request-idle-callback
+      - event-loop-starvation
     translations:
       en:
         name: Web Worker Offloading

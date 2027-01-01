@@ -49,7 +49,7 @@ tags:
 
 **タグ:** `ai-engineering` `llm` `schema`
 
-**関連用語:** [制約付きデコーディング](./llm-integration.md#制約付きデコーディング-constrained-decoding) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting)
+**関連用語:** [制約付きデコーディング](./llm-integration.md#制約付きデコーディング-constrained-decoding) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
 
 ---
 
@@ -97,7 +97,7 @@ FAQアシスタントの前段にRedisベースのセマンティックキャッ
 
 **タグ:** `ai-engineering` `llm` `caching` `cost`
 
-**関連用語:** [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [モデルルーティング](./llm-integration.md#モデルルーティング-model-routing) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)
+**関連用語:** [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [モデルルーティング](./llm-integration.md#モデルルーティング-model-routing) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [キャッシュスタンピード対策](../backend/system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention)
 
 ---
 
@@ -209,7 +209,7 @@ LLMが生成するトークンをSSEやWebSocket経由で逐次クライアン�
 
 **タグ:** `ai-engineering` `llm` `ux` `performance`
 
-**関連用語:** [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft) · [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [Server-Sent Events（SSE）](../backend/api-design.md#server-sent-eventssse-server-sent-events-sse) · [Server-Sent Events（SSE）ストリーム受信](../frontend/state-and-data-fetching.md#server-sent-eventssseストリーム受信-server-sent-events-sse-consumption)
+**関連用語:** [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft) · [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [Server-Sent Events（SSE）](../backend/api-design.md#server-sent-eventssse-server-sent-events-sse) · [Server-Sent Events（SSE）ストリーム受信](../frontend/state-and-data-fetching.md#server-sent-eventssseストリーム受信-server-sent-events-sse-consumption) · [知覚パフォーマンス](../ui-ux/ux-psychology.md#知覚パフォーマンス-perceived-performance)
 
 ---
 
@@ -225,7 +225,7 @@ LLMゲートウェイにモデル別の初回トークン到達時間（TTFT）�
 
 **タグ:** `ai-engineering` `llm` `performance` `metrics`
 
-**関連用語:** [トークンストリーミング](./llm-integration.md#トークンストリーミング-token-streaming) · [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [投機的デコーディング](./llm-integration.md#投機的デコーディング-speculative-decoding) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [サービスレベル指標（SLI）](../devops/observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli)
+**関連用語:** [トークンストリーミング](./llm-integration.md#トークンストリーミング-token-streaming) · [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [投機的デコーディング](./llm-integration.md#投機的デコーディング-speculative-decoding) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [サービスレベル指標（SLI）](../devops/observability-and-sre.md#サービスレベル指標sli-service-level-indicator-sli) · [ドハティのしきい値](../ui-ux/ux-psychology.md#ドハティのしきい値-doherty-threshold)
 
 ---
 

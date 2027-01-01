@@ -225,7 +225,7 @@ Add TLS SPKI public-key pinning to the mobile HTTP client for `api.example.com`:
 
 **Tags:** `security` `tls` `mobile`
 
-**Related Terms:** [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures)
+**Related Terms:** [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff)
 
 ---
 

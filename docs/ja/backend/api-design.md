@@ -34,6 +34,10 @@ tags:
 - [gRPCストリーミング (gRPC Streaming)](#grpcストリーミング-grpc-streaming)
 - [構造化クエリフィルタリング＆ソート (Structured Query Filtering & Sorting)](#構造化クエリフィルタリングソート-structured-query-filtering-sorting)
 - [コンテンツネゴシエーション (Content Negotiation)](#コンテンツネゴシエーション-content-negotiation)
+- [オフセットページネーションのドリフトと深層ページ劣化 (Offset Pagination Drift & Deep-Page Degradation)](#オフセットページネーションのドリフトと深層ページ劣化-offset-pagination-drift-deep-page-degradation)
+- [無制限レスポンスとペイロード増幅 (Unbounded Collection & Payload Amplification)](#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification)
+- [意図しない破壊的スキーマ変更 (Accidental Breaking Schema Evolution)](#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
+- [バッチAPIの部分失敗セマンティクス (Partial Failure in Batch APIs)](#バッチapiの部分失敗セマンティクス-partial-failure-in-batch-apis)
 
 ---
 
@@ -49,7 +53,7 @@ tags:
 
 **タグ:** `backend` `api` `reliability`
 
-**関連用語:** [Webhook](./api-design.md#webhook) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [オフラインミューテーションキュー](../frontend/state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design)
+**関連用語:** [Webhook](./api-design.md#webhook) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [オフラインミューテーションキュー](../frontend/state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [Webhook HMAC署名検証とリプレイ防止](../security/web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [べき等ツール設計](../ai-engineering/agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [二重送信レース（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#二重送信レースdouble-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 
@@ -65,7 +69,7 @@ tags:
 
 **タグ:** `backend` `api` `resilience`
 
-**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [デバウンス](../frontend/performance.md#デバウンス-debounce) · [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [アカウント列挙対策](../security/web-and-api-defense.md#アカウント列挙対策-account-enumeration-defense) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [スコープ限定APIキーとプレフィックス設計](../security/authentication-and-access-control.md#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing)
+**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [デバウンス](../frontend/performance.md#デバウンス-debounce) · [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [アカウント列挙対策](../security/web-and-api-defense.md#アカウント列挙対策-account-enumeration-defense) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [スコープ限定APIキーとプレフィックス設計](../security/authentication-and-access-control.md#スコープ限定apiキーとプレフィックス設計-scoped-api-keys-prefixing) · [スパイクテスト](../testing/reliability-and-test-quality.md#スパイクテスト-spike-testing) · [プロキシヘッダーIP偽装（`X-Forwarded-For` の盲信）](../security/failure-modes-and-anti-patterns.md#プロキシヘッダーip偽装x-forwarded-for-の盲信-proxy-header-spoofing-x-forwarded-for-trust)
 
 ---
 
@@ -305,7 +309,7 @@ Protobufで双方向gRPCストリーム `SyncInventory(stream InventoryDelta) re
 
 **タグ:** `backend` `api` `database`
 
-**関連用語:** [カーソルページネーション](./api-design.md#カーソルページネーション-cursor-pagination) · [スパースフィールドセット](./api-design.md#スパースフィールドセット-sparse-fieldsets) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [ファセット検索](../ui-ux/interaction-patterns.md#ファセット検索-faceted-search) · [パラメータ化クエリとSQLインジェクション対策](../security/web-and-api-defense.md#パラメータ化クエリとsqlインジェクション対策-parameterized-queries-sql-injection-defense)
+**関連用語:** [カーソルページネーション](./api-design.md#カーソルページネーション-cursor-pagination) · [スパースフィールドセット](./api-design.md#スパースフィールドセット-sparse-fieldsets) · [URL検索パラメータによる状態管理](../frontend/state-and-data-fetching.md#url検索パラメータによる状態管理-url-search-params-as-state) · [ファセット検索](../ui-ux/interaction-patterns.md#ファセット検索-faceted-search) · [パラメータ化クエリとSQLインジェクション対策](../security/web-and-api-defense.md#パラメータ化クエリとsqlインジェクション対策-parameterized-queries-sql-injection-defense) · [NoSQLおよびORM演算子インジェクション](../security/failure-modes-and-anti-patterns.md#nosqlおよびorm演算子インジェクション-nosql-orm-operator-injection)
 
 ---
 
@@ -322,3 +326,67 @@ HTTPの `Accept`・`Accept-Encoding`・`Accept-Language` ヘッダーに応じ�
 **タグ:** `backend` `api` `http`
 
 **関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457)
+
+---
+
+## オフセットページネーションのドリフトと深層ページ劣化 (Offset Pagination Drift & Deep-Page Degradation)
+
+`LIMIT ... OFFSET N` 特有の二重の障害モード。ページ取得間の挿入・削除でレコード位置がずれて重複や欠落が起きるうえ、深いオフセットでは `O(N)` 行の走査・破棄が発生して急激に遅延する。
+
+**プロンプト例:**
+
+```text
+`GET /v1/activity-feed` のオフセットページネーションのドリフトと深層ページ劣化を修正してください。`OFFSET` を `(created_at DESC, id DESC)` のキーセットカーソルへ置き換え、高コストな `COUNT(*)` を廃止してください。
+```
+
+**タグ:** `backend` `api` `database` `anti-pattern`
+
+**関連用語:** [カーソルページネーション](./api-design.md#カーソルページネーション-cursor-pagination) · [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [構造化クエリフィルタリング＆ソート](./api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting)
+
+---
+
+## 無制限レスポンスとペイロード増幅 (Unbounded Collection & Payload Amplification)
+
+一覧APIやネストした `include` 展開に上限件数・深さ制限・ストリーミングを設けないことで、データ増加や単一のクエリだけでOOMクラッシュやJSONシリアライズ停滞を引き起こすアンチパターン。
+
+**プロンプト例:**
+
+```text
+全 `GET` 一覧エンドポイントの無制限レスポンスを監査し、`default=25`・`max=100` のページ上限と許可リスト外の `include` 拒否を強制し、CSV出力はメモリ蓄積せずストリーミング化してください。
+```
+
+**タグ:** `backend` `api` `resilience` `anti-pattern`
+
+**関連用語:** [カーソルページネーション](./api-design.md#カーソルページネーション-cursor-pagination) · [スパースフィールドセット](./api-design.md#スパースフィールドセット-sparse-fieldsets) · [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [OOMKill（終了コード137）とメモリ上限スラッシング](../devops/failure-modes-and-anti-patterns.md#oomkill終了コード137とメモリ上限スラッシング-oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## 意図しない破壊的スキーマ変更 (Accidental Breaking Schema Evolution)
+
+フィールド改名、入力バリデーションの厳格化、クライアントの網羅的switchを壊すenum値追加、Protobufフィールド番号の再利用など、ローリングデプロイ中に互換性障害を起こす見落としやすい破壊的変更。
+
+**プロンプト例:**
+
+```text
+このOpenAPIとProtobufの差分について意図しない破壊的スキーマ変更をレビューし、フィールド削除・型縮小・新規必須項目・フィールド番号の再利用・非加算的なenum変更をすべて指摘してください。
+```
+
+**タグ:** `backend` `api` `contracts` `failure-mode`
+
+**関連用語:** [コントラクトファーストAPI設計](./api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [コンシューマー駆動契約テスト（CDCT）](../testing/boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [後方非互換ロールバック（スキーマ・バージョン不整合）](../devops/failure-modes-and-anti-patterns.md#後方非互換ロールバックスキーマバージョン不整合-non-backward-compatible-rollback-schema-version-skew) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
+
+---
+
+## バッチAPIの部分失敗セマンティクス (Partial Failure in Batch APIs)
+
+一括処理APIで一部項目が成功し一部が失敗する境界ケース。`200 OK` では失敗が隠蔽され `500` では確定済み更新が見えず安全に再送できないため、全件アトミック実行か項目別ステータス（`207 Multi-Status`）＋項目別べき等キーの明示設計が不可欠。
+
+**プロンプト例:**
+
+```text
+`POST /v1/invoices:batch` に明確な部分失敗セマンティクスを設計してください。HTTP `207 Multi-Status` で項目ごとの `{ index, idempotencyKey, status, problem }` を返し、失敗項目のみ安全にリトライできるようにしてください。
+```
+
+**タグ:** `backend` `api` `reliability` `edge-case`
+
+**関連用語:** [Problem Details（RFC 9457）](./api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [べき等性](./api-design.md#べき等性-idempotency) · [一括操作](../ui-ux/interaction-patterns.md#一括操作-bulk-actions) · [非同期リクエスト・リプライ（HTTP 202）](./api-design.md#非同期リクエストリプライhttp-202-asynchronous-request-reply-http-202) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)

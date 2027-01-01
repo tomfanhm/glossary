@@ -1,0 +1,515 @@
+domain: security
+topic: failure-modes-and-anti-patterns
+title:
+  en: Security Failure Modes & Anti-Patterns
+  zh-Hant: 安全失效模式與反模式
+  ja: セキュリティ障害モードとアンチパターン
+description:
+  en: Subtle security edge cases, exploitation classes, and common implementation anti-patterns that break trust boundaries in production systems.
+  zh-Hant: 在正式環境系統中容易破壞信任邊界的細微安全邊緣案例、攻擊類型與常見實作反模式。
+  ja: 本番システムの信頼境界を破る繊細なセキュリティのエッジケース、攻撃クラス、よくある実装アンチパターン。
+terms:
+  - id: confused-deputy-problem
+    term: Confused Deputy Problem
+    tags:
+      - security
+      - authorization
+      - anti-pattern
+    related:
+      - fail-closed-authorization
+      - tenant-isolation
+      - principle-of-least-privilege
+      - bola-idor-prevention
+      - confused-deputy-agent
+    translations:
+      en:
+        name: Confused Deputy Problem
+        summary: "A privilege-misuse failure mode where a more-privileged service is tricked by a less-privileged caller into exercising its own ambient authority on a target resource the caller cannot access directly."
+        prompt_example: "Audit our cross-account AWS STS assumption and internal billing worker for the Confused Deputy Problem: require an unguessable tenant-bound `ExternalId` on every `AssumeRole` trust policy, and propagate the caller's scoped identity token instead of executing requests under a shared superuser service account."
+      zh-Hant:
+        name: 困惑代理人問題（Confused Deputy Problem）
+        summary: "一種權限濫用失效模式：低權限呼叫者誘騙高權限服務以其自身的環境權限去操作目標資源，藉此繞過呼叫者原本不具備的存取限制。"
+        prompt_example: "請稽核跨帳號 AWS STS 角色假設與內部計費背景工作是否存在困惑代理人問題（Confused Deputy Problem）：在所有 `AssumeRole` 信任政策中強制要求綁定租戶且不可預測的 `ExternalId`，並傳遞呼叫者的限縮身分權杖，避免以共用的超級服務帳號代為執行。"
+      ja:
+        name: 混乱した使節問題（Confused Deputy Problem）
+        summary: "低権限の呼び出し元が高権限サービスを騙し、サービス自身が持つ環境権限を使って本来アクセスできないリソースへ操作を行わせてしまう権限悪用の障害モード。"
+        prompt_example: "クロスアカウントのAWS STS AssumeRoleと内部課金ワーカーに混乱した使節問題（Confused Deputy Problem）がないか監査してください。すべての `AssumeRole` 信頼ポリシーにテナント固有の推測不可能な `ExternalId` を必須とし、共有スーパーユーザーではなく呼び出し元の制限付きトークンを伝播させてください。"
+
+  - id: toctou-race-condition
+    term: TOCTOU (Time-of-Check to Time-of-Use) Race Condition
+    tags:
+      - security
+      - concurrency
+      - edge-case
+    related:
+      - pessimistic-locking
+      - optimistic-locking
+      - path-traversal-prevention
+      - idempotency
+      - write-skew-anomaly
+      - deterministic-concurrency-testing
+    translations:
+      en:
+        name: TOCTOU (Time-of-Check to Time-of-Use) Race Condition
+        summary: "A vulnerability where a security check (such as balance, quota, permission, or file path validation) and the subsequent state-changing action are non-atomic, allowing concurrent requests or symlink swaps to bypass the guard."
+        prompt_example: "Eliminate the TOCTOU race condition in coupon redemption and wallet transfers: replace the separate `SELECT` check plus `UPDATE` with a single atomic conditional update (`UPDATE wallets SET balance = balance - $1 WHERE id = $2 AND balance >= $1 RETURNING balance`), and for file operations open handles directly with `O_NOFOLLOW` instead of `stat()` followed by `open()`."
+      zh-Hant:
+        name: TOCTOU（檢查與使用時間差）競態條件
+        summary: "安全檢查（如餘額、配額、權限或檔案路徑驗證）與後續狀態變更操作之間不具原子性，導致並行請求或符號連結抽換得以在時間差內繞過防護。"
+        prompt_example: "請消除優惠券兌換與錢包轉帳中的 TOCTOU 競態條件：將先 `SELECT` 檢查再 `UPDATE` 改寫為單一原子條件更新（`UPDATE wallets SET balance = balance - $1 WHERE id = $2 AND balance >= $1 RETURNING balance`）；檔案操作則改用 `O_NOFOLLOW` 直接開啟控制代碼，避免先 `stat()` 再 `open()`。"
+      ja:
+        name: TOCTOU（検査と使用の時間差）競合状態
+        summary: "残高・クォータ・権限・パスなどのセキュリティ検証と後続の状態変更がアトミックでないため、並行リクエストやシンボリックリンク差し替えで検証をすり抜けられる脆弱性。"
+        prompt_example: "クーポン適用とウォレット送金のTOCTOU競合状態を排除してください。`SELECT` 後の `UPDATE` を単一のアトミック条件付き更新（`UPDATE wallets SET balance = balance - $1 WHERE id = $2 AND balance >= $1 RETURNING balance`）へ置き換え、ファイル操作は `stat()` 後の `open()` を避けて `O_NOFOLLOW` で直接開いてください。"
+
+  - id: jwt-algorithm-confusion
+    term: "JWT Algorithm Confusion (`alg: none` & Key Confusion)"
+    tags:
+      - security
+      - jwt
+      - failure-mode
+    related:
+      - oidc-discovery
+      - digital-signature-ed25519
+      - hsm-backed-signing
+    translations:
+      en:
+        name: "JWT Algorithm Confusion (`alg: none` & Key Confusion)"
+        summary: "A token verification failure mode where the server trusts the attacker-controlled JWT `alg` header, allowing forged tokens via `alg: none` or by signing an HS256 token with the server's public RSA/ECDSA key as the HMAC secret."
+        prompt_example: "Harden our JWT verification middleware against JWT Algorithm Confusion: pass an explicit `algorithms: ['EdDSA']` (or `['RS256']`) allowlist to `jwtVerify`, reject unsigned tokens (`alg: none`), and enforce strict key-type separation so asymmetric public keys can never be accepted by symmetric HMAC verifiers."
+      zh-Hant:
+        name: "JWT 演算法混淆（`alg: none` 與金鑰混淆）"
+        summary: "伺服器輕信攻擊者可操控的 JWT `alg` 標頭而導致的驗簽失效，使攻擊者得以透過 `alg: none` 偽造無簽章權杖，或拿伺服器公開金鑰當作 HS256 對稱密鑰來偽造簽章。"
+        prompt_example: "請強化 JWT 驗證中介軟體以防範 JWT 演算法混淆：呼叫 `jwtVerify` 時明確傳入 `algorithms: ['EdDSA']`（或 `['RS256']`）白名單、拒絕 `alg: none` 無簽章權杖，並嚴格區分金鑰型別，確保非對稱公鑰絕不會被對稱 HMAC 驗簽器接受。"
+      ja:
+        name: "JWTアルゴリズム混同（`alg: none` と鍵混同）"
+        summary: "攻撃者が操作可能なJWTの `alg` ヘッダーを信頼してしまい、`alg: none` による署名スキップや、サーバーの公開鍵をHMAC秘密鍵として使ったHS256トークン偽造を許す障害モード。"
+        prompt_example: "JWT検証ミドルウェアをJWTアルゴリズム混同から保護してください。`jwtVerify` に明示的な `algorithms: ['EdDSA']`（または `['RS256']`）許可リストを渡し、`alg: none` を拒否するとともに、非対称公開鍵が対称HMAC検証器に渡されないよう鍵種別を厳格に分離してください。"
+
+  - id: padding-oracle-attack
+    term: Padding Oracle Attack
+    tags:
+      - security
+      - cryptography
+      - side-channel
+    related:
+      - authenticated-encryption
+      - constant-time-comparison
+      - nonce-reuse-prevention
+    translations:
+      en:
+        name: Padding Oracle Attack
+        summary: "A cryptographic side-channel failure mode where distinct error messages, status codes, or response timings reveal whether decrypted block-cipher padding (such as PKCS#7 in AES-CBC) is valid, letting attackers decrypt or forge ciphertexts without the key."
+        prompt_example: "Eliminate the padding oracle in our legacy token decryption utility: migrate from unauthenticated `AES-256-CBC` to `AES-256-GCM` (AEAD), verify the authentication tag before processing plaintext, and return a single generic `400 Invalid token` response with uniform timing for all decryption failures."
+      zh-Hant:
+        name: 填充預言攻擊（Padding Oracle Attack）
+        summary: "一種密碼學側通道失效模式：系統透過不同的錯誤訊息、狀態碼或回應時間洩漏區塊加密（如 AES-CBC 的 PKCS#7）填充是否合法，讓攻擊者無須金鑰即可逐位元組解密或偽造密文。"
+        prompt_example: "請消除舊版權杖解密工具中的填充預言漏洞：將未經認證的 `AES-256-CBC` 遷移至 `AES-256-GCM`（AEAD），解密時先驗證認證標籤再處理明文，並在所有解密失敗情境下回傳一致的通用 `400 Invalid token` 與相近耗時。"
+      ja:
+        name: パディングオラクル攻撃（Padding Oracle Attack）
+        summary: "エラーメッセージやステータスコード、応答時間の違いからブロック暗号（AES-CBCのPKCS#7等）のパディング妥当性が漏れ、鍵なしで暗号文の復号や改ざんを許すサイドチャネル障害モード。"
+        prompt_example: "レガシートークン復号処理のパディングオラクルを排除してください。認証なし `AES-256-CBC` を `AES-256-GCM`（AEAD）へ移行し、平文処理前に認証タグを検証したうえで、すべての復号失敗を均一な応答時間で単一の `400 Invalid token` として返してください。"
+
+  - id: second-order-injection
+    term: Second-Order Injection
+    tags:
+      - security
+      - injection
+      - edge-case
+    related:
+      - parameterized-queries
+      - output-encoding-sanitization
+      - defense-in-depth
+      - indirect-prompt-injection
+    translations:
+      en:
+        name: Second-Order Injection
+        summary: "An injection edge case where untrusted input is stored safely on ingestion (e.g., via parameterized queries), but later read back from the database as 'trusted' data and interpolated unsafely into dynamic SQL, shell commands, HTML emails, or templates."
+        prompt_example: "Audit our background report generator and admin export jobs for Second-Order Injection: treat values read from `users.display_name` and `orgs.slug` as untrusted at every sink, use parameterized queries for dynamic report filters, and apply context-aware HTML encoding before rendering them into scheduled digest emails."
+      zh-Hant:
+        name: 二階注入（Second-Order Injection）
+        summary: "一種隱蔽的注入邊緣案例：不可信輸入在寫入資料庫時雖經安全參數化處理，但後續被背景任務或報表功能讀回並誤當成「可信內部資料」，直接拼接進動態 SQL、Shell 指令或 HTML 郵件而觸發注入。"
+        prompt_example: "請稽核背景報表產生器與管理員匯出任務是否存在二階注入（Second-Order Injection）：將從資料庫讀取的 `users.display_name` 與 `orgs.slug` 在每個輸出端點都視為不可信資料，動態報表查詢一律使用參數化查詢，寫入定期摘要郵件前強制執行情境感知 HTML 編碼。"
+      ja:
+        name: 二次インジェクション（Second-Order Injection）
+        summary: "保存時はパラメータ化クエリ等で安全に格納された外部入力を、後からDBより読み出した際に「信頼済みデータ」と誤認して動的SQLやシェルコマンド、HTMLメールへ直接埋め込んでしまう脆弱性。"
+        prompt_example: "バッチのレポート生成と管理者エクスポート処理に二次インジェクション（Second-Order Injection）がないか監査してください。DBから取得した `users.display_name` や `orgs.slug` もすべてのシンクで非信頼データとして扱い、動的フィルタはパラメータ化し、HTMLメール出力前に文脈に応じたエンコードを行ってください。"
+
+  - id: nosql-and-orm-operator-injection
+    term: NoSQL & ORM Operator Injection
+    tags:
+      - security
+      - injection
+      - database
+    related:
+      - parameterized-queries
+      - mass-assignment-protection
+      - prototype-pollution-defense
+      - structured-query-filtering
+      - schema-contract-validation
+    translations:
+      en:
+        name: NoSQL & ORM Operator Injection
+        summary: "A query-manipulation failure mode where unvalidated JSON objects from request bodies or query strings (such as `{ \"$ne\": null }` in MongoDB or nested filter operators in ORMs) are passed directly into query builders, bypassing login checks or leaking unauthorized records."
+        prompt_example: "Fix NoSQL and ORM operator injection on `POST /auth/login` and `GET /api/orders`: validate all request inputs with strict Zod primitive schemas (`z.string()` instead of `z.any()`), reject keys starting with `$` or containing `.`, and map user filters through an explicit allowlist of scalar fields before calling the ORM."
+      zh-Hant:
+        name: NoSQL 與 ORM 運算子注入
+        summary: "將未經型別驗證的請求 JSON 物件或查詢字串（如 MongoDB 的 `{ \"$ne\": null }` 或 ORM 巢狀篩選運算子）直接傳入查詢建構器，導致身分驗證被繞過或洩漏未授權資料。"
+        prompt_example: "請修復 `POST /auth/login` 與 `GET /api/orders` 的 NoSQL 與 ORM 運算子注入風險：以嚴格的 Zod 基本型別綱要（使用 `z.string()` 而非 `z.any()`）驗證所有輸入、拒絕以 `$` 開頭或含 `.` 的鍵名，並在呼叫 ORM 前將查詢條件映射至明確的純量欄位白名單。"
+      ja:
+        name: NoSQLおよびORM演算子インジェクション
+        summary: "リクエストのJSONオブジェクトやクエリ文字列（MongoDBの `{ \"$ne\": null }` やORMのネスト演算子など）を検証せずクエリビルダーへ直接渡し、認証回避や不正データ取得を許す障害モード。"
+        prompt_example: "`POST /auth/login` と `GET /api/orders` のNoSQL・ORM演算子インジェクションを修正してください。すべての入力を厳格なZodプリミティブスキーマ（`z.any()` 禁止、`z.string()` 等）で検証し、`$` 始まりや `.` を含むキーを拒否し、許可リスト済みのスカラー項目のみORMへ渡してください。"
+
+  - id: command-injection-shell-interpolation
+    term: OS Command Injection & Argument Injection
+    tags:
+      - security
+      - injection
+      - anti-pattern
+    related:
+      - parameterized-queries
+      - sandboxed-code-execution
+      - path-traversal-prevention
+      - distroless-image
+      - tool-sandboxing
+    translations:
+      en:
+        name: OS Command Injection & Argument Injection
+        summary: "The anti-pattern of invoking OS subprocesses through a shell (`exec`, `shell: true`, `sh -c`) with interpolated user input, or passing unvalidated user strings starting with `-` that a binary interprets as dangerous flags (e.g., `git --upload-pack=...`)."
+        prompt_example: "Eliminate OS command injection and argument injection in the media converter and Git helper: replace `child_process.exec` with `execFile` using `shell: false` and an explicit argument array, insert `--` before user-supplied filenames or refs, and reject inputs starting with `-`."
+      zh-Hant:
+        name: 作業系統指令注入與參數注入
+        summary: "透過 Shell（如 `exec`、`shell: true`、`sh -c`）拼接使用者輸入來執行子程序，或未過濾以 `-` 開頭的使用者字串而被底層執行檔誤判為危險旗標（如 `git --upload-pack=...`）的反模式。"
+        prompt_example: "請消除媒體轉檔與 Git 輔助工具中的作業系統指令注入與參數注入：將 `child_process.exec` 改為 `shell: false` 的 `execFile` 並傳入明確的參數陣列，在使用者提供的檔名或 ref 前加上 `--` 選項終止符，並拒絕以 `-` 開頭的輸入。"
+      ja:
+        name: OSコマンドインジェクションと引数インジェクション
+        summary: "ユーザー入力を結合してシェル経由（`exec`、`shell: true`、`sh -c`）でサブプロセスを起動する、あるいは `-` で始まる文字列を検証せず渡して危険なオプションフラグ（`git --upload-pack=...` 等）として解釈させるアンチパターン。"
+        prompt_example: "メディア変換とGitヘルパーからOSコマンドインジェクションおよび引数インジェクションを排除してください。`child_process.exec` を `shell: false` の `execFile` と明示的な引数配列に置き換え、ユーザー指定のファイル名やrefの前に `--` を挿入し、`-` で始まる入力を拒否してください。"
+
+  - id: ssti-template-injection
+    term: Server-Side Template Injection (SSTI)
+    tags:
+      - security
+      - injection
+      - web
+    related:
+      - output-encoding-sanitization
+      - sandboxed-code-execution
+      - second-order-injection
+    translations:
+      en:
+        name: Server-Side Template Injection (SSTI)
+        summary: "A severe anti-pattern of concatenating untrusted user input directly into a server-side template source string (Jinja2, Handlebars, EJS, Pug, Twig) before compilation rather than passing it as data context, often escalating to Remote Code Execution."
+        prompt_example: "Eliminate Server-Side Template Injection (SSTI) in the customizable invoice email renderer: never interpolate user text into the template string before compiling; pass user fields strictly as template context variables, and for user-authored templates switch to a logic-less engine (Mustache/Liquid) with strict property allowlists."
+      zh-Hant:
+        name: 伺服器端模板注入（SSTI）
+        summary: "將不可信的使用者輸入直接拼接進伺服器端模板原始碼（如 Jinja2、Handlebars、EJS、Pug、Twig）再進行編譯，而非以資料上下文傳入的嚴重反模式，經常導致遠端程式碼執行（RCE）。"
+        prompt_example: "請消除可自訂發票郵件算繪器中的伺服器端模板注入（SSTI）：切勿在編譯前將使用者文字拼接進模板字串，所有使用者欄位皆須以模板變數上下文傳入；若允許使用者自訂模板，請改用無邏輯模板引擎（Mustache／Liquid）並搭配嚴格的屬性白名單。"
+      ja:
+        name: サーバーサイドテンプレートインジェクション（SSTI）
+        summary: "非信頼のユーザー入力をデータコンテキストとして渡さず、Jinja2・Handlebars・EJS等のテンプレートソース文字列へ直接結合してコンパイルしてしまい、リモートコード実行（RCE）へ発展する深刻なアンチパターン。"
+        prompt_example: "カスタム請求書メールのレンダラーからSSTIを排除してください。コンパイル前にユーザー文字列をテンプレートへ結合せず必ずコンテキスト変数として渡し、ユーザー編集可能なテンプレートには厳格なプロパティ許可リスト付きのロジックレステンプレート（Mustache/Liquid）を採用してください。"
+
+  - id: xxe-entity-expansion
+    term: XXE (XML External Entity) & Billion Laughs
+    tags:
+      - security
+      - parsing
+      - denial-of-service
+    related:
+      - file-upload-validation
+      - ssrf-prevention
+      - memory-safe-deserialization
+      - property-based-testing
+    translations:
+      en:
+        name: XXE (XML External Entity) & Billion Laughs
+        summary: "A parser failure mode where XML, SVG, SAML, or Office document parsers leave DTD processing or external entity resolution enabled, allowing attackers to read local files, trigger SSRF, or exhaust memory via exponential entity expansion (Billion Laughs)."
+        prompt_example: "Harden our SAML assertion and SVG upload parsers against XXE and Billion Laughs: explicitly disable DTD declarations (`disallow-doctype-decl`), external general/parameter entities, and XInclude, and enforce a strict maximum node count and payload byte limit before parsing."
+      zh-Hant:
+        name: XXE（XML 外部實體注入）與十億笑聲攻擊
+        summary: "XML、SVG、SAML 或 Office 文件解析器預設啟用 DTD 處理或外部實體解析所導致的失效模式，使攻擊者得以讀取本機檔案、發動 SSRF，或透過指數級實體展開（Billion Laughs）耗盡記憶體。"
+        prompt_example: "請強化 SAML 斷言與 SVG 上傳解析器以防範 XXE 與十億笑聲攻擊：明確停用 DTD 宣告（`disallow-doctype-decl`）、外部一般／參數實體與 XInclude，並在解析前強制設定最大節點數與檔案位元組上限。"
+      ja:
+        name: XXE（XML外部エンティティ攻撃）とBillion Laughs
+        summary: "XML・SVG・SAML・Office文書パーサーでDTD処理や外部エンティティ解決が有効なままになり、ローカルファイル読み取り・SSRF・指数関数的エンティティ展開（Billion Laughs）によるメモリ枯渇を許す障害モード。"
+        prompt_example: "SAMLアサーションとSVGアップロードのパーサーをXXEおよびBillion Laughsから保護してください。DTD宣言（`disallow-doctype-decl`）・外部エンティティ・XIncludeを明示的に無効化し、パース前に最大ノード数とペイロードサイズ上限を強制してください。"
+
+  - id: zip-slip-and-decompression-bomb
+    term: Zip Slip & Decompression Bombs
+    tags:
+      - security
+      - filesystem
+      - denial-of-service
+    related:
+      - path-traversal-prevention
+      - file-upload-validation
+      - memory-safe-deserialization
+      - constant-memory-streaming
+      - non-root-container
+    translations:
+      en:
+        name: Zip Slip & Decompression Bombs
+        summary: "Archive-extraction failure modes where malicious `.zip` or `.tar` entries contain `../` paths or symlinks that overwrite arbitrary files outside the target directory (Zip Slip), or compress gigabytes of zeros into kilobytes to exhaust disk and memory (Decompression Bomb)."
+        prompt_example: "Harden the archive import extractor against Zip Slip and Decompression Bombs: resolve each entry's canonical destination path and verify it stays strictly inside the extraction root, reject symlinks and hardlinks, and enforce hard caps on total uncompressed bytes, file count, and compression ratio while streaming."
+      zh-Hant:
+        name: Zip Slip 路徑穿越與解壓縮炸彈
+        summary: "壓縮檔解壓縮時的兩類典型失效模式：惡意 `.zip`／`.tar` 條目內含 `../` 路徑或符號連結而覆寫目標目錄外任意檔案（Zip Slip），或以極小壓縮檔展開數 GB 資料耗盡磁碟與記憶體（解壓縮炸彈）。"
+        prompt_example: "請強化壓縮檔匯入解壓縮器以防範 Zip Slip 與解壓縮炸彈：先將每個條目的目標路徑正規化並驗證其嚴格位於解壓縮根目錄內、拒絕符號連結與硬連結，並在串流解壓時強制限制解壓後總位元組數、檔案數量與壓縮比上限。"
+      ja:
+        name: Zip Slipと展開爆弾（Decompression Bomb）
+        summary: "悪意ある `.zip`/`.tar` 内の `../` やシンボリックリンクで展開先ディレクトリ外を上書きするZip Slipと、数KBの圧縮データから数GBを展開してディスク・メモリを枯渇させる展開爆弾の障害モード。"
+        prompt_example: "アーカイブ取り込みの展開処理をZip Slipと展開爆弾から保護してください。各エントリの正規化パスが展開ルート配下に収まることを検証し、シンボリックリンク／ハードリンクを拒否し、ストリーム展開中に総展開バイト数・ファイル数・圧縮率の上限を強制してください。"
+
+  - id: unicode-normalization-bypass
+    term: Unicode Normalization & Homograph Bypass
+    tags:
+      - security
+      - validation
+      - edge-case
+    related:
+      - path-traversal-prevention
+      - output-encoding-sanitization
+      - account-enumeration-defense
+      - unicode-locale-edge-cases
+      - bidirectional-layout-breakage
+    translations:
+      en:
+        name: Unicode Normalization & Homograph Bypass
+        summary: "A validation-order edge case where allowlists, sanitizers, or uniqueness checks execute before Unicode normalization (NFKC/NFC) or case folding, letting attackers smuggle fullwidth characters, confusable homographs, or special codepoints that normalize into dangerous ASCII downstream."
+        prompt_example: "Fix Unicode normalization bypasses in username registration and URL/path validation: normalize all text inputs to NFC (or NFKC for identifiers) and apply case folding before running security checks or uniqueness lookups, and reject mixed-script confusables and bidirectional override control characters (`U+202E`)."
+      zh-Hant:
+        name: Unicode 正規化與同形字繞過
+        summary: "驗證順序錯誤所引發的邊緣案例：白名單、清理器或唯一性檢查在 Unicode 正規化（NFKC／NFC）與大小寫摺疊之前執行，讓攻擊者得以透過全形字元、同形異義字或特殊碼位繞過檢查，並在下游正規化為危險 ASCII 字元。"
+        prompt_example: "請修復使用者名稱註冊與網址／路徑驗證中的 Unicode 正規化繞過問題：在執行安全檢查或唯一性查詢前，先對輸入進行 NFC（識別碼採用 NFKC）正規化與大小寫摺疊，並拒絕混合字體同形字及雙向文字覆寫控制字元（`U+202E`）。"
+      ja:
+        name: Unicode正規化およびホモグラフバイパス
+        summary: "許可リストやサニタイズ、一意性チェックがUnicode正規化（NFKC/NFC）やケースフォールディングより前に実行され、全角文字や見た目が同じ異体字（ホモグラフ）が下流で危険なASCIIへ変換されて検証をすり抜けるエッジケース。"
+        prompt_example: "ユーザー名登録とURL・パス検証のUnicode正規化バイパスを修正してください。セキュリティ検証や一意性チェックの前にNFC（識別子はNFKC）正規化とケースフォールディングを適用し、混在スクリプトのホモグラフや双方向制御文字（`U+202E`）を拒否してください。"
+
+  - id: web-cache-poisoning-and-deception
+    term: Web Cache Poisoning & Cache Deception
+    tags:
+      - security
+      - caching
+      - web
+    related:
+      - http-security-headers
+      - request-smuggling-mitigation
+      - content-security-policy
+      - cache-aside
+    translations:
+      en:
+        name: Web Cache Poisoning & Cache Deception
+        summary: "CDN and reverse-proxy failure modes where unkeyed headers (like `X-Forwarded-Host`) inject malicious payloads into shared cache entries (Cache Poisoning), or path-extension caching rules trick a CDN into caching authenticated private responses like `/account/nonexistent.css` (Cache Deception)."
+        prompt_example: "Harden our CDN and origin responses against Web Cache Poisoning and Cache Deception: set `Cache-Control: private, no-store` on all authenticated responses, strip or include any reflected proxy headers in the cache key (`Vary`), and reject unexpected trailing path segments on dynamic API and profile routes with strict 404s."
+      zh-Hant:
+        name: Web 快取投毒與快取欺騙
+        summary: "CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的標頭（如 `X-Forwarded-Host`）將惡意回應寫入共享快取；快取欺騙則誘使 CDN 依副檔名規則快取 `/account/nonexistent.css` 等已驗證的私密回應。"
+        prompt_example: "請針對 Web 快取投毒與快取欺騙強化 CDN 與源站回應：所有已驗證回應強制加上 `Cache-Control: private, no-store`，剝離或以 `Vary` 將會影響回應的代理標頭納入快取鍵，並對動態路由上未預期的尾端路徑片段直接回傳 404。"
+      ja:
+        name: Webキャッシュポイズニングとキャッシュデセプション
+        summary: "キャッシュキーに含まれないヘッダー（`X-Forwarded-Host` 等）で共有キャッシュへ悪意ある応答を混入するキャッシュポイズニングと、拡張子ルールを悪用して `/account/nonexistent.css` のような認証済み応答をCDNに保存させるキャッシュデセプション。"
+        prompt_example: "Webキャッシュポイズニングとキャッシュデセプション対策を実施してください。すべての認証済み応答に `Cache-Control: private, no-store` を設定し、応答に影響するヘッダーは削除するかキャッシュキー（`Vary`）に含め、動的ルートの不要な末尾パスセグメントは404で拒否してください。"
+
+  - id: http-host-header-injection
+    term: HTTP Host Header Injection
+    tags:
+      - security
+      - web
+      - anti-pattern
+    related:
+      - open-redirect-prevention
+      - web-cache-poisoning-and-deception
+      - ssrf-prevention
+    translations:
+      en:
+        name: HTTP Host Header Injection
+        summary: "The anti-pattern of constructing absolute URLs (such as password-reset links, magic login emails, or OAuth callbacks) from the untrusted request `Host` or `X-Forwarded-Host` header, enabling attackers to hijack reset tokens or poison caches."
+        prompt_example: "Remove HTTP Host Header Injection from password reset and invitation email generators: derive the base URL exclusively from a server-configured `APP_PUBLIC_ORIGIN` environment variable instead of `req.headers.host` or `x-forwarded-host`, and enforce a strict `Host` header allowlist at the reverse proxy."
+      zh-Hant:
+        name: HTTP Host 標頭注入
+        summary: "直接取用不可信的請求 `Host` 或 `X-Forwarded-Host` 標頭來組合絕對網址（如重設密碼連結、魔法登入信件或 OAuth 回呼網址）的反模式，使攻擊者能將重設權杖導向惡意網域。"
+        prompt_example: "請消除重設密碼與邀請信件產生器中的 HTTP Host 標頭注入風險：一律改從伺服器端設定的 `APP_PUBLIC_ORIGIN` 環境變數組建基底網址，禁止使用 `req.headers.host` 或 `x-forwarded-host`，並在反向代理層設定嚴格的 `Host` 標頭白名單。"
+      ja:
+        name: HTTP Hostヘッダーインジェクション
+        summary: "非信頼なリクエストの `Host` や `X-Forwarded-Host` ヘッダーから絶対URL（パスワードリセットリンク、招待メール、OAuthコールバック等）を生成してしまい、トークン横取りやキャッシュ汚染を許すアンチパターン。"
+        prompt_example: "パスワードリセットと招待メール生成処理からHTTP Hostヘッダーインジェクションを排除してください。`req.headers.host` や `x-forwarded-host` を使わずサーバー設定の `APP_PUBLIC_ORIGIN` 環境変数のみからベースURLを生成し、リバースプロキシで `Host` 許可リストを強制してください。"
+
+  - id: ip-spoofing-proxy-header-trust
+    term: Proxy Header Spoofing (`X-Forwarded-For` Trust)
+    tags:
+      - security
+      - network
+      - anti-pattern
+    related:
+      - rate-limiting
+      - tamper-evident-audit-log
+      - http-host-header-injection
+      - structured-logging
+    translations:
+      en:
+        name: Proxy Header Spoofing (`X-Forwarded-For` Trust)
+        summary: "The anti-pattern of reading the leftmost `X-Forwarded-For` or `X-Real-IP` header directly for rate limiting, IP allowlisting, or audit logs without verifying trusted proxy hops, letting any attacker forge arbitrary client IPs per request."
+        prompt_example: "Fix `X-Forwarded-For` IP spoofing in our rate limiter and IP allowlist middleware: configure an explicit trusted proxy CIDR and hop count (`trust proxy`), extract the client IP from the rightmost untrusted hop rather than the leftmost value, and never rely on client-supplied `X-Real-IP` when requests bypass the load balancer."
+      zh-Hant:
+        name: 代理標頭 IP 偽造（盲信 `X-Forwarded-For`）
+        summary: "未驗證受信任代理跳數就直接取用 `X-Forwarded-For` 最左側值或 `X-Real-IP` 進行限流、IP 白名單或稽核記錄的反模式，使攻擊者每次請求都能隨意偽造來源 IP。"
+        prompt_example: "請修復限流器與 IP 白名單中介軟體中的 `X-Forwarded-For` 偽造問題：明確設定受信任代理 CIDR 與跳數（`trust proxy`），從最右側非受信任跳點擷取真實客戶端 IP 而非最左側值，並禁止直接採信未經負載平衡器覆寫的 `X-Real-IP`。"
+      ja:
+        name: プロキシヘッダーIP偽装（`X-Forwarded-For` の盲信）
+        summary: "信頼済みプロキシのホップ数を検証せずに `X-Forwarded-For` の先頭値や `X-Real-IP` をそのままレート制限・IP許可リスト・監査ログに利用し、攻撃者がリクエストごとに任意のIPを偽装できてしまうアンチパターン。"
+        prompt_example: "レート制限とIP許可リストミドルウェアの `X-Forwarded-For` 偽装を修正してください。信頼済みプロキシCIDRとホップ数（`trust proxy`）を明示設定し、左端ではなく右端の非信頼ホップからクライアントIPを取得し、LBを経由しない `X-Real-IP` を信用しないでください。"
+
+  - id: dom-clobbering
+    term: DOM Clobbering
+    tags:
+      - security
+      - frontend
+      - edge-case
+    related:
+      - output-encoding-sanitization
+      - content-security-policy
+      - prototype-pollution-defense
+    translations:
+      en:
+        name: DOM Clobbering
+        summary: "A browser-side edge case where attacker-injected HTML elements carrying `id` or `name` attributes overwrite global `window` or `document` properties (such as `window.APP_CONFIG` or `form.action`), hijacking JavaScript control flow even when `<script>` tags are blocked."
+        prompt_example: "Defend our rich-text renderer and frontend config loader against DOM Clobbering: configure DOMPurify with `SANITIZE_NAMED_PROPS: true` (or strip `id`/`name` attributes from user HTML), avoid reading fallback globals like `window.config`, and check `!(val instanceof Element)` before trusting dynamic DOM properties."
+      zh-Hant:
+        name: DOM 覆寫攻擊（DOM Clobbering）
+        summary: "一種瀏覽器端邊緣案例：攻擊者注入帶有 `id` 或 `name` 屬性的 HTML 元素，覆寫全域 `window` 或 `document` 屬性（如 `window.APP_CONFIG` 或 `form.action`），即使 `<script>` 標籤遭封鎖仍可劫持前端 JavaScript 邏輯。"
+        prompt_example: "請針對 DOM 覆寫攻擊（DOM Clobbering）強化富文本算繪器與前端設定載入邏輯：在 DOMPurify 啟用 `SANITIZE_NAMED_PROPS: true`（或移除使用者 HTML 的 `id`／`name` 屬性），避免依賴 `window.config` 等全域變數回退，並在存取動態屬性前確認 `!(val instanceof Element)`。"
+      ja:
+        name: DOMクロバリング（DOM Clobbering）
+        summary: "`id` や `name` 属性を持つHTML要素の注入により、グローバルの `window` や `document` プロパティ（`window.APP_CONFIG` や `form.action` 等）が上書きされ、`<script>` が禁止されていてもJSロジックを乗っ取られるブラウザ固有のエッジケース。"
+        prompt_example: "リッチテキスト描画と設定ローダーをDOMクロバリングから保護してください。DOMPurifyで `SANITIZE_NAMED_PROPS: true` を有効化（または `id`/`name` 属性を除去）し、`window.config` のようなグローバル参照を避け、動的プロパティ利用前に `!(val instanceof Element)` を検証してください。"
+
+  - id: postmessage-origin-bypass
+    term: Insecure `postMessage` Origin Handling
+    tags:
+      - security
+      - frontend
+      - anti-pattern
+    related:
+      - cors-strict-origin
+      - content-security-policy
+      - dom-clobbering
+      - broadcast-channel-sync
+    translations:
+      en:
+        name: Insecure `postMessage` Origin Handling
+        summary: "The cross-window anti-pattern of omitting strict `event.origin` allowlist checks in `window.addEventListener('message')` handlers, using weak substring checks (`.includes()`), or passing `targetOrigin: '*'` when transmitting sensitive tokens to iframes or popups."
+        prompt_example: "Audit all `window.postMessage` senders and listeners for origin bypasses: replace `targetOrigin: '*'` with the exact expected origin URL, validate `event.origin` against an exact-match allowlist Set and verify `event.source` before processing payloads, and parse `event.data` through a strict schema."
+      zh-Hant:
+        name: 不安全的 `postMessage` 來源驗證
+        summary: "跨視窗通訊的常見反模式：在 `window.addEventListener('message')` 處理器中漏掉嚴格的 `event.origin` 白名單比對、誤用寬鬆子字串檢查（`.includes()`），或在傳送敏感權杖時使用 `targetOrigin: '*'`。"
+        prompt_example: "請稽核所有 `window.postMessage` 發送端與監聽器的來源繞過風險：將 `targetOrigin: '*'` 改為精確的目標來源網址，接收端必須以完全比對白名單 Set 檢查 `event.origin` 並驗證 `event.source`，再透過嚴格綱要解析 `event.data`。"
+      ja:
+        name: 安全でない `postMessage` オリジン検証
+        summary: "`window.addEventListener('message')` で厳格な `event.origin` 完全一致チェックを省いたり `.includes()` 等の緩い判定を行ったり、機密トークン送信時に `targetOrigin: '*'` を指定してしまうクロスオリジン通信のアンチパターン。"
+        prompt_example: "すべての `window.postMessage` 送受信処理を監査してください。`targetOrigin: '*'` を正確な送信先オリジンURLへ置き換え、受信側では完全一致の許可リストSetで `event.origin` と `event.source` を検証したうえで `event.data` を厳格なスキーマでパースしてください。"
+
+  - id: oauth-mix-up-and-login-csrf
+    term: OAuth Mix-Up & Login CSRF
+    tags:
+      - security
+      - oauth
+      - failure-mode
+    related:
+      - pkce
+      - open-redirect-prevention
+      - oidc-discovery
+      - csrf-synchronizer-token
+    translations:
+      en:
+        name: OAuth Mix-Up & Login CSRF
+        summary: "Multi-provider OAuth failure modes where omitting an opaque session-bound `state` parameter allows attackers to force a victim into an attacker-controlled account (Login CSRF), or failing to verify the `iss` response parameter (RFC 9207) lets a rogue IdP steal authorization codes intended for another provider (Mix-Up)."
+        prompt_example: "Harden our multi-IdP OAuth callback handler against OAuth Mix-Up and Login CSRF: bind a cryptographic `state` and PKCE verifier to an `HttpOnly` cookie per authorization request, use distinct callback URLs per IdP, and verify that the callback `iss` parameter exactly matches the expected issuer from OIDC discovery."
+      zh-Hant:
+        name: OAuth 混淆攻擊（Mix-Up）與登入 CSRF
+        summary: "多身分提供者 OAuth 整合中的失效模式：缺少綁定工作階段的不透明 `state` 參數會讓攻擊者強迫受害者登入攻擊者帳號（登入 CSRF）；未驗證回呼 `iss` 參數（RFC 9207）則可能讓惡意 IdP 竊取原本要送給其他 IdP 的授權碼（Mix-Up）。"
+        prompt_example: "請強化多 IdP OAuth 回呼處理器以防範 OAuth Mix-Up 與登入 CSRF：每次授權請求將加密隨機 `state` 與 PKCE 驗證碼綁定至 `HttpOnly` Cookie、為每個 IdP 配置獨立回呼網址，並驗證回呼參數 `iss` 與 OIDC Discovery 的預期簽發者完全相符。"
+      ja:
+        name: OAuthミックスアップ攻撃とログインCSRF
+        summary: "セッションに紐づく不透明な `state` の欠如で被害者を攻撃者アカウントへ強制ログインさせるログインCSRFと、複数IdP環境で `iss` パラメータ（RFC 9207）を未検証なため別IdP宛ての認可コードを不正IdPへ送信してしまうミックスアップ攻撃。"
+        prompt_example: "マルチIdP対応のOAuthコールバック処理をOAuthミックスアップとログインCSRFから保護してください。認可リクエストごとに暗号論的 `state` とPKCE検証子を `HttpOnly` Cookieへ紐付け、IdPごとに個別のコールバックURLを使い、コールバックの `iss` が期待するIssuerと完全一致することを検証してください。"
+
+  - id: broken-function-level-authorization
+    term: Broken Function Level Authorization (BFLA)
+    tags:
+      - security
+      - authorization
+      - api
+    related:
+      - bola-idor-prevention
+      - rbac
+      - abac
+      - fail-closed-authorization
+      - authoritative-server
+      - contract-first-api
+    translations:
+      en:
+        name: Broken Function Level Authorization (BFLA)
+        summary: "An authorization failure mode (OWASP API5) where privileged endpoints, admin mutations, or alternate HTTP methods verify that the caller is authenticated but omit role or capability checks, letting regular users invoke administrative functions."
+        prompt_example: "Audit all `/api/admin/*` routes and GraphQL mutations for Broken Function Level Authorization (BFLA): move authorization checks into centralized declarative middleware applied at the router level with default-deny semantics, ensure every HTTP method handler checks explicit capabilities, and add negative integration tests invoking admin endpoints with a standard user token."
+      zh-Hant:
+        name: 功能層級授權失效（BFLA）
+        summary: "一種授權失效模式（OWASP API5）：高權限端點、管理員變更操作或替代 HTTP 方法只驗證呼叫者已登入，卻遺漏角色或功能權限檢查，導致一般使用者也能直接呼叫管理功能。"
+        prompt_example: "請稽核所有 `/api/admin/*` 路由與 GraphQL 變更操作是否存在功能層級授權失效（BFLA）：將授權檢查集中至路由層的宣告式預設拒絕中介軟體，確保每個 HTTP 方法處理器皆驗證明確權限，並補充以一般使用者權杖呼叫管理端點的負向整合測試。"
+      ja:
+        name: 機能レベル認可不備（BFLA）
+        summary: "管理用エンドポイントや特権ミューテーション、別HTTPメソッドにおいて認証済みかどうかの確認のみでロール・権限チェックが抜け落ち、一般ユーザーが管理機能を実行できてしまう認可障害モード（OWASP API5）。"
+        prompt_example: "すべての `/api/admin/*` ルートとGraphQLミューテーションについてBFLAを監査してください。認可チェックをデフォルト拒否のルーター層ミドルウェアへ集約し、全HTTPメソッドで明示的な権限を検証するとともに、一般ユーザートークンで管理APIを叩く異常系統合テストを追加してください。"
+
+  - id: secrets-in-build-artifacts
+    term: Secrets Leakage in Client Bundles & Image Layers
+    tags:
+      - security
+      - secrets
+      - anti-pattern
+    related:
+      - secrets-manager-injection
+      - secret-scanning-precommit
+      - multi-stage-docker-build
+      - pii-redaction-logging
+    translations:
+      en:
+        name: Secrets Leakage in Client Bundles & Image Layers
+        summary: "The build-pipeline anti-pattern of baking private credentials into frontend bundles (via `NEXT_PUBLIC_*` / `VITE_*` prefixes), public source maps, or Docker image layers (`ARG` / `ENV` / files deleted in a later `RUN` layer), where immutable build history preserves the secret even after deletion."
+        prompt_example: "Audit our frontend build and Dockerfile for secrets leakage in build artifacts: ensure private API keys never use `NEXT_PUBLIC_` or `VITE_` prefixes, disable public source-map uploads for sensitive routes, and replace `ARG NPM_TOKEN` in Dockerfiles with BuildKit `--mount=type=secret` so credentials never persist in image layers."
+      zh-Hant:
+        name: 建置產物與映像層密鑰外洩
+        summary: "建置管線中的常見反模式：將私密憑證編譯進前端套件（如誤用 `NEXT_PUBLIC_*`／`VITE_*` 前綴）、公開 Source Map 或 Docker 映像層（`ARG`／`ENV` 或在後續 `RUN` 層刪除的檔案），即使事後刪除仍會殘留於不可變的建置層歷史中。"
+        prompt_example: "請稽核前端建置與 Dockerfile 是否存在建置產物密鑰外洩：確認私有 API 金鑰絕不使用 `NEXT_PUBLIC_` 或 `VITE_` 前綴、停用敏感路由的公開 Source Map，並將 Dockerfile 中的 `ARG NPM_TOKEN` 改為 BuildKit `--mount=type=secret`，避免憑證永久殘留於映像層。"
+      ja:
+        name: クライアントバンドルおよびイメージ層へのシークレット漏洩
+        summary: "`NEXT_PUBLIC_*` / `VITE_*` プレフィックス経由のフロントエンドバンドル、公開ソースマップ、またはDockerイメージ層（`ARG`/`ENV` や後の `RUN` 層で削除したファイル）へ機密情報を焼き込んでしまい、不変なビルド履歴に残り続けるアンチパターン。"
+        prompt_example: "フロントエンドビルドとDockerfileのビルド成果物へのシークレット漏洩を監査してください。秘密APIキーに `NEXT_PUBLIC_` / `VITE_` プレフィックスを使わず、公開ソースマップを無効化し、Dockerfileの `ARG NPM_TOKEN` をBuildKitの `--mount=type=secret` へ置き換えてイメージ層に残らないようにしてください。"
+
+  - id: subdomain-takeover
+    term: Subdomain Takeover (Dangling DNS)
+    tags:
+      - security
+      - infrastructure
+      - edge-case
+    related:
+      - cors-strict-origin
+      - content-security-policy
+      - csrf-synchronizer-token
+      - drift-detection
+      - infrastructure-as-code
+    translations:
+      en:
+        name: Subdomain Takeover (Dangling DNS)
+        summary: "An infrastructure lifecycle failure mode where a DNS `CNAME` or `A` record remains pointed at a deprovisioned cloud resource (such as an S3 bucket, GitHub Pages site, or Azure App Service), letting an attacker claim the target, serve phishing content under your domain, and steal parent-domain cookies."
+        prompt_example: "Audit our DNS zones and IaC teardown scripts for Subdomain Takeover risk: remove `CNAME` and `A` records atomically before destroying backing cloud targets, avoid setting broad parent-domain cookies (`Domain=.example.com`), and add a scheduled CI check that flags any DNS record returning cloud-provider unclaimed-resource fingerprints."
+      zh-Hant:
+        name: 子網域接管（懸空 DNS 紀錄）
+        summary: "基礎設施生命週期失效模式：當底層雲端資源（如 S3 儲存貯體、GitHub Pages 或 Azure App Service）已刪除，但 DNS `CNAME`／`A` 紀錄仍未移除，使攻擊者可搶註該目標並以貴司受信任子網域散播釣魚內容或竊取主網域 Cookie。"
+        prompt_example: "請稽核 DNS 區域與 IaC 銷毀腳本的子網域接管風險：在銷毀底層雲端資源前先原子化移除對應的 `CNAME` 與 `A` 紀錄、避免設定過寬的父網域 Cookie（`Domain=.example.com`），並新增排程 CI 檢查以偵測指向未認領雲端資源的懸空 DNS。"
+      ja:
+        name: サブドメイン乗っ取り（ダングリングDNS）
+        summary: "削除済みのクラウド資源（S3バケット、GitHub Pages、Azure App Service等）を指すDNSの `CNAME` や `A` レコードが放置され、攻撃者がその資源を取得して正規ドメイン配下でフィッシング配信や親ドメインCookie窃取を行うインフラ障害モード。"
+        prompt_example: "DNSゾーンとIaC破棄スクリプトのサブドメイン乗っ取りリスクを監査してください。クラウド資源の破棄前に必ず `CNAME`/`A` レコードを削除し、広範な親ドメインCookie（`Domain=.example.com`）を避け、未取得クラウド資源を指すダングリングDNSを検知する定期CIチェックを追加してください。"

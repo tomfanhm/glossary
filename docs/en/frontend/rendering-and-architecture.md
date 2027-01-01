@@ -163,7 +163,7 @@ Isolate each dashboard widget in its own Error Boundary with a compact retry car
 
 **Tags:** `frontend` `resilience` `architecture`
 
-**Related Terms:** [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state)
+**Related Terms:** [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state) · [Silent Failure](../ui-ux/failure-modes-and-anti-patterns.md#silent-failure) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
 
 ---
 
@@ -179,7 +179,7 @@ Group the profile header and bio under one `<Suspense>` boundary with a skeleton
 
 **Tags:** `frontend` `async-ui` `rendering`
 
-**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen)
+**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner)
 
 ---
 

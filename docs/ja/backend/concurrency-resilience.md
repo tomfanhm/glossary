@@ -34,6 +34,10 @@ tags:
 - [べき等バックグラウンドジョブとチェックポイント再開 (Idempotent Background Jobs & Checkpointing)](#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
 - [定数メモリ・ストリーミングI/O (Constant-Memory Streaming I/O)](#定数メモリストリーミングio-constant-memory-streaming-io)
 - [デッドロック防止と正規ロック順序 (Deadlock Prevention & Canonical Lock Ordering)](#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering)
+- [スプリットブレインと古いリーダーの書き込み (Split-Brain & Stale Leader Writes)](#スプリットブレインと古いリーダーの書き込み-split-brain-stale-leader-writes)
+- [ヘッドオブライン（HoL）ブロッキング (Head-of-Line (HoL) Blocking)](#ヘッドオブラインholブロッキング-head-of-line-hol-blocking)
+- [クロックスキューと非単調ウォールクロックのバグ (Clock Skew & Non-Monotonic Wall-Clock Bugs)](#クロックスキューと非単調ウォールクロックのバグ-clock-skew-non-monotonic-wall-clock-bugs)
+- [イベントループ枯渇と非同期スレッドのブロッキング (Event Loop Starvation & Blocking Async Threads)](#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -97,7 +101,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `lifecycle`
 
-**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [レディネスプローブ](../devops/containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [Pod Disruption Budget（PDB）](../devops/containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment)
+**関連用語:** [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [レディネスプローブ](../devops/containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [Pod Disruption Budget（PDB）](../devops/containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [Pod終了とエンドポイント切り離しの競合状態](../devops/failure-modes-and-anti-patterns.md#pod終了とエンドポイント切り離しの競合状態-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）ドレインデッドロック](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdbドレインデッドロック-poddisruptionbudget-pdb-drain-deadlock)
 
 ---
 
@@ -145,7 +149,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `concurrency` `reliability`
 
-**関連用語:** [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [グレースフルシャットダウン](./concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [リクエストキャンセル（AbortController）](../frontend/state-and-data-fetching.md#リクエストキャンセルabortcontroller-request-cancellation-abortcontroller) · [並列ツール実行](../ai-engineering/agent-workflows.md#並列ツール実行-parallel-tool-execution)
+**関連用語:** [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [グレースフルシャットダウン](./concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [リクエストキャンセル（AbortController）](../frontend/state-and-data-fetching.md#リクエストキャンセルabortcontroller-request-cancellation-abortcontroller) · [並列ツール実行](../ai-engineering/agent-workflows.md#並列ツール実行-parallel-tool-execution) · [未待機非同期・オープンハンドルリーク](../testing/failure-modes-and-anti-patterns.md#未待機非同期オープンハンドルリーク-unawaited-async-open-handle-leak)
 
 ---
 
@@ -177,7 +181,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `distributed-systems`
 
-**関連用語:** [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding)
+**関連用語:** [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification)
 
 ---
 
@@ -225,7 +229,7 @@ Webhook取り込みパイプラインに上限500件の有界チャネルによ�
 
 **タグ:** `backend` `resilience` `architecture`
 
-**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [フィーチャーフラグ](../devops/deployment-and-release.md#フィーチャーフラグ-feature-flags) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain)
+**関連用語:** [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [Backend for Frontend（BFF）](./api-design.md#backend-for-frontendbff-backend-for-frontend-bff) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [フィーチャーフラグ](../devops/deployment-and-release.md#フィーチャーフラグ-feature-flags) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [LLMフォールバックチェーン](../ai-engineering/llm-integration.md#llmフォールバックチェーン-llm-fallback-chain) · [グレー障害（部分的・非対称劣化）](../devops/failure-modes-and-anti-patterns.md#グレー障害部分的非対称劣化-grey-failure-partial-asymmetric-degradation)
 
 ---
 
@@ -322,3 +326,67 @@ Kafkaコンシューマーにポイズンピル対策を導入し、デシリア
 **タグ:** `backend` `concurrency` `database` `reliability`
 
 **関連用語:** [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [決定論的並行テスト](../testing/reliability-and-test-quality.md#決定論的並行テスト-deterministic-concurrency-testing)
+
+---
+
+## スプリットブレインと古いリーダーの書き込み (Split-Brain & Stale Leader Writes)
+
+ネットワーク分断や長時間GC停止により2つのノードが同時にリーダーまたは排他リース保持者と誤認し、競合する書き込みでデータを破壊する分散障害。ストレージ側で単調増加フェンシングトークンを検証して防ぐ。
+
+**プロンプト例:**
+
+```text
+課金スケジューラのリーダーをスプリットブレイン対策で堅牢化してください。etcdのリース取得時に単調増加するepochを発行し、`epoch < current_epoch` のDB更新をすべて拒否する条件を追加してください。
+```
+
+**タグ:** `backend` `distributed-systems` `concurrency` `failure-mode`
+
+**関連用語:** [リーダー選出（Leader Election）](./concurrency-resilience.md#リーダー選出leader-election-leader-election) · [分散ロックとフェンシングトークン](./concurrency-resilience.md#分散ロックとフェンシングトークン-distributed-lock-fencing-tokens) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering)
+
+---
+
+## ヘッドオブライン（HoL）ブロッキング (Head-of-Line (HoL) Blocking)
+
+共有FIFOキューや順序付きパーティションの先頭に位置する1件の重いジョブや遅延メッセージが、後続の無関係な軽量処理すべての進行を止めてしまうボトルネック。
+
+**プロンプト例:**
+
+```text
+Webhook配信ワーカーのヘッドオブラインブロッキングを解消してください。応答の遅いリトライ対象を専用キューへ分離し、テナント別の公平キューイングを導入して他顧客への配信遅延を防いでください。
+```
+
+**タグ:** `backend` `concurrency` `performance` `failure-mode`
+
+**関連用語:** [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [ポイズンピル対策（Poison Pill Handling）](./concurrency-resilience.md#ポイズンピル対策poison-pill-handling-poison-pill-handling) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [ロードシェディング（負荷制限・間引き）](./concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding)
+
+---
+
+## クロックスキューと非単調ウォールクロックのバグ (Clock Skew & Non-Monotonic Wall-Clock Bugs)
+
+経過時間・タイムアウト・リース期限・分散順序の判定に単調クロックではなくウォールクロック（`Date.now()` 等）を使うことで、NTP時刻補正やノード間時刻ずれ時に負の経過時間や誤った期限切れ・更新上書きが起きる不具合。
+
+**プロンプト例:**
+
+```text
+レートリミッターとリース管理の非単調ウォールクロック依存を監査し、経過時間計測の `Date.now()` を `process.hrtime.bigint()` などの単調クロックへ置換し、分散順序付けには論理シーケンス番号を使ってください。
+```
+
+**タグ:** `backend` `concurrency` `distributed-systems` `edge-case`
+
+**関連用語:** [分散ロックとフェンシングトークン](./concurrency-resilience.md#分散ロックとフェンシングトークン-distributed-lock-fencing-tokens) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [フェイククロック／決定論的時刻制御](../testing/test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time) · [べき等バックグラウンドジョブとチェックポイント再開](./concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing) · [クロックスキューと証明書サイレント失効クリフ](../devops/failure-modes-and-anti-patterns.md#クロックスキューと証明書サイレント失効クリフ-clock-skew-silent-certificate-expiry-cliff) · [時刻・カレンダー境界フレーク](../testing/failure-modes-and-anti-patterns.md#時刻カレンダー境界フレーク-clock-calendar-boundary-flakiness)
+
+---
+
+## イベントループ枯渇と非同期スレッドのブロッキング (Event Loop Starvation & Blocking Async Threads)
+
+Node.js・Python `asyncio`・Tokio などの協調的非同期ランタイム上で同期I/O・巨大JSON解析・CPU集約的な暗号化や圧縮を直接実行し、同一ワーカー上の全リクエストやタイマー、ヘルスプローブを凍結させるアンチパターン。
+
+**プロンプト例:**
+
+```text
+Node.js APIのイベントループ枯渇を監査してください。PDF生成・`zlib` 圧縮・bcryptハッシュ化を上限付き `worker_threads` プールへオフロードし、`monitorEventLoopDelay` のp99遅延をPrometheusメトリクスとして公開してください。
+```
+
+**タグ:** `backend` `concurrency` `performance` `anti-pattern`
+
+**関連用語:** [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [構造化同時実行（Structured Concurrency）](./concurrency-resilience.md#構造化同時実行structured-concurrency-structured-concurrency) · [定数メモリ・ストリーミングI/O](./concurrency-resilience.md#定数メモリストリーミングio-constant-memory-streaming-io) · [ReDoS対策と有界正規表現](../security/hardening-and-supply-chain.md#redos対策と有界正規表現-redos-prevention-bounded-regex) · [CFS CPUスロットリング](../devops/failure-modes-and-anti-patterns.md#cfs-cpuスロットリング-cfs-cpu-throttling) · [Livenessプローブのデススパイラル（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#livenessプローブのデススパイラルアンチパターン-liveness-probe-death-spiral-anti-pattern)

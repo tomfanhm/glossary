@@ -65,7 +65,7 @@ tags:
 
 **標籤:** `devops` `observability` `tracing` `microservices`
 
-**相關術語:** [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [關聯 ID 傳遞](./observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability)
+**相關術語:** [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [關聯 ID 傳遞](./observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation) · [尾部與頭部採樣策略](./observability-and-sre.md#尾部與頭部採樣策略-tail-based-head-based-sampling) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [LLM 追蹤與跨度可觀測性](../ai-engineering/evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [執行軌跡評估](../ai-engineering/evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation)
 
 ---
 
@@ -241,7 +241,7 @@ Google SRE 提出的最精簡且全面的監控維度：延遲（Latency）、�
 
 **標籤:** `devops` `observability` `metrics` `performance`
 
-**相關術語:** [延遲直方圖百分位數（p50/p95/p99）](./observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation)
+**相關術語:** [延遲直方圖百分位數（p50/p95/p99）](./observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [OpenTelemetry（OTel）遙測埋點](./observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [無界代理扇出與成本暴衝](../ai-engineering/failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 

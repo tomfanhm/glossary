@@ -34,6 +34,10 @@ tags:
 - [Competing Consumers Pattern](#competing-consumers-pattern)
 - [At-Least-Once Delivery & Idempotent Consumer](#at-least-once-delivery-idempotent-consumer)
 - [Anti-Corruption Layer (ACL)](#anti-corruption-layer-acl)
+- [Dual-Write Inconsistency Anti-Pattern](#dual-write-inconsistency-anti-pattern)
+- [Distributed Monolith Anti-Pattern](#distributed-monolith-anti-pattern)
+- [Cache Penetration & Cache Avalanche](#cache-penetration-cache-avalanche)
+- [Out-of-Order Event Delivery & Stale Overwrite](#out-of-order-event-delivery-stale-overwrite)
 
 ---
 
@@ -209,7 +213,7 @@ Implement cache-aside for `getProductById(id)` using Redis with a 5-minute TTL p
 
 **Tags:** `backend` `architecture` `caching` `performance`
 
-**Related Terms:** [Write-Through & Write-Behind Caching](./system-architecture.md#write-through-write-behind-caching) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Stale-While-Revalidate (SWR)](../frontend/state-and-data-fetching.md#stale-while-revalidate-swr) · [Semantic Caching](../ai-engineering/llm-integration.md#semantic-caching)
+**Related Terms:** [Write-Through & Write-Behind Caching](./system-architecture.md#write-through-write-behind-caching) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Stale-While-Revalidate (SWR)](../frontend/state-and-data-fetching.md#stale-while-revalidate-swr) · [Semantic Caching](../ai-engineering/llm-integration.md#semantic-caching) · [Web Cache Poisoning & Cache Deception](../security/failure-modes-and-anti-patterns.md#web-cache-poisoning-cache-deception)
 
 ---
 
@@ -241,7 +245,7 @@ Harden our Redis cache wrapper against cache stampedes by adding +/-15% TTL jitt
 
 **Tags:** `backend` `architecture` `caching` `resilience`
 
-**Related Terms:** [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Rate Limiting](./api-design.md#rate-limiting)
+**Related Terms:** [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Rate Limiting](./api-design.md#rate-limiting) · [Autoscaler Thundering Herd & Cold-Start Oscillation](../devops/failure-modes-and-anti-patterns.md#autoscaler-thundering-herd-cold-start-oscillation)
 
 ---
 
@@ -273,7 +277,7 @@ Decouple `OrderPaid` side effects using pub/sub fan-out: publish one versioned `
 
 **Tags:** `backend` `architecture` `event-driven` `messaging`
 
-**Related Terms:** [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Webhook](./api-design.md#webhook)
+**Related Terms:** [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Webhook](./api-design.md#webhook) · [Unbounded Agentic Fan-Out (Token & Cost Explosion)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 
@@ -322,3 +326,67 @@ Create an Anti-Corruption Layer in `integrations/erp/acl.ts` that validates and 
 **Tags:** `backend` `architecture` `domain-modeling`
 
 **Related Terms:** [Hexagonal Architecture (Ports & Adapters)](./system-architecture.md#hexagonal-architecture-ports-adapters) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary)
+
+---
+
+## Dual-Write Inconsistency Anti-Pattern
+
+Writing sequentially to two independent stateful systems (such as PostgreSQL + Kafka or DB + Elasticsearch) in application code without atomic coordination, so a crash or transient network failure between writes leaves the two stores permanently diverged.
+
+**Prompt Example:**
+
+```text
+Audit `CheckoutService` for the dual-write inconsistency anti-pattern: remove the direct `kafka.publish()` call after `db.commit()` and replace it with a transactional outbox table or Debezium CDC stream.
+```
+
+**Tags:** `backend` `architecture` `distributed-systems` `anti-pattern`
+
+**Related Terms:** [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Change Data Capture (CDC)](./system-architecture.md#change-data-capture-cdc) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Saga Pattern (Orchestration & Choreography)](./system-architecture.md#saga-pattern-orchestration-choreography)
+
+---
+
+## Distributed Monolith Anti-Pattern
+
+Splitting a system into network-separated microservices that remain tightly coupled through synchronous RPC call chains, shared database tables, or lockstep releases—paying full distributed-systems latency and failure costs without independent deployability.
+
+**Prompt Example:**
+
+```text
+Refactor our `orders`, `pricing`, and `inventory` services to eliminate distributed monolith coupling: stop cross-service SQL joins against shared tables, replace synchronous RPC fan-out with domain events, or consolidate tightly coupled modules into a modular monolith.
+```
+
+**Tags:** `backend` `architecture` `microservices` `anti-pattern`
+
+**Related Terms:** [Modular Monolith](./system-architecture.md#modular-monolith) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Anti-Corruption Layer (ACL)](./system-architecture.md#anti-corruption-layer-acl) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern)
+
+---
+
+## Cache Penetration & Cache Avalanche
+
+Two cache failure modes beyond single-key stampedes: Cache Penetration occurs when repeated lookups for non-existent keys bypass the cache and hammer the database (fixed with negative caching or Bloom filters), while Cache Avalanche occurs when huge batches of keys share an identical TTL and expire simultaneously (fixed with TTL jitter).
+
+**Prompt Example:**
+
+```text
+Harden our Redis product cache against cache penetration and cache avalanche: store short-lived negative tombstones (`NOT_FOUND`, 60s TTL) for missing SKUs and add ±15% random jitter to every cache entry's TTL.
+```
+
+**Tags:** `backend` `caching` `resilience` `failure-mode`
+
+**Related Terms:** [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Rate Limiting](./api-design.md#rate-limiting) · [Autoscaler Thundering Herd & Cold-Start Oscillation](../devops/failure-modes-and-anti-patterns.md#autoscaler-thundering-herd-cold-start-oscillation) · [Semantic Cache False Hit](../ai-engineering/failure-modes-and-anti-patterns.md#semantic-cache-false-hit)
+
+---
+
+## Out-of-Order Event Delivery & Stale Overwrite
+
+A messaging edge case where retries, network jitter, or parallel consumers deliver an older state-change event after a newer one—causing naive consumers to overwrite fresh state with stale data unless guarded by monotonic version checks (`WHERE version < :event_version`).
+
+**Prompt Example:**
+
+```text
+Protect our order projection consumer from out-of-order event delivery and stale overwrites: include a monotonic `aggregate_version` on every event and make the SQL update conditional on `WHERE last_applied_version < $event_version`.
+```
+
+**Tags:** `backend` `event-driven` `distributed-systems` `edge-case`
+
+**Related Terms:** [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer) · [Transactional Inbox Pattern](./system-architecture.md#transactional-inbox-pattern) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub) · [Simulation Desync (Non-Determinism Drift)](../game-dev/failure-modes.md#simulation-desync-non-determinism-drift)

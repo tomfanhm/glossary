@@ -49,7 +49,7 @@ API利用者（コンシューマー）が実際に依存するエンドポイ�
 
 **タグ:** `testing` `contract-testing` `microservices`
 
-**関連用語:** [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [OpenAPI／スキーマ契約検証](./boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design)
+**関連用語:** [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [OpenAPI／スキーマ契約検証](./boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [意図しない破壊的スキーマ変更](../backend/api-design.md#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
 
 ---
 
@@ -81,7 +81,7 @@ HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract
 
 **タグ:** `testing` `contract-testing` `api`
 
-**関連用語:** [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457)
+**関連用語:** [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [意図しない破壊的スキーマ変更](../backend/api-design.md#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
 
 ---
 
@@ -209,7 +209,7 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 
 **タグ:** `testing` `combinatorial` `test-design`
 
-**関連用語:** [同値分割法](./boundary-and-contract-testing.md#同値分割法-equivalence-partitioning) · [テーブル駆動テスト](./test-architecture.md#テーブル駆動テスト-table-driven-testing)
+**関連用語:** [同値分割法](./boundary-and-contract-testing.md#同値分割法-equivalence-partitioning) · [テーブル駆動テスト](./test-architecture.md#テーブル駆動テスト-table-driven-testing) · [フィーチャーフラグ負債と組み合わせ爆発（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#フィーチャーフラグ負債と組み合わせ爆発アンチパターン-feature-flag-debt-combinatorial-explosion-anti-pattern)
 
 ---
 
@@ -305,7 +305,7 @@ AST・生成SQL・エラー構造・限定DOMサブツリーなどの小さく�
 
 **タグ:** `testing` `ui` `e2e`
 
-**関連用語:** [構造スナップショットテスト](./boundary-and-contract-testing.md#構造スナップショットテスト-structural-snapshot-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [自動アクセシビリティテスト](./boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [CLS（累積レイアウトシフト）対策](../frontend/performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing)
+**関連用語:** [構造スナップショットテスト](./boundary-and-contract-testing.md#構造スナップショットテスト-structural-snapshot-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [自動アクセシビリティテスト](./boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [CLS（累積レイアウトシフト）対策](../frontend/performance.md#cls累積レイアウトシフト対策-cumulative-layout-shift-cls-prevention) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [エッジケースUIストレステスト](../ui-ux/information-architecture-and-systems.md#エッジケースuiストレステスト-edge-case-ui-stress-testing) · [ローディングフリッカー（スピナーのちらつき）](../ui-ux/failure-modes-and-anti-patterns.md#ローディングフリッカースピナーのちらつき-loading-state-flicker-flash-of-spinner)
 
 ---
 
@@ -321,4 +321,4 @@ AST・生成SQL・エラー構造・限定DOMサブツリーなどの小さく�
 
 **タグ:** `testing` `accessibility` `ui`
 
-**関連用語:** [ビジュアルリグレッションテスト](./boundary-and-contract-testing.md#ビジュアルリグレッションテスト-visual-regression-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [タッチターゲットサイズ](../ui-ux/information-architecture-and-systems.md#タッチターゲットサイズ-touch-target-sizing)
+**関連用語:** [ビジュアルリグレッションテスト](./boundary-and-contract-testing.md#ビジュアルリグレッションテスト-visual-regression-testing) · [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [色に依存しないシグニファイア](../ui-ux/information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [タッチターゲットサイズ](../ui-ux/information-architecture-and-systems.md#タッチターゲットサイズ-touch-target-sizing) · [DivスープとARIA過剰設計（ARIA第一原則違反）](../frontend/failure-modes-and-anti-patterns.md#divスープとaria過剰設計aria第一原則違反-div-soup-aria-over-engineering-first-rule-of-aria-violation)

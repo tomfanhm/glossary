@@ -255,7 +255,7 @@ Add `topologySpreadConstraints` and preferred `podAntiAffinity` on `topology.kub
 
 **Tags:** `devops` `kubernetes` `scheduling` `availability`
 
-**Related Terms:** [Pod Disruption Budget (PDB)](./containers-and-orchestration.md#pod-disruption-budget-pdb) · [Leader Election](../backend/concurrency-resilience.md#leader-election)
+**Related Terms:** [Pod Disruption Budget (PDB)](./containers-and-orchestration.md#pod-disruption-budget-pdb) · [Leader Election](../backend/concurrency-resilience.md#leader-election) · [Split-Brain & Stale Leader Writes](../backend/concurrency-resilience.md#split-brain-stale-leader-writes)
 
 ---
 
@@ -287,4 +287,4 @@ Pin all `FROM` base images in our Dockerfiles and Helm `values.yaml` using immut
 
 **Tags:** `devops` `containers` `supply-chain` `reproducibility`
 
-**Related Terms:** [Distroless Image](./containers-and-orchestration.md#distroless-image) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom)
+**Related Terms:** [Distroless Image](./containers-and-orchestration.md#distroless-image) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Silent Model Drift (Unpinned Snapshot Mutation)](../ai-engineering/failure-modes-and-anti-patterns.md#silent-model-drift-unpinned-snapshot-mutation)

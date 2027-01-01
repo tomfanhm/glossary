@@ -243,7 +243,7 @@ tags:
 
 **標籤:** `frontend` `forms` `typescript`
 
-**相關術語:** [受控與非受控表單輸入](./state-and-data-fetching.md#受控與非受控表單輸入-controlled-vs-uncontrolled-inputs) · [行內驗證](../ui-ux/interaction-patterns.md#行內驗證-inline-validation) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization)
+**相關術語:** [受控與非受控表單輸入](./state-and-data-fetching.md#受控與非受控表單輸入-controlled-vs-uncontrolled-inputs) · [行內驗證](../ui-ux/interaction-patterns.md#行內驗證-inline-validation) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [過早驗證（早獎勵、晚懲罰原則）](../ui-ux/failure-modes-and-anti-patterns.md#過早驗證早獎勵晚懲罰原則-premature-validation-reward-early-punish-late) · [未儲存變更遺失（髒狀態防護）](../ui-ux/failure-modes-and-anti-patterns.md#未儲存變更遺失髒狀態防護-unsaved-changes-loss-dirty-state-guard)
 
 ---
 
@@ -291,7 +291,7 @@ tags:
 
 **標籤:** `frontend` `browser-api` `state-management`
 
-**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange)
+**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [不安全的 `postMessage` 來源驗證](../security/failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling)
 
 ---
 
@@ -323,7 +323,7 @@ tags:
 
 **標籤:** `frontend` `offline` `resilience`
 
-**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [樂觀 UI](./performance.md#樂觀-ui-optimistic-ui) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [自動儲存與狀態指示](../ui-ux/interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [網路層攔截模擬](../testing/test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking)
+**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [樂觀 UI](./performance.md#樂觀-ui-optimistic-ui) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [自動儲存與狀態指示](../ui-ux/interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [網路層攔截模擬](../testing/test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [冪等性測試](../testing/boundary-and-contract-testing.md#冪等性測試-idempotency-testing)
 
 ---
 
@@ -355,4 +355,4 @@ tags:
 
 **標籤:** `frontend` `realtime` `resilience`
 
-**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [離線變更佇列](./state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [可靠 UDP（自訂可靠性傳輸層）](../game-dev/networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer)
+**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [離線變更佇列](./state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [可靠 UDP（自訂可靠性傳輸層）](../game-dev/networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)

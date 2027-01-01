@@ -187,6 +187,8 @@ terms:
     related:
       - suspense-boundary
       - actionable-error-state
+      - silent-failure
+      - partial-failure-ui
     translations:
       en:
         name: Error Boundary
@@ -212,6 +214,7 @@ terms:
       - selective-hydration
       - error-boundary
       - skeleton-screen
+      - loading-flicker
     translations:
       en:
         name: Suspense Boundary

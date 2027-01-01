@@ -255,7 +255,7 @@ tags:
 
 **標籤:** `devops` `kubernetes` `scheduling` `availability`
 
-**相關術語:** [Pod 中斷預算（PDB）](./containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [領導者選舉（Leader Election）](../backend/concurrency-resilience.md#領導者選舉leader-election-leader-election)
+**相關術語:** [Pod 中斷預算（PDB）](./containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [領導者選舉（Leader Election）](../backend/concurrency-resilience.md#領導者選舉leader-election-leader-election) · [腦裂與過期主節點寫入](../backend/concurrency-resilience.md#腦裂與過期主節點寫入-split-brain-stale-leader-writes)
 
 ---
 
@@ -287,4 +287,4 @@ tags:
 
 **標籤:** `devops` `containers` `supply-chain` `reproducibility`
 
-**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom)
+**相關術語:** [無發行版極簡映像檔](./containers-and-orchestration.md#無發行版極簡映像檔-distroless-image) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [靜默模型漂移（未鎖定快照變動）](../ai-engineering/failure-modes-and-anti-patterns.md#靜默模型漂移未鎖定快照變動-silent-model-drift-unpinned-snapshot-mutation)

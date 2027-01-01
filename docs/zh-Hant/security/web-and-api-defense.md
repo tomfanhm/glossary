@@ -49,7 +49,7 @@ tags:
 
 **標籤:** `security` `web` `xss`
 
-**相關術語:** [情境感知輸出編碼與 HTML 淨化](./web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri) · [水合](../frontend/rendering-and-architecture.md#水合-hydration)
+**相關術語:** [情境感知輸出編碼與 HTML 淨化](./web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri) · [水合](../frontend/rendering-and-architecture.md#水合-hydration) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](../frontend/failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof)
 
 ---
 
@@ -225,7 +225,7 @@ tags:
 
 **標籤:** `security` `filesystem` `api`
 
-**相關術語:** [安全檔案上傳驗證與沙箱隔離](./web-and-api-defense.md#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention)
+**相關術語:** [安全檔案上傳驗證與沙箱隔離](./web-and-api-defense.md#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [沙盒／虛擬檔案系統測試](../testing/test-doubles-and-isolation.md#沙盒虛擬檔案系統測試-sandboxed-virtual-filesystem-testing)
 
 ---
 
@@ -241,7 +241,7 @@ tags:
 
 **標籤:** `security` `graphql` `api`
 
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching)
+**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching) · [無界回應集合與負載放大](../backend/api-design.md#無界回應集合與負載放大-unbounded-collection-payload-amplification)
 
 ---
 
@@ -321,4 +321,4 @@ tags:
 
 **標籤:** `security` `web` `supply-chain`
 
-**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [資源提示](../frontend/performance.md#資源提示-resource-hints)
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [資源提示](../frontend/performance.md#資源提示-resource-hints) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](../frontend/failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof)

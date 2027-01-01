@@ -129,7 +129,7 @@ Update our agent benchmark runner to execute each test case 5 independent trials
 
 **Tags:** `ai-engineering` `evaluation` `agents`
 
-**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Sampling Parameters](./llm-integration.md#sampling-parameters) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)
+**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Sampling Parameters](./llm-integration.md#sampling-parameters) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine) · [Flaky Retry Masking](../testing/failure-modes-and-anti-patterns.md#flaky-retry-masking)
 
 ---
 
@@ -177,7 +177,7 @@ Protect our email-triage agent against indirect prompt injection by treating fet
 
 **Tags:** `ai-engineering` `security` `rag` `agents`
 
-**Related Terms:** [Prompt Injection Defense](./evaluation-and-guardrails.md#prompt-injection-defense) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [SSRF Prevention & Egress Allowlisting](../security/web-and-api-defense.md#ssrf-prevention-egress-allowlisting)
+**Related Terms:** [Prompt Injection Defense](./evaluation-and-guardrails.md#prompt-injection-defense) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [SSRF Prevention & Egress Allowlisting](../security/web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [Second-Order Injection](../security/failure-modes-and-anti-patterns.md#second-order-injection)
 
 ---
 
@@ -257,7 +257,7 @@ Extract all hardcoded system prompts into a typed prompt registry (`prompts/<nam
 
 **Tags:** `ai-engineering` `operations` `governance`
 
-**Related Terms:** [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [Shadow Evaluation](./evaluation-and-guardrails.md#shadow-evaluation)
+**Related Terms:** [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [Shadow Evaluation](./evaluation-and-guardrails.md#shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
 
 ---
 
@@ -321,4 +321,4 @@ Implement calibrated abstention in our compliance Q&A bot: if the top reranked c
 
 **Tags:** `ai-engineering` `guardrails` `reliability`
 
-**Related Terms:** [Faithfulness & Groundedness Eval](./evaluation-and-guardrails.md#faithfulness-groundedness-eval) · [Hallucination Detection](./evaluation-and-guardrails.md#hallucination-detection) · [Logprobs](./llm-integration.md#logprobs)
+**Related Terms:** [Faithfulness & Groundedness Eval](./evaluation-and-guardrails.md#faithfulness-groundedness-eval) · [Hallucination Detection](./evaluation-and-guardrails.md#hallucination-detection) · [Logprobs](./llm-integration.md#logprobs) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)

@@ -255,7 +255,7 @@ DeploymentにInitコンテナ（Init Container）を追加し、PostgreSQLへの
 
 **タグ:** `devops` `kubernetes` `scheduling` `availability`
 
-**関連用語:** [Pod Disruption Budget（PDB）](./containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [リーダー選出（Leader Election）](../backend/concurrency-resilience.md#リーダー選出leader-election-leader-election)
+**関連用語:** [Pod Disruption Budget（PDB）](./containers-and-orchestration.md#pod-disruption-budgetpdb-pod-disruption-budget-pdb) · [リーダー選出（Leader Election）](../backend/concurrency-resilience.md#リーダー選出leader-election-leader-election) · [スプリットブレインと古いリーダーの書き込み](../backend/concurrency-resilience.md#スプリットブレインと古いリーダーの書き込み-split-brain-stale-leader-writes)
 
 ---
 
@@ -287,4 +287,4 @@ Dockerfileの全 `FROM` ベースイメージとHelmの `values.yaml` を可変�
 
 **タグ:** `devops` `containers` `supply-chain` `reproducibility`
 
-**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom)
+**関連用語:** [ディストロレスイメージ](./containers-and-orchestration.md#ディストロレスイメージ-distroless-image) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [サイレントモデルドリフト（未固定スナップショット変動）](../ai-engineering/failure-modes-and-anti-patterns.md#サイレントモデルドリフト未固定スナップショット変動-silent-model-drift-unpinned-snapshot-mutation)

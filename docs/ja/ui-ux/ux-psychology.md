@@ -130,7 +130,7 @@ tags:
 
 **タグ:** `ux-psychology` `perceived-performance` `feedback`
 
-**関連用語:** [スケルトンスクリーン](./interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [知覚パフォーマンス](./ux-psychology.md#知覚パフォーマンス-perceived-performance)
+**関連用語:** [スケルトンスクリーン](./interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [知覚パフォーマンス](./ux-psychology.md#知覚パフォーマンス-perceived-performance) · [INP（Interaction to Next Paint）最適化](../frontend/performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [初回トークン到達時間（TTFT）](../ai-engineering/llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft)
 
 ---
 
@@ -258,7 +258,7 @@ tags:
 
 **タグ:** `ux-psychology` `safety` `forms`
 
-**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults)
+**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults) · [二重送信レース（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#二重送信レースdouble-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 

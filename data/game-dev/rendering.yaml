@@ -251,6 +251,7 @@ terms:
     related:
       - draw-call-batching
       - object-pooling
+      - gpu-composited-animations
     translations:
       en:
         name: GPU Compute Particles
@@ -320,6 +321,7 @@ terms:
     related:
       - frame-budget-profiling
       - fixed-timestep-accumulator
+      - request-animation-frame
     translations:
       en:
         name: Swapchain Buffering & Frame Pacing

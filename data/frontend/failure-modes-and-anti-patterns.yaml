@@ -1,0 +1,505 @@
+domain: frontend
+topic: failure-modes-and-anti-patterns
+title:
+  en: Frontend Failure Modes, Edge Cases & Anti-Patterns
+  zh-Hant: 前端失效模式、邊界案例與反模式
+  ja: フロントエンドの障害モード・エッジケース・アンチパターン
+description:
+  en: Subtle runtime failure modes, browser quirks, concurrency traps, and architectural anti-patterns that break production web applications when left unguarded.
+  zh-Hant: 容易在線上環境引發隱性缺陷的執行期失效模式、瀏覽器邊界行為、併發陷阱與前端反模式。
+  ja: 本番Webアプリケーションで深刻な不具合を引き起こしやすい実行時障害モード、ブラウザ固有のエッジケース、並行処理の罠、設計アンチパターン。
+terms:
+  - id: stale-closure
+    term: Stale Closure
+    tags:
+      - frontend
+      - state-management
+      - failure-mode
+    related:
+      - memory-leak-cleanup
+      - abort-controller-cancellation
+      - effect-cascade
+    translations:
+      en:
+        name: Stale Closure
+        summary: "A bug where an event listener, timer, WebSocket callback, or effect captures an outdated lexical binding of state or props from an earlier render and silently executes against stale values."
+        prompt_example: "Audit `useAutoSave` for stale closures: replace the `setInterval` callback's direct read of `draftContent` with a synced ref or functional state updater so autosave never overwrites newer edits with an initial-render snapshot."
+      zh-Hant:
+        name: 過期閉包（Stale Closure）
+        summary: "事件監聽器、計時器、WebSocket 回呼或 Effect 捕獲了前一次渲染時的舊狀態或屬性參考，導致後續執行時靜默使用過期資料的缺陷。"
+        prompt_example: "請檢查 `useAutoSave` 是否存在過期閉包（Stale Closure）：將 `setInterval` 回呼中直接讀取 `draftContent` 的寫法改為同步的 ref 或函式式更新器，避免自動存檔用初始快照覆蓋最新編輯內容。"
+      ja:
+        name: ステールクロージャ（Stale Closure）
+        summary: "イベントリスナーやタイマー、WebSocketコールバック、Effectが過去レンダー時の古いstateやpropsをクロージャに閉じ込め、気づかないうちに古い値で処理を実行してしまう不具合。"
+        prompt_example: "`useAutoSave` のステールクロージャ（Stale Closure）を監査し、`setInterval` 内で `draftContent` を直接参照する箇所を最新値同期用のrefまたは関数型アップデータへ置き換えて、古いスナップショットで最新編集を上書きしないようにしてください。"
+
+  - id: concurrent-ui-tearing
+    term: Concurrent UI Tearing
+    tags:
+      - frontend
+      - concurrency
+      - failure-mode
+    related:
+      - selective-hydration
+      - selector-subscription
+      - atomic-state
+    translations:
+      en:
+        name: Concurrent UI Tearing
+        summary: "A visual inconsistency in concurrent rendering where an external mutable store changes mid-render, causing different components in the same committed frame to display mismatched versions of the same state."
+        prompt_example: "Eliminate concurrent UI tearing in our custom store hook by migrating manual `subscribe` + `useState` wiring to `useSyncExternalStore` with a cached immutable snapshot and a deterministic `getServerSnapshot`."
+      zh-Hant:
+        name: 併發渲染畫面撕裂（Concurrent UI Tearing）
+        summary: "在可中斷的併發渲染過程中，外部可變狀態於渲染中途被修改，導致同一個提交畫面中不同元件顯示出彼此矛盾的狀態版本。"
+        prompt_example: "請修正自訂狀態 Hook 的併發渲染畫面撕裂（Concurrent UI Tearing）：將手動的 `subscribe` 搭配 `useState` 改寫為 `useSyncExternalStore`，並提供快取的不可變快照與穩定的 `getServerSnapshot`。"
+      ja:
+        name: 並行レンダリング時のUIティアリング（Tearing）
+        summary: "中断可能な並行レンダリング中に外部の可変ストアが更新され、同一フレーム内の別々のコンポーネントが同じ状態の異なるバージョンを描画してしまう不整合現象。"
+        prompt_example: "カスタムストアHookのUIティアリング（Concurrent UI Tearing）を解消してください。手動の `subscribe` + `useState` 実装を `useSyncExternalStore` へ移行し、キャッシュ済みイミュータブルスナップショットと決定的な `getServerSnapshot` を渡してください。"
+
+  - id: effect-cascade
+    term: Effect Cascade (Render-Effect Waterfall)
+    tags:
+      - frontend
+      - rendering
+      - anti-pattern
+    related:
+      - derived-state
+      - stale-closure
+      - interaction-to-next-paint
+    translations:
+      en:
+        name: Effect Cascade (Render-Effect Waterfall)
+        summary: "An anti-pattern where reactive effects synchronize derived values or chain `setState` calls across multiple commit cycles, triggering redundant renders, intermediate inconsistent frames, and infinite update loops."
+        prompt_example: "Refactor `CheckoutForm` to eliminate the effect cascade: remove the three chained `useEffect` hooks that sync `subtotal`, `tax`, and `isEligible`, and compute them synchronously as derived state during render."
+      zh-Hant:
+        name: Effect 連鎖更新（Effect Cascade）
+        summary: "在 Effect 中同步衍生狀態或串接多次 `setState`，迫使框架跨越數個提交週期重複渲染，造成多餘重繪、短暫不一致畫面甚至無限迴圈的反模式。"
+        prompt_example: "請重構 `CheckoutForm` 以消除 Effect 連鎖更新（Effect Cascade）：移除用來同步 `subtotal`、`tax` 與 `isEligible` 的三個串聯 `useEffect`，改在渲染期間直接計算衍生狀態。"
+      ja:
+        name: Effectカスケード（連鎖再レンダー）
+        summary: "派生状態の同期や連鎖的な `setState` をEffect内で行うことで複数コミットサイクルにまたがる無駄な再レンダー、一時的な不整合フレーム、無限更新ループを引き起こすアンチパターン。"
+        prompt_example: "`CheckoutForm` のEffectカスケード（Effect Cascade）を解消してください。`subtotal`・`tax`・`isEligible` を連鎖更新している3つの `useEffect` を削除し、レンダー中に同期的な派生状態として計算してください。"
+
+  - id: inline-component-definition
+    term: Inline Component Definition Anti-Pattern
+    tags:
+      - frontend
+      - rendering
+      - anti-pattern
+    related:
+      - reconciliation
+      - focus-restoration
+      - memoization
+    translations:
+      en:
+        name: Inline Component Definition Anti-Pattern
+        summary: "Defining a child component function inside a parent component's render body so its reference changes on every render, forcing full unmount/remount cycles that destroy DOM state, input focus, and CSS transitions."
+        prompt_example: "Fix the input focus loss in `SettingsModal` by hoisting the inline `FieldRow` component definition out to module scope and passing callbacks via props so reconciliation preserves DOM node identity across renders."
+      zh-Hant:
+        name: 渲染內聯元件定義反模式（Inline Component Definition）
+        summary: "在父元件的渲染函式內部宣告子元件，導致每次渲染都產生新的函式參考，迫使框架整個卸載並重建子樹，進而遺失輸入焦點、內部狀態與 CSS 轉場效果。"
+        prompt_example: "請修復 `SettingsModal` 每次輸入就遺失焦點的問題：將定義在渲染函式內部的 `FieldRow` 元件提升至模組頂層（避免 Inline Component Definition），改以 props 傳入回呼以保留 DOM 節點識別。"
+      ja:
+        name: インラインコンポーネント定義アンチパターン
+        summary: "親コンポーネントのレンダー本体内で子コンポーネント関数を定義してしまう反パターン。毎回新しい関数参照が生成されるため、レンダーごとに強制アンマウント＆再マウントが発生し、入力フォーカスや内部状態、CSSトランジションが失われる。"
+        prompt_example: "`SettingsModal` で入力のたびにフォーカスが外れる不具合を修正してください。レンダー内で定義されている `FieldRow` をモジュールトップレベルへ引き上げ（Inline Component Definition の解消）、props経由で値を渡してDOM同一性を維持してください。"
+
+  - id: context-blast-radius
+    term: Context Re-Render Blast Radius
+    tags:
+      - frontend
+      - state-management
+      - anti-pattern
+    related:
+      - selector-subscription
+      - atomic-state
+      - memoization
+    translations:
+      en:
+        name: Context Re-Render Blast Radius
+        summary: "Packing unrelated or high-frequency state (such as hover coordinates, form drafts, and auth user) into a single unsplit Context provider, forcing every consuming subtree to re-render whenever any field changes."
+        prompt_example: "Shrink the context re-render blast radius in `AppProvider`: split static dispatch/actions from volatile state into separate providers, memoize provider values, or migrate hot fields like `activeTab` to a selector-based store."
+      zh-Hant:
+        name: Context 重繪爆炸半徑（Context Blast Radius）
+        summary: "將互不相關或高頻變動的狀態（如游標座標、表單草稿與登入資訊）塞進單一未拆分的 Context Provider，導致任一欄位更新就觸發所有訂閱子樹全面重繪的反模式。"
+        prompt_example: "請縮小 `AppProvider` 的 Context 重繪爆炸半徑（Context Blast Radius）：將穩定的 dispatch 函式與高頻變動狀態拆分為獨立 Provider 並記憶化 value，或將 `activeTab` 等熱點欄位改用選擇器訂閱。"
+      ja:
+        name: Context再レンダー爆風範囲（Context Blast Radius）
+        summary: "無関係な状態や高頻度で変わる値（ホバー座標・フォーム下書き・認証ユーザー等）を単一のContextプロバイダに詰め込み、1つの変更で全コンシューマー配下を再レンダーさせてしまうアンチパターン。"
+        prompt_example: "`AppProvider` のContext再レンダー爆風範囲（Context Blast Radius）を縮小してください。変化しないdispatchと高頻度更新のstateを別Providerへ分離してvalueをメモ化するか、`activeTab` をセレクタ購読ストアへ移行してください。"
+
+  - id: zombie-child-problem
+    term: Zombie Child Problem
+    tags:
+      - frontend
+      - state-management
+      - failure-mode
+    related:
+      - normalized-state
+      - selector-subscription
+      - concurrent-ui-tearing
+    translations:
+      en:
+        name: Zombie Child Problem
+        summary: "A state-subscription race where a child component's store listener runs before its parent re-renders to unmount it after an entity is deleted, causing selectors to throw on missing records referenced by stale props."
+        prompt_example: "Guard `TaskCard`'s store selector against the zombie child problem: return `null` safely when `state.tasksById[props.taskId]` is missing during deletion commits instead of dereferencing `task.title` directly."
+      zh-Hant:
+        name: 殭屍子元件問題（Zombie Child Problem）
+        summary: "在外部狀態訂閱中，當某筆實體遭刪除時，子元件的監聽器早於父元件將其卸載前先一步執行，導致子元件以過期 props 查詢已不存在的資料而拋出例外。"
+        prompt_example: "請為 `TaskCard` 的狀態選擇器防範殭屍子元件問題（Zombie Child Problem）：當刪除任務提交期間 `state.tasksById[props.taskId]` 已不存在時，安全回傳 `null` 而非直接存取 `task.title`。"
+      ja:
+        name: ゾンビ子コンポーネント問題（Zombie Child Problem）
+        summary: "エンティティ削除時に親が子コンポーネントをアンマウントするより先に子のストア購読リスナーが発火し、古いpropsのIDで削除済みレコードを参照してクラッシュする競合不具合。"
+        prompt_example: "`TaskCard` のストアセレクタでゾンビ子コンポーネント問題（Zombie Child Problem）を防いでください。削除コミット中に `state.tasksById[props.taskId]` が存在しない場合は `task.title` を直接参照せず安全に `null` を返してください。"
+
+  - id: optimistic-rollback-desync
+    term: Optimistic Update Rollback Desync
+    tags:
+      - frontend
+      - state-management
+      - failure-mode
+    related:
+      - optimistic-ui
+      - double-submit-race
+      - idempotency
+      - optimistic-rollback-jank
+      - optimistic-locking
+    translations:
+      en:
+        name: Optimistic Update Rollback Desync
+        summary: "A failure mode where overlapping concurrent optimistic mutations restore an outdated whole-state snapshot on error, clobbering newer valid mutations or leaving orphaned temporary IDs behind."
+        prompt_example: "Fix the optimistic rollback desync in `useToggleBookmark`: track mutations per item ID and apply targeted inverse patches or invalidate the query on settle instead of restoring a stale full-list snapshot that overwrites concurrent edits."
+      zh-Hant:
+        name: 樂觀更新回滾不同步（Optimistic Rollback Desync）
+        summary: "當多個樂觀更新併發重疊且先發出的請求失敗時，若直接還原請求前的整份狀態快照，會意外覆蓋後續已成功的合法變更或殘留幽靈暫時 ID。"
+        prompt_example: "請修復 `useToggleBookmark` 的樂觀更新回滾不同步（Optimistic Rollback Desync）：改以項目 ID 追蹤單筆變更並套用精準反向補丁或於 settle 時重新驗證快取，不要直接覆寫整份舊清單快照。"
+      ja:
+        name: 楽観的更新のロールバック不整合
+        summary: "複数の楽観的ミューテーションが並行して重なった際、先の失敗時に古い全体スナップショットを丸ごと復元してしまい、後続の正常な更新を上書きしたり仮IDの孤立レコードを残したりする障害モード。"
+        prompt_example: "`useToggleBookmark` の楽観的更新ロールバック不整合（Optimistic Rollback Desync）を修正してください。全体スナップショット復元をやめ、アイテムID単位の逆パッチ適用と settle 時の再検証で並行更新を壊さないようにしてください。"
+
+  - id: double-submit-race
+    term: Double-Submit & Duplicate Mutation Race
+    tags:
+      - frontend
+      - concurrency
+      - failure-mode
+    related:
+      - idempotency
+      - optimistic-rollback-desync
+      - ui-state-machine
+      - idempotency-testing
+      - disabled-button-mystery
+    translations:
+      en:
+        name: Double-Submit & Duplicate Mutation Race
+        summary: "A race condition where rapid double-clicks, held Enter keys, or flaky retries fire duplicate non-idempotent requests before async UI state disables the trigger, creating duplicate orders or charges."
+        prompt_example: "Prevent double-submit races on the checkout button by adding a synchronous ref lock before awaiting `submitOrder`, attaching a stable client-generated `Idempotency-Key` header per attempt, and setting `aria-disabled=\"true\"` so keyboard focus is preserved."
+      zh-Hant:
+        name: 重複提交競態（Double-Submit Race）
+        summary: "快速連點、長按 Enter 鍵或不穩網路重試在非同步狀態尚未停用按鈕前就送出多筆非冪等請求，導致重複建立訂單或重複扣款的競態缺陷。"
+        prompt_example: "請在結帳按鈕防範重複提交競態（Double-Submit Race）：在呼叫 `submitOrder` 前先以同步 ref 鎖定送出狀態、為每次嘗試附上穩定的 `Idempotency-Key` 標頭，並以 `aria-disabled=\"true\"` 保留鍵盤焦點。"
+      ja:
+        name: 二重送信レース（Double-Submit Race）
+        summary: "素早い連打やEnter長押し、不安定な回線での再試行により、非同期UI状態がボタンを無効化する前に非冪等なリクエストが重複送信され、二重注文や二重課金を招く競合状態。"
+        prompt_example: "決済ボタンの二重送信レース（Double-Submit Race）を防いでください。`submitOrder` 呼び出し前に同期的なrefロックを掛け、試行ごとの `Idempotency-Key` ヘッダーを付与し、フォーカスを失わない `aria-disabled=\"true\"` を設定してください。"
+
+  - id: chunk-load-error
+    term: Stale Deployment Chunk Load Error
+    tags:
+      - frontend
+      - bundling
+      - failure-mode
+    related:
+      - code-splitting
+      - error-boundary
+      - suspense-boundary
+      - zero-downtime-deployment
+      - poisoned-rollback-schema-skew
+    translations:
+      en:
+        name: Stale Deployment Chunk Load Error
+        summary: "A production SPA failure where an already-open tab dynamically imports an old content-hashed JS chunk deleted by a newer deployment, causing 404 or HTML-MIME errors that crash route navigation."
+        prompt_example: "Add a bounded recovery handler for stale deployment chunk load errors: catch `ChunkLoadError` / dynamic import failures in the router error boundary, reload the page at most once per session via `sessionStorage`, and show a manual refresh fallback if it still fails."
+      zh-Hant:
+        name: 舊版部署分塊載入錯誤（Chunk Load Error）
+        summary: "新版本部署並替換內容雜湊檔名後，仍開啟舊分頁的使用者觸發延遲載入路由，向已失效的舊 JS 分塊發出請求而收到 404 或 HTML 回退回應，導致頁面導覽崩潰。"
+        prompt_example: "請為舊版部署分塊載入錯誤（Chunk Load Error）加入有上限的自動恢復機制：在路由 Error Boundary 攔截動態 import 失敗，透過 `sessionStorage` 限制單次工作階段最多自動重整一次，若仍失敗則顯示手動重新整理提示。"
+      ja:
+        name: 古いデプロイのチャンク読み込みエラー（Chunk Load Error）
+        summary: "新バージョンデプロイ後に旧タブを開いたままのユーザーが遅延読み込みルートへ遷移し、削除済みの旧ハッシュJSチャンク取得で404やHTMLフォールバックのMIMEエラーを起こしクラッシュする障害。"
+        prompt_example: "古いデプロイのチャンク読み込みエラー（Chunk Load Error）に対する復旧処理を追加してください。ルーターのError Boundaryで動的import失敗を捕捉し、`sessionStorage` でセッションあたり最大1回だけリロードし、再失敗時は手動更新UIを表示してください。"
+
+  - id: bfcache-invalidation
+    term: Back/Forward Cache (bfcache) Invalidation
+    tags:
+      - frontend
+      - browser
+      - edge-case
+    related:
+      - websocket-reconnection
+      - indexeddb-persistence
+      - memory-leak-cleanup
+    translations:
+      en:
+        name: Back/Forward Cache (bfcache) Invalidation
+        summary: "A browser navigation edge case where `unload` listeners, open WebSockets/IndexedDB transactions, or `Cache-Control: no-store` block instant back/forward restoration—or where restoring from bfcache revives stale auth/timer state without firing `load`."
+        prompt_example: "Make the dashboard bfcache-compatible: replace `unload` with `pagehide`, close open WebSockets on `pagehide`, and listen for `pageshow` with `event.persisted` to revalidate session state and reconnect cleanly."
+      zh-Hant:
+        name: 前進後退快取失效與恢復陷阱（bfcache Invalidation）
+        summary: "綁定 `unload` 事件、未關閉的 WebSocket／IndexedDB 交易或 `Cache-Control: no-store` 會導致瀏覽器無法啟用即時前進後退快取（bfcache）；而從 bfcache 恢復時不會重觸 `load`，可能喚醒過期的認證與計時器狀態。"
+        prompt_example: "請讓儀表板相容瀏覽器 bfcache：將 `unload` 改為 `pagehide` 並在離開時關閉 WebSocket，同時監聽 `pageshow` 檢查 `event.persisted`，在快取恢復時重新驗證登入狀態並重連。"
+      ja:
+        name: bfcache（Back/Forward Cache）無効化・復元エッジケース
+        summary: "`unload` リスナーや未クローズのWebSocket/IndexedDB、`Cache-Control: no-store` によりブラウザの即時戻る/進むキャッシュ（bfcache）が無効化される問題、およびbfcache復元時に `load` が発火せず古い認証やタイマー状態が復活するエッジケース。"
+        prompt_example: "ダッシュボードをbfcache対応にしてください。`unload` を `pagehide` へ置き換えてWebSocketを閉じ、`pageshow` で `event.persisted` を検知した際にセッション再検証と再接続を行ってください。"
+
+  - id: detached-dom-leak
+    term: Detached DOM Tree Memory Leak
+    tags:
+      - frontend
+      - memory
+      - failure-mode
+    related:
+      - memory-leak-cleanup
+      - memory-leak-test
+      - unawaited-async-leak
+    translations:
+      en:
+        name: Detached DOM Tree Memory Leak
+        summary: "A memory leak where DOM nodes removed from the document remain pinned in heap memory by JavaScript references—such as global maps, closures, or undisposed chart/editor widgets—preventing garbage collection of entire subtrees."
+        prompt_example: "Eliminate the detached DOM tree memory leak in `ChartWidget`: replace the module-level `Map<HTMLElement, Chart>` cache with a `WeakMap` and call `chart.dispose()` during cleanup so unmounted canvas nodes are garbage-collected."
+      zh-Hant:
+        name: 游離 DOM 樹記憶體洩漏（Detached DOM Leak）
+        summary: "DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的第三方圖表／編輯器實例持有參考，導致整棵游離子樹無法被垃圾回收的記憶體洩漏。"
+        prompt_example: "請修復 `ChartWidget` 的游離 DOM 樹記憶體洩漏（Detached DOM Leak）：將模組層級的 `Map<HTMLElement, Chart>` 快取改為 `WeakMap`，並在清理階段呼叫 `chart.dispose()` 讓卸載的 canvas 節點得以回收。"
+      ja:
+        name: デタッチドDOMツリーメモリリーク
+        summary: "ドキュメントから削除されたDOMノードが、グローバルなMapやクロージャ、破棄し忘れたチャート／エディタインスタンスの参照によってヒープ上に残り続け、サブツリー全体がGCされないメモリリーク。"
+        prompt_example: "`ChartWidget` のデタッチドDOMツリーメモリリーク（Detached DOM Leak）を解消してください。モジュールレベルの `Map<HTMLElement, Chart>` を `WeakMap` へ変更し、クリーンアップ時に `chart.dispose()` を呼んでアンマウント済みノードがGCされるようにしてください。"
+
+  - id: scroll-blocking-listeners
+    term: Scroll-Blocking Non-Passive Listeners
+    tags:
+      - frontend
+      - events
+      - failure-mode
+    related:
+      - interaction-to-next-paint
+      - layout-thrashing
+      - perceived-performance
+      - scroll-jacking
+    translations:
+      en:
+        name: Scroll-Blocking Non-Passive Listeners
+        summary: "Attaching `touchstart`, `touchmove`, or `wheel` event listeners without `{ passive: true }` forces the browser compositor thread to wait for the main thread before scrolling in case `preventDefault()` is called, causing visible scroll jank."
+        prompt_example: "Audit all `wheel` and `touchstart` listeners in `InfiniteCarousel`: pass `{ passive: true }` wherever `preventDefault()` is not needed, and use CSS `touch-action: pan-y` instead of blocking touch events in JavaScript."
+      zh-Hant:
+        name: 阻塞捲動的非被動監聽器（Non-Passive Listeners）
+        summary: "註冊 `touchstart`、`touchmove` 或 `wheel` 監聽器時未標註 `{ passive: true }`，迫使瀏覽器合成執行緒必須等待主執行緒確認是否呼叫 `preventDefault()` 才能開始捲動，造成明顯卡頓。"
+        prompt_example: "請全面檢查 `InfiniteCarousel` 中的 `wheel` 與 `touchstart` 監聽器：凡不需呼叫 `preventDefault()` 者皆加上 `{ passive: true }`，並改用 CSS `touch-action: pan-y` 取代以 JavaScript 攔截觸控事件。"
+      ja:
+        name: スクロールを阻害する非パッシブリスナー
+        summary: "`touchstart`・`touchmove`・`wheel` リスナーを `{ passive: true }` なしで登録すると、コンポジタが `preventDefault()` の有無をメインスレッドに問い合わせるまでスクロールを開始できず、体感ジャンクを引き起こす問題。"
+        prompt_example: "`InfiniteCarousel` の全 `wheel`・`touchstart` リスナーを監査し、`preventDefault()` が不要な箇所へ `{ passive: true }` を付与するとともに、JSでのタッチ抑止を CSS `touch-action: pan-y` に置き換えてください。"
+
+  - id: ime-composition-edge-case
+    term: IME Composition Edge Case (`isComposing`)
+    tags:
+      - frontend
+      - i18n
+      - edge-case
+    related:
+      - keyboard-shortcut-scoping
+      - controlled-vs-uncontrolled
+      - edge-case-ui-stress-testing
+      - unicode-locale-edge-cases
+    translations:
+      en:
+        name: IME Composition Edge Case (`isComposing`)
+        summary: "Handling `Enter` or `Backspace` on `keydown` without checking `event.isComposing` (and Safari's `keyCode === 229` quirk) prematurely submits forms, sends chat messages, or deletes tags while CJK users are confirming IME candidates."
+        prompt_example: "Fix the IME composition bug in `ChatComposer`: guard the `Enter`-to-send `keydown` handler with `if (event.nativeEvent.isComposing || event.keyCode === 229) return;` so confirming Japanese or Chinese IME candidates never sends a half-typed message."
+      zh-Hant:
+        name: 輸入法組字邊界問題（IME `isComposing`）
+        summary: "在 `keydown` 處理 `Enter` 或 `Backspace` 時未檢查 `event.isComposing`（與 Safari 的 `keyCode === 229` 差異），導致中日韓使用者按 Enter 選字確認時意外送出表單、發出未完成訊息或誤刪標籤。"
+        prompt_example: "請修復 `ChatComposer` 的輸入法組字邊界問題（IME Composition）：在 `Enter` 送出的 `keydown` 處理函式開頭加入 `if (event.nativeEvent.isComposing || event.keyCode === 229) return;`，確保中／日文輸入法選字確認不會誤送半成品訊息。"
+      ja:
+        name: IME変換中エッジケース（`isComposing`）
+        summary: "`keydown` で `Enter` や `Backspace` を処理する際に `event.isComposing`（およびSafariの `keyCode === 229`）を確認しないため、日本語や中国語のIME変換確定で誤ってフォーム送信やメッセージ送信・タグ削除が走ってしまうエッジケース。"
+        prompt_example: "`ChatComposer` のIME変換中誤送信を修正してください。`Enter` 送信の `keydown` ハンドラ冒頭に `if (event.nativeEvent.isComposing || event.keyCode === 229) return;` を入れ、日本語・中国語IMEの変換確定で途中送信されないようにしてください。"
+
+  - id: mobile-viewport-height-trap
+    term: Mobile Viewport Height Trap (`100vh` vs `100dvh`)
+    tags:
+      - frontend
+      - layout
+      - edge-case
+    related:
+      - cumulative-layout-shift
+      - scroll-chaining-bleed
+      - edge-case-ui-stress-testing
+      - sticky-header-obstruction
+    translations:
+      en:
+        name: Mobile Viewport Height Trap (`100vh` vs `100dvh`)
+        summary: "Using `100vh` on mobile browsers ignores collapsing address bars, bottom toolbars, and on-screen keyboards, clipping sticky bottom CTAs and chat inputs; mitigated with `100dvh`/`100svh`, `env(safe-area-inset-bottom)`, and the `visualViewport` API."
+        prompt_example: "Fix the clipped bottom CTA on iOS Safari by replacing `height: 100vh` on the full-screen drawer with `min-height: 100dvh`, adding `padding-bottom: env(safe-area-inset-bottom)`, and avoiding layout jumps when the URL bar collapses."
+      zh-Hant:
+        name: 行動裝置視埠高度陷阱（`100vh` vs `100dvh`）
+        summary: "在行動瀏覽器使用 `100vh` 會把動態網址列、底部工具列與虛擬鍵盤排除在外，導致底部固定按鈕或聊天輸入框遭裁切；應搭配 `100dvh`/`100svh`、`env(safe-area-inset-bottom)` 與 `visualViewport` API 處理。"
+        prompt_example: "請修復全螢幕抽屜在 iOS Safari 底部按鈕被裁切的問題：將 `height: 100vh` 改為 `min-height: 100dvh`、補上 `padding-bottom: env(safe-area-inset-bottom)`，並確保網址列收合時不產生版面跳動。"
+      ja:
+        name: モバイルビューポート高さの罠（`100vh` vs `100dvh`）
+        summary: "モバイルブラウザで `100vh` を使うと伸縮するアドレスバーや下部ツールバー、ソフトウェアキーボードを考慮できず固定CTAや入力欄が見切れる問題。`100dvh`/`100svh`、`env(safe-area-inset-bottom)`、`visualViewport` APIで対策する。"
+        prompt_example: "iOS Safariで全画面ドロワーの下部CTAが見切れる問題を修正してください。`height: 100vh` を `min-height: 100dvh` に変更し、`padding-bottom: env(safe-area-inset-bottom)` を追加してアドレスバー伸縮時の崩れを防いでください。"
+
+  - id: scroll-chaining-bleed
+    term: Scroll Chaining & Background Scroll Bleed
+    tags:
+      - frontend
+      - layout
+      - edge-case
+    related:
+      - popover-top-layer
+      - mobile-viewport-height-trap
+      - cumulative-layout-shift
+      - modal-stacking-anti-pattern
+    translations:
+      en:
+        name: Scroll Chaining & Background Scroll Bleed
+        summary: "An overlay UX failure where reaching the top or bottom of a scrollable modal, drawer, or dropdown propagates scroll momentum to the underlying page—often paired with horizontal layout shift when hiding the body scrollbar."
+        prompt_example: "Stop scroll chaining and background scroll bleed in `FilterDrawer`: apply `overscroll-behavior: contain` to the scrollable body, lock background scroll without jumping the page by setting `scrollbar-gutter: stable`, and verify rubber-band scrolling on iOS."
+      zh-Hant:
+        name: 捲動穿透與背景捲動外溢（Scroll Chaining & Bleed）
+        summary: "在彈窗、抽屜或下拉選單捲動至頂部或底部時，慣性捲動繼續傳遞並捲動底層頁面；若直接隱藏 `body` 捲軸又常引發水平版面位移。"
+        prompt_example: "請解決 `FilterDrawer` 的捲動穿透與背景捲動外溢（Scroll Chaining）：在內部捲動區域加上 `overscroll-behavior: contain`，並搭配 `scrollbar-gutter: stable` 鎖定背景捲動而不造成頁面水平跳動。"
+      ja:
+        name: スクロールチェーンと背景スクロール貫通
+        summary: "モーダルやドロワー内のスクロール端に到達した際、慣性スクロールが背後のページへ伝播してしまう不具合。さらに `body` のスクロールバー非表示による横ズレを併発しやすい。"
+        prompt_example: "`FilterDrawer` のスクロールチェーンと背景スクロール貫通を防いでください。内部スクロール領域に `overscroll-behavior: contain` を設定し、`scrollbar-gutter: stable` で横ズレを起こさずに背景スクロールを抑止してください。"
+
+  - id: theme-and-auth-flicker
+    term: Theme & Auth Flicker (Client-Only Hydration Flash)
+    tags:
+      - frontend
+      - ssr
+      - failure-mode
+    related:
+      - hydration
+      - streaming-ssr
+      - perceived-performance
+      - loading-flicker
+    translations:
+      en:
+        name: Theme & Auth Flicker (Client-Only Hydration Flash)
+        summary: "A jarring first-paint flash where dark-mode preferences from `localStorage` or client-side auth redirects execute only after initial render, momentarily exposing the wrong theme or protected UI chrome."
+        prompt_example: "Eliminate the dark-mode theme flicker and auth flash: inject a tiny blocking `<head>` script that sets `data-theme` and `color-scheme` before first paint using a cookie/storage read, and enforce auth redirects in server middleware instead of a client `useEffect`."
+      zh-Hant:
+        name: 主題與權限閃爍（Theme & Auth Flicker）
+        summary: "因深色模式偏好（`localStorage`）或登入權限重導僅在客戶端初次繪製後才執行，導致畫面短暫閃出錯誤佈景主題或洩漏受保護頁面的外框 UI。"
+        prompt_example: "請消除深色模式主題閃爍與權限頁閃現（Theme & Auth Flicker）：在 `<head>` 放入極小的同步阻斷腳本於首次繪製前設定 `data-theme` 與 `color-scheme`，並將未登入重導移至伺服器中介軟體而非客戶端 `useEffect`。"
+      ja:
+        name: テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）
+        summary: "`localStorage` のダークモード設定やクライアント側の認証リダイレクトが初回描画後に実行されるため、一瞬だけ誤ったテーマや保護対象UIの枠が表示されてしまう現象。"
+        prompt_example: "ダークモードのテーマフリッカーと認証画面のチラつきを解消してください。`<head>` に極小の同期スクリプトを配置して初回描画前に `data-theme` と `color-scheme` を確定させ、認証リダイレクトはクライアント `useEffect` ではなくサーバーミドルウェアで処理してください。"
+
+  - id: portal-event-bubbling-leak
+    term: Synthetic Event Bubbling Across Portals
+    tags:
+      - frontend
+      - events
+      - edge-case
+    related:
+      - portal-rendering
+      - stacking-context
+      - popover-top-layer
+    translations:
+      en:
+        name: Synthetic Event Bubbling Across Portals
+        summary: "A framework edge case where clicks inside a modal or popover portaled to `document.body` still bubble up the virtual component tree, unexpectedly triggering ancestor `onClick` handlers such as clickable cards or dismiss backdrops."
+        prompt_example: "Fix the bug where clicking inside the portaled `ConfirmDeleteDialog` navigates the parent `ProjectCard`: stop synthetic event propagation at the dialog root or hoist the portal trigger out of the card's `onClick` container."
+      zh-Hant:
+        name: 跨 Portal 合成事件冒泡洩漏（Portal Event Bubbling Leak）
+        summary: "即使彈窗或浮層已透過 Portal 渲染到 `document.body`，框架的合成事件仍會沿著虛擬元件樹向上冒泡，意外觸發外層卡片點擊跳轉或關閉監聽器的邊界陷阱。"
+        prompt_example: "請修復點擊透過 Portal 渲染的 `ConfirmDeleteDialog` 卻誤觸父層 `ProjectCard` 跳轉的問題：在對話框根節點阻斷合成事件冒泡，或將 Portal 移出卡片的 `onClick` 容器。"
+      ja:
+        name: Portal越しの合成イベントバブリング漏洩
+        summary: "モーダルやポップオーバーをPortalで `document.body` 直下へ描画していても、フレームワークの合成イベントは仮想コンポーネントツリーを遡るため、親カードの `onClick` 遷移などが意図せず発火してしまうエッジケース。"
+        prompt_example: "Portal描画された `ConfirmDeleteDialog` 内のクリックで親の `ProjectCard` が遷移してしまう不具合を修正してください。ダイアログルートで合成イベント伝播を止めるか、Portalをカードの `onClick` 領域外へ分離してください。"
+
+  - id: div-soup-aria-overuse
+    term: Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)
+    tags:
+      - frontend
+      - accessibility
+      - anti-pattern
+    related:
+      - accessible-name-computation
+      - aria-expanded-controls
+      - accessibility-conformance-testing
+      - false-affordance
+    translations:
+      en:
+        name: Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)
+        summary: "Reimplementing native controls with `<div onClick>` plus hand-rolled `role`, `tabIndex`, and incomplete keyboard/form semantics—or misusing `role=\"application\"`—which breaks screen readers, keyboard navigation, and mobile touch behavior."
+        prompt_example: "Refactor `ActionMenu` to eliminate div soup and ARIA over-engineering: replace every `<div role=\"button\" onClick>` with a native `<button type=\"button\">` or `<a href>`, remove redundant `tabIndex={0}` attributes, and keep ARIA only for state like `aria-expanded`."
+      zh-Hant:
+        name: Div 湯與過度 ARIA 化（違反 ARIA 第一原則）
+        summary: "以 `<div onClick>` 搭配手寫 `role` 與 `tabIndex` 重造原生互動元件卻遺漏鍵盤與表單語意，或濫用 `role=\"application\"`，反而破壞螢幕閱讀器與鍵盤操作的無障礙反模式。"
+        prompt_example: "請重構 `ActionMenu` 以消除 Div 湯與過度 ARIA 化（First Rule of ARIA Violation）：將所有 `<div role=\"button\" onClick>` 替換為原生 `<button type=\"button\">` 或 `<a href>`，移除多餘的 `tabIndex={0}`，僅保留 `aria-expanded` 等必要狀態屬性。"
+      ja:
+        name: DivスープとARIA過剰設計（ARIA第一原則違反）
+        summary: "ネイティブ要素を使わず `<div onClick>` に手書きの `role` や `tabIndex` を足してキーボード・フォーム挙動を欠落させたり、`role=\"application\"` を誤用してスクリーンリーダー操作を破壊してしまうアクセシビリティ反パターン。"
+        prompt_example: "`ActionMenu` のDivスープとARIA過剰設計を解消してください。すべての `<div role=\"button\" onClick>` をネイティブの `<button type=\"button\">` または `<a href>` に置き換え、不要な `tabIndex={0}` を削除して `aria-expanded` など必須の状態属性のみ残してください。"
+
+  - id: third-party-script-spof
+    term: Third-Party Script Main-Thread Hijacking & Frontend SPOF
+    tags:
+      - frontend
+      - performance
+      - failure-mode
+    related:
+      - web-worker-offloading
+      - content-security-policy
+      - subresource-integrity
+      - dom-clobbering
+    translations:
+      en:
+        name: Third-Party Script Main-Thread Hijacking & Frontend SPOF
+        summary: "A production failure mode where synchronous or un-isolated third-party tags (analytics, chat widgets, A/B scripts) block parsing, stall page load during vendor outages, monopolize the main thread, or mutate DOM nodes and break hydration."
+        prompt_example: "Eliminate the frontend SPOF from our support chat and analytics tags: load them asynchronously after hydration or behind an interactive facade, isolate heavy trackers in a Web Worker where possible, and lock down script origins with CSP and SRI."
+      zh-Hant:
+        name: 第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）
+        summary: "未隔離或同步載入的第三方腳本（分析工具、客服視窗、A/B 測試）在廠商斷線時拖垮整頁載入、長時間霸佔主執行緒，甚至擅自修改 DOM 導致水合失敗的線上失效模式。"
+        prompt_example: "請消除客服視窗與分析腳本造成的前端單點故障（Frontend SPOF）：改在水合完成後非同步載入或以輕量外觀元件（Facade）延遲啟動，盡可能將追蹤腳本隔離至 Web Worker，並以 CSP 與 SRI 限制來源。"
+      ja:
+        name: サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF
+        summary: "同期的または未隔離の外部タグ（分析・チャット・A/Bテスト等）がHTMLパースを阻害し、ベンダー障害時にページ全体を停止させたり、メインスレッド占有やDOM改変によるハイドレーション破壊を引き起こす障害モード。"
+        prompt_example: "チャットウィジェットと分析タグによるフロントエンドSPOFを解消してください。ハイドレーション後の非同期読み込みまたはファサード遅延起動へ切り替え、可能な処理はWeb Workerへ隔離し、CSPとSRIでオリジンを制限してください。"
+
+  - id: logical-css-i18n-breakage
+    term: Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)
+    tags:
+      - frontend
+      - i18n
+      - edge-case
+    related:
+      - css-cascade-layers
+      - css-containment
+      - edge-case-ui-stress-testing
+      - bidirectional-layout-breakage
+      - unicode-locale-edge-cases
+    translations:
+      en:
+        name: Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)
+        summary: "Layout and typography defects caused by hardcoded directional properties (`margin-left`, `text-align: right`) and fixed-width controls that mirror incorrectly in RTL scripts or overflow/clip when translated strings expand by 30–50%."
+        prompt_example: "Harden `PricingCard` against i18n and RTL breakage: replace physical `margin-left`/`padding-right`/`border-left` rules with CSS Logical Properties (`margin-inline-start`, `padding-inline-end`), remove fixed pixel button widths, and verify with pseudo-localization and `dir=\"rtl\"`."
+      zh-Hant:
+        name: 物理方向 CSS 與譯文膨脹破版（i18n／RTL 邊界案例）
+        summary: "寫死物理方向屬性（如 `margin-left`、`text-align: right`）與固定寬度按鈕，導致在阿拉伯文等 RTL 語系鏡像錯位，或在德文、芬蘭文譯文膨脹 30–50% 時發生溢位與文字裁切。"
+        prompt_example: "請強化 `PricingCard` 以避免多語系與 RTL 破版：將物理屬性 `margin-left`/`padding-right`/`border-left` 全面改為 CSS 邏輯屬性（`margin-inline-start`、`padding-inline-end`），移除按鈕固定像素寬度，並以偽在地化與 `dir=\"rtl\"` 驗證。"
+      ja:
+        name: 物理CSSと翻訳テキスト膨張によるレイアウト崩れ（i18n/RTLエッジケース）
+        summary: "`margin-left` や `text-align: right` などの物理方向プロパティや固定幅ボタンが、RTL言語（アラビア語・ヘブライ語）で反転破綻したり、翻訳で文字列が30〜50%長くなった際にオーバーフロー・見切れを起こすエッジケース。"
+        prompt_example: "`PricingCard` をi18n・RTL崩れに耐える設計へ修正してください。`margin-left` や `padding-right` をCSS論理プロパティ（`margin-inline-start`・`padding-inline-end`）へ置き換え、ボタンの固定幅を撤廃して疑似ローカライズと `dir=\"rtl\"` で検証してください。"

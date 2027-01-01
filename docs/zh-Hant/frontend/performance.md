@@ -99,7 +99,7 @@ tags:
 
 **標籤:** `frontend` `bundling` `loading`
 
-**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [記憶化](./performance.md#記憶化-memoization) · [搖樹優化](./performance.md#搖樹優化-tree-shaking) · [非同步資源串流](../game-dev/rendering.md#非同步資源串流-asynchronous-asset-streaming)
+**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [記憶化](./performance.md#記憶化-memoization) · [搖樹優化](./performance.md#搖樹優化-tree-shaking) · [非同步資源串流](../game-dev/rendering.md#非同步資源串流-asynchronous-asset-streaming) · [建置產物與映像層密鑰外洩](../security/failure-modes-and-anti-patterns.md#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -211,7 +211,7 @@ tags:
 
 **標籤:** `frontend` `concurrency` `browser-engine`
 
-**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [閒置時間排程](./performance.md#閒置時間排程-idle-time-scheduling)
+**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [閒置時間排程](./performance.md#閒置時間排程-idle-time-scheduling) · [事件迴圈飢餓與非同步執行緒阻塞](../backend/concurrency-resilience.md#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads)
 
 ---
 

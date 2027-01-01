@@ -49,7 +49,7 @@ tags:
 
 **タグ:** `security` `web` `xss`
 
-**関連用語:** [コンテキスト対応出力エンコードとHTMLサニタイズ](./web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri) · [ハイドレーション](../frontend/rendering-and-architecture.md#ハイドレーション-hydration)
+**関連用語:** [コンテキスト対応出力エンコードとHTMLサニタイズ](./web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri) · [ハイドレーション](../frontend/rendering-and-architecture.md#ハイドレーション-hydration) · [サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF](../frontend/failure-modes-and-anti-patterns.md#サードパーティスクリプトによるメインスレッド占有とフロントエンドspof-third-party-script-main-thread-hijacking-frontend-spof)
 
 ---
 
@@ -225,7 +225,7 @@ JavaScriptのディープマージや動的キー代入で `__proto__`・`constr
 
 **タグ:** `security` `filesystem` `api`
 
-**関連用語:** [安全なファイルアップロード検証とサンドボックス化](./web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention)
+**関連用語:** [安全なファイルアップロード検証とサンドボックス化](./web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [サンドボックス／仮想ファイルシステムテスト](../testing/test-doubles-and-isolation.md#サンドボックス仮想ファイルシステムテスト-sandboxed-virtual-filesystem-testing)
 
 ---
 
@@ -241,7 +241,7 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 
 **タグ:** `security` `graphql` `api`
 
-**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching)
+**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching) · [無制限レスポンスとペイロード増幅](../backend/api-design.md#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification)
 
 ---
 
@@ -321,4 +321,4 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 
 **タグ:** `security` `web` `supply-chain`
 
-**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [リソースヒント](../frontend/performance.md#リソースヒント-resource-hints)
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [リソースヒント](../frontend/performance.md#リソースヒント-resource-hints) · [サードパーティスクリプトによるメインスレッド占有とフロントエンドSPOF](../frontend/failure-modes-and-anti-patterns.md#サードパーティスクリプトによるメインスレッド占有とフロントエンドspof-third-party-script-main-thread-hijacking-frontend-spof)

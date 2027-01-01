@@ -379,6 +379,7 @@ terms:
       - ann-index
       - metadata-filtering
       - blue-green-deployment
+      - expand-contract-migration
     translations:
       en:
         name: Embedding Drift & Index Re-indexing
@@ -431,6 +432,7 @@ terms:
       - rebac
       - tenant-isolation
       - fail-closed-authorization
+      - broken-function-level-authorization
     translations:
       en:
         name: ACL-Aware Retrieval

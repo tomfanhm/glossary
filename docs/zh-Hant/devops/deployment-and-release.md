@@ -48,7 +48,7 @@ tags:
 
 **標籤:** `devops` `deployment` `zero-downtime` `release`
 
-**相關術語:** [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [零停機部署](./deployment-and-release.md#零停機部署-zero-downtime-deployment) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [嵌入向量漂移與重建索引](../ai-engineering/rag-and-retrieval.md#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing)
+**相關術語:** [金絲雀發佈](./deployment-and-release.md#金絲雀發佈-canary-release) · [零停機部署](./deployment-and-release.md#零停機部署-zero-downtime-deployment) · [自動回滾](./deployment-and-release.md#自動回滾-automated-rollback) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [冒煙測試套件](../testing/reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [嵌入向量漂移與重建索引](../ai-engineering/rag-and-retrieval.md#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing) · [子網域接管（懸空 DNS 紀錄）](../security/failure-modes-and-anti-patterns.md#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns)
 
 ---
 
@@ -80,7 +80,7 @@ tags:
 
 **標籤:** `devops` `deployment` `kubernetes` `zero-downtime`
 
-**相關術語:** [零停機部署](./deployment-and-release.md#零停機部署-zero-downtime-deployment) · [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
+**相關術語:** [零停機部署](./deployment-and-release.md#零停機部署-zero-downtime-deployment) · [就緒探針](./containers-and-orchestration.md#就緒探針-readiness-probe) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [舊版部署分塊載入錯誤（Chunk Load Error）](../frontend/failure-modes-and-anti-patterns.md#舊版部署分塊載入錯誤chunk-load-error-stale-deployment-chunk-load-error)
 
 ---
 
@@ -272,7 +272,7 @@ tags:
 
 **標籤:** `devops` `deployment` `availability` `zero-downtime`
 
-**相關術語:** [滾動更新](./deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation)
+**相關術語:** [滾動更新](./deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](./deployment-and-release.md#藍綠部署-blue-green-deployment) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [優雅關機（Graceful Shutdown）](../backend/concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [零停機機密輪換（Zero-Downtime Secret Rotation）](../security/cryptography-and-secrets.md#零停機機密輪換zero-downtime-secret-rotation-zero-downtime-secret-rotation) · [DDL 鎖佇列放大效應](../backend/database-modeling.md#ddl-鎖佇列放大效應-ddl-lock-queue-amplification)
 
 ---
 

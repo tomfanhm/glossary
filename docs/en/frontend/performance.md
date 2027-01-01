@@ -99,7 +99,7 @@ Apply route-level code splitting to the admin analytics dashboard and lazy-load 
 
 **Tags:** `frontend` `bundling` `loading`
 
-**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Memoization](./performance.md#memoization) · [Tree Shaking](./performance.md#tree-shaking) · [Asynchronous Asset Streaming](../game-dev/rendering.md#asynchronous-asset-streaming)
+**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Memoization](./performance.md#memoization) · [Tree Shaking](./performance.md#tree-shaking) · [Asynchronous Asset Streaming](../game-dev/rendering.md#asynchronous-asset-streaming) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -211,7 +211,7 @@ Offload the 20MB CSV import parser to a dedicated Web Worker and pass the `Array
 
 **Tags:** `frontend` `concurrency` `browser-engine`
 
-**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Idle-Time Scheduling](./performance.md#idle-time-scheduling)
+**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Idle-Time Scheduling](./performance.md#idle-time-scheduling) · [Event Loop Starvation & Blocking Async Threads](../backend/concurrency-resilience.md#event-loop-starvation-blocking-async-threads)
 
 ---
 

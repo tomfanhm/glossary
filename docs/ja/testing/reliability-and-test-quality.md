@@ -78,7 +78,7 @@ Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を�
 
 **タグ:** `testing` `concurrency` `determinism`
 
-**関連用語:** [データ競合検出](./reliability-and-test-quality.md#データ競合検出-data-race-detection) · [べき等性テスト](./boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [楽観的ロック](../backend/database-modeling.md#楽観的ロック-optimistic-locking) · [デッドロック防止と正規ロック順序](../backend/concurrency-resilience.md#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering) · [原子的Upsert（ON CONFLICT / MERGE）](../backend/database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge)
+**関連用語:** [データ競合検出](./reliability-and-test-quality.md#データ競合検出-data-race-detection) · [べき等性テスト](./boundary-and-contract-testing.md#べき等性テスト-idempotency-testing) · [楽観的ロック](../backend/database-modeling.md#楽観的ロック-optimistic-locking) · [デッドロック防止と正規ロック順序](../backend/concurrency-resilience.md#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering) · [原子的Upsert（ON CONFLICT / MERGE）](../backend/database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [TOCTOU（検査と使用の時間差）競合状態](../security/failure-modes-and-anti-patterns.md#toctou検査と使用の時間差競合状態-toctou-time-of-check-to-time-of-use-race-condition) · [ライトスキュー異常（Write Skew）](../backend/database-modeling.md#ライトスキュー異常write-skew-write-skew-anomaly) · [二重送信レース（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#二重送信レースdouble-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 
@@ -110,7 +110,7 @@ Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を�
 
 **タグ:** `testing` `performance` `reliability`
 
-**関連用語:** [メモリ／リソースリークテスト](./reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99)
+**関連用語:** [メモリ／リソースリークテスト](./reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -238,7 +238,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `specification` `verification`
 
-**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge)
+**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM評価者バイアス（位置・冗長性・自己選好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference)
 
 ---
 
@@ -270,4 +270,4 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `memory` `reliability`
 
-**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [リスナー・購読のクリーンアップ](../frontend/performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup)
+**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [リスナー・購読のクリーンアップ](../frontend/performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [デタッチドDOMツリーメモリリーク](../frontend/failure-modes-and-anti-patterns.md#デタッチドdomツリーメモリリーク-detached-dom-tree-memory-leak) · [OOMKill（終了コード137）とメモリ上限スラッシング](../devops/failure-modes-and-anti-patterns.md#oomkill終了コード137とメモリ上限スラッシング-oomkill-exit-code-137-memory-limit-thrashing)

@@ -65,7 +65,7 @@ tags:
 
 **タグ:** `game-dev` `networking` `multiplayer`
 
-**関連用語:** [クライアント側予測](./networking.md#クライアント側予測-client-side-prediction) · [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture)
+**関連用語:** [クライアント側予測](./networking.md#クライアント側予測-client-side-prediction) · [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [楽観的更新のロールバック不整合](../frontend/failure-modes-and-anti-patterns.md#楽観的更新のロールバック不整合-optimistic-update-rollback-desync)
 
 ---
 
@@ -209,7 +209,7 @@ UDP上にシーケンス番号・ACKビットフィールド・複数チャネ�
 
 **タグ:** `game-dev` `networking` `transport`
 
-**関連用語:** [ビットパッキングと量子化](./networking.md#ビットパッキングと量子化-bit-packing-quantization) · [RPCと状態レプリケーションの使い分け](./networking.md#rpcと状態レプリケーションの使い分け-rpcs-vs-state-replication) · [適応型ジッターバッファ](./networking.md#適応型ジッターバッファ-adaptive-jitter-buffer) · [耐障害WebSocketクライアント](../frontend/state-and-data-fetching.md#耐障害websocketクライアント-resilient-websocket-client)
+**関連用語:** [ビットパッキングと量子化](./networking.md#ビットパッキングと量子化-bit-packing-quantization) · [RPCと状態レプリケーションの使い分け](./networking.md#rpcと状態レプリケーションの使い分け-rpcs-vs-state-replication) · [適応型ジッターバッファ](./networking.md#適応型ジッターバッファ-adaptive-jitter-buffer) · [耐障害WebSocketクライアント](../frontend/state-and-data-fetching.md#耐障害websocketクライアント-resilient-websocket-client) · [ヘッドオブライン（HoL）ブロッキング](../backend/concurrency-resilience.md#ヘッドオブラインholブロッキング-head-of-line-hol-blocking)
 
 ---
 
@@ -289,7 +289,7 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 
 **タグ:** `game-dev` `networking` `multiplayer`
 
-**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback)
+**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback) · [リーダー選出（Leader Election）](../backend/concurrency-resilience.md#リーダー選出leader-election-leader-election)
 
 ---
 

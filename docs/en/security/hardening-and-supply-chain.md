@@ -128,7 +128,7 @@ Audit all payload parsers and job queues for unsafe deserialization: replace Pyt
 
 **Tags:** `security` `hardening` `parsing`
 
-**Related Terms:** [Prototype Pollution Defense](./web-and-api-defense.md#prototype-pollution-defense) · [Mass Assignment Protection](./web-and-api-defense.md#mass-assignment-protection) · [Sandboxed Untrusted Code Execution](./hardening-and-supply-chain.md#sandboxed-untrusted-code-execution)
+**Related Terms:** [Prototype Pollution Defense](./web-and-api-defense.md#prototype-pollution-defense) · [Mass Assignment Protection](./web-and-api-defense.md#mass-assignment-protection) · [Sandboxed Untrusted Code Execution](./hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Property-Based Testing (PBT)](../testing/boundary-and-contract-testing.md#property-based-testing-pbt)
 
 ---
 
@@ -144,7 +144,7 @@ Write a Kyverno `ClusterPolicy` enforcing Binary Authorization in production nam
 
 **Tags:** `security` `supply-chain` `zero-trust`
 
-**Related Terms:** [Software Bill of Materials (SBOM)](./hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [CI/CD Action SHA Pinning & OIDC Federation](./hardening-and-supply-chain.md#cicd-action-sha-pinning-oidc-federation) · [Artifact Signing](../devops/ci-cd-pipelines.md#artifact-signing)
+**Related Terms:** [Software Bill of Materials (SBOM)](./hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [CI/CD Action SHA Pinning & OIDC Federation](./hardening-and-supply-chain.md#cicd-action-sha-pinning-oidc-federation) · [Artifact Signing](../devops/ci-cd-pipelines.md#artifact-signing) · [Mutable Tag Drift (`:latest` Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -272,7 +272,7 @@ Protect our monorepo against dependency confusion: rename all internal packages 
 
 **Tags:** `security` `supply-chain` `packages`
 
-**Related Terms:** [Strict Lockfile & Hash Pinning](./hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](./hardening-and-supply-chain.md#software-bill-of-materials-sbom)
+**Related Terms:** [Strict Lockfile & Hash Pinning](./hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](./hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Mutable Tag Drift (`:latest` Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -288,7 +288,7 @@ Audit all regular expressions in `src/validators/` for ReDoS: enforce strict max
 
 **Tags:** `security` `api` `denial-of-service`
 
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [GraphQL Depth & Complexity Limiting](./web-and-api-defense.md#graphql-depth-complexity-limiting)
+**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [GraphQL Depth & Complexity Limiting](./web-and-api-defense.md#graphql-depth-complexity-limiting) · [Event Loop Starvation & Blocking Async Threads](../backend/concurrency-resilience.md#event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -304,4 +304,4 @@ Harden `.github/workflows/*.yml`: pin every third-party action to its full 40-ch
 
 **Tags:** `security` `ci-cd` `supply-chain`
 
-**Related Terms:** [Binary Authorization & Admission Control](./hardening-and-supply-chain.md#binary-authorization-admission-control) · [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Principle of Least Privilege](./hardening-and-supply-chain.md#principle-of-least-privilege) · [OIDC Workload Identity Federation](../devops/ci-cd-pipelines.md#oidc-workload-identity-federation)
+**Related Terms:** [Binary Authorization & Admission Control](./hardening-and-supply-chain.md#binary-authorization-admission-control) · [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Principle of Least Privilege](./hardening-and-supply-chain.md#principle-of-least-privilege) · [OIDC Workload Identity Federation](../devops/ci-cd-pipelines.md#oidc-workload-identity-federation) · [CI Build Cache Poisoning & Cross-Branch Contamination](../devops/failure-modes-and-anti-patterns.md#ci-build-cache-poisoning-cross-branch-contamination)

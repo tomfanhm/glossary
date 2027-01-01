@@ -1,0 +1,462 @@
+domain: testing
+topic: failure-modes-and-anti-patterns
+title:
+  en: Test Edge Cases, Failure Modes & Anti-Patterns
+  zh-Hant: 測試邊界案例、失效模式與反模式
+  ja: テストのエッジケース・失敗モード・アンチパターン
+description:
+  en: Named test smells, async and timing failure modes, and subtle edge-case traps that silently erode suite signal or cause false-green builds.
+  zh-Hant: 具名的測試壞味道、非同步與時序失效模式，以及會悄悄侵蝕測試訊號或造成「假綠燈」的隱微邊界陷阱。
+  ja: テストスイートの信頼性を静かに損ない「偽のグリーンビルド」を生むテストスメル、非同期・時刻の失敗モード、微妙なエッジケースの罠を言語化した用語集。
+terms:
+  - id: tautological-test
+    term: Tautological Test (Mirror Assertion)
+    tags:
+      - testing
+      - anti-pattern
+      - assertion-quality
+    related:
+      - test-oracle-problem
+      - mutation-testing
+      - assertion-free-test
+      - over-mocking
+      - eval-contamination-and-overfitting
+    translations:
+      en:
+        name: Tautological Test (Mirror Assertion)
+        summary: A test that re-implements the production formula inside its assertion or merely asserts that a mock returns the value the test just configured, guaranteeing a pass even when requirements are broken.
+        prompt_example: "Audit `pricing.spec.ts` for tautological tests where the expected value is computed by duplicating `calculateDiscount()` logic; replace them with concrete, hand-verified domain examples and property invariants."
+      zh-Hant:
+        name: 套套邏輯測試（鏡像斷言）
+        summary: 在斷言中重複實作正式程式碼公式，或只驗證 Mock 回傳了測試剛設定的值，導致就算業務需求壞掉測試仍永遠通過。
+        prompt_example: "請審查 `pricing.spec.ts` 中是否存在套套邏輯測試（Tautological Test），把複製 `calculateDiscount()` 邏輯來算期望值的斷言，改為具體、人工驗證過的業務範例與不變量。"
+      ja:
+        name: トートロジーテスト（鏡像アサーション）
+        summary: テストのアサーション内で本番ロジックをそのまま再実装したり、設定したモックの戻り値をそのまま検証したりして、仕様違反が起きても必ずパスしてしまうアンチパターン。
+        prompt_example: "`pricing.spec.ts` から `calculateDiscount()` の計算式を複製して期待値を作っているトートロジーテスト（Tautological Test）を洗い出し、具体的なドメイン実例と不変条件のアサーションへ書き換えてください。"
+
+  - id: conditional-test-logic
+    term: Conditional Test Logic
+    tags:
+      - testing
+      - anti-pattern
+      - determinism
+    related:
+      - table-driven-testing
+      - silent-exception-test-pass
+      - arrange-act-assert
+    translations:
+      en:
+        name: Conditional Test Logic
+        summary: Embedding `if`/`else`, `switch`, or guarded loops inside a test body so assertions can be silently skipped depending on runtime state, making the test itself an untested program.
+        prompt_example: "Eliminate all conditional test logic (`if (items.length > 0)` and `switch` assertions) in `search.spec.ts` by splitting each scenario into explicit, deterministic test cases or a table-driven test."
+      zh-Hant:
+        name: 測試內條件分支邏輯
+        summary: 在測試本體中寫入 `if`/`else`、`switch` 或帶條件的迴圈，使斷言可能依執行期狀態被悄悄略過，讓測試本身變成未經測試的程式。
+        prompt_example: "請移除 `search.spec.ts` 中的所有條件分支測試邏輯（如 `if (items.length > 0)` 與 `switch` 斷言），將各情境拆成明確且確定性的獨立測試或表格驅動測試。"
+      ja:
+        name: 条件分岐テストロジック
+        summary: テスト本体に `if`/`else` や `switch`、条件付きループを持ち込むことで実行時状態によりアサーションが暗黙にスキップされ、テスト自体にバグが潜むアンチパターン。
+        prompt_example: "`search.spec.ts` 内の条件分岐テストロジック（`if (items.length > 0)` や `switch` によるアサーション分岐）を排除し、決定的な個別テストケースまたはテーブル駆動テストへ分割してください。"
+
+  - id: mystery-guest
+    term: Mystery Guest Anti-Pattern
+    tags:
+      - testing
+      - anti-pattern
+      - readability
+    related:
+      - test-data-builder
+      - test-fixture-isolation
+      - hermetic-test
+    translations:
+      en:
+        name: Mystery Guest Anti-Pattern
+        summary: A test whose expected outcome depends on opaque external files, shared seed scripts, or distant setup fixtures not visible in the test body, hiding the cause-and-effect relationship.
+        prompt_example: "Refactor `invoice-export.spec.ts` to remove the Mystery Guest anti-pattern: replace the shared `fixtures/seed-db.sql` dependency with an inline `InvoiceBuilder` that explicitly declares the tax-exempt customer fields driving the assertion."
+      zh-Hant:
+        name: 神秘訪客反模式
+        summary: 測試結果仰賴外部檔案、共享種子腳本或遠端前置 Fixture，在測試程式碼內看不出關鍵輸入條件，導致因果關係晦澀且極易因共享資料變動而斷裂。
+        prompt_example: "請重構 `invoice-export.spec.ts` 以消除神秘訪客反模式（Mystery Guest Anti-Pattern）：移除對共享 `fixtures/seed-db.sql` 的相依，改用行內 `InvoiceBuilder` 明確宣告觸發斷言的免稅客戶欄位。"
+      ja:
+        name: ミステリーゲスト・アンチパターン
+        summary: テストの期待結果が外部ファイルや共有シードSQL、離れたセットアップ処理に暗黙依存しており、テスト本文だけ読んでも因果関係が追えないテストスメル。
+        prompt_example: "`invoice-export.spec.ts` のミステリーゲスト・アンチパターン（Mystery Guest）を解消してください。共有の `fixtures/seed-db.sql` 依存をやめ、アサーションの根拠となる非課税顧客フィールドをインラインの `InvoiceBuilder` で明示してください。"
+
+  - id: eager-test
+    term: Eager Test (Kitchen-Sink Test)
+    tags:
+      - testing
+      - anti-pattern
+      - maintainability
+    related:
+      - assertion-roulette
+      - arrange-act-assert
+      - vertical-slice-testing
+    translations:
+      en:
+        name: Eager Test (Kitchen-Sink Test)
+        summary: A single test method that exercises multiple unrelated behaviors or lifecycle transitions in sequence, causing an early failure to mask downstream regressions and obscuring which requirement broke.
+        prompt_example: "Split the 180-line eager test `testUserLifecycle` in `account.spec.ts` into focused tests covering signup, email verification, role upgrade, and suspension independently with isolated fixtures."
+      zh-Hant:
+        name: 貪婪測試（大雜燴測試）
+        summary: 在單一測試案例中連續驗證多個無關行為或生命週期轉換，一旦前半段失敗就會遮蔽後續回歸錯誤，且難以定位究竟哪項需求破損。
+        prompt_example: "請將 `account.spec.ts` 中長達 180 行的貪婪測試（Eager Test）`testUserLifecycle` 拆分為各自獨立的聚焦測試，分別以隔離 Fixture 驗證註冊、信箱驗證、角色升級與停權。"
+      ja:
+        name: イーガーテスト（詰め込みテスト）
+        summary: 1つのテストケース内で無関係な複数機能やライフサイクル遷移を連続検証するアンチパターン。前半の失敗が後続のリグレッションを覆い隠し、壊れた要件の特定を困難にする。
+        prompt_example: "`account.spec.ts` の180行に及ぶイーガーテスト（Eager Test）`testUserLifecycle` を、独立したフィクスチャで新規登録・メール認証・権限昇格・アカウント停止を個別に検証するテストへ分割してください。"
+
+  - id: assertion-free-test
+    term: Assertion-Free Test (Coverage Theater)
+    tags:
+      - testing
+      - anti-pattern
+      - coverage
+    related:
+      - mutation-testing
+      - branch-coverage
+      - tautological-test
+    translations:
+      en:
+        name: Assertion-Free Test (Coverage Theater)
+        summary: A test that executes production paths solely to inflate line or branch coverage without verifying outputs, state transitions, or side effects (often asserting only that no exception was thrown).
+        prompt_example: "Scan `tests/services/` for assertion-free tests or weak `expect(() => fn()).not.toThrow()` checks, and strengthen each one to assert concrete return payloads, persisted state, or emitted domain events."
+      zh-Hant:
+        name: 無斷言測試（覆蓋率表演）
+        summary: 僅執行正式程式碼以拉高行或分支覆蓋率，卻未驗證回傳值、狀態變更或副作用（常見僅斷言不拋出例外），製造虛假的安全感。
+        prompt_example: "請掃描 `tests/services/` 找出無斷言測試（Assertion-Free Test）或僅寫 `expect(() => fn()).not.toThrow()` 的薄弱測試，逐一補上具體回傳內容、持久化狀態或領域事件的斷言。"
+      ja:
+        name: アサーション不在テスト（カバレッジ稼ぎ）
+        summary: 戻り値・状態変化・副作用を一切検証せず（あるいは例外が出ないことだけ確認し）、行・分岐カバレッジの数値だけを水増しして偽の安心感を生むテスト。
+        prompt_example: "`tests/services/` からアサーション不在テスト（Assertion-Free Test）や `expect(() => fn()).not.toThrow()` のみのテストを抽出し、具体的な戻り値・永続化状態・発行イベントを検証するよう強化してください。"
+
+  - id: silent-exception-test-pass
+    term: Silent Exception-Test Pass
+    tags:
+      - testing
+      - failure-mode
+      - error-handling
+    related:
+      - conditional-test-logic
+      - assertion-free-test
+      - unawaited-async-leak
+    translations:
+      en:
+        name: Silent Exception-Test Pass
+        summary: Writing a `try { await fn(); } catch (err) { expect(err)... }` test without failing when `fn()` unexpectedly succeeds, causing the test to silently pass green if error validation is accidentally removed.
+        prompt_example: "Replace every `try/catch` error assertion in `auth.spec.ts` with `await expect(login(badCreds)).rejects.toThrow(InvalidCredentialsError)` (or enforce `expect.assertions(1)`) so a missing rejection never passes silently."
+      zh-Hant:
+        name: 例外測試靜默通過
+        summary: 使用 `try { await fn(); } catch (err) { expect(err)... }` 驗證錯誤卻未在 `fn()` 意外成功時主動失敗，導致錯誤檢查被誤刪時測試仍靜默亮綠燈。
+        prompt_example: "請將 `auth.spec.ts` 中所有 `try/catch` 例外驗證改寫為 `await expect(login(badCreds)).rejects.toThrow(InvalidCredentialsError)`（或加上 `expect.assertions(1)`），杜絕例外測試靜默通過（Silent Exception-Test Pass）。"
+      ja:
+        name: 例外テストのサイレントパス
+        summary: "`try { await fn(); } catch (err) { expect(err)... }` の形式でエラーを検証した際に `fn()` が成功しても失敗させないため、エラー検証が壊れてもテストが黙ってグリーンになる失敗モード。"
+        prompt_example: "`auth.spec.ts` の `try/catch` による例外検証をすべて `await expect(login(badCreds)).rejects.toThrow(InvalidCredentialsError)` に置き換え、例外が投げられなかった場合にサイレントパス（Silent Exception-Test Pass）しないようにしてください。"
+
+  - id: implementation-detail-coupling
+    term: Implementation-Detail Coupling
+    tags:
+      - testing
+      - anti-pattern
+      - refactoring
+    related:
+      - over-mocking
+      - sociable-unit-test
+      - page-object-model
+      - accessible-name-computation
+    translations:
+      en:
+        name: Implementation-Detail Coupling
+        summary: Asserting private helpers, internal state fields, incidental CSS classes, or exact call sequences rather than public observable behavior, causing safe refactors to break dozens of tests.
+        prompt_example: "Refactor `CheckoutForm.spec.tsx` to remove implementation-detail coupling: stop querying `.btn-primary-v2` or inspecting internal React hook state, and assert accessible roles, labels, and submitted payloads instead."
+      zh-Hant:
+        name: 實作細節耦合
+        summary: 測試直接斷言私有函式、內部狀態欄位、暫時性 CSS 類別或精確呼叫順序，而非公開可觀測行為，導致完全不影響功能的重構就弄壞大批測試。
+        prompt_example: "請重構 `CheckoutForm.spec.tsx` 以解除實作細節耦合（Implementation-Detail Coupling）：停止查詢 `.btn-primary-v2` 或讀取內部 Hook 狀態，改用無障礙角色、標籤與送出酬載進行斷言。"
+      ja:
+        name: 実装詳細への結合
+        summary: 公開された観測可能な振る舞いではなく、privateメソッド・内部状態フィールド・CSSクラス名・厳密な呼び出し順を検証してしまい、安全なリファクタリングで大量のテストが壊れるアンチパターン。
+        prompt_example: "`CheckoutForm.spec.tsx` の実装詳細への結合（Implementation-Detail Coupling）を解消してください。`.btn-primary-v2` の参照や内部Hook状態の検査をやめ、アクセシブルなロール・ラベル・送信ペイロードで検証してください。"
+
+  - id: ice-cream-cone-anti-pattern
+    term: Ice-Cream Cone Anti-Pattern
+    tags:
+      - testing
+      - anti-pattern
+      - architecture
+    related:
+      - testing-trophy
+      - vertical-slice-testing
+      - parallel-test-sharding
+      - shift-left-pipeline-checks
+    translations:
+      en:
+        name: Ice-Cream Cone Anti-Pattern
+        summary: An inverted test portfolio bloated with slow, brittle end-to-end browser tests and manual QA while starving fast unit and integration layers, driving up CI latency and flake rates.
+        prompt_example: "Audit our Playwright suite for the Ice-Cream Cone anti-pattern: identify validation and pricing rules currently tested only through full browser flows and push them down into fast integration and unit tests."
+      zh-Hant:
+        name: 冰淇淋甜筒反模式
+        summary: 測試分佈頭重腳輕，堆滿緩慢脆弱的端對端瀏覽器測試與人工驗收，底層單元與整合測試卻極度薄弱，造成 CI 拖慢與高不穩定率。
+        prompt_example: "請檢視現有 Playwright 套件是否存在冰淇淋甜筒反模式（Ice-Cream Cone Anti-Pattern）：找出目前僅靠完整瀏覽器流程驗證的表單校驗與計價規則，將其下移至快速的整合與單元測試。"
+      ja:
+        name: アイスクリームコーン・アンチパターン
+        summary: 遅くて壊れやすいE2Eブラウザテストと手動QAに比重が偏り、高速な単体・統合テスト層が薄い逆三角形のテスト構成。CIの遅延とフレーク増大を招く。
+        prompt_example: "Playwrightスイートにアイスクリームコーン・アンチパターン（Ice-Cream Cone Anti-Pattern）が起きていないか監査し、フルブラウザ経由でしか検証していないバリデーションや料金計算ルールを高速な統合・単体テストへ押し下げてください。"
+
+  - id: snapshot-rubber-stamping
+    term: Snapshot Rubber-Stamping
+    tags:
+      - testing
+      - anti-pattern
+      - snapshot
+    related:
+      - snapshot-testing
+      - approval-testing
+      - visual-regression-testing
+    translations:
+      en:
+        name: Snapshot Rubber-Stamping
+        summary: Maintaining oversized, noisy structural snapshots that fail on every unrelated edit, conditioning developers to blindly run `--update-snapshots` and silently approve real regressions into the baseline.
+        prompt_example: "Eliminate snapshot rubber-stamping in `Dashboard.spec.tsx`: delete the 900-line full-DOM snapshot and replace it with targeted inline assertions on KPI values, error banners, and empty-state rendering."
+      zh-Hant:
+        name: 快照橡皮圖章化（盲目更新）
+        summary: 維護過於龐大且充滿雜訊的結構快照，導致無關修改也會失敗，進而養成開發者盲目執行 `--update-snapshots` 並把真實回歸錯誤直接寫入基準線的惡性循環。
+        prompt_example: "請消除 `Dashboard.spec.tsx` 中的快照橡皮圖章化（Snapshot Rubber-Stamping）：刪除 900 行的整頁 DOM 快照，改以精準的行內斷言驗證 KPI 數值、錯誤橫幅與空狀態呈現。"
+      ja:
+        name: スナップショットの形骸化（盲目更新）
+        summary: 肥大化したノイジーな構造スナップショットが無関係な変更のたびに失敗し、開発者が差分を読まずに `--update-snapshots` を実行してリグレッションを承認してしまうアンチパターン。
+        prompt_example: "`Dashboard.spec.tsx` のスナップショット形骸化（Snapshot Rubber-Stamping）を解消するため、900行のDOM全体スナップショットを削除し、KPI値・エラーバナー・空状態を対象とした明示的なアサーションへ置き換えてください。"
+
+  - id: test-only-production-hooks
+    term: Test-Only Production Hooks
+    tags:
+      - testing
+      - anti-pattern
+      - architecture
+    related:
+      - test-seam
+      - hermetic-test
+      - in-memory-fake
+      - feature-flags
+    translations:
+      en:
+        name: Test-Only Production Hooks
+        summary: Embedding `NODE_ENV === 'test'` conditionals, backdoor reset endpoints, or test-only public setters directly inside production code, causing tests to exercise different logic than production and risking security leaks.
+        prompt_example: "Remove the `if (process.env.NODE_ENV === 'test')` bypasses and `resetCacheForTests()` methods from `rateLimiter.ts`, and expose clean constructor dependency injection seams instead."
+      zh-Hant:
+        name: 僅供測試的正式碼後門
+        summary: 在正式程式碼中直接塞入 `NODE_ENV === 'test'` 判斷、測試專用重置端點或公開 Setter，使測試跑的邏輯與線上分歧，並引入潛在資安與狀態污染風險。
+        prompt_example: "請移除 `rateLimiter.ts` 中所有 `if (process.env.NODE_ENV === 'test')` 繞過分支與 `resetCacheForTests()` 僅供測試的正式碼後門（Test-Only Production Hooks），改以乾淨的建構子相依注入接縫取代。"
+      ja:
+        name: テスト専用プロダクションフック
+        summary: 本番コード内に `NODE_ENV === 'test'` 分岐やテスト専用リセットAPI・publicセッターを埋め込むアンチパターン。本番とテストの挙動乖離やセキュリティリスクを生む。
+        prompt_example: "`rateLimiter.ts` から `if (process.env.NODE_ENV === 'test')` の分岐と `resetCacheForTests()` などのテスト専用プロダクションフック（Test-Only Production Hooks）を削除し、コンストラクタでの依存性注入シームに置き換えてください。"
+
+  - id: sleep-based-synchronization
+    term: Sleep-Based Synchronization
+    tags:
+      - testing
+      - anti-pattern
+      - flakiness
+    related:
+      - async-polling-assertion
+      - fake-clock
+      - flaky-test-quarantine
+    translations:
+      en:
+        name: Sleep-Based Synchronization
+        summary: Inserting hardcoded `sleep(500)` or `waitForTimeout()` calls to wait for asynchronous work, producing tests that waste CI time on fast runners yet still flake unpredictably under CPU contention.
+        prompt_example: "Remove all hardcoded `page.waitForTimeout()` and `setTimeout` sleeps in `notifications.e2e.ts` and replace them with event-driven waits or bounded async polling assertions against the visible toast element."
+      zh-Hant:
+        name: 固定休眠同步反模式
+        summary: 在測試中硬寫 `sleep(500)` 或 `waitForTimeout()` 來等待非同步工作完成，在快機器上白白浪費 CI 時間，在 CPU 忙碌時又會隨機逾時失敗。
+        prompt_example: "請移除 `notifications.e2e.ts` 中所有寫死的 `page.waitForTimeout()` 與 `setTimeout` 固定休眠同步（Sleep-Based Synchronization），改為事件驅動等待或針對 Toast 元件的有界非同步輪詢斷言。"
+      ja:
+        name: スリープ依存同期アンチパターン
+        summary: 非同期処理の完了待ちに固定の `sleep(500)` や `waitForTimeout()` を埋め込むアンチパターン。高速環境ではCI時間を浪費し、高負荷環境では依然としてフレーキーに失敗する。
+        prompt_example: "`notifications.e2e.ts` から固定の `page.waitForTimeout()` と `setTimeout` によるスリープ依存同期（Sleep-Based Synchronization）をすべて排除し、イベント駆動待機またはトースト要素への有界非同期ポーリングアサーションへ書き換えてください。"
+
+  - id: unawaited-async-leak
+    term: Unawaited Async & Open-Handle Leak
+    tags:
+      - testing
+      - failure-mode
+      - async
+    related:
+      - ambient-state-leakage
+      - memory-leak-test
+      - silent-exception-test-pass
+      - memory-leak-cleanup
+      - structured-concurrency
+    translations:
+      en:
+        name: Unawaited Async & Open-Handle Leak
+        summary: Leaving floating promises, uncancelled `setInterval` timers, or unclosed sockets/pools active after a test returns, causing cross-test assertion pollution, swallowed rejections, or hanging CI workers.
+        prompt_example: "Diagnose why Jest reports open handles in `worker-queue.spec.ts`: ensure every background poll loop, Redis client, and pending promise is explicitly awaited and closed in `afterEach`, and fail the run on unhandled rejections."
+      zh-Hant:
+        name: 未等待非同步與開啟控制碼洩漏
+        summary: 測試結束後仍殘留未 `await` 的 Promise、未清除的 `setInterval` 或未關閉的連線控制碼，導致斷言跨測試污染、錯誤被吞沒或 CI 執行程序卡死不退出。
+        prompt_example: "請診斷 `worker-queue.spec.ts` 在 Jest 中回報開啟控制碼洩漏（Unawaited Async & Open-Handle Leak）的原因：確保所有背景輪詢、Redis 用戶端與待決 Promise 都在 `afterEach` 確實等待並關閉，且遇到未處理拒絕即令測試失敗。"
+      ja:
+        name: 未待機非同期・オープンハンドルリーク
+        summary: テスト終了後に未 `await` のPromise、未解除の `setInterval`、未クローズのソケットやコネクションプールが残留し、別テストへのアサーション汚染やCIワーカーのハングを引き起こす失敗モード。
+        prompt_example: "`worker-queue.spec.ts` でJestがオープンハンドルリーク（Unawaited Async & Open-Handle Leak）を警告する原因を特定し、すべてのバックグラウンドポーリング・Redisクライアント・未完了Promiseを `afterEach` で確実に待機・クローズさせてください。"
+
+  - id: fake-timer-deadlock
+    term: Fake-Timer Microtask Deadlock
+    tags:
+      - testing
+      - failure-mode
+      - async
+    related:
+      - fake-clock
+      - unawaited-async-leak
+      - deterministic-concurrency-testing
+      - event-loop-starvation
+    translations:
+      en:
+        name: Fake-Timer Microtask Deadlock
+        summary: A hang or timeout caused by mixing fake clocks with `async/await` code where synchronously advancing timers skips pending Promise microtasks, or where awaiting a retry loop blocks before fake time is ever advanced.
+        prompt_example: "Fix the fake-timer microtask deadlock in `backoff-client.spec.ts` by replacing synchronous `vi.advanceTimersByTime()` with `await vi.advanceTimersByTimeAsync()` and asserting the rejected promise concurrently with timer advancement."
+      zh-Hant:
+        name: 虛擬計時器微任務死鎖
+        summary: 將虛擬時鐘與 `async/await` 混用時，因同步推進計時器而錯過尚未排程的 Promise 微任務，或在推進虛擬時間前就 `await` 重試迴圈而導致測試永久卡死。
+        prompt_example: "請修復 `backoff-client.spec.ts` 的虛擬計時器微任務死鎖（Fake-Timer Microtask Deadlock）：將同步的 `vi.advanceTimersByTime()` 改為 `await vi.advanceTimersByTimeAsync()`，並在推進時間的同時掛載對最終拒絕 Promise 的斷言。"
+      ja:
+        name: フェイクタイマー・マイクロタスクデッドロック
+        summary: フェイククロックと `async/await` を併用した際、タイマーを同期的に進めてPromiseマイクロタスクを取りこぼす、あるいは仮想時刻を進める前にリトライ完了を `await` してテストがハングする失敗モード。
+        prompt_example: "`backoff-client.spec.ts` のフェイクタイマー・マイクロタスクデッドロック（Fake-Timer Microtask Deadlock）を修正してください。同期の `vi.advanceTimersByTime()` を `await vi.advanceTimersByTimeAsync()` に置き換え、タイマー進行と並行して拒否Promiseを検証してください。"
+
+  - id: flaky-retry-masking
+    term: Flaky Retry Masking
+    tags:
+      - testing
+      - anti-pattern
+      - ci
+    related:
+      - flaky-test-quarantine
+      - race-condition-detector
+      - test-order-randomization
+      - metastable-failure
+      - alert-fatigue-and-flapping
+    translations:
+      en:
+        name: Flaky Retry Masking
+        summary: "Configuring CI runners to silently retry failed tests (`retries: 3`) until they turn green without tracking flake rates or fixing root causes, hiding real production race conditions and pool exhaustion bugs."
+        prompt_example: "Disable blanket CI test retries on unit and integration suites to stop flaky retry masking; keep at most one retry on E2E jobs with mandatory flake-telemetry reporting and automatic issue creation above a 1% flake rate."
+      zh-Hant:
+        name: 不穩定測試重試遮蔽
+        summary: "在 CI 設定中全面開啟失敗自動重試（如 `retries: 3`）直到亮綠燈卻不追蹤不穩定率或修復根因，將真實的線上競態條件與連線池耗盡缺陷掩蓋掉。"
+        prompt_example: "請停用單元與整合測試套件的全面 CI 自動重試以終止不穩定測試重試遮蔽（Flaky Retry Masking）；僅在 E2E 工作保留最多 1 次重試，並強制上報不穩定遙測且在失敗率超過 1% 時自動開立 Issue。"
+      ja:
+        name: フレーキーリトライ隠蔽
+        summary: "CIランナーで失敗テストを自動リトライ（`retries: 3` 等）してグリーンに見せかけ、フレーク率の計測や根本修正を行わないことで本番の競合バグやリソース枯渇を見逃すアンチパターン。"
+        prompt_example: "フレーキーリトライ隠蔽（Flaky Retry Masking）を防ぐため、単体・統合テストの自動リトライを無効化してください。E2Eのみ最大1回リトライとし、フレーク計測テレメトリと1%超過時の自動Issue起票を組み込んでください。"
+
+  - id: clock-boundary-flakiness
+    term: Clock & Calendar Boundary Flakiness
+    tags:
+      - testing
+      - edge-case
+      - time
+    related:
+      - fake-clock
+      - boundary-value-analysis
+      - hermetic-test
+      - clock-skew-and-non-monotonic-time
+      - clock-skew-and-cert-expiry-cliff
+    translations:
+      en:
+        name: Clock & Calendar Boundary Flakiness
+        summary: Tests that pass most days of the year but fail near UTC midnight, month-ends (e.g., Jan 31 + 1 month), leap days (Feb 29), or DST transitions because they read wall-clock time or assume a fixed timezone.
+        prompt_example: "Add deterministic calendar-boundary tests for `BillingCycle.nextRenewalDate()` pinned via a fake clock to Jan 31, Feb 29 (leap year), DST spring-forward/fall-back timestamps, and 23:59:59 UTC across non-UTC runner timezones."
+      zh-Hant:
+        name: 時鐘與曆法邊界不穩定性
+        summary: 平日皆正常通過，卻在 UTC 午夜前後、月底（如 1 月 31 日加 1 個月）、閏日（2 月 29 日）或日光節約時間切換時失敗的測試，主因是依賴系統牆鐘或隱含本機時區假設。
+        prompt_example: "請為 `BillingCycle.nextRenewalDate()` 補齊時鐘與曆法邊界測試（Clock & Calendar Boundary Flakiness）：以虛擬時鐘鎖定 1 月 31 日、閏年 2 月 29 日、日光節約前後切換點與非 UTC 時區下的 23:59:59 UTC。"
+      ja:
+        name: 時刻・カレンダー境界フレーク
+        summary: 普段は通るのにUTC日付変更前後、月末（1月31日の1か月後）、閏日（2月29日）、夏時間（DST）切替時にだけ失敗するテスト不具合。実時刻依存や暗黙のローカルタイムゾーン前提が原因。
+        prompt_example: "`BillingCycle.nextRenewalDate()` に対し、フェイククロックで1月31日・閏年2月29日・DST前後・非UTCタイムゾーン下での23:59:59 UTCを固定した時刻・カレンダー境界テスト（Clock & Calendar Boundary）を追加してください。"
+
+  - id: floating-point-equality-trap
+    term: Floating-Point Equality Trap
+    tags:
+      - testing
+      - edge-case
+      - numerics
+    related:
+      - boundary-value-analysis
+      - property-based-testing
+      - round-trip-invariant
+      - floating-origin-jitter
+      - double-entry-ledger
+    translations:
+      en:
+        name: Floating-Point Equality Trap
+        summary: Asserting IEEE 754 floating-point results with strict `===` equality (or ignoring `NaN`, `-0`, and `Infinity`), causing brittle failures from binary rounding drift or masking precision loss in financial calculations.
+        prompt_example: "Audit numeric assertions in `analytics.spec.ts` for the floating-point equality trap: use relative/epsilon tolerance (`toBeCloseTo`) for statistical ratios, integer minor-unit or Decimal assertions for currency, and explicit edge cases for `NaN` and `-0`."
+      zh-Hant:
+        name: 浮點數精確相等陷阱
+        summary: 對 IEEE 754 浮點運算結果使用嚴格 `===` 斷言（或忽略 `NaN`、`-0`、`Infinity`），導致二進位捨入誤差引發脆弱失敗，或在金融金額計算中掩蓋精度遺失。
+        prompt_example: "請審查 `analytics.spec.ts` 中的數值斷言以排除浮點數精確相等陷阱（Floating-Point Equality Trap）：統計比率改用容差比對（`toBeCloseTo`），金額改以最小貨幣整數單位或 Decimal 斷言，並補測 `NaN` 與 `-0`。"
+      ja:
+        name: 浮動小数点厳密比較の罠
+        summary: IEEE 754浮動小数点の演算結果を厳密な `===` で比較する（または `NaN`・`-0`・`Infinity` を考慮しない）ことで、二進丸め誤差による不安定な失敗や金額計算の精度劣化を見逃す罠。
+        prompt_example: "`analytics.spec.ts` の数値アサーションから浮動小数点厳密比較の罠（Floating-Point Equality Trap）を排除してください。統計比率には許容誤差比較（`toBeCloseTo`）、金額には整数最小単位またはDecimal型を使い、`NaN` と `-0` のエッジケースも追加してください。"
+
+  - id: unicode-locale-edge-cases
+    term: Unicode & Locale Edge-Case Testing
+    tags:
+      - testing
+      - edge-case
+      - internationalization
+    related:
+      - boundary-value-analysis
+      - equivalence-partitioning
+      - property-based-testing
+      - unicode-normalization-bypass
+      - bidirectional-layout-breakage
+      - logical-css-i18n-breakage
+      - ime-composition-edge-case
+    translations:
+      en:
+        name: Unicode & Locale Edge-Case Testing
+        summary: Explicitly exercising string length, truncation, sorting, and case-folding against astral-plane emoji, ZWJ grapheme clusters, NFC/NFD normalization, RTL bidi text, and locale-specific casing (such as Turkish `İ`/`ı`).
+        prompt_example: "Add Unicode and locale edge-case tests for `truncateBio()` and `normalizeSlug()` covering ZWJ family emoji, combining diacritics (NFC vs. NFD), CJK characters, RTL Arabic strings, and Turkish dotted `İ` case-folding."
+      zh-Hant:
+        name: Unicode 與語系邊界測試
+        summary: 針對字串長度計算、截斷、排序與大小寫轉換，明確測試輔助平面表情符號、ZWJ 字素叢集、NFC/NFD 正規化差異、RTL 雙向文字以及特定語系大小寫規則（如土耳其語 `İ`/`ı`）。
+        prompt_example: "請為 `truncateBio()` 與 `normalizeSlug()` 新增 Unicode 與語系邊界測試（Unicode & Locale Edge-Case Testing），涵蓋 ZWJ 組合表情符號、組合重音符號（NFC 與 NFD）、中日韓字元、RTL 阿拉伯文與土耳其語 `İ` 大小寫折疊。"
+      ja:
+        name: Unicode・ロケール境界テスト
+        summary: 文字列長・切り詰め・ソート・大小文字変換に対し、サロゲートペア絵文字・ZWJ書記素クラスタ・NFC/NFD正規化・RTL双方向文字・トルコ語 `İ`/`ı` などのロケール固有挙動を明示的に検証する手法。
+        prompt_example: "`truncateBio()` と `normalizeSlug()` にUnicode・ロケール境界テスト（Unicode & Locale Edge-Case Testing）を追加し、ZWJ結合絵文字・合成発音区別符号（NFC/NFD）・CJK文字・RTLアラビア語・トルコ語 `İ` の大文字小文字変換を検証してください。"
+
+  - id: database-dialect-parity-gap
+    term: Test-DB Dialect Parity Gap
+    tags:
+      - testing
+      - failure-mode
+      - database
+    related:
+      - ephemeral-testcontainers
+      - transactional-test-rollback
+      - transaction-isolation-levels
+      - pessimistic-locking
+      - jsonb-hybrid-schema
+    translations:
+      en:
+        name: Test-DB Dialect Parity Gap
+        summary: Running integration tests against a lightweight stand-in database (such as in-memory SQLite or H2) while deploying to Postgres or MySQL, missing production-only failures in locking, JSONB queries, collations, and isolation levels.
+        prompt_example: "Close the test-DB dialect parity gap in `orders.integration.spec.ts`: replace the in-memory SQLite test database with a Testcontainers Postgres 16 instance so `FOR UPDATE SKIP LOCKED`, partial unique indexes, and JSONB operators are tested faithfully."
+      zh-Hant:
+        name: 測試資料庫方言落差
+        summary: 整合測試使用輕量替代資料庫（如記憶體 SQLite 或 H2），正式環境卻部署 Postgres 或 MySQL，導致鎖定語意、JSONB 查詢、排序規則與隔離層級的線上專屬錯誤完全漏測。
+        prompt_example: "請消除 `orders.integration.spec.ts` 的測試資料庫方言落差（Test-DB Dialect Parity Gap）：將記憶體 SQLite 替換為 Testcontainers Postgres 16 實例，確保 `FOR UPDATE SKIP LOCKED`、部分唯一索引與 JSONB 運算子都能忠實驗證。"
+      ja:
+        name: テストDB方言ギャップ
+        summary: 統合テストでインメモリSQLiteやH2などの軽量DBを使いながら本番はPostgresやMySQLで運用することで、行ロック・JSONB演算子・照合順序・分離レベルの本番固有バグを見逃す失敗モード。
+        prompt_example: "`orders.integration.spec.ts` のテストDB方言ギャップ（Test-DB Dialect Parity Gap）を解消するため、インメモリSQLiteをTestcontainersのPostgres 16へ置き換え、`FOR UPDATE SKIP LOCKED`・部分ユニークインデックス・JSONBクエリを忠実に検証してください。"

@@ -128,7 +128,7 @@ Kubernetes Deploymentの全コンテナの `securityContext` を強化してく�
 
 **タグ:** `security` `hardening` `parsing`
 
-**関連用語:** [プロトタイプ汚染対策](./web-and-api-defense.md#プロトタイプ汚染対策-prototype-pollution-defense) · [マスアサインメント対策](./web-and-api-defense.md#マスアサインメント対策-mass-assignment-protection) · [信頼できないコードのサンドボックス実行](./hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution)
+**関連用語:** [プロトタイプ汚染対策](./web-and-api-defense.md#プロトタイプ汚染対策-prototype-pollution-defense) · [マスアサインメント対策](./web-and-api-defense.md#マスアサインメント対策-mass-assignment-protection) · [信頼できないコードのサンドボックス実行](./hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [プロパティベーステスト（PBT）](../testing/boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt)
 
 ---
 
@@ -144,7 +144,7 @@ Kubernetes Deploymentの全コンテナの `securityContext` を強化してく�
 
 **タグ:** `security` `supply-chain` `zero-trust`
 
-**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing)
+**関連用語:** [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [CI/CDアクションのSHA固定とOIDCフェデレーション](./hardening-and-supply-chain.md#cicdアクションのsha固定とoidcフェデレーション-cicd-action-sha-pinning-oidc-federation) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [可変タグドリフト（`:latest` アンチパターン）](../devops/failure-modes-and-anti-patterns.md#可変タグドリフトlatest-アンチパターン-mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -272,7 +272,7 @@ RFC 9116準拠の `/.well-known/security.txt` をHTTPS・`Content-Type: text/pla
 
 **タグ:** `security` `supply-chain` `packages`
 
-**関連用語:** [厳格なロックファイルとハッシュ固定](./hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom)
+**関連用語:** [厳格なロックファイルとハッシュ固定](./hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](./hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [可変タグドリフト（`:latest` アンチパターン）](../devops/failure-modes-and-anti-patterns.md#可変タグドリフトlatest-アンチパターン-mutable-tag-drift-latest-anti-pattern)
 
 ---
 
@@ -288,7 +288,7 @@ RFC 9116準拠の `/.well-known/security.txt` をHTTPS・`Content-Type: text/pla
 
 **タグ:** `security` `api` `denial-of-service`
 
-**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [GraphQLクエリ深度・複雑度制限](./web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting)
+**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [GraphQLクエリ深度・複雑度制限](./web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [イベントループ枯渇と非同期スレッドのブロッキング](../backend/concurrency-resilience.md#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -304,4 +304,4 @@ RFC 9116準拠の `/.well-known/security.txt` をHTTPS・`Content-Type: text/pla
 
 **タグ:** `security` `ci-cd` `supply-chain`
 
-**関連用語:** [バイナリ認可とアドミッション制御](./hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [OIDCワークロードID連携](../devops/ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation)
+**関連用語:** [バイナリ認可とアドミッション制御](./hardening-and-supply-chain.md#バイナリ認可とアドミッション制御-binary-authorization-admission-control) · [短命エフェメラル認証情報](./authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [最小権限の原則（Principle of Least Privilege）](./hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [OIDCワークロードID連携](../devops/ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [CIビルドキャッシュ汚染とブランチ間混入](../devops/failure-modes-and-anti-patterns.md#ciビルドキャッシュ汚染とブランチ間混入-ci-build-cache-poisoning-cross-branch-contamination)

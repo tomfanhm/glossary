@@ -1,0 +1,476 @@
+domain: game-dev
+topic: failure-modes
+title:
+  en: Game Engineering Failure Modes, Edge Cases & Anti-Patterns
+  zh-Hant: 遊戲工程失效模式、邊界案例與反模式
+  ja: ゲーム開発の障害モード・エッジケース・アンチパターン
+description:
+  en: Subtle simulation bugs, GPU artifacts, netcode desyncs, and architectural anti-patterns that break frame pacing, game feel, or multiplayer fairness—and the concrete patterns that eliminate them.
+  zh-Hant: 破壞幀時間穩定、操作手感或多人公平性的隱蔽物理缺陷、GPU 渲染瑕疵、網路不同步與架構反模式，以及對應的根治實務。
+  ja: フレームペース・操作感・マルチプレイの公平性を損なう物理バグ、GPUアーティファクト、同期ズレ、設計アンチパターンと、それらを解消する実践的対策。
+terms:
+  - id: spiral-of-death
+    term: Spiral of Death (Simulation Catch-Up Collapse)
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - simulation
+    related:
+      - fixed-timestep-accumulator
+      - frame-budget-profiling
+      - frame-rate-dependent-logic
+      - event-loop-starvation
+      - load-shedding
+    translations:
+      en:
+        name: Spiral of Death (Simulation Catch-Up Collapse)
+        summary: A positive feedback loop in a fixed-timestep game loop where each physics step takes longer than the fixed step duration, causing the time accumulator to grow unboundedly and trigger ever more sub-steps per frame until the game freezes.
+        prompt_example: "Guard the fixed-timestep game loop against the spiral of death by clamping incoming `frameDelta` to `0.25s`, capping physics execution at `MAX_SUBSTEPS = 4` per render frame, and discarding excess accumulated time with a telemetry warning."
+      zh-Hant:
+        name: 死亡螺旋（模擬追趕崩潰）
+        summary: 在固定時間步長迴圈中，單次物理步進耗時超過步長本身，導致時間累加器無限膨脹並於每幀觸發越來越多子步進，最終使遊戲完全卡死的正回饋惡性循環。
+        prompt_example: "請為固定時間步長主迴圈加上死亡螺旋防護（Spiral of Death）：將每幀傳入的 `frameDelta` 夾限在 `0.25s` 以內，限制單一渲染幀最多執行 `MAX_SUBSTEPS = 4` 次物理步進，超出時捨棄多餘累積時間並記錄效能警告。"
+      ja:
+        name: デススパイラル（シミュレーション遅延連鎖）
+        summary: 固定タイムステップのゲームループで1回の物理更新が固定ステップ幅を超過し、アキュムレータが無限に増大してサブステップ数が雪だるま式に増え続け、最終的にフリーズする正のフィードバック現象。
+        prompt_example: "固定タイムステップループにデススパイラル対策を追加してください。`frameDelta` を最大 `0.25s` にクランプし、1描画フレームあたりの物理更新を `MAX_SUBSTEPS = 4` 回までに制限して、超過分は破棄しつつ警告ログを出力してください。"
+
+  - id: ghost-collision
+    term: Ghost Collisions (Internal Edge Catching)
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - collision
+    related:
+      - kinematic-character-controller
+      - swept-aabb
+      - corner-correction
+    translations:
+      en:
+        name: Ghost Collisions (Internal Edge Catching)
+        summary: A physics edge case where a character or rigidbody sliding smoothly across coplanar adjacent tiles or mesh triangles snags on the invisible shared seam because the solver resolves a false wall hit against an internal triangle edge.
+        prompt_example: "Eliminate ghost collisions on the 2D tilemap by merging contiguous solid tiles into unified composite polygon/box colliders at chunk load time, or filtering contact normals against adjacent neighbor edges before resolving velocity."
+      zh-Hant:
+        name: 幽靈碰撞（內部接縫卡點）
+        summary: 角色或剛體在共平面的相鄰地磚或網格三角形上平滑滑動時，因物理引擎對共享內部邊界誤判出側向牆面法線，導致角色在平坦地面無故卡住或彈起的邊界缺陷。
+        prompt_example: "請消除 2D 磚塊地圖上的幽靈碰撞（Ghost Collisions）：在區塊載入時將相鄰的實心磚塊合併為連續複合碰撞箱，或在速度解算前依據相鄰邊資訊過濾掉內部接縫產生的錯誤碰撞法線。"
+      ja:
+        name: ゴーストコリジョン（内部エッジ引っかかり）
+        summary: 同一平面上に並んだタイルやメッシュ三角形の上を滑らかに移動しているにもかかわらず、共有された内部エッジに対して誤った壁法線が検出され、キャラクターが突然引っかかったり跳ねたりする物理エッジケース。
+        prompt_example: "2Dタイルマップのゴーストコリジョンを解消してください。チャンク読み込み時に連続する床タイルを複合コライダーへ結合するか、速度解決前に隣接エッジ情報を参照して内部シームの不正な接触法線を除外してください。"
+
+  - id: floating-origin-jitter
+    term: Floating-Point Precision Drift (Origin Jitter)
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - rendering
+    related:
+      - z-fighting
+      - deterministic-lockstep-physics
+      - camera-deadzone-and-lookahead
+      - floating-point-equality-trap
+    translations:
+      en:
+        name: Floating-Point Precision Drift (Origin Jitter)
+        summary: Vertex trembling, shadow-map swimming, and erratic physics contacts that appear far from world origin `(0, 0, 0)` because 32-bit IEEE 754 floats lose sub-millimeter mantissa resolution at large coordinate magnitudes.
+        prompt_example: "Fix floating-origin jitter in the open-world engine by storing authoritative world transforms in 64-bit doubles and rebasing all render and physics coordinates relative to the active camera sector whenever the player moves more than `2048m` from the local origin."
+      zh-Hant:
+        name: 浮點精度漂移（遠離原點抖動）
+        summary: 當場景物體遠離世界原點 `(0, 0, 0)` 時，32 位元 IEEE 754 浮點數因尾數精度不足而喪失次毫米解析度，導致模型頂點顫抖、陰影閃爍與物理碰撞不穩定的現象。
+        prompt_example: "請修復開放世界中的遠離原點抖動（Floating-Origin Jitter）：以 64 位元雙精度浮點數儲存權威世界座標，並在玩家距離局部原點超過 `2048m` 時，將所有渲染與物理物件重新平移基準至目前相機區域。"
+      ja:
+        name: 浮動小数点精度劣化（原点ジッター）
+        summary: ワールド原点 `(0, 0, 0)` から大きく離れた座標で32ビットIEEE 754浮動小数点の仮数部精度が不足し、頂点の震え、シャドウの揺らぎ、物理判定の不安定化を引き起こす現象。
+        prompt_example: "オープンワールドでの原点ジッターを解消してください。ワールド座標は64ビット倍精度で保持し、プレイヤーがローカル原点から `2048m` 以上移動したタイミングで、カメラ基準のフローティング原点リベースを物理・描画座標へ適用してください。"
+
+  - id: gimbal-lock
+    term: Gimbal Lock (Euler Axis Collapse)
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - math
+    related:
+      - spring-damper-camera
+      - inverse-kinematics
+      - ragdoll-blending
+    translations:
+      en:
+        name: Gimbal Lock (Euler Axis Collapse)
+        summary: The loss of one rotational degree of freedom when composing 3D Euler angles (pitch, yaw, roll) and the middle axis reaches ±90°, aligning the outer axes and causing abrupt camera flips or erratic animation interpolation.
+        prompt_example: "Eliminate gimbal lock in the 6-DOF spacecraft camera controller by replacing Euler angle accumulation with unit quaternion multiplication (`q = q * deltaQ`), normalizing periodically, and interpolating orientation via `slerp`."
+      zh-Hant:
+        name: 萬向節鎖死（歐拉角軸塌縮）
+        summary: 使用 3D 歐拉角（俯仰、偏航、滾轉）組合旋轉時，當中間軸轉至 ±90° 會使另外兩軸重合而喪失一個旋轉自由度，造成相機瞬間翻轉或動畫插值失控的數學失效模式。
+        prompt_example: "請消除六自由度太空船相機控制器中的萬向節鎖死（Gimbal Lock）：將歐拉角累加改為單位四元數相乘（`q = q * deltaQ`），定期正規化以防止數值漂移，並使用 `slerp` 進行朝向插值。"
+      ja:
+        name: ジンバルロック（オイラー角軸縮退）
+        summary: 3D回転をオイラー角（ピッチ・ヨー・ロール）で合成した際、中央の軸が±90°に達すると他の2軸が重なって1自由度を失い、カメラの急反転や補間破綻を引き起こす数学的障害モード。
+        prompt_example: "6自由度宇宙船カメラコントローラーのジンバルロックを解消してください。オイラー角の加算を単位クォータニオン乗算（`q = q * deltaQ`）へ置き換え、定期的に正規化しつつ向き補間には `slerp` を使用してください。"
+
+  - id: physics-explosion-and-penetration-jitter
+    term: Solver Explosion & Deep-Penetration Jitter
+    tags:
+      - game-dev
+      - failure-modes
+      - physics
+      - collision
+    related:
+      - verlet-integration
+      - ragdoll-blending
+      - continuous-collision-detection
+    translations:
+      en:
+        name: Solver Explosion & Deep-Penetration Jitter
+        summary: Rigidbodies, stacked crates, or ragdoll joints violently launching apart or vibrating endlessly due to oversized Baumgarte penetration impulses, extreme mass ratios (>10:1), or insufficient constraint-solver iterations.
+        prompt_example: "Stabilize the stacked crate and ragdoll physics against solver explosions by switching penetration recovery to split-impulse position projection, clamping connected body mass ratios to `<= 8:1`, and enabling velocity sleep thresholds."
+      zh-Hant:
+        name: 物理求解器爆炸與深穿透抖動
+        summary: 堆疊剛體、布娃娃關節或約束物件因過大的穿透修復衝量（Baumgarte）、懸殊質量比（>10:1）或迭代次數不足，導致物體劇烈彈飛或永無止盡震動的不穩定現象。
+        prompt_example: "請修復堆疊箱子與布娃娃系統的物理求解器爆炸（Solver Explosion）：將穿透校正改為分離衝量（Split Impulse）位置投影，將相連剛體的質量比限制在 `<= 8:1`，並啟用低速休眠閾值以消除靜止抖動。"
+      ja:
+        name: 物理ソルバー発散と深貫通ジッター
+        summary: 過剰な貫通補正インパルス、極端な質量比（10:1超）、または反復回数不足により、積み上げた箱やラグドール関節が激しく吹き飛んだり延々と微振動し続けたりする物理不安定現象。
+        prompt_example: "積み上げた箱とラグドールの物理ソルバー発散を抑制してください。貫通補正をスプリットインパルスによる位置投影へ切り替え、接続剛体間の質量比を `8:1` 以下に制限し、低速時のスリープ閾値を有効化してください。"
+
+  - id: z-fighting
+    term: Z-Fighting & Depth Buffer Precision Collapse
+    tags:
+      - game-dev
+      - failure-modes
+      - rendering
+      - gpu
+    related:
+      - z-prepass
+      - floating-origin-jitter
+      - deferred-vs-forward-rendering
+    translations:
+      en:
+        name: Z-Fighting & Depth Buffer Precision Collapse
+        summary: Flickering, striped intersection artifacts on coplanar or distant surfaces caused by nonlinear depth-buffer quantization exhausting precision near the far clip plane.
+        prompt_example: "Eliminate distant Z-fighting by migrating the projection matrix and depth clear to Reverse-Z with a 32-bit floating-point depth buffer (`near = 1.0`, `far = 0.0`, compare op `GREATER_OR_EQUAL`), and push the near clip plane out from `0.01m` to `0.2m`."
+      zh-Hant:
+        name: 深度衝突（Z-Fighting）與深度緩衝精度崩潰
+        summary: 因透視投影下深度緩衝呈非線性分布，遠裁面附近的深度精度嚴重不足，導致共平面或遠處表面出現閃爍條紋與交錯破面的渲染瑕疵。
+        prompt_example: "請消除遠景的深度衝突（Z-Fighting）：將投影矩陣與深度清除改為 32 位元浮點 Reverse-Z（`near = 1.0`、`far = 0.0`、比較函式 `GREATER_OR_EQUAL`），並將近裁面距離從 `0.01m` 調高至 `0.2m`。"
+      ja:
+        name: Zファイティングと深度バッファ精度劣化
+        summary: 透視投影における深度バッファの非線形量子化により遠クリップ面付近の精度が枯渇し、同一平面や遠景のポリゴン同士が縞状にちらつき合う描画アーティファクト。
+        prompt_example: "遠景のZファイティングを解消してください。32ビット浮動小数点深度バッファを用いたReverse-Z（`near = 1.0`、`far = 0.0`、比較演算 `GREATER_OR_EQUAL`）へ投影行列を移行し、近クリップ面を `0.01m` から `0.2m` へ押し出してください。"
+
+  - id: shadow-acne-and-peter-panning
+    term: Shadow Acne & Peter Panning
+    tags:
+      - game-dev
+      - failure-modes
+      - rendering
+      - shaders
+    related:
+      - z-fighting
+      - deferred-vs-forward-rendering
+      - frustum-and-occlusion-culling
+    translations:
+      en:
+        name: Shadow Acne & Peter Panning
+        summary: Competing shadow-map sampling artifacts where insufficient depth bias produces self-shadowing moiré stripes (shadow acne), whereas excessive constant bias detaches shadows so objects appear to float above the ground (peter panning).
+        prompt_example: "Fix both shadow acne and peter panning in the directional shadow pass by replacing the constant depth bias with a slope-scaled bias combined with world-space normal-offset bias (`normalOffset = texelSize * sin(theta)`), and tightening the cascade frustum bounds."
+      zh-Hant:
+        name: 陰影痤瘡（Shadow Acne）與彼得潘懸浮效應
+        summary: 陰影貼圖採樣中彼此拉扯的雙重瑕疵：深度偏移不足會使表面產生條紋狀自我遮蔽（陰影痤瘡），而固定偏移過大則會讓陰影與物體脫離，看起來像懸浮在空中（彼得潘效應）。
+        prompt_example: "請同時修復平行光陰影通道中的陰影痤瘡（Shadow Acne）與彼得潘效應（Peter Panning）：移除固定深度偏移，改用斜率縮放偏移搭配世界空間法線偏移（`normalOffset = texelSize * sin(theta)`），並收緊級聯陰影視錐邊界。"
+      ja:
+        name: シャドウアクネとピーターパン現象
+        summary: シャドウマップ参照時のトレードオフ障害。深度バイアス不足で表面に縞状の自己影（シャドウアクネ）が発生し、逆に固定バイアスを上げすぎると影が接地部から離れて浮いて見える（ピーターパン現象）。
+        prompt_example: "ディレクショナルシャドウパスのシャドウアクネとピーターパン現象を同時に解消してください。固定深度バイアスを廃止し、傾斜スケールバイアスとワールド法線オフセットバイアス（`normalOffset = texelSize * sin(theta)`）を組み合わせてください。"
+
+  - id: alpha-overdraw-and-sorting-artifacts
+    term: Transparency Overdraw & Alpha-Sorting Artifacts
+    tags:
+      - game-dev
+      - failure-modes
+      - rendering
+      - performance
+    related:
+      - draw-call-batching
+      - z-prepass
+      - gpu-particle-system
+    translations:
+      en:
+        name: Transparency Overdraw & Alpha-Sorting Artifacts
+        summary: Severe GPU fill-rate collapse caused by stacking large overlapping translucent quads (smoke, foliage, UI layers) combined with draw-order popping when intersecting transparent meshes are sorted only by object pivot.
+        prompt_example: "Reduce transparency overdraw in the particle and foliage renderer by cropping sprite quads to tight convex meshes around non-zero alpha pixels, switching binary foliage cutouts to alpha-to-coverage, and implementing Weighted Blended OIT for overlapping smoke."
+      zh-Hant:
+        name: 半透明過度繪製與 Alpha 排序破面
+        summary: 大量重疊的半透明四邊形（煙霧、草葉、UI 層）造成 GPU 像素填充率崩潰，且僅依物件樞軸點排序相交的透明網格時，會隨視角轉動產生突兀的前後遮擋跳變。
+        prompt_example: "請降低粒子與植被渲染的半透明過度繪製（Overdraw）：將粒子貼圖裁切為緊貼非透明像素的凸多邊形網格，將二值植被改用 Alpha-to-Coverage，並對重疊煙霧實作加權混合無序透明（Weighted Blended OIT）。"
+      ja:
+        name: 半透明オーバードローとアルファソート破綻
+        summary: 煙や草木・UIなどの半透明クワッドが幾重にも重なってGPUフィルレートが逼迫する性能障害と、オブジェクト原点のみで前後ソートした際に交差する半透明メッシュの描画順が急変する視覚破綻。
+        prompt_example: "パーティクルと植生描画の半透明オーバードローを削減してください。不透明領域に沿ったタイトな凸メッシュへスプライトを切り抜き、二値透過の葉はAlpha-to-Coverageへ移行し、重なる煙にはWeighted Blended OITを導入してください。"
+
+  - id: texture-bleeding-and-pixel-shimmer
+    term: Texture Atlas Bleeding & Sub-Pixel Shimmer
+    tags:
+      - game-dev
+      - failure-modes
+      - rendering
+      - 2d
+    related:
+      - texture-atlas
+      - mipmapping-and-anisotropic-filtering
+      - camera-deadzone-and-lookahead
+    translations:
+      en:
+        name: Texture Atlas Bleeding & Sub-Pixel Shimmer
+        summary: Colored edge fringes leaking from neighboring sprites inside a texture atlas due to bilinear filtering or mipmap downsampling across UV seams, alongside pixel-art crawling ("shimmer") caused by fractional camera coordinates.
+        prompt_example: "Fix texture bleeding and pixel shimmer in the 2D tilemap renderer by extruding 2px edge-clamped gutters around every atlas tile, clamping tile UVs inward by half a texel, and snapping the final render camera position to integer world pixels."
+      zh-Hant:
+        name: 圖集紋理溢色與次像素閃爍
+        summary: 在紋理圖集中因雙線性過濾或 Mipmap 降採樣跨越 UV 接縫，導致相鄰精靈邊緣顏色滲漏出雜邊；以及相機座標停在非整數位置引發像素美術邊緣蠕動閃爍（Shimmer）的瑕疵。
+        prompt_example: "請修復 2D 磚塊渲染器的圖集溢色與像素閃爍：在圖集打包時為每個磚塊外擴 2px 邊緣延展留白（Gutter），將 UV 座標向內縮半個紋素，並在最終渲染階段將相機座標對齊至整數像素格。"
+      ja:
+        name: アトラス滲み（テクスチャブリーディング）とサブピクセルシマー
+        summary: テクスチャアトラス上でバイリニア補間やミップマップ縮小がUV境界を跨ぐことで隣のスプライト色が縁へ滲み出す現象と、小数カメラ座標によりドット絵の輪郭がちらつくシマー現象。
+        prompt_example: "2Dタイルマップ描画のテクスチャブリーディングとピクセルシマーを解消してください。各タイル周囲に2pxのエッジ延長パディングを追加し、UVを0.5テクセル内側にクランプしたうえで、最終描画カメラ座標を整数ピクセルへスナップしてください。"
+
+  - id: taa-ghosting-and-disocclusion
+    term: TAA Ghosting & Disocclusion Smearing
+    tags:
+      - game-dev
+      - failure-modes
+      - rendering
+      - post-processing
+    related:
+      - temporal-anti-aliasing
+      - screen-space-post-processing
+      - render-graph
+    translations:
+      en:
+        name: TAA Ghosting & Disocclusion Smearing
+        summary: Persistent motion trails and smeared silhouettes behind fast-moving objects or newly revealed background pixels under Temporal Anti-Aliasing when history samples become stale due to missing velocity vectors or loose history clamping.
+        prompt_example: "Eliminate TAA ghosting on animated characters and foliage by outputting per-pixel motion vectors from previous-frame skinned vertex positions, tightening history clamping with a YCoCg variance-clipped AABB, and rejecting history on depth disocclusions."
+      zh-Hant:
+        name: TAA 殘影與解遮擋拖影
+        summary: 在時間性抗鋸齒（TAA）中，因缺少動態物件速度向量或歷史幀夾限過寬，導致快速移動物體背後殘留鬼影，或剛從遮擋後方露出的背景像素出現模糊拖影。
+        prompt_example: "請消除動態角色與植被上的 TAA 殘影（Ghosting）：為蒙皮動畫頂點輸出前後幀差值的逐像素速度向量，改用 YCoCg 變異數裁剪包圍盒收緊歷史樣本夾限，並在深度解遮擋處直接捨棄舊歷史。"
+      ja:
+        name: TAAゴースティングとディスオクルージョン滲み
+        summary: Temporal Anti-Aliasing（TAA）において速度ベクトルの欠落や履歴クランプの緩さが原因で、高速移動する物体の背後に残像が尾を引いたり、遮蔽から露出した背景が滲んだりする時間軸アーティファクト。
+        prompt_example: "アニメキャラと植生のTAAゴースティングを解消してください。前フレームのスキニング頂点位置からピクセル単位の速度ベクトルを出力し、YCoCg分散クリッピングAABBで履歴クランプを厳格化しつつ、深度ディスオクルージョン時は履歴を破棄してください。"
+
+  - id: rubber-banding
+    term: Rubber-Banding & Reconciliation Snap
+    tags:
+      - game-dev
+      - failure-modes
+      - networking
+      - multiplayer
+    related:
+      - client-side-prediction
+      - server-reconciliation
+      - entity-interpolation
+      - optimistic-rollback-desync
+      - optimistic-rollback-jank
+    translations:
+      en:
+        name: Rubber-Banding & Reconciliation Snap
+        summary: A jarring visual snap where a player's character abruptly teleports backward after client-side prediction diverges from the authoritative server due to packet loss, unpredicted collisions, or mismatched client/server movement logic.
+        prompt_example: "Eliminate rubber-banding during server reconciliation by sharing the exact movement step function between client and server, ignoring sub-`0.02m` drift, and decaying visual correction offsets exponentially over `100ms` instead of hard-snapping the mesh transform."
+      zh-Hant:
+        name: 橡皮筋回彈（校正瞬移）
+        summary: 當客戶端預測因封包遺失、未預測碰撞或前後端移動邏輯不一致而偏離伺服器權威狀態時，角色畫面突然被硬生生拉回舊位置的突兀拉扯現象。
+        prompt_example: "請消除伺服器校正時的橡皮筋回彈（Rubber-Banding）：確保客戶端與伺服器共用完全一致的移動步進函式，忽略 `0.02m` 以下的微小誤差，並將超過閾值的視覺偏差在 `100ms` 內以指數衰減平滑吸收，避免模型瞬間回彈。"
+      ja:
+        name: ラバーバンディング（巻き戻しワープ）
+        summary: パケット損失や未予測の衝突、クライアント・サーバー間の移動計算不一致によって予測状態が権威状態と乖離し、キャラクターが突然後方へ引き戻される不快なワープ現象。
+        prompt_example: "サーバー調停時のラバーバンディングを軽減してください。クライアントとサーバーで移動ステップ関数を完全共有し、`0.02m` 未満の誤差は無視、超過時はメッシュ座標を即座にスナップせず `100ms` かけて指数減衰で視覚補正してください。"
+
+  - id: peekers-advantage
+    term: Peeker's Advantage & Shot-Behind-Cover Desync
+    tags:
+      - game-dev
+      - failure-modes
+      - networking
+      - multiplayer
+    related:
+      - lag-compensation
+      - authoritative-server
+      - tick-rate-and-send-rate
+      - histogram-percentiles
+    translations:
+      en:
+        name: Peeker's Advantage & Shot-Behind-Cover Desync
+        summary: The asymmetric latency window in lag-compensated shooters where a moving attacker rounding a corner sees a stationary defender first, while high-ping server rewind can register hits after the target has already ducked behind cover on their own screen.
+        prompt_example: "Mitigate peeker's advantage and shot-behind-cover complaints by capping server lag-compensation rewind to `150ms`, rejecting hits from clients with RTT above the cap against freshly occluded targets, and logging rewind delta histograms for tuning."
+      zh-Hant:
+        name: 探頭優勢與掩體後中彈不同步
+        summary: 在具延遲補償的射擊遊戲中，主動拉出掩體的攻擊者能比靜止防守者更早看見對方；而過長的伺服器時間回溯則會讓高延遲玩家擊中「本地畫面已躲回牆後」的目標，引發強烈不公感。
+        prompt_example: "請緩解探頭優勢（Peeker's Advantage）與掩體後中彈爭議：將伺服器延遲補償的最大回溯上限鎖定在 `150ms`，對超過上限的高延遲封包不再回溯已進入掩體的目標，並記錄回溯時間分布直方圖供平衡調校。"
+      ja:
+        name: ピーカーズアドバンテージと遮蔽後被弾ズレ
+        summary: ラグ補償付きシューターで、角から飛び出す攻撃側が静止した防衛側より先に視認できる非対称遅延と、高遅延クライアントのサーバー巻き戻しによって「自画面では壁裏に隠れた後に被弾する」不公平感を生む現象。
+        prompt_example: "ピーカーズアドバンテージと壁裏被弾の不満を緩和してください。サーバーのラグ補償巻き戻し上限を `150ms` に制限し、上限超えのクライアントからは遮蔽直後のターゲットへの命中を無効化しつつ、巻き戻し幅のヒストグラムを記録してください。"
+
+  - id: desync-and-state-divergence
+    term: Simulation Desync (Non-Determinism Drift)
+    tags:
+      - game-dev
+      - failure-modes
+      - networking
+      - simulation
+    related:
+      - deterministic-lockstep
+      - rollback-netcode
+      - deterministic-lockstep-physics
+      - deterministic-prng-seed
+      - differential-testing
+    translations:
+      en:
+        name: Simulation Desync (Non-Determinism Drift)
+        summary: Silent divergence of game state across peers in lockstep or rollback multiplayer triggered by unseeded RNG, nondeterministic hash-map iteration order, platform-dependent floating-point trig/FMA instructions, or uninitialized state.
+        prompt_example: "Add desync detection to the rollback/lockstep engine: compute an `xxHash32` checksum of canonical sorted entity state every 10 ticks, exchange hashes with peers, and on mismatch dump the full tick state snapshot and input log for offline diffing."
+      zh-Hant:
+        name: 模擬不同步（非確定性漂移）
+        summary: 在鎖步或回滾連線架構中，因未固定種子的隨機數、雜湊表走訪順序不固定、跨平台浮點三角函式／FMA 差異或未初始化記憶體，導致各端遊戲世界悄悄分歧成完全不同局面的致命錯誤。
+        prompt_example: "請為鎖步／回滾引擎加入不同步偵測（Desync Detection）：每 10 個 tick 將已排序的實體權威狀態計算 `xxHash32` 校驗碼並與對手比對，一旦發現分歧立即傾印該 tick 的完整狀態快照與輸入紀錄以便離線比對。"
+      ja:
+        name: シミュレーション同期ズレ（非決定性ドリフト）
+        summary: ロックステップやロールバック通信において、未シード乱数、ハッシュマップの反復順序、プラットフォーム固有の浮動小数点演算（三角関数・FMA）、未初期化メモリなどにより、端末間でゲーム状態が静かに分岐していく致命的障害。
+        prompt_example: "ロックステップ／ロールバック基盤に同期ズレ検知を実装してください。10 tickごとに正規化ソート済みエンティティ状態の `xxHash32` チェックサムを算出してピアと照合し、不一致時は該当tickの全状態スナップショットと入力ログをダンプしてください。"
+
+  - id: bandwidth-flooding-and-packet-fragmentation
+    term: Snapshot MTU Fragmentation & Bandwidth Flooding
+    tags:
+      - game-dev
+      - failure-modes
+      - networking
+      - performance
+    related:
+      - snapshot-delta-compression
+      - interest-management
+      - bit-packing-and-quantization
+      - reliable-udp
+      - unbounded-response-payload
+      - backpressure
+    translations:
+      en:
+        name: Snapshot MTU Fragmentation & Bandwidth Flooding
+        summary: Severe packet loss and latency spikes caused by sending oversized state snapshots that exceed the path MTU (~1,200 bytes), triggering IP-level fragmentation where losing a single fragment discards the entire game datagram.
+        prompt_example: "Prevent UDP MTU fragmentation in the replication layer by capping every outgoing datagram at `1,200` bytes, prioritizing entities with a per-client priority accumulator, and deferring lower-priority updates to the next tick when the packet budget is full."
+      zh-Hant:
+        name: 快照 MTU 分片與頻寬洪泛
+        summary: 單次傳送的遊戲狀態快照超過網路路徑 MTU（約 1,200 位元組）而觸發 IP 層分片，只要遺失任一小片就會導致整包資料報廢棄，引發連鎖丟包與延遲暴增的連線反模式。
+        prompt_example: "請在狀態複製層防止 UDP MTU 分片：將每個外發封包嚴格限制在 `1,200` 位元組以內，透過逐客戶端優先權累加器挑選最急迫的實體進行打包，超出本幀預算的更新則順延至下一個 tick 傳送。"
+      ja:
+        name: スナップショットMTU分割と帯域フラッディング
+        summary: 状態スナップショットが経路MTU（約1,200バイト）を超過してIPフラグメンテーションが発生し、1断片の欠損だけでデータグラム全体が破棄されて深刻なパケロスと遅延スパイクを招く通信アンチパターン。
+        prompt_example: "レプリケーション層でのUDP MTU分割を防いでください。送信データグラムを `1,200` バイト以下に厳格制限し、クライアントごとの優先度アキュムレータで重要エンティティから詰めて、予算超過分は次tickへ繰り越してください。"
+
+  - id: gc-allocation-spike
+    term: Per-Frame Garbage Collection (GC) Stutter
+    tags:
+      - game-dev
+      - failure-modes
+      - performance
+      - memory
+    related:
+      - object-pooling
+      - data-oriented-soa
+      - frame-budget-profiling
+      - memory-leak-test
+      - memory-leak-cleanup
+    translations:
+      en:
+        name: Per-Frame Garbage Collection (GC) Stutter
+        summary: Periodic multi-millisecond frame hitches in managed-runtime engines (C#/Unity, JS/WebGL) caused by transient heap allocations inside hot `Update`/`Render` loops—such as closures, LINQ, boxing, or string formatting—triggering stop-the-world GC pauses.
+        prompt_example: "Audit the combat `Update()` and HUD rendering loops for per-frame GC allocations: replace LINQ queries and lambda closures with pre-allocated reusable lists, eliminate value-type boxing in event dispatchers, and verify 0 bytes/frame allocated in the profiler."
+      zh-Hant:
+        name: 每幀垃圾回收（GC）卡頓尖峰
+        summary: 在託管執行環境（如 C#/Unity、JS/WebGL）的熱路徑 `Update`／`Render` 迴圈內持續產生短期堆積配置（如閉包、LINQ、裝箱或字串串接），定期觸發全局暫停式垃圾回收而導致畫面周期性卡頓。
+        prompt_example: "請稽核戰鬥 `Update()` 與 HUD 渲染迴圈的每幀 GC 記憶體配置：將 LINQ 查詢與 Lambda 閉包改為預先配置的可重用清單，消除事件分派中的數值型別裝箱（Boxing），並在剖析器中驗證熱路徑達成 0 bytes/frame 配置。"
+      ja:
+        name: 毎フレームGCアロケーションによるスパイク
+        summary: C#/UnityやJS/WebGLなどのマネージド環境で、`Update`／`Render` のホットパス内にクロージャ・LINQ・ボックス化・文字列結合によるヒープ確保が混入し、定期的なStop-the-World GC停止でフレーム落ちを招く性能障害。
+        prompt_example: "戦闘 `Update()` とHUD描画ループの毎フレームGC確保を監査してください。LINQやラムダクロージャを事前確保済みリストへ置換し、イベント通知での値型ボックス化を排除して、プロファイラ上で0 bytes/frameを確認してください。"
+
+  - id: update-order-coupling
+    term: Implicit Update-Order Coupling (Script Execution Race)
+    tags:
+      - game-dev
+      - anti-patterns
+      - architecture
+    related:
+      - entity-component-system
+      - state-machine
+      - camera-deadzone-and-lookahead
+    translations:
+      en:
+        name: Implicit Update-Order Coupling (Script Execution Race)
+        summary: Fragile, order-dependent bugs where systems silently read one-frame-stale transforms, jittery camera targets, or uninitialized references because execution order across scripts or entities is implicit rather than explicitly phase-scheduled.
+        prompt_example: "Refactor the gameplay loop to eliminate implicit update-order coupling by enforcing explicit deterministic phases (`Input -> FixedPhysics -> GameplayLogic -> Animation -> CameraLateUpdate -> RenderSync`) instead of relying on arbitrary component registration order."
+      zh-Hant:
+        name: 隱性更新順序耦合（腳本執行競態）
+        summary: 因各腳本或實體的執行順序未明文排程，導致系統悄悄讀到落後一幀的座標、產生抖動的相機追蹤或未初始化參照的脆弱架構反模式。
+        prompt_example: "請重構主迴圈以消除隱性更新順序耦合（Update-Order Coupling）：改以明確的確定性階段排程（`Input -> FixedPhysics -> GameplayLogic -> Animation -> CameraLateUpdate -> RenderSync`）驅動系統，不再依賴元件註冊順序。"
+      ja:
+        name: 暗黙の更新順序結合（スクリプト実行レース）
+        summary: スクリプトやエンティティの実行順が暗黙任せになっているせいで、1フレーム古い座標の参照、カメラ追従のガタつき、未初期化参照などの再現しにくい不具合を生む設計アンチパターン。
+        prompt_example: "暗黙の更新順序結合を排除するため、コンポーネント登録順に依存する設計を廃止し、`Input -> FixedPhysics -> GameplayLogic -> Animation -> CameraLateUpdate -> RenderSync` の明示的なフェーズ実行パイプラインへ再構成してください。"
+
+  - id: frame-rate-dependent-logic
+    term: Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern)
+    tags:
+      - game-dev
+      - anti-patterns
+      - simulation
+      - game-feel
+    related:
+      - fixed-timestep-accumulator
+      - spiral-of-death
+      - spring-damper-camera
+      - request-animation-frame
+      - clock-skew-and-non-monotonic-time
+    translations:
+      en:
+        name: Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern)
+        summary: Gameplay bugs where movement speed, jump arcs, cooldowns, or exponential smoothing (`lerp(a, b, 0.1)`) behave differently at 30 FPS vs. 144 FPS because calculations increment per frame or apply linear `dt` scaling to nonlinear decay.
+        prompt_example: "Fix frame-rate-dependent smoothing and cooldown logic across the character and camera scripts: replace `lerp(curr, target, 0.15)` with frame-rate-independent exponential decay `lerp(curr, target, 1 - Math.exp(-lambda * dt))` and move gravity integration into the fixed timestep."
+      zh-Hant:
+        name: 幀率相依邏輯（未解耦時間步長反模式）
+        summary: 移動速度、跳躍拋物線、冷卻時間或平滑插值（如 `lerp(a, b, 0.1)`）因直接以「每幀累加」或錯誤線性縮放實作，導致在 30 FPS 與 144 FPS 裝置上遊戲手感與難度截然不同的經典反模式。
+        prompt_example: "請修復角色與相機腳本中的幀率相依邏輯：將 `lerp(curr, target, 0.15)` 替換為幀率無關的指數衰減公式 `lerp(curr, target, 1 - Math.exp(-lambda * dt))`，並將重力積分移入固定時間步長中執行。"
+      ja:
+        name: フレームレート依存ロジック（デルタタイム未分離アンチパターン）
+        summary: 移動速度・ジャンプ軌道・クールダウン・減衰補間（`lerp(a, b, 0.1)`）をフレーム単位の加算や非線形減衰への誤った `dt` 乗算で実装してしまい、30FPSと144FPSで挙動や難易度が変わってしまう定番アンチパターン。
+        prompt_example: "キャラとカメラのフレームレート依存ロジックを修正してください。`lerp(curr, target, 0.15)` をフレームレート非依存の指数減衰 `lerp(curr, target, 1 - Math.exp(-lambda * dt))` へ置き換え、重力積分は固定タイムステップへ移してください。"
+
+  - id: progression-softlock
+    term: Progression Softlock & Geometry Out-of-Bounds Clip
+    tags:
+      - game-dev
+      - failure-modes
+      - mechanics
+      - edge-cases
+    related:
+      - state-machine
+      - continuous-collision-detection
+      - command-pattern-input
+      - state-machine-testing
+      - idempotency
+    translations:
+      en:
+        name: Progression Softlock & Geometry Out-of-Bounds Clip
+        summary: Unrecoverable gameplay states where a player becomes permanently unable to advance—such as saving inside a lethal loop, missing a one-shot quest trigger, or clipping out of level geometry—requiring a full restart.
+        prompt_example: "Harden the quest and checkpoint systems against progression softlocks: make quest triggers idempotent and re-evaluatable on load, block autosaves while the player is airborne or in combat/hazard volumes, and add out-of-bounds kill/recovery volumes returning players to the last grounded safe transform."
+      zh-Hant:
+        name: 進度軟鎖（Softlock）與穿牆脫出邊界
+        summary: 遊戲尚未當機但玩家已永久無法推進流程的不可逆狀態，例如在必死瞬間觸發自動存檔、一次性任務觸發器失效或穿模掉出地圖邊界，迫使玩家重開存檔。
+        prompt_example: "請為任務與存檔點系統加上防進度軟鎖（Softlock）防護：讓任務觸發條件具備冪等性且載入時自動重驗，禁止在角色滯空、戰鬥或危險區域內觸發自動存檔，並加入邊界外偵測區將穿牆玩家安全傳回最後一個著地安全點。"
+      ja:
+        name: 進行不能ソフトロックと地形外抜け（OoB）
+        summary: クラッシュしていないにもかかわらず、即死ループ直前でのオートセーブ、一度きりトリガーの不発、壁抜けによるマップ外落下などで進行が永久に詰んでしまう回復不能なエッジケース。
+        prompt_example: "クエストとチェックポイントにソフトロック対策を実装してください。クエスト条件を冪等にしてロード時に再評価し、空中・戦闘中・ダメージ領域内でのオートセーブを禁止したうえで、マップ外検知時に直前の安全な接地座標へ復帰させてください。"

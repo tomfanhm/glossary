@@ -209,7 +209,7 @@ tags:
 
 **標籤:** `game-dev` `rendering` `shaders` `performance`
 
-**相關術語:** [繪製呼叫批次處理與 GPU 實例化](./rendering.md#繪製呼叫批次處理與-gpu-實例化-draw-call-batching-gpu-instancing) · [物件池](./mechanics.md#物件池-object-pooling)
+**相關術語:** [繪製呼叫批次處理與 GPU 實例化](./rendering.md#繪製呼叫批次處理與-gpu-實例化-draw-call-batching-gpu-instancing) · [物件池](./mechanics.md#物件池-object-pooling) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations)
 
 ---
 
@@ -257,7 +257,7 @@ tags:
 
 **標籤:** `game-dev` `rendering` `performance`
 
-**相關術語:** [幀時間預算與火焰圖剖析](./rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator)
+**相關術語:** [幀時間預算與火焰圖剖析](./rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [requestAnimationFrame 排程](../frontend/performance.md#requestanimationframe-排程-requestanimationframe-scheduling)
 
 ---
 

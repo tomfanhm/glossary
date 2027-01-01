@@ -82,7 +82,7 @@ Tighten the hero spacing so the headline, concise subcopy, primary CTA, and prod
 
 **Tags:** `visual-design` `layout` `conversion`
 
-**Related Terms:** [F-Pattern & Z-Pattern Scanning](./visual-hierarchy-and-layout.md#f-pattern-z-pattern-scanning) · [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization)
+**Related Terms:** [F-Pattern & Z-Pattern Scanning](./visual-hierarchy-and-layout.md#f-pattern-z-pattern-scanning) · [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization) · [Responsive & Priority Image Loading](../frontend/performance.md#responsive-priority-image-loading)
 
 ---
 
@@ -194,7 +194,7 @@ Define a 4-tier elevation hierarchy for both light and dark modes: flat canvas a
 
 **Tags:** `visual-design` `depth` `surfaces`
 
-**Related Terms:** [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Affordance](./interaction-patterns.md#affordance)
+**Related Terms:** [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Affordance](./interaction-patterns.md#affordance) · [Stacking Context Isolation](../frontend/rendering-and-architecture.md#stacking-context-isolation) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer)
 
 ---
 

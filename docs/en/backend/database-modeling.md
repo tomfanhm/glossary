@@ -33,6 +33,11 @@ tags:
 - [Read Replica Routing & Lag Handling](#read-replica-routing-lag-handling)
 - [Hybrid Relational-JSONB Schema](#hybrid-relational-jsonb-schema)
 - [Double-Entry Ledger Modeling](#double-entry-ledger-modeling)
+- [Write Skew Anomaly](#write-skew-anomaly)
+- [MVCC Bloat & Vacuum Starvation](#mvcc-bloat-vacuum-starvation)
+- [DDL Lock Queue Amplification](#ddl-lock-queue-amplification)
+- [Hot Partition (Key Skew) Bottleneck](#hot-partition-key-skew-bottleneck)
+- [Connection Pool Exhaustion & Nested Checkout Deadlock](#connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -160,7 +165,7 @@ Plan an expand-and-contract migration to split `users.full_name` into `first_nam
 
 **Tags:** `backend` `database` `migrations` `reliability`
 
-**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers)
+**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew)
 
 ---
 
@@ -305,3 +310,83 @@ Model wallet transfers using a double-entry ledger (`ledger_transactions` + immu
 **Tags:** `backend` `database` `modeling` `fintech`
 
 **Related Terms:** [Append-Only Audit Log](./database-modeling.md#append-only-audit-log) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Idempotency](./api-design.md#idempotency) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging)
+
+---
+
+## Write Skew Anomaly
+
+A subtle Snapshot Isolation (`REPEATABLE READ`) concurrency bug where two transactions read an overlapping set of rows, validate a shared business invariant, and update disjoint rows—silently violating the invariant because no write-write conflict occurs.
+
+**Prompt Example:**
+
+```text
+Fix the write skew anomaly in `removeOnCallDoctor(shiftId, doctorId)` where two doctors can simultaneously drop off-call leaving zero coverage: lock the parent `shifts` row with `SELECT ... FOR UPDATE` or run the transaction under `SERIALIZABLE` isolation with `40001` retry.
+```
+
+**Tags:** `backend` `database` `concurrency` `failure-mode`
+
+**Related Terms:** [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](../security/failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Deterministic Concurrency Testing](../testing/reliability-and-test-quality.md#deterministic-concurrency-testing)
+
+---
+
+## MVCC Bloat & Vacuum Starvation
+
+A database degradation failure mode where long-running or `idle in transaction` sessions pin the MVCC snapshot horizon, preventing autovacuum from reclaiming dead tuples and causing runaway table/index bloat and transaction ID wraparound risk.
+
+**Prompt Example:**
+
+```text
+Prevent MVCC bloat and vacuum starvation in our PostgreSQL workers: move all external HTTP calls outside DB transactions, enforce `idle_in_transaction_session_timeout = '15s'`, and chunk bulk updates into 1,000-row batches.
+```
+
+**Tags:** `backend` `database` `performance` `failure-mode`
+
+**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Connection Pool Exhaustion & Nested Checkout Deadlock](./database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock) · [Soak (Endurance) Testing](../testing/reliability-and-test-quality.md#soak-endurance-testing)
+
+---
+
+## DDL Lock Queue Amplification
+
+A production migration outage where an `ALTER TABLE` waiting for an `ACCESS EXCLUSIVE` lock behind one slow read query blocks all subsequent normal queries queued behind it, causing an instant application-wide pileup even when the DDL itself takes milliseconds.
+
+**Prompt Example:**
+
+```text
+Make our schema migration script safe against DDL lock queue amplification: wrap every `ALTER TABLE` in a short `SET lock_timeout = '2s'` retry loop with backoff, and create new indexes using `CREATE INDEX CONCURRENTLY`.
+```
+
+**Tags:** `backend` `database` `migrations` `failure-mode`
+
+**Related Terms:** [Expand-and-Contract Migration](./database-modeling.md#expand-and-contract-migration) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Test-DB Dialect Parity Gap](../testing/failure-modes-and-anti-patterns.md#test-db-dialect-parity-gap)
+
+---
+
+## Hot Partition (Key Skew) Bottleneck
+
+A scaling failure mode in sharded databases, caches, or Kafka topics where traffic concentrates disproportionately on one partition key (such as a mega-tenant, celebrity account, or monotonic timestamp), saturating a single node while the rest of the cluster sits idle.
+
+**Prompt Example:**
+
+```text
+Fix the hot partition skew on our `events` Kafka topic and DynamoDB table: salt high-volume tenant partition keys (`tenantId#0..15`) for writes and scatter-gather reads, or isolate enterprise tenants onto dedicated shards.
+```
+
+**Tags:** `backend` `database` `scaling` `failure-mode`
+
+**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern)
+
+---
+
+## Connection Pool Exhaustion & Nested Checkout Deadlock
+
+Starving a database pool by holding connections across slow network I/O, leaking connections on unhandled exceptions, or checking out a second nested connection inside an active transaction—which deterministically deadlocks once concurrent requests equal the pool size.
+
+**Prompt Example:**
+
+```text
+Audit `OrderService` for connection pool exhaustion and nested checkout deadlocks: pass the active `tx` handle into all helper repositories instead of acquiring a second pool connection, configure a 2s pool acquire timeout, and release connections in `finally` blocks.
+```
+
+**Tags:** `backend` `database` `concurrency` `anti-pattern`
+
+**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Deadlock Prevention & Canonical Lock Ordering](./concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [MVCC Bloat & Vacuum Starvation](./database-modeling.md#mvcc-bloat-vacuum-starvation) · [Conntrack Exhaustion & `ndots:5` DNS Amplification](../devops/failure-modes-and-anti-patterns.md#conntrack-exhaustion-ndots5-dns-amplification)

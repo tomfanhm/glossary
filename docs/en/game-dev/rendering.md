@@ -209,7 +209,7 @@ Move the 100k-particle weather and explosion system to a GPU compute pipeline: m
 
 **Tags:** `game-dev` `rendering` `shaders` `performance`
 
-**Related Terms:** [Draw Call Batching & GPU Instancing](./rendering.md#draw-call-batching-gpu-instancing) · [Object Pooling](./mechanics.md#object-pooling)
+**Related Terms:** [Draw Call Batching & GPU Instancing](./rendering.md#draw-call-batching-gpu-instancing) · [Object Pooling](./mechanics.md#object-pooling) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations)
 
 ---
 
@@ -257,7 +257,7 @@ Configure the swapchain with mailbox triple buffering when available (falling ba
 
 **Tags:** `game-dev` `rendering` `performance`
 
-**Related Terms:** [Frame Budget & Flamegraph Profiling](./rendering.md#frame-budget-flamegraph-profiling) · [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator)
+**Related Terms:** [Frame Budget & Flamegraph Profiling](./rendering.md#frame-budget-flamegraph-profiling) · [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [requestAnimationFrame Scheduling](../frontend/performance.md#requestanimationframe-scheduling)
 
 ---
 

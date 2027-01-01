@@ -34,6 +34,10 @@ tags:
 - [冪等背景任務與檢查點續跑 (Idempotent Background Jobs & Checkpointing)](#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
 - [常數記憶體串流 I/O (Constant-Memory Streaming I/O)](#常數記憶體串流-io-constant-memory-streaming-io)
 - [死鎖預防與一致加鎖順序 (Deadlock Prevention & Canonical Lock Ordering)](#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering)
+- [腦裂與過期主節點寫入 (Split-Brain & Stale Leader Writes)](#腦裂與過期主節點寫入-split-brain-stale-leader-writes)
+- [隊頭阻塞（Head-of-Line Blocking） (Head-of-Line (HoL) Blocking)](#隊頭阻塞head-of-line-blocking-head-of-line-hol-blocking)
+- [時鐘偏移與非單調系統時間缺陷 (Clock Skew & Non-Monotonic Wall-Clock Bugs)](#時鐘偏移與非單調系統時間缺陷-clock-skew-non-monotonic-wall-clock-bugs)
+- [事件迴圈飢餓與非同步執行緒阻塞 (Event Loop Starvation & Blocking Async Threads)](#事件迴圈飢餓與非同步執行緒阻塞-event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -97,7 +101,7 @@ tags:
 
 **標籤:** `backend` `resilience` `lifecycle`
 
-**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [就緒探針](../devops/containers-and-orchestration.md#就緒探針-readiness-probe) · [Pod 中斷預算（PDB）](../devops/containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment)
+**相關術語:** [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [就緒探針](../devops/containers-and-orchestration.md#就緒探針-readiness-probe) · [Pod 中斷預算（PDB）](../devops/containers-and-orchestration.md#pod-中斷預算pdb-pod-disruption-budget-pdb) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [Pod 終止與端點摘除競爭條件](../devops/failure-modes-and-anti-patterns.md#pod-終止與端點摘除競爭條件-pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget（PDB）驅逐死鎖](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudgetpdb驅逐死鎖-poddisruptionbudget-pdb-drain-deadlock)
 
 ---
 
@@ -145,7 +149,7 @@ tags:
 
 **標籤:** `backend` `concurrency` `reliability`
 
-**相關術語:** [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [優雅關機（Graceful Shutdown）](./concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [請求取消（AbortController）](../frontend/state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) · [並行工具執行](../ai-engineering/agent-workflows.md#並行工具執行-parallel-tool-execution)
+**相關術語:** [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [優雅關機（Graceful Shutdown）](./concurrency-resilience.md#優雅關機graceful-shutdown-graceful-shutdown) · [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [請求取消（AbortController）](../frontend/state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) · [並行工具執行](../ai-engineering/agent-workflows.md#並行工具執行-parallel-tool-execution) · [未等待非同步與開啟控制碼洩漏](../testing/failure-modes-and-anti-patterns.md#未等待非同步與開啟控制碼洩漏-unawaited-async-open-handle-leak)
 
 ---
 
@@ -177,7 +181,7 @@ tags:
 
 **標籤:** `backend` `resilience` `distributed-systems`
 
-**相關術語:** [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding)
+**相關術語:** [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification)
 
 ---
 
@@ -225,7 +229,7 @@ tags:
 
 **標籤:** `backend` `resilience` `architecture`
 
-**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [功能開關](../devops/deployment-and-release.md#功能開關-feature-flags) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain)
+**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [功能開關](../devops/deployment-and-release.md#功能開關-feature-flags) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [灰色故障（局部與非對稱劣化）](../devops/failure-modes-and-anti-patterns.md#灰色故障局部與非對稱劣化-grey-failure-partial-asymmetric-degradation)
 
 ---
 
@@ -322,3 +326,67 @@ tags:
 **標籤:** `backend` `concurrency` `database` `reliability`
 
 **相關術語:** [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [確定性併發測試](../testing/reliability-and-test-quality.md#確定性併發測試-deterministic-concurrency-testing)
+
+---
+
+## 腦裂與過期主節點寫入 (Split-Brain & Stale Leader Writes)
+
+因網路分區或長時間 GC 停頓導致兩個節點同時誤認自己持有主節點身分或獨占租約，進而對共享儲存發起衝突寫入造成資料損毀；必須在儲存層驗證單調遞增的隔離權杖（Fencing Token）才能根治。
+
+**Prompt 範例:**
+
+```text
+請強化帳務排程主節點以防範腦裂與過期主節點寫入：在向 etcd 取得租約時核發單調遞增的 epoch 權杖，並在資料庫寫入端拒絕任何 `epoch < current_epoch` 的過期變更。
+```
+
+**標籤:** `backend` `distributed-systems` `concurrency` `failure-mode`
+
+**相關術語:** [領導者選舉（Leader Election）](./concurrency-resilience.md#領導者選舉leader-election-leader-election) · [分散式鎖與隔離權杖（Fencing Token）](./concurrency-resilience.md#分散式鎖與隔離權杖fencing-token-distributed-lock-fencing-tokens) · [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering)
+
+---
+
+## 隊頭阻塞（Head-of-Line Blocking） (Head-of-Line (HoL) Blocking)
+
+在共用的 FIFO 佇列、有序分區或單一通道中，排在最前面的一筆耗時任務、超大租戶負載或卡住的訊息，會阻擋後方所有原本可快速完成的無關工作。
+
+**Prompt 範例:**
+
+```text
+請消除 webhook 投遞 worker 的隊頭阻塞（Head-of-Line Blocking）：將緩慢或重試中的端點隔離至獨立重試佇列，並實作按租戶公平排程，確保單一無回應的客戶不會卡住其他人的通知。
+```
+
+**標籤:** `backend` `concurrency` `performance` `failure-mode`
+
+**相關術語:** [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [毒藥訊息處理（Poison Pill Handling）](./concurrency-resilience.md#毒藥訊息處理poison-pill-handling-poison-pill-handling) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [負載卸載（Load Shedding）](./concurrency-resilience.md#負載卸載load-shedding-load-shedding)
+
+---
+
+## 時鐘偏移與非單調系統時間缺陷 (Clock Skew & Non-Monotonic Wall-Clock Bugs)
+
+誤用牆上時間（如 `Date.now()`、`System.currentTimeMillis()`）而非單調時鐘（如 `performance.now()`、`time.monotonic()`）計算逾時、租約或分散式事件順序，導致 NTP 校時跳變或跨節點時差時出現負耗時、租約誤判過期或舊資料覆寫新資料。
+
+**Prompt 範例:**
+
+```text
+請審查限流器與租約管理器的時鐘偏移與非單調時間缺陷：將計算耗時與逾時的 `Date.now()` 全部改為單調時鐘（`process.hrtime.bigint()`），並改用邏輯序號取代跨節點時間戳排序。
+```
+
+**標籤:** `backend` `concurrency` `distributed-systems` `edge-case`
+
+**相關術語:** [分散式鎖與隔離權杖（Fencing Token）](./concurrency-resilience.md#分散式鎖與隔離權杖fencing-token-distributed-lock-fencing-tokens) · [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [虛擬時鐘／確定性時間](../testing/test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time) · [冪等背景任務與檢查點續跑](./concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing) · [時鐘偏移與憑證靜默過期懸崖](../devops/failure-modes-and-anti-patterns.md#時鐘偏移與憑證靜默過期懸崖-clock-skew-silent-certificate-expiry-cliff) · [時鐘與曆法邊界不穩定性](../testing/failure-modes-and-anti-patterns.md#時鐘與曆法邊界不穩定性-clock-calendar-boundary-flakiness)
+
+---
+
+## 事件迴圈飢餓與非同步執行緒阻塞 (Event Loop Starvation & Blocking Async Threads)
+
+在協作式非同步執行環境（Node.js、Python `asyncio`、Tokio）的主迴圈執行緒中執行同步 I/O、大型 JSON 解析、災難性正則或 CPU 密集型加解密與壓縮，導致同一 worker 上的所有併發請求、計時器與健康探針全部凍結。
+
+**Prompt 範例:**
+
+```text
+請審查我們的 Node.js API 是否存在事件迴圈飢餓（Event Loop Starvation）：將 PDF 產生、`zlib` 壓縮與 bcrypt 雜湊卸載至有上限的 `worker_threads` 池，並將 `monitorEventLoopDelay` 的 p99 延遲輸出為 Prometheus 指標。
+```
+
+**標籤:** `backend` `concurrency` `performance` `anti-pattern`
+
+**相關術語:** [有界工作者池（信號量併發上限）](./concurrency-resilience.md#有界工作者池信號量併發上限-bounded-worker-pool-semaphore-concurrency) · [結構化併發（Structured Concurrency）](./concurrency-resilience.md#結構化併發structured-concurrency-structured-concurrency) · [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [CFS CPU 節流效應](../devops/failure-modes-and-anti-patterns.md#cfs-cpu-節流效應-cfs-cpu-throttling) · [存活探針死亡螺旋（反模式）](../devops/failure-modes-and-anti-patterns.md#存活探針死亡螺旋反模式-liveness-probe-death-spiral-anti-pattern)

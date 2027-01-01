@@ -34,6 +34,10 @@ tags:
 - [Idempotent Background Jobs & Checkpointing](#idempotent-background-jobs-checkpointing)
 - [Constant-Memory Streaming I/O](#constant-memory-streaming-io)
 - [Deadlock Prevention & Canonical Lock Ordering](#deadlock-prevention-canonical-lock-ordering)
+- [Split-Brain & Stale Leader Writes](#split-brain-stale-leader-writes)
+- [Head-of-Line (HoL) Blocking](#head-of-line-hol-blocking)
+- [Clock Skew & Non-Monotonic Wall-Clock Bugs](#clock-skew-non-monotonic-wall-clock-bugs)
+- [Event Loop Starvation & Blocking Async Threads](#event-loop-starvation-blocking-async-threads)
 
 ---
 
@@ -97,7 +101,7 @@ Add graceful shutdown on `SIGTERM` and `SIGINT`: mark `/readyz` unhealthy, stop 
 
 **Tags:** `backend` `resilience` `lifecycle`
 
-**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Readiness Probe](../devops/containers-and-orchestration.md#readiness-probe) · [Pod Disruption Budget (PDB)](../devops/containers-and-orchestration.md#pod-disruption-budget-pdb) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment)
+**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Readiness Probe](../devops/containers-and-orchestration.md#readiness-probe) · [Pod Disruption Budget (PDB)](../devops/containers-and-orchestration.md#pod-disruption-budget-pdb) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Pod Termination & Endpoint Drain Race Condition](../devops/failure-modes-and-anti-patterns.md#pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget (PDB) Drain Deadlock](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudget-pdb-drain-deadlock)
 
 ---
 
@@ -145,7 +149,7 @@ Refactor `hydrateDashboard()` to use structured concurrency: pass a shared `Abor
 
 **Tags:** `backend` `concurrency` `reliability`
 
-**Related Terms:** [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Graceful Shutdown](./concurrency-resilience.md#graceful-shutdown) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Request Cancellation (AbortController)](../frontend/state-and-data-fetching.md#request-cancellation-abortcontroller) · [Parallel Tool Execution](../ai-engineering/agent-workflows.md#parallel-tool-execution)
+**Related Terms:** [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Graceful Shutdown](./concurrency-resilience.md#graceful-shutdown) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Request Cancellation (AbortController)](../frontend/state-and-data-fetching.md#request-cancellation-abortcontroller) · [Parallel Tool Execution](../ai-engineering/agent-workflows.md#parallel-tool-execution) · [Unawaited Async & Open-Handle Leak](../testing/failure-modes-and-anti-patterns.md#unawaited-async-open-handle-leak)
 
 ---
 
@@ -177,7 +181,7 @@ Add a sliding-window retry budget to our service-to-service HTTP client that all
 
 **Tags:** `backend` `resilience` `distributed-systems`
 
-**Related Terms:** [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Load Shedding](./concurrency-resilience.md#load-shedding)
+**Related Terms:** [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Metastable Failure & Retry Amplification](../devops/failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification)
 
 ---
 
@@ -225,7 +229,7 @@ Implement graceful degradation on `GET /v1/product/:id`: if the recommendations 
 
 **Tags:** `backend` `resilience` `architecture`
 
-**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Feature Flags](../devops/deployment-and-release.md#feature-flags) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Feature Flags](../devops/deployment-and-release.md#feature-flags) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain) · [Grey Failure (Partial / Asymmetric Degradation)](../devops/failure-modes-and-anti-patterns.md#grey-failure-partial-asymmetric-degradation)
 
 ---
 
@@ -322,3 +326,67 @@ Fix deadlocks in `transferFunds(fromAccountId, toAccountId)` by sorting the two 
 **Tags:** `backend` `concurrency` `database` `reliability`
 
 **Related Terms:** [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling) · [Deterministic Concurrency Testing](../testing/reliability-and-test-quality.md#deterministic-concurrency-testing)
+
+---
+
+## Split-Brain & Stale Leader Writes
+
+A distributed failure mode where a network partition or long GC pause causes two nodes to simultaneously believe they hold leadership or an exclusive lease, issuing conflicting writes that silently corrupt shared state unless storage validates monotonic fencing tokens.
+
+**Prompt Example:**
+
+```text
+Harden our scheduled billing leader against split-brain and stale leader writes: issue a monotonic fencing epoch from etcd on lease acquisition and reject any DB mutation whose `epoch < current_epoch`.
+```
+
+**Tags:** `backend` `distributed-systems` `concurrency` `failure-mode`
+
+**Related Terms:** [Leader Election](./concurrency-resilience.md#leader-election) · [Distributed Lock & Fencing Tokens](./concurrency-resilience.md#distributed-lock-fencing-tokens) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering)
+
+---
+
+## Head-of-Line (HoL) Blocking
+
+A queueing bottleneck where a single slow job, oversized tenant payload, or stalled message at the front of a shared FIFO queue or ordered partition blocks unrelated fast work queued behind it.
+
+**Prompt Example:**
+
+```text
+Eliminate head-of-line blocking in our webhook delivery worker: separate slow/retrying endpoints into a dedicated retry queue and apply per-tenant fair queuing so one unresponsive customer never stalls deliveries for others.
+```
+
+**Tags:** `backend` `concurrency` `performance` `failure-mode`
+
+**Related Terms:** [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Poison Pill Handling](./concurrency-resilience.md#poison-pill-handling) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Load Shedding](./concurrency-resilience.md#load-shedding)
+
+---
+
+## Clock Skew & Non-Monotonic Wall-Clock Bugs
+
+Using wall-clock time (`Date.now()`, `System.currentTimeMillis()`) instead of monotonic clocks (`performance.now()`, `time.monotonic()`) for durations, timeouts, or distributed ordering—causing negative elapsed times, premature lease expiry, or stale last-write-wins overwrites when NTP steps the clock.
+
+**Prompt Example:**
+
+```text
+Audit our rate limiter and lease manager for clock skew and non-monotonic wall-clock bugs: replace `Date.now()` elapsed-time checks with `process.hrtime.bigint()` / monotonic timers and use logical sequence numbers instead of cross-node timestamps for ordering.
+```
+
+**Tags:** `backend` `concurrency` `distributed-systems` `edge-case`
+
+**Related Terms:** [Distributed Lock & Fencing Tokens](./concurrency-resilience.md#distributed-lock-fencing-tokens) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Fake Clock / Deterministic Time](../testing/test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Idempotent Background Jobs & Checkpointing](./concurrency-resilience.md#idempotent-background-jobs-checkpointing) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff) · [Clock & Calendar Boundary Flakiness](../testing/failure-modes-and-anti-patterns.md#clock-calendar-boundary-flakiness)
+
+---
+
+## Event Loop Starvation & Blocking Async Threads
+
+Running synchronous I/O, heavy JSON parsing, catastrophic regexes, or CPU-bound compression/crypto directly on a cooperative async runtime thread (Node.js, Python `asyncio`, Tokio), freezing all concurrent requests, timers, and health probes on that worker.
+
+**Prompt Example:**
+
+```text
+Audit our Node.js API for event loop starvation: offload PDF generation, `zlib` compression, and bcrypt hashing to a bounded `worker_threads` pool, and expose `monitorEventLoopDelay` p99 lag as a Prometheus metric.
+```
+
+**Tags:** `backend` `concurrency` `performance` `anti-pattern`
+
+**Related Terms:** [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [CFS CPU Throttling](../devops/failure-modes-and-anti-patterns.md#cfs-cpu-throttling) · [Liveness Probe Death Spiral (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#liveness-probe-death-spiral-anti-pattern)

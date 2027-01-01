@@ -102,6 +102,8 @@ terms:
       - pod-disruption-budget
       - rolling-update
       - zero-downtime-deployment
+      - prestop-endpoint-drain-race
+      - pdb-drain-deadlock
     translations:
       en:
         name: Graceful Shutdown
@@ -179,6 +181,7 @@ terms:
       - bounded-worker-pool
       - abort-controller-cancellation
       - parallel-tool-execution
+      - unawaited-async-leak
     translations:
       en:
         name: Structured Concurrency
@@ -230,6 +233,7 @@ terms:
       - exponential-backoff-jitter
       - circuit-breaker
       - load-shedding
+      - metastable-failure
     translations:
       en:
         name: Retry Budget
@@ -307,6 +311,7 @@ terms:
       - feature-flags
       - chaos-engineering
       - llm-fallback-chain
+      - grey-failure
     translations:
       en:
         name: Graceful Degradation & Fallback
@@ -473,3 +478,113 @@ terms:
         name: デッドロック防止と正規ロック順序
         summary: 複数リソースをロックする際に決定的な順序（例：アカウントID昇順ソート後に `SELECT ... FOR UPDATE`）を強制し、`lock_timeout` 設定とデッドロックエラー（`40P01`）のリトライを組み合わせて循環待ちを防ぐ設計。
         prompt_example: "`transferFunds(fromAccountId, toAccountId)` のデッドロックを防ぐため、2つのアカウントIDを昇順ソートしてから `SELECT ... FOR UPDATE` でロックし、`SET LOCAL lock_timeout = '3s'` とPostgres `SQLSTATE 40P01` のリトライを実装してください。"
+
+
+  - id: split-brain-syndrome
+    term: Split-Brain & Stale Leader Writes
+    tags:
+      - backend
+      - distributed-systems
+      - concurrency
+      - failure-mode
+    related:
+      - leader-election
+      - distributed-lock
+      - optimistic-locking
+      - chaos-engineering
+    translations:
+      en:
+        name: Split-Brain & Stale Leader Writes
+        summary: A distributed failure mode where a network partition or long GC pause causes two nodes to simultaneously believe they hold leadership or an exclusive lease, issuing conflicting writes that silently corrupt shared state unless storage validates monotonic fencing tokens.
+        prompt_example: "Harden our scheduled billing leader against split-brain and stale leader writes: issue a monotonic fencing epoch from etcd on lease acquisition and reject any DB mutation whose `epoch < current_epoch`."
+      zh-Hant:
+        name: 腦裂與過期主節點寫入
+        summary: 因網路分區或長時間 GC 停頓導致兩個節點同時誤認自己持有主節點身分或獨占租約，進而對共享儲存發起衝突寫入造成資料損毀；必須在儲存層驗證單調遞增的隔離權杖（Fencing Token）才能根治。
+        prompt_example: "請強化帳務排程主節點以防範腦裂與過期主節點寫入：在向 etcd 取得租約時核發單調遞增的 epoch 權杖，並在資料庫寫入端拒絕任何 `epoch < current_epoch` 的過期變更。"
+      ja:
+        name: スプリットブレインと古いリーダーの書き込み
+        summary: ネットワーク分断や長時間GC停止により2つのノードが同時にリーダーまたは排他リース保持者と誤認し、競合する書き込みでデータを破壊する分散障害。ストレージ側で単調増加フェンシングトークンを検証して防ぐ。
+        prompt_example: "課金スケジューラのリーダーをスプリットブレイン対策で堅牢化してください。etcdのリース取得時に単調増加するepochを発行し、`epoch < current_epoch` のDB更新をすべて拒否する条件を追加してください。"
+
+  - id: head-of-line-blocking
+    term: Head-of-Line (HoL) Blocking
+    tags:
+      - backend
+      - concurrency
+      - performance
+      - failure-mode
+    related:
+      - bulkhead-pattern
+      - poison-pill-handling
+      - competing-consumers
+      - load-shedding
+    translations:
+      en:
+        name: Head-of-Line (HoL) Blocking
+        summary: A queueing bottleneck where a single slow job, oversized tenant payload, or stalled message at the front of a shared FIFO queue or ordered partition blocks unrelated fast work queued behind it.
+        prompt_example: "Eliminate head-of-line blocking in our webhook delivery worker: separate slow/retrying endpoints into a dedicated retry queue and apply per-tenant fair queuing so one unresponsive customer never stalls deliveries for others."
+      zh-Hant:
+        name: 隊頭阻塞（Head-of-Line Blocking）
+        summary: 在共用的 FIFO 佇列、有序分區或單一通道中，排在最前面的一筆耗時任務、超大租戶負載或卡住的訊息，會阻擋後方所有原本可快速完成的無關工作。
+        prompt_example: "請消除 webhook 投遞 worker 的隊頭阻塞（Head-of-Line Blocking）：將緩慢或重試中的端點隔離至獨立重試佇列，並實作按租戶公平排程，確保單一無回應的客戶不會卡住其他人的通知。"
+      ja:
+        name: ヘッドオブライン（HoL）ブロッキング
+        summary: 共有FIFOキューや順序付きパーティションの先頭に位置する1件の重いジョブや遅延メッセージが、後続の無関係な軽量処理すべての進行を止めてしまうボトルネック。
+        prompt_example: "Webhook配信ワーカーのヘッドオブラインブロッキングを解消してください。応答の遅いリトライ対象を専用キューへ分離し、テナント別の公平キューイングを導入して他顧客への配信遅延を防いでください。"
+
+  - id: clock-skew-and-non-monotonic-time
+    term: Clock Skew & Non-Monotonic Wall-Clock Bugs
+    tags:
+      - backend
+      - concurrency
+      - distributed-systems
+      - edge-case
+    related:
+      - distributed-lock
+      - deadline-propagation
+      - fake-clock
+      - idempotent-background-jobs
+      - clock-skew-and-cert-expiry-cliff
+      - clock-boundary-flakiness
+    translations:
+      en:
+        name: Clock Skew & Non-Monotonic Wall-Clock Bugs
+        summary: Using wall-clock time (`Date.now()`, `System.currentTimeMillis()`) instead of monotonic clocks (`performance.now()`, `time.monotonic()`) for durations, timeouts, or distributed ordering—causing negative elapsed times, premature lease expiry, or stale last-write-wins overwrites when NTP steps the clock.
+        prompt_example: "Audit our rate limiter and lease manager for clock skew and non-monotonic wall-clock bugs: replace `Date.now()` elapsed-time checks with `process.hrtime.bigint()` / monotonic timers and use logical sequence numbers instead of cross-node timestamps for ordering."
+      zh-Hant:
+        name: 時鐘偏移與非單調系統時間缺陷
+        summary: 誤用牆上時間（如 `Date.now()`、`System.currentTimeMillis()`）而非單調時鐘（如 `performance.now()`、`time.monotonic()`）計算逾時、租約或分散式事件順序，導致 NTP 校時跳變或跨節點時差時出現負耗時、租約誤判過期或舊資料覆寫新資料。
+        prompt_example: "請審查限流器與租約管理器的時鐘偏移與非單調時間缺陷：將計算耗時與逾時的 `Date.now()` 全部改為單調時鐘（`process.hrtime.bigint()`），並改用邏輯序號取代跨節點時間戳排序。"
+      ja:
+        name: クロックスキューと非単調ウォールクロックのバグ
+        summary: 経過時間・タイムアウト・リース期限・分散順序の判定に単調クロックではなくウォールクロック（`Date.now()` 等）を使うことで、NTP時刻補正やノード間時刻ずれ時に負の経過時間や誤った期限切れ・更新上書きが起きる不具合。
+        prompt_example: "レートリミッターとリース管理の非単調ウォールクロック依存を監査し、経過時間計測の `Date.now()` を `process.hrtime.bigint()` などの単調クロックへ置換し、分散順序付けには論理シーケンス番号を使ってください。"
+
+
+  - id: event-loop-starvation
+    term: Event Loop Starvation & Blocking Async Threads
+    tags:
+      - backend
+      - concurrency
+      - performance
+      - anti-pattern
+    related:
+      - bounded-worker-pool
+      - structured-concurrency
+      - constant-memory-streaming
+      - redos-prevention
+      - cfs-cpu-throttling
+      - liveness-probe-death-spiral
+    translations:
+      en:
+        name: Event Loop Starvation & Blocking Async Threads
+        summary: Running synchronous I/O, heavy JSON parsing, catastrophic regexes, or CPU-bound compression/crypto directly on a cooperative async runtime thread (Node.js, Python `asyncio`, Tokio), freezing all concurrent requests, timers, and health probes on that worker.
+        prompt_example: "Audit our Node.js API for event loop starvation: offload PDF generation, `zlib` compression, and bcrypt hashing to a bounded `worker_threads` pool, and expose `monitorEventLoopDelay` p99 lag as a Prometheus metric."
+      zh-Hant:
+        name: 事件迴圈飢餓與非同步執行緒阻塞
+        summary: 在協作式非同步執行環境（Node.js、Python `asyncio`、Tokio）的主迴圈執行緒中執行同步 I/O、大型 JSON 解析、災難性正則或 CPU 密集型加解密與壓縮，導致同一 worker 上的所有併發請求、計時器與健康探針全部凍結。
+        prompt_example: "請審查我們的 Node.js API 是否存在事件迴圈飢餓（Event Loop Starvation）：將 PDF 產生、`zlib` 壓縮與 bcrypt 雜湊卸載至有上限的 `worker_threads` 池，並將 `monitorEventLoopDelay` 的 p99 延遲輸出為 Prometheus 指標。"
+      ja:
+        name: イベントループ枯渇と非同期スレッドのブロッキング
+        summary: Node.js・Python `asyncio`・Tokio などの協調的非同期ランタイム上で同期I/O・巨大JSON解析・CPU集約的な暗号化や圧縮を直接実行し、同一ワーカー上の全リクエストやタイマー、ヘルスプローブを凍結させるアンチパターン。
+        prompt_example: "Node.js APIのイベントループ枯渇を監査してください。PDF生成・`zlib` 圧縮・bcryptハッシュ化を上限付き `worker_threads` プールへオフロードし、`monitorEventLoopDelay` のp99遅延をPrometheusメトリクスとして公開してください。"

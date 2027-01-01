@@ -147,7 +147,7 @@ tags:
 
 **標籤:** `ux` `forms` `productivity`
 
-**相關術語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [可供性](./interaction-patterns.md#可供性-affordance)
+**相關術語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [可供性](./interaction-patterns.md#可供性-affordance) · [輸入法組字邊界問題（IME `isComposing`）](../frontend/failure-modes-and-anti-patterns.md#輸入法組字邊界問題ime-iscomposing-ime-composition-edge-case-iscomposing)
 
 ---
 
@@ -259,7 +259,7 @@ tags:
 
 **標籤:** `ux` `tables` `productivity`
 
-**相關術語:** [情境工具列](./interaction-patterns.md#情境工具列-contextual-toolbar) · [可復原操作](./interaction-patterns.md#可復原操作-undoable-action)
+**相關術語:** [情境工具列](./interaction-patterns.md#情境工具列-contextual-toolbar) · [可復原操作](./interaction-patterns.md#可復原操作-undoable-action) · [批次 API 局部失敗語意](../backend/api-design.md#批次-api-局部失敗語意-partial-failure-in-batch-apis) · [無障礙資料表格語意](../frontend/accessibility-engineering.md#無障礙資料表格語意-accessible-data-table-semantics)
 
 ---
 
@@ -339,7 +339,7 @@ tags:
 
 **標籤:** `ux` `feedback` `resilience`
 
-**相關術語:** [行內驗證](./interaction-patterns.md#行內驗證-inline-validation) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [錯誤邊界](../frontend/rendering-and-architecture.md#錯誤邊界-error-boundary) · [ARIA 即時區域（Live Region）](../frontend/accessibility-engineering.md#aria-即時區域live-region-aria-live-regions)
+**相關術語:** [行內驗證](./interaction-patterns.md#行內驗證-inline-validation) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [自動儲存與狀態指示](./interaction-patterns.md#自動儲存與狀態指示-autosave-with-status-indicator) · [錯誤邊界](../frontend/rendering-and-architecture.md#錯誤邊界-error-boundary) · [ARIA 即時區域（Live Region）](../frontend/accessibility-engineering.md#aria-即時區域live-region-aria-live-regions) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457)
 
 ---
 

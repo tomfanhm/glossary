@@ -49,7 +49,7 @@ tags:
 
 **標籤:** `game-dev` `physics` `simulation`
 
-**相關術語:** [確定性定點數模擬](./physics.md#確定性定點數模擬-deterministic-fixed-point-simulation) · [彈簧阻尼平滑](./mechanics.md#彈簧阻尼平滑-spring-damper-smoothing) · [requestAnimationFrame 排程](../frontend/performance.md#requestanimationframe-排程-requestanimationframe-scheduling)
+**相關術語:** [確定性定點數模擬](./physics.md#確定性定點數模擬-deterministic-fixed-point-simulation) · [彈簧阻尼平滑](./mechanics.md#彈簧阻尼平滑-spring-damper-smoothing) · [requestAnimationFrame 排程](../frontend/performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [虛擬時鐘／確定性時間](../testing/test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time)
 
 ---
 

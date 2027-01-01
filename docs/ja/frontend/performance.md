@@ -99,7 +99,7 @@ JavaScriptバンドルをルートや重いコンポーネント単位の小さ�
 
 **タグ:** `frontend` `bundling` `loading`
 
-**関連用語:** [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [メモ化](./performance.md#メモ化-memoization) · [ツリーシェイキング](./performance.md#ツリーシェイキング-tree-shaking) · [非同期アセットストリーミング](../game-dev/rendering.md#非同期アセットストリーミング-asynchronous-asset-streaming)
+**関連用語:** [スケルトンスクリーン](../ui-ux/interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [メモ化](./performance.md#メモ化-memoization) · [ツリーシェイキング](./performance.md#ツリーシェイキング-tree-shaking) · [非同期アセットストリーミング](../game-dev/rendering.md#非同期アセットストリーミング-asynchronous-asset-streaming) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -211,7 +211,7 @@ CSSの `content-visibility: auto` と `contain-intrinsic-size` を組み合わ�
 
 **タグ:** `frontend` `concurrency` `browser-engine`
 
-**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [アイドル時間スケジューリング](./performance.md#アイドル時間スケジューリング-idle-time-scheduling)
+**関連用語:** [INP（Interaction to Next Paint）最適化](./performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [アイドル時間スケジューリング](./performance.md#アイドル時間スケジューリング-idle-time-scheduling) · [イベントループ枯渇と非同期スレッドのブロッキング](../backend/concurrency-resilience.md#イベントループ枯渇と非同期スレッドのブロッキング-event-loop-starvation-blocking-async-threads)
 
 ---
 

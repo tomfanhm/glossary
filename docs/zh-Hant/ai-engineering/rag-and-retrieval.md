@@ -289,7 +289,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `indexing` `operations`
 
-**相關術語:** [近似最近鄰（ANN）索引](./rag-and-retrieval.md#近似最近鄰ann索引-approximate-nearest-neighbor-ann-index) · [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment)
+**相關術語:** [近似最近鄰（ANN）索引](./rag-and-retrieval.md#近似最近鄰ann索引-approximate-nearest-neighbor-ann-index) · [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
 
 ---
 
@@ -321,4 +321,4 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `security`
 
-**相關術語:** [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [關聯型存取控制（ReBAC）](../security/authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
+**相關術語:** [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [關聯型存取控制（ReBAC）](../security/authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)

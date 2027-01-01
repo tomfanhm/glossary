@@ -209,7 +209,7 @@ PBRライティングパスの前に不透明メッシュ専用のZプリパス�
 
 **タグ:** `game-dev` `rendering` `shaders` `performance`
 
-**関連用語:** [ドローコールバッチングとGPUインスタンシング](./rendering.md#ドローコールバッチングとgpuインスタンシング-draw-call-batching-gpu-instancing) · [オブジェクトプール](./mechanics.md#オブジェクトプール-object-pooling)
+**関連用語:** [ドローコールバッチングとGPUインスタンシング](./rendering.md#ドローコールバッチングとgpuインスタンシング-draw-call-batching-gpu-instancing) · [オブジェクトプール](./mechanics.md#オブジェクトプール-object-pooling) · [GPUコンポジットアニメーション](../frontend/performance.md#gpuコンポジットアニメーション-gpu-composited-animations)
 
 ---
 
@@ -257,7 +257,7 @@ FIFO VSyncやメールボックス型トリプルバッファリング、同時�
 
 **タグ:** `game-dev` `rendering` `performance`
 
-**関連用語:** [フレーム予算とフレームグラフプロファイリング](./rendering.md#フレーム予算とフレームグラフプロファイリング-frame-budget-flamegraph-profiling) · [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator)
+**関連用語:** [フレーム予算とフレームグラフプロファイリング](./rendering.md#フレーム予算とフレームグラフプロファイリング-frame-budget-flamegraph-profiling) · [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [requestAnimationFrameスケジューリング](../frontend/performance.md#requestanimationframeスケジューリング-requestanimationframe-scheduling)
 
 ---
 

@@ -65,7 +65,7 @@ HTTPハンドラ、Kafkaプロデューサー/コンシューマー、PostgreSQL
 
 **タグ:** `devops` `observability` `tracing` `microservices`
 
-**関連用語:** [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [相関ID伝播](./observability-and-sre.md#相関id伝播-correlation-id-propagation) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability)
+**関連用語:** [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [相関ID伝播](./observability-and-sre.md#相関id伝播-correlation-id-propagation) · [テールベース・ヘッドベースサンプリング](./observability-and-sre.md#テールベースヘッドベースサンプリング-tail-based-head-based-sampling) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [LLMトレーシングとスパン可観測性](../ai-engineering/evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [トラジェクトリ評価（実行軌跡評価）](../ai-engineering/evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation)
 
 ---
 
@@ -241,7 +241,7 @@ APIの健全性を一望できる4つのゴールデンシグナル（Four Golde
 
 **タグ:** `devops` `observability` `metrics` `performance`
 
-**関連用語:** [レイテンシヒストグラム分位点（p50/p95/p99）](./observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation)
+**関連用語:** [レイテンシヒストグラム分位点（p50/p95/p99）](./observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [OpenTelemetry（OTel）計装](./observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [無制限エージェントファンアウト（コスト爆発）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 

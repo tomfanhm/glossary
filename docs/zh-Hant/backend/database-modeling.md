@@ -33,6 +33,11 @@ tags:
 - [唯讀副本路由與複製延遲處理 (Read Replica Routing & Lag Handling)](#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling)
 - [關聯與 JSONB 混合結構 (Hybrid Relational-JSONB Schema)](#關聯與-jsonb-混合結構-hybrid-relational-jsonb-schema)
 - [複式記帳總帳建模 (Double-Entry Ledger Modeling)](#複式記帳總帳建模-double-entry-ledger-modeling)
+- [寫入偏斜異常（Write Skew） (Write Skew Anomaly)](#寫入偏斜異常write-skew-write-skew-anomaly)
+- [MVCC 膨脹與 Vacuum 飢餓 (MVCC Bloat & Vacuum Starvation)](#mvcc-膨脹與-vacuum-飢餓-mvcc-bloat-vacuum-starvation)
+- [DDL 鎖佇列放大效應 (DDL Lock Queue Amplification)](#ddl-鎖佇列放大效應-ddl-lock-queue-amplification)
+- [熱點分區（鍵值偏斜）瓶頸 (Hot Partition (Key Skew) Bottleneck)](#熱點分區鍵值偏斜瓶頸-hot-partition-key-skew-bottleneck)
+- [連線池耗盡與巢狀借用死鎖 (Connection Pool Exhaustion & Nested Checkout Deadlock)](#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -160,7 +165,7 @@ tags:
 
 **標籤:** `backend` `database` `migrations` `reliability`
 
-**相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [原子性寫入更新（Upsert）](./database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers)
+**相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [原子性寫入更新（Upsert）](./database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [臨時測試容器（Testcontainers）](../testing/test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew)
 
 ---
 
@@ -305,3 +310,83 @@ tags:
 **標籤:** `backend` `database` `modeling` `fintech`
 
 **相關術語:** [僅追加稽核日誌表](./database-modeling.md#僅追加稽核日誌表-append-only-audit-log) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [冪等性](./api-design.md#冪等性-idempotency) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging)
+
+---
+
+## 寫入偏斜異常（Write Skew） (Write Skew Anomaly)
+
+快照隔離（Snapshot Isolation / `REPEATABLE READ`）下常見的隱蔽併發缺陷：兩筆交易同時讀取重疊的資料集合、驗證共享業務不變量後卻各自更新不同資料列，因未觸發寫入衝突而靜默破壞不變量。
+
+**Prompt 範例:**
+
+```text
+請修正 `removeOnCallDoctor(shiftId, doctorId)` 的寫入偏斜異常（Write Skew），避免兩名值班醫師同時取消班表導致空班：以 `SELECT ... FOR UPDATE` 鎖定父層 `shifts` 資料列，或改用 `SERIALIZABLE` 隔離層級並搭配 `40001` 錯誤重試。
+```
+
+**標籤:** `backend` `database` `concurrency` `failure-mode`
+
+**相關術語:** [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [複式記帳總帳建模](./database-modeling.md#複式記帳總帳建模-double-entry-ledger-modeling) · [TOCTOU（檢查與使用時間差）競態條件](../security/failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [確定性併發測試](../testing/reliability-and-test-quality.md#確定性併發測試-deterministic-concurrency-testing)
+
+---
+
+## MVCC 膨脹與 Vacuum 飢餓 (MVCC Bloat & Vacuum Starvation)
+
+當長時間執行或處於 `idle in transaction` 的資料庫工作階段固定住 MVCC 快照視野時，autovacuum 無法回收已失效的資料版本（dead tuples），導致資料表與索引急劇膨脹並引發交易 ID 迴繞風險。
+
+**Prompt 範例:**
+
+```text
+請防止 PostgreSQL worker 引發 MVCC 膨脹與 Vacuum 飢餓：將所有外部 HTTP 呼叫移出資料庫交易外、設定 `idle_in_transaction_session_timeout = '15s'`，並將批次更新拆分為每次 1,000 筆的小交易。
+```
+
+**標籤:** `backend` `database` `performance` `failure-mode`
+
+**相關術語:** [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [交易隔離層級](./database-modeling.md#交易隔離層級-transaction-isolation-levels) · [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [連線池耗盡與巢狀借用死鎖](./database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock) · [浸泡（耐久）測試](../testing/reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing)
+
+---
+
+## DDL 鎖佇列放大效應 (DDL Lock Queue Amplification)
+
+資料庫遷移時常見的線上事故：`ALTER TABLE` 等待單一慢查詢釋放鎖定以取得 `ACCESS EXCLUSIVE` 鎖期間，會將後續所有正常的讀寫請求全部卡在鎖佇列後方，即使 DDL 本身只需數毫秒也會瞬間拖垮全站。
+
+**Prompt 範例:**
+
+```text
+請讓資料庫遷移腳本防範 DDL 鎖佇列放大效應：為每個 `ALTER TABLE` 加上 `SET lock_timeout = '2s'` 與退避重試迴圈，並一律以 `CREATE INDEX CONCURRENTLY` 建立新索引。
+```
+
+**標籤:** `backend` `database` `migrations` `failure-mode`
+
+**相關術語:** [擴展與收縮遷移](./database-modeling.md#擴展與收縮遷移-expand-and-contract-migration) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [測試資料庫方言落差](../testing/failure-modes-and-anti-patterns.md#測試資料庫方言落差-test-db-dialect-parity-gap)
+
+---
+
+## 熱點分區（鍵值偏斜）瓶頸 (Hot Partition (Key Skew) Bottleneck)
+
+在分片資料庫、快取或 Kafka 主題中，因分區鍵分布極度不均（如超大型租戶、網紅帳號或單調時間戳）導致流量過度集中於單一分區，使單節點過載而叢集其餘資源卻閒置。
+
+**Prompt 範例:**
+
+```text
+請解決 `events` Kafka 主題與 DynamoDB 資料表的熱點分區偏斜（Hot Partition Skew）：對高流量租戶的分區鍵加鹽（`tenantId#0..15`）並以分散彙整讀取，或將大型企業租戶隔離至專屬分片。
+```
+
+**標籤:** `backend` `database` `scaling` `failure-mode`
+
+**相關術語:** [資料表分區](./database-modeling.md#資料表分區-table-partitioning) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [快取擊穿／雪崩防護（Cache Stampede Prevention）](./system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention) · [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern)
+
+---
+
+## 連線池耗盡與巢狀借用死鎖 (Connection Pool Exhaustion & Nested Checkout Deadlock)
+
+因在慢速網路 I/O 期間佔用資料庫連線、例外未釋放連線，或在既有交易內再次向同一個連線池借用第二條連線而耗盡連線池；一旦併發請求數等於連線池上限，巢狀借用將必然引發死鎖。
+
+**Prompt 範例:**
+
+```text
+請審查 `OrderService` 的連線池耗盡與巢狀借用死鎖風險：將既有 `tx` 交易物件傳遞給所有子 repository 而非重新借用連線、設定 2 秒連線取得逾時，並確保於 `finally` 釋放連線。
+```
+
+**標籤:** `backend` `database` `concurrency` `anti-pattern`
+
+**相關術語:** [連線池管理](./database-modeling.md#連線池管理-connection-pooling) · [艙壁隔離模式（Bulkhead）](./concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern) · [死鎖預防與一致加鎖順序](./concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) · [MVCC 膨脹與 Vacuum 飢餓](./database-modeling.md#mvcc-膨脹與-vacuum-飢餓-mvcc-bloat-vacuum-starvation) · [Conntrack 連線追蹤耗盡與 `ndots:5` DNS 放大效應](../devops/failure-modes-and-anti-patterns.md#conntrack-連線追蹤耗盡與-ndots5-dns-放大效應-conntrack-exhaustion-ndots5-dns-amplification)

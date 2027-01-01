@@ -48,7 +48,7 @@ Configure a blue-green deployment in AWS ALB and Terraform with two target group
 
 **Tags:** `devops` `deployment` `zero-downtime` `release`
 
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Embedding Drift & Index Re-indexing](../ai-engineering/rag-and-retrieval.md#embedding-drift-index-re-indexing)
+**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Embedding Drift & Index Re-indexing](../ai-engineering/rag-and-retrieval.md#embedding-drift-index-re-indexing) · [Subdomain Takeover (Dangling DNS)](../security/failure-modes-and-anti-patterns.md#subdomain-takeover-dangling-dns)
 
 ---
 
@@ -80,7 +80,7 @@ Configure the Kubernetes Deployment `strategy.rollingUpdate` with `maxSurge: 25%
 
 **Tags:** `devops` `deployment` `kubernetes` `zero-downtime`
 
-**Related Terms:** [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Readiness Probe](./containers-and-orchestration.md#readiness-probe) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
+**Related Terms:** [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Readiness Probe](./containers-and-orchestration.md#readiness-probe) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Stale Deployment Chunk Load Error](../frontend/failure-modes-and-anti-patterns.md#stale-deployment-chunk-load-error)
 
 ---
 
@@ -272,7 +272,7 @@ Audit our deployment pipeline for zero-downtime deployment gaps: verify `readine
 
 **Tags:** `devops` `deployment` `availability` `zero-downtime`
 
-**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation)
+**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [DDL Lock Queue Amplification](../backend/database-modeling.md#ddl-lock-queue-amplification)
 
 ---
 

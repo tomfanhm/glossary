@@ -49,7 +49,7 @@ Define strict tool-calling schemas for `get_order_status` and `issue_refund` usi
 
 **Tags:** `ai-engineering` `agents` `tools`
 
-**Related Terms:** [Structured Outputs](./llm-integration.md#structured-outputs) · [Parallel Tool Execution](./agent-workflows.md#parallel-tool-execution) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design)
+**Related Terms:** [Structured Outputs](./llm-integration.md#structured-outputs) · [Parallel Tool Execution](./agent-workflows.md#parallel-tool-execution) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
 
 ---
 
@@ -145,7 +145,7 @@ Add a Human-in-the-Loop (HITL) interrupt gate before any tool marked `risk: 'hig
 
 **Tags:** `ai-engineering` `agents` `safety`
 
-**Related Terms:** [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation)
+**Related Terms:** [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Step-Up Authentication](../security/authentication-and-access-control.md#step-up-authentication) · [Destructive Confirmation](../ui-ux/interaction-patterns.md#destructive-confirmation) · [Confirmation Fatigue (Reflexive Dismissal)](../ui-ux/failure-modes-and-anti-patterns.md#confirmation-fatigue-reflexive-dismissal)
 
 ---
 
@@ -273,7 +273,7 @@ Implement a loop guard in the agent runner that enforces `max_steps: 12`, `max_c
 
 **Tags:** `ai-engineering` `agents` `safety` `cost`
 
-**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing)
+**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget)
 
 ---
 
@@ -289,7 +289,7 @@ Refactor all write tools (`create_ticket`, `send_slack_alert`, `update_subscript
 
 **Tags:** `ai-engineering` `agents` `tools` `reliability`
 
-**Related Terms:** [Idempotency](../backend/api-design.md#idempotency) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+**Related Terms:** [Idempotency](../backend/api-design.md#idempotency) · [Tool Calling (Function Calling)](./agent-workflows.md#tool-calling-function-calling) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing) · [Idempotency Testing](../testing/boundary-and-contract-testing.md#idempotency-testing)
 
 ---
 
@@ -321,4 +321,4 @@ Model our customer onboarding workflow as a typed state graph with explicit node
 
 **Tags:** `ai-engineering` `agents` `architecture`
 
-**Related Terms:** [Plan-and-Execute Pattern](./agent-workflows.md#plan-and-execute-pattern) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [State Machine](../game-dev/mechanics.md#state-machine)
+**Related Terms:** [Plan-and-Execute Pattern](./agent-workflows.md#plan-and-execute-pattern) · [Durable Agent Execution](./agent-workflows.md#durable-agent-execution) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [State Machine](../game-dev/mechanics.md#state-machine) · [UI State Machine](../frontend/state-and-data-fetching.md#ui-state-machine)

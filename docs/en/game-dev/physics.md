@@ -49,7 +49,7 @@ Refactor the game loop to use a fixed timestep accumulator (`FIXED_DT = 1 / 60`,
 
 **Tags:** `game-dev` `physics` `simulation`
 
-**Related Terms:** [Deterministic Fixed-Point Simulation](./physics.md#deterministic-fixed-point-simulation) · [Spring-Damper Smoothing](./mechanics.md#spring-damper-smoothing) · [requestAnimationFrame Scheduling](../frontend/performance.md#requestanimationframe-scheduling)
+**Related Terms:** [Deterministic Fixed-Point Simulation](./physics.md#deterministic-fixed-point-simulation) · [Spring-Damper Smoothing](./mechanics.md#spring-damper-smoothing) · [requestAnimationFrame Scheduling](../frontend/performance.md#requestanimationframe-scheduling) · [Fake Clock / Deterministic Time](../testing/test-doubles-and-isolation.md#fake-clock-deterministic-time)
 
 ---
 

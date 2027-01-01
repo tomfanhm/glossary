@@ -179,7 +179,7 @@ tags:
 
 **タグ:** `game-dev` `game-feel` `camera`
 
-**関連用語:** [ヒットストップ](./mechanics.md#ヒットストップ-hitstop) · [スプリングダンパー補間](./mechanics.md#スプリングダンパー補間-spring-damper-smoothing)
+**関連用語:** [ヒットストップ](./mechanics.md#ヒットストップ-hitstop) · [スプリングダンパー補間](./mechanics.md#スプリングダンパー補間-spring-damper-smoothing) · [視差・モーション軽減対応（prefers-reduced-motion）](../frontend/accessibility-engineering.md#視差モーション軽減対応prefers-reduced-motion-reduced-motion-adaptation)
 
 ---
 
@@ -355,4 +355,4 @@ HPと回避システムに無敵フレーム（Invincibility Frames）を追加�
 
 **タグ:** `game-dev` `economy` `progression`
 
-**関連用語:** [AIディレクター](./mechanics.md#aiディレクター-ai-director)
+**関連用語:** [AIディレクター](./mechanics.md#aiディレクター-ai-director) · [シード固定PRNG](../testing/test-doubles-and-isolation.md#シード固定prng-seeded-prng) · [暗号論的擬似乱数生成器（CSPRNG）](../security/cryptography-and-secrets.md#暗号論的擬似乱数生成器csprng-cryptographically-secure-prng-csprng)

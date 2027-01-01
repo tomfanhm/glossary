@@ -18,6 +18,7 @@ terms:
     related:
       - constrained-decoding
       - token-budgeting
+      - schema-contract-validation
     translations:
       en:
         name: Structured Outputs
@@ -91,6 +92,7 @@ terms:
       - prompt-caching
       - model-routing
       - cache-aside
+      - cache-stampede-prevention
     translations:
       en:
         name: Semantic Caching
@@ -263,6 +265,7 @@ terms:
       - structured-outputs
       - server-sent-events
       - sse-streaming-client
+      - perceived-performance
     translations:
       en:
         name: Token Streaming
@@ -290,6 +293,7 @@ terms:
       - speculative-decoding
       - histogram-percentiles
       - service-level-indicator
+      - doherty-threshold
     translations:
       en:
         name: Time to First Token (TTFT)

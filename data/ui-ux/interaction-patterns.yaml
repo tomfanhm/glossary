@@ -170,6 +170,7 @@ terms:
       - direct-manipulation
       - autosave-with-status
       - affordance
+      - ime-composition-edge-case
     translations:
       en:
         name: Inline Editing
@@ -339,6 +340,8 @@ terms:
     related:
       - contextual-toolbar
       - undoable-action
+      - partial-failure-batch-semantics
+      - accessible-data-table
     translations:
       en:
         name: Bulk Actions
@@ -462,6 +465,7 @@ terms:
       - autosave-with-status
       - error-boundary
       - aria-live-region
+      - problem-details
     translations:
       en:
         name: Actionable Error State

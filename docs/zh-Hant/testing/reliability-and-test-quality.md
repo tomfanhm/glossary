@@ -78,7 +78,7 @@ tags:
 
 **標籤:** `testing` `concurrency` `determinism`
 
-**相關術語:** [資料競態偵測](./reliability-and-test-quality.md#資料競態偵測-data-race-detection) · [冪等性測試](./boundary-and-contract-testing.md#冪等性測試-idempotency-testing) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [死鎖預防與一致加鎖順序](../backend/concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) · [原子性寫入更新（Upsert）](../backend/database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge)
+**相關術語:** [資料競態偵測](./reliability-and-test-quality.md#資料競態偵測-data-race-detection) · [冪等性測試](./boundary-and-contract-testing.md#冪等性測試-idempotency-testing) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [死鎖預防與一致加鎖順序](../backend/concurrency-resilience.md#死鎖預防與一致加鎖順序-deadlock-prevention-canonical-lock-ordering) · [原子性寫入更新（Upsert）](../backend/database-modeling.md#原子性寫入更新upsert-atomic-upsert-on-conflict-merge) · [TOCTOU（檢查與使用時間差）競態條件](../security/failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [寫入偏斜異常（Write Skew）](../backend/database-modeling.md#寫入偏斜異常write-skew-write-skew-anomaly) · [重複提交競態（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#重複提交競態double-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 
@@ -110,7 +110,7 @@ tags:
 
 **標籤:** `testing` `performance` `reliability`
 
-**相關術語:** [記憶體與資源洩漏測試](./reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99)
+**相關術語:** [記憶體與資源洩漏測試](./reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -238,7 +238,7 @@ tags:
 
 **標籤:** `testing` `specification` `verification`
 
-**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge)
+**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference)
 
 ---
 
@@ -270,4 +270,4 @@ tags:
 
 **標籤:** `testing` `memory` `reliability`
 
-**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [測試治具](./test-architecture.md#測試治具-test-harness) · [訂閱與監聽器清理](../frontend/performance.md#訂閱與監聽器清理-subscription-listener-cleanup)
+**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [測試治具](./test-architecture.md#測試治具-test-harness) · [訂閱與監聽器清理](../frontend/performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [游離 DOM 樹記憶體洩漏（Detached DOM Leak）](../frontend/failure-modes-and-anti-patterns.md#游離-dom-樹記憶體洩漏detached-dom-leak-detached-dom-tree-memory-leak) · [OOMKill（退出碼 137）與記憶體上限震盪](../devops/failure-modes-and-anti-patterns.md#oomkill退出碼-137與記憶體上限震盪-oomkill-exit-code-137-memory-limit-thrashing)

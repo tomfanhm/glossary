@@ -49,7 +49,7 @@ Add strict nonce-based Content Security Policy middleware: generate a fresh 128-
 
 **Tags:** `security` `web` `xss`
 
-**Related Terms:** [Context-Aware Output Encoding & HTML Sanitization](./web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri) · [Hydration](../frontend/rendering-and-architecture.md#hydration)
+**Related Terms:** [Context-Aware Output Encoding & HTML Sanitization](./web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri) · [Hydration](../frontend/rendering-and-architecture.md#hydration) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](../frontend/failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof)
 
 ---
 
@@ -225,7 +225,7 @@ Harden the static export download handler against path traversal: generate stora
 
 **Tags:** `security` `filesystem` `api`
 
-**Related Terms:** [Secure File Upload Validation & Sandboxing](./web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention)
+**Related Terms:** [Secure File Upload Validation & Sandboxing](./web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [Sandboxed / Virtual Filesystem Testing](../testing/test-doubles-and-isolation.md#sandboxed-virtual-filesystem-testing)
 
 ---
 
@@ -241,7 +241,7 @@ Add GraphQL query protection plugins before execution: cap query depth at 6, enf
 
 **Tags:** `security` `graphql` `api`
 
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [DataLoader Batching](../backend/api-design.md#dataloader-batching)
+**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [DataLoader Batching](../backend/api-design.md#dataloader-batching) · [Unbounded Collection & Payload Amplification](../backend/api-design.md#unbounded-collection-payload-amplification)
 
 ---
 
@@ -321,4 +321,4 @@ Configure our Vite/Webpack build to automatically generate SHA-384 Subresource I
 
 **Tags:** `security` `web` `supply-chain`
 
-**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Resource Hints](../frontend/performance.md#resource-hints)
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Resource Hints](../frontend/performance.md#resource-hints) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](../frontend/failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof)

@@ -82,7 +82,7 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 **タグ:** `visual-design` `layout` `conversion`
 
-**関連用語:** [F字型・Z字型スキャンパターン](./visual-hierarchy-and-layout.md#f字型z字型スキャンパターン-f-pattern-z-pattern-scanning) · [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization)
+**関連用語:** [F字型・Z字型スキャンパターン](./visual-hierarchy-and-layout.md#f字型z字型スキャンパターン-f-pattern-z-pattern-scanning) · [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization) · [レスポンシブ＆優先度付き画像読み込み](../frontend/performance.md#レスポンシブ優先度付き画像読み込み-responsive-priority-image-loading)
 
 ---
 
@@ -194,7 +194,7 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 **タグ:** `visual-design` `depth` `surfaces`
 
-**関連用語:** [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance)
+**関連用語:** [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer)
 
 ---
 

@@ -65,7 +65,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `multiplayer`
 
-**相關術語:** [客戶端預測](./networking.md#客戶端預測-client-side-prediction) · [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture)
+**相關術語:** [客戶端預測](./networking.md#客戶端預測-client-side-prediction) · [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [樂觀更新回滾不同步（Optimistic Rollback Desync）](../frontend/failure-modes-and-anti-patterns.md#樂觀更新回滾不同步optimistic-rollback-desync-optimistic-update-rollback-desync)
 
 ---
 
@@ -209,7 +209,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `transport`
 
-**相關術語:** [位元打包與數值量化](./networking.md#位元打包與數值量化-bit-packing-quantization) · [RPC 與狀態複製分工](./networking.md#rpc-與狀態複製分工-rpcs-vs-state-replication) · [自適應抖動緩衝區](./networking.md#自適應抖動緩衝區-adaptive-jitter-buffer) · [高韌性 WebSocket 客戶端](../frontend/state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client)
+**相關術語:** [位元打包與數值量化](./networking.md#位元打包與數值量化-bit-packing-quantization) · [RPC 與狀態複製分工](./networking.md#rpc-與狀態複製分工-rpcs-vs-state-replication) · [自適應抖動緩衝區](./networking.md#自適應抖動緩衝區-adaptive-jitter-buffer) · [高韌性 WebSocket 客戶端](../frontend/state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [隊頭阻塞（Head-of-Line Blocking）](../backend/concurrency-resilience.md#隊頭阻塞head-of-line-blocking-head-of-line-hol-blocking)
 
 ---
 
@@ -289,7 +289,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `multiplayer`
 
-**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback)
+**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback) · [領導者選舉（Leader Election）](../backend/concurrency-resilience.md#領導者選舉leader-election-leader-election)
 
 ---
 

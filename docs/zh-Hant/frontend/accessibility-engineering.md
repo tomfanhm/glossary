@@ -177,7 +177,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `aria`
 
-**相關術語:** [語意化地標區域（Landmarks）](./accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [視覺隱藏（`sr-only`）工具樣式](./accessibility-engineering.md#視覺隱藏sr-only工具樣式-visually-hidden-sr-only-utility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [頁面物件模型（POM）](../testing/test-architecture.md#頁面物件模型pom-page-object-model-pom)
+**相關術語:** [語意化地標區域（Landmarks）](./accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions) · [視覺隱藏（`sr-only`）工具樣式](./accessibility-engineering.md#視覺隱藏sr-only工具樣式-visually-hidden-sr-only-utility) · [自動化無障礙測試](../testing/boundary-and-contract-testing.md#自動化無障礙測試-automated-accessibility-testing) · [頁面物件模型（POM）](../testing/test-architecture.md#頁面物件模型pom-page-object-model-pom) · [神秘肉導覽（無標籤純圖示歧義）](../ui-ux/failure-modes-and-anti-patterns.md#神秘肉導覽無標籤純圖示歧義-mystery-meat-navigation-icon-only-ambiguity)
 
 ---
 
@@ -273,7 +273,7 @@ tags:
 
 **標籤:** `frontend` `accessibility` `html`
 
-**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation)
+**相關術語:** [焦點陷阱（Focus Trap）](./accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [HTML `inert` 惰性屬性](./accessibility-engineering.md#html-inert-惰性屬性-html-inert-attribute) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [彈窗疊彈窗反模式](../ui-ux/failure-modes-and-anti-patterns.md#彈窗疊彈窗反模式-modal-stacking-modal-on-modal)
 
 ---
 

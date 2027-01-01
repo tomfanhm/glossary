@@ -128,7 +128,7 @@ GitHub ActionsのCIワークフローに `pull_request` に加えて `merge_grou
 
 **タグ:** `devops` `ci-cd` `git-workflow` `reliability`
 
-**関連用語:** [トランクベース開発](./ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [パイプライン同時実行制御](./ci-cd-pipelines.md#パイプライン同時実行制御-pipeline-concurrency-control) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine)
+**関連用語:** [トランクベース開発](./ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [パイプライン同時実行制御](./ci-cd-pipelines.md#パイプライン同時実行制御-pipeline-concurrency-control) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [フレーキーリトライ隠蔽](../testing/failure-modes-and-anti-patterns.md#フレーキーリトライ隠蔽-flaky-retry-masking)
 
 ---
 
@@ -192,7 +192,7 @@ CDパイプラインをビルドワン・デプロイエブリウェア（Build-
 
 **タグ:** `devops` `ci-cd` `deployment` `reproducibility`
 
-**関連用語:** [アーティファクト署名](./ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [再現可能ビルド](./ci-cd-pipelines.md#再現可能ビルド-reproducible-build) · [イメージダイジェスト固定](./containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [デプロイ環境承認ゲート](./ci-cd-pipelines.md#デプロイ環境承認ゲート-deployment-environment-approval-gate)
+**関連用語:** [アーティファクト署名](./ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [再現可能ビルド](./ci-cd-pipelines.md#再現可能ビルド-reproducible-build) · [イメージダイジェスト固定](./containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning) · [デプロイ環境承認ゲート](./ci-cd-pipelines.md#デプロイ環境承認ゲート-deployment-environment-approval-gate) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -224,7 +224,7 @@ Kubernetes上でGitHub Actions Runner Controller（ARC）の `AutoscalingRunnerS
 
 **タグ:** `devops` `ci-cd` `security` `infrastructure`
 
-**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [密閉テスト（Hermetic Test）](../testing/test-architecture.md#密閉テストhermetic-test-hermetic-test)
+**関連用語:** [OIDCワークロードID連携](./ci-cd-pipelines.md#oidcワークロードid連携-oidc-workload-identity-federation) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [ネットワークエグレスフィルタリング](../security/hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [密閉テスト（Hermetic Test）](../testing/test-architecture.md#密閉テストhermetic-test-hermetic-test) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution)
 
 ---
 
@@ -304,4 +304,4 @@ PR用CIにシフトレフト品質ゲート（Shift-Left Pipeline Quality Gates�
 
 **タグ:** `devops` `ci-cd` `quality` `security`
 
-**関連用語:** [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [プリコミットシークレットスキャンとプッシュ保護](../security/cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd)
+**関連用語:** [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates) · [プリコミットシークレットスキャンとプッシュ保護](../security/cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)

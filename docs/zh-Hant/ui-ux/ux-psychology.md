@@ -130,7 +130,7 @@ tags:
 
 **標籤:** `ux-psychology` `perceived-performance` `feedback`
 
-**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](./ux-psychology.md#感知效能-perceived-performance)
+**相關術語:** [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](./ux-psychology.md#感知效能-perceived-performance) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [首字延遲時間（TTFT）](../ai-engineering/llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
 
 ---
 
@@ -258,7 +258,7 @@ tags:
 
 **標籤:** `ux-psychology` `safety` `forms`
 
-**相關術語:** [行內驗證](./interaction-patterns.md#行內驗證-inline-validation) · [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults)
+**相關術語:** [行內驗證](./interaction-patterns.md#行內驗證-inline-validation) · [破壞性操作確認](./interaction-patterns.md#破壞性操作確認-destructive-confirmation) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [重複提交競態（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#重複提交競態double-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 

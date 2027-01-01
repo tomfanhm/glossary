@@ -19,6 +19,7 @@ terms:
       - deterministic-lockstep-physics
       - spring-damper-camera
       - request-animation-frame
+      - fake-clock
     translations:
       en:
         name: Fixed Timestep Accumulator

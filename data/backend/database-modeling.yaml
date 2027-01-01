@@ -203,6 +203,7 @@ terms:
       - rolling-update
       - blue-green-deployment
       - ephemeral-testcontainers
+      - poisoned-rollback-schema-skew
     translations:
       en:
         name: Expand-and-Contract Migration
@@ -441,3 +442,138 @@ terms:
         name: 複式簿記レジャーモデリング
         summary: 残高カラムを直接書き換えるのではなく、トランザクションごとに借方・貸方の合計が必ずゼロになる不変の仕訳レコードとして金銭・ポイント・在庫の増減を記録する設計。
         prompt_example: "ウォレット送金を複式簿記レジャー（`ledger_transactions` と最小通貨単位の整数金額を持つ不変 `ledger_entries`）でモデリングし、1トランザクション内の借方・貸方合計が必ず0になる制約を入れてください。"
+
+  - id: write-skew-anomaly
+    term: Write Skew Anomaly
+    tags:
+      - backend
+      - database
+      - concurrency
+      - failure-mode
+    related:
+      - transaction-isolation-levels
+      - pessimistic-locking
+      - optimistic-locking
+      - double-entry-ledger
+      - toctou-race-condition
+      - deterministic-concurrency-testing
+    translations:
+      en:
+        name: Write Skew Anomaly
+        summary: A subtle Snapshot Isolation (`REPEATABLE READ`) concurrency bug where two transactions read an overlapping set of rows, validate a shared business invariant, and update disjoint rows—silently violating the invariant because no write-write conflict occurs.
+        prompt_example: "Fix the write skew anomaly in `removeOnCallDoctor(shiftId, doctorId)` where two doctors can simultaneously drop off-call leaving zero coverage: lock the parent `shifts` row with `SELECT ... FOR UPDATE` or run the transaction under `SERIALIZABLE` isolation with `40001` retry."
+      zh-Hant:
+        name: 寫入偏斜異常（Write Skew）
+        summary: 快照隔離（Snapshot Isolation / `REPEATABLE READ`）下常見的隱蔽併發缺陷：兩筆交易同時讀取重疊的資料集合、驗證共享業務不變量後卻各自更新不同資料列，因未觸發寫入衝突而靜默破壞不變量。
+        prompt_example: "請修正 `removeOnCallDoctor(shiftId, doctorId)` 的寫入偏斜異常（Write Skew），避免兩名值班醫師同時取消班表導致空班：以 `SELECT ... FOR UPDATE` 鎖定父層 `shifts` 資料列，或改用 `SERIALIZABLE` 隔離層級並搭配 `40001` 錯誤重試。"
+      ja:
+        name: ライトスキュー異常（Write Skew）
+        summary: スナップショット分離（`REPEATABLE READ`）で発生する見落としやすい同時実行バグ。2つのトランザクションが重複する行を読んで共通の不変条件を検証した後、互いに異なる行を更新するため書き込み競合が検知されず不変条件が破られる。
+        prompt_example: "当直医師2人が同時にシフトを外れて無人になる `removeOnCallDoctor(shiftId, doctorId)` のライトスキューを修正してください。親の `shifts` 行を `SELECT ... FOR UPDATE` でロックするか、`SERIALIZABLE` 分離＋`40001` リトライを実装してください。"
+
+  - id: mvcc-bloat-and-vacuum-starvation
+    term: MVCC Bloat & Vacuum Starvation
+    tags:
+      - backend
+      - database
+      - performance
+      - failure-mode
+    related:
+      - connection-pooling
+      - transaction-isolation-levels
+      - deadline-propagation
+      - connection-pool-exhaustion
+      - soak-testing
+    translations:
+      en:
+        name: MVCC Bloat & Vacuum Starvation
+        summary: A database degradation failure mode where long-running or `idle in transaction` sessions pin the MVCC snapshot horizon, preventing autovacuum from reclaiming dead tuples and causing runaway table/index bloat and transaction ID wraparound risk.
+        prompt_example: "Prevent MVCC bloat and vacuum starvation in our PostgreSQL workers: move all external HTTP calls outside DB transactions, enforce `idle_in_transaction_session_timeout = '15s'`, and chunk bulk updates into 1,000-row batches."
+      zh-Hant:
+        name: MVCC 膨脹與 Vacuum 飢餓
+        summary: 當長時間執行或處於 `idle in transaction` 的資料庫工作階段固定住 MVCC 快照視野時，autovacuum 無法回收已失效的資料版本（dead tuples），導致資料表與索引急劇膨脹並引發交易 ID 迴繞風險。
+        prompt_example: "請防止 PostgreSQL worker 引發 MVCC 膨脹與 Vacuum 飢餓：將所有外部 HTTP 呼叫移出資料庫交易外、設定 `idle_in_transaction_session_timeout = '15s'`，並將批次更新拆分為每次 1,000 筆的小交易。"
+      ja:
+        name: MVCC肥大化とVacuum枯渇
+        summary: 長時間実行や `idle in transaction` のセッションがMVCCのスナップショット基準点を固定してしまい、autovacuumが不要タプルを回収できなくなってテーブル・インデックス肥大化やトランザクションID周回リスクを引き起こす障害。
+        prompt_example: "PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。外部HTTP呼び出しをトランザクション外へ移し、`idle_in_transaction_session_timeout = '15s'` を設定し、一括更新を1,000行バッチに分割してください。"
+
+  - id: lock-queue-amplification
+    term: DDL Lock Queue Amplification
+    tags:
+      - backend
+      - database
+      - migrations
+      - failure-mode
+    related:
+      - expand-contract-migration
+      - pessimistic-locking
+      - zero-downtime-deployment
+      - deadline-propagation
+      - database-dialect-parity-gap
+    translations:
+      en:
+        name: DDL Lock Queue Amplification
+        summary: A production migration outage where an `ALTER TABLE` waiting for an `ACCESS EXCLUSIVE` lock behind one slow read query blocks all subsequent normal queries queued behind it, causing an instant application-wide pileup even when the DDL itself takes milliseconds.
+        prompt_example: "Make our schema migration script safe against DDL lock queue amplification: wrap every `ALTER TABLE` in a short `SET lock_timeout = '2s'` retry loop with backoff, and create new indexes using `CREATE INDEX CONCURRENTLY`."
+      zh-Hant:
+        name: DDL 鎖佇列放大效應
+        summary: 資料庫遷移時常見的線上事故：`ALTER TABLE` 等待單一慢查詢釋放鎖定以取得 `ACCESS EXCLUSIVE` 鎖期間，會將後續所有正常的讀寫請求全部卡在鎖佇列後方，即使 DDL 本身只需數毫秒也會瞬間拖垮全站。
+        prompt_example: "請讓資料庫遷移腳本防範 DDL 鎖佇列放大效應：為每個 `ALTER TABLE` 加上 `SET lock_timeout = '2s'` 與退避重試迴圈，並一律以 `CREATE INDEX CONCURRENTLY` 建立新索引。"
+      ja:
+        name: DDLロックキュー増幅
+        summary: 1件の遅いクエリの完了を待って `ACCESS EXCLUSIVE` ロック待ちになった `ALTER TABLE` が、後続の通常の読み書きクエリすべてをロックキュー後方に詰まらせ、DDL自体は数ミリ秒でも全サービスを停止させてしまうマイグレーション障害。
+        prompt_example: "マイグレーションスクリプトにDDLロックキュー増幅対策を入れてください。各 `ALTER TABLE` を `SET lock_timeout = '2s'` 付きのバックオフリトライループで囲み、インデックス作成は必ず `CREATE INDEX CONCURRENTLY` にしてください。"
+
+  - id: hot-partition-skew
+    term: Hot Partition (Key Skew) Bottleneck
+    tags:
+      - backend
+      - database
+      - scaling
+      - failure-mode
+    related:
+      - table-partitioning
+      - tenant-isolation
+      - cache-stampede-prevention
+      - competing-consumers
+    translations:
+      en:
+        name: Hot Partition (Key Skew) Bottleneck
+        summary: A scaling failure mode in sharded databases, caches, or Kafka topics where traffic concentrates disproportionately on one partition key (such as a mega-tenant, celebrity account, or monotonic timestamp), saturating a single node while the rest of the cluster sits idle.
+        prompt_example: "Fix the hot partition skew on our `events` Kafka topic and DynamoDB table: salt high-volume tenant partition keys (`tenantId#0..15`) for writes and scatter-gather reads, or isolate enterprise tenants onto dedicated shards."
+      zh-Hant:
+        name: 熱點分區（鍵值偏斜）瓶頸
+        summary: 在分片資料庫、快取或 Kafka 主題中，因分區鍵分布極度不均（如超大型租戶、網紅帳號或單調時間戳）導致流量過度集中於單一分區，使單節點過載而叢集其餘資源卻閒置。
+        prompt_example: "請解決 `events` Kafka 主題與 DynamoDB 資料表的熱點分區偏斜（Hot Partition Skew）：對高流量租戶的分區鍵加鹽（`tenantId#0..15`）並以分散彙整讀取，或將大型企業租戶隔離至專屬分片。"
+      ja:
+        name: ホットパーティション（キー偏り）ボトルネック
+        summary: シャーディングDB・キャッシュ・Kafkaトピックで、巨大テナントや人気アカウント、単調増加タイムスタンプなど特定のパーティションキーに負荷が集中し、クラスタ全体は余力があるのに単一ノードだけ飽和するスケーリング障害。
+        prompt_example: "`events` のKafkaトピックとDynamoDBテーブルのホットパーティション偏りを解消してください。高トラフィックテナントのキーにソルト（`tenantId#0..15`）を付与して分散書き込み・集約読み取りするか、専用シャードへ分離してください。"
+
+  - id: connection-pool-exhaustion
+    term: Connection Pool Exhaustion & Nested Checkout Deadlock
+    tags:
+      - backend
+      - database
+      - concurrency
+      - anti-pattern
+    related:
+      - connection-pooling
+      - bulkhead-pattern
+      - deadlock-prevention
+      - mvcc-bloat-and-vacuum-starvation
+      - conntrack-and-dns-ndots-exhaustion
+    translations:
+      en:
+        name: Connection Pool Exhaustion & Nested Checkout Deadlock
+        summary: Starving a database pool by holding connections across slow network I/O, leaking connections on unhandled exceptions, or checking out a second nested connection inside an active transaction—which deterministically deadlocks once concurrent requests equal the pool size.
+        prompt_example: "Audit `OrderService` for connection pool exhaustion and nested checkout deadlocks: pass the active `tx` handle into all helper repositories instead of acquiring a second pool connection, configure a 2s pool acquire timeout, and release connections in `finally` blocks."
+      zh-Hant:
+        name: 連線池耗盡與巢狀借用死鎖
+        summary: 因在慢速網路 I/O 期間佔用資料庫連線、例外未釋放連線，或在既有交易內再次向同一個連線池借用第二條連線而耗盡連線池；一旦併發請求數等於連線池上限，巢狀借用將必然引發死鎖。
+        prompt_example: "請審查 `OrderService` 的連線池耗盡與巢狀借用死鎖風險：將既有 `tx` 交易物件傳遞給所有子 repository 而非重新借用連線、設定 2 秒連線取得逾時，並確保於 `finally` 釋放連線。"
+      ja:
+        name: コネクションプール枯渇とネスト取得デッドロック
+        summary: 遅い外部I/O中にDB接続を保持し続ける、例外時に返却漏れする、あるいは進行中トランザクション内で同じプールから2本目の接続をネスト取得することでプールが枯渇し、並列数がプール上限に達した瞬間に必ずデッドロックするアンチパターン。
+        prompt_example: "`OrderService` のコネクションプール枯渇とネスト取得デッドロックを監査してください。ヘルパーRepositoryへ既存の `tx` ハンドルを引き渡し、プール取得タイムアウトを2秒に設定し、`finally` で確実に解放してください。"

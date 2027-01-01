@@ -147,7 +147,7 @@ Cmd+K / Ctrl+K などのショートカットで呼び出せる汎用検索・�
 
 **タグ:** `ux` `forms` `productivity`
 
-**関連用語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance)
+**関連用語:** [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance) · [IME変換中エッジケース（`isComposing`）](../frontend/failure-modes-and-anti-patterns.md#ime変換中エッジケースiscomposing-ime-composition-edge-case-iscomposing)
 
 ---
 
@@ -259,7 +259,7 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 
 **タグ:** `ux` `tables` `productivity`
 
-**関連用語:** [コンテキストツールバー](./interaction-patterns.md#コンテキストツールバー-contextual-toolbar) · [取り消し可能なアクション](./interaction-patterns.md#取り消し可能なアクション-undoable-action)
+**関連用語:** [コンテキストツールバー](./interaction-patterns.md#コンテキストツールバー-contextual-toolbar) · [取り消し可能なアクション](./interaction-patterns.md#取り消し可能なアクション-undoable-action) · [バッチAPIの部分失敗セマンティクス](../backend/api-design.md#バッチapiの部分失敗セマンティクス-partial-failure-in-batch-apis) · [アクセシブルなデータテーブル実装](../frontend/accessibility-engineering.md#アクセシブルなデータテーブル実装-accessible-data-table-semantics)
 
 ---
 
@@ -339,7 +339,7 @@ Shiftクリックによる範囲選択を含む複数選択とフローティン
 
 **タグ:** `ux` `feedback` `resilience`
 
-**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [エラーバウンダリ](../frontend/rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [ARIAライブリージョン](../frontend/accessibility-engineering.md#ariaライブリージョン-aria-live-regions)
+**関連用語:** [インラインバリデーション](./interaction-patterns.md#インラインバリデーション-inline-validation) · [エンプティステート](./interaction-patterns.md#エンプティステート-empty-state) · [ステータス表示付き自動保存](./interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [エラーバウンダリ](../frontend/rendering-and-architecture.md#エラーバウンダリ-error-boundary) · [ARIAライブリージョン](../frontend/accessibility-engineering.md#ariaライブリージョン-aria-live-regions) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457)
 
 ---
 

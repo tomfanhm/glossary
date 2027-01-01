@@ -82,7 +82,7 @@ tags:
 
 **標籤:** `visual-design` `layout` `conversion`
 
-**相關術語:** [F 型與 Z 型掃視模式](./visual-hierarchy-and-layout.md#f-型與-z-型掃視模式-f-pattern-z-pattern-scanning) · [視覺焦點](./visual-hierarchy-and-layout.md#視覺焦點-focal-point) · [介面框架極簡化](./visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization)
+**相關術語:** [F 型與 Z 型掃視模式](./visual-hierarchy-and-layout.md#f-型與-z-型掃視模式-f-pattern-z-pattern-scanning) · [視覺焦點](./visual-hierarchy-and-layout.md#視覺焦點-focal-point) · [介面框架極簡化](./visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization) · [響應式與優先級圖片載入](../frontend/performance.md#響應式與優先級圖片載入-responsive-priority-image-loading)
 
 ---
 
@@ -194,7 +194,7 @@ tags:
 
 **標籤:** `visual-design` `depth` `surfaces`
 
-**相關術語:** [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [可供性](./interaction-patterns.md#可供性-affordance)
+**相關術語:** [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [可供性](./interaction-patterns.md#可供性-affordance) · [堆疊上下文隔離](../frontend/rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](../frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer)
 
 ---
 

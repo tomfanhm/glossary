@@ -34,6 +34,10 @@ tags:
 - [競爭消費者模式（Competing Consumers） (Competing Consumers Pattern)](#競爭消費者模式competing-consumers-competing-consumers-pattern)
 - [至少一次投遞與冪等消費者 (At-Least-Once Delivery & Idempotent Consumer)](#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer)
 - [防腐層（Anti-Corruption Layer） (Anti-Corruption Layer (ACL))](#防腐層anti-corruption-layer-anti-corruption-layer-acl)
+- [雙寫不一致反模式（Dual-Write Problem） (Dual-Write Inconsistency Anti-Pattern)](#雙寫不一致反模式dual-write-problem-dual-write-inconsistency-anti-pattern)
+- [分散式單體反模式（Distributed Monolith） (Distributed Monolith Anti-Pattern)](#分散式單體反模式distributed-monolith-distributed-monolith-anti-pattern)
+- [快取穿透與快取雪崩 (Cache Penetration & Cache Avalanche)](#快取穿透與快取雪崩-cache-penetration-cache-avalanche)
+- [亂序事件投遞與過期狀態覆寫 (Out-of-Order Event Delivery & Stale Overwrite)](#亂序事件投遞與過期狀態覆寫-out-of-order-event-delivery-stale-overwrite)
 
 ---
 
@@ -209,7 +213,7 @@ tags:
 
 **標籤:** `backend` `architecture` `caching` `performance`
 
-**相關術語:** [直寫與回寫快取（Write-Through / Write-Behind）](./system-architecture.md#直寫與回寫快取write-through-write-behind-write-through-write-behind-caching) · [快取擊穿／雪崩防護（Cache Stampede Prevention）](./system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention) · [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [過期即背景重新驗證（Stale-While-Revalidate）](../frontend/state-and-data-fetching.md#過期即背景重新驗證stale-while-revalidate-stale-while-revalidate-swr) · [語意快取](../ai-engineering/llm-integration.md#語意快取-semantic-caching)
+**相關術語:** [直寫與回寫快取（Write-Through / Write-Behind）](./system-architecture.md#直寫與回寫快取write-through-write-behind-write-through-write-behind-caching) · [快取擊穿／雪崩防護（Cache Stampede Prevention）](./system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention) · [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [過期即背景重新驗證（Stale-While-Revalidate）](../frontend/state-and-data-fetching.md#過期即背景重新驗證stale-while-revalidate-stale-while-revalidate-swr) · [語意快取](../ai-engineering/llm-integration.md#語意快取-semantic-caching) · [Web 快取投毒與快取欺騙](../security/failure-modes-and-anti-patterns.md#web-快取投毒與快取欺騙-web-cache-poisoning-cache-deception)
 
 ---
 
@@ -241,7 +245,7 @@ tags:
 
 **標籤:** `backend` `architecture` `caching` `resilience`
 
-**相關術語:** [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [速率限制](./api-design.md#速率限制-rate-limiting)
+**相關術語:** [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [速率限制](./api-design.md#速率限制-rate-limiting) · [自動擴縮容驚群與冷啟動震盪](../devops/failure-modes-and-anti-patterns.md#自動擴縮容驚群與冷啟動震盪-autoscaler-thundering-herd-cold-start-oscillation)
 
 ---
 
@@ -273,7 +277,7 @@ tags:
 
 **標籤:** `backend` `architecture` `event-driven` `messaging`
 
-**相關術語:** [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [交易型發件箱模式（Transactional Outbox）](./system-architecture.md#交易型發件箱模式transactional-outbox-transactional-outbox-pattern) · [Webhook](./api-design.md#webhook)
+**相關術語:** [競爭消費者模式（Competing Consumers）](./system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [交易型發件箱模式（Transactional Outbox）](./system-architecture.md#交易型發件箱模式transactional-outbox-transactional-outbox-pattern) · [Webhook](./api-design.md#webhook) · [無界代理扇出與成本暴衝](../ai-engineering/failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 
@@ -322,3 +326,67 @@ tags:
 **標籤:** `backend` `architecture` `domain-modeling`
 
 **相關術語:** [六角形架構（埠與轉接器）](./system-architecture.md#六角形架構埠與轉接器-hexagonal-architecture-ports-adapters) · [絞殺榕模式（Strangler Fig）](./system-architecture.md#絞殺榕模式strangler-fig-strangler-fig-pattern) · [DDD 聚合根與不變量邊界](./system-architecture.md#ddd-聚合根與不變量邊界-ddd-aggregate-root-invariant-boundary)
+
+---
+
+## 雙寫不一致反模式（Dual-Write Problem） (Dual-Write Inconsistency Anti-Pattern)
+
+在應用程式碼中以非原子方式依序寫入兩個獨立的狀態系統（例如 PostgreSQL 與 Kafka，或資料庫與 Elasticsearch），一旦兩次寫入之間發生當機或網路中斷，兩邊資料便會永久不一致。
+
+**Prompt 範例:**
+
+```text
+請審查 `CheckoutService` 是否存在雙寫不一致反模式（Dual-Write Problem）：移除 `db.commit()` 之後直接呼叫 `kafka.publish()` 的邏輯，改以交易型發件箱表或 Debezium CDC 串流取代。
+```
+
+**標籤:** `backend` `architecture` `distributed-systems` `anti-pattern`
+
+**相關術語:** [交易型發件箱模式（Transactional Outbox）](./system-architecture.md#交易型發件箱模式transactional-outbox-transactional-outbox-pattern) · [異動資料擷取（CDC）](./system-architecture.md#異動資料擷取cdc-change-data-capture-cdc) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [Saga 分散式交易模式](./system-architecture.md#saga-分散式交易模式-saga-pattern-orchestration-choreography)
+
+---
+
+## 分散式單體反模式（Distributed Monolith） (Distributed Monolith Anti-Pattern)
+
+將系統拆分為跨網路部署的微服務，卻仍透過同步 RPC 長呼叫鏈、共用資料庫資料表或同步綁定發布緊密耦合，既承受了分散式系統的所有延遲與故障成本，又完全喪失獨立部署的優勢。
+
+**Prompt 範例:**
+
+```text
+請重構 `orders`、`pricing` 與 `inventory` 服務以消除分散式單體（Distributed Monolith）耦合：禁止跨服務直接 JOIN 共用資料表、以領域事件取代同步 RPC 鏈，或將高度耦合的模組整併為模組化單體。
+```
+
+**標籤:** `backend` `architecture` `microservices` `anti-pattern`
+
+**相關術語:** [模組化單體架構（Modular Monolith）](./system-architecture.md#模組化單體架構modular-monolith-modular-monolith) · [DDD 聚合根與不變量邊界](./system-architecture.md#ddd-聚合根與不變量邊界-ddd-aggregate-root-invariant-boundary) · [防腐層（Anti-Corruption Layer）](./system-architecture.md#防腐層anti-corruption-layer-anti-corruption-layer-acl) · [絞殺榕模式（Strangler Fig）](./system-architecture.md#絞殺榕模式strangler-fig-strangler-fig-pattern)
+
+---
+
+## 快取穿透與快取雪崩 (Cache Penetration & Cache Avalanche)
+
+單一熱鍵擊穿之外的兩種快取故障模式：快取穿透是指大量查詢不存在的鍵值每次都繞過快取直擊資料庫（以空值快取或布隆過濾器防範）；快取雪崩則是指大量鍵值因相同 TTL 在同一瞬間集體過期而壓垮資料庫（以隨機 TTL 抖動防範）。
+
+**Prompt 範例:**
+
+```text
+請強化商品 Redis 快取以防範快取穿透與快取雪崩：對查無資料的 SKU 寫入短效空值標記（`NOT_FOUND`、TTL 60 秒），並為所有快取鍵的 TTL 加入 ±15% 隨機抖動。
+```
+
+**標籤:** `backend` `caching` `resilience` `failure-mode`
+
+**相關術語:** [快取擊穿／雪崩防護（Cache Stampede Prevention）](./system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention) · [旁路快取模式（Cache-Aside）](./system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [指數退避與隨機抖動](./concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [速率限制](./api-design.md#速率限制-rate-limiting) · [自動擴縮容驚群與冷啟動震盪](../devops/failure-modes-and-anti-patterns.md#自動擴縮容驚群與冷啟動震盪-autoscaler-thundering-herd-cold-start-oscillation) · [語意快取誤命中（Semantic Cache False Hit）](../ai-engineering/failure-modes-and-anti-patterns.md#語意快取誤命中semantic-cache-false-hit-semantic-cache-false-hit)
+
+---
+
+## 亂序事件投遞與過期狀態覆寫 (Out-of-Order Event Delivery & Stale Overwrite)
+
+在分散式佇列或並行消費者環境中，因重試或網路抖動導致較舊的狀態變更事件晚於較新事件送達；若消費者未檢查單調遞增的版本號（如 `WHERE version < :event_version`），就會將最新狀態誤覆寫為過期舊值。
+
+**Prompt 範例:**
+
+```text
+請保護訂單投影消費者免受亂序事件投遞與過期覆寫影響：在每筆事件中帶入單調遞增的 `aggregate_version`，並讓 SQL 更新加上 `WHERE last_applied_version < $event_version` 條件。
+```
+
+**標籤:** `backend` `event-driven` `distributed-systems` `edge-case`
+
+**相關術語:** [至少一次投遞與冪等消費者](./system-architecture.md#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer) · [交易型收件箱模式（Transactional Inbox）](./system-architecture.md#交易型收件箱模式transactional-inbox-transactional-inbox-pattern) · [樂觀鎖](./database-modeling.md#樂觀鎖-optimistic-locking) · [事件驅動扇出模式（Pub/Sub Fan-Out）](./system-architecture.md#事件驅動扇出模式pubsub-fan-out-event-driven-fan-out-pubsub) · [模擬不同步（非確定性漂移）](../game-dev/failure-modes.md#模擬不同步非確定性漂移-simulation-desync-non-determinism-drift)

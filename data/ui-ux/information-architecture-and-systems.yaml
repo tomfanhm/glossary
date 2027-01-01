@@ -95,6 +95,7 @@ terms:
       - information-architecture
       - scent-of-information
       - master-detail
+      - semantic-landmarks
     translations:
       en:
         name: Wayfinding
@@ -391,6 +392,8 @@ terms:
     related:
       - design-tokens
       - component-state-matrix
+      - compound-components
+      - headless-component
     translations:
       en:
         name: Atomic Design Hierarchy
@@ -440,6 +443,7 @@ terms:
       - empty-state
       - tabular-numerals
       - visual-regression-testing
+      - unicode-locale-edge-cases
     translations:
       en:
         name: Edge-Case UI Stress Testing

@@ -65,7 +65,7 @@ Instrument our HTTP handlers, Kafka producers/consumers, and PostgreSQL queries 
 
 **Tags:** `devops` `observability` `tracing` `microservices`
 
-**Related Terms:** [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Correlation ID Propagation](./observability-and-sre.md#correlation-id-propagation) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability)
+**Related Terms:** [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Correlation ID Propagation](./observability-and-sre.md#correlation-id-propagation) · [Tail-Based & Head-Based Sampling](./observability-and-sre.md#tail-based-head-based-sampling) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [LLM Tracing & Span Observability](../ai-engineering/evaluation-and-guardrails.md#llm-tracing-span-observability) · [Trajectory Evaluation](../ai-engineering/evaluation-and-guardrails.md#trajectory-evaluation)
 
 ---
 
@@ -241,7 +241,7 @@ Audit our Prometheus metrics for high-cardinality metric guardrails: normalize E
 
 **Tags:** `devops` `observability` `metrics` `performance`
 
-**Related Terms:** [Latency Histogram Percentiles (p50/p95/p99)](./observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation)
+**Related Terms:** [Latency Histogram Percentiles (p50/p95/p99)](./observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [OpenTelemetry (OTel) Instrumentation](./observability-and-sre.md#opentelemetry-otel-instrumentation) · [Unbounded Agentic Fan-Out (Token & Cost Explosion)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 

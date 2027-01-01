@@ -34,6 +34,10 @@ tags:
 - [競合コンシューマーパターン（Competing Consumers） (Competing Consumers Pattern)](#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern)
 - [At-Least-Once配信とべき等コンシューマー (At-Least-Once Delivery & Idempotent Consumer)](#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
 - [腐敗防止層（Anti-Corruption Layer / ACL） (Anti-Corruption Layer (ACL))](#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl)
+- [二重書き込み不整合アンチパターン（Dual-Write Problem） (Dual-Write Inconsistency Anti-Pattern)](#二重書き込み不整合アンチパターンdual-write-problem-dual-write-inconsistency-anti-pattern)
+- [分散モノリス・アンチパターン (Distributed Monolith Anti-Pattern)](#分散モノリスアンチパターン-distributed-monolith-anti-pattern)
+- [キャッシュ貫通とキャッシュ雪崩 (Cache Penetration & Cache Avalanche)](#キャッシュ貫通とキャッシュ雪崩-cache-penetration-cache-avalanche)
+- [順序逆転イベント配信と古い状態の上書き (Out-of-Order Event Delivery & Stale Overwrite)](#順序逆転イベント配信と古い状態の上書き-out-of-order-event-delivery-stale-overwrite)
 
 ---
 
@@ -209,7 +213,7 @@ PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで 
 
 **タグ:** `backend` `architecture` `caching` `performance`
 
-**関連用語:** [ライトスルー＆ライトビハインドキャッシュ](./system-architecture.md#ライトスルーライトビハインドキャッシュ-write-through-write-behind-caching) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [セマンティックキャッシュ](../ai-engineering/llm-integration.md#セマンティックキャッシュ-semantic-caching)
+**関連用語:** [ライトスルー＆ライトビハインドキャッシュ](./system-architecture.md#ライトスルーライトビハインドキャッシュ-write-through-write-behind-caching) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [セマンティックキャッシュ](../ai-engineering/llm-integration.md#セマンティックキャッシュ-semantic-caching) · [Webキャッシュポイズニングとキャッシュデセプション](../security/failure-modes-and-anti-patterns.md#webキャッシュポイズニングとキャッシュデセプション-web-cache-poisoning-cache-deception)
 
 ---
 
@@ -241,7 +245,7 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 
 **タグ:** `backend` `architecture` `caching` `resilience`
 
-**関連用語:** [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [レート制限](./api-design.md#レート制限-rate-limiting)
+**関連用語:** [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [レート制限](./api-design.md#レート制限-rate-limiting) · [オートスケーラーのサンダリングハードとコールドスタート振動](../devops/failure-modes-and-anti-patterns.md#オートスケーラーのサンダリングハードとコールドスタート振動-autoscaler-thundering-herd-cold-start-oscillation)
 
 ---
 
@@ -273,7 +277,7 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 
 **タグ:** `backend` `architecture` `event-driven` `messaging`
 
-**関連用語:** [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [Webhook](./api-design.md#webhook)
+**関連用語:** [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [Webhook](./api-design.md#webhook) · [無制限エージェントファンアウト（コスト爆発）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion)
 
 ---
 
@@ -322,3 +326,67 @@ SQS/KafkaコンシューマーのAt-Least-Once安全性を監査し、DBコミ�
 **タグ:** `backend` `architecture` `domain-modeling`
 
 **関連用語:** [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](./system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary)
+
+---
+
+## 二重書き込み不整合アンチパターン（Dual-Write Problem） (Dual-Write Inconsistency Anti-Pattern)
+
+PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストアへアプリコードから順番に書き込む設計。1つ目と2つ目の間でクラッシュや通信断が起きると、両ストアの整合性が永続的に壊れる。
+
+**プロンプト例:**
+
+```text
+`CheckoutService` の二重書き込み不整合（Dual-Write）を監査し、`db.commit()` 直後の直接 `kafka.publish()` 呼び出しを削除してトランザクショナルアウトボックスまたはDebezium CDCへ置き換えてください。
+```
+
+**タグ:** `backend` `architecture` `distributed-systems` `anti-pattern`
+
+**関連用語:** [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [変更データキャプチャ（CDC）](./system-architecture.md#変更データキャプチャcdc-change-data-capture-cdc) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [Sagaパターン（オーケストレーション＆コレオグラフィ）](./system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography)
+
+---
+
+## 分散モノリス・アンチパターン (Distributed Monolith Anti-Pattern)
+
+ネットワーク越しにマイクロサービスへ分割したにもかかわらず、同期RPCの連鎖・共有DBテーブル・一斉リリースで密結合したままの状態。独立デプロイの利点を得られず分散システムの遅延と障害コストだけを背負う。
+
+**プロンプト例:**
+
+```text
+`orders`・`pricing`・`inventory` 間の分散モノリス結合を解消してください。共有テーブルへのクロスサービスSQL結合を廃止し、同期RPCチェーンをドメインイベント化するか、密結合モジュールをモジュラーモノリスへ統合してください。
+```
+
+**タグ:** `backend` `architecture` `microservices` `anti-pattern`
+
+**関連用語:** [モジュラーモノリス](./system-architecture.md#モジュラーモノリス-modular-monolith) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [腐敗防止層（Anti-Corruption Layer / ACL）](./system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern)
+
+---
+
+## キャッシュ貫通とキャッシュ雪崩 (Cache Penetration & Cache Avalanche)
+
+単一キーのスタンピードとは異なる2つのキャッシュ障害。キャッシュ貫通は存在しないキーへの連続照会が毎回DBへ直撃する現象（ネガティブキャッシュやブルームフィルタで対策）、キャッシュ雪崩は大量キーが同一TTLで一斉失効しDBを飽和させる現象（TTLジッターで対策）。
+
+**プロンプト例:**
+
+```text
+商品のRedisキャッシュにキャッシュ貫通とキャッシュ雪崩対策を入れてください。存在しないSKUには短期のネガティブキャッシュ（`NOT_FOUND`・TTL 60秒）を保存し、全エントリのTTLに±15%のランダムジッターを加えてください。
+```
+
+**タグ:** `backend` `caching` `resilience` `failure-mode`
+
+**関連用語:** [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [レート制限](./api-design.md#レート制限-rate-limiting) · [オートスケーラーのサンダリングハードとコールドスタート振動](../devops/failure-modes-and-anti-patterns.md#オートスケーラーのサンダリングハードとコールドスタート振動-autoscaler-thundering-herd-cold-start-oscillation) · [セマンティックキャッシュ誤ヒット（False Hit）](../ai-engineering/failure-modes-and-anti-patterns.md#セマンティックキャッシュ誤ヒットfalse-hit-semantic-cache-false-hit)
+
+---
+
+## 順序逆転イベント配信と古い状態の上書き (Out-of-Order Event Delivery & Stale Overwrite)
+
+リトライ・通信遅延・並列コンシューマーにより古い状態変更イベントが新しいイベントより後に到着する境界ケース。単調増加バージョン比較（`WHERE version < :event_version`）を入れずに単純適用すると最新状態が古いデータで上書きされる。
+
+**プロンプト例:**
+
+```text
+注文プロジェクションのコンシューマーを順序逆転イベントによる古い状態の上書きから保護してください。全イベントに単調増加の `aggregate_version` を付与し、`WHERE last_applied_version < $event_version` 条件付きでSQL更新してください。
+```
+
+**タグ:** `backend` `event-driven` `distributed-systems` `edge-case`
+
+**関連用語:** [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer) · [トランザクショナルインボックスパターン](./system-architecture.md#トランザクショナルインボックスパターン-transactional-inbox-pattern) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub) · [シミュレーション同期ズレ（非決定性ドリフト）](../game-dev/failure-modes.md#シミュレーション同期ズレ非決定性ドリフト-simulation-desync-non-determinism-drift)

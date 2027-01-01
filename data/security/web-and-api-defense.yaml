@@ -20,6 +20,7 @@ terms:
       - http-security-headers
       - subresource-integrity
       - hydration
+      - third-party-script-spof
     translations:
       en:
         name: Content Security Policy (CSP) with Nonces
@@ -283,6 +284,7 @@ terms:
     related:
       - file-upload-validation
       - bola-idor-prevention
+      - filesystem-virtualization
     translations:
       en:
         name: Path Traversal Prevention & Canonicalization
@@ -307,6 +309,7 @@ terms:
       - rate-limiting
       - bola-idor-prevention
       - dataloader-batching
+      - unbounded-response-payload
     translations:
       en:
         name: GraphQL Depth & Complexity Limiting
@@ -424,6 +427,7 @@ terms:
       - content-security-policy
       - http-security-headers
       - resource-hints
+      - third-party-script-spof
     translations:
       en:
         name: Subresource Integrity (SRI)

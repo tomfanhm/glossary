@@ -151,6 +151,7 @@ terms:
       - prototype-pollution-defense
       - mass-assignment-protection
       - sandboxed-code-execution
+      - property-based-testing
     translations:
       en:
         name: Safe Deserialization & Format Hardening
@@ -176,6 +177,7 @@ terms:
       - digital-signature-ed25519
       - supply-chain-action-pinning
       - artifact-signing
+      - mutable-tag-dependency-drift
     translations:
       en:
         name: Binary Authorization & Admission Control
@@ -374,6 +376,7 @@ terms:
     related:
       - dependency-pinning-lockfile
       - sbom
+      - mutable-tag-dependency-drift
     translations:
       en:
         name: Dependency Confusion Defense
@@ -397,6 +400,7 @@ terms:
     related:
       - rate-limiting
       - graphql-query-depth-limiting
+      - event-loop-starvation
     translations:
       en:
         name: ReDoS Prevention & Bounded Regex
@@ -422,6 +426,7 @@ terms:
       - short-lived-credentials
       - principle-of-least-privilege
       - oidc-workload-identity
+      - ci-cache-poisoning
     translations:
       en:
         name: CI/CD Action SHA Pinning & OIDC Federation

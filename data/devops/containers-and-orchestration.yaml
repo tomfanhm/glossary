@@ -345,6 +345,7 @@ terms:
     related:
       - pod-disruption-budget
       - leader-election
+      - split-brain-syndrome
     translations:
       en:
         name: Pod Anti-Affinity
@@ -395,6 +396,7 @@ terms:
     related:
       - distroless-image
       - sbom
+      - silent-model-drift
     translations:
       en:
         name: Image Digest Pinning

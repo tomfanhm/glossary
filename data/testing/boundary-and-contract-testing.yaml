@@ -20,6 +20,7 @@ terms:
       - schema-contract-validation
       - mock-drift
       - contract-first-api
+      - breaking-schema-evolution
     translations:
       en:
         name: Consumer-Driven Contract Testing (CDCT)
@@ -70,6 +71,7 @@ terms:
       - mock-drift
       - contract-first-api
       - problem-details
+      - breaking-schema-evolution
     translations:
       en:
         name: OpenAPI / Schema Contract Validation
@@ -257,6 +259,7 @@ terms:
     related:
       - equivalence-partitioning
       - table-driven-testing
+      - flag-debt-and-combinatorial-explosion
     translations:
       en:
         name: Pairwise (All-Pairs) Testing
@@ -409,6 +412,7 @@ terms:
       - cumulative-layout-shift
       - component-state-matrix
       - edge-case-ui-stress-testing
+      - loading-flicker
     translations:
       en:
         name: Visual Regression Testing
@@ -437,6 +441,7 @@ terms:
       - semantic-landmarks
       - color-independent-signifiers
       - touch-target-sizing
+      - div-soup-aria-overuse
     translations:
       en:
         name: Automated Accessibility Testing

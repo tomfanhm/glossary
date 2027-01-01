@@ -210,6 +210,7 @@ terms:
     related:
       - pkce
       - fail-closed-authorization
+      - clock-skew-and-cert-expiry-cliff
     translations:
       en:
         name: OIDC Discovery & JWKS Verification

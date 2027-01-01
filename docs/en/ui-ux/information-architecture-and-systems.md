@@ -98,7 +98,7 @@ Strengthen wayfinding across the nested project settings: add a clickable breadc
 
 **Tags:** `navigation` `information-architecture` `orientation`
 
-**Related Terms:** [Information Architecture](./information-architecture-and-systems.md#information-architecture) · [Information Scent](./information-architecture-and-systems.md#information-scent) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern)
+**Related Terms:** [Information Architecture](./information-architecture-and-systems.md#information-architecture) · [Information Scent](./information-architecture-and-systems.md#information-scent) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions)
 
 ---
 
@@ -290,7 +290,7 @@ Structure the new UI kit using an atomic design hierarchy: build primitive Badge
 
 **Tags:** `design-system` `architecture` `reusability`
 
-**Related Terms:** [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix)
+**Related Terms:** [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Compound Components](../frontend/rendering-and-architecture.md#compound-components) · [Headless Component Pattern](../frontend/rendering-and-architecture.md#headless-component-pattern)
 
 ---
 
@@ -322,7 +322,7 @@ Apply edge-case UI stress testing to the team member card: verify graceful trunc
 
 **Tags:** `resilience` `usability` `design-system`
 
-**Related Terms:** [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Empty State](./interaction-patterns.md#empty-state) · [Tabular Numerals](./visual-hierarchy-and-layout.md#tabular-numerals) · [Visual Regression Testing](../testing/boundary-and-contract-testing.md#visual-regression-testing)
+**Related Terms:** [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Empty State](./interaction-patterns.md#empty-state) · [Tabular Numerals](./visual-hierarchy-and-layout.md#tabular-numerals) · [Visual Regression Testing](../testing/boundary-and-contract-testing.md#visual-regression-testing) · [Unicode & Locale Edge-Case Testing](../testing/failure-modes-and-anti-patterns.md#unicode-locale-edge-case-testing)
 
 ---
 

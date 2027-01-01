@@ -243,7 +243,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `forms` `typescript`
 
-**関連用語:** [制御コンポーネントと非制御コンポーネント](./state-and-data-fetching.md#制御コンポーネントと非制御コンポーネント-controlled-vs-uncontrolled-inputs) · [インラインバリデーション](../ui-ux/interaction-patterns.md#インラインバリデーション-inline-validation) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization)
+**関連用語:** [制御コンポーネントと非制御コンポーネント](./state-and-data-fetching.md#制御コンポーネントと非制御コンポーネント-controlled-vs-uncontrolled-inputs) · [インラインバリデーション](../ui-ux/interaction-patterns.md#インラインバリデーション-inline-validation) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [早すぎるバリデーション（早褒め・遅叱り原則）](../ui-ux/failure-modes-and-anti-patterns.md#早すぎるバリデーション早褒め遅叱り原則-premature-validation-reward-early-punish-late) · [未保存変更の喪失（ダーティステート保護）](../ui-ux/failure-modes-and-anti-patterns.md#未保存変更の喪失ダーティステート保護-unsaved-changes-loss-dirty-state-guard)
 
 ---
 
@@ -291,7 +291,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `browser-api` `state-management`
 
-**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange)
+**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [安全でない `postMessage` オリジン検証](../security/failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling)
 
 ---
 
@@ -323,7 +323,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `offline` `resilience`
 
-**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [楽観的UI](./performance.md#楽観的ui-optimistic-ui) · [べき等性](../backend/api-design.md#べき等性-idempotency) · [ステータス表示付き自動保存](../ui-ux/interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [ネットワーク層インターセプトモック](../testing/test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking)
+**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [楽観的UI](./performance.md#楽観的ui-optimistic-ui) · [べき等性](../backend/api-design.md#べき等性-idempotency) · [ステータス表示付き自動保存](../ui-ux/interaction-patterns.md#ステータス表示付き自動保存-autosave-with-status-indicator) · [ネットワーク層インターセプトモック](../testing/test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing)
 
 ---
 
@@ -355,4 +355,4 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `realtime` `resilience`
 
-**関連用語:** [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [オフラインミューテーションキュー](./state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [リライアブルUDP（カスタム信頼性レイヤー）](../game-dev/networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer)
+**関連用語:** [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [オフラインミューテーションキュー](./state-and-data-fetching.md#オフラインミューテーションキュー-offline-mutation-queue) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [リライアブルUDP（カスタム信頼性レイヤー）](../game-dev/networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)

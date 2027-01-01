@@ -129,7 +129,7 @@ RAGベンチマークを検索指標と生成指標に分離し、正解チャ�
 
 **タグ:** `ai-engineering` `evaluation` `agents`
 
-**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [サンプリングパラメータ](./llm-integration.md#サンプリングパラメータ-sampling-parameters) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine)
+**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [サンプリングパラメータ](./llm-integration.md#サンプリングパラメータ-sampling-parameters) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [フレーキーリトライ隠蔽](../testing/failure-modes-and-anti-patterns.md#フレーキーリトライ隠蔽-flaky-retry-masking)
 
 ---
 
@@ -177,7 +177,7 @@ Webページ・メール・PDF・チケットなどエージェントが取得�
 
 **タグ:** `ai-engineering` `security` `rag` `agents`
 
-**関連用語:** [プロンプトインジェクション防御](./evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [SSRF対策と送信先許可リスト](../security/web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting)
+**関連用語:** [プロンプトインジェクション防御](./evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [SSRF対策と送信先許可リスト](../security/web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [二次インジェクション（Second-Order Injection）](../security/failure-modes-and-anti-patterns.md#二次インジェクションsecond-order-injection-second-order-injection)
 
 ---
 
@@ -257,7 +257,7 @@ RAGおよびエージェントパイプラインにOpenTelemetry GenAIセマン�
 
 **タグ:** `ai-engineering` `operations` `governance`
 
-**関連用語:** [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [シャドウ評価（Shadow Evaluation）](./evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation)
+**関連用語:** [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [シャドウ評価（Shadow Evaluation）](./evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
 
 ---
 
@@ -321,4 +321,4 @@ LLMゲートウェイに非同期シャドウ評価モードを追加してく�
 
 **タグ:** `ai-engineering` `guardrails` `reliability`
 
-**関連用語:** [忠実性・グラウンデッドネス評価](./evaluation-and-guardrails.md#忠実性グラウンデッドネス評価-faithfulness-groundedness-eval) · [ハルシネーション検知](./evaluation-and-guardrails.md#ハルシネーション検知-hallucination-detection) · [対数確率（Logprobs）](./llm-integration.md#対数確率logprobs-logprobs)
+**関連用語:** [忠実性・グラウンデッドネス評価](./evaluation-and-guardrails.md#忠実性グラウンデッドネス評価-faithfulness-groundedness-eval) · [ハルシネーション検知](./evaluation-and-guardrails.md#ハルシネーション検知-hallucination-detection) · [対数確率（Logprobs）](./llm-integration.md#対数確率logprobs-logprobs) · [部分失敗・縮退状態UI](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗縮退状態ui-partial-failure-degraded-state-ui)

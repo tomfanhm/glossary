@@ -78,7 +78,7 @@ Write a deterministic concurrency test for `InventoryReservation` using a deferr
 
 **Tags:** `testing` `concurrency` `determinism`
 
-**Related Terms:** [Data Race Detection](./reliability-and-test-quality.md#data-race-detection) · [Idempotency Testing](./boundary-and-contract-testing.md#idempotency-testing) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Deadlock Prevention & Canonical Lock Ordering](../backend/concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [Atomic Upsert (ON CONFLICT / MERGE)](../backend/database-modeling.md#atomic-upsert-on-conflict-merge)
+**Related Terms:** [Data Race Detection](./reliability-and-test-quality.md#data-race-detection) · [Idempotency Testing](./boundary-and-contract-testing.md#idempotency-testing) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Deadlock Prevention & Canonical Lock Ordering](../backend/concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [Atomic Upsert (ON CONFLICT / MERGE)](../backend/database-modeling.md#atomic-upsert-on-conflict-merge) · [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](../security/failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Write Skew Anomaly](../backend/database-modeling.md#write-skew-anomaly) · [Double-Submit & Duplicate Mutation Race](../frontend/failure-modes-and-anti-patterns.md#double-submit-duplicate-mutation-race)
 
 ---
 
@@ -110,7 +110,7 @@ Create a k6 soak test script sustaining 200 RPS for 4 hours against staging, ass
 
 **Tags:** `testing` `performance` `reliability`
 
-**Related Terms:** [Memory & Resource Leak Testing](./reliability-and-test-quality.md#memory-resource-leak-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99)
+**Related Terms:** [Memory & Resource Leak Testing](./reliability-and-test-quality.md#memory-resource-leak-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Connection Pool Exhaustion & Nested Checkout Deadlock](../backend/database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -238,7 +238,7 @@ Fix the tautological assertions in `amortization.spec.ts` by replacing the copie
 
 **Tags:** `testing` `specification` `verification`
 
-**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge)
+**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference)
 
 ---
 
@@ -270,4 +270,4 @@ Add a memory and resource leak test for `EventStreamClient`: open, subscribe, em
 
 **Tags:** `testing` `memory` `reliability`
 
-**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Test Harness](./test-architecture.md#test-harness) · [Subscription & Listener Cleanup](../frontend/performance.md#subscription-listener-cleanup)
+**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Test Harness](./test-architecture.md#test-harness) · [Subscription & Listener Cleanup](../frontend/performance.md#subscription-listener-cleanup) · [Detached DOM Tree Memory Leak](../frontend/failure-modes-and-anti-patterns.md#detached-dom-tree-memory-leak) · [OOMKill (Exit Code 137) & Memory Limit Thrashing](../devops/failure-modes-and-anti-patterns.md#oomkill-exit-code-137-memory-limit-thrashing)

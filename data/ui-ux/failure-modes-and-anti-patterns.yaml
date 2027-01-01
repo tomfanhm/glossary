@@ -1,0 +1,478 @@
+domain: ui-ux
+topic: failure-modes-and-anti-patterns
+title:
+  en: Edge Cases, Failure Modes & Anti-Patterns
+  zh-Hant: 邊界情境、失效模式與反模式
+  ja: エッジケース・失敗モード・アンチパターン
+description:
+  en: Subtle UX failure modes, interaction anti-patterns, and edge-case traps that quietly degrade usability, trust, and accessibility in production interfaces.
+  zh-Hant: 在正式環境中容易悄悄破壞可用性、信任感與無障礙體驗的細微 UX 失效模式、互動反模式與邊界陷阱。
+  ja: 本番環境のUIでユーザビリティ・信頼性・アクセシビリティを静かに損なうUXの失敗モード、インタラクションのアンチパターン、エッジケースの罠。
+terms:
+  - id: modal-stacking-anti-pattern
+    term: Modal Stacking (Modal-on-Modal)
+    tags:
+      - anti-pattern
+      - modals
+      - interaction
+    related:
+      - progressive-disclosure
+      - destructive-confirmation
+      - focus-trap
+      - focus-restoration
+      - popover-top-layer
+      - inert-attribute
+      - portal-event-bubbling-leak
+    translations:
+      en:
+        name: Modal Stacking (Modal-on-Modal)
+        summary: Opening a second modal dialog on top of an existing modal, which breaks Escape-key expectations, compounds backdrop dimming, corrupts focus restoration, and traps mobile users in nested scroll locks.
+        prompt_example: "Eliminate the modal stacking anti-pattern in the billing settings: instead of opening a confirmation modal on top of the edit-card modal, transition the existing dialog body into an inline confirmation step with a Back button."
+      zh-Hant:
+        name: 彈窗疊彈窗反模式
+        summary: 在既有彈窗上方再開啟第二層彈窗的做法，會破壞 Esc 鍵關閉預期、疊加遮罩黑幕、弄亂焦點還原，並讓行動端使用者陷入多層捲動鎖定。
+        prompt_example: "請消除帳單設定中的彈窗疊彈窗反模式（Modal Stacking）：不要在編輯信用卡彈窗上再開一個確認彈窗，改為在同一彈窗內切換至行內確認步驟並提供返回按鈕。"
+      ja:
+        name: モーダルスタッキング（モーダル重ね）
+        summary: 既存のモーダルの上にさらにモーダルを開くアンチパターン。Escキーの挙動破綻、背景の二重暗転、フォーカス復帰の崩壊、モバイルでのスクロールロック競合を引き起こす。
+        prompt_example: "請求設定のモーダルスタッキング（Modal Stacking）を解消してください。カード編集モーダルの上に確認モーダルを重ねるのではなく、同じダイアログ内で戻るボタン付きの確認ステップへ切り替えてください。"
+
+  - id: false-affordance
+    term: False Affordance
+    tags:
+      - anti-pattern
+      - usability
+      - visual-design
+    related:
+      - affordance
+      - visual-hierarchy
+      - color-independent-signifiers
+      - mystery-meat-navigation
+      - div-soup-aria-overuse
+    translations:
+      en:
+        name: False Affordance
+        summary: A visual cue that misleads users into thinking a static element is interactive—such as underlined non-links, status badges styled identically to buttons, or non-clickable cards with hover elevation—causing rage-clicks and eroding trust.
+        prompt_example: "Audit the analytics dashboard for false affordances: visually distinguish read-only status pills from clickable filter chips, remove underlines from non-link headings, and strip pointer cursors from non-interactive KPI cards."
+      zh-Hant:
+        name: 錯誤可供性
+        summary: 誤導使用者以為靜態元素可互動的視覺線索（例如加底線的非連結文字、與按鈕長相相同的狀態標籤，或無法點擊卻有懸停浮起效果的卡片），會引發無效連點並損耗信任感。
+        prompt_example: "請檢查分析儀表板的錯誤可供性（False Affordance）：讓唯讀狀態標籤與可點擊篩選膠囊在視覺上明確區隔、移除非連結標題的底線，並拿掉不可點擊 KPI 卡片的指標游標。"
+      ja:
+        name: 誤ったアフォーダンス（フォルスアフォーダンス）
+        summary: 下線付きの非リンクテキストやボタンそっくりの静的バッジ、クリックできないのにホバーで浮き上がるカードなど、操作可能だと誤認させて空クリックと不信感を生む視覚的手がかり。
+        prompt_example: "分析ダッシュボードの誤ったアフォーダンス（False Affordance）を点検してください。読み取り専用ステータスバッジとクリック可能なフィルターチップの見た目を分け、非リンク見出しの下線と非対話KPIカードのポインターカーソルを除去してください。"
+
+  - id: notification-fatigue
+    term: Notification & Toast Fatigue
+    tags:
+      - anti-pattern
+      - feedback
+      - ux
+    related:
+      - micro-interaction
+      - actionable-error-state
+      - banner-blindness
+      - aria-live-region
+    translations:
+      en:
+        name: Notification & Toast Fatigue
+        summary: Bombarding users with auto-dismissing toast popups for routine micro-actions or critical errors, which trains users to ignore alerts, obscures bottom-corner controls, and causes important error messages to vanish before they can be read.
+        prompt_example: "Fix notification fatigue across the workspace: replace routine 'Copied' and 'Saved' toasts with subtle inline button/header feedback, cap visible toasts to one at a time, and render actionable errors inline or in a persistent banner instead of an auto-dismissing toast."
+      zh-Hant:
+        name: 通知與吐司訊息疲勞
+        summary: 對每個日常微操作甚至嚴重錯誤都頻繁彈出自動消失的 Toast 通知，不僅會讓使用者養成忽略習慣、遮擋角落按鈕，更會讓關鍵錯誤訊息在讀完前就消失。
+        prompt_example: "請改善工作區的通知疲勞（Notification Fatigue）：將「已複製」、「已儲存」等日常提示改為按鈕或標頭的行內微回饋、限制同時最多顯示一則 Toast，並將重要錯誤改以持久橫幅或行內提示呈現而非自動消失的彈窗。"
+      ja:
+        name: 通知・トースト疲れ
+        summary: 日常の小さな操作や重大エラーまで自動消去トーストを乱発し、ユーザーが通知を無視するようになる状態。画面隅の操作を遮り、重要なエラーも読む前に消えてしまう。
+        prompt_example: "ワークスペースの通知疲れ（Notification Fatigue）を解消してください。「コピーしました」「保存しました」はボタンやヘッダーのインライン表現に置き換え、トースト同時表示は1件に制限し、重要なエラーは自動消去せず持続バナーまたはインラインで表示してください。"
+
+  - id: confirmation-fatigue
+    term: Confirmation Fatigue (Reflexive Dismissal)
+    tags:
+      - anti-pattern
+      - error-prevention
+      - psychology
+    related:
+      - destructive-confirmation
+      - undoable-action
+      - poka-yoke
+      - cognitive-load
+    translations:
+      en:
+        name: Confirmation Fatigue (Reflexive Dismissal)
+        summary: Overusing 'Are you sure?' dialogs on routine or reversible actions until users develop muscle memory to click 'Confirm' without reading, neutralizing the safety net when a truly irreversible action occurs.
+        prompt_example: "Eliminate confirmation fatigue in the task board: remove 'Are you sure?' modals from reversible actions like archiving or moving cards and replace them with an instant Undo toast, reserving confirmation dialogs strictly for permanent deletion."
+      zh-Hant:
+        name: 確認疲勞（反射性略過）
+        summary: 在日常或可復原操作上過度使用「確定要執行嗎？」對話框，導致使用者養成不讀內容就直接點「確認」的肌肉記憶，反而在真正不可逆的危險操作時失去防護效果。
+        prompt_example: "請消除任務看板中的確認疲勞（Confirmation Fatigue）：移除封存與移動卡片等可復原操作的二次確認彈窗，改用即時「復原」提示條，僅將確認對話框保留給永久刪除操作。"
+      ja:
+        name: 確認ダイアログ疲れ（反射的承認）
+        summary: 日常的でやり直せる操作にも「本当によろしいですか？」を乱発することで、ユーザーが本文を読まずに「はい」を押す癖がつき、本当に危険な操作の抑止力が失われる現象。
+        prompt_example: "タスクボードの確認ダイアログ疲れ（Confirmation Fatigue）を解消してください。アーカイブやカード移動などの可逆操作から確認モーダルを外して即時Undoトーストに置き換え、確認ダイアログは完全削除のみに限定してください。"
+
+  - id: premature-validation
+    term: Premature Validation (Reward Early, Punish Late)
+    tags:
+      - anti-pattern
+      - forms
+      - usability
+    related:
+      - inline-validation
+      - actionable-error-state
+      - ux-microcopy
+      - form-schema-validation
+      - ime-composition-edge-case
+    translations:
+      en:
+        name: Premature Validation (Reward Early, Punish Late)
+        summary: Triggering red error messages on the very first keystroke before the user finishes typing a field, causing visual jitter and frustration; the corrective rule ('reward early, punish late') delays showing new errors until blur or submit while clearing resolved errors immediately on input.
+        prompt_example: "Fix premature validation in the signup form using the 'reward early, punish late' pattern: wait until field blur or form submit to display a new validation error, then clear that error immediately on the next valid keystroke."
+      zh-Hant:
+        name: 過早驗證（早獎勵、晚懲罰原則）
+        summary: 使用者才剛輸入第一個字元、尚未填完欄位就立刻跳出紅色錯誤訊息，造成版面跳動與焦慮；正確原則為「早獎勵、晚懲罰」：失焦或送出時才顯示新錯誤，一旦修正即於輸入當下立刻消除錯誤。
+        prompt_example: "請依「早獎勵、晚懲罰」原則修正註冊表單的過早驗證（Premature Validation）：等到欄位失焦或送出表單時才顯示新的錯誤提示，但使用者修正輸入後要在下一次鍵擊立刻清除該錯誤。"
+      ja:
+        name: 早すぎるバリデーション（早褒め・遅叱り原則）
+        summary: 入力途中の1文字目から赤いエラーを出して視覚的ガタつきとストレスを与える反パターン。新規エラーはフォーカス離脱や送信時まで待ち、修正されたら入力中に即座にエラーを消すのが定石。
+        prompt_example: "サインアップフォームの早すぎるバリデーション（Premature Validation）を「Reward Early, Punish Late」原則で修正してください。新規エラーはblurまたはsubmit時にのみ表示し、正しく修正されたら入力中のキーストロークで即座にエラーを消してください。"
+
+  - id: pogo-sticking
+    term: Pogo-Sticking
+    tags:
+      - failure-mode
+      - navigation
+      - search
+    related:
+      - scent-of-information
+      - wayfinding
+      - master-detail
+      - faceted-search
+      - url-as-state
+      - bfcache-invalidation
+    translations:
+      en:
+        name: Pogo-Sticking
+        summary: A navigation failure mode where users repeatedly bounce back and forth between a list page and detail pages because list items lack enough decision-making metadata, or because navigating back resets scroll position and active filters.
+        prompt_example: "Prevent pogo-sticking in the candidate search list: surface key decision attributes (location, seniority, availability) directly on each row, add a quick-peek side drawer, and preserve URL filter params and exact scroll position on Back navigation."
+      zh-Hant:
+        name: 跳跳桿效應（反覆進出列表）
+        summary: 列表項目缺乏足夠判斷資訊，或返回列表時捲動位置與篩選條件被重置，導致使用者不得不在列表頁與詳情頁之間反覆來回切換的導覽失效模式。
+        prompt_example: "請避免候選人搜尋清單出現跳跳桿效應（Pogo-Sticking）：在每列直接呈現關鍵判斷欄位（地點、資歷、到職時間）、加入快速預覽側抽屜，並在返回時完整保留 URL 篩選參數與原捲動位置。"
+      ja:
+        name: ポゴスティッキング（一覧・詳細の往復ループ）
+        summary: 一覧カードに判断材料が足りない、あるいは戻る操作でスクロール位置や絞り込み条件がリセットされるため、ユーザーが一覧と詳細ページを何度も往復してしまうナビゲーション失敗モード。
+        prompt_example: "候補者検索一覧のポゴスティッキング（Pogo-Sticking）を防いでください。各行に主要な判断項目（勤務地・経験年数・稼働時期）を表示し、クイックプレビュー用ドロワーを追加し、戻る操作時にURLフィルターとスクロール位置を復元してください。"
+
+  - id: mystery-meat-navigation
+    term: Mystery Meat Navigation (Icon-Only Ambiguity)
+    tags:
+      - anti-pattern
+      - navigation
+      - usability
+    related:
+      - affordance
+      - wayfinding
+      - false-affordance
+      - ux-microcopy
+      - accessible-name-computation
+    translations:
+      en:
+        name: Mystery Meat Navigation (Icon-Only Ambiguity)
+        summary: Using unlabeled abstract icons or cryptic visual triggers whose destination or action can only be guessed or discovered by hovering—which increases cognitive load on desktop and breaks completely on touch devices.
+        prompt_example: "Audit the editor toolbar and sidebar for mystery meat navigation: pair non-universal icons with concise visible text labels, and reserve icon-only buttons strictly for universally recognized controls (close, search, settings) with accessible labels and tooltips."
+      zh-Hant:
+        name: 神秘肉導覽（無標籤純圖示歧義）
+        summary: 使用沒有文字標籤的抽象圖示或隱晦觸發器，迫使使用者必須猜測或滑鼠懸停才知道功能，不僅增加桌面端認知負荷，在觸控裝置上更完全失效。
+        prompt_example: "請檢查編輯器工具列與側邊欄是否存在神秘肉導覽（Mystery Meat Navigation）：為非通用圖示補上簡潔可見的文字標籤，僅將純圖示按鈕保留給關閉、搜尋、設定等高度通用符號並附上無障礙標籤與提示。"
+      ja:
+        name: ミステリーミートナビゲーション（ラベルなしアイコン）
+        summary: 抽象的なアイコンだけでテキストを省き、ホバーしないと意味が分からないナビゲーション。デスクトップで認知負荷を高め、ホバーできないタッチ端末では操作不能に陥る。
+        prompt_example: "エディタツールバーとサイドバーのミステリーミートナビゲーション（Mystery Meat Navigation）を解消してください。一般的でないアイコンには簡潔なラベルを併記し、アイコンのみのボタンは閉じる・検索・設定など普遍的なものに限定してツールチップとaria-labelを付与してください。"
+
+  - id: carousel-blindness
+    term: Auto-Advancing Carousel Anti-Pattern
+    tags:
+      - anti-pattern
+      - layout
+      - accessibility
+    related:
+      - banner-blindness
+      - above-the-fold
+      - visual-hierarchy
+      - prefers-reduced-motion
+    translations:
+      en:
+        name: Auto-Advancing Carousel Anti-Pattern
+        summary: Hiding critical content or CTAs inside an auto-rotating hero carousel, which triggers banner blindness, receives near-zero clicks beyond slide one, interrupts users mid-read, and violates motion accessibility for vestibular-sensitive visitors.
+        prompt_example: "Replace the auto-advancing hero carousel anti-pattern on the landing page with a single focused hero value proposition paired with a static 3-card feature bento grid below it so all key offerings remain scannable without timed slide switches."
+      zh-Hant:
+        name: 自動輪播反模式
+        summary: 將重要資訊或行動呼籲藏在自動切換的橫幅輪播中，容易引發橫幅盲視、第一張之後幾乎零點擊、打斷閱讀節奏，且對前庭敏感使用者造成無障礙困擾。
+        prompt_example: "請移除首頁的自動輪播反模式（Auto-Advancing Carousel）：改用單一聚焦的主視覺價值主張，並在下方搭配靜態三欄特色卡片網格，讓所有核心賣點不靠自動切換即可一目了然。"
+      ja:
+        name: 自動切り替えカルーセルのアンチパターン
+        summary: 重要な訴求やCTAを自動回転カルーセルに閉じ込める設計。バナーブラインドネスを誘発し、2枚目以降のクリック率は極端に低く、読解を妨げ、視覚過敏ユーザーへのアクセシビリティも損なう。
+        prompt_example: "ランディングページの自動切り替えカルーセル（Auto-Advancing Carousel Anti-Pattern）を廃止し、明確な1つのヒーローメッセージとその下の静的な3カード構成へ置き換えて、全訴求を一覧できるようにしてください。"
+
+  - id: loading-flicker
+    term: Loading State Flicker (Flash of Spinner)
+    tags:
+      - edge-case
+      - loading
+      - perceived-performance
+    related:
+      - skeleton-screen
+      - doherty-threshold
+      - perceived-performance
+      - component-state-matrix
+      - theme-and-auth-flicker
+      - time-to-first-token
+    translations:
+      en:
+        name: Loading State Flicker (Flash of Spinner)
+        summary: Flashing a spinner or skeleton for 30–80ms on fast responses, which creates jarring visual noise and makes a fast app feel jittery; prevented by delaying the loader display (e.g., 150–250ms) and holding it for a brief minimum duration (~300ms) once shown.
+        prompt_example: "Prevent loading state flicker on the search results panel: only reveal the skeleton screen if the request takes longer than 200ms, and once visible keep it displayed for at least 300ms before fading in the results."
+      zh-Hant:
+        name: 載入狀態閃爍（轉圈快閃）
+        summary: 在極快回應（30–80ms）時仍瞬間閃現轉圈或骨架屏，反而造成刺眼雜訊並讓介面顯得卡頓；應設定延遲顯示門檻（如 150–250ms），一旦顯示則維持最短停留時間（約 300ms）避免閃爍。
+        prompt_example: "請消除搜尋結果面板的載入狀態閃爍（Loading State Flicker）：僅在請求超過 200ms 時才顯示骨架屏，且一旦顯示就至少保留 300ms 後再淡入結果。"
+      ja:
+        name: ローディングフリッカー（スピナーのちらつき）
+        summary: 30〜80msで終わる高速応答でも即座にスピナーやスケルトンを一瞬表示してしまい、かえってガタついて遅く感じさせる失敗モード。表示遅延（150〜250ms）と一度出た後の最小表示時間（約300ms）で防ぐ。
+        prompt_example: "検索結果パネルのローディングフリッカー（Loading State Flicker）を防いでください。リクエストが200msを超えた場合のみスケルトンを表示し、一度表示したら最低300ms保持してから結果へフェード遷移してください。"
+
+  - id: silent-failure
+    term: Silent Failure
+    tags:
+      - failure-mode
+      - feedback
+      - resilience
+    related:
+      - actionable-error-state
+      - optimistic-rollback-jank
+      - autosave-with-status
+      - component-state-matrix
+    translations:
+      en:
+        name: Silent Failure
+        summary: A severe UX failure mode where a user action fails (network timeout, permission denial, clipboard error, or dropped save) while the interface displays no feedback at all, leaving users assuming the action succeeded or repeatedly clicking in confusion.
+        prompt_example: "Eliminate silent failures across all mutation buttons and clipboard actions: ensure every rejected request, offline attempt, or permission error surfaces an explicit, actionable failure message with a retry or recovery path."
+      zh-Hant:
+        name: 靜默失敗
+        summary: 當使用者操作失敗（網路逾時、權限不足、剪貼簿被拒或儲存中斷）時介面卻毫無任何回饋的嚴重失效模式，導致使用者誤以為操作已成功，或困惑地反覆點擊。
+        prompt_example: "請消除所有資料變更按鈕與複製功能的靜默失敗（Silent Failure）：確保每次請求失敗、離線狀態或權限錯誤都能呈現明確且可採取行動的錯誤提示與重試途徑。"
+      ja:
+        name: サイレントフェイル（無言の失敗）
+        summary: 通信タイムアウト、権限エラー、クリップボード拒否、保存失敗などが起きたにもかかわらずUIに一切フィードバックが出ない重大な失敗モード。ユーザーが成功したと誤認したり何度も連打してしまう。
+        prompt_example: "すべての更新ボタンとクリップボード操作からサイレントフェイル（Silent Failure）を排除してください。失敗・オフライン・権限エラー時は必ず原因と再試行手段を含む明確なエラー表示を出してください。"
+
+  - id: partial-failure-ui
+    term: Partial Failure & Degraded State UI
+    tags:
+      - edge-case
+      - resilience
+      - feedback
+    related:
+      - actionable-error-state
+      - bulk-actions
+      - error-boundary
+      - silent-failure
+      - partial-failure-batch-semantics
+    translations:
+      en:
+        name: Partial Failure & Degraded State UI
+        summary: Designing multi-widget screens and bulk operations so that when one sub-request or a subset of items fails, the healthy parts remain usable while failed sections or items display isolated error states with targeted 'Retry failed' controls.
+        prompt_example: "Design partial failure UI for the multi-widget dashboard and bulk invite flow: isolate each widget with its own inline retry card so one failed API never blanks the page, and in bulk invites report '18 sent, 2 failed' with a 'Retry 2 failed' action."
+      zh-Hant:
+        name: 部分失敗與降級狀態介面
+        summary: 在多區塊儀表板或批次操作中，當單一子請求或部分項目失敗時，仍保持其餘正常區塊可用，並為失敗區塊或失敗項目提供隔離錯誤提示與「僅重試失敗項目」控制項。
+        prompt_example: "請為多區塊儀表板與批次邀請流程設計部分失敗介面（Partial Failure UI）：讓每個卡片各自隔離錯誤並提供單獨重試，避免單一 API 失敗弄白整頁；批次邀請則回報「18 筆成功、2 筆失敗」並提供「重試失敗的 2 筆」按鈕。"
+      ja:
+        name: 部分失敗・縮退状態UI
+        summary: 複数ウィジェット画面や一括操作で一部だけが失敗した際、画面全体をクラッシュさせずに正常部分を維持し、失敗箇所だけを局所エラーと「失敗分のみ再試行」で救済する設計。
+        prompt_example: "ダッシュボードと一括招待フローに部分失敗UI（Partial Failure UI）を実装してください。各ウィジェットを独立したエラーカードで隔離し、一括招待では「18件成功・2件失敗」と「失敗した2件を再試行」ボタンを表示してください。"
+
+  - id: optimistic-rollback-jank
+    term: Optimistic Rollback Disorientation
+    tags:
+      - failure-mode
+      - feedback
+      - state
+    related:
+      - optimistic-ui
+      - silent-failure
+      - actionable-error-state
+      - undoable-action
+      - optimistic-rollback-desync
+      - double-submit-race
+    translations:
+      en:
+        name: Optimistic Rollback Disorientation
+        summary: The jarring UX failure when an optimistic UI update fails seconds later and silently snaps the interface back—often after the user has scrolled away or moved on—erasing their input without explaining what reverted or offering a one-click retry.
+        prompt_example: "Harden the comment composer and Kanban drag-and-drop against optimistic rollback disorientation: if the server rejects the mutation, preserve the user's draft text or highlight the reverted card with an explicit error banner and a one-click Retry button."
+      zh-Hant:
+        name: 樂觀更新回滾錯愕
+        summary: 樂觀更新在幾秒後因伺服器失敗而靜靜彈回原狀的突兀體驗——此時使用者往往已捲走或切換任務，輸入內容卻憑空消失且不知原因；應保留草稿、標示回滾對象並提供一鍵重試。
+        prompt_example: "請強化留言輸入框與看板拖曳功能，避免樂觀更新回滾錯愕（Optimistic Rollback Disorientation）：當伺服器拒絕變更時，完整保留使用者剛輸入的草稿或高亮彈回的卡片，並附上明確錯誤說明與一鍵重試按鈕。"
+      ja:
+        name: 楽観的更新ロールバック時の混乱
+        summary: 楽観的UI更新が数秒後にサーバー側で失敗し、ユーザーが別作業へ移った頃に無言で元に戻ってしまう不快な失敗モード。入力内容の保持、対象箇所の明示、ワンクリック再試行で防ぐ。
+        prompt_example: "コメント投稿とカンバンのドラッグ＆ドロップで楽観的更新ロールバック時の混乱（Optimistic Rollback Disorientation）を防いでください。サーバー拒否時は下書きテキストを消さずに保持し、元に戻ったカードを強調表示してワンクリック再試行ボタンを提示してください。"
+
+  - id: unsaved-changes-trap
+    term: Unsaved Changes Loss (Dirty-State Guard)
+    tags:
+      - edge-case
+      - forms
+      - error-prevention
+    related:
+      - autosave-with-status
+      - destructive-confirmation
+      - poka-yoke
+      - ui-state-machine
+    translations:
+      en:
+        name: Unsaved Changes Loss (Dirty-State Guard)
+        summary: Losing substantial user edits when an accidental backdrop click, sidebar navigation, or browser refresh closes an explicit-save form without warning—while avoiding the opposite failure mode of prompting when the form is clean or already saved.
+        prompt_example: "Add a dirty-state guard to the settings editor and slide-over form to prevent unsaved changes loss: track true field-level dirty state, block accidental backdrop dismissal when dirty, prompt on route leave, and never warn after a successful save or reset."
+      zh-Hant:
+        name: 未儲存變更遺失（髒狀態防護）
+        summary: 在手動儲存的表單或編輯器中，因誤點遮罩背景、點擊側邊導覽或重新整理而直接遺失大量編輯內容；同時須精準追蹤實際變更，避免未修改或已儲存後仍誤跳警告。
+        prompt_example: "請為設定編輯器與側邊抽屜表單加上髒狀態防護，避免未儲存變更遺失（Unsaved Changes Loss）：精準追蹤欄位是否真的有異動，有未儲存內容時攔截誤點背景關閉與路由跳轉，並在儲存成功或重設後立即解除警告。"
+      ja:
+        name: 未保存変更の喪失（ダーティステート保護）
+        summary: 明示的保存が必要なフォームで、背景クリックやメニュー遷移、リロードにより入力内容が警告なく消えてしまう失敗モード。変更有無を正確に追跡し、未変更時や保存済みの誤警告も防ぐ。
+        prompt_example: "設定エディタとスライドオーバーフォームにダーティステート保護（Unsaved Changes Loss対策）を入れてください。実際の変更有無を正確に追跡し、未保存時は背景クリック閉じと画面遷移をガードしつつ、保存後は警告を出さないようにしてください。"
+
+  - id: scroll-jacking
+    term: Scroll-Jacking & Scroll-Trapping
+    tags:
+      - anti-pattern
+      - interaction
+      - accessibility
+    related:
+      - motion-choreography
+      - prefers-reduced-motion
+      - thumb-zone-ergonomics
+      - sticky-header-obstruction
+      - scroll-blocking-listeners
+      - scroll-chaining-bleed
+    translations:
+      en:
+        name: Scroll-Jacking & Scroll-Trapping
+        summary: Overriding native browser scroll speed/physics or embedding scrollable maps, code blocks, and nested containers that hijack wheel or touch gestures so users get stuck and cannot scroll past the section.
+        prompt_example: "Remove scroll-jacking and scroll-trapping from the product page: restore native browser scrolling physics, disable map zoom-on-scroll until the user clicks or holds Cmd/Ctrl, and prevent nested panels from trapping page scroll at their boundaries."
+      zh-Hant:
+        name: 捲動劫持與捲動陷阱
+        summary: 強行覆寫瀏覽器原生捲動速度與物理慣性，或在頁面中嵌入會吞掉滑鼠滾輪與觸控手勢的地圖、程式碼區塊或巢狀捲動容器，導致使用者被困在該區塊無法繼續往下捲動。
+        prompt_example: "請移除產品頁面的捲動劫持與捲動陷阱（Scroll-Jacking & Scroll-Trapping）：恢復瀏覽器原生捲動手感、讓嵌入式地圖需先點擊或按住 Cmd/Ctrl 才啟用滾輪縮放，並避免巢狀容器在邊界卡住整頁捲動。"
+      ja:
+        name: スクロールジャッキングとスクロールトラップ
+        summary: ブラウザ標準のスクロール速度・慣性を乗っ取ったり、埋め込み地図や入れ子スクロール領域がホイール・タッチ操作を奪ってページ全体を進めなくしてしまうアンチパターン。
+        prompt_example: "製品ページからスクロールジャッキングとスクロールトラップ（Scroll-Jacking & Scroll-Trapping）を排除してください。ネイティブのスクロール挙動を維持し、埋め込み地図はクリックまたはCmd/Ctrl押下時のみズームさせ、入れ子領域がページスクロールを塞がないようにしてください。"
+
+  - id: sticky-header-obstruction
+    term: Sticky & Fixed Chrome Obstruction
+    tags:
+      - edge-case
+      - layout
+      - responsive
+    related:
+      - chrome-minimization
+      - responsive-reflow-priority
+      - keyboard-flow-and-focus-visibility
+      - cumulative-layout-shift
+      - mobile-viewport-height-trap
+    translations:
+      en:
+        name: Sticky & Fixed Chrome Obstruction
+        summary: Fixed headers, sticky action bars, chat widgets, and cookie banners overlapping anchor-scrolled headings, hiding keyboard-focused elements, or consuming over 35% of small mobile and landscape viewports.
+        prompt_example: "Fix sticky header obstruction across the docs and checkout pages: apply scroll-margin-top matching the header height to all anchor targets and focusable fields, collapse the sticky bar on small landscape viewports, and ensure floating widgets never cover primary CTAs."
+      zh-Hant:
+        name: 固定導覽列與懸浮元件遮擋
+        summary: 固定標頭、黏性底部操作列、懸浮客服氣泡或 Cookie 橫幅遮住錨點跳轉後的標題與鍵盤聚焦元件，或在行動端與橫向短螢幕上佔據超過三分之一可視高度的版面邊界問題。
+        prompt_example: "請修正文件頁與結帳頁的固定元件遮擋問題（Sticky Header Obstruction）：為所有錨點標題與可聚焦欄位加上對應標頭高度的 scroll-margin-top、在矮螢幕下收合黏性工具列，並確保懸浮按鈕絕不遮蓋主要 CTA。"
+      ja:
+        name: 固定ヘッダー・スティッキー要素による遮蔽
+        summary: 固定ヘッダー、スティッキーバー、チャットボタン、Cookieバナーなどがアンカー遷移先の見出しやキーボードフォーカス中の要素を覆い隠したり、狭い画面領域を圧迫するレイアウト不具合。
+        prompt_example: "ドキュメント画面とチェックアウト画面の固定要素による遮蔽（Sticky Header Obstruction）を修正してください。全アンカー対象とフォーカス可能要素にヘッダー高さ分のscroll-margin-topを設定し、低い画面ではスティッキーバーを折りたたみ、浮動ウィジェットが主要CTAに被らないようにしてください。"
+
+  - id: text-truncation-blindness
+    term: Blind Text Truncation (Unrecoverable Ellipsis)
+    tags:
+      - anti-pattern
+      - typography
+      - edge-case
+    related:
+      - edge-case-ui-stress-testing
+      - visual-hierarchy
+      - responsive-reflow-priority
+      - ux-microcopy
+    translations:
+      en:
+        name: Blind Text Truncation (Unrecoverable Ellipsis)
+        summary: Applying single-line ellipsis truncation everywhere without a way to read the full value, which hides distinguishing suffixes (like file extensions, environment names, or timestamps) in tables, dropdowns, and breadcrumbs.
+        prompt_example: "Fix blind text truncation in the deployments table and file picker: allow 2-line wrapping for primary titles, use middle truncation for long filenames so extensions remain visible, and expose the full string via keyboard-accessible tooltip or expandable row."
+      zh-Hant:
+        name: 盲目文字截斷（無法還原的省略號）
+        summary: 未經思考就在表格、下拉選單或麵包屑全面套用單行省略號且不提供完整檢視途徑，導致副檔名、環境名稱或編號等關鍵尾端資訊被無聲切掉。
+        prompt_example: "請修正部署清單與檔案選擇器的盲目文字截斷（Blind Text Truncation）：主標題改為允許最多兩行折行、長檔名改用中間截斷以保留副檔名，並提供鍵盤可達的完整文字提示或展開檢視。"
+      ja:
+        name: 盲目的なテキスト省略（復元不能な三点リーダー）
+        summary: テーブルやドロップダウンで安易に1行省略（ellipsis）を適用し、拡張子・環境名・連番などの識別用サフィックスを完全に隠してしまうアンチパターン。
+        prompt_example: "デプロイ一覧とファイル選択UIの盲目的なテキスト省略（Blind Text Truncation）を修正してください。主タイトルは2行折り返しを許容し、長いファイル名は拡張子が残る中央省略を採用し、キーボードからも全文を確認できるようにしてください。"
+
+  - id: disabled-button-mystery
+    term: Disabled Control Without Explanation
+    tags:
+      - anti-pattern
+      - forms
+      - accessibility
+    related:
+      - inline-validation
+      - actionable-error-state
+      - poka-yoke
+      - aria-describedby-errors
+    translations:
+      en:
+        name: Disabled Control Without Explanation
+        summary: Graying out a Submit or Action button using the native disabled attribute with zero explanation, forcing users to hunt through the interface to guess what prerequisite is missing while making the control unfocusable for keyboard and screen-reader users.
+        prompt_example: "Eliminate the disabled button mystery in the invoice form: keep the 'Send Invoice' button focusable (or use aria-disabled with explicit helper text below it) and on click focus the first incomplete required field with a clear inline explanation."
+      zh-Hant:
+        name: 無說明停用按鈕之謎
+        summary: 直接以原生 disabled 屬性將送出或操作按鈕反灰卻不說明原因，迫使使用者在長表單中盲目尋找漏填條件，同時讓鍵盤與螢幕閱讀器使用者完全無法聚焦得知限制原因。
+        prompt_example: "請消除發票表單中的無說明停用按鈕問題（Disabled Button Mystery）：保持「寄出發票」按鈕可聚焦（或使用 aria-disabled 並於按鈕下方明示缺少條件），點擊時自動捲動聚焦至第一個未填必填欄位並顯示清楚行內說明。"
+      ja:
+        name: 理由不明の無効化ボタン
+        summary: 送信ボタンなどを説明なしにdisabledでグレーアウトし、ユーザーに不足条件を探させたり、キーボード・スクリーンリーダーからフォーカス不能にして原因を分からなくするアンチパターン。
+        prompt_example: "請求書フォームの理由不明の無効化ボタン（Disabled Button Mystery）を解消してください。「請求書を送信」ボタンはフォーカス可能に保ち（またはaria-disabledと明示的な補足文を併記）、クリック時に最初の未入力必須項目へフォーカスして具体的な理由を示してください。"
+
+  - id: bidirectional-layout-breakage
+    term: RTL & Bidirectional (BiDi) Layout Breakage
+    tags:
+      - edge-case
+      - internationalization
+      - layout
+    related:
+      - edge-case-ui-stress-testing
+      - optical-alignment
+      - wayfinding
+      - responsive-reflow-priority
+      - logical-css-i18n-breakage
+      - unicode-locale-edge-cases
+    translations:
+      en:
+        name: RTL & Bidirectional (BiDi) Layout Breakage
+        summary: Layout and iconography failures when interfaces switch to right-to-left languages (Arabic, Hebrew) or mix LTR tokens (URLs, phone numbers, code) inside RTL text—caused by physical left/right CSS properties, unflipped directional arrows, or mistakenly mirroring non-directional icons like clocks and checkmarks.
+        prompt_example: "Audit the messaging layout for RTL and bidirectional (BiDi) layout breakage: replace physical left/right margins and borders with CSS logical properties (margin-inline-start, inset-inline-end), mirror directional arrows only (not checkmarks or media play icons), and isolate inline phone numbers and URLs with unicode-bidi."
+      zh-Hant:
+        name: RTL 與雙向文字排版破版
+        summary: 介面切換為由右至左語系（阿拉伯文、希伯來文）或在其中混排 LTR 字串（網址、電話、程式碼）時出現的排版與圖示錯亂——主因包括寫死物理 left/right 樣式、方向箭頭未鏡像，或誤將時鐘與勾選等非方向圖示翻轉。
+        prompt_example: "請檢查訊息介面的 RTL 與雙向排版破版風險（Bidirectional Layout Breakage）：將物理 left/right 邊距改為 CSS 邏輯屬性（margin-inline-start、inset-inline-end），僅鏡像方向性箭頭而不翻轉勾選或播放圖示，並對行內電話與網址加上 unicode-bidi 隔離。"
+      ja:
+        name: RTL・双方向テキスト（BiDi）レイアウト破綻
+        summary: アラビア語やヘブライ語などの右横書き（RTL）言語や、RTL文中にURL・電話番号などのLTR文字列が混在した際に起きる崩れ。物理left/right指定、矢印の未反転、逆に時計やチェックマークを誤って反転することが原因となる。
+        prompt_example: "メッセージ画面のRTL・双方向レイアウト破綻（Bidirectional Layout Breakage）を点検してください。物理left/rightをCSS論理プロパティ（margin-inline-start等）へ置換し、方向を示す矢印のみ反転してチェックや再生アイコンは反転せず、埋め込みURLや電話番号をunicode-bidiで隔離してください。"

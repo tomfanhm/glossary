@@ -177,7 +177,7 @@ tags:
 
 **タグ:** `frontend` `accessibility` `aria`
 
-**関連用語:** [セマンティックランドマーク領域](./accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [視覚的非表示（`sr-only`）ユーティリティ](./accessibility-engineering.md#視覚的非表示sr-onlyユーティリティ-visually-hidden-sr-only-utility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [ページオブジェクトモデル（POM）](../testing/test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom)
+**関連用語:** [セマンティックランドマーク領域](./accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [視覚的非表示（`sr-only`）ユーティリティ](./accessibility-engineering.md#視覚的非表示sr-onlyユーティリティ-visually-hidden-sr-only-utility) · [自動アクセシビリティテスト](../testing/boundary-and-contract-testing.md#自動アクセシビリティテスト-automated-accessibility-testing) · [ページオブジェクトモデル（POM）](../testing/test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [ミステリーミートナビゲーション（ラベルなしアイコン）](../ui-ux/failure-modes-and-anti-patterns.md#ミステリーミートナビゲーションラベルなしアイコン-mystery-meat-navigation-icon-only-ambiguity)
 
 ---
 
@@ -273,7 +273,7 @@ Windowsハイコントラスト等の強制カラーモード（`@media (forced-
 
 **タグ:** `frontend` `accessibility` `html`
 
-**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation)
+**関連用語:** [フォーカストラップ](./accessibility-engineering.md#フォーカストラップ-focus-trap) · [HTML `inert` 属性](./accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [スタッキングコンテキスト隔離](./rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [モーダルスタッキング（モーダル重ね）](../ui-ux/failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal)
 
 ---
 

@@ -49,7 +49,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `schema`
 
-**相關術語:** [受限解碼](./llm-integration.md#受限解碼-constrained-decoding) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting)
+**相關術語:** [受限解碼](./llm-integration.md#受限解碼-constrained-decoding) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
 
 ---
 
@@ -97,7 +97,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `caching` `cost`
 
-**相關術語:** [提示快取](./llm-integration.md#提示快取-prompt-caching) · [模型路由](./llm-integration.md#模型路由-model-routing) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading)
+**相關術語:** [提示快取](./llm-integration.md#提示快取-prompt-caching) · [模型路由](./llm-integration.md#模型路由-model-routing) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [快取擊穿／雪崩防護（Cache Stampede Prevention）](../backend/system-architecture.md#快取擊穿雪崩防護cache-stampede-prevention-cache-stampede-prevention)
 
 ---
 
@@ -209,7 +209,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `ux` `performance`
 
-**相關術語:** [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [伺服器推播事件（SSE）](../backend/api-design.md#伺服器推播事件sse-server-sent-events-sse) · [伺服器推送事件（SSE）串流消費](../frontend/state-and-data-fetching.md#伺服器推送事件sse串流消費-server-sent-events-sse-consumption)
+**相關術語:** [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [伺服器推播事件（SSE）](../backend/api-design.md#伺服器推播事件sse-server-sent-events-sse) · [伺服器推送事件（SSE）串流消費](../frontend/state-and-data-fetching.md#伺服器推送事件sse串流消費-server-sent-events-sse-consumption) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
 
 ---
 
@@ -225,7 +225,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `performance` `metrics`
 
-**相關術語:** [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [提示快取](./llm-integration.md#提示快取-prompt-caching) · [推測解碼](./llm-integration.md#推測解碼-speculative-decoding) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [服務水準指標（SLI）](../devops/observability-and-sre.md#服務水準指標sli-service-level-indicator-sli)
+**相關術語:** [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [提示快取](./llm-integration.md#提示快取-prompt-caching) · [推測解碼](./llm-integration.md#推測解碼-speculative-decoding) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [服務水準指標（SLI）](../devops/observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
 
 ---
 

@@ -49,7 +49,7 @@ JSON Schemaによる厳密な引数定義と明確な説明を添えて外部ア
 
 **タグ:** `ai-engineering` `agents` `tools`
 
-**関連用語:** [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [並列ツール実行](./agent-workflows.md#並列ツール実行-parallel-tool-execution) · [べき等ツール設計](./agent-workflows.md#べき等ツール設計-idempotent-tool-design)
+**関連用語:** [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [並列ツール実行](./agent-workflows.md#並列ツール実行-parallel-tool-execution) · [べき等ツール設計](./agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [OpenAPI／スキーマ契約検証](../testing/boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation)
 
 ---
 
@@ -145,7 +145,7 @@ PRレビューにオーケストレーター・ワーカーパターンを実装
 
 **タグ:** `ai-engineering` `agents` `safety`
 
-**関連用語:** [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [型付きステートグラフ](./agent-workflows.md#型付きステートグラフ-typed-state-graph) · [ステップアップ認証](../security/authentication-and-access-control.md#ステップアップ認証-step-up-authentication) · [破壊的操作の確認](../ui-ux/interaction-patterns.md#破壊的操作の確認-destructive-confirmation)
+**関連用語:** [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [型付きステートグラフ](./agent-workflows.md#型付きステートグラフ-typed-state-graph) · [ステップアップ認証](../security/authentication-and-access-control.md#ステップアップ認証-step-up-authentication) · [破壊的操作の確認](../ui-ux/interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [確認ダイアログ疲れ（反射的承認）](../ui-ux/failure-modes-and-anti-patterns.md#確認ダイアログ疲れ反射的承認-confirmation-fatigue-reflexive-dismissal)
 
 ---
 
@@ -273,7 +273,7 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 **タグ:** `ai-engineering` `agents` `safety` `cost`
 
-**関連用語:** [ReActループ](./agent-workflows.md#reactループ-react-loop) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing)
+**関連用語:** [ReActループ](./agent-workflows.md#reactループ-react-loop) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget)
 
 ---
 
@@ -289,7 +289,7 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 **タグ:** `ai-engineering` `agents` `tools` `reliability`
 
-**関連用語:** [べき等性](../backend/api-design.md#べき等性-idempotency) · [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
+**関連用語:** [べき等性](../backend/api-design.md#べき等性-idempotency) · [ツール呼び出し（Tool Calling）](./agent-workflows.md#ツール呼び出しtool-calling-tool-calling-function-calling) · [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing) · [べき等性テスト](../testing/boundary-and-contract-testing.md#べき等性テスト-idempotency-testing)
 
 ---
 
@@ -321,4 +321,4 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 **タグ:** `ai-engineering` `agents` `architecture`
 
-**関連用語:** [Plan-and-Executeパターン](./agent-workflows.md#plan-and-executeパターン-plan-and-execute-pattern) · [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine)
+**関連用語:** [Plan-and-Executeパターン](./agent-workflows.md#plan-and-executeパターン-plan-and-execute-pattern) · [永続エージェント実行（Durable Execution）](./agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ステートマシン](../game-dev/mechanics.md#ステートマシン-state-machine) · [UIステートマシン](../frontend/state-and-data-fetching.md#uiステートマシン-ui-state-machine)

@@ -19,6 +19,7 @@ terms:
       - structured-outputs
       - parallel-tool-execution
       - idempotent-tool-design
+      - schema-contract-validation
     translations:
       en:
         name: Tool Calling (Function Calling)
@@ -168,6 +169,7 @@ terms:
       - structured-agent-state
       - step-up-authentication
       - destructive-confirmation
+      - confirmation-fatigue
     translations:
       en:
         name: Human-in-the-Loop (HITL) Approval
@@ -368,6 +370,8 @@ terms:
       - react-loop
       - token-budgeting
       - tool-sandboxing
+      - deadline-propagation
+      - retry-budget
     translations:
       en:
         name: Loop Guard & Step Budget
@@ -394,6 +398,7 @@ terms:
       - tool-calling
       - durable-agent-execution
       - idempotent-background-jobs
+      - idempotency-testing
     translations:
       en:
         name: Idempotent Tool Design
@@ -444,6 +449,7 @@ terms:
       - durable-agent-execution
       - human-in-the-loop
       - state-machine
+      - ui-state-machine
     translations:
       en:
         name: Typed State Graph

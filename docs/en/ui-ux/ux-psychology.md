@@ -130,7 +130,7 @@ Keep interactions inside the Doherty Threshold (<400ms): show an immediate press
 
 **Tags:** `ux-psychology` `perceived-performance` `feedback`
 
-**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](./ux-psychology.md#perceived-performance)
+**Related Terms:** [Skeleton Screen](./interaction-patterns.md#skeleton-screen) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](./ux-psychology.md#perceived-performance) · [Interaction to Next Paint (INP) Optimization](../frontend/performance.md#interaction-to-next-paint-inp-optimization) · [Time to First Token (TTFT)](../ai-engineering/llm-integration.md#time-to-first-token-ttft)
 
 ---
 
@@ -258,7 +258,7 @@ Apply Poka-Yoke error prevention to the hotel date-range picker: disable dates b
 
 **Tags:** `ux-psychology` `safety` `forms`
 
-**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Smart Defaults](./interaction-patterns.md#smart-defaults)
+**Related Terms:** [Inline Validation](./interaction-patterns.md#inline-validation) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Smart Defaults](./interaction-patterns.md#smart-defaults) · [Double-Submit & Duplicate Mutation Race](../frontend/failure-modes-and-anti-patterns.md#double-submit-duplicate-mutation-race)
 
 ---
 

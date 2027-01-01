@@ -23,6 +23,7 @@ terms:
       - webhook-signature-verification
       - idempotency-testing
       - idempotent-tool-design
+      - double-submit-race
     translations:
       en:
         name: Idempotency
@@ -52,6 +53,7 @@ terms:
       - graphql-query-depth-limiting
       - api-key-scoping
       - spike-load-testing
+      - ip-spoofing-proxy-header-trust
     translations:
       en:
         name: Rate Limiting
@@ -430,6 +432,7 @@ terms:
       - url-as-state
       - faceted-search
       - parameterized-queries
+      - nosql-and-orm-operator-injection
     translations:
       en:
         name: Structured Query Filtering & Sorting
@@ -466,3 +469,110 @@ terms:
         name: コンテンツネゴシエーション
         summary: HTTPの `Accept`・`Accept-Encoding`・`Accept-Language` ヘッダーに応じて同一リソースをJSON・CSV・Protobufなど最適な表現形式で返し、`Vary` ヘッダーでキャッシュ整合性を保つ仕組み。
         prompt_example: "`GET /v1/analytics/report` にHTTPコンテンツネゴシエーションを実装してください。`Accept` ヘッダーで `application/json` と `text/csv` を切り替え、非対応形式は `406 Not Acceptable` を返し、`Vary: Accept` を設定してください。"
+
+  - id: offset-pagination-drift
+    term: Offset Pagination Drift & Deep-Page Degradation
+    tags:
+      - backend
+      - api
+      - database
+      - anti-pattern
+    related:
+      - cursor-pagination
+      - composite-index
+      - structured-query-filtering
+    translations:
+      en:
+        name: Offset Pagination Drift & Deep-Page Degradation
+        summary: "The dual failure mode of `LIMIT ... OFFSET N`: concurrent inserts or deletes shift row positions between requests (causing duplicate or skipped items), while deep offsets force `O(N)` row scans and discards."
+        prompt_example: "Audit `GET /v1/activity-feed` for offset pagination drift and deep-page degradation: replace `OFFSET` with keyset cursor pagination on `(created_at DESC, id DESC)` and remove the expensive `COUNT(*)` total query."
+      zh-Hant:
+        name: 偏移分頁漂移與深頁效能退化
+        summary: 使用 `LIMIT ... OFFSET N` 分頁的雙重故障模式：分頁期間的新增或刪除會導致資料位移動而出現重複或漏頁，且深層偏移會迫使資料庫進行 `O(N)` 掃描與丟棄，拖垮查詢延遲。
+        prompt_example: "請審查 `GET /v1/activity-feed` 的偏移分頁漂移與深頁退化問題：將 `OFFSET` 改為基於 `(created_at DESC, id DESC)` 的鍵集游標分頁，並移除昂貴的 `COUNT(*)` 總數查詢。"
+      ja:
+        name: オフセットページネーションのドリフトと深層ページ劣化
+        summary: "`LIMIT ... OFFSET N` 特有の二重の障害モード。ページ取得間の挿入・削除でレコード位置がずれて重複や欠落が起きるうえ、深いオフセットでは `O(N)` 行の走査・破棄が発生して急激に遅延する。"
+        prompt_example: "`GET /v1/activity-feed` のオフセットページネーションのドリフトと深層ページ劣化を修正してください。`OFFSET` を `(created_at DESC, id DESC)` のキーセットカーソルへ置き換え、高コストな `COUNT(*)` を廃止してください。"
+
+  - id: unbounded-response-payload
+    term: Unbounded Collection & Payload Amplification
+    tags:
+      - backend
+      - api
+      - resilience
+      - anti-pattern
+    related:
+      - cursor-pagination
+      - sparse-fieldsets
+      - constant-memory-streaming
+      - graphql-query-depth-limiting
+      - oomkill-exit-137
+    translations:
+      en:
+        name: Unbounded Collection & Payload Amplification
+        summary: Exposing list endpoints or nested `include` expansions without hard page-size caps, depth limits, or streaming, allowing a single growing tenant or malicious query to trigger OOM crashes and JSON serialization stalls.
+        prompt_example: "Audit all `GET` collection endpoints for unbounded response payloads: enforce a mandatory pagination schema with `default=25` and `max=100`, reject unknown `include` relations, and stream CSV exports instead of buffering rows in memory."
+      zh-Hant:
+        name: 無界回應集合與負載放大
+        summary: 列表 API 或巢狀 `include` 展開未設定嚴格的單頁上限、深度限制或串流輸出，導致資料量成長或單一異常查詢就能引發記憶體耗盡（OOM）與 JSON 序列化停頓。
+        prompt_example: "請全面審查所有 `GET` 列表端點是否存在無界回應集合問題：強制套用 `default=25`、`max=100` 的分頁上限，拒絕白名單外的 `include` 關聯展開，並將 CSV 匯出改為串流輸出。"
+      ja:
+        name: 無制限レスポンスとペイロード増幅
+        summary: 一覧APIやネストした `include` 展開に上限件数・深さ制限・ストリーミングを設けないことで、データ増加や単一のクエリだけでOOMクラッシュやJSONシリアライズ停滞を引き起こすアンチパターン。
+        prompt_example: "全 `GET` 一覧エンドポイントの無制限レスポンスを監査し、`default=25`・`max=100` のページ上限と許可リスト外の `include` 拒否を強制し、CSV出力はメモリ蓄積せずストリーミング化してください。"
+
+  - id: breaking-schema-evolution
+    term: Accidental Breaking Schema Evolution
+    tags:
+      - backend
+      - api
+      - contracts
+      - failure-mode
+    related:
+      - contract-first-api
+      - api-deprecation-sunset
+      - consumer-driven-contract-testing
+      - rolling-update
+      - poisoned-rollback-schema-skew
+      - schema-contract-validation
+    translations:
+      en:
+        name: Accidental Breaking Schema Evolution
+        summary: Introducing subtle wire-incompatible API or event changes—such as renaming fields, narrowing input validation, adding enum variants that break exhaustive client switches, or reusing Protobuf field numbers—that fail during rolling deploys.
+        prompt_example: "Review this OpenAPI and Protobuf diff for accidental breaking schema evolution: flag any field removals, type narrowings, new required request fields, reused field tags, or non-additive enum changes before merge."
+      zh-Hant:
+        name: 意外破壞性結構演進
+        summary: 在 API 或事件結構中引入隱蔽的不相容變更（如欄位改名、收緊輸入驗證、新增會破壞舊版窮舉判斷的列舉值，或重複使用 Protobuf 欄位編號），導致滾動部署期間舊版客戶端或佇列訊息失敗。
+        prompt_example: "請審查這份 OpenAPI 與 Protobuf 變更差異以防範意外破壞性結構演進：在合併前標記所有欄位刪除、型別收緊、新增必填請求欄位、重複欄位編號或非純增量的列舉變動。"
+      ja:
+        name: 意図しない破壊的スキーマ変更
+        summary: フィールド改名、入力バリデーションの厳格化、クライアントの網羅的switchを壊すenum値追加、Protobufフィールド番号の再利用など、ローリングデプロイ中に互換性障害を起こす見落としやすい破壊的変更。
+        prompt_example: "このOpenAPIとProtobufの差分について意図しない破壊的スキーマ変更をレビューし、フィールド削除・型縮小・新規必須項目・フィールド番号の再利用・非加算的なenum変更をすべて指摘してください。"
+
+  - id: partial-failure-batch-semantics
+    term: Partial Failure in Batch APIs
+    tags:
+      - backend
+      - api
+      - reliability
+      - edge-case
+    related:
+      - problem-details
+      - idempotency
+      - bulk-actions
+      - async-request-reply
+      - partial-failure-ui
+    translations:
+      en:
+        name: Partial Failure in Batch APIs
+        summary: The ambiguity edge case when a bulk endpoint succeeds for some items and fails for others—returning `200 OK` silently drops errors while `500` hides committed writes; requires explicit all-or-nothing atomicity or per-item status envelopes (`207 Multi-Status`) with per-item idempotency.
+        prompt_example: "Design `POST /v1/invoices:batch` with explicit partial-failure batch semantics: return HTTP `207 Multi-Status` containing per-item `{ index, idempotencyKey, status, problem }` results so callers can safely retry only failed items."
+      zh-Hant:
+        name: 批次 API 局部失敗語意
+        summary: 批次端點處理多筆項目時部分成功、部分失敗的邊界情境：直接回傳 `200 OK` 會掩蓋錯誤，回傳 `500` 則會隱藏已提交的寫入並引發不安全重試；必須明確採用全成功／全回滾，或搭配逐項冪等鍵的 `207 Multi-Status` 逐項狀態封裝。
+        prompt_example: "請為 `POST /v1/invoices:batch` 設計明確的批次局部失敗語意：回傳 HTTP `207 Multi-Status` 並包含逐項 `{ index, idempotencyKey, status, problem }` 結果，讓呼叫端能安全地只重試失敗項目。"
+      ja:
+        name: バッチAPIの部分失敗セマンティクス
+        summary: 一括処理APIで一部項目が成功し一部が失敗する境界ケース。`200 OK` では失敗が隠蔽され `500` では確定済み更新が見えず安全に再送できないため、全件アトミック実行か項目別ステータス（`207 Multi-Status`）＋項目別べき等キーの明示設計が不可欠。
+        prompt_example: "`POST /v1/invoices:batch` に明確な部分失敗セマンティクスを設計してください。HTTP `207 Multi-Status` で項目ごとの `{ index, idempotencyKey, status, problem }` を返し、失敗項目のみ安全にリトライできるようにしてください。"

@@ -34,6 +34,10 @@ tags:
 - [gRPC 串流通訊 (gRPC Streaming)](#grpc-串流通訊-grpc-streaming)
 - [結構化查詢篩選與排序 (Structured Query Filtering & Sorting)](#結構化查詢篩選與排序-structured-query-filtering-sorting)
 - [內容協商 (Content Negotiation)](#內容協商-content-negotiation)
+- [偏移分頁漂移與深頁效能退化 (Offset Pagination Drift & Deep-Page Degradation)](#偏移分頁漂移與深頁效能退化-offset-pagination-drift-deep-page-degradation)
+- [無界回應集合與負載放大 (Unbounded Collection & Payload Amplification)](#無界回應集合與負載放大-unbounded-collection-payload-amplification)
+- [意外破壞性結構演進 (Accidental Breaking Schema Evolution)](#意外破壞性結構演進-accidental-breaking-schema-evolution)
+- [批次 API 局部失敗語意 (Partial Failure in Batch APIs)](#批次-api-局部失敗語意-partial-failure-in-batch-apis)
 
 ---
 
@@ -49,7 +53,7 @@ tags:
 
 **標籤:** `backend` `api` `reliability`
 
-**相關術語:** [Webhook](./api-design.md#webhook) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [離線變更佇列](../frontend/state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [Webhook HMAC 簽章驗證與防重放](../security/web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [冪等性測試](../testing/boundary-and-contract-testing.md#冪等性測試-idempotency-testing) · [冪等工具設計](../ai-engineering/agent-workflows.md#冪等工具設計-idempotent-tool-design)
+**相關術語:** [Webhook](./api-design.md#webhook) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [離線變更佇列](../frontend/state-and-data-fetching.md#離線變更佇列-offline-mutation-queue) · [Webhook HMAC 簽章驗證與防重放](../security/web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [冪等性測試](../testing/boundary-and-contract-testing.md#冪等性測試-idempotency-testing) · [冪等工具設計](../ai-engineering/agent-workflows.md#冪等工具設計-idempotent-tool-design) · [重複提交競態（Double-Submit Race）](../frontend/failure-modes-and-anti-patterns.md#重複提交競態double-submit-race-double-submit-duplicate-mutation-race)
 
 ---
 
@@ -65,7 +69,7 @@ tags:
 
 **標籤:** `backend` `api` `resilience`
 
-**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [防抖](../frontend/performance.md#防抖-debounce) · [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [帳號列舉防禦（Account Enumeration Defense）](../security/web-and-api-defense.md#帳號列舉防禦account-enumeration-defense-account-enumeration-defense) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [權限限定 API 金鑰與前綴設計](../security/authentication-and-access-control.md#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing)
+**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [防抖](../frontend/performance.md#防抖-debounce) · [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [帳號列舉防禦（Account Enumeration Defense）](../security/web-and-api-defense.md#帳號列舉防禦account-enumeration-defense-account-enumeration-defense) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [權限限定 API 金鑰與前綴設計](../security/authentication-and-access-control.md#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [代理標頭 IP 偽造（盲信 `X-Forwarded-For`）](../security/failure-modes-and-anti-patterns.md#代理標頭-ip-偽造盲信-x-forwarded-for-proxy-header-spoofing-x-forwarded-for-trust)
 
 ---
 
@@ -305,7 +309,7 @@ tags:
 
 **標籤:** `backend` `api` `database`
 
-**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) · [分面搜尋](../ui-ux/interaction-patterns.md#分面搜尋-faceted-search) · [參數化查詢與 SQL 注入防禦](../security/web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense)
+**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [URL 作為狀態來源](../frontend/state-and-data-fetching.md#url-作為狀態來源-url-search-params-as-state) · [分面搜尋](../ui-ux/interaction-patterns.md#分面搜尋-faceted-search) · [參數化查詢與 SQL 注入防禦](../security/web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [NoSQL 與 ORM 運算子注入](../security/failure-modes-and-anti-patterns.md#nosql-與-orm-運算子注入-nosql-orm-operator-injection)
 
 ---
 
@@ -322,3 +326,67 @@ tags:
 **標籤:** `backend` `api` `http`
 
 **相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457)
+
+---
+
+## 偏移分頁漂移與深頁效能退化 (Offset Pagination Drift & Deep-Page Degradation)
+
+使用 `LIMIT ... OFFSET N` 分頁的雙重故障模式：分頁期間的新增或刪除會導致資料位移動而出現重複或漏頁，且深層偏移會迫使資料庫進行 `O(N)` 掃描與丟棄，拖垮查詢延遲。
+
+**Prompt 範例:**
+
+```text
+請審查 `GET /v1/activity-feed` 的偏移分頁漂移與深頁退化問題：將 `OFFSET` 改為基於 `(created_at DESC, id DESC)` 的鍵集游標分頁，並移除昂貴的 `COUNT(*)` 總數查詢。
+```
+
+**標籤:** `backend` `api` `database` `anti-pattern`
+
+**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [複合索引（最左前綴原則）](./database-modeling.md#複合索引最左前綴原則-composite-index-leftmost-prefix) · [結構化查詢篩選與排序](./api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting)
+
+---
+
+## 無界回應集合與負載放大 (Unbounded Collection & Payload Amplification)
+
+列表 API 或巢狀 `include` 展開未設定嚴格的單頁上限、深度限制或串流輸出，導致資料量成長或單一異常查詢就能引發記憶體耗盡（OOM）與 JSON 序列化停頓。
+
+**Prompt 範例:**
+
+```text
+請全面審查所有 `GET` 列表端點是否存在無界回應集合問題：強制套用 `default=25`、`max=100` 的分頁上限，拒絕白名單外的 `include` 關聯展開，並將 CSV 匯出改為串流輸出。
+```
+
+**標籤:** `backend` `api` `resilience` `anti-pattern`
+
+**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [OOMKill（退出碼 137）與記憶體上限震盪](../devops/failure-modes-and-anti-patterns.md#oomkill退出碼-137與記憶體上限震盪-oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## 意外破壞性結構演進 (Accidental Breaking Schema Evolution)
+
+在 API 或事件結構中引入隱蔽的不相容變更（如欄位改名、收緊輸入驗證、新增會破壞舊版窮舉判斷的列舉值，或重複使用 Protobuf 欄位編號），導致滾動部署期間舊版客戶端或佇列訊息失敗。
+
+**Prompt 範例:**
+
+```text
+請審查這份 OpenAPI 與 Protobuf 變更差異以防範意外破壞性結構演進：在合併前標記所有欄位刪除、型別收緊、新增必填請求欄位、重複欄位編號或非純增量的列舉變動。
+```
+
+**標籤:** `backend` `api` `contracts` `failure-mode`
+
+**相關術語:** [契約優先 API 設計](./api-design.md#契約優先-api-設計-contract-first-api-design) · [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [消費者驅動合約測試（CDCT）](../testing/boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
+
+---
+
+## 批次 API 局部失敗語意 (Partial Failure in Batch APIs)
+
+批次端點處理多筆項目時部分成功、部分失敗的邊界情境：直接回傳 `200 OK` 會掩蓋錯誤，回傳 `500` 則會隱藏已提交的寫入並引發不安全重試；必須明確採用全成功／全回滾，或搭配逐項冪等鍵的 `207 Multi-Status` 逐項狀態封裝。
+
+**Prompt 範例:**
+
+```text
+請為 `POST /v1/invoices:batch` 設計明確的批次局部失敗語意：回傳 HTTP `207 Multi-Status` 並包含逐項 `{ index, idempotencyKey, status, problem }` 結果，讓呼叫端能安全地只重試失敗項目。
+```
+
+**標籤:** `backend` `api` `reliability` `edge-case`
+
+**相關術語:** [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [冪等性](./api-design.md#冪等性-idempotency) · [批次操作](../ui-ux/interaction-patterns.md#批次操作-bulk-actions) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)

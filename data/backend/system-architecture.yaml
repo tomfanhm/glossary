@@ -276,6 +276,7 @@ terms:
       - request-coalescing
       - stale-while-revalidate
       - semantic-caching
+      - web-cache-poisoning-and-deception
     translations:
       en:
         name: Cache-Aside (Lazy Loading)
@@ -326,6 +327,7 @@ terms:
       - cache-aside
       - request-coalescing
       - rate-limiting
+      - thundering-herd-cold-start
     translations:
       en:
         name: Cache Stampede Prevention
@@ -376,6 +378,7 @@ terms:
       - competing-consumers
       - transactional-outbox
       - webhook
+      - unbounded-fanout-cost-explosion
     translations:
       en:
         name: Event-Driven Fan-Out (Pub/Sub)
@@ -468,3 +471,110 @@ terms:
         name: 腐敗防止層（Anti-Corruption Layer / ACL）
         summary: 外部APIやレガシーDBの歪んだデータ構造・コード体系を自社のクリーンなドメインモデルへ翻訳・隔離し、外部仕様の癖がコードベース全体へ波及するのを防ぐ境界層。
         prompt_example: "`integrations/erp/acl.ts` に腐敗防止層（ACL）を実装し、レガシーERPのXMLステータスコードとフラットなペイロードを検証・変換して型安全な `FulfillmentStatus` ドメインモデルへマッピングしてください。"
+
+  - id: dual-write-problem
+    term: Dual-Write Inconsistency Anti-Pattern
+    tags:
+      - backend
+      - architecture
+      - distributed-systems
+      - anti-pattern
+    related:
+      - transactional-outbox
+      - change-data-capture
+      - cache-aside
+      - saga-pattern
+    translations:
+      en:
+        name: Dual-Write Inconsistency Anti-Pattern
+        summary: Writing sequentially to two independent stateful systems (such as PostgreSQL + Kafka or DB + Elasticsearch) in application code without atomic coordination, so a crash or transient network failure between writes leaves the two stores permanently diverged.
+        prompt_example: "Audit `CheckoutService` for the dual-write inconsistency anti-pattern: remove the direct `kafka.publish()` call after `db.commit()` and replace it with a transactional outbox table or Debezium CDC stream."
+      zh-Hant:
+        name: 雙寫不一致反模式（Dual-Write Problem）
+        summary: 在應用程式碼中以非原子方式依序寫入兩個獨立的狀態系統（例如 PostgreSQL 與 Kafka，或資料庫與 Elasticsearch），一旦兩次寫入之間發生當機或網路中斷，兩邊資料便會永久不一致。
+        prompt_example: "請審查 `CheckoutService` 是否存在雙寫不一致反模式（Dual-Write Problem）：移除 `db.commit()` 之後直接呼叫 `kafka.publish()` 的邏輯，改以交易型發件箱表或 Debezium CDC 串流取代。"
+      ja:
+        name: 二重書き込み不整合アンチパターン（Dual-Write Problem）
+        summary: PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストアへアプリコードから順番に書き込む設計。1つ目と2つ目の間でクラッシュや通信断が起きると、両ストアの整合性が永続的に壊れる。
+        prompt_example: "`CheckoutService` の二重書き込み不整合（Dual-Write）を監査し、`db.commit()` 直後の直接 `kafka.publish()` 呼び出しを削除してトランザクショナルアウトボックスまたはDebezium CDCへ置き換えてください。"
+
+  - id: distributed-monolith
+    term: Distributed Monolith Anti-Pattern
+    tags:
+      - backend
+      - architecture
+      - microservices
+      - anti-pattern
+    related:
+      - modular-monolith
+      - ddd-aggregate-root
+      - anti-corruption-layer
+      - strangler-fig-pattern
+    translations:
+      en:
+        name: Distributed Monolith Anti-Pattern
+        summary: Splitting a system into network-separated microservices that remain tightly coupled through synchronous RPC call chains, shared database tables, or lockstep releases—paying full distributed-systems latency and failure costs without independent deployability.
+        prompt_example: "Refactor our `orders`, `pricing`, and `inventory` services to eliminate distributed monolith coupling: stop cross-service SQL joins against shared tables, replace synchronous RPC fan-out with domain events, or consolidate tightly coupled modules into a modular monolith."
+      zh-Hant:
+        name: 分散式單體反模式（Distributed Monolith）
+        summary: 將系統拆分為跨網路部署的微服務，卻仍透過同步 RPC 長呼叫鏈、共用資料庫資料表或同步綁定發布緊密耦合，既承受了分散式系統的所有延遲與故障成本，又完全喪失獨立部署的優勢。
+        prompt_example: "請重構 `orders`、`pricing` 與 `inventory` 服務以消除分散式單體（Distributed Monolith）耦合：禁止跨服務直接 JOIN 共用資料表、以領域事件取代同步 RPC 鏈，或將高度耦合的模組整併為模組化單體。"
+      ja:
+        name: 分散モノリス・アンチパターン
+        summary: ネットワーク越しにマイクロサービスへ分割したにもかかわらず、同期RPCの連鎖・共有DBテーブル・一斉リリースで密結合したままの状態。独立デプロイの利点を得られず分散システムの遅延と障害コストだけを背負う。
+        prompt_example: "`orders`・`pricing`・`inventory` 間の分散モノリス結合を解消してください。共有テーブルへのクロスサービスSQL結合を廃止し、同期RPCチェーンをドメインイベント化するか、密結合モジュールをモジュラーモノリスへ統合してください。"
+
+  - id: cache-penetration-and-avalanche
+    term: Cache Penetration & Cache Avalanche
+    tags:
+      - backend
+      - caching
+      - resilience
+      - failure-mode
+    related:
+      - cache-stampede-prevention
+      - cache-aside
+      - exponential-backoff-jitter
+      - rate-limiting
+      - thundering-herd-cold-start
+      - semantic-cache-false-hit
+    translations:
+      en:
+        name: Cache Penetration & Cache Avalanche
+        summary: "Two cache failure modes beyond single-key stampedes: Cache Penetration occurs when repeated lookups for non-existent keys bypass the cache and hammer the database (fixed with negative caching or Bloom filters), while Cache Avalanche occurs when huge batches of keys share an identical TTL and expire simultaneously (fixed with TTL jitter)."
+        prompt_example: "Harden our Redis product cache against cache penetration and cache avalanche: store short-lived negative tombstones (`NOT_FOUND`, 60s TTL) for missing SKUs and add ±15% random jitter to every cache entry's TTL."
+      zh-Hant:
+        name: 快取穿透與快取雪崩
+        summary: 單一熱鍵擊穿之外的兩種快取故障模式：快取穿透是指大量查詢不存在的鍵值每次都繞過快取直擊資料庫（以空值快取或布隆過濾器防範）；快取雪崩則是指大量鍵值因相同 TTL 在同一瞬間集體過期而壓垮資料庫（以隨機 TTL 抖動防範）。
+        prompt_example: "請強化商品 Redis 快取以防範快取穿透與快取雪崩：對查無資料的 SKU 寫入短效空值標記（`NOT_FOUND`、TTL 60 秒），並為所有快取鍵的 TTL 加入 ±15% 隨機抖動。"
+      ja:
+        name: キャッシュ貫通とキャッシュ雪崩
+        summary: 単一キーのスタンピードとは異なる2つのキャッシュ障害。キャッシュ貫通は存在しないキーへの連続照会が毎回DBへ直撃する現象（ネガティブキャッシュやブルームフィルタで対策）、キャッシュ雪崩は大量キーが同一TTLで一斉失効しDBを飽和させる現象（TTLジッターで対策）。
+        prompt_example: "商品のRedisキャッシュにキャッシュ貫通とキャッシュ雪崩対策を入れてください。存在しないSKUには短期のネガティブキャッシュ（`NOT_FOUND`・TTL 60秒）を保存し、全エントリのTTLに±15%のランダムジッターを加えてください。"
+
+  - id: out-of-order-event-delivery
+    term: Out-of-Order Event Delivery & Stale Overwrite
+    tags:
+      - backend
+      - event-driven
+      - distributed-systems
+      - edge-case
+    related:
+      - at-least-once-delivery
+      - transactional-inbox
+      - optimistic-locking
+      - event-driven-fanout
+      - desync-and-state-divergence
+    translations:
+      en:
+        name: Out-of-Order Event Delivery & Stale Overwrite
+        summary: A messaging edge case where retries, network jitter, or parallel consumers deliver an older state-change event after a newer one—causing naive consumers to overwrite fresh state with stale data unless guarded by monotonic version checks (`WHERE version < :event_version`).
+        prompt_example: "Protect our order projection consumer from out-of-order event delivery and stale overwrites: include a monotonic `aggregate_version` on every event and make the SQL update conditional on `WHERE last_applied_version < $event_version`."
+      zh-Hant:
+        name: 亂序事件投遞與過期狀態覆寫
+        summary: 在分散式佇列或並行消費者環境中，因重試或網路抖動導致較舊的狀態變更事件晚於較新事件送達；若消費者未檢查單調遞增的版本號（如 `WHERE version < :event_version`），就會將最新狀態誤覆寫為過期舊值。
+        prompt_example: "請保護訂單投影消費者免受亂序事件投遞與過期覆寫影響：在每筆事件中帶入單調遞增的 `aggregate_version`，並讓 SQL 更新加上 `WHERE last_applied_version < $event_version` 條件。"
+      ja:
+        name: 順序逆転イベント配信と古い状態の上書き
+        summary: リトライ・通信遅延・並列コンシューマーにより古い状態変更イベントが新しいイベントより後に到着する境界ケース。単調増加バージョン比較（`WHERE version < :event_version`）を入れずに単純適用すると最新状態が古いデータで上書きされる。
+        prompt_example: "注文プロジェクションのコンシューマーを順序逆転イベントによる古い状態の上書きから保護してください。全イベントに単調増加の `aggregate_version` を付与し、`WHERE last_applied_version < $event_version` 条件付きでSQL更新してください。"

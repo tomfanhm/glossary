@@ -177,7 +177,7 @@ Implement JWT verification middleware using OIDC Discovery and cached JWKS with 
 
 **Tags:** `security` `oidc` `jwt`
 
-**Related Terms:** [PKCE (Proof Key for Code Exchange)](./authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization)
+**Related Terms:** [PKCE (Proof Key for Code Exchange)](./authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Fail-Closed Authorization](./authentication-and-access-control.md#fail-closed-authorization) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff)
 
 ---
 

@@ -49,7 +49,7 @@ Refactor the invoice extractor to use Structured Outputs with a strict Zod-deriv
 
 **Tags:** `ai-engineering` `llm` `schema`
 
-**Related Terms:** [Constrained Decoding](./llm-integration.md#constrained-decoding) · [Token Budgeting](./llm-integration.md#token-budgeting)
+**Related Terms:** [Constrained Decoding](./llm-integration.md#constrained-decoding) · [Token Budgeting](./llm-integration.md#token-budgeting) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
 
 ---
 
@@ -97,7 +97,7 @@ Add a Redis-backed semantic caching layer in front of the FAQ assistant that emb
 
 **Tags:** `ai-engineering` `llm` `caching` `cost`
 
-**Related Terms:** [Prompt Caching](./llm-integration.md#prompt-caching) · [Model Routing](./llm-integration.md#model-routing) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading)
+**Related Terms:** [Prompt Caching](./llm-integration.md#prompt-caching) · [Model Routing](./llm-integration.md#model-routing) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading) · [Cache Stampede Prevention](../backend/system-architecture.md#cache-stampede-prevention)
 
 ---
 
@@ -209,7 +209,7 @@ Stream LLM responses from `/api/chat` using Server-Sent Events with abort-signal
 
 **Tags:** `ai-engineering` `llm` `ux` `performance`
 
-**Related Terms:** [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Structured Outputs](./llm-integration.md#structured-outputs) · [Server-Sent Events (SSE)](../backend/api-design.md#server-sent-events-sse) · [Server-Sent Events (SSE) Consumption](../frontend/state-and-data-fetching.md#server-sent-events-sse-consumption)
+**Related Terms:** [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Structured Outputs](./llm-integration.md#structured-outputs) · [Server-Sent Events (SSE)](../backend/api-design.md#server-sent-events-sse) · [Server-Sent Events (SSE) Consumption](../frontend/state-and-data-fetching.md#server-sent-events-sse-consumption) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
 
 ---
 
@@ -225,7 +225,7 @@ Instrument our LLM gateway to emit p50, p95, and p99 Time to First Token (TTFT) 
 
 **Tags:** `ai-engineering` `llm` `performance` `metrics`
 
-**Related Terms:** [Token Streaming](./llm-integration.md#token-streaming) · [Prompt Caching](./llm-integration.md#prompt-caching) · [Speculative Decoding](./llm-integration.md#speculative-decoding) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Service Level Indicator (SLI)](../devops/observability-and-sre.md#service-level-indicator-sli)
+**Related Terms:** [Token Streaming](./llm-integration.md#token-streaming) · [Prompt Caching](./llm-integration.md#prompt-caching) · [Speculative Decoding](./llm-integration.md#speculative-decoding) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Service Level Indicator (SLI)](../devops/observability-and-sre.md#service-level-indicator-sli) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
 
 ---
 

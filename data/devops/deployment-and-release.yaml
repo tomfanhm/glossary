@@ -23,6 +23,7 @@ terms:
       - expand-contract-migration
       - smoke-test-suite
       - embedding-drift
+      - subdomain-takeover
     translations:
       en:
         name: Blue-Green Deployment
@@ -77,6 +78,7 @@ terms:
       - readiness-probe
       - graceful-shutdown
       - expand-contract-migration
+      - chunk-load-error
     translations:
       en:
         name: Rolling Update
@@ -385,6 +387,7 @@ terms:
       - expand-contract-migration
       - graceful-shutdown
       - secret-rotation
+      - lock-queue-amplification
     translations:
       en:
         name: Zero-Downtime Deployment

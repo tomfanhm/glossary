@@ -289,7 +289,7 @@ LLM出力のすべての事実主張に検索元チャンクIDと該当箇所を
 
 **タグ:** `ai-engineering` `rag` `indexing` `operations`
 
-**関連用語:** [近似最近傍（ANN）インデックス](./rag-and-retrieval.md#近似最近傍annインデックス-approximate-nearest-neighbor-ann-index) · [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment)
+**関連用語:** [近似最近傍（ANN）インデックス](./rag-and-retrieval.md#近似最近傍annインデックス-approximate-nearest-neighbor-ann-index) · [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
 
 ---
 
@@ -321,4 +321,4 @@ HNSWやIVF-PQなどの専用ベクトルインデックス構造により、わ�
 
 **タグ:** `ai-engineering` `rag` `security`
 
-**関連用語:** [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](../security/authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization)
+**関連用語:** [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](../security/authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)

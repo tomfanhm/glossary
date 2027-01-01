@@ -65,7 +65,7 @@ Add server reconciliation on top of client-side prediction: when snapshot `lastP
 
 **Tags:** `game-dev` `networking` `multiplayer`
 
-**Related Terms:** [Client-Side Prediction](./networking.md#client-side-prediction) · [Authoritative Server Architecture](./networking.md#authoritative-server-architecture)
+**Related Terms:** [Client-Side Prediction](./networking.md#client-side-prediction) · [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [Optimistic Update Rollback Desync](../frontend/failure-modes-and-anti-patterns.md#optimistic-update-rollback-desync)
 
 ---
 
@@ -209,7 +209,7 @@ Build a UDP transport wrapper supporting three channels—`UnreliableSequenced` 
 
 **Tags:** `game-dev` `networking` `transport`
 
-**Related Terms:** [Bit Packing & Quantization](./networking.md#bit-packing-quantization) · [RPCs vs. State Replication](./networking.md#rpcs-vs-state-replication) · [Adaptive Jitter Buffer](./networking.md#adaptive-jitter-buffer) · [Resilient WebSocket Client](../frontend/state-and-data-fetching.md#resilient-websocket-client)
+**Related Terms:** [Bit Packing & Quantization](./networking.md#bit-packing-quantization) · [RPCs vs. State Replication](./networking.md#rpcs-vs-state-replication) · [Adaptive Jitter Buffer](./networking.md#adaptive-jitter-buffer) · [Resilient WebSocket Client](../frontend/state-and-data-fetching.md#resilient-websocket-client) · [Head-of-Line (HoL) Blocking](../backend/concurrency-resilience.md#head-of-line-hol-blocking)
 
 ---
 
@@ -289,7 +289,7 @@ Implement listen-server host migration: elect the next host by lowest average RT
 
 **Tags:** `game-dev` `networking` `multiplayer`
 
-**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback)
+**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback) · [Leader Election](../backend/concurrency-resilience.md#leader-election)
 
 ---
 

@@ -289,7 +289,7 @@ Prevent embedding drift by storing `embedding_model` and `chunker_version` metad
 
 **Tags:** `ai-engineering` `rag` `indexing` `operations`
 
-**Related Terms:** [Approximate Nearest Neighbor (ANN) Index](./rag-and-retrieval.md#approximate-nearest-neighbor-ann-index) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment)
+**Related Terms:** [Approximate Nearest Neighbor (ANN) Index](./rag-and-retrieval.md#approximate-nearest-neighbor-ann-index) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
 
 ---
 
@@ -321,4 +321,4 @@ Implement ACL-aware retrieval for our enterprise wiki assistant by syncing `allo
 
 **Tags:** `ai-engineering` `rag` `security`
 
-**Related Terms:** [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](../security/authentication-and-access-control.md#relationship-based-access-control-rebac) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization)
+**Related Terms:** [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](../security/authentication-and-access-control.md#relationship-based-access-control-rebac) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)

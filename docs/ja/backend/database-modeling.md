@@ -33,6 +33,11 @@ tags:
 - [リードレプリカルーティングと遅延対策 (Read Replica Routing & Lag Handling)](#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
 - [リレーショナル×JSONBハイブリッドスキーマ (Hybrid Relational-JSONB Schema)](#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
 - [複式簿記レジャーモデリング (Double-Entry Ledger Modeling)](#複式簿記レジャーモデリング-double-entry-ledger-modeling)
+- [ライトスキュー異常（Write Skew） (Write Skew Anomaly)](#ライトスキュー異常write-skew-write-skew-anomaly)
+- [MVCC肥大化とVacuum枯渇 (MVCC Bloat & Vacuum Starvation)](#mvcc肥大化とvacuum枯渇-mvcc-bloat-vacuum-starvation)
+- [DDLロックキュー増幅 (DDL Lock Queue Amplification)](#ddlロックキュー増幅-ddl-lock-queue-amplification)
+- [ホットパーティション（キー偏り）ボトルネック (Hot Partition (Key Skew) Bottleneck)](#ホットパーティションキー偏りボトルネック-hot-partition-key-skew-bottleneck)
+- [コネクションプール枯渇とネスト取得デッドロック (Connection Pool Exhaustion & Nested Checkout Deadlock)](#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -160,7 +165,7 @@ tags:
 
 **タグ:** `backend` `database` `migrations` `reliability`
 
-**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [原子的Upsert（ON CONFLICT / MERGE）](./database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers)
+**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [原子的Upsert（ON CONFLICT / MERGE）](./database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [後方非互換ロールバック（スキーマ・バージョン不整合）](../devops/failure-modes-and-anti-patterns.md#後方非互換ロールバックスキーマバージョン不整合-non-backward-compatible-rollback-schema-version-skew)
 
 ---
 
@@ -305,3 +310,83 @@ DBクライアントにプライマリ/レプリカルーティングを導入�
 **タグ:** `backend` `database` `modeling` `fintech`
 
 **関連用語:** [追記専用監査ログテーブル](./database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [べき等性](./api-design.md#べき等性-idempotency) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging)
+
+---
+
+## ライトスキュー異常（Write Skew） (Write Skew Anomaly)
+
+スナップショット分離（`REPEATABLE READ`）で発生する見落としやすい同時実行バグ。2つのトランザクションが重複する行を読んで共通の不変条件を検証した後、互いに異なる行を更新するため書き込み競合が検知されず不変条件が破られる。
+
+**プロンプト例:**
+
+```text
+当直医師2人が同時にシフトを外れて無人になる `removeOnCallDoctor(shiftId, doctorId)` のライトスキューを修正してください。親の `shifts` 行を `SELECT ... FOR UPDATE` でロックするか、`SERIALIZABLE` 分離＋`40001` リトライを実装してください。
+```
+
+**タグ:** `backend` `database` `concurrency` `failure-mode`
+
+**関連用語:** [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling) · [TOCTOU（検査と使用の時間差）競合状態](../security/failure-modes-and-anti-patterns.md#toctou検査と使用の時間差競合状態-toctou-time-of-check-to-time-of-use-race-condition) · [決定論的並行テスト](../testing/reliability-and-test-quality.md#決定論的並行テスト-deterministic-concurrency-testing)
+
+---
+
+## MVCC肥大化とVacuum枯渇 (MVCC Bloat & Vacuum Starvation)
+
+長時間実行や `idle in transaction` のセッションがMVCCのスナップショット基準点を固定してしまい、autovacuumが不要タプルを回収できなくなってテーブル・インデックス肥大化やトランザクションID周回リスクを引き起こす障害。
+
+**プロンプト例:**
+
+```text
+PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。外部HTTP呼び出しをトランザクション外へ移し、`idle_in_transaction_session_timeout = '15s'` を設定し、一括更新を1,000行バッチに分割してください。
+```
+
+**タグ:** `backend` `database` `performance` `failure-mode`
+
+**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [コネクションプール枯渇とネスト取得デッドロック](./database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock) · [ソーク（耐久）テスト](../testing/reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing)
+
+---
+
+## DDLロックキュー増幅 (DDL Lock Queue Amplification)
+
+1件の遅いクエリの完了を待って `ACCESS EXCLUSIVE` ロック待ちになった `ALTER TABLE` が、後続の通常の読み書きクエリすべてをロックキュー後方に詰まらせ、DDL自体は数ミリ秒でも全サービスを停止させてしまうマイグレーション障害。
+
+**プロンプト例:**
+
+```text
+マイグレーションスクリプトにDDLロックキュー増幅対策を入れてください。各 `ALTER TABLE` を `SET lock_timeout = '2s'` 付きのバックオフリトライループで囲み、インデックス作成は必ず `CREATE INDEX CONCURRENTLY` にしてください。
+```
+
+**タグ:** `backend` `database` `migrations` `failure-mode`
+
+**関連用語:** [拡張・縮小マイグレーション（Expand-and-Contract）](./database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [テストDB方言ギャップ](../testing/failure-modes-and-anti-patterns.md#テストdb方言ギャップ-test-db-dialect-parity-gap)
+
+---
+
+## ホットパーティション（キー偏り）ボトルネック (Hot Partition (Key Skew) Bottleneck)
+
+シャーディングDB・キャッシュ・Kafkaトピックで、巨大テナントや人気アカウント、単調増加タイムスタンプなど特定のパーティションキーに負荷が集中し、クラスタ全体は余力があるのに単一ノードだけ飽和するスケーリング障害。
+
+**プロンプト例:**
+
+```text
+`events` のKafkaトピックとDynamoDBテーブルのホットパーティション偏りを解消してください。高トラフィックテナントのキーにソルト（`tenantId#0..15`）を付与して分散書き込み・集約読み取りするか、専用シャードへ分離してください。
+```
+
+**タグ:** `backend` `database` `scaling` `failure-mode`
+
+**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern)
+
+---
+
+## コネクションプール枯渇とネスト取得デッドロック (Connection Pool Exhaustion & Nested Checkout Deadlock)
+
+遅い外部I/O中にDB接続を保持し続ける、例外時に返却漏れする、あるいは進行中トランザクション内で同じプールから2本目の接続をネスト取得することでプールが枯渇し、並列数がプール上限に達した瞬間に必ずデッドロックするアンチパターン。
+
+**プロンプト例:**
+
+```text
+`OrderService` のコネクションプール枯渇とネスト取得デッドロックを監査してください。ヘルパーRepositoryへ既存の `tx` ハンドルを引き渡し、プール取得タイムアウトを2秒に設定し、`finally` で確実に解放してください。
+```
+
+**タグ:** `backend` `database` `concurrency` `anti-pattern`
+
+**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [デッドロック防止と正規ロック順序](./concurrency-resilience.md#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering) · [MVCC肥大化とVacuum枯渇](./database-modeling.md#mvcc肥大化とvacuum枯渇-mvcc-bloat-vacuum-starvation) · [Conntrack枯渇と `ndots:5` DNS増幅](../devops/failure-modes-and-anti-patterns.md#conntrack枯渇と-ndots5-dns増幅-conntrack-exhaustion-ndots5-dns-amplification)

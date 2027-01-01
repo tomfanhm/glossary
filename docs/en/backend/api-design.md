@@ -34,6 +34,10 @@ tags:
 - [gRPC Streaming](#grpc-streaming)
 - [Structured Query Filtering & Sorting](#structured-query-filtering-sorting)
 - [Content Negotiation](#content-negotiation)
+- [Offset Pagination Drift & Deep-Page Degradation](#offset-pagination-drift-deep-page-degradation)
+- [Unbounded Collection & Payload Amplification](#unbounded-collection-payload-amplification)
+- [Accidental Breaking Schema Evolution](#accidental-breaking-schema-evolution)
+- [Partial Failure in Batch APIs](#partial-failure-in-batch-apis)
 
 ---
 
@@ -49,7 +53,7 @@ Make `POST /v1/charges` idempotent by requiring an `Idempotency-Key` header, sto
 
 **Tags:** `backend` `api` `reliability`
 
-**Related Terms:** [Webhook](./api-design.md#webhook) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Offline Mutation Queue](../frontend/state-and-data-fetching.md#offline-mutation-queue) · [Webhook HMAC Signature & Replay Protection](../security/web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Idempotency Testing](../testing/boundary-and-contract-testing.md#idempotency-testing) · [Idempotent Tool Design](../ai-engineering/agent-workflows.md#idempotent-tool-design)
+**Related Terms:** [Webhook](./api-design.md#webhook) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Offline Mutation Queue](../frontend/state-and-data-fetching.md#offline-mutation-queue) · [Webhook HMAC Signature & Replay Protection](../security/web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Idempotency Testing](../testing/boundary-and-contract-testing.md#idempotency-testing) · [Idempotent Tool Design](../ai-engineering/agent-workflows.md#idempotent-tool-design) · [Double-Submit & Duplicate Mutation Race](../frontend/failure-modes-and-anti-patterns.md#double-submit-duplicate-mutation-race)
 
 ---
 
@@ -65,7 +69,7 @@ Add token-bucket rate limiting middleware to the public API (100 requests per mi
 
 **Tags:** `backend` `api` `resilience`
 
-**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Debounce](../frontend/performance.md#debounce) · [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Account Enumeration Defense](../security/web-and-api-defense.md#account-enumeration-defense) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [Scoped API Keys & Prefixing](../security/authentication-and-access-control.md#scoped-api-keys-prefixing) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Debounce](../frontend/performance.md#debounce) · [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Account Enumeration Defense](../security/web-and-api-defense.md#account-enumeration-defense) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [Scoped API Keys & Prefixing](../security/authentication-and-access-control.md#scoped-api-keys-prefixing) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [Proxy Header Spoofing (`X-Forwarded-For` Trust)](../security/failure-modes-and-anti-patterns.md#proxy-header-spoofing-x-forwarded-for-trust)
 
 ---
 
@@ -305,7 +309,7 @@ Add structured query filtering and sorting to `GET /v1/orders` with an explicit 
 
 **Tags:** `backend` `api` `database`
 
-**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Faceted Search](../ui-ux/interaction-patterns.md#faceted-search) · [Parameterized Queries & SQL Injection Defense](../security/web-and-api-defense.md#parameterized-queries-sql-injection-defense)
+**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [URL Search Params as State](../frontend/state-and-data-fetching.md#url-search-params-as-state) · [Faceted Search](../ui-ux/interaction-patterns.md#faceted-search) · [Parameterized Queries & SQL Injection Defense](../security/web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [NoSQL & ORM Operator Injection](../security/failure-modes-and-anti-patterns.md#nosql-orm-operator-injection)
 
 ---
 
@@ -322,3 +326,67 @@ Implement HTTP content negotiation on `GET /v1/analytics/report` supporting `app
 **Tags:** `backend` `api` `http`
 
 **Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457)
+
+---
+
+## Offset Pagination Drift & Deep-Page Degradation
+
+The dual failure mode of `LIMIT ... OFFSET N`: concurrent inserts or deletes shift row positions between requests (causing duplicate or skipped items), while deep offsets force `O(N)` row scans and discards.
+
+**Prompt Example:**
+
+```text
+Audit `GET /v1/activity-feed` for offset pagination drift and deep-page degradation: replace `OFFSET` with keyset cursor pagination on `(created_at DESC, id DESC)` and remove the expensive `COUNT(*)` total query.
+```
+
+**Tags:** `backend` `api` `database` `anti-pattern`
+
+**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting)
+
+---
+
+## Unbounded Collection & Payload Amplification
+
+Exposing list endpoints or nested `include` expansions without hard page-size caps, depth limits, or streaming, allowing a single growing tenant or malicious query to trigger OOM crashes and JSON serialization stalls.
+
+**Prompt Example:**
+
+```text
+Audit all `GET` collection endpoints for unbounded response payloads: enforce a mandatory pagination schema with `default=25` and `max=100`, reject unknown `include` relations, and stream CSV exports instead of buffering rows in memory.
+```
+
+**Tags:** `backend` `api` `resilience` `anti-pattern`
+
+**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [OOMKill (Exit Code 137) & Memory Limit Thrashing](../devops/failure-modes-and-anti-patterns.md#oomkill-exit-code-137-memory-limit-thrashing)
+
+---
+
+## Accidental Breaking Schema Evolution
+
+Introducing subtle wire-incompatible API or event changes—such as renaming fields, narrowing input validation, adding enum variants that break exhaustive client switches, or reusing Protobuf field numbers—that fail during rolling deploys.
+
+**Prompt Example:**
+
+```text
+Review this OpenAPI and Protobuf diff for accidental breaking schema evolution: flag any field removals, type narrowings, new required request fields, reused field tags, or non-additive enum changes before merge.
+```
+
+**Tags:** `backend` `api` `contracts` `failure-mode`
+
+**Related Terms:** [Contract-First API Design](./api-design.md#contract-first-api-design) · [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Consumer-Driven Contract Testing (CDCT)](../testing/boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
+
+---
+
+## Partial Failure in Batch APIs
+
+The ambiguity edge case when a bulk endpoint succeeds for some items and fails for others—returning `200 OK` silently drops errors while `500` hides committed writes; requires explicit all-or-nothing atomicity or per-item status envelopes (`207 Multi-Status`) with per-item idempotency.
+
+**Prompt Example:**
+
+```text
+Design `POST /v1/invoices:batch` with explicit partial-failure batch semantics: return HTTP `207 Multi-Status` containing per-item `{ index, idempotencyKey, status, problem }` results so callers can safely retry only failed items.
+```
+
+**Tags:** `backend` `api` `reliability` `edge-case`
+
+**Related Terms:** [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Idempotency](./api-design.md#idempotency) · [Bulk Actions](../ui-ux/interaction-patterns.md#bulk-actions) · [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)

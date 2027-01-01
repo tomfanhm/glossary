@@ -72,6 +72,9 @@ terms:
       - optimistic-locking
       - deadlock-prevention
       - atomic-upsert
+      - toctou-race-condition
+      - write-skew-anomaly
+      - double-submit-race
     translations:
       en:
         name: Deterministic Concurrency Testing
@@ -121,6 +124,7 @@ terms:
       - stress-breakpoint-testing
       - chaos-engineering
       - histogram-percentiles
+      - connection-pool-exhaustion
     translations:
       en:
         name: Soak (Endurance) Testing
@@ -321,6 +325,7 @@ terms:
       - property-based-testing
       - eval-golden-dataset
       - llm-as-a-judge
+      - judge-bias-in-evals
     translations:
       en:
         name: Test Oracle Design
@@ -368,6 +373,8 @@ terms:
       - soak-testing
       - test-harness
       - memory-leak-cleanup
+      - detached-dom-leak
+      - oomkill-exit-137
     translations:
       en:
         name: Memory & Resource Leak Testing

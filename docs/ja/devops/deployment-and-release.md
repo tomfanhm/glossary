@@ -48,7 +48,7 @@ AWS ALBとTerraformでブルーグリーンデプロイメント（Blue-Green De
 
 **タグ:** `devops` `deployment` `zero-downtime` `release`
 
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [埋め込みドリフトと再インデックス戦略](../ai-engineering/rag-and-retrieval.md#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing)
+**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [埋め込みドリフトと再インデックス戦略](../ai-engineering/rag-and-retrieval.md#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing) · [サブドメイン乗っ取り（ダングリングDNS）](../security/failure-modes-and-anti-patterns.md#サブドメイン乗っ取りダングリングdns-subdomain-takeover-dangling-dns)
 
 ---
 
@@ -80,7 +80,7 @@ Kubernetes Deploymentのローリングアップデート（Rolling Update）戦
 
 **タグ:** `devops` `deployment` `kubernetes` `zero-downtime`
 
-**関連用語:** [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
+**関連用語:** [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [古いデプロイのチャンク読み込みエラー（Chunk Load Error）](../frontend/failure-modes-and-anti-patterns.md#古いデプロイのチャンク読み込みエラーchunk-load-error-stale-deployment-chunk-load-error)
 
 ---
 
@@ -272,7 +272,7 @@ Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等
 
 **タグ:** `devops` `deployment` `availability` `zero-downtime`
 
-**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
+**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [DDLロックキュー増幅](../backend/database-modeling.md#ddlロックキュー増幅-ddl-lock-queue-amplification)
 
 ---
 

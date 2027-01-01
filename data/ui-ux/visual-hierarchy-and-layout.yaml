@@ -67,6 +67,7 @@ terms:
       - scanning-patterns
       - focal-point
       - chrome-minimization
+      - image-decoding-priority
     translations:
       en:
         name: Above the Fold
@@ -234,6 +235,8 @@ terms:
       - figure-ground-separation
       - semantic-color-system
       - affordance
+      - stacking-context
+      - popover-top-layer
     translations:
       en:
         name: Elevation Hierarchy
