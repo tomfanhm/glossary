@@ -465,3 +465,171 @@ terms:
         name: 美的ユーザビリティ効果
         summary: 視覚的に洗練されたインターフェースは信頼性が高く使いやすいと認識されやすい心理効果。ただし装飾で使いにくさを隠すのではなく、本質的な操作性を引き立てるために活かす。
         prompt_example: "美的ユーザビリティ効果（Aesthetic-Usability Effect）を活かし、開発者向けダッシュボードのアイコン線幅・表面の境界線・余白リズム・ホバー／フォーカス遷移を統一しつつ、一覧性を損なわないよう磨き上げてください。"
+
+  - id: goal-gradient-effect
+    term: Goal-Gradient Effect
+    tags:
+      - ux-psychology
+      - onboarding
+      - motivation
+    related:
+      - zeigarnik-effect
+      - perceived-performance
+      - contextual-onboarding
+    translations:
+      en:
+        name: Goal-Gradient Effect
+        summary: Users accelerate their effort as they perceive themselves getting closer to a goal; break long setups into visible milestones and pre-credit initial progress (such as account creation) to boost completion rates.
+        prompt_example: "Apply the Goal-Gradient Effect to the 4-step workspace setup checklist: pre-check step 1 ('Account Created') so the progress bar starts at 25%, highlight the next concrete milestone, and celebrate completion on the final step."
+      zh-Hant:
+        name: 目標趨近效應
+        summary: 使用者感知自己越接近目標時，完成任務的動力與速度會越快；將冗長流程拆為可見里程碑並預先計入初始進度（如帳號已建立），可顯著提升完成率。
+        prompt_example: "請在 4 步驟工作區設定清單中運用目標趨近效應（Goal-Gradient Effect）：預先勾選第 1 步「已建立帳號」讓進度條從 25% 起跳、凸顯下一個具體里程碑，並在最後一步提供明確完成回饋。"
+      ja:
+        name: 目標勾配効果
+        summary: 目標に近づいていると実感するほどユーザーの行動ペースが加速する心理効果。長い設定を明確なマイルストーンに分け、初期ステップを完了済みにすることで完遂率を高める。
+        prompt_example: "4ステップのワークスペース初期設定に目標勾配効果（Goal-Gradient Effect）を適用してください。ステップ1「アカウント作成済み」を最初からチェック済みにして進捗を25%から開始し、次の達成目標を明確に示してください。"
+
+  - id: serial-position-effect
+    term: Serial Position Effect
+    tags:
+      - ux-psychology
+      - navigation
+      - memory
+    related:
+      - hicks-law
+      - von-restorff-effect
+      - navigation-depth-balance
+    translations:
+      en:
+        name: Serial Position Effect
+        summary: People best remember and locate the first and last items in a sequence (primacy and recency effects); anchor the highest-priority actions or destinations at the leading and trailing edges of navigation bars and lists.
+        prompt_example: "Reorder the 5-item mobile bottom tab bar using the Serial Position Effect: place 'Home' in the first slot and the primary 'Profile / Account' hub in the last slot, tucking lower-frequency views into the middle slots."
+      zh-Hant:
+        name: 序列位置效應
+        summary: 使用者最容易記住並定位序列中的第一項與最後一項（首因與近因效應）；應將最高優先級的入口或操作錨定在導覽列與清單的頭尾兩端。
+        prompt_example: "請依據序列位置效應（Serial Position Effect）重排 5 個項目的行動版底部導覽列：將「首頁」放在最左側第一格、核心「個人帳號」放在最右側最後一格，並將低頻檢視置於中間位置。"
+      ja:
+        name: 系列位置効果
+        summary: リストや並びの中で最初と最後の項目が最も記憶・発見されやすい心理現象（初頭効果・親近効果）。最重要の導線や操作はナビゲーションバーや一覧の両端に配置する。
+        prompt_example: "系列位置効果（Serial Position Effect）に基づき5項目のモバイル下部タブバーを並べ替えてください。先頭に「ホーム」、末尾に主要な「アカウント」を配置し、使用頻度の低い項目を中央に寄せてください。"
+
+  - id: gestalt-uniform-connectedness
+    term: Law of Uniform Connectedness
+    tags:
+      - ux-psychology
+      - gestalt
+      - visual-design
+    related:
+      - gestalt-proximity
+      - gestalt-common-region
+      - visual-hierarchy
+    translations:
+      en:
+        name: Law of Uniform Connectedness
+        summary: Elements linked by explicit visual connectors—such as lines, stepper tracks, or bracket rails—are perceived as more strongly related than elements grouped by proximity or similarity alone.
+        prompt_example: "Use the Law of Uniform Connectedness in the CI/CD deployment timeline: draw a continuous vertical track connecting dependent pipeline stages with directional status nodes so users immediately trace execution order."
+      zh-Hant:
+        name: 一致連通法則
+        summary: 透過線段、步驟軌道或括號導線等明確視覺連接串聯的元素，其關聯性在知覺上遠強於單靠距離或外觀相似所建立的分組。
+        prompt_example: "請在 CI/CD 部署時間軸套用一致連通法則（Law of Uniform Connectedness）：以連續的垂直軌道與狀態節點串起相依的管線階段，讓使用者一眼辨識執行順序與因果關聯。"
+      ja:
+        name: 均一連結の法則
+        summary: 線やステッパートラック、コネクタなど視覚的に連結された要素は、近接や類似だけで並べられた要素よりも強い関係性を持つと知覚されるゲシュタルト原則。
+        prompt_example: "CI/CDデプロイのタイムラインに均一連結の法則（Law of Uniform Connectedness）を適用してください。依存関係のあるステージ同士を連続した縦のトラックと状態ノードでつなぎ、実行順序を一目で追えるようにしてください。"
+
+  - id: gestalt-pragnanz
+    term: Law of Prägnanz (Good Figure)
+    tags:
+      - ux-psychology
+      - gestalt
+      - visual-design
+    related:
+      - cognitive-load
+      - figure-ground-separation
+      - chrome-minimization
+    translations:
+      en:
+        name: Law of Prägnanz (Good Figure)
+        summary: The human eye interprets complex or ambiguous visuals as the simplest possible symmetrical shapes to save mental effort; favor clean geometric primitives, unambiguous icons, and uncluttered overlays over ornate detail.
+        prompt_example: "Apply the Law of Prägnanz to the analytics chart legend and custom status badges: replace intricate multi-layered icons with distinct simple geometric shapes (circle, triangle, square) so series remain instantly readable at small sizes."
+      zh-Hant:
+        name: 簡潔法則（完形法則）
+        summary: 人眼會自動將複雜或模糊的視覺解讀為最簡單、對稱的形態以節省心智耗損；介面圖示、圖表標記與複合元件應採用簡潔明確的幾何形狀，避免繁複裝飾。
+        prompt_example: "請對分析圖表圖例與自訂狀態徽章套用簡潔法則（Law of Prägnanz）：以辨識度高的基礎幾何形狀（圓形、三角形、方形）取代繁雜的多層圖示，確保縮小後仍能瞬間分辨資料序列。"
+      ja:
+        name: プレグナンツの法則（簡潔性の法則）
+        summary: 人の視覚は複雑・曖昧な図形を最も単純で安定した形として解釈しようとする原則。アイコンやチャート記号は装飾を抑え、単純な幾何学形状で瞬時に判別できるように設計する。
+        prompt_example: "分析チャートの凡例とステータスバッジにプレグナンツの法則（Law of Prägnanz）を適用してください。複雑な多層アイコンを円・三角・四角などの単純な幾何形状へ置き換え、小サイズでも即座に見分けられるようにしてください。"
+
+  - id: gestalt-similarity
+    term: Law of Similarity
+    tags:
+      - ux-psychology
+      - gestalt
+      - visual-design
+    related:
+      - gestalt-proximity
+      - gestalt-common-region
+      - affordance
+    translations:
+      en:
+        name: Law of Similarity
+        summary: Elements sharing visual traits—color, shape, border radius, or typography—are perceived as belonging to the same functional group even when separated; keep interactive controls visually distinct from static metadata tags.
+        prompt_example: "Fix the Law of Similarity conflict on the issue card: give read-only status pills a subtle flat fill with rounded corners and reserve solid fills or outline borders exclusively for clickable filter buttons so users stop clicking static labels."
+      zh-Hant:
+        name: 相似性法則
+        summary: 共享顏色、形狀、圓角或字體等視覺特徵的元素，即使空間相距甚遠也會被視為同類功能群組；因此可互動控制項必須與靜態標籤維持明確的視覺區隔。
+        prompt_example: "請修正任務卡片中違反相似性法則（Law of Similarity）的設計：讓唯讀狀態膠囊採用柔和底色，將實心填色與描邊樣式專留給可點擊的篩選按鈕，避免使用者誤點靜態標籤。"
+      ja:
+        name: 類似の法則
+        summary: 色・形・角丸・タイポグラフィなどの視覚属性が共通する要素は、離れて配置されていても同じ機能グループとして認識される原則。操作可能なUIと静的ラベルの見た目を明確に分ける必要がある。
+        prompt_example: "イシューカードの類似の法則（Law of Similarity）の衝突を解消してください。読み取り専用のステータスバッジは控えめな背景色にとどめ、塗りつぶしや枠線スタイルはクリック可能なフィルタボタン専用にして誤タップを防いでください。"
+
+  - id: paradox-of-the-active-user
+    term: Paradox of the Active User
+    tags:
+      - ux-psychology
+      - onboarding
+      - usability
+    related:
+      - contextual-onboarding
+      - smart-defaults
+      - progressive-disclosure
+    translations:
+      en:
+        name: Paradox of the Active User
+        summary: Users rarely read manuals or lengthy intro modals—they jump straight into doing real work; replace upfront instruction walls with self-evident controls, starter templates, and just-in-time contextual tips.
+        prompt_example: "Design the workflow builder around the Paradox of the Active User: remove the 5-slide welcome modal and instead load a working sample pipeline with inline clickable hints that explain each node when first interacted with."
+      zh-Hant:
+        name: 主動使用者悖論
+        summary: 使用者幾乎不看說明書或冗長的新手教學彈窗，而是會直接動手嘗試操作；應以直覺控制項、可編輯範例範本與即時行內提示取代前置文字牆。
+        prompt_example: "請針對主動使用者悖論（Paradox of the Active User）重設流程編輯器：移除 5 頁式歡迎教學彈窗，改為直接載入可執行的範例管線，並在使用者首次互動節點時顯示即時行內提示。"
+      ja:
+        name: アクティブユーザーのパラドックス
+        summary: ユーザーはマニュアルや長い導入説明を読まずにすぐ操作を始める傾向があるという法則。事前説明の壁を廃し、動くサンプルテンプレートや操作時のインラインヒントで学べる設計にする。
+        prompt_example: "アクティブユーザーのパラドックス（Paradox of the Active User）を踏まえ、ワークフローエディタの5枚構成チュートリアルモーダルを廃止してください。代わりに動作するサンプルパイプラインを初期表示し、各ノードを触った瞬間に短いインラインヒントを出してください。"
+
+  - id: millers-law
+    term: Miller's Law
+    tags:
+      - ux-psychology
+      - memory
+      - information-architecture
+    related:
+      - chunking
+      - cognitive-load
+      - hicks-law
+    translations:
+      en:
+        name: Miller's Law
+        summary: Human working memory holds roughly 7 (±2) meaningful chunks at once; cap ungrouped items per menu or dashboard strip and format long identifiers (API keys, card numbers, verification codes) into short spaced groups.
+        prompt_example: "Apply Miller's Law to the billing and security settings: format 16-digit card inputs and 2FA recovery codes into 4-character spaced groups, and group the 14 uncategorized sidebar links into 3 labeled clusters of 4–5 items."
+      zh-Hant:
+        name: 米勒定律
+        summary: 人類工作記憶一次大約只能容納 7（±2）個有意義的資訊區塊；應限制單一選單或儀表板區塊的未分組項目數，並將長識別碼（如卡號、驗證碼）以空白分段提升可讀性。
+        prompt_example: "請以米勒定律（Miller's Law）優化帳單與安全設定：將 16 碼卡號輸入與雙因素備用碼自動分為每 4 字元一組，並將 14 個未分類側邊欄連結整併為 3 個各有 4–5 項的具名群組。"
+      ja:
+        name: ミラーの法則
+        summary: 人間のワーキングメモリが一度に保持できる情報塊はおおよそ7（±2）個であるという法則。未分類メニューの項目数を抑え、カード番号や認証コードなどの長い文字列は短い塊に区切って提示する。
+        prompt_example: "ミラーの法則（Miller's Law）に従い請求・セキュリティ画面を改善してください。16桁のカード番号や2FAリカバリコードは4文字区切りで表示し、14個の未分類サイドバー項目を各4〜5件の3グループに整理してください。"

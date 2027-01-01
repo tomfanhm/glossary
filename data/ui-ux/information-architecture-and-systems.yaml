@@ -481,3 +481,128 @@ terms:
         name: アンチ・ダークパターン設計
         summary: 罪悪感を煽る文言・事前チェックされた同意欄・見つけにくい解約導線といった欺瞞的UIを排除し、透明で対等な選択肢によって長期的な信頼を築く倫理的UX設計。
         prompt_example: "解約フローとCookie同意モーダルをアンチ・ダークパターン設計（Anti-Dark-Pattern Design）の観点で見直してください。「同意」「拒否」を対等な視覚重みにし、罪悪感を煽る表現を排し、迷わず解約できる導線にしてください。"
+
+  - id: window-size-classes
+    term: Window Size Classes (Adaptive Breakpoints)
+    tags:
+      - responsive-design
+      - layout
+      - design-system
+    related:
+      - responsive-reflow-priority
+      - supporting-pane-layout
+      - master-detail
+      - adaptive-navigation-rail
+    translations:
+      en:
+        name: Window Size Classes (Adaptive Breakpoints)
+        summary: Grouping viewport dimensions into opinionated structural buckets (such as Compact <600px, Medium 600–839px, and Expanded 840px+) that drive wholesale navigation and multi-pane architecture swaps rather than arbitrary per-device tweaks.
+        prompt_example: "Refactor the app shell around Material window size classes: render a bottom navigation bar and single-pane view in Compact (<600px), switch to a navigation rail in Medium (600–839px), and unlock dual-pane list-detail in Expanded (840px+)."
+      zh-Hant:
+        name: 視窗尺寸分級（自適應斷點）
+        summary: 將視窗寬高歸類為具結構意義的標準分級（如精簡 <600px、中等 600–839px、展開 840px+），藉此切換整套導覽模式與多窗格架構，而非針對特定機型零散微調。
+        prompt_example: "請以視窗尺寸分級（Window Size Classes）重構應用外殼：Compact（<600px）顯示底部導覽列與單窗格、Medium（600–839px）切換為側邊導覽軌、Expanded（840px+）啟用雙窗格清單詳情版面。"
+      ja:
+        name: ウィンドウサイズクラス（適応ブレークポイント）
+        summary: 画面幅を構造的な区分（Compact <600px、Medium 600–839px、Expanded 840px+ など）に分類し、端末ごとの場当たり調整ではなくナビゲーションやマルチペイン構成全体を切り替える設計体系。
+        prompt_example: "アプリシェルをウィンドウサイズクラス（Window Size Classes）基準で再設計してください。Compact（<600px）はボトムバー＋単一ペイン、Mediumはナビゲーションレール、Expanded（840px+）は2ペインのリスト詳細表示へ切り替えてください。"
+
+  - id: adaptive-navigation-rail
+    term: Adaptive Navigation Rail
+    tags:
+      - navigation
+      - responsive-design
+      - layout
+    related:
+      - window-size-classes
+      - navigation-depth-balance
+      - wayfinding
+      - thumb-zone-ergonomics
+    translations:
+      en:
+        name: Adaptive Navigation Rail
+        summary: A slim vertical navigation strip anchored to the leading edge on medium-to-expanded viewports (housing 3–7 top-level destinations and an optional primary FAB) that replaces a mobile bottom bar without consuming full sidebar width.
+        prompt_example: "Replace the mobile bottom tab bar with an adaptive navigation rail on tablet and desktop viewports (>=600px): pin 5 primary destinations with icon+label vertically on the leading edge and place the 'New Document' FAB at the top of the rail."
+      zh-Hant:
+        name: 自適應導覽軌
+        summary: 在中等至寬螢幕視窗中固定於起始側的窄型垂直導覽條（容納 3–7 個頂層入口與選配主要操作按鈕），用以承接行動版底部導覽列並為內容區保留最大橫向寬度。
+        prompt_example: "請在平板與桌面視窗（>=600px）將底部導覽列切換為自適應導覽軌（Adaptive Navigation Rail）：在左側固定 5 個含圖示與文字的頂層入口，並將「新增文件」主要按鈕置於導覽軌頂端。"
+      ja:
+        name: アダプティブ・ナビゲーションレール
+        summary: 中〜大画面の先端に固定されるスリムな縦型ナビゲーション帯（主要3〜7項目と任意の主要FABを配置）。モバイルのボトムバーから自然に切り替わり、サイドバーより広く作業領域を確保できる。
+        prompt_example: "タブレット・デスクトップ幅（>=600px）では下部タブバーをアダプティブ・ナビゲーションレール（Adaptive Navigation Rail）へ切り替えてください。左端にアイコン＋ラベル付き主要5項目を縦配置し、上部に新規作成ボタンを置いてください。"
+
+  - id: state-layer-overlays
+    term: State Layer Overlays
+    tags:
+      - design-system
+      - interaction
+      - color
+    related:
+      - component-state-matrix
+      - design-tokens
+      - tonal-elevation-surfaces
+      - keyboard-flow-and-focus-visibility
+    translations:
+      en:
+        name: State Layer Overlays
+        summary: Communicating interactive component states (hover, focus, pressed, dragged) via standardized semi-transparent overlays tinted with the element's content color (e.g., 8% hover, 10% focus/press), ensuring consistent contrast across any container without multiplying color tokens.
+        prompt_example: "Implement Material state layer overlays across all interactive buttons, list rows, and chips: apply a currentColor overlay at 8% opacity on hover, 10% on focus-visible and active press, and 16% while dragging instead of hand-picking custom hover hex codes."
+      zh-Hant:
+        name: 狀態圖層疊加
+        summary: 以統一透明度的前景同色半透明圖層（如懸停 8%、聚焦與按壓 10%、拖曳 16%）表達元件互動狀態，免去為每個底色手工維護狀態色票，同時維持一致對比度。
+        prompt_example: "請為所有按鈕、清單列與標籤晶片套用狀態圖層疊加（State Layer Overlays）：改用 currentColor 半透明疊層（懸停 8%、聚焦與按壓 10%、拖曳 16%），取代逐一硬編碼的懸停色碼。"
+      ja:
+        name: ステートレイヤー・オーバーレイ
+        summary: ホバー・フォーカス・押下・ドラッグといった操作状態を、要素の前景色の一定透明度オーバーレイ（例：ホバー8%、フォーカス／押下10%）で統一表現し、どの背景色でも一貫したコントラストを保つ仕組み。
+        prompt_example: "すべてのボタン・リスト行・チップにステートレイヤー・オーバーレイ（State Layer Overlays）を導入してください。個別のホバー色指定をやめ、currentColorの透過重ね（hover 8%、focus/active 10%、drag 16%）で統一してください。"
+
+  - id: dynamic-color-tonal-palettes
+    term: Dynamic Color & Tonal Palettes
+    tags:
+      - design-system
+      - color
+      - accessibility
+    related:
+      - semantic-color-system
+      - design-tokens
+      - tonal-elevation-surfaces
+      - color-independent-signifiers
+    translations:
+      en:
+        name: Dynamic Color & Tonal Palettes
+        summary: Algorithmically deriving full light and dark semantic color schemes from a single brand or user seed color across calibrated luminance tones (0–100), guaranteeing accessible foreground/container contrast pairs automatically.
+        prompt_example: "Set up workspace theming with dynamic color tonal palettes: generate 13-step HCT tonal ramps from the tenant's brand seed color and map primary, primaryContainer, and onPrimaryContainer roles so custom themes always meet WCAG AA contrast."
+      zh-Hant:
+        name: 動態色彩與色階調色盤
+        summary: 從單一品牌或使用者種子色以演算法生成涵蓋 0–100 校準明度的色階調色盤，並自動映射亮暗主題的語意前景與容器角色，確保自訂主題天然符合對比度標準。
+        prompt_example: "請以動態色彩與色階調色盤（Dynamic Color & Tonal Palettes）建立工作區主題系統：由租戶品牌種子色演算出完整明度色階，並映射到 primary、primaryContainer 與 onPrimaryContainer，自動保證通過 WCAG AA 對比度。"
+      ja:
+        name: ダイナミックカラーとトーナルパレット
+        summary: 単一のブランドまたはユーザーのシードカラーから0〜100の明度階調パレットを自動生成し、ライト／ダーク双方の役割トークンへ割り当ててアクセシブルなコントラストを自動保証する設計。
+        prompt_example: "ワークスペースのテーマ機能にダイナミックカラーとトーナルパレット（Dynamic Color & Tonal Palettes）を導入してください。シードカラーから明度階調を生成し、primaryやonPrimaryContainerを割り当ててWCAG AA準拠を自動担保してください。"
+
+  - id: tactile-haptic-feedback
+    term: Semantic Haptic Feedback
+    tags:
+      - mobile
+      - ergonomics
+      - feedback
+    related:
+      - micro-interaction
+      - direct-manipulation
+      - destructive-confirmation
+      - touch-target-sizing
+    translations:
+      en:
+        name: Semantic Haptic Feedback
+        summary: Pairing high-value touch events—selection snaps, toggle confirmations, threshold detents, and warning alerts—with distinct, restrained tactile pulses that reinforce physical affordance without fatiguing the user.
+        prompt_example: "Add semantic haptic feedback to the mobile timer and checkout controls: trigger a light selection tick when scrolling picker detents, a medium impact on pull-to-refresh threshold lock, and a warning pattern on invalid submission."
+      zh-Hant:
+        name: 語意觸覺回饋
+        summary: 為高價值觸控事件（如選項吸附、開關切換、臨界點鎖定與警示錯誤）配對克制且具辨識度的震動回饋，強化實體操作手感而不過度干擾使用者。
+        prompt_example: "請為行動版計時器與結帳控制項加入語意觸覺回饋（Semantic Haptic Feedback）：捲動選擇器刻度時觸發輕微選取震動、下拉重整達臨界點時給中等回饋，驗證失敗時觸發警示震動模式。"
+      ja:
+        name: セマンティック触覚フィードバック（ハプティクス）
+        summary: 選択スナップ、トグル切替、しきい値到達、エラー警告といった重要なタッチ操作に、意味ごとに区別された控えめな振動パターンを対応させ、過度な刺激を避けつつ手応えを高める設計。
+        prompt_example: "モバイルのタイマーと決済UIにセマンティック触覚フィードバック（Semantic Haptic Feedback）を組み込んでください。ピッカーの目盛り通過時は軽い選択振動、プルリフレッシュ到達時は中衝撃、入力エラー時は警告パターンを鳴らしてください。"

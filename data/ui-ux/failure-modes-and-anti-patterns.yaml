@@ -476,3 +476,77 @@ terms:
         name: RTL・双方向テキスト（BiDi）レイアウト破綻
         summary: アラビア語やヘブライ語などの右横書き（RTL）言語や、RTL文中にURL・電話番号などのLTR文字列が混在した際に起きる崩れ。物理left/right指定、矢印の未反転、逆に時計やチェックマークを誤って反転することが原因となる。
         prompt_example: "メッセージ画面のRTL・双方向レイアウト破綻（Bidirectional Layout Breakage）を点検してください。物理left/rightをCSS論理プロパティ（margin-inline-start等）へ置換し、方向を示す矢印のみ反転してチェックや再生アイコンは反転せず、埋め込みURLや電話番号をunicode-bidiで隔離してください。"
+
+  - id: unjustified-modality
+    term: Unjustified Modality (Overusing Blocking Dialogs)
+    tags:
+      - anti-pattern
+      - interaction
+      - ux
+    related:
+      - modal-stacking-anti-pattern
+      - confirmation-fatigue
+      - sheet-detents
+      - undoable-action
+    translations:
+      en:
+        name: Unjustified Modality (Overusing Blocking Dialogs)
+        summary: Interrupting user flow with blocking modal alerts or scrim-covered dialogs for routine, non-critical, or reversible tasks—such as archiving an item or displaying informational notices—instead of using nonmodal sheets, inline feedback, or undoable snackbars.
+        prompt_example: "Eliminate unjustified modality in the inbox and settings flows: replace the blocking 'Archive Email?' and 'Saved Successfully!' modal alerts with immediate state updates paired with an undoable snackbar, reserving modal alerts strictly for irreversible high-impact actions."
+      zh-Hant:
+        name: 過度模態化（濫用阻斷式對話框）
+        summary: 對日常、非關鍵或可復原的操作（例如封存項目或顯示一般通知）濫用會鎖定背景的模態警告框或遮罩視窗，強行打斷使用者節奏，而未採用非模態工作表、行內回饋或可復原提示條。
+        prompt_example: "請消除收件匣與設定流程中的過度模態化（Unjustified Modality）：將「確定封存信件？」與「儲存成功！」等阻斷式彈窗改為即時更新並搭配可復原提示條，僅對不可逆的高風險操作保留模態警告。"
+      ja:
+        name: 過剰なモーダル化（ブロッキングダイアログの乱用）
+        summary: アーカイブや保存完了通知など日常的・可逆的な操作にまで背景を遮断するモーダル警告やスクリム付きダイアログを乱用し、作業フローを不必要に分断してしまうアンチパターン。
+        prompt_example: "受信トレイと設定画面の過剰なモーダル化（Unjustified Modality）を解消してください。「アーカイブしますか？」「保存しました」の遮断モーダルを廃し、即時反映＋取り消し可能なスナックバーへ置き換え、モーダルは不可逆な重要操作に限定してください。"
+
+  - id: premature-permission-wall
+    term: Premature Permission Wall
+    tags:
+      - anti-pattern
+      - onboarding
+      - mobile
+    related:
+      - contextual-permission-priming
+      - anti-dark-pattern-design
+      - contextual-onboarding
+    translations:
+      en:
+        name: Premature Permission Wall
+        summary: Firing system permission dialogs (notifications, location, camera, contacts) immediately on first launch before the user has experienced any core value or context—causing reflexive denials that are difficult to recover from once blocked at the OS level.
+        prompt_example: "Remove the premature permission wall on cold app startup: let users browse and complete core tasks without granting notification or location access upfront, and trigger contextual permission priming only when they explicitly tap 'Near Me' or 'Subscribe to Alerts'."
+      zh-Hant:
+        name: 過早權限請求牆
+        summary: 在使用者首次開啟應用、尚未體驗核心價值或理解用途前就連續彈出系統權限要求（通知、定位、相機、聯絡人），導致使用者反射性拒絕且後續極難從系統設定重新引導開啟。
+        prompt_example: "請移除應用首次啟動時的過早權限請求牆（Premature Permission Wall）：允許使用者在不授權通知與定位的情況下先瀏覽核心功能，僅於使用者主動點擊「附近據點」或「訂閱提醒」時再進行情境式權限引導。"
+      ja:
+        name: 早すぎる権限リクエストの壁
+        summary: 初回起動直後に価値や文脈を示す前に通知・位置情報・カメラなどのOS権限ダイアログを連発し、反射的な拒否を招いて後から再許可を取り戻しにくくするアンチパターン。
+        prompt_example: "初回起動時の早すぎる権限リクエストの壁（Premature Permission Wall）を撤廃してください。通知や位置情報の許可なしでも主要機能を使えるようにし、「現在地から探す」や「アラート購読」を押した瞬間にコンテキスト説明付きで要求してください。"
+
+  - id: cascading-popover-trap
+    term: Cascading Popover Trap
+    tags:
+      - anti-pattern
+      - interaction
+      - layout
+    related:
+      - modal-stacking-anti-pattern
+      - sheet-detents
+      - popover-top-layer
+      - focus-restoration
+    translations:
+      en:
+        name: Cascading Popover Trap
+        summary: Spawning a second popover or floating menu from inside an already open popover, causing fragile click-outside dismissal, viewport clipping, and broken keyboard focus restoration; instead, transition views in-place within a single popover or escalate to a dedicated sheet.
+        prompt_example: "Fix the cascading popover trap in the table column header menu: instead of opening a second floating date-picker popover from inside the filter popover, push a nested sub-view inside the same popover container with a back header and clean Escape focus return."
+      zh-Hant:
+        name: 連鎖氣泡彈窗陷阱
+        summary: 從已開啟的氣泡彈窗（Popover）內部再觸發第二個浮動氣泡或選單，導致點擊外部關閉錯亂、邊緣裁切與鍵盤焦點還原失效；應在單一彈窗內切換子視圖或升級為專用工作表。
+        prompt_example: "請修正表格欄標題選單的連鎖氣泡彈窗陷阱（Cascading Popover Trap）：不要在篩選氣泡內再開啟第二個浮動日期選擇器，改為在同一個氣泡容器內切換附帶返回列表的子視圖，並確保按 Escape 能正確還原焦點。"
+      ja:
+        name: 連鎖ポップオーバートラップ
+        summary: 開いているポップオーバーの中からさらに別のポップオーバーや浮動メニューを重ねて開き、外側クリックでの閉じ動作破綻・画面端見切れ・フォーカス復帰失敗を引き起こすアンチパターン。単一ポップオーバー内の画面遷移かシートへ切り替えるべき。
+        prompt_example: "テーブル列ヘッダーメニューの連鎖ポップオーバートラップ（Cascading Popover Trap）を修正してください。フィルタ用ポップオーバーから別の日付ピッカー用ポップオーバーを開くのをやめ、同一ポップオーバー内で戻るヘッダー付きの子ビューへ遷移させてください。"

@@ -504,3 +504,151 @@ terms:
         name: 空間的連続性
         summary: クリックしたカードが詳細ヘッダーへ滑らかに変形するなど、画面遷移の前後で要素の位置関係を視覚的につなぎ、ユーザーが現在地と戻り先を直感的に把握できるようにする設計。
         prompt_example: "フォトギャラリーを開く際に空間的連続性（Spatial Continuity）を取り入れてください。サムネイルがグリッド上の元の位置からライトボックスへ展開し、閉じるときに同じ位置へ戻るようにし、視差効果を減らす設定にも対応してください。"
+
+  - id: sheet-detents
+    term: Sheet Detents (Resizable Bottom Sheets)
+    tags:
+      - ux
+      - mobile
+      - interaction
+    related:
+      - progressive-disclosure
+      - direct-manipulation
+      - supporting-pane-layout
+      - safe-area-insets
+    translations:
+      en:
+        name: Sheet Detents (Resizable Bottom Sheets)
+        summary: Defining discrete resting heights (e.g., peek, medium, full) with a top grabber handle so users can drag a bottom sheet to expand details or collapse it while keeping the background canvas visible and interactive in nonmodal mode.
+        prompt_example: "Implement sheet detents for the mobile map inspector: open nonmodally at a 40% medium detent so the map remains pannable above it, include a visible drag grabber, and snap smoothly between 20% peek, 45% medium, and 92% full detents."
+      zh-Hant:
+        name: 工作表停靠點（可調高度底部工作表）
+        summary: 為底部工作表定義離散停靠高度（如預覽、半高、全展開）與頂部拖曳把手，讓使用者自由拉動檢視詳情或收合，並在非模態模式下持續操作背景畫布。
+        prompt_example: "請為行動版地圖詳情面板實作工作表停靠點（Sheet Detents）：預設以非模態 40% 中等高度開啟讓上方地圖仍可拖曳，提供清楚的拖曳把手，並支援在 20% 預覽、45% 中等與 92% 全展開之間平滑吸附。"
+      ja:
+        name: シートディテント（可変高さボトムシート）
+        summary: ボトムシートに離散的な停止高さ（ピーク・ミディアム・フルなど）とグラバーハンドルを設け、非モーダル時は背後のキャンバスを操作可能なまま高さ調整できるようにするパターン。
+        prompt_example: "モバイル地図インスペクタにシートディテント（Sheet Detents）を実装してください。初期表示は背面地図を操作できる40%の非モーダル高さとし、グラバー付きで20%・45%・92%の3段階へ滑らかにスナップさせてください。"
+
+  - id: container-transform-transition
+    term: Container Transform Transition
+    tags:
+      - ux
+      - animation
+      - navigation
+    related:
+      - spatial-continuity
+      - motion-choreography
+      - view-transitions-api
+      - prefers-reduced-motion
+    translations:
+      en:
+        name: Container Transform Transition
+        summary: Morphing a persistent triggering container—such as a card, list item, or floating action button—directly into the destination screen's bounds and layout so users visually track where the opened view originated.
+        prompt_example: "Use a container transform transition when opening a note card or tapping the 'Compose' FAB: smoothly interpolate the element's bounds, corner radius, and surface elevation into the full editor view, falling back to a quick cross-fade when prefers-reduced-motion is active."
+      zh-Hant:
+        name: 容器變形轉場
+        summary: 讓觸發來源的持久容器（如卡片、清單列或浮動操作按鈕）直接平滑變形並展開為目標畫面邊界，使使用者清楚追蹤新視圖的空間來源與返回軌跡。
+        prompt_example: "請在點擊筆記卡片或「撰寫」浮動按鈕時套用容器變形轉場（Container Transform Transition）：平滑插值元素的邊界尺寸、圓角與表面層級至完整編輯頁，並在啟用 prefers-reduced-motion 時回退為快速淡入淡出。"
+      ja:
+        name: コンテナトランスフォーム遷移
+        summary: カード・リスト項目・FABといったトリガー元のコンテナ自体を遷移先画面の枠とレイアウトへ連続変形させ、新しいビューがどこから開いたかを直感的に伝える遷移パターン。
+        prompt_example: "ノートカードや作成FABからの遷移にコンテナトランスフォーム（Container Transform Transition）を実装してください。元のサイズ・角丸・高さを編集画面へ滑らかに補間し、prefers-reduced-motion時は短いクロスフェードに切り替えてください。"
+
+  - id: shared-axis-transition
+    term: Shared Axis Transition
+    tags:
+      - ux
+      - animation
+      - navigation
+    related:
+      - spatial-continuity
+      - motion-choreography
+      - wayfinding
+      - prefers-reduced-motion
+    translations:
+      en:
+        name: Shared Axis Transition
+        summary: Animating related views along a unified X, Y, or Z spatial axis—horizontal slides for sequential wizard steps or peer tabs, and subtle Z-axis scale-fades for parent-child drill-downs—to reinforce navigational direction.
+        prompt_example: "Apply a shared-axis transition to the multi-step onboarding wizard: slide outgoing and incoming steps together along the X axis with synchronized opacity fades (reversing direction on Back), and keep transitions instant when reduced motion is preferred."
+      zh-Hant:
+        name: 共享軸線轉場
+        summary: 讓具結構關聯的視圖沿同一 X、Y 或 Z 軸協同移動——例如多步驟精靈或同層分頁沿 X 軸滑動、父子層級鑽取沿 Z 軸縮放淡入——藉此強化導覽方向感。
+        prompt_example: "請為多步驟引導精靈套用共享軸線轉場（Shared Axis Transition）：前進與返回時讓前後步驟沿 X 軸同步滑動並搭配淡入淡出（返回時反轉方向），同時在系統啟用減少動態偏好時停用位移。"
+      ja:
+        name: 共有軸トランジション（Shared Axis）
+        summary: ウィザードの前後ステップやタブ切替はX軸、親子階層のドリルダウンはZ軸というように、関係のある画面同士を共通の空間軸に沿って同期遷移させ、移動方向を明確にする手法。
+        prompt_example: "マルチステップのオンボーディングに共有軸トランジション（Shared Axis Transition）を適用してください。進む／戻るに応じて新旧ステップをX軸方向へ同期スライド＋フェードさせ、動きを減らす設定時は移動を省略してください。"
+
+  - id: predictive-back-preview
+    term: Predictive Back Navigation
+    tags:
+      - ux
+      - mobile
+      - navigation
+    related:
+      - spatial-continuity
+      - direct-manipulation
+      - wayfinding
+      - motion-choreography
+    translations:
+      en:
+        name: Predictive Back Navigation
+        summary: Allowing an in-progress edge-swipe back gesture to interactively scale down the current screen and reveal the previous destination underneath before release, letting users verify or cancel the navigation mid-gesture.
+        prompt_example: "Support predictive back navigation in the mobile detail route: bind the horizontal edge-swipe progress to smoothly scale and translate the active view while revealing the previous list view underneath, committing navigation only past a 35% threshold."
+      zh-Hant:
+        name: 預測式返回導覽
+        summary: 在使用者從螢幕邊緣滑動返回的過程中即時縮放當前畫面並透出上一頁目標，讓使用者在放開手指前就能預覽返回去向並隨時取消誤觸。
+        prompt_example: "請為行動版詳情頁支援預測式返回導覽（Predictive Back Navigation）：將邊緣側滑進度綁定至當前畫面的縮放與位移並即時顯露底層清單頁，滑動超過 35% 門檻才提交返回。"
+      ja:
+        name: 予測型バックナビゲーション
+        summary: 画面端からの戻るスワイプの途中で現在の画面をインタラクティブに縮小し、背後の遷移先を先行プレビューさせることで、指を離す前に戻り先を確認・キャンセルできるナビゲーション。
+        prompt_example: "モバイル詳細画面に予測型バックナビゲーション（Predictive Back Navigation）を組み込んでください。端スワイプの進行度に合わせて現在画面を縮小・移動しつつ背後の一覧画面を覗かせ、35%以上のスワイプでのみ戻りを確定してください。"
+
+  - id: spring-loading-interaction
+    term: Spring-Loaded Navigation Targets
+    tags:
+      - ux
+      - interaction
+      - ergonomics
+    related:
+      - direct-manipulation
+      - affordance
+      - micro-interaction
+    translations:
+      en:
+        name: Spring-Loaded Navigation Targets
+        summary: Enabling drag-and-drop targets—such as collapsed folders, sidebar tabs, or segmented calendar periods—to automatically open or activate after a brief hover dwell while holding a dragged item, eliminating awkward drop-navigate-redrag cycles.
+        prompt_example: "Add spring-loaded navigation targets to the file manager sidebar: when a user drags a document over a collapsed folder or workspace tab and hovers for 600ms, pulse the target and auto-expand it so the user can drop directly inside."
+      zh-Hant:
+        name: 彈簧載入導覽目標
+        summary: 讓資料夾、側邊欄分頁或行事曆區間等目標在使用者拖曳物件懸停片刻後自動展開或切換，省去必須先放下、切換頁面再重新拖曳的繁瑣流程。
+        prompt_example: "請為檔案管理員側邊欄加入彈簧載入導覽目標（Spring-Loaded Navigation Targets）：當使用者拖曳文件懸停於摺疊資料夾或工作區分頁達 600ms 時，給予閃爍回饋並自動展開，讓使用者直接拖放至子層。"
+      ja:
+        name: スプリングローディング操作
+        summary: ドラッグ中の項目を折りたたまれたフォルダやタブ、セグメント上に一定時間ホバーすると自動的に開く・切り替わるインタラクション。途中でドロップし直す手間を省ける。
+        prompt_example: "ファイル管理サイドバーにスプリングローディング（Spring-Loaded Navigation Targets）を実装してください。ファイルをドラッグしたまま閉じたフォルダやタブ上で600msホバーしたら強調フィードバック後に自動展開し、そのままドロップできるようにしてください。"
+
+  - id: contextual-permission-priming
+    term: Contextual Permission Priming
+    tags:
+      - ux
+      - onboarding
+      - trust
+    related:
+      - contextual-onboarding
+      - ux-microcopy
+      - anti-dark-pattern-design
+    translations:
+      en:
+        name: Contextual Permission Priming
+        summary: Deferring OS or browser permission prompts (camera, notifications, location) until the exact moment the user invokes a dependent feature, preceded by a brief in-app rationale explaining the benefit and offering a graceful decline path.
+        prompt_example: "Implement contextual permission priming for push notifications: do not request browser notification access on signup; instead, after the user subscribes to a deployment alert, show a brief inline card explaining why notifications help with 'Enable Alerts' and 'Not Now' actions."
+      zh-Hant:
+        name: 情境式權限引導
+        summary: 將系統或瀏覽器權限請求（相機、通知、定位）延後至使用者實際觸發相關功能的當下，並先以簡短應用內說明清楚呈現好處與可拒絕選項，大幅提升授權率與信任感。
+        prompt_example: "請為推播通知實作情境式權限引導（Contextual Permission Priming）：切勿在註冊時就彈出瀏覽器通知授權；改在使用者訂閱部署告警後，先以行內卡片說明通知價值並提供「啟用通知」與「暫不需要」選項。"
+      ja:
+        name: コンテキスト型パーミッション・プライミング
+        summary: カメラ・通知・位置情報などのOS／ブラウザ権限リクエストを起動直後に求めず、依存機能を使う瞬間に短い事前説明カードで利点と保留選択肢を提示してから正式プロンプトを出す手法。
+        prompt_example: "プッシュ通知にコンテキスト型パーミッション・プライミング（Contextual Permission Priming）を導入してください。登録直後の権限要求をやめ、ユーザーがデプロイ通知を購読したタイミングで利点を簡潔に示す事前カード（「有効にする」「今はしない」）を挟んでください。"

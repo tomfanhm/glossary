@@ -467,3 +467,127 @@ terms:
         name: コンテンツ優先度リフロー
         summary: 画面幅が狭くなる際にデスクトップ版を単に縮小するのではなく、どの情報や操作を残し、どれを折りたたみ・ドロワー化・非表示にするかを優先順位で設計する手法。
         prompt_example: "分析テーブルのコンテンツ優先度リフロー（Content Priority Reflow）を設計してください。モバイルでは項目名と主要KPIを残し、補助列は行展開詳細へ移し、フィルタはボトムシートに収納してください。"
+
+  - id: tonal-elevation-surfaces
+    term: Tonal Elevation & Surface Container Roles
+    tags:
+      - visual-design
+      - color
+      - design-system
+    related:
+      - elevation-hierarchy
+      - semantic-color-system
+      - design-tokens
+      - figure-ground-separation
+    translations:
+      en:
+        name: Tonal Elevation & Surface Container Roles
+        summary: Communicating depth and containment through stepped surface tone tokens (lowest to highest container levels) rather than relying solely on drop shadows—essential in dark themes where shadows vanish against dark backgrounds.
+        prompt_example: "Refactor the dark-mode dashboard cards to use tonal elevation and surface container roles: map the page canvas to surfaceContainerLowest, cards to surfaceContainer, and active drawers to surfaceContainerHigh instead of stacking heavy drop shadows."
+      zh-Hant:
+        name: 色調海拔與表面容器階層
+        summary: 透過漸進式的表面色調角色（從最低到最高容器層級）表現前後景深與區塊包含關係，而非只依賴陰影——在陰影容易消失的深色模式中尤為關鍵。
+        prompt_example: "請以色調海拔與表面容器階層（Tonal Elevation & Surface Container Roles）重構深色模式儀表板：畫布底層對應 surfaceContainerLowest、卡片對應 surfaceContainer、浮動抽屜對應 surfaceContainerHigh，取代厚重陰影。"
+      ja:
+        name: トーナルエレベーションとサーフェスコンテナ役割
+        summary: ドロップシャドウだけに頼らず、段階的なサーフェス色調トークン（最低〜最高コンテナ層）で奥行きと包含関係を表現する手法。影が見えにくくなるダークモードで特に威力を発揮する。
+        prompt_example: "ダークモードのダッシュボードをトーナルエレベーション（Tonal Elevation）で整理してください。背景キャンバスをsurfaceContainerLowest、カードをsurfaceContainer、アクティブなドロワーをsurfaceContainerHighに割り当て、過剰な影を廃してください。"
+
+  - id: safe-area-insets
+    term: Safe Area Insets
+    tags:
+      - layout
+      - mobile
+      - ergonomics
+    related:
+      - thumb-zone-ergonomics
+      - sticky-header-obstruction
+      - mobile-viewport-height-trap
+    translations:
+      en:
+        name: Safe Area Insets
+        summary: Reserving protective margins around display cutouts, rounded corners, and OS home indicators so interactive controls remain unobstructed while full-bleed backgrounds and scrolling lists still extend edge-to-edge.
+        prompt_example: "Audit the mobile checkout sticky footer and top app bar for safe area insets: let the footer background extend edge-to-edge while padding its CTA button with env(safe-area-inset-bottom) so the iOS home indicator never overlaps the tap target."
+      zh-Hant:
+        name: 安全區域內距
+        summary: 在螢幕瀏海、動態島、圓角邊緣與系統主畫面橫條周圍保留保護內距，確保按鈕與文字不被遮擋，同時允許背景與捲動清單延伸至滿版邊緣。
+        prompt_example: "請檢查行動版結帳頁的固定底欄與頂部導覽列是否符合安全區域內距（Safe Area Insets）：讓底欄背景滿版延伸，並為 CTA 按鈕加上 env(safe-area-inset-bottom) 內距，避免與系統底部橫條重疊。"
+      ja:
+        name: セーフエリアインセット
+        summary: ノッチ・角丸・ホームインジケータなどのハードウェアやOS領域を避けて操作要素と本文を保護しつつ、背景やスクロール領域は画面端まで広げるレイアウト設計。
+        prompt_example: "モバイル決済画面の固定フッターとヘッダーにセーフエリアインセット（Safe Area Insets）を適用してください。背景は端まで広げつつ、CTAボタンにenv(safe-area-inset-bottom)の余白を確保してホームバーとの重なりを防いでください。"
+
+  - id: dynamic-type-scaling
+    term: Dynamic Type & Reflow Scaling
+    tags:
+      - typography
+      - accessibility
+      - responsive-design
+    related:
+      - modular-type-scale
+      - responsive-reflow-priority
+      - edge-case-ui-stress-testing
+      - measure-and-line-length
+    translations:
+      en:
+        name: Dynamic Type & Reflow Scaling
+        summary: Designing text styles and containers to scale fluidly with user-preferred OS or browser font sizes—automatically reflowing horizontal label-value rows into stacked vertical layouts instead of clipping or overlapping at 200% text size.
+        prompt_example: "Make the account settings rows support Dynamic Type scaling: use rem-based text roles with unitless line-heights, allow multi-line wrapping, and switch horizontal key-value rows to a vertical stack when user font scaling exceeds 150%."
+      zh-Hant:
+        name: 動態字級與自適應重排
+        summary: 讓字體樣式與容器能隨系統或瀏覽器的使用者偏好字級平滑縮放，當文字放大至 200% 時自動將水平排列重排為垂直堆疊，避免裁切或重疊。
+        prompt_example: "請讓帳號設定列支援動態字級縮放（Dynamic Type Scaling）：採用 rem 語意字級與無單位行高、允許文字自然折行，並在使用者字級超過 150% 時將左右鍵值對自動改為上下堆疊。"
+      ja:
+        name: ダイナミックタイプとリフロースケーリング
+        summary: OSやブラウザのユーザー文字サイズ設定に合わせて文字とコンテナを柔軟に拡大縮小させ、200%拡大時でも見切れや重なりを起こさず横並びから縦積みへ自動リフローさせる設計。
+        prompt_example: "アカウント設定行をダイナミックタイプ（Dynamic Type Scaling）に対応させてください。remベースの文字スケールと単位なしline-heightを用い、文字倍率が150%を超えたら横並びのキー・値ペアを縦積みに切り替えてください。"
+
+  - id: translucent-materials-and-vibrancy
+    term: Translucent Materials & Vibrancy
+    tags:
+      - visual-design
+      - depth
+      - accessibility
+    related:
+      - figure-ground-separation
+      - elevation-hierarchy
+      - chrome-minimization
+      - forced-colors-mode
+    translations:
+      en:
+        name: Translucent Materials & Vibrancy
+        summary: Using blurred, translucent chrome surfaces paired with contrast-adaptive foreground tints over scrolling content to preserve spatial context and depth, with solid-surface fallbacks when users enable Reduced Transparency.
+        prompt_example: "Style the floating media toolbar with translucent materials and vibrancy: apply a frosted backdrop blur with high-contrast vibrant text/icon tokens, and automatically fall back to an opaque surface when prefers-reduced-transparency is enabled."
+      zh-Hant:
+        name: 半透明材質與鮮明度自適應
+        summary: 在捲動內容上方使用毛玻璃半透明框架材質並搭配自適應高對比前景，藉此保留空間脈絡與景深，同時在使用者開啟「減少透明度」時自動回退為不透明表面。
+        prompt_example: "請以半透明材質與鮮明度自適應（Translucent Materials & Vibrancy）設計懸浮媒體工具列：套用背景模糊毛玻璃與高對比前景 Token，並在偵測到 prefers-reduced-transparency 時自動切換為不透明底色。"
+      ja:
+        name: 半透明マテリアルとバイブランシー
+        summary: スクロールする背景の上にぼかし入り半透明サーフェスとコントラスト適応型の前景を重ねて空間文脈と奥行きを保つ設計。透明度を下げる設定時には不透明サーフェスへフォールバックする。
+        prompt_example: "フローティングツールバーに半透明マテリアルとバイブランシー（Translucent Materials & Vibrancy）を適用してください。フロストガラスの背景ぼかしと高コントラストな前景トークンを使い、prefers-reduced-transparency有効時は不透明背景へフォールバックしてください。"
+
+  - id: supporting-pane-layout
+    term: Supporting Pane Canonical Layout
+    tags:
+      - layout
+      - responsive-design
+      - information-architecture
+    related:
+      - master-detail
+      - responsive-reflow-priority
+      - information-density
+      - container-queries
+    translations:
+      en:
+        name: Supporting Pane Canonical Layout
+        summary: A canonical multi-pane layout that allocates roughly two-thirds of a wide viewport to the primary workspace and one-third to a contextual supporting pane (comments, inspector, outline), collapsing the pane into a dismissible sheet on compact screens.
+        prompt_example: "Structure the document editor with a supporting pane layout: give the canvas 70% width and the comment/inspector pane 30% width on expanded screens, and collapse the supporting pane into a toggleable bottom sheet below 840px."
+      zh-Hant:
+        name: 輔助窗格標準版面
+        summary: 在寬螢幕上將約三分之二寬度分配給主工作區、三分之一給情境輔助窗格（如留言、屬性檢視器、大綱），並在精簡螢幕下收折為可切換抽屜或底部工作表的標準多窗格架構。
+        prompt_example: "請採用輔助窗格標準版面（Supporting Pane Layout）規劃文件編輯器：寬螢幕下主畫布佔 70%、留言與屬性檢視窗格佔 30%，視窗小於 840px 時將輔助窗格收折為可開關的底部工作表。"
+      ja:
+        name: サポーティングペイン・レイアウト
+        summary: 広い画面の約3分の2を主要ワークスペース、約3分の1を補助ペイン（コメント・インスペクタ・アウトライン）に割り当て、狭い画面では開閉可能なシートへ折りたたむ標準レイアウト。
+        prompt_example: "ドキュメントエディタをサポーティングペイン・レイアウト（Supporting Pane Layout）で構成してください。広画面では本文70%・コメント／インスペクタ30%に配分し、840px未満では補助ペインを切替式ボトムシートに収めてください。"
