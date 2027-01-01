@@ -30,16 +30,10 @@ tags:
 - [マテリアライズドビュー (Materialized View)](#マテリアライズドビュー-materialized-view)
 - [コネクションプーリング (Connection Pooling)](#コネクションプーリング-connection-pooling)
 - [原子的Upsert（ON CONFLICT / MERGE） (Atomic Upsert (ON CONFLICT / MERGE))](#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge)
-- [リードレプリカルーティングと遅延対策 (Read Replica Routing & Lag Handling)](#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
-- [リレーショナル×JSONBハイブリッドスキーマ (Hybrid Relational-JSONB Schema)](#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
 - [複式簿記レジャーモデリング (Double-Entry Ledger Modeling)](#複式簿記レジャーモデリング-double-entry-ledger-modeling)
 - [ライトスキュー異常（Write Skew） (Write Skew Anomaly)](#ライトスキュー異常write-skew-write-skew-anomaly)
-- [MVCC肥大化とVacuum枯渇 (MVCC Bloat & Vacuum Starvation)](#mvcc肥大化とvacuum枯渇-mvcc-bloat-vacuum-starvation)
 - [DDLロックキュー増幅 (DDL Lock Queue Amplification)](#ddlロックキュー増幅-ddl-lock-queue-amplification)
-- [ホットパーティション（キー偏り）ボトルネック (Hot Partition (Key Skew) Bottleneck)](#ホットパーティションキー偏りボトルネック-hot-partition-key-skew-bottleneck)
 - [コネクションプール枯渇とネスト取得デッドロック (Connection Pool Exhaustion & Nested Checkout Deadlock)](#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
-- [水平シャーディングパターン (Horizontal Sharding Pattern)](#水平シャーディングパターン-horizontal-sharding-pattern)
-- [インデックステーブルパターン (Index Table Pattern)](#インデックステーブルパターン-index-table-pattern)
 
 ---
 
@@ -103,7 +97,7 @@ tags:
 
 **タグ:** `backend` `database` `orm` `performance`
 
-**関連用語:** [DataLoaderバッチング](./api-design.md#dataloaderバッチング-dataloader-batching) · [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan)
+**関連用語:** [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan)
 
 ---
 
@@ -167,7 +161,7 @@ tags:
 
 **タグ:** `backend` `database` `migrations` `reliability`
 
-**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [原子的Upsert（ON CONFLICT / MERGE）](./database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [後方非互換ロールバック（スキーマ・バージョン不整合）](../devops/failure-modes-and-anti-patterns.md#後方非互換ロールバックスキーマバージョン不整合-non-backward-compatible-rollback-schema-version-skew) · [ワンオフ管理・マイグレーションプロセス](../devops/deployment-and-release.md#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes) · [テーブル切り捨てティアダウン](../testing/test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown)
+**関連用語:** [APIバージョニングとSunsetヘッダー](./api-design.md#apiバージョニングとsunsetヘッダー-api-versioning-sunset-headers) · [原子的Upsert（ON CONFLICT / MERGE）](./database-modeling.md#原子的upserton-conflict-merge-atomic-upsert-on-conflict-merge) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [ローリングアップデート](../devops/deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [後方非互換ロールバック（スキーマ・バージョン不整合）](../devops/failure-modes-and-anti-patterns.md#後方非互換ロールバックスキーマバージョン不整合-non-backward-compatible-rollback-schema-version-skew) · [ワンオフ管理・マイグレーションプロセス](../devops/deployment-and-release.md#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes) · [テーブル切り捨てティアダウン](../testing/test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown)
 
 ---
 
@@ -231,7 +225,7 @@ tags:
 
 **タグ:** `backend` `database` `performance` `analytics`
 
-**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
+**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning)
 
 ---
 
@@ -247,7 +241,7 @@ DBコネクションプールの `max`・`idleTimeoutMillis`・`connectionTimeou
 
 **タグ:** `backend` `database` `scalability` `reliability`
 
-**関連用語:** [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits) · [オブジェクトプール](../game-dev/mechanics.md#オブジェクトプール-object-pooling) · [バッキングサービスのアタッチドリソース化](../devops/deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [決定的バックエンドサブセッティング](../devops/containers-and-orchestration.md#決定的バックエンドサブセッティング-deterministic-backend-subsetting) · [フルメッシュ接続爆発（`M × N` スケーリング障壁）](../devops/failure-modes-and-anti-patterns.md#フルメッシュ接続爆発m-n-スケーリング障壁-full-mesh-connection-explosion-m-n-scaling-wall) · [プールサイズ1テスト（リソースリーク検出）](../testing/reliability-and-test-quality.md#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)
+**関連用語:** [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [オブジェクトプール](../game-dev/mechanics.md#オブジェクトプール-object-pooling) · [バッキングサービスのアタッチドリソース化](../devops/deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [プールサイズ1テスト（リソースリーク検出）](../testing/reliability-and-test-quality.md#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)
 
 ---
 
@@ -264,38 +258,6 @@ DBコネクションプールの `max`・`idleTimeoutMillis`・`connectionTimeou
 **タグ:** `backend` `database` `concurrency`
 
 **関連用語:** [べき等性](./api-design.md#べき等性-idempotency) · [楽観的ロック](./database-modeling.md#楽観的ロック-optimistic-locking) · [決定論的並行テスト](../testing/reliability-and-test-quality.md#決定論的並行テスト-deterministic-concurrency-testing)
-
----
-
-## リードレプリカルーティングと遅延対策 (Read Replica Routing & Lag Handling)
-
-参照負荷を非同期リードレプリカへ逃がしつつ、直後の自己書き込み読み取り（Read-Your-Own-Writes）はプライマリへ戻すかLSNを追跡してレプリケーション遅延による不整合を防ぐ設計。
-
-**プロンプト例:**
-
-```text
-DBクライアントにプライマリ/レプリカルーティングを導入し、一覧・分析クエリはリードレプリカへ振り分けつつ、ユーザーの更新直後5秒間はプライマリ固定にして自己書き込みの一貫性を保証してください。
-```
-
-**タグ:** `backend` `database` `scalability`
-
-**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view)
-
----
-
-## リレーショナル×JSONBハイブリッドスキーマ (Hybrid Relational-JSONB Schema)
-
-主キー・外部キー・高頻度検索列は型付きSQLカラムに保持しつつ、可変・疎な属性をバリデーション付き `JSONB` とGIN/式インデックスで扱う実践的モデリング。
-
-**プロンプト例:**
-
-```text
-`catalog_items` を `(id, tenant_id, sku, price_cents)` の型付きカラムと、`jsonb_path_ops` のGINインデックスおよびCHECK制約を備えた `attributes JSONB` 列のハイブリッド構造で設計してください。
-```
-
-**タグ:** `backend` `database` `modeling` `indexing`
-
-**関連用語:** [複合インデックス（左端一致の原則）](./database-modeling.md#複合インデックス左端一致の原則-composite-index-leftmost-prefix) · [構造化クエリフィルタリング＆ソート](./api-design.md#構造化クエリフィルタリングソート-structured-query-filtering-sorting) · [タイプオブジェクト・パターン（データ駆動アーキタイプ）](../game-dev/engine-architecture.md#タイプオブジェクトパターンデータ駆動アーキタイプ-type-object-pattern-data-driven-archetypes)
 
 ---
 
@@ -331,22 +293,6 @@ DBクライアントにプライマリ/レプリカルーティングを導入�
 
 ---
 
-## MVCC肥大化とVacuum枯渇 (MVCC Bloat & Vacuum Starvation)
-
-長時間実行や `idle in transaction` のセッションがMVCCのスナップショット基準点を固定してしまい、autovacuumが不要タプルを回収できなくなってテーブル・インデックス肥大化やトランザクションID周回リスクを引き起こす障害。
-
-**プロンプト例:**
-
-```text
-PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。外部HTTP呼び出しをトランザクション外へ移し、`idle_in_transaction_session_timeout = '15s'` を設定し、一括更新を1,000行バッチに分割してください。
-```
-
-**タグ:** `backend` `database` `performance` `failure-mode`
-
-**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [トランザクション分離レベル](./database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [タイムアウトとデッドライン伝播](./concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [コネクションプール枯渇とネスト取得デッドロック](./database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock) · [ソーク（耐久）テスト](../testing/reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing)
-
----
-
 ## DDLロックキュー増幅 (DDL Lock Queue Amplification)
 
 1件の遅いクエリの完了を待って `ACCESS EXCLUSIVE` ロック待ちになった `ALTER TABLE` が、後続の通常の読み書きクエリすべてをロックキュー後方に詰まらせ、DDL自体は数ミリ秒でも全サービスを停止させてしまうマイグレーション障害。
@@ -363,22 +309,6 @@ PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。
 
 ---
 
-## ホットパーティション（キー偏り）ボトルネック (Hot Partition (Key Skew) Bottleneck)
-
-シャーディングDB・キャッシュ・Kafkaトピックで、巨大テナントや人気アカウント、単調増加タイムスタンプなど特定のパーティションキーに負荷が集中し、クラスタ全体は余力があるのに単一ノードだけ飽和するスケーリング障害。
-
-**プロンプト例:**
-
-```text
-`events` のKafkaトピックとDynamoDBテーブルのホットパーティション偏りを解消してください。高トラフィックテナントのキーにソルト（`tenantId#0..15`）を付与して分散書き込み・集約読み取りするか、専用シャードへ分離してください。
-```
-
-**タグ:** `backend` `database` `scaling` `failure-mode`
-
-**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern)
-
----
-
 ## コネクションプール枯渇とネスト取得デッドロック (Connection Pool Exhaustion & Nested Checkout Deadlock)
 
 遅い外部I/O中にDB接続を保持し続ける、例外時に返却漏れする、あるいは進行中トランザクション内で同じプールから2本目の接続をネスト取得することでプールが枯渇し、並列数がプール上限に達した瞬間に必ずデッドロックするアンチパターン。
@@ -391,36 +321,4 @@ PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。
 
 **タグ:** `backend` `database` `concurrency` `anti-pattern`
 
-**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [デッドロック防止と正規ロック順序](./concurrency-resilience.md#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering) · [MVCC肥大化とVacuum枯渇](./database-modeling.md#mvcc肥大化とvacuum枯渇-mvcc-bloat-vacuum-starvation) · [Conntrack枯渇と `ndots:5` DNS増幅](../devops/failure-modes-and-anti-patterns.md#conntrack枯渇と-ndots5-dns増幅-conntrack-exhaustion-ndots5-dns-amplification) · [決定的バックエンドサブセッティング](../devops/containers-and-orchestration.md#決定的バックエンドサブセッティング-deterministic-backend-subsetting) · [フルメッシュ接続爆発（`M × N` スケーリング障壁）](../devops/failure-modes-and-anti-patterns.md#フルメッシュ接続爆発m-n-スケーリング障壁-full-mesh-connection-explosion-m-n-scaling-wall) · [プールサイズ1テスト（リソースリーク検出）](../testing/reliability-and-test-quality.md#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)
-
----
-
-## 水平シャーディングパターン (Horizontal Sharding Pattern)
-
-シャードキーとルックアップ・レンジ・ハッシュのいずれかのルーティング戦略を用いてデータを複数の独立したDBインスタンス（シャード）へ水平分割し、単一ノードの書き込み性能と容量限界を超える設計パターン。
-
-**プロンプト例:**
-
-```text
-`tenant_events` 向けに `tenant_id` をキーとしたルックアップ型シャードマップの水平シャーディング層を設計し、単一テナントのクエリを担当シャードへ直接ルーティングしつつRepository層でクロスシャードJOINを禁止してください。
-```
-
-**タグ:** `backend` `database` `scalability` `distributed-systems`
-
-**関連用語:** [テーブルパーティショニング](./database-modeling.md#テーブルパーティショニング-table-partitioning) · [ホットパーティション（キー偏り）ボトルネック](./database-modeling.md#ホットパーティションキー偏りボトルネック-hot-partition-key-skew-bottleneck) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling) · [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [Kubernetes Operatorパターン（CRD＋コントローラー）](../devops/containers-and-orchestration.md#kubernetes-operatorパターンcrdコントローラー-kubernetes-operator-pattern-crd-controller) · [自動バックアップリストア検証（データ整合性訓練）](../devops/observability-and-sre.md#自動バックアップリストア検証データ整合性訓練-automated-backup-restore-verification-data-integrity-drill)
-
----
-
-## インデックステーブルパターン (Index Table Pattern)
-
-ネイティブなセカンダリインデックスを持たないKVS・ワイドカラム・シャードDBにおいて、代替検索キーごとの専用ルックアップテーブルを別途維持し、書き込み増幅と引き換えに予測可能なO(1)読み取りを実現する手法。
-
-**プロンプト例:**
-
-```text
-DynamoDBの `orders` テーブルにインデックステーブルパターンを実装してください。DynamoDB Streams経由で `orders_by_customer_status` ルックアップテーブルを同期維持し、`(customer_id, status)` 検索でのフルスキャンをなくしてください。
-```
-
-**タグ:** `backend` `database` `performance`
-
-**関連用語:** [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view) · [カバリングインデックス（Index-Only Scan）](./database-modeling.md#カバリングインデックスindex-only-scan-covering-index-index-only-scan) · [CQRS（コマンドクエリ責務分離）](./system-architecture.md#cqrsコマンドクエリ責務分離-cqrs-command-query-responsibility-segregation) · [水平シャーディングパターン](./database-modeling.md#水平シャーディングパターン-horizontal-sharding-pattern)
+**関連用語:** [コネクションプーリング](./database-modeling.md#コネクションプーリング-connection-pooling) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [デッドロック防止と正規ロック順序](./concurrency-resilience.md#デッドロック防止と正規ロック順序-deadlock-prevention-canonical-lock-ordering) · [プールサイズ1テスト（リソースリーク検出）](../testing/reliability-and-test-quality.md#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)

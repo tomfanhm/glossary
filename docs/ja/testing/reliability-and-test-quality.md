@@ -16,7 +16,6 @@ tags:
 
 ## このページの用語
 
-- [フレーキーテスト隔離（Quarantine） (Flaky Test Quarantine)](#フレーキーテスト隔離quarantine-flaky-test-quarantine)
 - [テスト実行順のランダム化 (Test Order Randomization)](#テスト実行順のランダム化-test-order-randomization)
 - [決定論的並行テスト (Deterministic Concurrency Testing)](#決定論的並行テスト-deterministic-concurrency-testing)
 - [データ競合検出 (Data Race Detection)](#データ競合検出-data-race-detection)
@@ -24,8 +23,6 @@ tags:
 - [スパイクテスト (Spike Testing)](#スパイクテスト-spike-testing)
 - [ストレス／ブレークポイントテスト (Stress & Breakpoint Testing)](#ストレスブレークポイントテスト-stress-breakpoint-testing)
 - [ブランチ／条件カバレッジ (Branch & Condition Coverage)](#ブランチ条件カバレッジ-branch-condition-coverage)
-- [テスト影響分析（TIA） (Test Impact Analysis (TIA))](#テスト影響分析tia-test-impact-analysis-tia)
-- [並列テストシャーディング (Parallel Test Sharding)](#並列テストシャーディング-parallel-test-sharding)
 - [スモークテストスイート (Smoke Test Suite)](#スモークテストスイート-smoke-test-suite)
 - [回帰テストガード (Regression Test Guard)](#回帰テストガード-regression-test-guard)
 - [テストオラクル設計 (Test Oracle Design)](#テストオラクル設計-test-oracle-design)
@@ -38,22 +35,6 @@ tags:
 - [しきい値テスト（スレッショルドテスト） (Threshold Test)](#しきい値テストスレッショルドテスト-threshold-test)
 - [プールサイズ1テスト（リソースリーク検出） (Single-Slot Resource Pool Testing)](#プールサイズ1テストリソースリーク検出-single-slot-resource-pool-testing)
 - [自動ティアダウン (Automated Teardown)](#自動ティアダウン-automated-teardown)
-
----
-
-## フレーキーテスト隔離（Quarantine） (Flaky Test Quarantine)
-
-非決定的に失敗するテストを修正期限付きでマージ非ブロッキングの隔離スイートへ退避し、CIへの信頼低下や思考停止のリラン習慣を防ぐ運用パターン。
-
-**プロンプト例:**
-
-```text
-断続的に落ちるWebSocket再接続テストに `@quarantine` とIssue #482を付与し、CIでは非ブロッキングジョブで失敗率を集計しつつ20回連続実行して根本原因を特定してください。
-```
-
-**タグ:** `testing` `flakiness` `ci`
-
-**関連用語:** [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [非同期ポーリングアサーション](./test-doubles-and-isolation.md#非同期ポーリングアサーション-async-polling-assertion-awaitility) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [マージキュー](../devops/ci-cd-pipelines.md#マージキュー-merge-queue) · [トランクベース開発](../devops/ci-cd-pipelines.md#トランクベース開発-trunk-based-development) · [Pass@k と Pass^k 信頼性指標](../ai-engineering/evaluation-and-guardrails.md#passk-と-passk-信頼性指標-passk-passk-reliability) · [プッシュオングリーン継続リリース（Push-on-Green）](../devops/ci-cd-pipelines.md#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release) · [エラーバジェットポリシーと自動リリース凍結ゲート](../devops/observability-and-sre.md#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -117,7 +98,7 @@ Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を�
 
 **タグ:** `testing` `performance` `reliability`
 
-**関連用語:** [メモリ／リソースリークテスト](./reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
+**関連用語:** [メモリ／リソースリークテスト](./reliability-and-test-quality.md#メモリリソースリークテスト-memory-resource-leak-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [コネクションプール枯渇とネスト取得デッドロック](../backend/database-modeling.md#コネクションプール枯渇とネスト取得デッドロック-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -133,7 +114,7 @@ Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を�
 
 **タグ:** `testing` `performance` `scalability`
 
-**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [4つのゴールデンシグナル](../devops/observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure)
+**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [ストレス／ブレークポイントテスト](./reliability-and-test-quality.md#ストレスブレークポイントテスト-stress-breakpoint-testing) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [4つのゴールデンシグナル](../devops/observability-and-sre.md#4つのゴールデンシグナル-four-golden-signals) · [ロードシェディング（負荷制限・間引き）](../backend/concurrency-resilience.md#ロードシェディング負荷制限間引き-load-shedding) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure)
 
 ---
 
@@ -149,7 +130,7 @@ Vitestでテスト実行順のランダム化（`sequence.shuffle: true`）を�
 
 **タグ:** `testing` `performance` `capacity`
 
-**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits)
+**関連用語:** [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [USEメソッド（Utilization・Saturation・Errors）](../devops/observability-and-sre.md#useメソッドutilizationsaturationerrors-use-method-utilization-saturation-errors)
 
 ---
 
@@ -169,38 +150,6 @@ Vitest／Istanbulのカバレッジ閾値で `src/domain/` に90%以上のブラ
 
 ---
 
-## テスト影響分析（TIA） (Test Impact Analysis (TIA))
-
-依存グラフやテスト別カバレッジマップを用いて差分から影響を受けるテストだけを選別実行し、PRのCIフィードバックを大幅に高速化する手法（mainでは全件実行を維持）。
-
-**プロンプト例:**
-
-```text
-PRチェックにVitestの `--changed origin/main` によるテスト影響分析（TIA）を導入して影響範囲のみ高速検証し、マージキューと夜間ビルドでは全テストを実行する構成にしてください。
-```
-
-**タグ:** `testing` `ci` `performance`
-
-**関連用語:** [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [スモークテストスイート](./reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [モノレポ影響範囲実行](../devops/ci-cd-pipelines.md#モノレポ影響範囲実行-monorepo-affected-target-execution) · [パスフィルタートリガー](../devops/ci-cd-pipelines.md#パスフィルタートリガー-path-filtered-triggers)
-
----
-
-## 並列テストシャーディング (Parallel Test Sharding)
-
-大規模テストスイートを（過去の実行時間などで均等化して）複数CIワーカーへ分割並列実行し、テストを間引かずにCIの壁時計時間を線形に短縮する手法。
-
-**プロンプト例:**
-
-```text
-PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列シャードに分割し、完了後にblobレポートを統合しつつ各シャードが独立したテストテナントを使うようにしてください。
-```
-
-**タグ:** `testing` `ci` `scalability`
-
-**関連用語:** [テスト影響分析（TIA）](./reliability-and-test-quality.md#テスト影響分析tia-test-impact-analysis-tia) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [ビルドマトリックス](../devops/ci-cd-pipelines.md#ビルドマトリックス-build-matrix)
-
----
-
 ## スモークテストスイート (Smoke Test Suite)
 
 デプロイ直後に本番トラフィックを流す前に実行する超軽量・高速（60秒未満）な疎通テスト群。起動・設定読込・DB接続・主要エンドポイント応答の致命的破綻を即座に検知する。
@@ -213,7 +162,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `deployment` `ci`
 
-**関連用語:** [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release) · [自動カナリア分析（ACA）](../devops/ci-cd-pipelines.md#自動カナリア分析aca-automated-canary-analysis-aca) · [プッシュオングリーン継続リリース（Push-on-Green）](../devops/ci-cd-pipelines.md#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release) · [症状ベースアラート（ブラックボックス／ホワイトボックス分離）](../devops/observability-and-sre.md#症状ベースアラートブラックボックスホワイトボックス分離-symptom-based-alerting-black-box-vs-white-box)
+**関連用語:** [外形監視（シンセティックモニタリング）](../devops/observability-and-sre.md#外形監視シンセティックモニタリング-synthetic-monitoring) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [ブルーグリーンデプロイメント](../devops/deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release) · [プッシュオングリーン継続リリース（Push-on-Green）](../devops/ci-cd-pipelines.md#プッシュオングリーン継続リリースpush-on-green-push-on-green-continuous-release) · [症状ベースアラート（ブラックボックス／ホワイトボックス分離）](../devops/observability-and-sre.md#症状ベースアラートブラックボックスホワイトボックス分離-symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -229,7 +178,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `bug-fix` `workflow`
 
-**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [評価駆動開発（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評価駆動開発eval-driven-development-eval-driven-development-edd) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [本番トレース評価フライホイール（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel) · [エラーバジェットポリシーと自動リリース凍結ゲート](../devops/observability-and-sre.md#エラーバジェットポリシーと自動リリース凍結ゲート-error-budget-policy-automated-release-freeze)
+**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [反例の縮小（シュリンキング）](./boundary-and-contract-testing.md#反例の縮小シュリンキング-counterexample-shrinking) · [評価ゲート型CI/CD](../ai-engineering/evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [評価駆動開発（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評価駆動開発eval-driven-development-eval-driven-development-edd) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [本番トレース評価フライホイール（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel)
 
 ---
 
@@ -245,7 +194,7 @@ PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列
 
 **タグ:** `testing` `specification` `verification`
 
-**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM評価者バイアス（位置・冗長性・自己選好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [階層型評価グレーダー（Code・Model・Human）](../ai-engineering/evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human) · [評価トランスクリプト監査とグレーダー較正（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration)
+**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [差分テスト（Differential Testing）](./boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM評価者バイアス（位置・冗長性・自己選好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [階層型評価グレーダー（Code・Model・Human）](../ai-engineering/evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human)
 
 ---
 
@@ -357,7 +306,7 @@ CIパイプラインに `GET /v1/dashboard` のしきい値テスト（Threshold
 
 **タグ:** `testing` `performance` `ci-cd`
 
-**関連用語:** [回帰テストガード](./reliability-and-test-quality.md#回帰テストガード-regression-test-guard) · [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [スモークテストスイート](./reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [サービスレベル目標（SLO）](../devops/observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99) · [自動カナリア分析（ACA）](../devops/ci-cd-pipelines.md#自動カナリア分析aca-automated-canary-analysis-aca)
+**関連用語:** [回帰テストガード](./reliability-and-test-quality.md#回帰テストガード-regression-test-guard) · [ソーク（耐久）テスト](./reliability-and-test-quality.md#ソーク耐久テスト-soak-endurance-testing) · [スパイクテスト](./reliability-and-test-quality.md#スパイクテスト-spike-testing) · [スモークテストスイート](./reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [レイテンシヒストグラム分位点（p50/p95/p99）](../devops/observability-and-sre.md#レイテンシヒストグラム分位点p50p95p99-latency-histogram-percentiles-p50p95p99)
 
 ---
 

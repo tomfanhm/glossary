@@ -17,11 +17,6 @@ tags:
 ## Terms on This Page
 
 - [Stale Closure](#stale-closure)
-- [Concurrent UI Tearing](#concurrent-ui-tearing)
-- [Effect Cascade (Render-Effect Waterfall)](#effect-cascade-render-effect-waterfall)
-- [Inline Component Definition Anti-Pattern](#inline-component-definition-anti-pattern)
-- [Context Re-Render Blast Radius](#context-re-render-blast-radius)
-- [Zombie Child Problem](#zombie-child-problem)
 - [Optimistic Update Rollback Desync](#optimistic-update-rollback-desync)
 - [Double-Submit & Duplicate Mutation Race](#double-submit-duplicate-mutation-race)
 - [Stale Deployment Chunk Load Error](#stale-deployment-chunk-load-error)
@@ -32,7 +27,6 @@ tags:
 - [Mobile Viewport Height Trap (`100vh` vs `100dvh`)](#mobile-viewport-height-trap-100vh-vs-100dvh)
 - [Scroll Chaining & Background Scroll Bleed](#scroll-chaining-background-scroll-bleed)
 - [Theme & Auth Flicker (Client-Only Hydration Flash)](#theme-auth-flicker-client-only-hydration-flash)
-- [Synthetic Event Bubbling Across Portals](#synthetic-event-bubbling-across-portals)
 - [Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)](#div-soup-aria-over-engineering-first-rule-of-aria-violation)
 - [Third-Party Script Main-Thread Hijacking & Frontend SPOF](#third-party-script-main-thread-hijacking-frontend-spof)
 - [Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case)](#physical-css-text-expansion-breakage-i18nrtl-edge-case)
@@ -51,87 +45,7 @@ Audit `useAutoSave` for stale closures: replace the `setInterval` callback's dir
 
 **Tags:** `frontend` `state-management` `failure-mode`
 
-**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Request Cancellation (AbortController)](./state-and-data-fetching.md#request-cancellation-abortcontroller) · [Effect Cascade (Render-Effect Waterfall)](./failure-modes-and-anti-patterns.md#effect-cascade-render-effect-waterfall)
-
----
-
-## Concurrent UI Tearing
-
-A visual inconsistency in concurrent rendering where an external mutable store changes mid-render, causing different components in the same committed frame to display mismatched versions of the same state.
-
-**Prompt Example:**
-
-```text
-Eliminate concurrent UI tearing in our custom store hook by migrating manual `subscribe` + `useState` wiring to `useSyncExternalStore` with a cached immutable snapshot and a deterministic `getServerSnapshot`.
-```
-
-**Tags:** `frontend` `concurrency` `failure-mode`
-
-**Related Terms:** [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Selector-Based Subscriptions](./state-and-data-fetching.md#selector-based-subscriptions) · [Atomic State Management](./state-and-data-fetching.md#atomic-state-management)
-
----
-
-## Effect Cascade (Render-Effect Waterfall)
-
-An anti-pattern where reactive effects synchronize derived values or chain `setState` calls across multiple commit cycles, triggering redundant renders, intermediate inconsistent frames, and infinite update loops.
-
-**Prompt Example:**
-
-```text
-Refactor `CheckoutForm` to eliminate the effect cascade: remove the three chained `useEffect` hooks that sync `subtotal`, `tax`, and `isEligible`, and compute them synchronously as derived state during render.
-```
-
-**Tags:** `frontend` `rendering` `anti-pattern`
-
-**Related Terms:** [Derived State](./state-and-data-fetching.md#derived-state) · [Stale Closure](./failure-modes-and-anti-patterns.md#stale-closure) · [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization)
-
----
-
-## Inline Component Definition Anti-Pattern
-
-Defining a child component function inside a parent component's render body so its reference changes on every render, forcing full unmount/remount cycles that destroy DOM state, input focus, and CSS transitions.
-
-**Prompt Example:**
-
-```text
-Fix the input focus loss in `SettingsModal` by hoisting the inline `FieldRow` component definition out to module scope and passing callbacks via props so reconciliation preserves DOM node identity across renders.
-```
-
-**Tags:** `frontend` `rendering` `anti-pattern`
-
-**Related Terms:** [Reconciliation & Keyed Diffing](./rendering-and-architecture.md#reconciliation-keyed-diffing) · [Programmatic Focus Restoration](./accessibility-engineering.md#programmatic-focus-restoration) · [Memoization](./performance.md#memoization)
-
----
-
-## Context Re-Render Blast Radius
-
-Packing unrelated or high-frequency state (such as hover coordinates, form drafts, and auth user) into a single unsplit Context provider, forcing every consuming subtree to re-render whenever any field changes.
-
-**Prompt Example:**
-
-```text
-Shrink the context re-render blast radius in `AppProvider`: split static dispatch/actions from volatile state into separate providers, memoize provider values, or migrate hot fields like `activeTab` to a selector-based store.
-```
-
-**Tags:** `frontend` `state-management` `anti-pattern`
-
-**Related Terms:** [Selector-Based Subscriptions](./state-and-data-fetching.md#selector-based-subscriptions) · [Atomic State Management](./state-and-data-fetching.md#atomic-state-management) · [Memoization](./performance.md#memoization)
-
----
-
-## Zombie Child Problem
-
-A state-subscription race where a child component's store listener runs before its parent re-renders to unmount it after an entity is deleted, causing selectors to throw on missing records referenced by stale props.
-
-**Prompt Example:**
-
-```text
-Guard `TaskCard`'s store selector against the zombie child problem: return `null` safely when `state.tasksById[props.taskId]` is missing during deletion commits instead of dereferencing `task.title` directly.
-```
-
-**Tags:** `frontend` `state-management` `failure-mode`
-
-**Related Terms:** [Normalized State Shape](./state-and-data-fetching.md#normalized-state-shape) · [Selector-Based Subscriptions](./state-and-data-fetching.md#selector-based-subscriptions) · [Concurrent UI Tearing](./failure-modes-and-anti-patterns.md#concurrent-ui-tearing)
+**Related Terms:** [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Request Cancellation (AbortController)](./state-and-data-fetching.md#request-cancellation-abortcontroller)
 
 ---
 
@@ -179,7 +93,7 @@ Add a bounded recovery handler for stale deployment chunk load errors: catch `Ch
 
 **Tags:** `frontend` `bundling` `failure-mode`
 
-**Related Terms:** [Code Splitting](./performance.md#code-splitting) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew)
+**Related Terms:** [Code Splitting](./performance.md#code-splitting) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew)
 
 ---
 
@@ -195,7 +109,7 @@ Make the dashboard bfcache-compatible: replace `unload` with `pagehide`, close o
 
 **Tags:** `frontend` `browser` `edge-case`
 
-**Related Terms:** [Resilient WebSocket Client](./state-and-data-fetching.md#resilient-websocket-client) · [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Predictive Back Navigation](../ui-ux/interaction-patterns.md#predictive-back-navigation) · [Cross-Site Leaks (XS-Leaks)](../security/failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks)
+**Related Terms:** [Resilient WebSocket Client](./state-and-data-fetching.md#resilient-websocket-client) · [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Cross-Site Leaks (XS-Leaks)](../security/failure-modes-and-anti-patterns.md#cross-site-leaks-xs-leaks)
 
 ---
 
@@ -291,23 +205,7 @@ Eliminate the dark-mode theme flicker and auth flash: inject a tiny blocking `<h
 
 **Tags:** `frontend` `ssr` `failure-mode`
 
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner) · [Dynamic Color & Tonal Palettes](../ui-ux/information-architecture-and-systems.md#dynamic-color-tonal-palettes) · [Cookie Prefixes (`__Host-` & `__Secure-`)](../security/web-and-api-defense.md#cookie-prefixes-host--secure-)
-
----
-
-## Synthetic Event Bubbling Across Portals
-
-A framework edge case where clicks inside a modal or popover portaled to `document.body` still bubble up the virtual component tree, unexpectedly triggering ancestor `onClick` handlers such as clickable cards or dismiss backdrops.
-
-**Prompt Example:**
-
-```text
-Fix the bug where clicking inside the portaled `ConfirmDeleteDialog` navigates the parent `ProjectCard`: stop synthetic event propagation at the dialog root or hoist the portal trigger out of the card's `onClick` container.
-```
-
-**Tags:** `frontend` `events` `edge-case`
-
-**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [Stacking Context Isolation](./rendering-and-architecture.md#stacking-context-isolation) · [Native Popover & `<dialog>` Top Layer](./accessibility-engineering.md#native-popover-dialog-top-layer) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap)
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner) · [Cookie Prefixes (`__Host-` & `__Secure-`)](../security/web-and-api-defense.md#cookie-prefixes-host--secure-)
 
 ---
 

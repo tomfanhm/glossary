@@ -20,24 +20,16 @@ tags:
 - [Canary Release](#canary-release)
 - [Rolling Update](#rolling-update)
 - [Feature Flags](#feature-flags)
-- [Traffic Shadowing](#traffic-shadowing)
 - [Immutable Infrastructure](#immutable-infrastructure)
-- [GitOps](#gitops)
 - [Infrastructure Drift Detection](#infrastructure-drift-detection)
 - [Infrastructure as Code (IaC)](#infrastructure-as-code-iac)
-- [Remote State Locking](#remote-state-locking)
 - [Ephemeral Preview Environment](#ephemeral-preview-environment)
 - [Automated Rollback](#automated-rollback)
-- [Progressive Delivery](#progressive-delivery)
-- [Declarative Reconciliation Loop](#declarative-reconciliation-loop)
 - [Zero-Downtime Deployment](#zero-downtime-deployment)
-- [Helm Chart Templating](#helm-chart-templating)
-- [Kustomize Overlays](#kustomize-overlays)
 - [Environment-Injected Configuration (12-Factor Config)](#environment-injected-configuration-12-factor-config)
 - [Backing Services as Attached Resources](#backing-services-as-attached-resources)
 - [Dev/Prod Environment Parity](#devprod-environment-parity)
 - [One-Off Admin & Migration Processes](#one-off-admin-migration-processes)
-- [Internal Developer Platform (Platform Engineering Golden Paths)](#internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -69,7 +61,7 @@ Write an Argo Rollouts `Rollout` manifest for a canary release that shifts traff
 
 **Tags:** `devops` `deployment` `progressive-delivery` `release`
 
-**Related Terms:** [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Strangler Fig Pattern](../backend/system-architecture.md#strangler-fig-pattern) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Shadow Evaluation](../ai-engineering/evaluation-and-guardrails.md#shadow-evaluation)
+**Related Terms:** [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)
 
 ---
 
@@ -85,7 +77,7 @@ Configure the Kubernetes Deployment `strategy.rollingUpdate` with `maxSurge: 25%
 
 **Tags:** `devops` `deployment` `kubernetes` `zero-downtime`
 
-**Related Terms:** [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Readiness Probe](./containers-and-orchestration.md#readiness-probe) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Stale Deployment Chunk Load Error](../frontend/failure-modes-and-anti-patterns.md#stale-deployment-chunk-load-error)
+**Related Terms:** [Zero-Downtime Deployment](./deployment-and-release.md#zero-downtime-deployment) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Stale Deployment Chunk Load Error](../frontend/failure-modes-and-anti-patterns.md#stale-deployment-chunk-load-error)
 
 ---
 
@@ -101,23 +93,7 @@ Wrap the new recommendation engine behind an OpenFeature flag (`new-recommender-
 
 **Tags:** `devops` `release` `progressive-delivery` `decoupling`
 
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Traffic Shadowing](./deployment-and-release.md#traffic-shadowing) · [Graceful Degradation & Fallback](../backend/concurrency-resilience.md#graceful-degradation-fallback)
-
----
-
-## Traffic Shadowing
-
-Asynchronous mirroring of live production requests to a dark candidate service whose responses are discarded, validating real-world performance and behavior with zero user impact.
-
-**Prompt Example:**
-
-```text
-Configure an Istio `VirtualService` to mirror 10% of production `GET /v1/search` requests via traffic shadowing to `search-v2`, discarding mirrored responses while logging diff metrics.
-```
-
-**Tags:** `devops` `deployment` `testing` `networking`
-
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Strangler Fig Pattern](../backend/system-architecture.md#strangler-fig-pattern) · [Differential Testing](../testing/boundary-and-contract-testing.md#differential-testing) · [Shadow Evaluation](../ai-engineering/evaluation-and-guardrails.md#shadow-evaluation)
+**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Graceful Degradation & Fallback](../backend/concurrency-resilience.md#graceful-degradation-fallback)
 
 ---
 
@@ -133,23 +109,7 @@ Replace the Ansible in-place patching playbook with a Packer template that bakes
 
 **Tags:** `devops` `infrastructure` `reliability` `reproducibility`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Deployment Stamps Pattern](../backend/system-architecture.md#deployment-stamps-pattern)
-
----
-
-## GitOps
-
-Treat a Git repository as the single source of truth for declarative infrastructure and application state, with an in-cluster controller continuously syncing live clusters to match Git.
-
-**Prompt Example:**
-
-```text
-Set up an Argo CD `ApplicationSet` implementing GitOps with pull-based sync, automated pruning (`prune: true`), self-healing (`selfHeal: true`), and separate environment branches/overlays for staging and production.
-```
-
-**Tags:** `devops` `kubernetes` `deployment` `automation`
-
-**Related Terms:** [Declarative Reconciliation Loop](./deployment-and-release.md#declarative-reconciliation-loop) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Kustomize Overlays](./deployment-and-release.md#kustomize-overlays)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection)
 
 ---
 
@@ -165,7 +125,7 @@ Add a scheduled GitHub Actions workflow that runs `terraform plan -detailed-exit
 
 **Tags:** `devops` `iac` `reliability` `governance`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Declarative Reconciliation Loop](./deployment-and-release.md#declarative-reconciliation-loop) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac)
 
 ---
 
@@ -181,23 +141,7 @@ Structure this AWS VPC and RDS setup as reusable Terraform Infrastructure as Cod
 
 **Tags:** `devops` `iac` `automation` `reproducibility`
 
-**Related Terms:** [Remote State Locking](./deployment-and-release.md#remote-state-locking) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Deployment Stamps Pattern](../backend/system-architecture.md#deployment-stamps-pattern)
-
----
-
-## Remote State Locking
-
-Store IaC state in a versioned, encrypted remote backend with distributed mutual-exclusion locks so concurrent CI runs or engineers cannot corrupt shared infrastructure state.
-
-**Prompt Example:**
-
-```text
-Configure Terraform's S3 remote backend with server-side KMS encryption, S3 versioning, and native lockfile (`use_lockfile = true`) remote state locking so parallel CI runs fail fast instead of corrupting state.
-```
-
-**Tags:** `devops` `iac` `terraform` `concurrency`
-
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection)
+**Related Terms:** [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure)
 
 ---
 
@@ -213,7 +157,7 @@ Create a GitHub Actions workflow that provisions an ephemeral preview environmen
 
 **Tags:** `devops` `deployment` `preview` `automation`
 
-**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Broad-Stack Test](../testing/test-architecture.md#broad-stack-test) · [Component Test](../testing/test-architecture.md#component-test) · [Automated Teardown](../testing/reliability-and-test-quality.md#automated-teardown)
+**Related Terms:** [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Broad-Stack Test](../testing/test-architecture.md#broad-stack-test) · [Component Test](../testing/test-architecture.md#component-test) · [Automated Teardown](../testing/reliability-and-test-quality.md#automated-teardown)
 
 ---
 
@@ -229,39 +173,7 @@ Add automated rollback to our Argo Rollouts canary pipeline: query Prometheus ev
 
 **Tags:** `devops` `deployment` `reliability` `release`
 
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Circuit Breaker](../backend/api-design.md#circuit-breaker)
-
----
-
-## Progressive Delivery
-
-An umbrella release discipline combining canary traffic shifting, feature flags, automated metric analysis, and rollback loops to expose new changes gradually to expanding user segments.
-
-**Prompt Example:**
-
-```text
-Design a progressive delivery workflow for our checkout API: deploy dark behind a feature flag, enable for internal staff, run an automated 10% -> 50% -> 100% canary gated on checkout conversion and error metrics.
-```
-
-**Tags:** `devops` `deployment` `release` `automation`
-
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Feature Flags](./deployment-and-release.md#feature-flags) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Traffic Shadowing](./deployment-and-release.md#traffic-shadowing) · [Gateway Routing Pattern](../backend/api-design.md#gateway-routing-pattern)
-
----
-
-## Declarative Reconciliation Loop
-
-A control-plane loop that continuously observes actual cluster state, diffs it against the desired specification, and applies idempotent corrective actions until reality converges on intent.
-
-**Prompt Example:**
-
-```text
-Write a Kubernetes Operator controller in Go using `controller-runtime` that implements an idempotent declarative reconciliation loop for our `TenantDatabase` CRD, requeuing with exponential backoff on transient cloud API errors.
-```
-
-**Tags:** `devops` `kubernetes` `gitops` `automation`
-
-**Related Terms:** [GitOps](./deployment-and-release.md#gitops) · [Infrastructure Drift Detection](./deployment-and-release.md#infrastructure-drift-detection) · [Leader Election](../backend/concurrency-resilience.md#leader-election) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation)
+**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Circuit Breaker](../backend/api-design.md#circuit-breaker)
 
 ---
 
@@ -277,39 +189,7 @@ Audit our deployment pipeline for zero-downtime deployment gaps: verify `readine
 
 **Tags:** `devops` `deployment` `availability` `zero-downtime`
 
-**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [DDL Lock Queue Amplification](../backend/database-modeling.md#ddl-lock-queue-amplification) · [Geode Pattern](../backend/system-architecture.md#geode-pattern) · [Virtual Patching & Compensating Edge Controls](../security/hardening-and-supply-chain.md#virtual-patching-compensating-edge-controls) · [Incremental Static Regeneration (ISR)](../frontend/rendering-and-architecture.md#incremental-static-regeneration-isr) · [Service Worker Caching Strategies](../frontend/rendering-and-architecture.md#service-worker-caching-strategies)
-
----
-
-## Helm Chart Templating
-
-Package parameterized Kubernetes manifests as versioned Helm charts with JSON Schema `values.schema.json` validation so teams deploy consistent, repeatable workloads across clusters.
-
-**Prompt Example:**
-
-```text
-Create a production Helm chart for our API service with `_helpers.tpl` label templates, a `values.schema.json` enforcing required image digest and resource fields, and `helm template` lint checks.
-```
-
-**Tags:** `devops` `kubernetes` `packaging` `deployment`
-
-**Related Terms:** [Kustomize Overlays](./deployment-and-release.md#kustomize-overlays) · [GitOps](./deployment-and-release.md#gitops)
-
----
-
-## Kustomize Overlays
-
-Template-free Kubernetes manifest customization that layers environment-specific strategic merge patches (`dev`, `staging`, `prod`) on top of a clean shared `base/` directory.
-
-**Prompt Example:**
-
-```text
-Refactor our duplicated Kubernetes YAML folders into Kustomize overlays: put shared Deployment/Service manifests in `k8s/base/` and apply replica counts, ingress hosts, and resource patches in `k8s/overlays/staging` and `k8s/overlays/prod`.
-```
-
-**Tags:** `devops` `kubernetes` `gitops` `configuration`
-
-**Related Terms:** [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [GitOps](./deployment-and-release.md#gitops)
+**Related Terms:** [Rolling Update](./deployment-and-release.md#rolling-update) · [Blue-Green Deployment](./deployment-and-release.md#blue-green-deployment) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Graceful Shutdown](../backend/concurrency-resilience.md#graceful-shutdown) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation) · [DDL Lock Queue Amplification](../backend/database-modeling.md#ddl-lock-queue-amplification) · [Service Worker Caching Strategies](../frontend/rendering-and-architecture.md#service-worker-caching-strategies)
 
 ---
 
@@ -325,7 +205,7 @@ Refactor our app configuration to follow 12-Factor environment-injected config: 
 
 **Tags:** `devops` `twelve-factor` `configuration` `release-management`
 
-**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Runtime Secrets Injection](../security/cryptography-and-secrets.md#runtime-secrets-injection) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation)
+**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Runtime Secrets Injection](../security/cryptography-and-secrets.md#runtime-secrets-injection) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Zero-Downtime Secret Rotation](../security/cryptography-and-secrets.md#zero-downtime-secret-rotation)
 
 ---
 
@@ -341,7 +221,7 @@ Decouple our storage and queue layers to treat backing services as attached reso
 
 **Tags:** `devops` `twelve-factor` `architecture` `cloud-native`
 
-**Related Terms:** [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Stateless Share-Nothing Process Architecture](./containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Dynamic Service Discovery & Endpoint Resolution](./containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Connection Pooling](../backend/database-modeling.md#connection-pooling) · [External Configuration Store Pattern](../backend/system-architecture.md#external-configuration-store-pattern)
+**Related Terms:** [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Stateless Share-Nothing Process Architecture](./containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Connection Pooling](../backend/database-modeling.md#connection-pooling)
 
 ---
 
@@ -357,7 +237,7 @@ Enforce dev/prod parity in our repository: replace the local SQLite and in-memor
 
 **Tags:** `devops` `twelve-factor` `containers` `developer-experience`
 
-**Related Terms:** [Backing Services as Attached Resources](./deployment-and-release.md#backing-services-as-attached-resources) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Test-DB Dialect Parity Gap](../testing/failure-modes-and-anti-patterns.md#test-db-dialect-parity-gap) · [Ephemeral Preview Environment](./deployment-and-release.md#ephemeral-preview-environment) · [Database Sandbox](../testing/test-doubles-and-isolation.md#database-sandbox) · [Chained Tests (Interacting Tests)](../testing/failure-modes-and-anti-patterns.md#chained-tests-interacting-tests)
+**Related Terms:** [Backing Services as Attached Resources](./deployment-and-release.md#backing-services-as-attached-resources) · [Test-DB Dialect Parity Gap](../testing/failure-modes-and-anti-patterns.md#test-db-dialect-parity-gap) · [Ephemeral Preview Environment](./deployment-and-release.md#ephemeral-preview-environment) · [Database Sandbox](../testing/test-doubles-and-isolation.md#database-sandbox) · [Chained Tests (Interacting Tests)](../testing/failure-modes-and-anti-patterns.md#chained-tests-interacting-tests)
 
 ---
 
@@ -373,20 +253,4 @@ Move Prisma/Flyway migrations out of the container entrypoint into a dedicated K
 
 **Tags:** `devops` `twelve-factor` `kubernetes` `deployment`
 
-**Related Terms:** [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Init Container](./containers-and-orchestration.md#init-container) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
-
----
-
-## Internal Developer Platform (Platform Engineering Golden Paths)
-
-Build self-service, opinionated "golden path" templates and abstractions (service scaffolding, pre-wired CI/CD, observability, compliant IaC modules) so product teams provision and operate production services without manually stitching low-level cloud primitives.
-
-**Prompt Example:**
-
-```text
-Create a Backstage Software Template and reusable Terraform/Helm golden-path module for our Internal Developer Platform that scaffolds a new Node.js microservice with pre-wired OTel tracing, GitOps Argo CD manifest, NetworkPolicy, and SLO burn-rate alerts in one self-service form.
-```
-
-**Tags:** `devops` `platform-engineering` `cloud-native` `developer-experience`
-
-**Related Terms:** [GitOps](./deployment-and-release.md#gitops) · [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Helm Chart Templating](./deployment-and-release.md#helm-chart-templating) · [Kubernetes Operator Pattern (CRD + Controller)](./containers-and-orchestration.md#kubernetes-operator-pattern-crd-controller) · [Test Harness](../testing/test-architecture.md#test-harness)
+**Related Terms:** [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)

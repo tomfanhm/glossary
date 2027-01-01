@@ -44,7 +44,6 @@ tags:
 - [第三方元件外觀模式（Facade） (Third-Party Facade Pattern)](#第三方元件外觀模式facade-third-party-facade-pattern)
 - [互動時動態載入（Import on Interaction） (Import on Interaction)](#互動時動態載入import-on-interaction-import-on-interaction)
 - [可見時動態載入（Import on Visibility） (Import on Visibility)](#可見時動態載入import-on-visibility-import-on-visibility)
-- [PRPL 效能架構模式 (PRPL Pattern)](#prpl-效能架構模式-prpl-pattern)
 
 ---
 
@@ -60,7 +59,7 @@ tags:
 
 **標籤:** `frontend` `state-management` `perceived-performance`
 
-**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [可復原操作](../ui-ux/interaction-patterns.md#可復原操作-undoable-action) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [客戶端預測](../game-dev/networking.md#客戶端預測-client-side-prediction) · [預測性輸出（Predicted Outputs）](../ai-engineering/llm-integration.md#預測性輸出predicted-outputs-predicted-outputs) · [混合狀態同步（輸入預測＋權威狀態校正）](../game-dev/networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction)
+**相關術語:** [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [冪等性](../backend/api-design.md#冪等性-idempotency) · [可復原操作](../ui-ux/interaction-patterns.md#可復原操作-undoable-action) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [客戶端預測](../game-dev/networking.md#客戶端預測-client-side-prediction) · [混合狀態同步（輸入預測＋權威狀態校正）](../game-dev/networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -348,7 +347,7 @@ tags:
 
 **標籤:** `frontend` `animation` `rendering`
 
-**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [requestAnimationFrame 排程](./performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [動態編排](../ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [容器變形轉場](../ui-ux/interaction-patterns.md#容器變形轉場-container-transform-transition)
+**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [requestAnimationFrame 排程](./performance.md#requestanimationframe-排程-requestanimationframe-scheduling) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [動態編排](../ui-ux/information-architecture-and-systems.md#動態編排-motion-choreography) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling)
 
 ---
 
@@ -396,7 +395,7 @@ tags:
 
 **標籤:** `frontend` `observability` `core-web-vitals`
 
-**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [主執行緒讓出（`scheduler.yield()`）](./performance.md#主執行緒讓出scheduleryield-main-thread-yielding-scheduleryield) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](./failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation)
+**相關術語:** [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [主執行緒讓出（`scheduler.yield()`）](./performance.md#主執行緒讓出scheduleryield-main-thread-yielding-scheduleryield) · [幀時間預算與火焰圖剖析](../game-dev/rendering.md#幀時間預算與火焰圖剖析-frame-budget-flamegraph-profiling) · [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF）](./failure-modes-and-anti-patterns.md#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof)
 
 ---
 
@@ -412,7 +411,7 @@ tags:
 
 **標籤:** `frontend` `network` `loading`
 
-**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [LCP 四階段拆解優化](./performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](../security/web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp) · [ETag 與條件式請求](../backend/api-design.md#etag-與條件式請求-etag-conditional-requests) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing)
+**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [LCP 四階段拆解優化](./performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [跨來源隔離標頭（`COOP`、`COEP`、`CORP`）](../security/web-and-api-defense.md#跨來源隔離標頭coopcoepcorp-cross-origin-isolation-coop-coep-corp) · [ETag 與條件式請求](../backend/api-design.md#etag-與條件式請求-etag-conditional-requests)
 
 ---
 
@@ -493,19 +492,3 @@ tags:
 **標籤:** `frontend` `bundling` `loading`
 
 **相關術語:** [程式碼分割](./performance.md#程式碼分割-code-splitting) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [互動時動態載入（Import on Interaction）](./performance.md#互動時動態載入import-on-interaction-import-on-interaction) · [漸進式水合（Progressive Hydration）](./rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
-
----
-
-## PRPL 效能架構模式 (PRPL Pattern)
-
-打造高速網頁應用的交付藍圖：預載（Preload）關鍵資源、盡速渲染（Render）初始路由、透過 Service Worker 預先快取（Pre-cache）其餘資源，並延遲載入（Lazy-load）非關鍵路由。
-
-**Prompt 範例:**
-
-```text
-請依 PRPL 模式檢視 PWA 商店架構：預載首屏 LCP 資源與外殼套件、以最小 JS 渲染初始路由、在 Service Worker 預先快取次要路由區塊，並延遲載入結帳模組。
-```
-
-**標籤:** `frontend` `architecture` `loading`
-
-**相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [Service Worker 快取策略](./rendering-and-architecture.md#service-worker-快取策略-service-worker-caching-strategies) · [關鍵渲染路徑與阻塞渲染控制](./rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [管線產物與相依快取](../devops/ci-cd-pipelines.md#管線產物與相依快取-pipeline-artifact-dependency-caching)

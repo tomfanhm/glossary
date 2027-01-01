@@ -107,7 +107,7 @@ Replace the hard-coded enemy subclass hierarchy with a Type Object pattern: crea
 
 **Tags:** `game-dev` `architecture` `data-driven`
 
-**Related Terms:** [Entity-Component-System (ECS)](./mechanics.md#entity-component-system-ecs) · [Flyweight Intrinsic/Extrinsic Split](./engine-architecture.md#flyweight-intrinsicextrinsic-split) · [Subclass Sandbox Pattern](./engine-architecture.md#subclass-sandbox-pattern) · [Hybrid Relational-JSONB Schema](../backend/database-modeling.md#hybrid-relational-jsonb-schema)
+**Related Terms:** [Entity-Component-System (ECS)](./mechanics.md#entity-component-system-ecs) · [Flyweight Intrinsic/Extrinsic Split](./engine-architecture.md#flyweight-intrinsicextrinsic-split) · [Subclass Sandbox Pattern](./engine-architecture.md#subclass-sandbox-pattern)
 
 ---
 

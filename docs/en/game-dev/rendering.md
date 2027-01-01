@@ -27,7 +27,6 @@ tags:
 - [Shader Variant Stripping & PSO Prewarming](#shader-variant-stripping-pso-prewarming)
 - [Depth Prepass (Early-Z)](#depth-prepass-early-z)
 - [GPU Compute Particles](#gpu-compute-particles)
-- [Render Graph (Frame Graph)](#render-graph-frame-graph)
 - [Temporal Anti-Aliasing (TAA)](#temporal-anti-aliasing-taa)
 - [Swapchain Buffering & Frame Pacing](#swapchain-buffering-frame-pacing)
 - [Structure of Arrays (SoA)](#structure-of-arrays-soa)
@@ -129,7 +128,7 @@ Upgrade the renderer from naive forward lighting to clustered Forward+: run a de
 
 **Tags:** `game-dev` `rendering` `shaders`
 
-**Related Terms:** [Depth Prepass (Early-Z)](./rendering.md#depth-prepass-early-z) · [Render Graph (Frame Graph)](./rendering.md#render-graph-frame-graph)
+**Related Terms:** [Depth Prepass (Early-Z)](./rendering.md#depth-prepass-early-z)
 
 ---
 
@@ -145,7 +144,7 @@ Implement an HDR post-processing pipeline using `RGBA16F` ping-pong framebuffers
 
 **Tags:** `game-dev` `rendering` `shaders`
 
-**Related Terms:** [Render Graph (Frame Graph)](./rendering.md#render-graph-frame-graph) · [Temporal Anti-Aliasing (TAA)](./rendering.md#temporal-anti-aliasing-taa)
+**Related Terms:** [Temporal Anti-Aliasing (TAA)](./rendering.md#temporal-anti-aliasing-taa)
 
 ---
 
@@ -210,22 +209,6 @@ Move the 100k-particle weather and explosion system to a GPU compute pipeline: m
 **Tags:** `game-dev` `rendering` `shaders` `performance`
 
 **Related Terms:** [Draw Call Batching & GPU Instancing](./rendering.md#draw-call-batching-gpu-instancing) · [Object Pooling](./mechanics.md#object-pooling) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations)
-
----
-
-## Render Graph (Frame Graph)
-
-Declaring every frame's render passes and their texture/buffer read-write dependencies as a Directed Acyclic Graph (DAG) so the engine automatically culls unused passes, inserts synchronization barriers, and aliases transient GPU memory.
-
-**Prompt Example:**
-
-```text
-Structure the renderer around a declarative Render Graph where each pass (`ShadowPass`, `ZPrepass`, `LightingPass`, `BloomPass`) declares its input/output attachments, allowing the compiler to cull dead passes and reuse transient render targets.
-```
-
-**Tags:** `game-dev` `rendering` `architecture`
-
-**Related Terms:** [Post-Processing Stack & Render Targets](./rendering.md#post-processing-stack-render-targets) · [Forward+ & Deferred Shading](./rendering.md#forward-deferred-shading)
 
 ---
 
@@ -321,4 +304,4 @@ Add a `dirty` boolean flag to scene-graph `Transform` nodes: mark a node and its
 
 **Tags:** `game-dev` `architecture` `performance`
 
-**Related Terms:** [Structure of Arrays (SoA)](./rendering.md#structure-of-arrays-soa) · [Render Graph (Frame Graph)](./rendering.md#render-graph-frame-graph) · [Memoization](../frontend/performance.md#memoization) · [Derived State](../frontend/state-and-data-fetching.md#derived-state)
+**Related Terms:** [Structure of Arrays (SoA)](./rendering.md#structure-of-arrays-soa) · [Memoization](../frontend/performance.md#memoization) · [Derived State](../frontend/state-and-data-fetching.md#derived-state)

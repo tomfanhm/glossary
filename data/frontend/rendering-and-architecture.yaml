@@ -16,7 +16,6 @@ terms:
       - ssr
       - rendering
     related:
-      - selective-hydration
       - streaming-ssr
       - islands-architecture
       - content-security-policy
@@ -34,30 +33,6 @@ terms:
         summary: "サーバーで事前レンダリングされたHTMLに対し、DOMを再生成せずイベントリスナーやクライアント状態を結びつける処理。サーバーとクライアントの出力不一致を避ける設計が重要。"
         prompt_example: "`<Timestamp>` のハイドレーション不一致を修正してください。サーバーでは決定的なISO日付を描画し、マウント後にのみユーザーのローカルタイムゾーンへ変換し、警告の抑制は使わないでください。"
 
-  - id: selective-hydration
-    term: Selective Hydration
-    tags:
-      - frontend
-      - ssr
-      - concurrency
-    related:
-      - hydration
-      - streaming-ssr
-      - suspense-boundary
-    translations:
-      en:
-        name: Selective Hydration
-        summary: "Hydrate independent Suspense-wrapped subtrees non-blockingly and automatically reprioritize whichever subtree the user clicks or interacts with first."
-        prompt_example: "Wrap the interactive comments drawer and related-articles rail in separate `<Suspense>` boundaries so selective hydration lets users interact with the navbar before heavy widgets finish hydrating."
-      zh-Hant:
-        name: 選擇性水合
-        summary: "將包裹在 Suspense 邊界內的獨立子樹以非阻塞方式分段水合，並在使用者點擊特定區域時自動優先水合該子樹。"
-        prompt_example: "請將互動留言抽屜與相關文章側欄分別包裹在獨立的 `<Suspense>` 邊界中，讓選擇性水合（Selective Hydration）確保使用者在重型元件完成前就能操作導覽列。"
-      ja:
-        name: 選択的ハイドレーション
-        summary: "Suspenseで囲んだサブツリーを非ブロッキングに分割ハイドレーションし、ユーザーが先にクリック・操作した領域のハイドレーションを自動的に最優先する仕組み。"
-        prompt_example: "コメントドロワーと関連記事レールを別々の `<Suspense>` 境界で囲み、重いウィジェットの完了を待たずにナビゲーションバーを操作できるよう選択的ハイドレーションを有効にしてください。"
-
   - id: streaming-ssr
     term: Streaming SSR
     tags:
@@ -66,8 +41,6 @@ terms:
       - loading
     related:
       - hydration
-      - selective-hydration
-      - suspense-boundary
       - perceived-performance
       - constant-memory-streaming
     translations:
@@ -106,31 +79,6 @@ terms:
         name: アイランドアーキテクチャ
         summary: "ページの大部分をJavaScriptゼロの静的HTMLとして出力し、インタラクティブな部分（「島」）だけをロード時・アイドル時・画面表示時に個別ハイドレーションする設計。"
         prompt_example: "ドキュメントサイトをアイランドアーキテクチャで設計し、本文とレイアウトは静的HTMLに保ったまま、料金シミュレーターの島だけをビューポート進入時にハイドレーションしてください。"
-
-  - id: react-server-components
-    term: Server Components
-    tags:
-      - frontend
-      - architecture
-      - bundling
-    related:
-      - streaming-ssr
-      - code-splitting
-      - suspense-boundary
-      - backend-for-frontend
-    translations:
-      en:
-        name: Server Components
-        summary: "Components that execute exclusively on the server—accessing databases or heavy parsers directly—and stream serialized UI trees to the client without shipping their dependencies in the JS bundle."
-        prompt_example: "Keep the Markdown renderer and syntax highlighter inside a Server Component and push the `'use client'` boundary down to only the copy-to-clipboard button so zero highlighter JS ships to the browser."
-      zh-Hant:
-        name: 伺服器元件（Server Components）
-        summary: "僅在伺服器端執行的元件，可直接存取資料庫或大型解析器，並將序列化後的 UI 樹傳給瀏覽器，而不將其相依套件打包進前端 JS。"
-        prompt_example: "請將 Markdown 解析器與語法高亮留在伺服器元件（Server Component）內，並把 `'use client'` 邊界下推到僅包含「複製程式碼」按鈕，避免把高亮套件打包給瀏覽器。"
-      ja:
-        name: サーバーコンポーネント
-        summary: "サーバー上でのみ実行され、DBアクセスや重いライブラリを直接利用しながら、シリアライズ済みUIツリーだけをクライアントへ送ることでJSバンドルを増やさないコンポーネントモデル。"
-        prompt_example: "Markdownレンダラーとシンタックスハイライターをサーバーコンポーネントに留め、`'use client'` 境界をコピーボタンだけに押し下げてクライアントバンドルへハイライターを含めないようにしてください。"
 
   - id: reconciliation
     term: Reconciliation & Keyed Diffing
@@ -185,7 +133,6 @@ terms:
       - resilience
       - architecture
     related:
-      - suspense-boundary
       - actionable-error-state
       - silent-failure
       - partial-failure-ui
@@ -203,55 +150,6 @@ terms:
         summary: "配下のコンポーネントツリーで発生した描画時エラーを捕捉し、ログ送信と局所的なフォールバックUI・再試行ボタンを表示することでアプリ全体のクラッシュを防ぐ仕組み。"
         prompt_example: "ダッシュボードの各ウィジェットを個別のエラーバウンダリ（Error Boundary）で隔離し、チャートデータが壊れていても画面全体が真っ白にならず再試行カードを表示するようにしてください。"
 
-  - id: suspense-boundary
-    term: Suspense Boundary
-    tags:
-      - frontend
-      - async-ui
-      - rendering
-    related:
-      - streaming-ssr
-      - selective-hydration
-      - error-boundary
-      - skeleton-screen
-      - loading-flicker
-    translations:
-      en:
-        name: Suspense Boundary
-        summary: "A declarative boundary that coordinates loading fallbacks for async code-split modules or data fetches, preventing fragmented spinner pop-in by revealing coherent UI sections together."
-        prompt_example: "Group the profile header and bio under one `<Suspense>` boundary with a skeleton fallback, and place the activity feed in a second boundary so the profile appears immediately without waiting for feed queries."
-      zh-Hant:
-        name: Suspense 邊界
-        summary: "以宣告式協調非同步程式碼分割模組或資料請求的載入過渡畫面，將相關區塊一併呈現，避免畫面上同時出現零散跳動的載入圖示。"
-        prompt_example: "請將個人資料頁首與簡介放在同一個 `<Suspense>` 邊界搭配骨架屏，動態消息則放在獨立的邊界內，讓基本資料無需等待動態查詢就能立即顯示。"
-      ja:
-        name: Suspense境界
-        summary: "コード分割されたモジュールや非同期データ取得のローディング表示を宣言的に統制し、関連UIをまとまり単位で表示することでスピナーの乱立を防ぐ仕組み。"
-        prompt_example: "プロフィールヘッダーと自己紹介をスケルトン付きの1つの `<Suspense>` 境界にまとめ、アクティビティフィードは別の境界に分けてプロフィールが即座に表示されるようにしてください。"
-
-  - id: compound-components
-    term: Compound Components
-    tags:
-      - frontend
-      - component-design
-      - architecture
-    related:
-      - headless-component
-      - fragile-test
-    translations:
-      en:
-        name: Compound Components
-        summary: "A component composition pattern where a parent container shares implicit state via Context with composable subcomponents (`<Tabs.List>`, `<Tabs.Trigger>`, `<Tabs.Panel>`) instead of prop-drilling giant config objects."
-        prompt_example: "Refactor the `<Accordion>` API from a `items` config prop into compound components (`<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, `<Accordion.Content>`) sharing state via Context."
-      zh-Hant:
-        name: 複合元件模式
-        summary: "由父容器透過 Context 隱含共享狀態給多個可自由組合的子元件（如 `<Tabs.List>`、`<Tabs.Trigger>`、`<Tabs.Panel>`），取代龐大且僵化的設定 props。"
-        prompt_example: "請將 `<Accordion>` 從傳入 `items` 設定陣列重構為複合元件模式（`<Accordion>`、`<Accordion.Item>`、`<Accordion.Trigger>`、`<Accordion.Content>`），並以 Context 共享展開狀態。"
-      ja:
-        name: コンパウンドコンポーネント
-        summary: "親コンポーネントがContext経由で状態を暗黙共有し、`<Tabs.List>` や `<Tabs.Panel>` のような子コンポーネントを柔軟に組み合わせられるようにする設計パターン。"
-        prompt_example: "`<Accordion>` のAPIを `items` 設定プロップから、Contextで状態を共有するコンパウンドコンポーネント（`<Accordion>`・`<Accordion.Item>`・`<Accordion.Trigger>`・`<Accordion.Content>`）へリファクタリングしてください。"
-
   - id: headless-component
     term: Headless Component Pattern
     tags:
@@ -259,7 +157,6 @@ terms:
       - component-design
       - accessibility
     related:
-      - compound-components
       - subcutaneous-test
       - humble-object
     translations:
@@ -310,7 +207,6 @@ terms:
       - portal-rendering
       - css-containment
       - cascading-popover-trap
-      - tonal-elevation-surfaces
     translations:
       en:
         name: Stacking Context Isolation
@@ -359,9 +255,7 @@ terms:
       - css-containment
       - responsive-reflow-priority
       - bento-grid
-      - window-size-classes
       - dynamic-type-scaling
-      - supporting-pane-layout
     translations:
       en:
         name: Container Queries
@@ -409,9 +303,6 @@ terms:
       - gpu-composited-animations
       - micro-interaction
       - spatial-continuity
-      - container-transform-transition
-      - shared-axis-transition
-      - predictive-back-preview
     translations:
       en:
         name: View Transitions API
@@ -459,7 +350,6 @@ terms:
     related:
       - layout-thrashing
       - memory-leak-cleanup
-      - window-size-classes
     translations:
       en:
         name: Resize Observer
@@ -505,7 +395,6 @@ terms:
       - hydration
     related:
       - hydration
-      - selective-hydration
       - islands-architecture
       - intersection-observer
       - code-splitting
@@ -524,57 +413,6 @@ terms:
         name: プログレッシブハイドレーション
         summary: "サーバーレンダリング済みHTMLを一括ではなく段階的にハイドレーションする手法。ファーストビューの重要UIを先に有効化し、画面外や低優先度サブツリーは可視化・アイドル・操作時まで遅延させる。"
         prompt_example: "商品ページにプログレッシブハイドレーションを適用し、ヘッダーとカート追加ボタンは即時ハイドレーションしつつ、画面外のレビューとQ&Aセクションはビューポート進入時まで遅延させてください。"
-
-  - id: resumability
-    term: Resumability
-    tags:
-      - frontend
-      - ssr
-      - architecture
-    related:
-      - hydration
-      - islands-architecture
-      - streaming-ssr
-      - perceived-performance
-    translations:
-      en:
-        name: Resumability
-        summary: "A zero-hydration rendering model that serializes application state, component boundaries, and lazy event-handler references directly into server HTML so the client resumes execution on first user interaction without re-running component trees on load."
-        prompt_example: "Design the storefront shell with resumability principles: serialize initial cart state and listener URLs into HTML attributes so zero component JavaScript downloads or executes until the user clicks an interactive control."
-      zh-Hant:
-        name: 可恢復性渲染（Resumability）
-        summary: "免除整頁水合步驟的渲染架構：由伺服器將應用狀態、元件邊界與延遲事件處理器參照直接序列化至 HTML 中，讓瀏覽器在頁面載入時零執行，直到使用者真正互動才按需恢復執行。"
-        prompt_example: "請以可恢復性（Resumability）架構設計商店外殼：由伺服器將初始購物車狀態與事件監聽器參照序列化至 HTML 屬性中，確保在使用者點擊互動元件前不下載也不執行元件 JavaScript。"
-      ja:
-        name: リジューマビリティ（Resumability）
-        summary: "アプリケーション状態やイベントハンドラの参照をサーバー側でHTMLへシリアライズし、ロード時のハイドレーションを一切行わずに初回ユーザー操作時にのみ必要なJSを遅延実行して再開するレンダリングモデル。"
-        prompt_example: "ストアフロントをリジューマビリティの考え方で設計し、初期カート状態とイベント参照をHTML属性へシリアライズして、ユーザーが操作するまでコンポーネントJSをダウンロード・実行しない構成にしてください。"
-
-  - id: incremental-static-regeneration
-    term: Incremental Static Regeneration (ISR)
-    tags:
-      - frontend
-      - ssr
-      - caching
-    related:
-      - streaming-ssr
-      - stale-while-revalidate
-      - cache-invalidation-tags
-      - cache-aside
-      - zero-downtime-deployment
-    translations:
-      en:
-        name: Incremental Static Regeneration (ISR)
-        summary: "Serve pre-rendered static pages directly from the edge cache while regenerating individual stale pages in the background on a time window or via on-demand webhook revalidation, avoiding full-site rebuilds."
-        prompt_example: "Configure the catalog product routes with Incremental Static Regeneration: cache static HTML with a 300-second revalidation window and expose a signed webhook endpoint for on-demand cache tag invalidation when inventory changes."
-      zh-Hant:
-        name: 增量靜態生成（ISR）
-        summary: "直接從邊緣快取提供預先生成的靜態頁面，同時依時間間隔或透過按需 Webhook 在背景單獨重新生成過期頁面，兼顧靜態速度與內容即時性而無須整站重建。"
-        prompt_example: "請為商品目錄路由設定增量靜態生成（ISR）：為靜態 HTML 設定 300 秒重新驗證週期，並提供經簽章驗證的 Webhook 端點在庫存異動時觸發按需快取標籤失效。"
-      ja:
-        name: インクリメンタル静的再生成（ISR）
-        summary: "事前生成した静的HTMLをエッジキャッシュから即時配信しつつ、一定間隔またはオンデマンドのWebhookを契機に古いページだけをバックグラウンドで再生成し、サイト全体の再ビルドを不要にする手法。"
-        prompt_example: "商品詳細ルートにISRを設定し、300秒の再検証間隔で静的HTMLをキャッシュするとともに、在庫更新時に署名付きWebhookからキャッシュタグ単位でオンデマンド再生成できるよう実装してください。"
 
   - id: critical-rendering-path
     term: Critical Rendering Path & Render-Blocking Control
@@ -602,29 +440,6 @@ terms:
         name: クリティカルレンダリングパスとレンダリングブロック制御
         summary: "ファーストビュー用の重要CSSをインライン化し、非クリティカルなCSSに `media` 条件を付け、パーサーを止めるスクリプトを `defer` 化することで、初回描画までの処理経路を最短化する手法。"
         prompt_example: "クリティカルレンダリングパスを最適化するため、`<head>` にファーストビュー用CSSをインライン化し、印刷用・モーダル用CSSを非同期読み込み、アプリJSを `defer` または `type=\"module\"` にしてレンダリングブロックを解消してください。"
-
-  - id: render-props-pattern
-    term: Render Props (Inversion of Control)
-    tags:
-      - frontend
-      - component-design
-      - architecture
-    related:
-      - compound-components
-      - headless-component
-    translations:
-      en:
-        name: Render Props (Inversion of Control)
-        summary: "Pass a function prop (or function-as-children) to a stateful container component so callers inject custom markup while reusing encapsulated state, keyboard bindings, or measurement logic without HOC prop collisions."
-        prompt_example: "Expose a render-prop API on `<ComboboxField>` that supplies `{ inputProps, listProps, highlightedIndex, isOpen }` to its child function so design-system consumers can customize option rows without re-implementing ARIA state."
-      zh-Hant:
-        name: Render Props（控制反轉模式）
-        summary: "透過函式型別的 prop（或 function-as-children）將渲染決定權交回呼叫端，讓元件在不產生 HOC 屬性命名衝突的前提下，重用封裝好的狀態、鍵盤綁定或尺寸量測邏輯。"
-        prompt_example: "請為 `<ComboboxField>` 提供 Render Props 介面，將 `{ inputProps, listProps, highlightedIndex, isOpen }` 傳給子函式，讓設計系統使用者可自由客製選項列外觀而無須重寫 ARIA 狀態。"
-      ja:
-        name: レンダープロップス（制御の反転）
-        summary: "状態やキーボード制御・計測ロジックを持つコンポーネントへ関数prop（またはfunction-as-children）を渡し、HOCのprop衝突を避けつつ描画マークアップの制御権を呼び出し側へ委ねる設計パターン。"
-        prompt_example: "`<ComboboxField>` に `{ inputProps, listProps, highlightedIndex, isOpen }` を渡すレンダープロップスAPIを用意し、利用側がARIA状態を再実装せずに行UIを自由にカスタマイズできるようにしてください。"
 
   - id: service-worker-caching-strategies
     term: Service Worker Caching Strategies

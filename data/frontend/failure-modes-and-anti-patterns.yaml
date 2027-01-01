@@ -18,7 +18,6 @@ terms:
     related:
       - memory-leak-cleanup
       - abort-controller-cancellation
-      - effect-cascade
     translations:
       en:
         name: Stale Closure
@@ -32,126 +31,6 @@ terms:
         name: ステールクロージャ（Stale Closure）
         summary: "イベントリスナーやタイマー、WebSocketコールバック、Effectが過去レンダー時の古いstateやpropsをクロージャに閉じ込め、気づかないうちに古い値で処理を実行してしまう不具合。"
         prompt_example: "`useAutoSave` のステールクロージャ（Stale Closure）を監査し、`setInterval` 内で `draftContent` を直接参照する箇所を最新値同期用のrefまたは関数型アップデータへ置き換えて、古いスナップショットで最新編集を上書きしないようにしてください。"
-
-  - id: concurrent-ui-tearing
-    term: Concurrent UI Tearing
-    tags:
-      - frontend
-      - concurrency
-      - failure-mode
-    related:
-      - selective-hydration
-      - selector-subscription
-      - atomic-state
-    translations:
-      en:
-        name: Concurrent UI Tearing
-        summary: "A visual inconsistency in concurrent rendering where an external mutable store changes mid-render, causing different components in the same committed frame to display mismatched versions of the same state."
-        prompt_example: "Eliminate concurrent UI tearing in our custom store hook by migrating manual `subscribe` + `useState` wiring to `useSyncExternalStore` with a cached immutable snapshot and a deterministic `getServerSnapshot`."
-      zh-Hant:
-        name: 併發渲染畫面撕裂（Concurrent UI Tearing）
-        summary: "在可中斷的併發渲染過程中，外部可變狀態於渲染中途被修改，導致同一個提交畫面中不同元件顯示出彼此矛盾的狀態版本。"
-        prompt_example: "請修正自訂狀態 Hook 的併發渲染畫面撕裂（Concurrent UI Tearing）：將手動的 `subscribe` 搭配 `useState` 改寫為 `useSyncExternalStore`，並提供快取的不可變快照與穩定的 `getServerSnapshot`。"
-      ja:
-        name: 並行レンダリング時のUIティアリング（Tearing）
-        summary: "中断可能な並行レンダリング中に外部の可変ストアが更新され、同一フレーム内の別々のコンポーネントが同じ状態の異なるバージョンを描画してしまう不整合現象。"
-        prompt_example: "カスタムストアHookのUIティアリング（Concurrent UI Tearing）を解消してください。手動の `subscribe` + `useState` 実装を `useSyncExternalStore` へ移行し、キャッシュ済みイミュータブルスナップショットと決定的な `getServerSnapshot` を渡してください。"
-
-  - id: effect-cascade
-    term: Effect Cascade (Render-Effect Waterfall)
-    tags:
-      - frontend
-      - rendering
-      - anti-pattern
-    related:
-      - derived-state
-      - stale-closure
-      - interaction-to-next-paint
-    translations:
-      en:
-        name: Effect Cascade (Render-Effect Waterfall)
-        summary: "An anti-pattern where reactive effects synchronize derived values or chain `setState` calls across multiple commit cycles, triggering redundant renders, intermediate inconsistent frames, and infinite update loops."
-        prompt_example: "Refactor `CheckoutForm` to eliminate the effect cascade: remove the three chained `useEffect` hooks that sync `subtotal`, `tax`, and `isEligible`, and compute them synchronously as derived state during render."
-      zh-Hant:
-        name: Effect 連鎖更新（Effect Cascade）
-        summary: "在 Effect 中同步衍生狀態或串接多次 `setState`，迫使框架跨越數個提交週期重複渲染，造成多餘重繪、短暫不一致畫面甚至無限迴圈的反模式。"
-        prompt_example: "請重構 `CheckoutForm` 以消除 Effect 連鎖更新（Effect Cascade）：移除用來同步 `subtotal`、`tax` 與 `isEligible` 的三個串聯 `useEffect`，改在渲染期間直接計算衍生狀態。"
-      ja:
-        name: Effectカスケード（連鎖再レンダー）
-        summary: "派生状態の同期や連鎖的な `setState` をEffect内で行うことで複数コミットサイクルにまたがる無駄な再レンダー、一時的な不整合フレーム、無限更新ループを引き起こすアンチパターン。"
-        prompt_example: "`CheckoutForm` のEffectカスケード（Effect Cascade）を解消してください。`subtotal`・`tax`・`isEligible` を連鎖更新している3つの `useEffect` を削除し、レンダー中に同期的な派生状態として計算してください。"
-
-  - id: inline-component-definition
-    term: Inline Component Definition Anti-Pattern
-    tags:
-      - frontend
-      - rendering
-      - anti-pattern
-    related:
-      - reconciliation
-      - focus-restoration
-      - memoization
-    translations:
-      en:
-        name: Inline Component Definition Anti-Pattern
-        summary: "Defining a child component function inside a parent component's render body so its reference changes on every render, forcing full unmount/remount cycles that destroy DOM state, input focus, and CSS transitions."
-        prompt_example: "Fix the input focus loss in `SettingsModal` by hoisting the inline `FieldRow` component definition out to module scope and passing callbacks via props so reconciliation preserves DOM node identity across renders."
-      zh-Hant:
-        name: 渲染內聯元件定義反模式（Inline Component Definition）
-        summary: "在父元件的渲染函式內部宣告子元件，導致每次渲染都產生新的函式參考，迫使框架整個卸載並重建子樹，進而遺失輸入焦點、內部狀態與 CSS 轉場效果。"
-        prompt_example: "請修復 `SettingsModal` 每次輸入就遺失焦點的問題：將定義在渲染函式內部的 `FieldRow` 元件提升至模組頂層（避免 Inline Component Definition），改以 props 傳入回呼以保留 DOM 節點識別。"
-      ja:
-        name: インラインコンポーネント定義アンチパターン
-        summary: "親コンポーネントのレンダー本体内で子コンポーネント関数を定義してしまう反パターン。毎回新しい関数参照が生成されるため、レンダーごとに強制アンマウント＆再マウントが発生し、入力フォーカスや内部状態、CSSトランジションが失われる。"
-        prompt_example: "`SettingsModal` で入力のたびにフォーカスが外れる不具合を修正してください。レンダー内で定義されている `FieldRow` をモジュールトップレベルへ引き上げ（Inline Component Definition の解消）、props経由で値を渡してDOM同一性を維持してください。"
-
-  - id: context-blast-radius
-    term: Context Re-Render Blast Radius
-    tags:
-      - frontend
-      - state-management
-      - anti-pattern
-    related:
-      - selector-subscription
-      - atomic-state
-      - memoization
-    translations:
-      en:
-        name: Context Re-Render Blast Radius
-        summary: "Packing unrelated or high-frequency state (such as hover coordinates, form drafts, and auth user) into a single unsplit Context provider, forcing every consuming subtree to re-render whenever any field changes."
-        prompt_example: "Shrink the context re-render blast radius in `AppProvider`: split static dispatch/actions from volatile state into separate providers, memoize provider values, or migrate hot fields like `activeTab` to a selector-based store."
-      zh-Hant:
-        name: Context 重繪爆炸半徑（Context Blast Radius）
-        summary: "將互不相關或高頻變動的狀態（如游標座標、表單草稿與登入資訊）塞進單一未拆分的 Context Provider，導致任一欄位更新就觸發所有訂閱子樹全面重繪的反模式。"
-        prompt_example: "請縮小 `AppProvider` 的 Context 重繪爆炸半徑（Context Blast Radius）：將穩定的 dispatch 函式與高頻變動狀態拆分為獨立 Provider 並記憶化 value，或將 `activeTab` 等熱點欄位改用選擇器訂閱。"
-      ja:
-        name: Context再レンダー爆風範囲（Context Blast Radius）
-        summary: "無関係な状態や高頻度で変わる値（ホバー座標・フォーム下書き・認証ユーザー等）を単一のContextプロバイダに詰め込み、1つの変更で全コンシューマー配下を再レンダーさせてしまうアンチパターン。"
-        prompt_example: "`AppProvider` のContext再レンダー爆風範囲（Context Blast Radius）を縮小してください。変化しないdispatchと高頻度更新のstateを別Providerへ分離してvalueをメモ化するか、`activeTab` をセレクタ購読ストアへ移行してください。"
-
-  - id: zombie-child-problem
-    term: Zombie Child Problem
-    tags:
-      - frontend
-      - state-management
-      - failure-mode
-    related:
-      - normalized-state
-      - selector-subscription
-      - concurrent-ui-tearing
-    translations:
-      en:
-        name: Zombie Child Problem
-        summary: "A state-subscription race where a child component's store listener runs before its parent re-renders to unmount it after an entity is deleted, causing selectors to throw on missing records referenced by stale props."
-        prompt_example: "Guard `TaskCard`'s store selector against the zombie child problem: return `null` safely when `state.tasksById[props.taskId]` is missing during deletion commits instead of dereferencing `task.title` directly."
-      zh-Hant:
-        name: 殭屍子元件問題（Zombie Child Problem）
-        summary: "在外部狀態訂閱中，當某筆實體遭刪除時，子元件的監聽器早於父元件將其卸載前先一步執行，導致子元件以過期 props 查詢已不存在的資料而拋出例外。"
-        prompt_example: "請為 `TaskCard` 的狀態選擇器防範殭屍子元件問題（Zombie Child Problem）：當刪除任務提交期間 `state.tasksById[props.taskId]` 已不存在時，安全回傳 `null` 而非直接存取 `task.title`。"
-      ja:
-        name: ゾンビ子コンポーネント問題（Zombie Child Problem）
-        summary: "エンティティ削除時に親が子コンポーネントをアンマウントするより先に子のストア購読リスナーが発火し、古いpropsのIDで削除済みレコードを参照してクラッシュする競合不具合。"
-        prompt_example: "`TaskCard` のストアセレクタでゾンビ子コンポーネント問題（Zombie Child Problem）を防いでください。削除コミット中に `state.tasksById[props.taskId]` が存在しない場合は `task.title` を直接参照せず安全に `null` を返してください。"
 
   - id: optimistic-rollback-desync
     term: Optimistic Update Rollback Desync
@@ -214,7 +93,6 @@ terms:
     related:
       - code-splitting
       - error-boundary
-      - suspense-boundary
       - zero-downtime-deployment
       - poisoned-rollback-schema-skew
     translations:
@@ -241,7 +119,6 @@ terms:
       - websocket-reconnection
       - indexeddb-persistence
       - memory-leak-cleanup
-      - predictive-back-preview
       - xs-leaks-side-channel
     translations:
       en:
@@ -394,7 +271,6 @@ terms:
       - streaming-ssr
       - perceived-performance
       - loading-flicker
-      - dynamic-color-tonal-palettes
       - cookie-prefixes-hardening
     translations:
       en:
@@ -409,31 +285,6 @@ terms:
         name: テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）
         summary: "`localStorage` のダークモード設定やクライアント側の認証リダイレクトが初回描画後に実行されるため、一瞬だけ誤ったテーマや保護対象UIの枠が表示されてしまう現象。"
         prompt_example: "ダークモードのテーマフリッカーと認証画面のチラつきを解消してください。`<head>` に極小の同期スクリプトを配置して初回描画前に `data-theme` と `color-scheme` を確定させ、認証リダイレクトはクライアント `useEffect` ではなくサーバーミドルウェアで処理してください。"
-
-  - id: portal-event-bubbling-leak
-    term: Synthetic Event Bubbling Across Portals
-    tags:
-      - frontend
-      - events
-      - edge-case
-    related:
-      - portal-rendering
-      - stacking-context
-      - popover-top-layer
-      - cascading-popover-trap
-    translations:
-      en:
-        name: Synthetic Event Bubbling Across Portals
-        summary: "A framework edge case where clicks inside a modal or popover portaled to `document.body` still bubble up the virtual component tree, unexpectedly triggering ancestor `onClick` handlers such as clickable cards or dismiss backdrops."
-        prompt_example: "Fix the bug where clicking inside the portaled `ConfirmDeleteDialog` navigates the parent `ProjectCard`: stop synthetic event propagation at the dialog root or hoist the portal trigger out of the card's `onClick` container."
-      zh-Hant:
-        name: 跨 Portal 合成事件冒泡洩漏（Portal Event Bubbling Leak）
-        summary: "即使彈窗或浮層已透過 Portal 渲染到 `document.body`，框架的合成事件仍會沿著虛擬元件樹向上冒泡，意外觸發外層卡片點擊跳轉或關閉監聽器的邊界陷阱。"
-        prompt_example: "請修復點擊透過 Portal 渲染的 `ConfirmDeleteDialog` 卻誤觸父層 `ProjectCard` 跳轉的問題：在對話框根節點阻斷合成事件冒泡，或將 Portal 移出卡片的 `onClick` 容器。"
-      ja:
-        name: Portal越しの合成イベントバブリング漏洩
-        summary: "モーダルやポップオーバーをPortalで `document.body` 直下へ描画していても、フレームワークの合成イベントは仮想コンポーネントツリーを遡るため、親カードの `onClick` 遷移などが意図せず発火してしまうエッジケース。"
-        prompt_example: "Portal描画された `ConfirmDeleteDialog` 内のクリックで親の `ProjectCard` が遷移してしまう不具合を修正してください。ダイアログルートで合成イベント伝播を止めるか、Portalをカードの `onClick` 領域外へ分離してください。"
 
   - id: div-soup-aria-overuse
     term: Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation)

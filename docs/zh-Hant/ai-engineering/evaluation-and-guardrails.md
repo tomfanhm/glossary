@@ -30,7 +30,6 @@ tags:
 - [幻覺偵測 (Hallucination Detection)](#幻覺偵測-hallucination-detection)
 - [LLM 追蹤與跨度可觀測性 (LLM Tracing & Span Observability)](#llm-追蹤與跨度可觀測性-llm-tracing-span-observability)
 - [提示版本控制與註冊庫 (Prompt Versioning & Registry)](#提示版本控制與註冊庫-prompt-versioning-registry)
-- [影子評估（Shadow Evaluation） (Shadow Evaluation)](#影子評估shadow-evaluation-shadow-evaluation)
 - [自動化紅隊演練 (Automated Red Teaming)](#自動化紅隊演練-automated-red-teaming)
 - [評估閘道式 CI/CD (Eval-Gated CI/CD)](#評估閘道式-cicd-eval-gated-cicd)
 - [校準式拒答（Calibrated Abstention） (Calibrated Abstention)](#校準式拒答calibrated-abstention-calibrated-abstention)
@@ -39,7 +38,6 @@ tags:
 - [評估驅動開發（Eval-Driven Development） (Eval-Driven Development (EDD))](#評估驅動開發eval-driven-development-eval-driven-development-edd)
 - [線上追蹤評估飛輪（Production-Trace Eval Flywheel） (Production-Trace Eval Flywheel)](#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel)
 - [不當輸出處理防禦（OWASP LLM05） (Improper Output Handling Defense)](#不當輸出處理防禦owasp-llm05-improper-output-handling-defense)
-- [評估軌跡審查與評分器校準（Transcript Review） (Eval Transcript Review & Grader Calibration)](#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -135,7 +133,7 @@ tags:
 
 **標籤:** `ai-engineering` `evaluation` `agents`
 
-**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [採樣參數](./llm-integration.md#採樣參數-sampling-parameters) · [不穩定測試隔離區](../testing/reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [不穩定測試重試遮蔽](../testing/failure-modes-and-anti-patterns.md#不穩定測試重試遮蔽-flaky-retry-masking)
+**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [採樣參數](./llm-integration.md#採樣參數-sampling-parameters) · [不穩定測試重試遮蔽](../testing/failure-modes-and-anti-patterns.md#不穩定測試重試遮蔽-flaky-retry-masking)
 
 ---
 
@@ -247,7 +245,7 @@ tags:
 
 **標籤:** `ai-engineering` `observability` `operations`
 
-**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [提示個資遮罩與代幣化](./evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [關聯 ID 傳遞](../devops/observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation)
+**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [提示個資遮罩與代幣化](./evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [關聯 ID 傳遞](../devops/observability-and-sre.md#關聯-id-傳遞-correlation-id-propagation)
 
 ---
 
@@ -263,23 +261,7 @@ tags:
 
 **標籤:** `ai-engineering` `operations` `governance`
 
-**相關術語:** [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [影子評估（Shadow Evaluation）](./evaluation-and-guardrails.md#影子評估shadow-evaluation-shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
-
----
-
-## 影子評估（Shadow Evaluation） (Shadow Evaluation)
-
-將抽樣比例的線上真實請求非同步重播至候選模型或新版提示，且不將候選結果回傳給使用者，安全比較真實流量下的延遲、成本、格式合法性與評分表現。
-
-**Prompt 範例:**
-
-```text
-請在 LLM 閘道加入非同步影子評估（Shadow Evaluation）模式：於背景工作程式中將 5% 線上請求鏡像至候選小型模型，記錄延遲、成本差異與裁判評分對比，且完全不影響使用者回應。
-```
-
-**標籤:** `ai-engineering` `evaluation` `operations`
-
-**相關術語:** [成對比較評估](./evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation) · [提示版本控制與註冊庫](./evaluation-and-guardrails.md#提示版本控制與註冊庫-prompt-versioning-registry) · [模型路由](./llm-integration.md#模型路由-model-routing) · [流量鏡像（影子流量）](../devops/deployment-and-release.md#流量鏡像影子流量-traffic-shadowing) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release)
+**相關術語:** [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability)
 
 ---
 
@@ -295,7 +277,7 @@ tags:
 
 **標籤:** `ai-engineering` `security` `evaluation`
 
-**相關術語:** [提示注入防禦](./evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [STRIDE 威脅建模（Threat Modeling）](../security/hardening-and-supply-chain.md#stride-威脅建模threat-modeling-stride-threat-modeling) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates)
+**相關術語:** [提示注入防禦](./evaluation-and-guardrails.md#提示注入防禦-prompt-injection-defense) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [SAST 與 DAST 安全品質關卡](../security/hardening-and-supply-chain.md#sast-與-dast-安全品質關卡-sast-dast-security-gates)
 
 ---
 
@@ -359,7 +341,7 @@ tags:
 
 **標籤:** `ai-engineering` `evaluation` `reliability`
 
-**相關術語:** [LLM 裁判評估（LLM-as-a-Judge）](./evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](./failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [評估軌跡審查與評分器校準（Transcript Review）](./evaluation-and-guardrails.md#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration) · [測試預言機設計](../testing/reliability-and-test-quality.md#測試預言機設計-test-oracle-design) · [測試獎盃模型](../testing/test-architecture.md#測試獎盃模型-testing-trophy)
+**相關術語:** [LLM 裁判評估（LLM-as-a-Judge）](./evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](./failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [測試預言機設計](../testing/reliability-and-test-quality.md#測試預言機設計-test-oracle-design) · [測試獎盃模型](../testing/test-architecture.md#測試獎盃模型-testing-trophy)
 
 ---
 
@@ -391,7 +373,7 @@ tags:
 
 **標籤:** `ai-engineering` `evaluation` `observability`
 
-**相關術語:** [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [提示個資遮罩與代幣化](./evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](./evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [OpenTelemetry（OTel）遙測埋點](../devops/observability-and-sre.md#opentelemetryotel遙測埋點-opentelemetry-otel-instrumentation) · [回歸測試護欄](../testing/reliability-and-test-quality.md#回歸測試護欄-regression-test-guard)
+**相關術語:** [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [提示個資遮罩與代幣化](./evaluation-and-guardrails.md#提示個資遮罩與代幣化-pii-redaction-tokenization) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](./evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [分散式追蹤](../devops/observability-and-sre.md#分散式追蹤-distributed-tracing) · [回歸測試護欄](../testing/reliability-and-test-quality.md#回歸測試護欄-regression-test-guard)
 
 ---
 
@@ -408,19 +390,3 @@ tags:
 **標籤:** `ai-engineering` `security` `guardrails`
 
 **相關術語:** [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [情境感知輸出編碼與 HTML 淨化](../security/web-and-api-defense.md#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization) · [參數化查詢與 SQL 注入防禦](../security/web-and-api-defense.md#參數化查詢與-sql-注入防禦-parameterized-queries-sql-injection-defense) · [作業系統指令注入與參數注入](../security/failure-modes-and-anti-patterns.md#作業系統指令注入與參數注入-os-command-injection-argument-injection) · [防範 DOM XSS 的 Trusted Types API](../security/web-and-api-defense.md#防範-dom-xss-的-trusted-types-api-trusted-types-api-for-dom-xss-prevention)
-
----
-
-## 評估軌跡審查與評分器校準（Transcript Review） (Eval Transcript Review & Grader Calibration)
-
-定期將代理完整的多輪執行軌跡與評分器判定並列檢視，揪出被整體通過率掩蓋的評分準則漏洞、獎勵駭客行為、環境異常與隱性失效模式。
-
-**Prompt 範例:**
-
-```text
-請新增評估軌跡審查（Transcript Review）CLI 指令，將所有失敗與邊界案例的完整工具呼叫紀錄、最終狀態差異與評分理由匯出成精簡 Markdown 報告，方便工程師在採信分數變化前稽核評分器準確度。
-```
-
-**標籤:** `ai-engineering` `evaluation` `observability`
-
-**相關術語:** [執行軌跡評估](./evaluation-and-guardrails.md#執行軌跡評估-trajectory-evaluation) · [分層評估評分器（Tiered Eval Graders）](./evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](./failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [LLM 追蹤與跨度可觀測性](./evaluation-and-guardrails.md#llm-追蹤與跨度可觀測性-llm-tracing-span-observability) · [測試預言機設計](../testing/reliability-and-test-quality.md#測試預言機設計-test-oracle-design) · [核准測試](../testing/test-architecture.md#核准測試-approval-testing)

@@ -27,23 +27,16 @@ tags:
 - [非同步請求回應模式（HTTP 202） (Asynchronous Request-Reply (HTTP 202))](#非同步請求回應模式http-202-asynchronous-request-reply-http-202)
 - [契約優先 API 設計 (Contract-First API Design)](#契約優先-api-設計-contract-first-api-design)
 - [API 版本控制與日落標頭 (API Versioning & Sunset Headers)](#api-版本控制與日落標頭-api-versioning-sunset-headers)
-- [前端專屬後端（BFF） (Backend for Frontend (BFF))](#前端專屬後端bff-backend-for-frontend-bff)
 - [稀疏欄位集 (Sparse Fieldsets)](#稀疏欄位集-sparse-fieldsets)
-- [DataLoader 批次載入 (DataLoader Batching)](#dataloader-批次載入-dataloader-batching)
 - [請求合併（Singleflight） (Request Coalescing (Singleflight))](#請求合併singleflight-request-coalescing-singleflight)
-- [gRPC 串流通訊 (gRPC Streaming)](#grpc-串流通訊-grpc-streaming)
 - [結構化查詢篩選與排序 (Structured Query Filtering & Sorting)](#結構化查詢篩選與排序-structured-query-filtering-sorting)
 - [內容協商 (Content Negotiation)](#內容協商-content-negotiation)
 - [偏移分頁漂移與深頁效能退化 (Offset Pagination Drift & Deep-Page Degradation)](#偏移分頁漂移與深頁效能退化-offset-pagination-drift-deep-page-degradation)
 - [無界回應集合與負載放大 (Unbounded Collection & Payload Amplification)](#無界回應集合與負載放大-unbounded-collection-payload-amplification)
 - [意外破壞性結構演進 (Accidental Breaking Schema Evolution)](#意外破壞性結構演進-accidental-breaking-schema-evolution)
 - [批次 API 局部失敗語意 (Partial Failure in Batch APIs)](#批次-api-局部失敗語意-partial-failure-in-batch-apis)
-- [閘道聚合模式（Gateway Aggregation） (Gateway Aggregation Pattern)](#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern)
-- [閘道卸載模式（Gateway Offloading） (Gateway Offloading Pattern)](#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
-- [閘道路由模式（Gateway Routing） (Gateway Routing Pattern)](#閘道路由模式gateway-routing-gateway-routing-pattern)
 - [代客泊車金鑰模式（Valet Key） (Valet Key Pattern)](#代客泊車金鑰模式valet-key-valet-key-pattern)
 - [健康端點監控模式（Health Endpoint Monitoring） (Health Endpoint Monitoring Pattern)](#健康端點監控模式health-endpoint-monitoring-health-endpoint-monitoring-pattern)
-- [守門人模式（Gatekeeper） (Gatekeeper Pattern)](#守門人模式gatekeeper-gatekeeper-pattern)
 
 ---
 
@@ -75,7 +68,7 @@ tags:
 
 **標籤:** `backend` `api` `resilience`
 
-**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [防抖](../frontend/performance.md#防抖-debounce) · [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [帳號列舉防禦（Account Enumeration Defense）](../security/web-and-api-defense.md#帳號列舉防禦account-enumeration-defense-account-enumeration-defense) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [權限限定 API 金鑰與前綴設計](../security/authentication-and-access-control.md#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [代理標頭 IP 偽造（盲信 `X-Forwarded-For`）](../security/failure-modes-and-anti-patterns.md#代理標頭-ip-偽造盲信-x-forwarded-for-proxy-header-spoofing-x-forwarded-for-trust) · [GraphQL 別名與批次查詢繞過限流](../security/failure-modes-and-anti-patterns.md#graphql-別名與批次查詢繞過限流-graphql-alias-query-batching-rate-limit-bypass) · [撞庫攻擊與自動化濫用防禦](../security/hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense) · [無界資源消耗與荷包阻斷攻擊（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10) · [UDP 反射放大與偽造來源洪泛漏洞](../game-dev/failure-modes.md#udp-反射放大與偽造來源洪泛漏洞-udp-amplification-spoofed-source-flood)
+**相關術語:** [斷路器](./api-design.md#斷路器-circuit-breaker) · [防抖](../frontend/performance.md#防抖-debounce) · [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [帳號列舉防禦（Account Enumeration Defense）](../security/web-and-api-defense.md#帳號列舉防禦account-enumeration-defense-account-enumeration-defense) · [正規表示式阻斷服務（ReDoS）防護](../security/hardening-and-supply-chain.md#正規表示式阻斷服務redos防護-redos-prevention-bounded-regex) · [權限限定 API 金鑰與前綴設計](../security/authentication-and-access-control.md#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing) · [尖峰流量測試](../testing/reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [代理標頭 IP 偽造（盲信 `X-Forwarded-For`）](../security/failure-modes-and-anti-patterns.md#代理標頭-ip-偽造盲信-x-forwarded-for-proxy-header-spoofing-x-forwarded-for-trust) · [撞庫攻擊與自動化濫用防禦](../security/hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense) · [無界資源消耗與荷包阻斷攻擊（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -123,7 +116,7 @@ tags:
 
 **標籤:** `backend` `resilience` `distributed-systems`
 
-**相關術語:** [速率限制](./api-design.md#速率限制-rate-limiting) · [Webhook](./api-design.md#webhook) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [自動回滾](../devops/deployment-and-release.md#自動回滾-automated-rollback) · [故障注入測試替身](../testing/test-doubles-and-isolation.md#故障注入測試替身-fault-injection-double) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [動態服務探索與端點解析](../devops/containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution)
+**相關術語:** [速率限制](./api-design.md#速率限制-rate-limiting) · [Webhook](./api-design.md#webhook) · [自動回滾](../devops/deployment-and-release.md#自動回滾-automated-rollback) · [故障注入測試替身](../testing/test-doubles-and-isolation.md#故障注入測試替身-fault-injection-double) · [LLM 容錯備援鏈](../ai-engineering/llm-integration.md#llm-容錯備援鏈-llm-fallback-chain)
 
 ---
 
@@ -171,7 +164,7 @@ tags:
 
 **標籤:** `backend` `api` `streaming`
 
-**相關術語:** [gRPC 串流通訊](./api-design.md#grpc-串流通訊-grpc-streaming) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [伺服器推送事件（SSE）串流消費](../frontend/state-and-data-fetching.md#伺服器推送事件sse串流消費-server-sent-events-sse-consumption) · [詞元串流傳輸](../ai-engineering/llm-integration.md#詞元串流傳輸-token-streaming)
+**相關術語:** [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [伺服器推送事件（SSE）串流消費](../frontend/state-and-data-fetching.md#伺服器推送事件sse串流消費-server-sent-events-sse-consumption) · [詞元串流傳輸](../ai-engineering/llm-integration.md#詞元串流傳輸-token-streaming)
 
 ---
 
@@ -203,7 +196,7 @@ tags:
 
 **標籤:** `backend` `api` `architecture`
 
-**相關術語:** [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [gRPC 串流通訊](./api-design.md#grpc-串流通訊-grpc-streaming) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) · [大量指派防護（Mass Assignment Protection）](../security/web-and-api-defense.md#大量指派防護mass-assignment-protection-mass-assignment-protection) · [消費者驅動合約測試（CDCT）](../testing/boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [窄範圍整合測試](../testing/test-architecture.md#窄範圍整合測試-narrow-integration-test) · [實例化規格（測試即資料）](../testing/boundary-and-contract-testing.md#實例化規格測試即資料-specification-by-example-tests-as-data)
+**相關術語:** [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [結構描述驅動表單驗證](../frontend/state-and-data-fetching.md#結構描述驅動表單驗證-schema-driven-form-validation) · [大量指派防護（Mass Assignment Protection）](../security/web-and-api-defense.md#大量指派防護mass-assignment-protection-mass-assignment-protection) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [窄範圍整合測試](../testing/test-architecture.md#窄範圍整合測試-narrow-integration-test) · [實例化規格（測試即資料）](../testing/boundary-and-contract-testing.md#實例化規格測試即資料-specification-by-example-tests-as-data)
 
 ---
 
@@ -223,22 +216,6 @@ tags:
 
 ---
 
-## 前端專屬後端（BFF） (Backend for Frontend (BFF))
-
-針對特定客戶端（網頁、行動裝置、電視）量身打造的中介聚合層，負責整合多個下游服務呼叫並裁剪欄位，回傳最符合畫面需求的精簡資料。
-
-**Prompt 範例:**
-
-```text
-請建立行動端 BFF 端點 `GET /bff/mobile/home`，平行呼叫個人資料、進行中訂單與推薦服務，裁剪不需要的欄位後回傳單一畫面所需的資料結構，並為次要區塊加上部分失敗降級。
-```
-
-**標籤:** `backend` `api` `architecture`
-
-**相關術語:** [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [DataLoader 批次載入](./api-design.md#dataloader-批次載入-dataloader-batching) · [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [伺服器元件（Server Components）](../frontend/rendering-and-architecture.md#伺服器元件server-components-server-components)
-
----
-
 ## 稀疏欄位集 (Sparse Fieldsets)
 
 允許 API 客戶端透過參數（如 `?fields=id,name,status`）只請求需要的欄位，讓後端在資料庫查詢層即進行欄位投影，大幅減少傳輸量與 I/O。
@@ -251,23 +228,7 @@ tags:
 
 **標籤:** `backend` `api` `performance`
 
-**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [結構化查詢篩選與排序](./api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [興趣管理與相關性過濾（AOI）](../game-dev/networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy)
-
----
-
-## DataLoader 批次載入 (DataLoader Batching)
-
-將同一個事件迴圈週期內的多次單筆查詢自動合併為單次批次查詢（`WHERE id IN (...)`），並提供單次請求內的記憶化快取，徹底消除巢狀解析器的 N+1 問題。
-
-**Prompt 範例:**
-
-```text
-請在 GraphQL Context 中建立請求範圍（request-scoped）的 `userById` DataLoader，將巢狀 `author` 解析器的查詢合併為單一 `SELECT ... WHERE id = ANY($1)`，並依原始鍵值順序回傳結果。
-```
-
-**標籤:** `backend` `api` `performance`
-
-**相關術語:** [請求合併（Singleflight）](./api-design.md#請求合併singleflight-request-coalescing-singleflight) · [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [GraphQL 別名與批次查詢繞過限流](../security/failure-modes-and-anti-patterns.md#graphql-別名與批次查詢繞過限流-graphql-alias-query-batching-rate-limit-bypass)
+**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [結構化查詢篩選與排序](./api-design.md#結構化查詢篩選與排序-structured-query-filtering-sorting) · [興趣管理與相關性過濾（AOI）](../game-dev/networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy)
 
 ---
 
@@ -283,23 +244,7 @@ tags:
 
 **標籤:** `backend` `api` `concurrency` `caching`
 
-**相關術語:** [DataLoader 批次載入](./api-design.md#dataloader-批次載入-dataloader-batching) · [ETag 與條件式請求](./api-design.md#etag-與條件式請求-etag-conditional-requests) · [請求去重](../frontend/state-and-data-fetching.md#請求去重-request-deduplication)
-
----
-
-## gRPC 串流通訊 (gRPC Streaming)
-
-基於 HTTP/2 與二進位 Protobuf 序列化的強型別 RPC，支援單條多工連線上的伺服器串流、客戶端串流與雙向串流，並內建流量控制。
-
-**Prompt 範例:**
-
-```text
-請定義一個 Protobuf 服務並實作雙向 gRPC 串流 `SyncInventory(stream InventoryDelta) returns (stream Ack)`，需包含串流逾時控制、優雅取消處理與流量控制。
-```
-
-**標籤:** `backend` `api` `rpc` `streaming`
-
-**相關術語:** [契約優先 API 設計](./api-design.md#契約優先-api-設計-contract-first-api-design) · [伺服器推播事件（SSE）](./api-design.md#伺服器推播事件sse-server-sent-events-sse) · [gRPC 傳輸、訊息大小與串流強化](../security/hardening-and-supply-chain.md#grpc-傳輸訊息大小與串流強化-grpc-transport-message-size-stream-hardening)
+**相關術語:** [ETag 與條件式請求](./api-design.md#etag-與條件式請求-etag-conditional-requests) · [請求去重](../frontend/state-and-data-fetching.md#請求去重-request-deduplication)
 
 ---
 
@@ -363,7 +308,7 @@ tags:
 
 **標籤:** `backend` `api` `resilience` `anti-pattern`
 
-**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [OOMKill（退出碼 137）與記憶體上限震盪](../devops/failure-modes-and-anti-patterns.md#oomkill退出碼-137與記憶體上限震盪-oomkill-exit-code-137-memory-limit-thrashing)
+**相關術語:** [游標分頁](./api-design.md#游標分頁-cursor-pagination) · [稀疏欄位集](./api-design.md#稀疏欄位集-sparse-fieldsets) · [常數記憶體串流 I/O](./concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io) · [OOMKill（退出碼 137）與記憶體上限震盪](../devops/failure-modes-and-anti-patterns.md#oomkill退出碼-137與記憶體上限震盪-oomkill-exit-code-137-memory-limit-thrashing)
 
 ---
 
@@ -379,7 +324,7 @@ tags:
 
 **標籤:** `backend` `api` `contracts` `failure-mode`
 
-**相關術語:** [契約優先 API 設計](./api-design.md#契約優先-api-設計-contract-first-api-design) · [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [消費者驅動合約測試（CDCT）](../testing/boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
+**相關術語:** [契約優先 API 設計](./api-design.md#契約優先-api-設計-contract-first-api-design) · [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [滾動更新](../devops/deployment-and-release.md#滾動更新-rolling-update) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew) · [OpenAPI／結構合約驗證](../testing/boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation)
 
 ---
 
@@ -396,54 +341,6 @@ tags:
 **標籤:** `backend` `api` `reliability` `edge-case`
 
 **相關術語:** [問題詳情格式（RFC 9457）](./api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [冪等性](./api-design.md#冪等性-idempotency) · [批次操作](../ui-ux/interaction-patterns.md#批次操作-bulk-actions) · [非同步請求回應模式（HTTP 202）](./api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)
-
----
-
-## 閘道聚合模式（Gateway Aggregation） (Gateway Aggregation Pattern)
-
-透過 API 閘道接收單一粗粒度請求，在內部並行向多個後端服務扇出查詢並彙整回應，消除高延遲網路下客戶端與微服務間頻繁往返的通訊開銷。
-
-**Prompt 範例:**
-
-```text
-請實作閘道聚合端點 `GET /v1/dashboard`，並行查詢會員、帳單與通知三個後端服務並為各上游設定 400ms 逾時；若通知服務失敗則回傳降級預設值，不阻塞主要回應。
-```
-
-**標籤:** `backend` `api` `architecture` `performance`
-
-**相關術語:** [前端專屬後端（BFF）](./api-design.md#前端專屬後端bff-backend-for-frontend-bff) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [逾時與截止時間傳遞](./concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [優雅降級與回退策略](./concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) · [閘道路由模式（Gateway Routing）](./api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [閘道卸載模式（Gateway Offloading）](./api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [動態服務探索與端點解析](../devops/containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution) · [請求瀑布流消除](../frontend/state-and-data-fetching.md#請求瀑布流消除-request-waterfall-elimination)
-
----
-
-## 閘道卸載模式（Gateway Offloading） (Gateway Offloading Pattern)
-
-將 TLS 終止、JWT 驗證、回應壓縮、CORS 標頭與速率限制等跨服務共通功能集中至 API 閘道處理，讓各後端服務專注於核心業務邏輯並維持一致的邊界策略。
-
-**Prompt 範例:**
-
-```text
-請套用閘道卸載模式（Gateway Offloading）於 API 閘道層：將 TLS 終止、OIDC JWT 驗簽、gzip/brotli 壓縮與租戶速率限制統一移至閘道，並先清除外部偽造標頭後再轉發已驗證的身份聲明給內部服務。
-```
-
-**標籤:** `backend` `api` `architecture` `security`
-
-**相關術語:** [速率限制](./api-design.md#速率限制-rate-limiting) · [嚴格 CORS 來源白名單](../security/web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [閘道路由模式（Gateway Routing）](./api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [閘道聚合模式（Gateway Aggregation）](./api-design.md#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern) · [守門人模式（Gatekeeper）](./api-design.md#守門人模式gatekeeper-gatekeeper-pattern) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing) · [服務網格（控制平面與資料平面）](../devops/containers-and-orchestration.md#服務網格控制平面與資料平面-service-mesh-control-plane-data-plane) · [雙向 TLS（mTLS）](../security/authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [HTTP 安全標頭強化](../security/web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693) · [OAuth 2.0 推送授權請求（PAR）](../security/authentication-and-access-control.md#oauth-20-推送授權請求par-oauth-20-pushed-authorization-requests-par) · [Cookie 前綴強化（`__Host-` 與 `__Secure-`）](../security/web-and-api-defense.md#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-)
-
----
-
-## 閘道路由模式（Gateway Routing） (Gateway Routing Pattern)
-
-透過單一公開端點依據第七層規則（路徑前綴、主機名稱或版本標頭）將請求分流至多個後端服務，使客戶端與內部服務拓撲解耦並支援無縫版本遷移。
-
-**Prompt 範例:**
-
-```text
-請在邊界代理設定閘道路由規則：將 `/v2/orders/*` 導向新的 Go 訂單服務、`/v1/orders/*` 維持導向舊單體，並支援依 `X-Canary: true` 標頭將內部測試流量分流至金絲雀實例。
-```
-
-**標籤:** `backend` `api` `architecture`
-
-**相關術語:** [API 版本控制與日落標頭](./api-design.md#api-版本控制與日落標頭-api-versioning-sunset-headers) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release) · [閘道卸載模式（Gateway Offloading）](./api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [閘道聚合模式（Gateway Aggregation）](./api-design.md#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern) · [絞殺榕模式（Strangler Fig）](./system-architecture.md#絞殺榕模式strangler-fig-strangler-fig-pattern) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing) · [漸進式交付](../devops/deployment-and-release.md#漸進式交付-progressive-delivery) · [動態服務探索與端點解析](../devops/containers-and-orchestration.md#動態服務探索與端點解析-dynamic-service-discovery-endpoint-resolution) · [客戶端不同步攻擊（CSD）與暫停式不同步](../security/failure-modes-and-anti-patterns.md#客戶端不同步攻擊csd與暫停式不同步-client-side-desync-csd-pause-based-desync)
 
 ---
 
@@ -475,20 +372,4 @@ tags:
 
 **標籤:** `backend` `api` `observability` `reliability`
 
-**相關術語:** [存活探針](../devops/containers-and-orchestration.md#存活探針-liveness-probe) · [就緒探針](../devops/containers-and-orchestration.md#就緒探針-readiness-probe) · [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [優雅降級與回退策略](./concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [啟動探針](../devops/containers-and-orchestration.md#啟動探針-startup-probe) · [緩慢啟動與不可拋棄行程反模式](../devops/failure-modes-and-anti-patterns.md#緩慢啟動與不可拋棄行程反模式-slow-startup-non-disposable-process-anti-pattern)
-
----
-
-## 守門人模式（Gatekeeper） (Gatekeeper Pattern)
-
-在具高權限的內部服務前端部署專屬且最小權限的邊界守門服務，負責驗證、淨化並攔截異常或不可信的請求，僅透過內部私有網路轉發通過檢查的安全負載。
-
-**Prompt 範例:**
-
-```text
-請在高權限內部計費服務前加入守門人服務（Gatekeeper）：讓守門人完全不持有資料庫憑證，強制執行嚴格的 JSON Schema 驗證與負載大小上限，僅將淨化後的指令透過內部 mTLS 通道轉發。
-```
-
-**標籤:** `backend` `api` `security` `architecture`
-
-**相關術語:** [縱深防禦（Defense in Depth）](../security/hardening-and-supply-chain.md#縱深防禦defense-in-depth-defense-in-depth) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [閘道卸載模式（Gateway Offloading）](./api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [SSRF 防護與對外連線白名單](../security/web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [速率限制](./api-design.md#速率限制-rate-limiting) · [虛擬修補與邊緣補償控制](../security/hardening-and-supply-chain.md#虛擬修補與邊緣補償控制-virtual-patching-compensating-edge-controls)
+**相關術語:** [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [優雅降級與回退策略](./concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback) · [斷路器](./api-design.md#斷路器-circuit-breaker) · [緩慢啟動與不可拋棄行程反模式](../devops/failure-modes-and-anti-patterns.md#緩慢啟動與不可拋棄行程反模式-slow-startup-non-disposable-process-anti-pattern)

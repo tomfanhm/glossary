@@ -26,11 +26,9 @@ tags:
 - [查詢擴展與多查詢檢索 (Query Expansion & Multi-Query Retrieval)](#查詢擴展與多查詢檢索-query-expansion-multi-query-retrieval)
 - [中繼資料預過濾 (Metadata Pre-Filtering)](#中繼資料預過濾-metadata-pre-filtering)
 - [最大邊際相關性（MMR） (Maximal Marginal Relevance (MMR))](#最大邊際相關性mmr-maximal-marginal-relevance-mmr)
-- [延遲分塊（Late Chunking） (Late Chunking)](#延遲分塊late-chunking-late-chunking)
 - [檢索上下文壓縮 (Contextual Compression)](#檢索上下文壓縮-contextual-compression)
 - [引用溯源錨定 (Citation Grounding)](#引用溯源錨定-citation-grounding)
 - [代理式 RAG（Agentic RAG） (Agentic RAG)](#代理式-ragagentic-rag-agentic-rag)
-- [圖譜增強檢索（GraphRAG） (GraphRAG)](#圖譜增強檢索graphrag-graphrag)
 - [嵌入向量漂移與重建索引 (Embedding Drift & Index Re-indexing)](#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing)
 - [近似最近鄰（ANN）索引 (Approximate Nearest Neighbor (ANN) Index)](#近似最近鄰ann索引-approximate-nearest-neighbor-ann-index)
 - [權限感知檢索（ACL-Aware Retrieval） (ACL-Aware Retrieval)](#權限感知檢索acl-aware-retrieval-acl-aware-retrieval)
@@ -99,7 +97,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `indexing`
 
-**相關術語:** [父文件檢索](./rag-and-retrieval.md#父文件檢索-parent-document-retrieval) · [延遲分塊（Late Chunking）](./rag-and-retrieval.md#延遲分塊late-chunking-late-chunking) · [上下文增強檢索](./rag-and-retrieval.md#上下文增強檢索-contextual-retrieval)
+**相關術語:** [父文件檢索](./rag-and-retrieval.md#父文件檢索-parent-document-retrieval) · [上下文增強檢索](./rag-and-retrieval.md#上下文增強檢索-contextual-retrieval)
 
 ---
 
@@ -131,7 +129,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `indexing`
 
-**相關術語:** [混合檢索](./rag-and-retrieval.md#混合檢索-hybrid-search) · [提示快取](./llm-integration.md#提示快取-prompt-caching) · [延遲分塊（Late Chunking）](./rag-and-retrieval.md#延遲分塊late-chunking-late-chunking)
+**相關術語:** [混合檢索](./rag-and-retrieval.md#混合檢索-hybrid-search) · [提示快取](./llm-integration.md#提示快取-prompt-caching)
 
 ---
 
@@ -199,22 +197,6 @@ tags:
 
 ---
 
-## 延遲分塊（Late Chunking） (Late Chunking)
-
-先將整篇長文件送入長上下文嵌入模型，讓每個詞元都能取得全文注意力語境，最後再依分段邊界各自池化出片段向量，完整保留代名詞與跨段指代。
-
-**Prompt 範例:**
-
-```text
-請將技術規格書的嵌入作業改為延遲分塊（Late Chunking）並搭配 8k 長上下文嵌入模型：先計算整章的詞元向量，再依段落區間進行池化，讓「它」這類代名詞仍保有完整語意。
-```
-
-**標籤:** `ai-engineering` `rag` `indexing`
-
-**相關術語:** [語意分塊](./rag-and-retrieval.md#語意分塊-semantic-chunking) · [上下文增強檢索](./rag-and-retrieval.md#上下文增強檢索-contextual-retrieval)
-
----
-
 ## 檢索上下文壓縮 (Contextual Compression)
 
 在將檢索片段送入最終生成提示前，透過輕量擷取模型或句級評分器只保留與查詢直接相關的原句，剔除無關雜訊並節省詞元成本。
@@ -263,22 +245,6 @@ tags:
 
 ---
 
-## 圖譜增強檢索（GraphRAG） (GraphRAG)
-
-在向量檢索之外結合由文件萃取出的實體、關聯與階層社群摘要知識圖譜，以回答平面片段搜尋難以處理的多跳關聯與全域主題問題。
-
-**Prompt 範例:**
-
-```text
-請為事故檢討報告設計 GraphRAG 索引作業，將 `(Service, depends_on, Service)` 與 `(Incident, caused_by, RootCause)` 三元組寫入 Neo4j，使跨服務連鎖故障查詢能遍歷兩跳關聯鄰域。
-```
-
-**標籤:** `ai-engineering` `rag` `architecture`
-
-**相關術語:** [混合檢索](./rag-and-retrieval.md#混合檢索-hybrid-search) · [代理式 RAG（Agentic RAG）](./rag-and-retrieval.md#代理式-ragagentic-rag-agentic-rag)
-
----
-
 ## 嵌入向量漂移與重建索引 (Embedding Drift & Index Re-indexing)
 
 不同版本嵌入模型或分塊策略產生的向量空間互不相容，升級時必須透過版本化索引別名與藍綠重建索引來避免檢索品質崩壞。
@@ -323,7 +289,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `security`
 
-**相關術語:** [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [關聯型存取控制（ReBAC）](../security/authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)
+**相關術語:** [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [指令權限階層](./llm-integration.md#指令權限階層-instruction-hierarchy) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)
 
 ---
 
@@ -339,7 +305,7 @@ RAG 向量資料庫與嵌入管線中的安全風險，涵蓋跨租戶索引資�
 
 **標籤:** `ai-engineering` `rag` `security` `embeddings`
 
-**相關術語:** [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [資料與模型下毒（OWASP LLM04）](./failure-modes-and-anti-patterns.md#資料與模型下毒owasp-llm04-data-model-poisoning-owasp-llm04) · [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs)
+**相關術語:** [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [中繼資料預過濾](./rag-and-retrieval.md#中繼資料預過濾-metadata-pre-filtering) · [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [多租戶隔離](../security/authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [資料列層級安全性（RLS）](../security/authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [結構化日誌個資與機密遮罩](../security/cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs)
 
 ---
 

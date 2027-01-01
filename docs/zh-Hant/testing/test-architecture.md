@@ -22,12 +22,9 @@ tags:
 - [測試資料建構器 (Test Data Builder)](#測試資料建構器-test-data-builder)
 - [物件母體模式 (Object Mother)](#物件母體模式-object-mother)
 - [頁面物件模型（POM） (Page Object Model (POM))](#頁面物件模型pom-page-object-model-pom)
-- [劇本模式 (Screenplay Pattern)](#劇本模式-screenplay-pattern)
 - [特性鎖定測試 (Characterization Test)](#特性鎖定測試-characterization-test)
 - [核准測試 (Approval Testing)](#核准測試-approval-testing)
 - [表格驅動測試 (Table-Driven Testing)](#表格驅動測試-table-driven-testing)
-- [倫敦學派 TDD (London School TDD)](#倫敦學派-tdd-london-school-tdd)
-- [芝加哥學派 TDD (Chicago School TDD)](#芝加哥學派-tdd-chicago-school-tdd)
 - [社交型單元測試 (Sociable Unit Test)](#社交型單元測試-sociable-unit-test)
 - [孤立型單元測試 (Solitary Unit Test)](#孤立型單元測試-solitary-unit-test)
 - [測試治具 (Test Harness)](#測試治具-test-harness)
@@ -89,7 +86,7 @@ tags:
 
 **標籤:** `testing` `bdd` `specification`
 
-**相關術語:** [準備-執行-斷言（AAA）](./test-architecture.md#準備-執行-斷言aaa-arrange-act-assert-aaa) · [由外而內測試](./test-architecture.md#由外而內測試-outside-in-testing) · [劇本模式](./test-architecture.md#劇本模式-screenplay-pattern)
+**相關術語:** [準備-執行-斷言（AAA）](./test-architecture.md#準備-執行-斷言aaa-arrange-act-assert-aaa) · [由外而內測試](./test-architecture.md#由外而內測試-outside-in-testing)
 
 ---
 
@@ -137,23 +134,7 @@ tags:
 
 **標籤:** `testing` `e2e` `ui-automation`
 
-**相關術語:** [劇本模式](./test-architecture.md#劇本模式-screenplay-pattern) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation)
-
----
-
-## 劇本模式 (Screenplay Pattern)
-
-以組合取代繼承的端對端測試架構，透過角色（Actor）、能力（Ability）、任務（Task）與查詢（Question）建模使用者流程，避免頁面物件過度膨脹。
-
-**Prompt 範例:**
-
-```text
-請將多角色簽核流程的端對端測試重構為劇本模式（Screenplay Pattern），定義 `Requester` 與 `Approver` 角色、可重用的 `SubmitExpense` 與 `ApproveExpense` 任務，以及 `PendingBalance` 查詢。
-```
-
-**標籤:** `testing` `e2e` `architecture`
-
-**相關術語:** [頁面物件模型（POM）](./test-architecture.md#頁面物件模型pom-page-object-model-pom) · [Given-When-Then 行為規格](./test-architecture.md#given-when-then-行為規格-given-when-then)
+**相關術語:** [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [無障礙名稱計算（Accessible Name）](../frontend/accessibility-engineering.md#無障礙名稱計算accessible-name-accessible-name-computation)
 
 ---
 
@@ -185,7 +166,7 @@ tags:
 
 **標籤:** `testing` `golden-master` `regression`
 
-**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [測試治具](./test-architecture.md#測試治具-test-harness) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [評估軌跡審查與評分器校準（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration)
+**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [測試治具](./test-architecture.md#測試治具-test-harness) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset)
 
 ---
 
@@ -205,38 +186,6 @@ tags:
 
 ---
 
-## 倫敦學派 TDD (London School TDD)
-
-由外而內、偏向使用測試替身的 TDD 風格，從入口邊界出發並以替身隔離協作者，藉此在實作底層類別前先設計出乾淨的介面與訊息協定。
-
-**Prompt 範例:**
-
-```text
-請採用倫敦學派 TDD（London School TDD）實作 `RefundOrchestrator`：從協調層合約出發，注入模擬的 `PaymentGateway` 與 `LedgerPort` 介面來驅動介面簽章設計，再逐一實作底層轉接器。
-```
-
-**標籤:** `testing` `tdd` `design`
-
-**相關術語:** [芝加哥學派 TDD](./test-architecture.md#芝加哥學派-tdd-chicago-school-tdd) · [孤立型單元測試](./test-architecture.md#孤立型單元測試-solitary-unit-test) · [由外而內測試](./test-architecture.md#由外而內測試-outside-in-testing)
-
----
-
-## 芝加哥學派 TDD (Chicago School TDD)
-
-由內而外的古典派 TDD 風格，直接使用真實領域協作者並驗證可觀察的最終狀態，僅在外部 I/O 邊界使用測試替身，讓測試對內部重構更具韌性。
-
-**Prompt 範例:**
-
-```text
-請採用芝加哥學派 TDD（Chicago School TDD）開發折扣計價引擎：讓 `PricingEngine` 與真實的 `DiscountRule`、`Money` 值物件一起測試，只斷言最終計算金額而不綁定內部方法呼叫。
-```
-
-**標籤:** `testing` `tdd` `design`
-
-**相關術語:** [倫敦學派 TDD](./test-architecture.md#倫敦學派-tdd-london-school-tdd) · [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test)
-
----
-
 ## 社交型單元測試 (Sociable Unit Test)
 
 讓受測單元與同行程內的真實領域協作者共同執行、只替換跨行程外部相依（資料庫、HTTP、佇列）的單元測試，兼顧執行速度與重構抗脆弱性。
@@ -249,7 +198,7 @@ tags:
 
 **標籤:** `testing` `unit-testing` `refactoring`
 
-**相關術語:** [孤立型單元測試](./test-architecture.md#孤立型單元測試-solitary-unit-test) · [芝加哥學派 TDD](./test-architecture.md#芝加哥學派-tdd-chicago-school-tdd) · [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [DDD 聚合根與不變量邊界](../backend/system-architecture.md#ddd-聚合根與不變量邊界-ddd-aggregate-root-invariant-boundary) · [模組化單體架構（Modular Monolith）](../backend/system-architecture.md#模組化單體架構modular-monolith-modular-monolith)
+**相關術語:** [孤立型單元測試](./test-architecture.md#孤立型單元測試-solitary-unit-test) · [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [DDD 聚合根與不變量邊界](../backend/system-architecture.md#ddd-聚合根與不變量邊界-ddd-aggregate-root-invariant-boundary) · [模組化單體架構（Modular Monolith）](../backend/system-architecture.md#模組化單體架構modular-monolith-modular-monolith)
 
 ---
 
@@ -265,7 +214,7 @@ tags:
 
 **標籤:** `testing` `unit-testing` `isolation`
 
-**相關術語:** [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test) · [倫敦學派 TDD](./test-architecture.md#倫敦學派-tdd-london-school-tdd)
+**相關術語:** [社交型單元測試](./test-architecture.md#社交型單元測試-sociable-unit-test)
 
 ---
 
@@ -281,7 +230,7 @@ tags:
 
 **標籤:** `testing` `infrastructure` `automation`
 
-**相關術語:** [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [長時程代理執行框架（Agent Harness）](../ai-engineering/agent-workflows.md#長時程代理執行框架agent-harness-long-running-agent-harness) · [內部開發者平台（平台工程黃金路徑）](../devops/deployment-and-release.md#內部開發者平台平台工程黃金路徑-internal-developer-platform-platform-engineering-golden-paths)
+**相關術語:** [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [長時程代理執行框架（Agent Harness）](../ai-engineering/agent-workflows.md#長時程代理執行框架agent-harness-long-running-agent-harness)
 
 ---
 
@@ -297,7 +246,7 @@ tags:
 
 **標籤:** `testing` `determinism` `ci`
 
-**相關術語:** [測試治具](./test-architecture.md#測試治具-test-harness) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [密封式建置](../devops/ci-cd-pipelines.md#密封式建置-hermetic-build) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner)
+**相關術語:** [測試治具](./test-architecture.md#測試治具-test-harness) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner)
 
 ---
 
@@ -345,7 +294,7 @@ tags:
 
 **標籤:** `testing` `tdd` `acceptance`
 
-**相關術語:** [Given-When-Then 行為規格](./test-architecture.md#given-when-then-行為規格-given-when-then) · [倫敦學派 TDD](./test-architecture.md#倫敦學派-tdd-london-school-tdd) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing)
+**相關術語:** [Given-When-Then 行為規格](./test-architecture.md#given-when-then-行為規格-given-when-then) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing)
 
 ---
 
@@ -393,7 +342,7 @@ tags:
 
 **標籤:** `testing` `integration` `boundary`
 
-**相關術語:** [寬堆疊測試](./test-architecture.md#寬堆疊測試-broad-stack-test) · [元件測試（服務層級）](./test-architecture.md#元件測試服務層級-component-test) · [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [左移管線品質閘道](../devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates)
+**相關術語:** [寬堆疊測試](./test-architecture.md#寬堆疊測試-broad-stack-test) · [元件測試（服務層級）](./test-architecture.md#元件測試服務層級-component-test) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [左移管線品質閘道](../devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates)
 
 ---
 

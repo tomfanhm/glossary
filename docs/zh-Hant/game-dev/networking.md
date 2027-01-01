@@ -37,8 +37,6 @@ tags:
 - [確認位元欄（Ack Bitfield）與序號回繞 (Ack Bitfield & Sequence Wraparound)](#確認位元欄ack-bitfield與序號回繞-ack-bitfield-sequence-wraparound)
 - [最小三分量四元數壓縮（Smallest-Three） (Smallest-Three Quaternion Compression)](#最小三分量四元數壓縮smallest-three-smallest-three-quaternion-compression)
 - [優先度累加器（頻寬上限狀態複製） (Priority Accumulator (Bandwidth-Capped Replication))](#優先度累加器頻寬上限狀態複製-priority-accumulator-bandwidth-capped-replication)
-- [二元好壞模式 UDP 擁塞控制 (Binary Good/Bad Mode UDP Congestion Control)](#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control)
-- [UDP 連線權杖與挑戰回應交握 (UDP Connect Token & Challenge-Response Handshake)](#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake)
 - [固定大小封包序號緩衝區 (Fixed-Size Packet Sequence Buffer)](#固定大小封包序號緩衝區-fixed-size-packet-sequence-buffer)
 - [混合狀態同步（輸入預測＋權威狀態校正） (Hybrid State Synchronization (Input + Authoritative Correction))](#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction)
 
@@ -296,7 +294,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `multiplayer`
 
-**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback) · [領導者選舉（Leader Election）](../backend/concurrency-resilience.md#領導者選舉leader-election-leader-election)
+**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback)
 
 ---
 
@@ -344,7 +342,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `transport`
 
-**相關術語:** [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [固定大小封包序號緩衝區](./networking.md#固定大小封包序號緩衝區-fixed-size-packet-sequence-buffer) · [二元好壞模式 UDP 擁塞控制](./networking.md#二元好壞模式-udp-擁塞控制-binary-goodbad-mode-udp-congestion-control) · [至少一次投遞與冪等消費者](../backend/system-architecture.md#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer)
+**相關術語:** [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [固定大小封包序號緩衝區](./networking.md#固定大小封包序號緩衝區-fixed-size-packet-sequence-buffer) · [至少一次投遞與冪等消費者](../backend/system-architecture.md#至少一次投遞與冪等消費者-at-least-once-delivery-idempotent-consumer)
 
 ---
 
@@ -376,39 +374,7 @@ tags:
 
 **標籤:** `game-dev` `networking` `optimization`
 
-**相關術語:** [興趣管理與相關性過濾（AOI）](./networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy) · [混合狀態同步（輸入預測＋權威狀態校正）](./networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先權佇列模式（Priority Queue）](../backend/concurrency-resilience.md#優先權佇列模式priority-queue-priority-queue-pattern) · [請求關鍵度分級與優先權降載](../devops/observability-and-sre.md#請求關鍵度分級與優先權降載-request-criticality-tiers-priority-shedding)
-
----
-
-## 二元好壞模式 UDP 擁塞控制 (Binary Good/Bad Mode UDP Congestion Control)
-
-透過監測平滑 RTT 在「正常速率（如 30 Hz）」與「降載速率（如 10 Hz）」之間切換，並在頻繁震盪時以指數退避延長恢復等待時間，避免路由器緩衝膨脹（Bufferbloat）同時免除 TCP 隊頭阻塞。
-
-**Prompt 範例:**
-
-```text
-請在確認位元欄 RTT 估算之上加入二元好壞模式 UDP 擁塞控制：當平滑 RTT 超過 `250ms` 時將發包率從 `30 Hz` 降至 `10 Hz`，若恢復後 `10s` 內再度擁塞則將升級等待時間加倍（上限 `60s`）。
-```
-
-**標籤:** `game-dev` `networking` `transport`
-
-**相關術語:** [確認位元欄（Ack Bitfield）與序號回繞](./networking.md#確認位元欄ack-bitfield與序號回繞-ack-bitfield-sequence-wraparound) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [伺服器模擬頻率與快照發送率](./networking.md#伺服器模擬頻率與快照發送率-server-tick-rate-snapshot-send-rate) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure) · [自適應併發限制](../backend/concurrency-resilience.md#自適應併發限制-adaptive-concurrency-limiting) · [用戶端自適應節流](../devops/observability-and-sre.md#用戶端自適應節流-client-side-adaptive-throttling)
-
----
-
-## UDP 連線權杖與挑戰回應交握 (UDP Connect Token & Challenge-Response Handshake)
-
-由 HTTPS 驗證後端核發短效 AEAD 加密連線權杖（Connect Token），客戶端以填充封包提交後，遊戲伺服器再回送無狀態挑戰權杖（Challenge Token）驗證真實來源 IP，確認無誤後才配置連線工作階段。
-
-**Prompt 範例:**
-
-```text
-請實作 netcode.io 風格的 UDP 安全交握：要求連線請求封包填充至至少 `1200` 位元組並驗證後端核發的短效 AEAD 連線權杖，接著回傳綁定來源 IP／埠號的無狀態加密挑戰碼，收到正確回應後才分配玩家槽位。
-```
-
-**標籤:** `game-dev` `networking` `security`
-
-**相關術語:** [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [NAT 穿透與中繼備援](./networking.md#nat-穿透與中繼備援-nat-punchthrough-relay-fallback) · [可靠 UDP（自訂可靠性傳輸層）](./networking.md#可靠-udp自訂可靠性傳輸層-reliable-udp-custom-reliability-layer) · [驗證加密（AEAD）](../security/cryptography-and-secrets.md#驗證加密aead-authenticated-encryption-aead) · [短效期臨時憑證](../security/authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [Nonce 唯一性與防重用](../security/cryptography-and-secrets.md#nonce-唯一性與防重用-nonce-uniqueness-reuse-prevention)
+**相關術語:** [興趣管理與相關性過濾（AOI）](./networking.md#興趣管理與相關性過濾aoi-interest-management-relevancy) · [混合狀態同步（輸入預測＋權威狀態校正）](./networking.md#混合狀態同步輸入預測權威狀態校正-hybrid-state-synchronization-input-authoritative-correction) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先權佇列模式（Priority Queue）](../backend/concurrency-resilience.md#優先權佇列模式priority-queue-priority-queue-pattern)
 
 ---
 

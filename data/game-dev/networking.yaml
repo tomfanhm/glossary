@@ -378,7 +378,6 @@ terms:
     related:
       - authoritative-server
       - nat-punchthrough-and-relay
-      - leader-election
     translations:
       en:
         name: Host Migration
@@ -449,7 +448,6 @@ terms:
     related:
       - reliable-udp
       - packet-sequence-buffer
-      - udp-congestion-avoidance
       - at-least-once-delivery
     translations:
       en:
@@ -500,7 +498,6 @@ terms:
       - state-synchronization-hybrid
       - bandwidth-flooding-and-packet-fragmentation
       - priority-queue-pattern
-      - request-criticality-tiers
     translations:
       en:
         name: Priority Accumulator (Bandwidth-Capped Replication)
@@ -514,60 +511,6 @@ terms:
         name: プライオリティ・アキュムレータ（帯域上限レプリケーション）
         summary: 固定パケット帯域内で多数のオブジェクトを同期するため、各ティックで優先度を累積値へ加算し、降順ソートしてMTU上限まで詰めた送信済みオブジェクトの累積値のみ0へ戻すことで、低優先オブジェクトの飢餓を防ぎつつ重要オブジェクトを高頻度同期する手法。
         prompt_example: "サーバーのレプリケーションループにプライオリティ・アキュムレータを実装してください。毎ティック `computeEntityPriority(entity, client)` を `acc[entity]` へ加算し、降順ソートして `1200` バイトのMTU予算まで詰めた後、送信済みエンティティのみ `acc` を0へリセットしてください。"
-
-  - id: udp-congestion-avoidance
-    term: Binary Good/Bad Mode UDP Congestion Control
-    tags:
-      - game-dev
-      - networking
-      - transport
-    related:
-      - ack-bitfield-protocol
-      - reliable-udp
-      - tick-rate-and-send-rate
-      - backpressure
-      - adaptive-concurrency-limiting
-      - client-side-adaptive-throttling
-    translations:
-      en:
-        name: Binary Good/Bad Mode UDP Congestion Control
-        summary: Protecting real-time UDP game streams from router bufferbloat without TCP's head-of-line blocking by tracking smoothed RTT and switching between a "good" send rate (e.g., 30 Hz) and a "bad" fallback rate (e.g., 10 Hz) with exponential penalty backoff if connections flap back into congestion.
-        prompt_example: "Add binary good/bad mode UDP congestion control on top of the ack-bitfield RTT estimator: drop the client send rate from `30 Hz` to `10 Hz` whenever smoothed RTT exceeds `250ms`, and double the recovery hold timer (up to `60s`) if congestion recurs within `10s` of upgrading."
-      zh-Hant:
-        name: 二元好壞模式 UDP 擁塞控制
-        summary: 透過監測平滑 RTT 在「正常速率（如 30 Hz）」與「降載速率（如 10 Hz）」之間切換，並在頻繁震盪時以指數退避延長恢復等待時間，避免路由器緩衝膨脹（Bufferbloat）同時免除 TCP 隊頭阻塞。
-        prompt_example: "請在確認位元欄 RTT 估算之上加入二元好壞模式 UDP 擁塞控制：當平滑 RTT 超過 `250ms` 時將發包率從 `30 Hz` 降至 `10 Hz`，若恢復後 `10s` 內再度擁塞則將升級等待時間加倍（上限 `60s`）。"
-      ja:
-        name: Good/Bad二状態UDP輻輳制御
-        summary: 平滑化RTTを監視して通常送信レート（例：30Hz）と低速退避レート（例：10Hz）を切り替え、復帰直後に再輻輳した場合は待機時間を指数バックオフで延長することで、TCPのHOLブロッキングなしにルーターのバッファブロートを防ぐ制御方式。
-        prompt_example: "ACKビットフィールドのRTT推定器にGood/Bad二状態UDP輻輳制御を追加してください。平滑化RTTが `250ms` を超えたら送信レートを `30Hz` から `10Hz` へ落とし、復帰後 `10秒` 以内に再発したら復帰待機時間を倍増（最大 `60秒`）させてください。"
-
-  - id: udp-connect-token-and-challenge
-    term: UDP Connect Token & Challenge-Response Handshake
-    tags:
-      - game-dev
-      - networking
-      - security
-    related:
-      - authoritative-server
-      - nat-punchthrough-and-relay
-      - reliable-udp
-      - authenticated-encryption
-      - short-lived-credentials
-      - nonce-reuse-prevention
-    translations:
-      en:
-        name: UDP Connect Token & Challenge-Response Handshake
-        summary: Securing dedicated UDP game servers by having an HTTPS auth backend mint a short-lived AEAD-encrypted Connect Token that clients present inside a padded connection request, followed by a stateless server Challenge-Response verifying the client's return IP before allocating any session state.
-        prompt_example: "Implement a netcode.io-style UDP handshake: verify the backend-signed, short-lived AEAD Connect Token on padded `>= 1200`-byte connection requests, reply with an encrypted stateless Challenge Token bound to the source IP/port, and allocate a player slot only after receiving the echoed challenge."
-      zh-Hant:
-        name: UDP 連線權杖與挑戰回應交握
-        summary: 由 HTTPS 驗證後端核發短效 AEAD 加密連線權杖（Connect Token），客戶端以填充封包提交後，遊戲伺服器再回送無狀態挑戰權杖（Challenge Token）驗證真實來源 IP，確認無誤後才配置連線工作階段。
-        prompt_example: "請實作 netcode.io 風格的 UDP 安全交握：要求連線請求封包填充至至少 `1200` 位元組並驗證後端核發的短效 AEAD 連線權杖，接著回傳綁定來源 IP／埠號的無狀態加密挑戰碼，收到正確回應後才分配玩家槽位。"
-      ja:
-        name: UDP接続トークンとチャレンジレスポンス・ハンドシェイク
-        summary: HTTPS認証バックエンドが発行した短命AEAD暗号化接続トークンをパディング済みリクエストで提示させ、さらにサーバーがステートレスなチャレンジ応答で送信元IPの実在性を確認してからセッション領域を確保する安全なUDP接続手順。
-        prompt_example: "netcode.io方式のUDPハンドシェイクを実装してください。`1200` バイト以上にパディングされた接続要求で短命AEAD接続トークンを検証し、送信元IP/ポートに紐づくステートレスな暗号化チャレンジを返送して応答確認後にのみプレイヤースロットを確保してください。"
 
   - id: packet-sequence-buffer
     term: Fixed-Size Packet Sequence Buffer

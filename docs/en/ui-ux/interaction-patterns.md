@@ -37,9 +37,6 @@ tags:
 - [Actionable Error State](#actionable-error-state)
 - [Spatial Continuity](#spatial-continuity)
 - [Sheet Detents (Resizable Bottom Sheets)](#sheet-detents-resizable-bottom-sheets)
-- [Container Transform Transition](#container-transform-transition)
-- [Shared Axis Transition](#shared-axis-transition)
-- [Predictive Back Navigation](#predictive-back-navigation)
 - [Spring-Loaded Navigation Targets](#spring-loaded-navigation-targets)
 - [Contextual Permission Priming](#contextual-permission-priming)
 
@@ -89,7 +86,7 @@ Replace the full-page loading spinner on the user profile page with a skeleton s
 
 **Tags:** `ux` `loading` `perceived-performance`
 
-**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Suspense Boundary](../frontend/rendering-and-architecture.md#suspense-boundary) · [Accessible Infinite Feed Pattern (`role="feed"`)](../frontend/accessibility-engineering.md#accessible-infinite-feed-pattern-rolefeed) · [Third-Party Facade Pattern](../frontend/performance.md#third-party-facade-pattern)
+**Related Terms:** [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Empty State](./interaction-patterns.md#empty-state) · [Cumulative Layout Shift (CLS) Prevention](../frontend/performance.md#cumulative-layout-shift-cls-prevention) · [Accessible Infinite Feed Pattern (`role="feed"`)](../frontend/accessibility-engineering.md#accessible-infinite-feed-pattern-rolefeed) · [Third-Party Facade Pattern](../frontend/performance.md#third-party-facade-pattern)
 
 ---
 
@@ -377,55 +374,7 @@ Implement sheet detents for the mobile map inspector: open nonmodally at a 40% m
 
 **Tags:** `ux` `mobile` `interaction`
 
-**Related Terms:** [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Supporting Pane Canonical Layout](./visual-hierarchy-and-layout.md#supporting-pane-canonical-layout) · [Safe Area Insets](./visual-hierarchy-and-layout.md#safe-area-insets) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Scroll Chaining & Background Scroll Bleed](../frontend/failure-modes-and-anti-patterns.md#scroll-chaining-background-scroll-bleed)
-
----
-
-## Container Transform Transition
-
-Morphing a persistent triggering container—such as a card, list item, or floating action button—directly into the destination screen's bounds and layout so users visually track where the opened view originated.
-
-**Prompt Example:**
-
-```text
-Use a container transform transition when opening a note card or tapping the 'Compose' FAB: smoothly interpolate the element's bounds, corner radius, and surface elevation into the full editor view, falling back to a quick cross-fade when prefers-reduced-motion is active.
-```
-
-**Tags:** `ux` `animation` `navigation`
-
-**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [Reduced Motion Adaptation](../frontend/accessibility-engineering.md#reduced-motion-adaptation) · [GPU-Composited Animations](../frontend/performance.md#gpu-composited-animations)
-
----
-
-## Shared Axis Transition
-
-Animating related views along a unified X, Y, or Z spatial axis—horizontal slides for sequential wizard steps or peer tabs, and subtle Z-axis scale-fades for parent-child drill-downs—to reinforce navigational direction.
-
-**Prompt Example:**
-
-```text
-Apply a shared-axis transition to the multi-step onboarding wizard: slide outgoing and incoming steps together along the X axis with synchronized opacity fades (reversing direction on Back), and keep transitions instant when reduced motion is preferred.
-```
-
-**Tags:** `ux` `animation` `navigation`
-
-**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Reduced Motion Adaptation](../frontend/accessibility-engineering.md#reduced-motion-adaptation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
-
----
-
-## Predictive Back Navigation
-
-Allowing an in-progress edge-swipe back gesture to interactively scale down the current screen and reveal the previous destination underneath before release, letting users verify or cancel the navigation mid-gesture.
-
-**Prompt Example:**
-
-```text
-Support predictive back navigation in the mobile detail route: bind the horizontal edge-swipe progress to smoothly scale and translate the active view while revealing the previous list view underneath, committing navigation only past a 35% threshold.
-```
-
-**Tags:** `ux` `mobile` `navigation`
-
-**Related Terms:** [Spatial Continuity](./interaction-patterns.md#spatial-continuity) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Motion Choreography](./information-architecture-and-systems.md#motion-choreography) · [Back/Forward Cache (bfcache) Invalidation](../frontend/failure-modes-and-anti-patterns.md#backforward-cache-bfcache-invalidation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+**Related Terms:** [Progressive Disclosure](./interaction-patterns.md#progressive-disclosure) · [Direct Manipulation](./interaction-patterns.md#direct-manipulation) · [Safe Area Insets](./visual-hierarchy-and-layout.md#safe-area-insets) · [Native Popover & `<dialog>` Top Layer](../frontend/accessibility-engineering.md#native-popover-dialog-top-layer) · [Focus Trap](../frontend/accessibility-engineering.md#focus-trap) · [Scroll Chaining & Background Scroll Bleed](../frontend/failure-modes-and-anti-patterns.md#scroll-chaining-background-scroll-bleed)
 
 ---
 

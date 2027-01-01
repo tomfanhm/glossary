@@ -211,7 +211,7 @@ Eliminate the 3-step request waterfall on `/projects/:id` by hoisting the projec
 
 **Tags:** `frontend` `performance` `data-fetching`
 
-**Related Terms:** [Request Deduplication](./state-and-data-fetching.md#request-deduplication) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Speculative Prefetching](./performance.md#speculative-prefetching) · [Gateway Aggregation Pattern](../backend/api-design.md#gateway-aggregation-pattern)
+**Related Terms:** [Request Deduplication](./state-and-data-fetching.md#request-deduplication) · [Speculative Prefetching](./performance.md#speculative-prefetching)
 
 ---
 
@@ -291,7 +291,7 @@ Add cross-tab state synchronization via `BroadcastChannel('auth-sync')` so signi
 
 **Tags:** `frontend` `browser-api` `state-management`
 
-**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Insecure `postMessage` Origin Handling](../security/failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling) · [Device-Bound Session Credentials (DBSC)](../security/authentication-and-access-control.md#device-bound-session-credentials-dbsc)
+**Related Terms:** [IndexedDB Local Persistence](./state-and-data-fetching.md#indexeddb-local-persistence) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [PKCE (Proof Key for Code Exchange)](../security/authentication-and-access-control.md#pkce-proof-key-for-code-exchange) · [Insecure `postMessage` Origin Handling](../security/failure-modes-and-anti-patterns.md#insecure-postmessage-origin-handling)
 
 ---
 

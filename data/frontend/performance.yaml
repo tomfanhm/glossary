@@ -22,7 +22,6 @@ terms:
       - undoable-action
       - optimistic-locking
       - client-side-prediction
-      - predicted-outputs
       - state-synchronization-hybrid
     translations:
       en:
@@ -463,7 +462,6 @@ terms:
       - micro-interaction
       - motion-choreography
       - frame-budget-profiling
-      - container-transform-transition
     translations:
       en:
         name: GPU-Composited Animations
@@ -539,7 +537,6 @@ terms:
       - scheduler-yield
       - frame-budget-profiling
       - third-party-script-spof
-      - opentelemetry-instrumentation
     translations:
       en:
         name: Long Animation Frames (LoAF) API
@@ -566,7 +563,6 @@ terms:
       - lcp-subparts-optimization
       - cross-origin-isolation-headers
       - etag-conditional-requests
-      - ingress-gateway-routing
     translations:
       en:
         name: 103 Early Hints
@@ -711,30 +707,3 @@ terms:
         name: 可視時インポート（Import on Visibility）
         summary: "`IntersectionObserver` と動的 `import()` を組み合わせ、ファーストビュー外のインタラクティブコンポーネントを `rootMargin` 圏内へ近づくまで取得・解析・マウントしない遅延読み込み手法。"
         prompt_example: "画面外のインタラクティブ料金チャートを `IntersectionObserver`（`rootMargin: '200px'`）と固定高さスケルトンを用いたImport on Visibility境界でラップし、スクロール到達までチャートJSを読み込まないようにしてください。"
-
-  - id: prpl-pattern
-    term: PRPL Pattern
-    tags:
-      - frontend
-      - architecture
-      - loading
-    related:
-      - resource-hints
-      - code-splitting
-      - service-worker-caching-strategies
-      - critical-rendering-path
-      - perceived-performance
-      - pipeline-artifact-caching
-    translations:
-      en:
-        name: PRPL Pattern
-        summary: "A web delivery blueprint—Preload the most important resources, Render the initial route as soon as possible, Pre-cache remaining assets via a Service Worker, and Lazy-load non-critical routes—to achieve fast first loads and instant repeat navigations."
-        prompt_example: "Audit our PWA storefront against the PRPL pattern: preload the hero LCP asset and shell bundle, render the initial route with minimal JS, pre-cache secondary route chunks in the Service Worker, and lazy-load checkout modules."
-      zh-Hant:
-        name: PRPL 效能架構模式
-        summary: "打造高速網頁應用的交付藍圖：預載（Preload）關鍵資源、盡速渲染（Render）初始路由、透過 Service Worker 預先快取（Pre-cache）其餘資源，並延遲載入（Lazy-load）非關鍵路由。"
-        prompt_example: "請依 PRPL 模式檢視 PWA 商店架構：預載首屏 LCP 資源與外殼套件、以最小 JS 渲染初始路由、在 Service Worker 預先快取次要路由區塊，並延遲載入結帳模組。"
-      ja:
-        name: PRPLパターン
-        summary: "重要リソースのPreload、初期ルートの最速Render、Service Workerによる残りアセットのPre-cache、非クリティカルルートのLazy-loadを組み合わせ、初回表示と再訪時の遷移を高速化する配信設計指針。"
-        prompt_example: "PWAストアフロントをPRPLパターンに沿って最適化してください。LCP資産とシェルをPreloadし、最小JSで初期ルートを描画、Service Workerで他ルートをPre-cacheしつつ決済モジュールをLazy-loadしてください。"

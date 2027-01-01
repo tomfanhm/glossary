@@ -122,7 +122,6 @@ terms:
       - entity-component-system
       - flyweight-intrinsic-extrinsic
       - subclass-sandbox
-      - jsonb-hybrid-schema
     translations:
       en:
         name: Type Object Pattern (Data-Driven Archetypes)

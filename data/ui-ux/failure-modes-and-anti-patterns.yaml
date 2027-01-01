@@ -22,7 +22,6 @@ terms:
       - focus-restoration
       - popover-top-layer
       - inert-attribute
-      - portal-event-bubbling-leak
     translations:
       en:
         name: Modal Stacking (Modal-on-Modal)
@@ -542,7 +541,6 @@ terms:
       - popover-top-layer
       - focus-restoration
       - stacking-context
-      - portal-event-bubbling-leak
       - accessible-menu-button-pattern
     translations:
       en:

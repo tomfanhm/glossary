@@ -35,7 +35,6 @@ tags:
 - [フレームレート依存ロジック（デルタタイム未分離アンチパターン） (Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern))](#フレームレート依存ロジックデルタタイム未分離アンチパターン-frame-rate-dependent-gameplay-uncoupled-delta-time-anti-pattern)
 - [進行不能ソフトロックと地形外抜け（OoB） (Progression Softlock & Geometry Out-of-Bounds Clip)](#進行不能ソフトロックと地形外抜けoob-progression-softlock-geometry-out-of-bounds-clip)
 - [陽的オイラー法のエネルギー発散（積分不安定化） (Explicit Euler Energy Blowup (Integrator Instability))](#陽的オイラー法のエネルギー発散積分不安定化-explicit-euler-energy-blowup-integrator-instability)
-- [UDP増幅攻撃と送信元偽装フラッド脆弱性 (UDP Amplification & Spoofed-Source Flood)](#udp増幅攻撃と送信元偽装フラッド脆弱性-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -195,7 +194,7 @@ Temporal Anti-Aliasing（TAA）において速度ベクトルの欠落や履歴�
 
 **タグ:** `game-dev` `failure-modes` `rendering` `post-processing`
 
-**関連用語:** [テンポラルアンチエイリアシング（TAA）](./rendering.md#テンポラルアンチエイリアシングtaa-temporal-anti-aliasing-taa) · [ポストプロセススタックとレンダーターゲット](./rendering.md#ポストプロセススタックとレンダーターゲット-post-processing-stack-render-targets) · [レンダーグラフ（フレームグラフ）](./rendering.md#レンダーグラフフレームグラフ-render-graph-frame-graph)
+**関連用語:** [テンポラルアンチエイリアシング（TAA）](./rendering.md#テンポラルアンチエイリアシングtaa-temporal-anti-aliasing-taa) · [ポストプロセススタックとレンダーターゲット](./rendering.md#ポストプロセススタックとレンダーターゲット-post-processing-stack-render-targets)
 
 ---
 
@@ -340,19 +339,3 @@ C#/UnityやJS/WebGLなどのマネージド環境で、`Update`／`Render` の�
 **タグ:** `game-dev` `failure-modes` `physics` `simulation`
 
 **関連用語:** [半陰的（シンプレクティック）オイラー法](./physics.md#半陰的シンプレクティックオイラー法-semi-implicit-symplectic-euler-integration) · [4次ルンゲ＝クッタ法（RK4）](./physics.md#4次ルンゲクッタ法rk4-runge-kutta-4th-order-rk4-integration) · [物理ソルバー発散と深貫通ジッター](./failure-modes.md#物理ソルバー発散と深貫通ジッター-solver-explosion-deep-penetration-jitter) · [固定タイムステップ・アキュムレータ](./physics.md#固定タイムステップアキュムレータ-fixed-timestep-accumulator) · [プロパティベーステスト（PBT）](../testing/boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [浮動小数点厳密比較の罠](../testing/failure-modes-and-anti-patterns.md#浮動小数点厳密比較の罠-floating-point-equality-trap)
-
----
-
-## UDP増幅攻撃と送信元偽装フラッド脆弱性 (UDP Amplification & Spoofed-Source Flood)
-
-独自UDPゲームサーバーが未認証の小さな要求に対してより大きなハンドシェイク応答や情報パケットを返すと、攻撃者が送信元IPを偽装してDDoS反射増幅器として悪用したり、セッション枠を枯渇させたりできるセキュリティ障害モード。
-
-**プロンプト例:**
-
-```text
-ゲームサーバーのUDP増幅とスロット枯渇を防止してください。`1200` バイト未満の未認証接続要求を破棄して応答より要求を大きく保ち、ステートレスなチャレンジ検証が完了するまでクライアント用メモリを確保しないでください。
-```
-
-**タグ:** `game-dev` `failure-modes` `networking` `security`
-
-**関連用語:** [UDP接続トークンとチャレンジレスポンス・ハンドシェイク](./networking.md#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake) · [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [スナップショットMTU分割と帯域フラッディング](./failure-modes.md#スナップショットmtu分割と帯域フラッディング-snapshot-mtu-fragmentation-bandwidth-flooding) · [プロキシヘッダーIP偽装（`X-Forwarded-For` の盲信）](../security/failure-modes-and-anti-patterns.md#プロキシヘッダーip偽装x-forwarded-for-の盲信-proxy-header-spoofing-x-forwarded-for-trust) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [多層防御（Defense in Depth）](../security/hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth)

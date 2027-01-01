@@ -37,7 +37,6 @@ tags:
 - [過度代理權限（OWASP LLM06） (Excessive Agency (OWASP LLM06))](#過度代理權限owasp-llm06-excessive-agency-owasp-llm06)
 - [系統提示詞外洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))](#系統提示詞外洩owasp-llm07-system-prompt-leakage-owasp-llm07)
 - [無界資源消耗與荷包阻斷攻擊（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))](#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
-- [資料與模型下毒（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))](#資料與模型下毒owasp-llm04-data-model-poisoning-owasp-llm04)
 - [LLM 供應鏈漏洞（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))](#llm-供應鏈漏洞owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 - [代理過早宣告完成與一次硬幹反模式 (Premature Completion & One-Shotting Anti-Pattern)](#代理過早宣告完成與一次硬幹反模式-premature-completion-one-shotting-anti-pattern)
 
@@ -71,7 +70,7 @@ tags:
 
 **標籤:** `ai-engineering` `performance` `cost` `anti-pattern`
 
-**相關術語:** [提示快取](./llm-integration.md#提示快取-prompt-caching) · [KV 快取](./llm-integration.md#kv-快取-kv-cache) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
+**相關術語:** [提示快取](./llm-integration.md#提示快取-prompt-caching) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
 
 ---
 
@@ -167,7 +166,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `security` `failure-mode`
 
-**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [困惑代理人問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#困惑代理人問題confused-deputy-problem-confused-deputy-problem) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [困惑代理人問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#困惑代理人問題confused-deputy-problem-confused-deputy-problem) · [功能層級授權失效（BFLA）](../security/failure-modes-and-anti-patterns.md#功能層級授權失效bfla-broken-function-level-authorization-bfla)
 
 ---
 
@@ -215,7 +214,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `chunking` `failure-mode`
 
-**相關術語:** [語意分塊](./rag-and-retrieval.md#語意分塊-semantic-chunking) · [父文件檢索](./rag-and-retrieval.md#父文件檢索-parent-document-retrieval) · [延遲分塊（Late Chunking）](./rag-and-retrieval.md#延遲分塊late-chunking-late-chunking) · [上下文增強檢索](./rag-and-retrieval.md#上下文增強檢索-contextual-retrieval)
+**相關術語:** [語意分塊](./rag-and-retrieval.md#語意分塊-semantic-chunking) · [父文件檢索](./rag-and-retrieval.md#父文件檢索-parent-document-retrieval) · [上下文增強檢索](./rag-and-retrieval.md#上下文增強檢索-contextual-retrieval)
 
 ---
 
@@ -247,7 +246,7 @@ tags:
 
 **標籤:** `ai-engineering` `rag` `data-consistency` `failure-mode`
 
-**相關術語:** [嵌入向量漂移與重建索引](./rag-and-retrieval.md#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [異動資料擷取（CDC）](../backend/system-architecture.md#異動資料擷取cdc-change-data-capture-cdc) · [唯讀副本路由與複製延遲處理](../backend/database-modeling.md#唯讀副本路由與複製延遲處理-read-replica-routing-lag-handling)
+**相關術語:** [嵌入向量漂移與重建索引](./rag-and-retrieval.md#嵌入向量漂移與重建索引-embedding-drift-index-re-indexing) · [權限感知檢索（ACL-Aware Retrieval）](./rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval)
 
 ---
 
@@ -295,7 +294,7 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 
 **標籤:** `ai-engineering` `evaluation` `anti-pattern`
 
-**相關術語:** [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [影子評估（Shadow Evaluation）](./evaluation-and-guardrails.md#影子評估shadow-evaluation-shadow-evaluation)
+**相關術語:** [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [評估閘道式 CI/CD](./evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd)
 
 ---
 
@@ -327,7 +326,7 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 
 **標籤:** `ai-engineering` `agents` `cost` `failure-mode`
 
-**相關術語:** [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [艙壁隔離模式（Bulkhead）](../backend/concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern)
+**相關術語:** [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [艙壁隔離模式（Bulkhead）](../backend/concurrency-resilience.md#艙壁隔離模式bulkhead-bulkhead-isolation-pattern)
 
 ---
 
@@ -343,7 +342,7 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 
 **標籤:** `ai-engineering` `security` `agents` `failure-modes`
 
-**相關術語:** [代理工具混淆代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#代理工具混淆代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [OAuth 2.0 權杖交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+**相關術語:** [代理工具混淆代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#代理工具混淆代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [最小權限原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小權限原則principle-of-least-privilege-principle-of-least-privilege) · [預設拒絕授權（Fail-Closed）](../security/authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
 
 ---
 
@@ -375,23 +374,7 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 
 **標籤:** `ai-engineering` `security` `cost` `failure-modes`
 
-**相關術語:** [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [GraphQL 查詢深度與複雜度限制](../security/web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [資源請求與上限](../devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits)
-
----
-
-## 資料與模型下毒（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))
-
-透過惡意或意外污染預訓練語料、微調資料集或 RAG 知識庫，在模型行為中植入後門、休眠觸發條件或蓄意事實扭曲的安全威脅。
-
-**Prompt 範例:**
-
-```text
-請為微調與 RAG 匯入管線加入資料下毒（Data & Model Poisoning）防禦：對訓練資料集執行來源雜湊驗證、在索引前隔離未經審核的使用者提交文件，並在釋出任何微調權重前執行觸發詞敏感度評估。
-```
-
-**標籤:** `ai-engineering` `security` `data` `failure-modes`
-
-**相關術語:** [間接提示注入](./evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [向量與嵌入弱點（OWASP LLM08）](./rag-and-retrieval.md#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08) · [黃金評估資料集](./evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [STRIDE 威脅建模（Threat Modeling）](../security/hardening-and-supply-chain.md#stride-威脅建模threat-modeling-stride-threat-modeling) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [隔離檢疫模式（Quarantine Pattern）](../backend/system-architecture.md#隔離檢疫模式quarantine-pattern-quarantine-pattern)
+**相關術語:** [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [速率限制](../backend/api-design.md#速率限制-rate-limiting)
 
 ---
 
@@ -407,7 +390,7 @@ LLM 裁判在評分時出現的系統性扭曲——偏向先出現的選項（�
 
 **標籤:** `ai-engineering` `security` `architecture` `failure-modes`
 
-**相關術語:** [模型上下文協定（MCP）](./agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [軟體物料清單（SBOM）](../security/hardening-and-supply-chain.md#軟體物料清單sbom-software-bill-of-materials-sbom) · [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [產物數位簽章](../devops/ci-cd-pipelines.md#產物數位簽章-artifact-signing) · [映像檔摘要釘選](../devops/containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning)
+**相關術語:** [模型上下文協定（MCP）](./agent-workflows.md#模型上下文協定mcp-model-context-protocol-mcp) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [嚴格鎖定檔與雜湊釘選](../security/hardening-and-supply-chain.md#嚴格鎖定檔與雜湊釘選-strict-lockfile-hash-pinning) · [映像檔摘要釘選](../devops/containers-and-orchestration.md#映像檔摘要釘選-image-digest-pinning)
 
 ---
 

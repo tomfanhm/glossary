@@ -167,7 +167,7 @@ Audit our Playwright suite for the Ice-Cream Cone anti-pattern: identify validat
 
 **Tags:** `testing` `anti-pattern` `architecture`
 
-**Related Terms:** [Testing Trophy](./test-architecture.md#testing-trophy) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
+**Related Terms:** [Testing Trophy](./test-architecture.md#testing-trophy) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
 
 ---
 
@@ -215,7 +215,7 @@ Remove all hardcoded `page.waitForTimeout()` and `setTimeout` sleeps in `notific
 
 **Tags:** `testing` `anti-pattern` `flakiness`
 
-**Related Terms:** [Async Polling Assertion (Awaitility)](./test-doubles-and-isolation.md#async-polling-assertion-awaitility) · [Fake Clock / Deterministic Time](./test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Flaky Test Quarantine](./reliability-and-test-quality.md#flaky-test-quarantine)
+**Related Terms:** [Async Polling Assertion (Awaitility)](./test-doubles-and-isolation.md#async-polling-assertion-awaitility) · [Fake Clock / Deterministic Time](./test-doubles-and-isolation.md#fake-clock-deterministic-time)
 
 ---
 
@@ -263,7 +263,7 @@ Disable blanket CI test retries on unit and integration suites to stop flaky ret
 
 **Tags:** `testing` `anti-pattern` `ci`
 
-**Related Terms:** [Flaky Test Quarantine](./reliability-and-test-quality.md#flaky-test-quarantine) · [Data Race Detection](./reliability-and-test-quality.md#data-race-detection) · [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Metastable Failure & Retry Amplification](../devops/failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Alert Fatigue & Flapping Alerts (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#alert-fatigue-flapping-alerts-anti-pattern)
+**Related Terms:** [Data Race Detection](./reliability-and-test-quality.md#data-race-detection) · [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Alert Fatigue & Flapping Alerts (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#alert-fatigue-flapping-alerts-anti-pattern)
 
 ---
 
@@ -327,7 +327,7 @@ Close the test-DB dialect parity gap in `orders.integration.spec.ts`: replace th
 
 **Tags:** `testing` `failure-mode` `database`
 
-**Related Terms:** [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](../backend/database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Hybrid Relational-JSONB Schema](../backend/database-modeling.md#hybrid-relational-jsonb-schema)
+**Related Terms:** [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](../backend/database-modeling.md#pessimistic-locking-for-update-skip-locked)
 
 ---
 
@@ -343,7 +343,7 @@ Diagnose why `checkout.spec.ts` suffers from Fragile Tests across every UI copy 
 
 **Tags:** `testing` `anti-pattern` `maintainability`
 
-**Related Terms:** [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility) · [Sensitive Equality](./failure-modes-and-anti-patterns.md#sensitive-equality) · [State vs. Behavior Verification](./reliability-and-test-quality.md#state-vs-behavior-verification) · [Compound Components](../frontend/rendering-and-architecture.md#compound-components) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix)
+**Related Terms:** [Implementation-Detail Coupling](./failure-modes-and-anti-patterns.md#implementation-detail-coupling) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility) · [Sensitive Equality](./failure-modes-and-anti-patterns.md#sensitive-equality) · [State vs. Behavior Verification](./reliability-and-test-quality.md#state-vs-behavior-verification) · [Component State Matrix](../ui-ux/information-architecture-and-systems.md#component-state-matrix)
 
 ---
 
@@ -423,4 +423,4 @@ Eliminate the Test Run War in `webhook.spec.ts`: replace the hardcoded port `808
 
 **Tags:** `testing` `concurrency` `flakiness`
 
-**Related Terms:** [Database Sandbox](./test-doubles-and-isolation.md#database-sandbox) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Flaky Test Quarantine](./reliability-and-test-quality.md#flaky-test-quarantine) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner) · [Pipeline Concurrency Control](../devops/ci-cd-pipelines.md#pipeline-concurrency-control)
+**Related Terms:** [Database Sandbox](./test-doubles-and-isolation.md#database-sandbox) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner) · [Pipeline Concurrency Control](../devops/ci-cd-pipelines.md#pipeline-concurrency-control)

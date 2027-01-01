@@ -37,9 +37,7 @@ tags:
 - [Secrets Leakage in Client Bundles & Image Layers](#secrets-leakage-in-client-bundles-image-layers)
 - [Subdomain Takeover (Dangling DNS)](#subdomain-takeover-dangling-dns)
 - [JWT Header Parameter Injection (`jku`, `kid`, `jwk`)](#jwt-header-parameter-injection-jku-kid-jwk)
-- [Client-Side Desync (CSD) & Pause-Based Desync](#client-side-desync-csd-pause-based-desync)
 - [Single-Packet Limit-Overrun Race Condition](#single-packet-limit-overrun-race-condition)
-- [GraphQL Alias & Query Batching Rate-Limit Bypass](#graphql-alias-query-batching-rate-limit-bypass)
 - [Cross-Site Leaks (XS-Leaks)](#cross-site-leaks-xs-leaks)
 - [DNS Rebinding & Time-of-Check IP Bypass](#dns-rebinding-time-of-check-ip-bypass)
 
@@ -89,7 +87,7 @@ Harden our JWT verification middleware against JWT Algorithm Confusion: pass an 
 
 **Tags:** `security` `jwt` `failure-mode`
 
-**Related Terms:** [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [HSM / KMS-Backed Asymmetric Signing](./cryptography-and-secrets.md#hsm-kms-backed-asymmetric-signing)
+**Related Terms:** [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures)
 
 ---
 
@@ -233,7 +231,7 @@ Harden our CDN and origin responses against Web Cache Poisoning and Cache Decept
 
 **Tags:** `security` `caching` `web`
 
-**Related Terms:** [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [HTTP Request Smuggling Mitigation](./web-and-api-defense.md#http-request-smuggling-mitigation) · [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading)
+**Related Terms:** [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading)
 
 ---
 
@@ -265,7 +263,7 @@ Fix `X-Forwarded-For` IP spoofing in our rate limiter and IP allowlist middlewar
 
 **Tags:** `security` `network` `anti-pattern`
 
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [Tamper-Evident Audit Logging](./hardening-and-supply-chain.md#tamper-evident-audit-logging) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging) · [UDP Amplification & Spoofed-Source Flood](../game-dev/failure-modes.md#udp-amplification-spoofed-source-flood)
+**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [Tamper-Evident Audit Logging](./hardening-and-supply-chain.md#tamper-evident-audit-logging) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging)
 
 ---
 
@@ -345,7 +343,7 @@ Audit our frontend build and Dockerfile for secrets leakage in build artifacts: 
 
 **Tags:** `security` `secrets` `anti-pattern`
 
-**Related Terms:** [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Multi-Stage Docker Build](../devops/containers-and-orchestration.md#multi-stage-docker-build) · [Structured PII & Secret Redaction in Logs](./cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [Strict Build, Release, Run Stage Separation](../devops/ci-cd-pipelines.md#strict-build-release-run-stage-separation)
+**Related Terms:** [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Structured PII & Secret Redaction in Logs](./cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs) · [Strict Build, Release, Run Stage Separation](../devops/ci-cd-pipelines.md#strict-build-release-run-stage-separation)
 
 ---
 
@@ -381,22 +379,6 @@ Audit our JWT verification middleware for `jku`, `jwk`, `x5u`, and `kid` header 
 
 ---
 
-## Client-Side Desync (CSD) & Pause-Based Desync
-
-A browser-powered request smuggling failure mode that works even without a reverse proxy: when an endpoint ignores the `Content-Length` body of an HTTP/1.1 request (such as a redirect or static route) and keeps the connection alive, leftover bytes poison the victim browser's subsequent request on the same socket.
-
-**Prompt Example:**
-
-```text
-Audit our HTTP/1.1 edge server and custom handlers for Client-Side Desync: ensure every handler either drains the full request body before responding or sends `Connection: close` on early error/redirect responses, reject bodies on `GET`/`HEAD` requests, and prefer HTTP/2 end-to-end.
-```
-
-**Tags:** `security` `http` `failure-mode`
-
-**Related Terms:** [HTTP Request Smuggling Mitigation](./web-and-api-defense.md#http-request-smuggling-mitigation) · [Web Cache Poisoning & Cache Deception](./failure-modes-and-anti-patterns.md#web-cache-poisoning-cache-deception) · [HTTP Host Header Injection](./failure-modes-and-anti-patterns.md#http-host-header-injection) · [Gateway Routing Pattern](../backend/api-design.md#gateway-routing-pattern) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing)
-
----
-
 ## Single-Packet Limit-Overrun Race Condition
 
 A business-logic concurrency failure where an attacker multiplexes dozens of HTTP/2 requests into a single TCP packet to eliminate network jitter and arrive simultaneously, bypassing non-atomic read-check-write guards on single-use coupons, account balances, MFA attempts, or rate limits.
@@ -410,22 +392,6 @@ Eliminate single-packet limit-overrun race conditions in coupon redemption and w
 **Tags:** `security` `concurrency` `failure-mode`
 
 **Related Terms:** [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](./failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](../backend/database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Idempotency](../backend/api-design.md#idempotency)
-
----
-
-## GraphQL Alias & Query Batching Rate-Limit Bypass
-
-A GraphQL API abuse failure mode where attackers bypass HTTP-request-level rate limits and brute-force protections by packing hundreds of aliased mutations (e.g., `a1: login(...)`, `a2: login(...)`) or JSON-array batched operations into a single shallow `POST /graphql` request.
-
-**Prompt Example:**
-
-```text
-Harden our GraphQL server against alias and query batching abuse: disable HTTP JSON-array query batching (or cap batch length to 5), add a validation rule rejecting queries with more than 10 aliases or repeated sensitive mutations (`login`, `verifyOtp`), and enforce cost-based rate limiting per resolver invocation rather than per HTTP request.
-```
-
-**Tags:** `security` `graphql` `failure-mode`
-
-**Related Terms:** [GraphQL Depth & Complexity Limiting](./web-and-api-defense.md#graphql-depth-complexity-limiting) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Credential Stuffing & Automated Abuse Defense](./hardening-and-supply-chain.md#credential-stuffing-automated-abuse-defense) · [DataLoader Batching](../backend/api-design.md#dataloader-batching)
 
 ---
 
@@ -457,4 +423,4 @@ Fix the DNS rebinding TOCTOU gap in our outbound URL fetcher: perform DNS resolu
 
 **Tags:** `security` `ssrf` `failure-mode`
 
-**Related Terms:** [SSRF Prevention & Egress Allowlisting](./web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](./failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Network Egress Filtering](./hardening-and-supply-chain.md#network-egress-filtering) · [Webhook](../backend/api-design.md#webhook) · [Kubernetes NetworkPolicy](../devops/containers-and-orchestration.md#kubernetes-networkpolicy)
+**Related Terms:** [SSRF Prevention & Egress Allowlisting](./web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [TOCTOU (Time-of-Check to Time-of-Use) Race Condition](./failure-modes-and-anti-patterns.md#toctou-time-of-check-to-time-of-use-race-condition) · [Network Egress Filtering](./hardening-and-supply-chain.md#network-egress-filtering) · [Webhook](../backend/api-design.md#webhook)

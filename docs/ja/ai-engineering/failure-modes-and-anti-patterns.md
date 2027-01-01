@@ -37,7 +37,6 @@ tags:
 - [過剰なエージェンシー（OWASP LLM06） (Excessive Agency (OWASP LLM06))](#過剰なエージェンシーowasp-llm06-excessive-agency-owasp-llm06)
 - [システムプロンプト漏洩（OWASP LLM07） (System Prompt Leakage (OWASP LLM07))](#システムプロンプト漏洩owasp-llm07-system-prompt-leakage-owasp-llm07)
 - [無制限消費とDenial of Wallet（OWASP LLM10） (Unbounded Consumption & Denial of Wallet (OWASP LLM10))](#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
-- [データおよびモデルポイズニング（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))](#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04)
 - [LLMサプライチェーン脆弱性（OWASP LLM03） (LLM Supply Chain Vulnerabilities (OWASP LLM03))](#llmサプライチェーン脆弱性owasp-llm03-llm-supply-chain-vulnerabilities-owasp-llm03)
 - [早期完了宣言・ワンショット強行アンチパターン (Premature Completion & One-Shotting Anti-Pattern)](#早期完了宣言ワンショット強行アンチパターン-premature-completion-one-shotting-anti-pattern)
 
@@ -71,7 +70,7 @@ tags:
 
 **タグ:** `ai-engineering` `performance` `cost` `anti-pattern`
 
-**関連用語:** [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [KVキャッシュ](./llm-integration.md#kvキャッシュ-kv-cache) · [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft)
+**関連用語:** [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft)
 
 ---
 
@@ -167,7 +166,7 @@ MCP連携のツール定義の肥大化（Tool Definition Bloat）を解消し�
 
 **タグ:** `ai-engineering` `agents` `security` `failure-mode`
 
-**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [混乱した使節問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#混乱した使節問題confused-deputy-problem-confused-deputy-problem) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [混乱した使節問題（Confused Deputy Problem）](../security/failure-modes-and-anti-patterns.md#混乱した使節問題confused-deputy-problem-confused-deputy-problem) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)
 
 ---
 
@@ -215,7 +214,7 @@ Markdown/PDF取り込みパイプラインのチャンク境界による情報�
 
 **タグ:** `ai-engineering` `rag` `chunking` `failure-mode`
 
-**関連用語:** [セマンティックチャンキング](./rag-and-retrieval.md#セマンティックチャンキング-semantic-chunking) · [親ドキュメント検索](./rag-and-retrieval.md#親ドキュメント検索-parent-document-retrieval) · [レイトチャンキング（Late Chunking）](./rag-and-retrieval.md#レイトチャンキングlate-chunking-late-chunking) · [コンテキスト付与型検索（Contextual Retrieval）](./rag-and-retrieval.md#コンテキスト付与型検索contextual-retrieval-contextual-retrieval)
+**関連用語:** [セマンティックチャンキング](./rag-and-retrieval.md#セマンティックチャンキング-semantic-chunking) · [親ドキュメント検索](./rag-and-retrieval.md#親ドキュメント検索-parent-document-retrieval) · [コンテキスト付与型検索（Contextual Retrieval）](./rag-and-retrieval.md#コンテキスト付与型検索contextual-retrieval-contextual-retrieval)
 
 ---
 
@@ -247,7 +246,7 @@ RAGクエリハンドラーの検索ノイズ溺没（Retrieval Noise Drowning�
 
 **タグ:** `ai-engineering` `rag` `data-consistency` `failure-mode`
 
-**関連用語:** [埋め込みドリフトと再インデックス戦略](./rag-and-retrieval.md#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [変更データキャプチャ（CDC）](../backend/system-architecture.md#変更データキャプチャcdc-change-data-capture-cdc) · [リードレプリカルーティングと遅延対策](../backend/database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling)
+**関連用語:** [埋め込みドリフトと再インデックス戦略](./rag-and-retrieval.md#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing) · [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
 
 ---
 
@@ -295,7 +294,7 @@ LLM-as-a-Judgeが先頭の候補を好む（位置バイアス）、長い回答
 
 **タグ:** `ai-engineering` `evaluation` `anti-pattern`
 
-**関連用語:** [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [シャドウ評価（Shadow Evaluation）](./evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation)
+**関連用語:** [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd)
 
 ---
 
@@ -327,7 +326,7 @@ LLMクライアント設定のサイレントモデルドリフト（Silent Mode
 
 **タグ:** `ai-engineering` `agents` `cost` `failure-mode`
 
-**関連用語:** [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [バルクヘッド分離パターン（Bulkhead）](../backend/concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern)
+**関連用語:** [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [バルクヘッド分離パターン（Bulkhead）](../backend/concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern)
 
 ---
 
@@ -343,7 +342,7 @@ LLMエージェントに過度に広いツール機能・高権限クレデン�
 
 **タグ:** `ai-engineering` `security` `agents` `failure-modes`
 
-**関連用語:** [エージェントツールの混乱した代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#エージェントツールの混乱した代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [OAuth 2.0 トークン交換（RFC 8693）](../security/authentication-and-access-control.md#oauth-20-トークン交換rfc-8693-oauth-20-token-exchange-rfc-8693)
+**関連用語:** [エージェントツールの混乱した代理人問題（Confused Deputy）](./failure-modes-and-anti-patterns.md#エージェントツールの混乱した代理人問題confused-deputy-confused-deputy-in-agent-tooling) · [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [最小権限の原則（Principle of Least Privilege）](../security/hardening-and-supply-chain.md#最小権限の原則principle-of-least-privilege-principle-of-least-privilege) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization)
 
 ---
 
@@ -375,23 +374,7 @@ LLMエージェントに過度に広いツール機能・高権限クレデン�
 
 **タグ:** `ai-engineering` `security` `cost` `failure-modes`
 
-**関連用語:** [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [GraphQLクエリ深度・複雑度制限](../security/web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits)
-
----
-
-## データおよびモデルポイズニング（OWASP LLM04） (Data & Model Poisoning (OWASP LLM04))
-
-事前学習コーパス・ファインチューニング用データセット・RAG知識ベースに悪意あるデータを混入させ、バックドアや特定トリガーによる誤動作・意図的な誤情報生成を仕込む攻撃モード。
-
-**プロンプト例:**
-
-```text
-ファインチューニングとRAG取り込みパイプラインにデータポイズニング対策を追加してください。学習データの出所ハッシュ検証を必須化し、未検証ユーザー投稿文書をインデックス前に隔離し、微調整チェックポイント昇格前にトリガー感度評価を実行してください。
-```
-
-**タグ:** `ai-engineering` `security` `data` `failure-modes`
-
-**関連用語:** [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ベクトルおよび埋め込みの脆弱性（OWASP LLM08）](./rag-and-retrieval.md#ベクトルおよび埋め込みの脆弱性owasp-llm08-vector-embedding-weaknesses-owasp-llm08) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [STRIDE脅威モデリング](../security/hardening-and-supply-chain.md#stride脅威モデリング-stride-threat-modeling) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](../security/hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging) · [検疫パターン（Quarantine Pattern）](../backend/system-architecture.md#検疫パターンquarantine-pattern-quarantine-pattern)
+**関連用語:** [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [レート制限](../backend/api-design.md#レート制限-rate-limiting)
 
 ---
 
@@ -407,7 +390,7 @@ MLデプロイパイプラインのOWASP LLM03サプライチェーン脆弱性�
 
 **タグ:** `ai-engineering` `security` `architecture` `failure-modes`
 
-**関連用語:** [モデルコンテキストプロトコル（MCP）](./agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [ソフトウェア部品表（SBOM）](../security/hardening-and-supply-chain.md#ソフトウェア部品表sbom-software-bill-of-materials-sbom) · [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [アーティファクト署名](../devops/ci-cd-pipelines.md#アーティファクト署名-artifact-signing) · [イメージダイジェスト固定](../devops/containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning)
+**関連用語:** [モデルコンテキストプロトコル（MCP）](./agent-workflows.md#モデルコンテキストプロトコルmcp-model-context-protocol-mcp) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [厳格なロックファイルとハッシュ固定](../security/hardening-and-supply-chain.md#厳格なロックファイルとハッシュ固定-strict-lockfile-hash-pinning) · [イメージダイジェスト固定](../devops/containers-and-orchestration.md#イメージダイジェスト固定-image-digest-pinning)
 
 ---
 

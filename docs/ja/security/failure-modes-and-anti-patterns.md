@@ -37,9 +37,7 @@ tags:
 - [クライアントバンドルおよびイメージ層へのシークレット漏洩 (Secrets Leakage in Client Bundles & Image Layers)](#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers)
 - [サブドメイン乗っ取り（ダングリングDNS） (Subdomain Takeover (Dangling DNS))](#サブドメイン乗っ取りダングリングdns-subdomain-takeover-dangling-dns)
 - [JWTヘッダーパラメータインジェクション（`jku`・`kid`・`jwk`） (JWT Header Parameter Injection (`jku`, `kid`, `jwk`))](#jwtヘッダーパラメータインジェクションjkukidjwk-jwt-header-parameter-injection-jku-kid-jwk)
-- [クライアントサイドデシンク（CSD）とポーズベースデシンク (Client-Side Desync (CSD) & Pause-Based Desync)](#クライアントサイドデシンクcsdとポーズベースデシンク-client-side-desync-csd-pause-based-desync)
 - [シングルパケット上限超過競合状態 (Single-Packet Limit-Overrun Race Condition)](#シングルパケット上限超過競合状態-single-packet-limit-overrun-race-condition)
-- [GraphQLエイリアス・バッチングによるレート制限回避 (GraphQL Alias & Query Batching Rate-Limit Bypass)](#graphqlエイリアスバッチングによるレート制限回避-graphql-alias-query-batching-rate-limit-bypass)
 - [クロスサイトリーク（XS-Leaks） (Cross-Site Leaks (XS-Leaks))](#クロスサイトリークxs-leaks-cross-site-leaks-xs-leaks)
 - [DNSリバインディングと検証時IPバイパス (DNS Rebinding & Time-of-Check IP Bypass)](#dnsリバインディングと検証時ipバイパス-dns-rebinding-time-of-check-ip-bypass)
 
@@ -89,7 +87,7 @@ JWT検証ミドルウェアをJWTアルゴリズム混同から保護してく�
 
 **タグ:** `security` `jwt` `failure-mode`
 
-**関連用語:** [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures) · [HSM／KMSバックエンド非対称署名](./cryptography-and-secrets.md#hsmkmsバックエンド非対称署名-hsm-kms-backed-asymmetric-signing)
+**関連用語:** [OIDCディスカバリとJWKS検証](./authentication-and-access-control.md#oidcディスカバリとjwks検証-oidc-discovery-jwks-verification) · [Ed25519デジタル署名](./cryptography-and-secrets.md#ed25519デジタル署名-ed25519-digital-signatures)
 
 ---
 
@@ -233,7 +231,7 @@ Webキャッシュポイズニングとキャッシュデセプション対策�
 
 **タグ:** `security` `caching` `web`
 
-**関連用語:** [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [HTTPリクエストスマグリング対策](./web-and-api-defense.md#httpリクエストスマグリング対策-http-request-smuggling-mitigation) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)
+**関連用語:** [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [キャッシュアサイド（遅延読み込み）](../backend/system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)
 
 ---
 
@@ -265,7 +263,7 @@ Webキャッシュポイズニングとキャッシュデセプション対策�
 
 **タグ:** `security` `network` `anti-pattern`
 
-**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Hostヘッダーインジェクション](./failure-modes-and-anti-patterns.md#http-hostヘッダーインジェクション-http-host-header-injection) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging) · [UDP増幅攻撃と送信元偽装フラッド脆弱性](../game-dev/failure-modes.md#udp増幅攻撃と送信元偽装フラッド脆弱性-udp-amplification-spoofed-source-flood)
+**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [改ざん検知可能な監査ログ（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#改ざん検知可能な監査ログtamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Hostヘッダーインジェクション](./failure-modes-and-anti-patterns.md#http-hostヘッダーインジェクション-http-host-header-injection) · [構造化ロギング](../devops/observability-and-sre.md#構造化ロギング-structured-logging)
 
 ---
 
@@ -345,7 +343,7 @@ Webキャッシュポイズニングとキャッシュデセプション対策�
 
 **タグ:** `security` `secrets` `anti-pattern`
 
-**関連用語:** [ランタイムシークレット注入](./cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [マルチステージDockerビルド](../devops/containers-and-orchestration.md#マルチステージdockerビルド-multi-stage-docker-build) · [構造化ログのPII・シークレットマスキング](./cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [ビルド・リリース・実行ステージの厳格分離](../devops/ci-cd-pipelines.md#ビルドリリース実行ステージの厳格分離-strict-build-release-run-stage-separation)
+**関連用語:** [ランタイムシークレット注入](./cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [プリコミットシークレットスキャンとプッシュ保護](./cryptography-and-secrets.md#プリコミットシークレットスキャンとプッシュ保護-pre-commit-secret-scanning-push-protection) · [構造化ログのPII・シークレットマスキング](./cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs) · [ビルド・リリース・実行ステージの厳格分離](../devops/ci-cd-pipelines.md#ビルドリリース実行ステージの厳格分離-strict-build-release-run-stage-separation)
 
 ---
 
@@ -381,22 +379,6 @@ JWT検証ミドルウェアの `jku`・`jwk`・`x5u`・`kid` インジェクシ�
 
 ---
 
-## クライアントサイドデシンク（CSD）とポーズベースデシンク (Client-Side Desync (CSD) & Pause-Based Desync)
-
-リバースプロキシがない単一サーバー構成でも発生するブラウザ起因のリクエストスマグリング障害。リダイレクト等のエンドポイントがHTTP/1.1の `Content-Length` ボディを読まずにkeep-aliveを維持すると、残留バイトが同一ソケット上の後続リクエストを汚染する。
-
-**プロンプト例:**
-
-```text
-HTTP/1.1エッジサーバーとハンドラをクライアントサイドデシンク（CSD）観点で監査してください。応答前にリクエストボディを完全に読み切るか早期エラー・リダイレクト応答時に `Connection: close` を必ず送り、`GET`/`HEAD` のボディを拒否し、エンドツーエンドHTTP/2を優先してください。
-```
-
-**タグ:** `security` `http` `failure-mode`
-
-**関連用語:** [HTTPリクエストスマグリング対策](./web-and-api-defense.md#httpリクエストスマグリング対策-http-request-smuggling-mitigation) · [Webキャッシュポイズニングとキャッシュデセプション](./failure-modes-and-anti-patterns.md#webキャッシュポイズニングとキャッシュデセプション-web-cache-poisoning-cache-deception) · [HTTP Hostヘッダーインジェクション](./failure-modes-and-anti-patterns.md#http-hostヘッダーインジェクション-http-host-header-injection) · [ゲートウェイルーティングパターン（Gateway Routing）](../backend/api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [Kubernetes Ingress・Gateway APIルーティング](../devops/containers-and-orchestration.md#kubernetes-ingressgateway-apiルーティング-kubernetes-ingress-gateway-api-routing)
-
----
-
 ## シングルパケット上限超過競合状態 (Single-Packet Limit-Overrun Race Condition)
 
 攻撃者がHTTP/2多重化で多数のリクエストを単一TCPパケットに詰めてネットワークジッターを排除し同時到達させることで、使い切りクーポン・残高・MFA試行回数・レート制限の非アトミックな読込→検証→更新ガードを突破するビジネスロジック障害。
@@ -410,22 +392,6 @@ HTTP/1.1エッジサーバーとハンドラをクライアントサイドデシ
 **タグ:** `security` `concurrency` `failure-mode`
 
 **関連用語:** [TOCTOU（検査と使用の時間差）競合状態](./failure-modes-and-anti-patterns.md#toctou検査と使用の時間差競合状態-toctou-time-of-check-to-time-of-use-race-condition) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [楽観的ロック](../backend/database-modeling.md#楽観的ロック-optimistic-locking) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [べき等性](../backend/api-design.md#べき等性-idempotency)
-
----
-
-## GraphQLエイリアス・バッチングによるレート制限回避 (GraphQL Alias & Query Batching Rate-Limit Bypass)
-
-単一の浅い `POST /graphql` リクエスト内に多数のエイリアス付きミューテーション（`a1: login(...)`、`a2: login(...)`）やJSON配列バッチを詰め込み、HTTPリクエスト数ベースのレート制限やブルートフォース対策をすり抜けるAPI悪用障害。
-
-**プロンプト例:**
-
-```text
-GraphQLサーバーのエイリアスおよびクエリバッチング悪用を対策してください。JSON配列バッチングを無効化（または上限5件）し、エイリアス数上限10件と機密ミューテーション（`login`・`verifyOtp`）の重複呼び出し禁止ルールを追加し、HTTP件数ではなくリゾルバコスト単位のレート制限へ切り替えてください。
-```
-
-**タグ:** `security` `graphql` `failure-mode`
-
-**関連用語:** [GraphQLクエリ深度・複雑度制限](./web-and-api-defense.md#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting) · [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [クレデンシャルスタッフィングおよび自動化悪用対策](./hardening-and-supply-chain.md#クレデンシャルスタッフィングおよび自動化悪用対策-credential-stuffing-automated-abuse-defense) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching)
 
 ---
 
@@ -457,4 +423,4 @@ URL検証時にDNS解決したIPをプライベート網ブロックリストで
 
 **タグ:** `security` `ssrf` `failure-mode`
 
-**関連用語:** [SSRF対策と送信先許可リスト](./web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [TOCTOU（検査と使用の時間差）競合状態](./failure-modes-and-anti-patterns.md#toctou検査と使用の時間差競合状態-toctou-time-of-check-to-time-of-use-race-condition) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [Webhook](../backend/api-design.md#webhook) · [Kubernetes NetworkPolicy](../devops/containers-and-orchestration.md#kubernetes-networkpolicy)
+**関連用語:** [SSRF対策と送信先許可リスト](./web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [TOCTOU（検査と使用の時間差）競合状態](./failure-modes-and-anti-patterns.md#toctou検査と使用の時間差競合状態-toctou-time-of-check-to-time-of-use-race-condition) · [ネットワークエグレスフィルタリング](./hardening-and-supply-chain.md#ネットワークエグレスフィルタリング-network-egress-filtering) · [Webhook](../backend/api-design.md#webhook)

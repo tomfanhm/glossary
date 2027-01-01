@@ -134,7 +134,6 @@ terms:
       - shaders
     related:
       - z-prepass
-      - render-graph
     translations:
       en:
         name: Forward+ & Deferred Shading
@@ -156,7 +155,6 @@ terms:
       - rendering
       - shaders
     related:
-      - render-graph
       - temporal-anti-aliasing
     translations:
       en:
@@ -265,29 +263,6 @@ terms:
         name: GPUコンピュートパーティクル
         summary: パーティクル状態をGPUストレージバッファに保持し、放出・物理更新・乱流計算をコンピュートシェーダー内で完結させ、CPU読み戻しなしに間接描画で数十万粒子を描く手法。
         prompt_example: "10万粒子の天候・爆発エフェクトをGPUコンピュートパイプラインへ移行してください。SSBO上に未使用・生存インデックスバッファを持ち、コンピュートシェーダーで更新して `drawIndirect` で描画してください。"
-
-  - id: render-graph
-    term: Render Graph (Frame Graph)
-    tags:
-      - game-dev
-      - rendering
-      - architecture
-    related:
-      - screen-space-post-processing
-      - deferred-vs-forward-rendering
-    translations:
-      en:
-        name: Render Graph (Frame Graph)
-        summary: Declaring every frame's render passes and their texture/buffer read-write dependencies as a Directed Acyclic Graph (DAG) so the engine automatically culls unused passes, inserts synchronization barriers, and aliases transient GPU memory.
-        prompt_example: "Structure the renderer around a declarative Render Graph where each pass (`ShadowPass`, `ZPrepass`, `LightingPass`, `BloomPass`) declares its input/output attachments, allowing the compiler to cull dead passes and reuse transient render targets."
-      zh-Hant:
-        name: 渲染圖（Render Graph / Frame Graph）
-        summary: 將每幀所有渲染 Pass 及其貼圖／緩衝區讀寫依賴宣告為有向無環圖（DAG），讓引擎自動剔除無效 Pass、插入同步屏障並複用暫態 GPU 記憶體。
-        prompt_example: "請以宣告式渲染圖（Render Graph）重組渲染器，讓 `ShadowPass`、`ZPrepass`、`LightingPass` 與 `BloomPass` 各自宣告輸入輸出資源，由圖編譯器自動剔除未使用 Pass 並複用暫態渲染目標。"
-      ja:
-        name: レンダーグラフ（フレームグラフ）
-        summary: 各レンダーパスとテクスチャ／バッファの読み書き依存を有向非巡回グラフ（DAG）として宣言し、不要パスの自動除外・同期バリア挿入・一時GPUメモリの再利用を自動化する設計。
-        prompt_example: "宣言的レンダーグラフを中心にレンダラーを構築してください。`ShadowPass`・`ZPrepass`・`LightingPass`・`BloomPass` が入出力リソースを宣言し、未使用パスの削除と一時レンダーターゲットのエイリアシングを自動化してください。"
 
   - id: temporal-anti-aliasing
     term: Temporal Anti-Aliasing (TAA)
@@ -420,7 +395,6 @@ terms:
       - performance
     related:
       - data-oriented-soa
-      - render-graph
       - memoization
       - derived-state
     translations:

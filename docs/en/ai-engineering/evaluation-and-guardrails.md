@@ -30,7 +30,6 @@ tags:
 - [Hallucination Detection](#hallucination-detection)
 - [LLM Tracing & Span Observability](#llm-tracing-span-observability)
 - [Prompt Versioning & Registry](#prompt-versioning-registry)
-- [Shadow Evaluation](#shadow-evaluation)
 - [Automated Red Teaming](#automated-red-teaming)
 - [Eval-Gated CI/CD](#eval-gated-cicd)
 - [Calibrated Abstention](#calibrated-abstention)
@@ -39,7 +38,6 @@ tags:
 - [Eval-Driven Development (EDD)](#eval-driven-development-edd)
 - [Production-Trace Eval Flywheel](#production-trace-eval-flywheel)
 - [Improper Output Handling Defense](#improper-output-handling-defense)
-- [Eval Transcript Review & Grader Calibration](#eval-transcript-review-grader-calibration)
 
 ---
 
@@ -135,7 +133,7 @@ Update our agent benchmark runner to execute each test case 5 independent trials
 
 **Tags:** `ai-engineering` `evaluation` `agents`
 
-**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Sampling Parameters](./llm-integration.md#sampling-parameters) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine) · [Flaky Retry Masking](../testing/failure-modes-and-anti-patterns.md#flaky-retry-masking)
+**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Sampling Parameters](./llm-integration.md#sampling-parameters) · [Flaky Retry Masking](../testing/failure-modes-and-anti-patterns.md#flaky-retry-masking)
 
 ---
 
@@ -247,7 +245,7 @@ Instrument our RAG and agent pipeline with OpenTelemetry GenAI semantic conventi
 
 **Tags:** `ai-engineering` `observability` `operations`
 
-**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [PII Redaction & Tokenization](./evaluation-and-guardrails.md#pii-redaction-tokenization) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [Correlation ID Propagation](../devops/observability-and-sre.md#correlation-id-propagation)
+**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [PII Redaction & Tokenization](./evaluation-and-guardrails.md#pii-redaction-tokenization) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [Correlation ID Propagation](../devops/observability-and-sre.md#correlation-id-propagation)
 
 ---
 
@@ -263,23 +261,7 @@ Extract all hardcoded system prompts into a typed prompt registry (`prompts/<nam
 
 **Tags:** `ai-engineering` `operations` `governance`
 
-**Related Terms:** [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [Shadow Evaluation](./evaluation-and-guardrails.md#shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
-
----
-
-## Shadow Evaluation
-
-Asynchronously replay a sampled percentage of live production requests against a candidate model or prompt without exposing candidate outputs to users, safely comparing latency, cost, schema validity, and judge scores on real traffic.
-
-**Prompt Example:**
-
-```text
-Add an asynchronous shadow evaluation mode to the LLM gateway that mirrors 5% of production requests to the candidate smaller model in a background worker, logging latency, cost delta, and LLM-as-a-Judge parity without affecting user responses.
-```
-
-**Tags:** `ai-engineering` `evaluation` `operations`
-
-**Related Terms:** [Pairwise Evaluation](./evaluation-and-guardrails.md#pairwise-evaluation) · [Prompt Versioning & Registry](./evaluation-and-guardrails.md#prompt-versioning-registry) · [Model Routing](./llm-integration.md#model-routing) · [Traffic Shadowing](../devops/deployment-and-release.md#traffic-shadowing) · [Canary Release](../devops/deployment-and-release.md#canary-release)
+**Related Terms:** [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability)
 
 ---
 
@@ -295,7 +277,7 @@ Integrate an automated red-teaming suite (e.g., Promptfoo redteam) into our pre-
 
 **Tags:** `ai-engineering` `security` `evaluation`
 
-**Related Terms:** [Prompt Injection Defense](./evaluation-and-guardrails.md#prompt-injection-defense) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [STRIDE Threat Modeling](../security/hardening-and-supply-chain.md#stride-threat-modeling) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates)
+**Related Terms:** [Prompt Injection Defense](./evaluation-and-guardrails.md#prompt-injection-defense) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates)
 
 ---
 
@@ -359,7 +341,7 @@ Implement a tiered eval grader pipeline for our SQL agent: run deterministic que
 
 **Tags:** `ai-engineering` `evaluation` `reliability`
 
-**Related Terms:** [LLM-as-a-Judge](./evaluation-and-guardrails.md#llm-as-a-judge) · [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](./failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Eval Transcript Review & Grader Calibration](./evaluation-and-guardrails.md#eval-transcript-review-grader-calibration) · [Test Oracle Design](../testing/reliability-and-test-quality.md#test-oracle-design) · [Testing Trophy](../testing/test-architecture.md#testing-trophy)
+**Related Terms:** [LLM-as-a-Judge](./evaluation-and-guardrails.md#llm-as-a-judge) · [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](./failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Test Oracle Design](../testing/reliability-and-test-quality.md#test-oracle-design) · [Testing Trophy](../testing/test-architecture.md#testing-trophy)
 
 ---
 
@@ -391,7 +373,7 @@ Build a production-trace eval flywheel job that exports flagged traces with user
 
 **Tags:** `ai-engineering` `evaluation` `observability`
 
-**Related Terms:** [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [PII Redaction & Tokenization](./evaluation-and-guardrails.md#pii-redaction-tokenization) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Capability vs. Regression Evals](./evaluation-and-guardrails.md#capability-vs-regression-evals) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard)
+**Related Terms:** [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [PII Redaction & Tokenization](./evaluation-and-guardrails.md#pii-redaction-tokenization) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Capability vs. Regression Evals](./evaluation-and-guardrails.md#capability-vs-regression-evals) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [Regression Test Guard](../testing/reliability-and-test-quality.md#regression-test-guard)
 
 ---
 
@@ -408,19 +390,3 @@ Harden our AI report renderer against OWASP LLM05 Improper Output Handling: sani
 **Tags:** `ai-engineering` `security` `guardrails`
 
 **Related Terms:** [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Structured Outputs](./llm-integration.md#structured-outputs) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Context-Aware Output Encoding & HTML Sanitization](../security/web-and-api-defense.md#context-aware-output-encoding-html-sanitization) · [Parameterized Queries & SQL Injection Defense](../security/web-and-api-defense.md#parameterized-queries-sql-injection-defense) · [OS Command Injection & Argument Injection](../security/failure-modes-and-anti-patterns.md#os-command-injection-argument-injection) · [Trusted Types API for DOM XSS Prevention](../security/web-and-api-defense.md#trusted-types-api-for-dom-xss-prevention)
-
----
-
-## Eval Transcript Review & Grader Calibration
-
-Systematically inspect raw multi-turn agent transcripts alongside grader verdicts to expose flawed rubrics, reward hacking, environment bugs, and subtle failure patterns hidden behind aggregate pass-rate numbers.
-
-**Prompt Example:**
-
-```text
-Add a transcript review CLI command that exports the full tool-call trace, final state diff, and grader rationale for all failed and borderline eval runs as a compact Markdown bundle so engineers can audit grader accuracy before trusting score changes.
-```
-
-**Tags:** `ai-engineering` `evaluation` `observability`
-
-**Related Terms:** [Trajectory Evaluation](./evaluation-and-guardrails.md#trajectory-evaluation) · [Tiered Eval Graders (Code, Model, Human)](./evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](./failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [LLM Tracing & Span Observability](./evaluation-and-guardrails.md#llm-tracing-span-observability) · [Test Oracle Design](../testing/reliability-and-test-quality.md#test-oracle-design) · [Approval Testing](../testing/test-architecture.md#approval-testing)

@@ -9,35 +9,6 @@ description:
   zh-Hant: 容易引發正式環境中斷的隱蔽失效模式、Kubernetes 執行期陷阱、基礎設施反模式與 CI/CD 邊界條件。
   ja: 放置すると本番障害を引き起こす微妙な障害モード、Kubernetesランタイムの落とし穴、インフラのアンチパターン、CI/CDのエッジケース。
 terms:
-  - id: cfs-cpu-throttling
-    term: CFS CPU Throttling
-    tags:
-      - devops
-      - kubernetes
-      - containers
-      - performance
-      - failure-mode
-    related:
-      - resource-requests-and-limits
-      - histogram-percentiles
-      - horizontal-pod-autoscaler
-      - use-metrics
-      - event-loop-starvation
-      - stress-breakpoint-testing
-    translations:
-      en:
-        name: CFS CPU Throttling
-        summary: "When a container's Kubernetes `limits.cpu` is set too tight, the Linux Completely Fair Scheduler (CFS) suspends all threads for the rest of a 100ms quota period even when the host node has idle CPU, triggering severe p99 tail-latency spikes."
-        prompt_example: "Audit our Kubernetes Deployments for CFS CPU throttling: remove artificial `limits.cpu` on latency-sensitive Node.js and Go services while keeping accurate `requests.cpu`, and add a Prometheus alert when `rate(container_cpu_cfs_throttled_periods_total[5m]) / rate(container_cpu_cfs_periods_total[5m]) > 0.25`."
-      zh-Hant:
-        name: CFS CPU 節流效應
-        summary: "當 Kubernetes 容器的 `limits.cpu` 設定過緊時，Linux CFS 排程器會在 100ms 配額用盡後強制暫停所有執行緒，即使宿主節點仍有閒置 CPU，仍會導致嚴重的 p99 長尾延遲飆升。"
-        prompt_example: "請稽核我們的 Kubernetes Deployment 是否存在 CFS CPU 節流（CFS CPU Throttling）：對延遲敏感的 Node.js 與 Go 服務保留精確的 `requests.cpu` 並移除過緊的 `limits.cpu`，同時新增 Prometheus 告警監控 `container_cpu_cfs_throttled_periods_total` 比例超過 25%。"
-      ja:
-        name: CFS CPUスロットリング
-        summary: "Kubernetesの `limits.cpu` を厳しく設定しすぎると、ホストノードに空きCPUがあってもLinuxのCFSが100msのクォータ期間終了まで全スレッドを停止させ、深刻なp99テールレイテンシ悪化を引き起こす現象。"
-        prompt_example: "Kubernetes DeploymentのCFS CPUスロットリング（CFS CPU Throttling）を監査し、レイテンシ重視のNode.js/Goサービスでは正確な `requests.cpu` を維持しつつ過度な `limits.cpu` を削除し、`container_cpu_cfs_throttled_periods_total` の割合が25%を超えたら発報するPrometheusアラートを追加してください。"
-
   - id: oomkill-exit-137
     term: OOMKill (Exit Code 137) & Memory Limit Thrashing
     tags:
@@ -47,9 +18,7 @@ terms:
       - reliability
       - failure-mode
     related:
-      - resource-requests-and-limits
       - graceful-shutdown
-      - liveness-probe
       - memory-leak-test
       - unbounded-response-payload
     translations:
@@ -77,7 +46,6 @@ terms:
     related:
       - graceful-shutdown
       - zero-downtime-deployment
-      - multi-stage-docker-build
       - non-root-container
     translations:
       en:
@@ -93,146 +61,6 @@ terms:
         summary: "アプリやシェルラッパーをコンテナのPID 1として直接起動すると、`SIGTERM` が無視されて30秒後の `SIGKILL` まで待機する羽目になり、さらに孤児プロセスが回収されずホストのPIDテーブルが枯渇する問題。"
         prompt_example: "DockerfileのPID 1シグナル処理とゾンビプロセス回収（PID 1 Signal Handling & Zombie Process Reaping）を修正してください。シェル形式の `CMD npm start` をexec形式の `ENTRYPOINT [\"/sbin/tini\", \"--\", \"node\", \"dist/server.js\"]` に変更してください。"
 
-  - id: prestop-endpoint-drain-race
-    term: Pod Termination & Endpoint Drain Race Condition
-    tags:
-      - devops
-      - kubernetes
-      - deployment
-      - zero-downtime
-      - failure-mode
-    related:
-      - zero-downtime-deployment
-      - graceful-shutdown
-      - readiness-probe
-      - rolling-update
-    translations:
-      en:
-        name: Pod Termination & Endpoint Drain Race Condition
-        summary: "During Kubernetes pod termination, `SIGTERM` is sent to the container in parallel with asynchronous `EndpointSlice`, kube-proxy, and ingress updates, causing in-flight requests to hit a closed port and fail with 502/503 unless a `preStop` delay buffers the drain."
-        prompt_example: "Eliminate 502 errors during rolling updates by fixing the pod termination and endpoint drain race condition: add a `lifecycle.preStop` hook that sleeps 10 seconds before `SIGTERM` is delivered, set `terminationGracePeriodSeconds: 45`, and stop accepting new connections only after the `preStop` window."
-      zh-Hant:
-        name: Pod 終止與端點摘除競爭條件
-        summary: "在 Kubernetes 終止 Pod 時，`SIGTERM` 會與非同步的 `EndpointSlice`、kube-proxy 及 Ingress 路由更新同時發生，若未透過 `preStop` 延遲緩衝，處理中的請求會打到已關閉的連線埠而回傳 502/503。"
-        prompt_example: "請修正 Pod 終止與端點摘除競爭條件（Pod Termination & Endpoint Drain Race Condition）以消除滾動更新期間的 502 錯誤：新增延遲 10 秒的 `lifecycle.preStop` 掛鉤、將 `terminationGracePeriodSeconds` 設為 45 秒，並確保在 `preStop` 結束後才關閉伺服器。"
-      ja:
-        name: Pod終了とエンドポイント切り離しの競合状態
-        summary: "KubernetesのPod終了時、`SIGTERM` 送信と `EndpointSlice`・kube-proxy・Ingressの非同期更新が並行して走るため、`preStop` による待機バッファがないと進行中のリクエストが閉じたポートへ到達し502/503エラーが発生する問題。"
-        prompt_example: "ローリングアップデート中の502エラーを解消するため、Pod終了とエンドポイント切り離しの競合状態（Pod Termination & Endpoint Drain Race Condition）を対策してください。10秒待機する `lifecycle.preStop` フックと `terminationGracePeriodSeconds: 45` を設定してください。"
-
-  - id: liveness-probe-death-spiral
-    term: Liveness Probe Death Spiral (Anti-Pattern)
-    tags:
-      - devops
-      - kubernetes
-      - reliability
-      - anti-pattern
-    related:
-      - liveness-probe
-      - readiness-probe
-      - startup-probe
-      - graceful-degradation
-      - connection-pool-exhaustion
-    translations:
-      en:
-        name: Liveness Probe Death Spiral (Anti-Pattern)
-        summary: "Wiring a Kubernetes `livenessProbe` to check downstream dependencies such as PostgreSQL or Redis causes a brief dependency blip to restart every healthy application pod at once, escalating a partial hiccup into a full cascading outage."
-        prompt_example: "Refactor our health endpoints to prevent a liveness probe death spiral: make `/healthz` (liveness) a cheap in-process event-loop check with zero external I/O, and move database and Redis connectivity checks strictly to `/readyz` (readiness) with short timeouts."
-      zh-Hant:
-        name: 存活探針死亡螺旋（反模式）
-        summary: "將 Kubernetes `livenessProbe` 綁定到 PostgreSQL 或 Redis 等下游相依服務的健康檢查，會讓下游短暫抖動時觸發所有健康 Pod 同時重啟，把局部異常放大為全叢集雪崩中斷。"
-        prompt_example: "請重構健康檢查端點以避免存活探針死亡螺旋（Liveness Probe Death Spiral）：讓 `/healthz`（liveness）只檢查行程內事件迴圈且完全不做外部 I/O，並將資料庫與 Redis 連線檢查嚴格移至附帶短逾時的 `/readyz`（readiness）。"
-      ja:
-        name: Livenessプローブのデススパイラル（アンチパターン）
-        summary: "Kubernetesの `livenessProbe` にPostgreSQLやRedisなど外部依存の疎通確認を組み込むと、一時的な依存先の瞬断で正常な全Podが一斉再起動され、部分障害が全面障害へ連鎖拡大するアンチパターン。"
-        prompt_example: "Livenessプローブのデススパイラル（Liveness Probe Death Spiral）を防ぐためヘルスチェックを分離してください。`/healthz`（liveness）は外部I/Oなしの軽量なプロセス内チェックのみとし、DBやRedisの疎通確認は短いタイムアウト付きで `/readyz`（readiness）へ移してください。"
-
-  - id: conntrack-and-dns-ndots-exhaustion
-    term: Conntrack Exhaustion & `ndots:5` DNS Amplification
-    tags:
-      - devops
-      - kubernetes
-      - networking
-      - performance
-      - failure-mode
-    related:
-      - kubernetes-network-policy
-      - histogram-percentiles
-      - use-metrics
-      - golden-signals
-      - head-of-line-blocking
-    translations:
-      en:
-        name: Conntrack Exhaustion & `ndots:5` DNS Amplification
-        summary: "Kubernetes' default `/etc/resolv.conf` `ndots:5` setting multiplies every external hostname lookup into four or more search-domain UDP queries, flooding CoreDNS and exhausting Linux `nf_conntrack` entries with intermittent 5-second DNS timeouts."
-        prompt_example: "Mitigate conntrack exhaustion and `ndots:5` DNS amplification in our high-QPS API Deployment: configure `dnsConfig.options` with `ndots:2` and `single-request-reopen`, document trailing-dot FQDNs for external APIs, and add a `node_nf_conntrack_entries` saturation alert."
-      zh-Hant:
-        name: Conntrack 連線追蹤耗盡與 `ndots:5` DNS 放大效應
-        summary: "Kubernetes 預設的 `/etc/resolv.conf` `ndots:5` 會把每次外部網域查詢放大為四次以上的搜尋網域 UDP 查詢，導致 CoreDNS 過載並耗盡 Linux `nf_conntrack` 追蹤表，引發間歇性 5 秒 DNS 逾時。"
-        prompt_example: "請針對高 QPS API Deployment 緩解 Conntrack 耗盡與 `ndots:5` DNS 放大效應：在 `dnsConfig.options` 設定 `ndots:2` 與 `single-request-reopen`，為外部 API 網域加上尾端句點 FQDN，並建立 `node_nf_conntrack_entries` 飽和度告警。"
-      ja:
-        name: Conntrack枯渇と `ndots:5` DNS増幅
-        summary: "Kubernetesのデフォルト `/etc/resolv.conf` の `ndots:5` により外部ホスト名解決が4回以上のサーチドメインUDPクエリへ増幅され、CoreDNS過負荷とLinux `nf_conntrack` テーブル枯渇を引き起こし、断続的な5秒DNSタイムアウトを招く障害。"
-        prompt_example: "高QPS APIのDeploymentでConntrack枯渇と `ndots:5` DNS増幅を対策してください。`dnsConfig.options` に `ndots:2` と `single-request-reopen` を設定し、外部FQDNの末尾ドット利用と `node_nf_conntrack_entries` 飽和アラートを追加してください。"
-
-  - id: metastable-failure
-    term: Metastable Failure & Retry Amplification
-    tags:
-      - devops
-      - sre
-      - resilience
-      - distributed-systems
-      - failure-mode
-    related:
-      - retry-budget
-      - exponential-backoff-jitter
-      - circuit-breaker
-      - load-shedding
-      - chaos-engineering
-      - connection-pool-exhaustion
-      - unbounded-fanout-cost-explosion
-    translations:
-      en:
-        name: Metastable Failure & Retry Amplification
-        summary: "A self-sustaining degraded state where a transient trigger—such as a cache flush or brief latency spike—ignites retry storms, queue buildup, or thread-pool exhaustion that keep the system overloaded long after the original trigger disappears."
-        prompt_example: "Design our checkout gateway to resist metastable failure and retry amplification: cap client retries with a 10% retry budget, disable automatic retries on non-idempotent POSTs, add adaptive load shedding when p99 latency exceeds 500ms, and document the emergency traffic-shed runbook to break the sustaining loop."
-      zh-Hant:
-        name: 亞穩態失效與重試放大風暴
-        summary: "系統在遭遇短暫觸發事件（如快取失效或瞬間延遲飆升）後陷入自我維持的劣化狀態，因重試風暴、佇列堆積或執行緒池耗盡，即使原始故障已排除仍無法自行恢復。"
-        prompt_example: "請強化結帳閘道以防範亞穩態失效與重試放大（Metastable Failure & Retry Amplification）：為用戶端設定 10% 重試預算上限、停用非冪等 POST 的自動重試、在 p99 延遲超過 500ms 時啟動自適應負載卸載，並補上打破惡性循環的緊急降載維運手冊。"
-      ja:
-        name: 準安定障害（メタステーブル障害）とリトライ増幅
-        summary: "キャッシュフラッシュや一時的な遅延スパイクなどの引き金が去った後も、リトライストームやキュー滞留・スレッドプール枯渇が過負荷を自己維持し、システムが自力回復できなくなる障害状態。"
-        prompt_example: "決済ゲートウェイを準安定障害とリトライ増幅（Metastable Failure & Retry Amplification）から守る設計にしてください。10%のリトライバジェット上限、非冪等POSTの自動リトライ無効化、p99遅延500ms超での適応的ロードシェディングを実装してください。"
-
-  - id: grey-failure
-    term: Grey Failure (Partial / Asymmetric Degradation)
-    tags:
-      - devops
-      - sre
-      - observability
-      - resilience
-      - failure-mode
-    related:
-      - synthetic-monitoring
-      - service-level-indicator
-      - readiness-probe
-      - chaos-engineering
-      - split-brain-syndrome
-    translations:
-      en:
-        name: Grey Failure (Partial / Asymmetric Degradation)
-        summary: "Subtle, asymmetric degradation—such as a single flaky availability zone, packet drops on one NIC, or a slow disk—where control-plane health checks remain green while a subset of real users suffer errors or timeouts."
-        prompt_example: "Add grey failure detection for our multi-AZ service: slice availability and p99 latency SLIs by `availability_zone` and `node_name`, add an alert when one AZ's error rate deviates by >3x from sibling AZs, and create a runbook for single-AZ traffic evacuation."
-      zh-Hant:
-        name: 灰色故障（局部與非對稱劣化）
-        summary: "隱蔽且非對稱的系統劣化（如單一可用區異常、單張網卡掉包或磁碟變慢），控制面的健康檢查依然顯示綠燈，但部分真實使用者卻持續遭遇錯誤或逾時。"
-        prompt_example: "請為多可用區服務建立灰色故障（Grey Failure）偵測機制：依 `availability_zone` 與 `node_name` 切分可用性與 p99 延遲 SLI，當單一 AZ 錯誤率高於其他 AZ 超過 3 倍時觸發告警，並撰寫單一 AZ 流量撤離手冊。"
-      ja:
-        name: グレー障害（部分的・非対称劣化）
-        summary: "特定AZの不調・単一NICのパケットロス・低速ディスクなど、コントロールプレーンのヘルスチェックは正常（緑）のまま一部の実ユーザーだけがエラーやタイムアウトを経験する曖昧な部分障害。"
-        prompt_example: "マルチAZサービスにグレー障害（Grey Failure）検知を追加してください。可用性とp99レイテンシのSLIを `availability_zone` と `node_name` 別に分割し、他AZ比でエラー率が3倍以上乖離したら発報するアラートと単一AZ退避ランブックを作成してください。"
-
   - id: alert-fatigue-and-flapping
     term: Alert Fatigue & Flapping Alerts (Anti-Pattern)
     tags:
@@ -242,9 +70,6 @@ terms:
       - alerting
       - anti-pattern
     related:
-      - multi-window-burn-rate-alert
-      - service-level-objective
-      - runbook-automation
       - dead-mans-switch-alert
       - notification-fatigue
     translations:
@@ -261,62 +86,6 @@ terms:
         summary: "一時的なCPUスパイクなどノイズの多い原因ベースの閾値で、`for` 継続時間やヒステリシスなしにオンコールを鳴らし続けることで、発報と復旧が頻発し担当者が麻痺して重大障害を見落とすアンチパターン。"
         prompt_example: "Prometheus Alertmanagerルールを監査し、アラート疲れとフラッピング（Alert Fatigue & Flapping Alerts）を解消してください。CPU/メモリ通知をSLOバーンレート基準へ移行し、`for: 5m` と `keep_firing_for: 10m`、および上流障害時の抑制ルールを設定してください。"
 
-  - id: thundering-herd-cold-start
-    term: Autoscaler Thundering Herd & Cold-Start Oscillation
-    tags:
-      - devops
-      - kubernetes
-      - scaling
-      - performance
-      - failure-mode
-    related:
-      - horizontal-pod-autoscaler
-      - startup-probe
-      - connection-pooling
-      - cache-stampede-prevention
-      - cache-penetration-and-avalanche
-      - spike-load-testing
-    translations:
-      en:
-        name: Autoscaler Thundering Herd & Cold-Start Oscillation
-        summary: "Rapid scale-up/scale-down flapping or synchronized cold starts after a deploy or traffic burst cause dozens of newly booted pods to hammer shared databases and caches simultaneously, degrading latency and triggering yet another scaling wave."
-        prompt_example: "Prevent autoscaler thundering herd and cold-start oscillation in our HPA manifest: set `behavior.scaleDown.stabilizationWindowSeconds: 300`, cap `scaleUp` to 25% per minute, enable Envoy/NGINX slow-start traffic ramping for 30s, and jitter initial cache warm-up."
-      zh-Hant:
-        name: 自動擴縮容驚群與冷啟動震盪
-        summary: "在部署或流量突增後，自動擴縮容頻繁抖動或大量新 Pod 同步冷啟動，瞬間同時衝擊共用資料庫與快取，反而拉高延遲並誘發下一波擴容震盪。"
-        prompt_example: "請調整 HPA 設定以防止自動擴縮容驚群與冷啟動震盪（Autoscaler Thundering Herd & Cold-Start Oscillation）：將 `behavior.scaleDown.stabilizationWindowSeconds` 設為 300 秒、限制 `scaleUp` 每分鐘最多擴增 25%、啟用 30 秒慢啟動流量爬坡，並為啟動快取預熱加入隨機抖動。"
-      ja:
-        name: オートスケーラーのサンダリングハードとコールドスタート振動
-        summary: "デプロイやトラフィック急増時に急激なスケールイン・アウトの振動や多数の新規Podの同時コールドスタートが発生し、共有DBやキャッシュへ一斉に負荷が集中して遅延悪化とさらなるスケールアウトを誘発する現象。"
-        prompt_example: "HPAマニフェストでオートスケーラーのサンダリングハードとコールドスタート振動を防止してください。`behavior.scaleDown.stabilizationWindowSeconds: 300` と1分あたり25%の `scaleUp` 上限を設定し、30秒のスロースタート導入とキャッシュ予熱のジッターを追加してください。"
-
-  - id: pdb-drain-deadlock
-    term: PodDisruptionBudget (PDB) Drain Deadlock
-    tags:
-      - devops
-      - kubernetes
-      - reliability
-      - anti-pattern
-      - failure-mode
-    related:
-      - pod-disruption-budget
-      - pod-anti-affinity
-      - rolling-update
-      - horizontal-pod-autoscaler
-    translations:
-      en:
-        name: PodDisruptionBudget (PDB) Drain Deadlock
-        summary: "Configuring a Kubernetes `PodDisruptionBudget` with `maxUnavailable: 0` or `minAvailable: 1` on a single-replica Deployment permanently blocks voluntary evictions, stalling `kubectl drain`, node OS patching, and Cluster Autoscaler scale-downs indefinitely."
-        prompt_example: "Audit all `PodDisruptionBudget` manifests for PDB drain deadlocks: reject any PDB with `maxUnavailable: 0` or `minAvailable >= replicas`, enforce `replicas >= 2` whenever a PDB is attached, and add a Prometheus alert when `kube_poddisruptionbudget_status_pod_disruptions_allowed == 0` persists for over 15 minutes."
-      zh-Hant:
-        name: PodDisruptionBudget（PDB）驅逐死鎖
-        summary: "在 Kubernetes 中將 `PodDisruptionBudget` 設為 `maxUnavailable: 0`，或對單副本 Deployment 設定 `minAvailable: 1`，會永久阻擋主動驅逐，導致 `kubectl drain`、節點系統修補與叢集自動縮容無限期卡死。"
-        prompt_example: "請稽核所有 `PodDisruptionBudget` 設定檔以排除 PDB 驅逐死鎖（PodDisruptionBudget Drain Deadlock）：禁止任何 `maxUnavailable: 0` 或 `minAvailable >= replicas` 的規則、強制附掛 PDB 的工作負載至少具備 2 個副本，並針對 `kube_poddisruptionbudget_status_pod_disruptions_allowed == 0` 持續超過 15 分鐘建立告警。"
-      ja:
-        name: PodDisruptionBudget（PDB）ドレインデッドロック
-        summary: "Kubernetesで `maxUnavailable: 0` の `PodDisruptionBudget` や単一レプリカDeploymentへの `minAvailable: 1` を設定すると自発的退避が永久にブロックされ、`kubectl drain`・ノードOS更新・Cluster Autoscalerのスケールインが無期限に停止する障害。"
-        prompt_example: "すべての `PodDisruptionBudget` マニフェストを監査してPDBドレインデッドロック（PodDisruptionBudget Drain Deadlock）を排除してください。`maxUnavailable: 0` や `minAvailable >= replicas` を禁止し、PDB対象は2レプリカ以上を必須化し、`kube_poddisruptionbudget_status_pod_disruptions_allowed == 0` が15分以上続いたら発報するアラートを追加してください。"
-
   - id: snowflake-server
     term: Snowflake Server & Configuration Drift (Anti-Pattern)
     tags:
@@ -327,7 +96,6 @@ terms:
     related:
       - immutable-infrastructure
       - drift-detection
-      - gitops
       - infrastructure-as-code
     translations:
       en:
@@ -343,33 +111,6 @@ terms:
         summary: "SSHログインやクラウドコンソールからの手動変更が積み重なった長期稼働サーバーが、誰も再現できない一点物（雪の結晶）となり、障害復旧やリージョン切り替え時に再構築できなくなるアンチパターン。"
         prompt_example: "本番・ステージング環境のスノーフレークサーバー（Snowflake Server）を撲滅してください。セキュリティグループでSSHを閉じ、手動のNGINX・sysctl設定をPacker AMIとTerraformモジュールへコード化し、日常のコンソール権限を閲覧専用にしてください。"
 
-  - id: iac-state-blast-radius
-    term: Monolithic IaC State Blast Radius (Anti-Pattern)
-    tags:
-      - devops
-      - iac
-      - terraform
-      - architecture
-      - anti-pattern
-    related:
-      - infrastructure-as-code
-      - remote-state-locking
-      - drift-detection
-      - gitops
-    translations:
-      en:
-        name: Monolithic IaC State Blast Radius (Anti-Pattern)
-        summary: "Putting an entire organization's VPC networking, databases, IAM, and application workloads into one giant Terraform/OpenTofu state file causes slow plans, constant lock contention, and catastrophic blast radius from a single bad apply."
-        prompt_example: "Refactor our monolithic Terraform repo to reduce IaC state blast radius: split the single state file into independent state roots by lifecycle and environment (`network`, `data-stores`, `compute-prod`, `compute-staging`) linked via explicit data sources, and protect stateful resources with `lifecycle { prevent_destroy = true }`."
-      zh-Hant:
-        name: 單體式 IaC 狀態檔爆炸半徑（反模式）
-        summary: "將整個組織的 VPC 網路、資料庫、IAM 與應用工作負載全塞進單一龐大的 Terraform/OpenTofu 狀態檔，會導致 plan 極慢、鎖定競爭頻繁，且一次誤操作就可能波及整個基礎設施。"
-        prompt_example: "請重構單體式 Terraform 專案以縮小 IaC 狀態檔爆炸半徑（Monolithic IaC State Blast Radius）：依生命週期與環境拆分為獨立狀態根目錄（`network`、`data-stores`、`compute-prod`、`compute-staging`），透過明確的 data source 銜接，並為有狀態資源加上 `prevent_destroy = true`。"
-      ja:
-        name: モノリシックIaCステートの影響範囲肥大化（アンチパターン）
-        summary: "VPCネットワーク・DB・IAM・アプリ基盤を1つの巨大なTerraform/OpenTofuステートファイルに詰め込むことで、planの極端な遅延・ロック競合・1回の誤applyによる全インフラ破壊リスクを招くアンチパターン。"
-        prompt_example: "IaCステートの影響範囲（Monolithic IaC State Blast Radius）を縮小するため、モノリシックなTerraformリポジトリをライフサイクルと環境別の独立ステート（`network`・`data-stores`・`compute-prod`・`compute-staging`）に分割し、ステートフル資源へ `prevent_destroy = true` を設定してください。"
-
   - id: flag-debt-and-combinatorial-explosion
     term: Feature Flag Debt & Combinatorial Explosion (Anti-Pattern)
     tags:
@@ -379,7 +120,6 @@ terms:
       - anti-pattern
     related:
       - feature-flags
-      - progressive-delivery
       - canary-release
       - regression-test-guard
     translations:
@@ -410,7 +150,6 @@ terms:
       - zero-downtime-deployment
       - canary-release
       - breaking-schema-evolution
-      - consumer-driven-contract-testing
     translations:
       en:
         name: Non-Backward-Compatible Rollback (Schema & Version Skew)
@@ -463,8 +202,6 @@ terms:
       - failure-mode
     related:
       - pipeline-artifact-caching
-      - remote-build-cache
-      - hermetic-build
       - ephemeral-ci-runner
       - dependency-confusion-defense
       - secrets-in-build-artifacts
@@ -491,7 +228,6 @@ terms:
       - tls
       - failure-mode
     related:
-      - mtls
       - dead-mans-switch-alert
       - secret-rotation
       - oidc-workload-identity
@@ -511,37 +247,6 @@ terms:
         summary: "ノード間の時刻ずれや未監視のTLS/mTLS証明書期限切れにより、正常なJWT/OIDCトークン（`nbf`/`exp`）の拒否やTLSハンドシェイク失敗が全ノード同時に発生し、突発的な全面障害を引き起こす現象。"
         prompt_example: "クロックスキューと証明書サイレント失効クリフ（Clock Skew & Silent Certificate Expiry Cliff）を対策してください。`abs(node_timex_offset_seconds) > 0.1` のNTP監視アラート、cert-managerによる30日前自動更新、および残存14日未満でのオンコール発報を設定してください。"
 
-  - id: cascading-failure-overload
-    term: Cascading Overload Failure (Domino Collapse)
-    tags:
-      - devops
-      - sre
-      - resilience
-      - overload-protection
-      - failure-mode
-    related:
-      - metastable-failure
-      - load-shedding
-      - client-side-adaptive-throttling
-      - request-criticality-tiers
-      - deadline-propagation
-      - queue-based-load-leveling
-      - bulkhead-pattern
-      - retry-budget
-    translations:
-      en:
-        name: Cascading Overload Failure (Domino Collapse)
-        summary: "When one replica or availability zone fails, traffic shifts onto remaining peers—pushing them past saturation into unbounded queue buildup, thread/GC exhaustion, and domino-style collapse across the entire fleet unless bounded queues, N+2 headroom, and load shedding intervene."
-        prompt_example: "Harden our order-processing tier against cascading overload failure: enforce bounded in-memory request queues with immediate HTTP 503 rejection when full, propagate tight RPC deadlines, enable client-side adaptive throttling, and verify N+2 zone-loss capacity headroom."
-      zh-Hant:
-        name: 級聯過載故障（骨牌式崩潰）
-        summary: "當單一副本或可用區故障時，流量湧向其餘節點並將其推過飽和點，引發無上限佇列堆積、執行緒與 GC 耗盡，最終導致全叢集如骨牌般接連崩潰，必須以有界佇列、N+2 容量餘裕與主動降載阻斷。"
-        prompt_example: "請強化訂單處理層以防範級聯過載故障（Cascading Overload Failure）：限制記憶體請求佇列上限並在滿載時立即回傳 HTTP 503、全程傳遞嚴格 RPC 截止時間、啟用用戶端自適應節流，並驗證單區失效下的 N+2 容量餘裕。"
-      ja:
-        name: カスケード過負荷障害（ドミノ崩壊）
-        summary: "1レプリカや1アベイラビリティゾーンの障害で残存ノードへトラフィックが集中し、飽和点を超えて無制限なキュー滞留・スレッド/GC枯渇を誘発してフリート全体が連鎖崩壊するSRE代表的障害パターン。"
-        prompt_example: "注文処理層をカスケード過負荷障害（Cascading Overload Failure）から防御してください。メモリ内リクエストキューに上限を設けて超過時は即時HTTP 503を返し、厳格なRPCデッドライン伝播とクライアント側アダプティブスロットリング、N+2ゾーン冗長容量を実装してください。"
-
   - id: sticky-session-state-coupling
     term: Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
     tags:
@@ -553,10 +258,8 @@ terms:
     related:
       - stateless-share-nothing-process
       - attached-backing-services
-      - horizontal-pod-autoscaler
       - rolling-update
       - cache-aside
-      - distributed-lock
     translations:
       en:
         name: Sticky-Session & Local-Disk State Coupling (Anti-Pattern)
@@ -581,10 +284,7 @@ terms:
       - failure-mode
     related:
       - graceful-shutdown
-      - startup-probe
-      - prestop-endpoint-drain-race
       - one-off-admin-processes
-      - thundering-herd-cold-start
       - health-endpoint-monitoring
     translations:
       en:
@@ -599,30 +299,3 @@ terms:
         name: 低速起動・非使い捨てプロセスアンチパターン
         summary: "起動時にDBマイグレーションや巨大キャッシュの同期ウォームアップを行って数分かかるプロセスや `SIGTERM` を無視するアプリは、オートスケーリング追従を阻害し、ローリングデプロイを遅延させ、ノードドレイン時に処理中リクエストを強制切断する。"
         prompt_example: "低速起動・非使い捨てプロセスアンチパターン（Slow Startup & Non-Disposable Process）を修正してください。DBマイグレーションをデプロイ前 `Job` へ分離し、巨大キャッシュを非同期ロード化し、`SIGTERM` 受信後15秒以内に新規受付停止と処理中リクエスト完了を行う終了処理を実装してください。"
-
-  - id: full-mesh-connection-explosion
-    term: Full-Mesh Connection Explosion (`M × N` Scaling Wall)
-    tags:
-      - devops
-      - sre
-      - networking
-      - scalability
-      - failure-mode
-    related:
-      - deterministic-backend-subsetting
-      - service-discovery-dns
-      - connection-pooling
-      - connection-pool-exhaustion
-    translations:
-      en:
-        name: Full-Mesh Connection Explosion (`M × N` Scaling Wall)
-        summary: "When every client pod opens persistent HTTP/2, gRPC, or database connections to every backend replica, scaling both tiers creates quadratic (`M × N`) socket, TLS memory, and health-check overhead that exhausts file descriptors and crashes services."
-        prompt_example: "Eliminate the full-mesh connection explosion between our 300 API pods and 250 backend pods: introduce deterministic backend subsetting (`subsetSize = 25`) in our gRPC/Envoy client config and place PgBouncer in transaction-pooling mode in front of PostgreSQL."
-      zh-Hant:
-        name: 全網格連線數爆炸（`M × N` 擴展瓶頸）
-        summary: "當每個用戶端 Pod 都向所有後端副本建立持久 HTTP/2、gRPC 或資料庫連線時，雙層水平擴展會導致 Socket、TLS 記憶體與健康檢查開銷呈平方級（`M × N`）暴增，最終耗盡檔案描述子並壓垮服務。"
-        prompt_example: "請消除 300 個 API Pod 與 250 個後端 Pod 之間的全網格連線數爆炸（Full-Mesh Connection Explosion）：在 gRPC/Envoy 用戶端啟用決定性後端連線子集化（`subsetSize = 25`），並在 PostgreSQL 前端部署交易池模式的 PgBouncer。"
-      ja:
-        name: フルメッシュ接続爆発（`M × N` スケーリング障壁）
-        summary: "すべてのクライアントPodが全バックエンドレプリカへ永続的なHTTP/2・gRPC・DB接続を張る構成では、双方のスケールに伴いソケット数・TLSメモリ・ヘルスチェック負荷が二乗（`M × N`）で増大し、ファイルディスクリプタ枯渇とサービス障害を引き起こす。"
-        prompt_example: "300台のAPI Podと250台のバックエンドPod間で起きているフルメッシュ接続爆発（Full-Mesh Connection Explosion）を解消してください。gRPC/Envoyクライアントに決定的バックエンドサブセッティング（`subsetSize = 25`）を導入し、PostgreSQL前段にトランザクションプールモードのPgBouncerを配置してください。"

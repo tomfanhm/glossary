@@ -18,7 +18,6 @@ terms:
       - reliability
     related:
       - transactional-inbox
-      - change-data-capture
       - at-least-once-delivery
       - pessimistic-locking
     translations:
@@ -62,31 +61,6 @@ terms:
         summary: 受信メッセージIDをユニーク制約付きの `processed_messages` テーブルへ業務更新と同一トランザクションで記録し、At-Least-Once配信環境でも副作用の重複実行を防ぐパターン。
         prompt_example: "請求イベントコンシューマーにトランザクショナルインボックスを実装し、請求書更新と同一トランザクション内で `(message_id, consumer_name)` を `ON CONFLICT DO NOTHING` で記録して重複を安全にスキップしてください。"
 
-  - id: saga-pattern
-    term: Saga Pattern (Orchestration & Choreography)
-    tags:
-      - backend
-      - architecture
-      - distributed-systems
-    related:
-      - transactional-outbox
-      - idempotency
-      - dead-letter-queue
-      - durable-agent-execution
-    translations:
-      en:
-        name: Saga Pattern (Orchestration & Choreography)
-        summary: Coordinate multi-service business workflows as a sequence of local transactions where each step defines an explicit compensating action to undo prior effects if a downstream step fails.
-        prompt_example: "Implement an orchestrated Checkout Saga with persisted state transitions (`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`) and idempotent compensating actions (`RELEASE_INVENTORY`, `REFUND_PAYMENT`) on failure."
-      zh-Hant:
-        name: Saga 分散式交易模式
-        summary: 將跨服務業務流程拆解為一連串本地交易，並為每個步驟定義明確的補償動作（Compensating Action），在後續步驟失敗時依序回滾先前影響，避免使用分散式鎖。
-        prompt_example: "請實作編排式結帳 Saga（`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`），持久化每個狀態轉換，並在任一步驟失敗時自動觸發具冪等性的補償動作（`RELEASE_INVENTORY`、`REFUND_PAYMENT`）。"
-      ja:
-        name: Sagaパターン（オーケストレーション＆コレオグラフィ）
-        summary: 複数サービスにまたがる業務フローをローカル・トランザクションの連鎖として実行し、途中失敗時は明示的な補償トランザクションで整合性を回復する分散トランザクション手法。
-        prompt_example: "永続化された状態遷移（`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`）を持つオーケストレーション型チェックアウトSagaを実装し、失敗時にべき等な補償処理（`RELEASE_INVENTORY`・`REFUND_PAYMENT`）を実行してください。"
-
   - id: cqrs
     term: CQRS (Command Query Responsibility Segregation)
     tags:
@@ -96,7 +70,6 @@ terms:
     related:
       - event-sourcing
       - materialized-view
-      - read-replica-routing
       - double-buffered-simulation
     translations:
       en:
@@ -149,7 +122,6 @@ terms:
     related:
       - competing-consumers
       - at-least-once-delivery
-      - saga-pattern
     translations:
       en:
         name: Dead-Letter Queue (DLQ)
@@ -163,31 +135,6 @@ terms:
         name: デッドレターキュー（DLQ）
         summary: リトライ上限を超えた処理失敗メッセージをエラーメタデータ付きで隔離する専用キュー。異常メッセージによる詰まりを防ぎ、原因調査と安全な再処理（リプレイ）を可能にする。
         prompt_example: "`order-events` コンシューマーで5回失敗したメッセージを `x-error-reason`・`x-original-topic`・`x-attempt-count` ヘッダー付きで `order-events.dlq` へルーティングし、調査後に再投入できるリプレイCLIも実装してください。"
-
-  - id: change-data-capture
-    term: Change Data Capture (CDC)
-    tags:
-      - backend
-      - architecture
-      - database
-      - event-driven
-    related:
-      - transactional-outbox
-      - cqrs
-      - event-driven-fanout
-    translations:
-      en:
-        name: Change Data Capture (CDC)
-        summary: Stream committed row-level inserts, updates, and deletes directly from the database write-ahead log (WAL/binlog) via connectors like Debezium into search indexes, caches, or analytics pipelines without polling queries.
-        prompt_example: "Design a Debezium PostgreSQL CDC pipeline that tails our `outbox_events` table via logical replication (`pgoutput`), transforms payloads with the Outbox Event Router SMT, and publishes schema-validated events to Kafka."
-      zh-Hant:
-        name: 異動資料擷取（CDC）
-        summary: 透過 Debezium 等工具直接監聽資料庫預寫日誌（WAL / binlog）以串流已提交的列級新增、修改與刪除，將異動即時同步至搜尋索引、快取或分析管線，無需輪詢查詢。
-        prompt_example: "請設計基於 Debezium 與 PostgreSQL 邏輯複製（`pgoutput`）的 CDC 管線，監聽 `outbox_events` 資料表並透過 Outbox Event Router SMT 轉換後將事件發布至 Kafka。"
-      ja:
-        name: 変更データキャプチャ（CDC）
-        summary: DBの先行書き込みログ（WAL/binlog）からコミット済みの行変更をDebezium等でリアルタイム抽出し、ポーリングなしで検索インデックス・キャッシュ・分析基盤へ同期するアーキテクチャ。
-        prompt_example: "PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで `outbox_events` テーブルを監視し、Outbox Event Router SMTで変換してKafkaへ配信するCDCパイプライン構成を作成してください。"
 
   - id: hexagonal-architecture
     term: Hexagonal Architecture (Ports & Adapters)
@@ -242,32 +189,6 @@ terms:
         summary: 密接に関連するエンティティ群を1つの集約ルート配下にカプセル化し、単一トランザクション境界内でビジネス不変条件を一貫保証しつつ、他集約とはIDのみで参照する設計原則。
         prompt_example: "`Order` をDDDの集約ルートとして設計し、`OrderLine` の変更を集約ルート経由に限定して不変条件（明細非空・出荷後変更不可・正の合計金額）を保証し、他集約は `CustomerId`・`ProductId` のID参照のみにしてください。"
 
-  - id: strangler-fig-pattern
-    term: Strangler Fig Pattern
-    tags:
-      - backend
-      - architecture
-      - migration
-    related:
-      - anti-corruption-layer
-      - modular-monolith
-      - expand-contract-migration
-      - traffic-shadowing
-      - canary-release
-    translations:
-      en:
-        name: Strangler Fig Pattern
-        summary: Incrementally replace a legacy monolith by placing a routing facade in front of it and migrating individual routes or capabilities to new services one slice at a time—often validated with shadow traffic—until the old system can be retired.
-        prompt_example: "Set up a Strangler Fig reverse-proxy router in front of the legacy PHP monolith that routes `/v2/pricing/*` to the new Node service behind a percentage feature flag while shadowing read requests to compare responses."
-      zh-Hant:
-        name: 絞殺榕模式（Strangler Fig）
-        summary: 在舊有單體系統前架設路由門面，逐一切片將功能或端點遷移至新服務（常搭配影子流量比對驗證），逐步取代舊系統直至安全下線，避免高風險的一次性重寫。
-        prompt_example: "請在舊版單體系統前建立絞殺榕模式（Strangler Fig）反向代理路由：透過百分比功能旗標將 `/v2/pricing/*` 流量漸進導向新服務，並對讀取請求啟用影子流量比對回應差異。"
-      ja:
-        name: ストラングラーフィグパターン
-        summary: レガシーシステムの前面にルーティング層を置き、機能やエンドポイントを少しずつ新サービスへ移行（シャドートラフィック検証を併用）して安全に旧システムを置き換える段階的刷新手法。
-        prompt_example: "レガシーモノリスの前面にストラングラーフィグ型のプロキシルーターを設置し、`/v2/pricing/*` を割合ベースの機能フラグで新サービスへ段階切替しつつ、参照系リクエストのシャドー比較ログを出力してください。"
-
   - id: cache-aside
     term: Cache-Aside (Lazy Loading)
     tags:
@@ -285,7 +206,6 @@ terms:
       - stateless-share-nothing-process
       - sticky-session-state-coupling
       - just-in-time-context-retrieval
-      - incremental-static-regeneration
     translations:
       en:
         name: Cache-Aside (Lazy Loading)
@@ -336,7 +256,6 @@ terms:
       - cache-aside
       - request-coalescing
       - rate-limiting
-      - thundering-herd-cold-start
     translations:
       en:
         name: Cache Stampede Prevention
@@ -360,7 +279,6 @@ terms:
     related:
       - hexagonal-architecture
       - ddd-aggregate-root
-      - strangler-fig-pattern
       - sociable-unit-test
       - component-test
     translations:
@@ -415,7 +333,6 @@ terms:
       - dead-letter-queue
       - pessimistic-locking
       - tenant-isolation
-      - horizontal-pod-autoscaler
       - batch-inference
     translations:
       en:
@@ -467,7 +384,6 @@ terms:
       - domain-modeling
     related:
       - hexagonal-architecture
-      - strangler-fig-pattern
       - ddd-aggregate-root
       - self-initializing-fake
     translations:
@@ -493,9 +409,7 @@ terms:
       - anti-pattern
     related:
       - transactional-outbox
-      - change-data-capture
       - cache-aside
-      - saga-pattern
     translations:
       en:
         name: Dual-Write Inconsistency Anti-Pattern
@@ -510,32 +424,6 @@ terms:
         summary: PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストアへアプリコードから順番に書き込む設計。1つ目と2つ目の間でクラッシュや通信断が起きると、両ストアの整合性が永続的に壊れる。
         prompt_example: "`CheckoutService` の二重書き込み不整合（Dual-Write）を監査し、`db.commit()` 直後の直接 `kafka.publish()` 呼び出しを削除してトランザクショナルアウトボックスまたはDebezium CDCへ置き換えてください。"
 
-  - id: distributed-monolith
-    term: Distributed Monolith Anti-Pattern
-    tags:
-      - backend
-      - architecture
-      - microservices
-      - anti-pattern
-    related:
-      - modular-monolith
-      - ddd-aggregate-root
-      - anti-corruption-layer
-      - strangler-fig-pattern
-    translations:
-      en:
-        name: Distributed Monolith Anti-Pattern
-        summary: Splitting a system into network-separated microservices that remain tightly coupled through synchronous RPC call chains, shared database tables, or lockstep releases—paying full distributed-systems latency and failure costs without independent deployability.
-        prompt_example: "Refactor our `orders`, `pricing`, and `inventory` services to eliminate distributed monolith coupling: stop cross-service SQL joins against shared tables, replace synchronous RPC fan-out with domain events, or consolidate tightly coupled modules into a modular monolith."
-      zh-Hant:
-        name: 分散式單體反模式（Distributed Monolith）
-        summary: 將系統拆分為跨網路部署的微服務，卻仍透過同步 RPC 長呼叫鏈、共用資料庫資料表或同步綁定發布緊密耦合，既承受了分散式系統的所有延遲與故障成本，又完全喪失獨立部署的優勢。
-        prompt_example: "請重構 `orders`、`pricing` 與 `inventory` 服務以消除分散式單體（Distributed Monolith）耦合：禁止跨服務直接 JOIN 共用資料表、以領域事件取代同步 RPC 鏈，或將高度耦合的模組整併為模組化單體。"
-      ja:
-        name: 分散モノリス・アンチパターン
-        summary: ネットワーク越しにマイクロサービスへ分割したにもかかわらず、同期RPCの連鎖・共有DBテーブル・一斉リリースで密結合したままの状態。独立デプロイの利点を得られず分散システムの遅延と障害コストだけを背負う。
-        prompt_example: "`orders`・`pricing`・`inventory` 間の分散モノリス結合を解消してください。共有テーブルへのクロスサービスSQL結合を廃止し、同期RPCチェーンをドメインイベント化するか、密結合モジュールをモジュラーモノリスへ統合してください。"
-
   - id: cache-penetration-and-avalanche
     term: Cache Penetration & Cache Avalanche
     tags:
@@ -548,7 +436,6 @@ terms:
       - cache-aside
       - exponential-backoff-jitter
       - rate-limiting
-      - thundering-herd-cold-start
       - semantic-cache-false-hit
     translations:
       en:
@@ -592,34 +479,6 @@ terms:
         summary: リトライ・通信遅延・並列コンシューマーにより古い状態変更イベントが新しいイベントより後に到着する境界ケース。単調増加バージョン比較（`WHERE version < :event_version`）を入れずに単純適用すると最新状態が古いデータで上書きされる。
         prompt_example: "注文プロジェクションのコンシューマーを順序逆転イベントによる古い状態の上書きから保護してください。全イベントに単調増加の `aggregate_version` を付与し、`WHERE last_applied_version < $event_version` 条件付きでSQL更新してください。"
 
-  - id: ambassador-pattern
-    term: Ambassador Pattern
-    tags:
-      - backend
-      - architecture
-      - resilience
-      - distributed-systems
-    related:
-      - sidecar-pattern
-      - circuit-breaker
-      - exponential-backoff-jitter
-      - gateway-offloading
-      - anti-corruption-layer
-      - service-mesh-data-plane
-    translations:
-      en:
-        name: Ambassador Pattern
-        summary: Offload outbound network concerns—such as retries, circuit breaking, mTLS, service discovery, and telemetry—into a co-located out-of-process proxy helper so legacy or polyglot services gain consistent resilience without language-specific SDKs.
-        prompt_example: "Add an Envoy ambassador proxy alongside our legacy PHP billing worker so all outbound calls to the payment API automatically get mTLS, exponential backoff retries on 503s, and OpenTelemetry tracing without modifying PHP code."
-      zh-Hant:
-        name: 大使模式（Ambassador Pattern）
-        summary: 將重試、斷路器、mTLS、服務探索與遙測等對外網路職責卸載至與應用同機部署的獨立代理進程，讓舊系統或多語言服務無需各別實作 SDK 即可獲得一致的網路韌性。
-        prompt_example: "請在舊版 PHP 計費 worker 旁部署 Envoy 大使代理（Ambassador），讓所有連往金流 API 的外部呼叫自動具備 mTLS、針對 503 的指數退避重試與 OpenTelemetry 追蹤，無需修改 PHP 程式碼。"
-      ja:
-        name: アンバサダーパターン（Ambassador Pattern）
-        summary: リトライ・サーキットブレーカー・mTLS・サービスディスカバリ・テレメトリといったアウトバウンド通信の関心事を同一ホスト上の別プロセスプロキシへ委譲し、レガシーや多言語サービスに一貫した耐障害性を付与するパターン。
-        prompt_example: "レガシーなPHP課金ワーカーの横にEnvoyアンバサダープロキシを配置し、PHPコードを変更せずに決済API向け通信へmTLS・503時の指数バックオフリトライ・OpenTelemetryトレースを自動適用してください。"
-
   - id: claim-check-pattern
     term: Claim-Check Pattern
     tags:
@@ -649,172 +508,6 @@ terms:
         name: クレームチェックパターン（Claim-Check Pattern）
         summary: 巨大なメッセージペイロードを外部オブジェクトストレージへ保存し、メッセージブローカーには軽量な参照トークン（引換券）のみを流すことで、ブローカーの容量制限エラーとコンシューマーのメモリ肥大化を防ぐパターン。
         prompt_example: "PDF請求書パイプラインにクレームチェックパターンを適用してください。原本PDFをS3へ先に保存し、Kafkaには `{ invoiceId, s3Uri, sha256 }` のみを配信して下流ワーカーが必要時に取得し、ライフサイクルルールで自動削除してください。"
-
-  - id: compensating-transaction
-    term: Compensating Transaction Pattern
-    tags:
-      - backend
-      - architecture
-      - distributed-systems
-      - reliability
-    related:
-      - saga-pattern
-      - scheduler-agent-supervisor
-      - idempotency
-      - audit-log-table
-      - double-entry-ledger
-    translations:
-      en:
-        name: Compensating Transaction Pattern
-        summary: Undo previously committed steps of an eventually consistent distributed operation by executing explicit, idempotent inverse business actions rather than relying on ACID rollbacks, while preserving an immutable audit trail of both the original and reversal steps.
-        prompt_example: "Implement idempotent compensating transactions for our flight-and-hotel booking workflow: if hotel confirmation fails after flight ticketing succeeds, record a `REFUND_REVERSAL` ledger entry and call the airline cancellation API with the original `booking_id`."
-      zh-Hant:
-        name: 補償交易模式（Compensating Transaction）
-        summary: 在最終一致性的分散式流程中，不依賴 ACID 回滾，而是透過明確且具冪等性的反向業務操作來撤銷先前已提交的步驟，同時完整保留原始操作與沖銷紀錄的稽核軌跡。
-        prompt_example: "請為機加酒預訂流程實作具冪等性的補償交易：若機票開立成功但飯店確認失敗，先寫入 `REFUND_REVERSAL` 帳本沖銷紀錄，再以原 `booking_id` 呼叫航空退票 API。"
-      ja:
-        name: 補償トランザクションパターン（Compensating Transaction）
-        summary: 結果整合性の分散処理で途中失敗した際、ACIDロールバックに頼らず明示的かつべき等な逆方向の業務処理で既コミット済みの影響を打ち消し、元の操作と取消履歴を不変の監査ログとして残すパターン。
-        prompt_example: "航空券＋ホテル予約フローにべき等な補償トランザクションを実装してください。発券成功後にホテル確定が失敗した場合、`REFUND_REVERSAL` 仕訳を記録した上で元の `booking_id` を使い航空キャンセルAPIを呼び出してください。"
-
-  - id: compute-resource-consolidation
-    term: Compute Resource Consolidation Pattern
-    tags:
-      - backend
-      - architecture
-      - performance
-    related:
-      - modular-monolith
-      - distributed-monolith
-      - bulkhead-pattern
-      - bounded-worker-pool
-      - resource-requests-and-limits
-      - horizontal-pod-autoscaler
-    translations:
-      en:
-        name: Compute Resource Consolidation Pattern
-        summary: Co-locate multiple low-utilization or complementary background tasks within a single compute unit or process to cut idle infrastructure costs, cold-start overhead, and network serialization while isolating failure domains with internal worker pools.
-        prompt_example: "Apply compute resource consolidation to our five low-volume cron microservices: merge them into a single worker deployment with separate bounded concurrency pools and per-job Prometheus metrics so we cut idle pod overhead without losing fault isolation."
-      zh-Hant:
-        name: 運算資源整合模式（Compute Resource Consolidation）
-        summary: 將多個低使用率或互補的背景任務合併部署於同一個運算單元或進程中，以減少閒置基礎設施成本、冷啟動與網路序列化開銷，同時透過內部 worker 池維持故障隔離。
-        prompt_example: "請對五個低流量的排程微服務套用運算資源整合模式：將它們整併為單一 worker 部署，內部以獨立的有上限併發池與個別作業 Prometheus 指標維持隔離，藉此大幅降低閒置 Pod 成本。"
-      ja:
-        name: コンピューティングリソース統合パターン
-        summary: 稼働率の低い複数のバックグラウンド処理や補完的なタスクを単一の計算ユニットへ同居させ、内部ワーカープールで障害分離を維持しつつアイドルコスト・コールドスタート・ネットワーク直列化 overhead を削減するパターン。
-        prompt_example: "低トラフィックな5つの定期実行マイクロサービスにコンピューティングリソース統合を適用してください。1つのワーカーデプロイメントへ統合しつつ、ジョブ別の並列数上限プールとPrometheusメトリクスで障害分離を維持してください。"
-
-  - id: deployment-stamps
-    term: Deployment Stamps Pattern
-    tags:
-      - backend
-      - architecture
-      - scalability
-      - distributed-systems
-    related:
-      - tenant-isolation
-      - database-sharding
-      - geode-pattern
-      - bulkhead-pattern
-      - gateway-routing
-      - infrastructure-as-code
-      - immutable-infrastructure
-    translations:
-      en:
-        name: Deployment Stamps Pattern
-        summary: Replicate independent, self-contained copies (stamps or cells) of an entire application stack—each serving a bounded subset of tenants or regions—to scale horizontally past single-cluster limits, satisfy data residency, and cap blast radius.
-        prompt_example: "Design a deployment stamps (cell-based) architecture for our B2B SaaS: provision each stamp with its own API cluster, queue, and Postgres instance capped at 500 tenants, fronted by a global tenant-to-stamp routing table."
-      zh-Hant:
-        name: 部署印記模式（Deployment Stamps／單元架構）
-        summary: 複製多組彼此獨立、自給自足的完整應用堆疊（Stamp 或 Cell），每組僅服務固定上限的租戶或特定區域，藉此突破單一叢集擴展瓶頸、滿足資料落地合規並將故障爆炸半徑限制在單一單元內。
-        prompt_example: "請為 B2B SaaS 設計部署印記（Deployment Stamps／單元式）架構：每個印記包含獨立的 API 叢集、佇列與 Postgres 實例並限制承載 500 個租戶，前端由全域租戶對印記路由表導流。"
-      ja:
-        name: デプロイスタンプパターン（セルベースアーキテクチャ）
-        summary: アプリケーションスタック一式の独立した複製（スタンプ／セル）を複数展開し、それぞれが上限付きのテナント群や特定リージョンを担当することで、単一クラスタの限界突破・データレジデンシ対応・障害影響範囲の局所化を実現するパターン。
-        prompt_example: "B2B SaaS向けにデプロイスタンプ（セルベース）構成を設計してください。各スタンプに独立したAPIクラスタ・キュー・Postgresを配置して上限500テナントに制限し、前段のグローバルなテナント対スタンプルーティング表で振り分けてください。"
-
-  - id: external-configuration-store
-    term: External Configuration Store Pattern
-    tags:
-      - backend
-      - architecture
-      - reliability
-    related:
-      - feature-flags
-      - secrets-manager-injection
-      - snowflake-server
-      - zero-downtime-deployment
-      - twelve-factor-env-config
-      - drift-detection
-      - attached-backing-services
-    translations:
-      en:
-        name: External Configuration Store Pattern
-        summary: Move non-secret runtime configuration out of application deployment packages into a centralized, versioned configuration store with local caching and live reload so settings update across fleets without rebuilding or redeploying binaries.
-        prompt_example: "Migrate hardcoded timeout and rate-limit thresholds to an external configuration store: load versioned JSON config at startup, watch for push/poll updates every 30s with schema validation, and fall back to the last-known-good local cache if the store is unreachable."
-      zh-Hant:
-        name: 外部組態存放區模式（External Configuration Store）
-        summary: 將非機密的執行期組態從應用部署套件抽離至集中式且具版本控制的組態存放區，搭配本地快取與動態重載機制，讓跨節點設定調整無需重新建置或重新部署。
-        prompt_example: "請將寫死的逾時與限流門檻遷移至外部組態存放區：啟動時載入具版本號的 JSON 組態，每 30 秒輪詢或接收推送更新並做結構驗證；若組態服務不可達則回退至最近一次有效的本地快取。"
-      ja:
-        name: 外部構成ストアパターン（External Configuration Store）
-        summary: 非シークレットの実行時設定をデプロイパッケージから切り離し、バージョン管理された中央構成ストアへ外出ししてローカルキャッシュと動的リロードを組み合わせることで、再ビルド・再デプロイなしに全インスタンスへ設定反映するパターン。
-        prompt_example: "ハードコードされたタイムアウトやレート制限閾値を外部構成ストアへ移行してください。起動時にバージョン付きJSON設定を読み込み、30秒ごとにスキーマ検証付きで動的更新しつつ、ストア障害時は直前の正常キャッシュへフォールバックしてください。"
-
-  - id: geode-pattern
-    term: Geode Pattern
-    tags:
-      - backend
-      - architecture
-      - distributed-systems
-      - scalability
-    related:
-      - deployment-stamps
-      - database-sharding
-      - read-replica-routing
-      - gateway-routing
-      - service-discovery-dns
-      - zero-downtime-deployment
-    translations:
-      en:
-        name: Geode Pattern
-        summary: Deploy stateless backend services into geographically distributed active-active nodes (geodes) backed by a globally replicated data store so every user request is served from the nearest region with low latency and zero single-region failover downtime.
-        prompt_example: "Design an active-active geode architecture across `us-east`, `eu-west`, and `ap-northeast`: route users via Anycast/GeoDNS to the nearest stateless API geode backed by a multi-region replicated database with explicit conflict-resolution rules."
-      zh-Hant:
-        name: 晶洞模式（Geode Pattern／全球雙活架構）
-        summary: 將無狀態後端服務部署於遍布全球的多個雙活地理節點（Geode），底層搭配全球複寫資料庫，使每位使用者的請求皆由最近區域就近服務，達成低延遲且單一區域故障零切換停機。
-        prompt_example: "請設計橫跨 `us-east`、`eu-west` 與 `ap-northeast` 的晶洞（Geode）全球多活架構：透過 Anycast/GeoDNS 將請求導向最近的無狀態 API 節點，底層使用多區域複寫資料庫並定義明確的寫入衝突解決規則。"
-      ja:
-        name: ジオードパターン（Geode Pattern）
-        summary: ステートレスなバックエンドを地理的に分散した複数のアクティブ-アクティブノード（ジオード）へ配置し、グローバルレプリケーションDBで支えることで、全ユーザーを最寄りリージョンから低遅延で処理し単一リージョン障害時も無停止を維持するパターン。
-        prompt_example: "`us-east`・`eu-west`・`ap-northeast` に跨るアクティブ-アクティブのジオード構成を設計してください。Anycast/GeoDNSで最寄りのステートレスAPIジオードへ誘導し、明示的な競合解決ルールを持つマルチリージョンDBで永続化してください。"
-
-  - id: messaging-bridge
-    term: Messaging Bridge Pattern
-    tags:
-      - backend
-      - architecture
-      - event-driven
-      - distributed-systems
-    related:
-      - anti-corruption-layer
-      - strangler-fig-pattern
-      - transactional-outbox
-      - at-least-once-delivery
-      - event-driven-fanout
-    translations:
-      en:
-        name: Messaging Bridge Pattern
-        summary: Connect disparate systems running on incompatible message brokers (such as legacy JMS and cloud Kafka or SQS) using a dedicated bridge component that translates envelopes, schemas, and acknowledgment semantics while preserving idempotency and loop prevention.
-        prompt_example: "Build a messaging bridge between our legacy RabbitMQ order exchange and Kafka `orders.v2`: translate headers and Avro schemas, commit RabbitMQ acks only after Kafka producer confirmation, and stamp a `x-bridge-origin` header to prevent echo loops."
-      zh-Hant:
-        name: 訊息橋接器模式（Messaging Bridge）
-        summary: 透過專屬橋接元件連接採用不同訊息代理（如舊版 JMS 與雲端 Kafka 或 SQS）的異質系統，負責轉換訊息封包、結構與確認語意，同時確保冪等性與防迴圈機制。
-        prompt_example: "請在舊版 RabbitMQ 訂單交換器與 Kafka `orders.v2` 之間建立訊息橋接器：轉換標頭與 Avro 結構、僅在 Kafka 寫入確認後才提交 RabbitMQ ack，並加上 `x-bridge-origin` 標頭防止訊息回聲迴圈。"
-      ja:
-        name: メッセージングブリッジパターン（Messaging Bridge）
-        summary: 互換性のないメッセージブローカー（レガシーJMSとクラウドKafka/SQSなど）間を専用ブリッジで接続し、エンベロープ・スキーマ・ACKセマンティクスを変換しつつべき等性とループ防止を担保するパターン。
-        prompt_example: "レガシーなRabbitMQ注文ExchangeとKafkaの `orders.v2` を繋ぐメッセージングブリッジを実装してください。ヘッダーとAvroスキーマを変換し、Kafkaの送信確定後にのみRabbitMQへACKを返し、`x-bridge-origin` ヘッダーでループを防止してください。"
 
   - id: pipes-and-filters
     term: Pipes and Filters Pattern
@@ -860,7 +553,6 @@ terms:
       - pipes-and-filters
       - server-side-document-renderer-sandboxing
       - zip-slip-and-decompression-bomb
-      - data-and-model-poisoning
     translations:
       en:
         name: Quarantine Pattern

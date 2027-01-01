@@ -37,8 +37,6 @@ tags:
 - [ACKビットフィールドとシーケンス番号ラップアラウンド (Ack Bitfield & Sequence Wraparound)](#ackビットフィールドとシーケンス番号ラップアラウンド-ack-bitfield-sequence-wraparound)
 - [スモーレストスリー・クォータニオン圧縮 (Smallest-Three Quaternion Compression)](#スモーレストスリークォータニオン圧縮-smallest-three-quaternion-compression)
 - [プライオリティ・アキュムレータ（帯域上限レプリケーション） (Priority Accumulator (Bandwidth-Capped Replication))](#プライオリティアキュムレータ帯域上限レプリケーション-priority-accumulator-bandwidth-capped-replication)
-- [Good/Bad二状態UDP輻輳制御 (Binary Good/Bad Mode UDP Congestion Control)](#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control)
-- [UDP接続トークンとチャレンジレスポンス・ハンドシェイク (UDP Connect Token & Challenge-Response Handshake)](#udp接続トークンとチャレンジレスポンスハンドシェイク-udp-connect-token-challenge-response-handshake)
 - [固定長パケット・シーケンスバッファ (Fixed-Size Packet Sequence Buffer)](#固定長パケットシーケンスバッファ-fixed-size-packet-sequence-buffer)
 - [ハイブリッド状態同期（入力駆動＋権威補正） (Hybrid State Synchronization (Input + Authoritative Correction))](#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction)
 
@@ -296,7 +294,7 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 
 **タグ:** `game-dev` `networking` `multiplayer`
 
-**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback) · [リーダー選出（Leader Election）](../backend/concurrency-resilience.md#リーダー選出leader-election-leader-election)
+**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback)
 
 ---
 
@@ -344,7 +342,7 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 
 **タグ:** `game-dev` `networking` `transport`
 
-**関連用語:** [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [固定長パケット・シーケンスバッファ](./networking.md#固定長パケットシーケンスバッファ-fixed-size-packet-sequence-buffer) · [Good/Bad二状態UDP輻輳制御](./networking.md#goodbad二状態udp輻輳制御-binary-goodbad-mode-udp-congestion-control) · [At-Least-Once配信とべき等コンシューマー](../backend/system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
+**関連用語:** [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [固定長パケット・シーケンスバッファ](./networking.md#固定長パケットシーケンスバッファ-fixed-size-packet-sequence-buffer) · [At-Least-Once配信とべき等コンシューマー](../backend/system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
 
 ---
 
@@ -376,39 +374,7 @@ HP・扉の開閉・装備状態などの持続的な状態はレプリケーシ
 
 **タグ:** `game-dev` `networking` `optimization`
 
-**関連用語:** [インタレスト管理と関連性フィルタリング（AOI）](./networking.md#インタレスト管理と関連性フィルタリングaoi-interest-management-relevancy) · [ハイブリッド状態同期（入力駆動＋権威補正）](./networking.md#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction) · [スナップショットMTU分割と帯域フラッディング](./failure-modes.md#スナップショットmtu分割と帯域フラッディング-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先度キューパターン（Priority Queue）](../backend/concurrency-resilience.md#優先度キューパターンpriority-queue-priority-queue-pattern) · [リクエスト重要度ティアと優先度ベース負荷制限](../devops/observability-and-sre.md#リクエスト重要度ティアと優先度ベース負荷制限-request-criticality-tiers-priority-shedding)
-
----
-
-## Good/Bad二状態UDP輻輳制御 (Binary Good/Bad Mode UDP Congestion Control)
-
-平滑化RTTを監視して通常送信レート（例：30Hz）と低速退避レート（例：10Hz）を切り替え、復帰直後に再輻輳した場合は待機時間を指数バックオフで延長することで、TCPのHOLブロッキングなしにルーターのバッファブロートを防ぐ制御方式。
-
-**プロンプト例:**
-
-```text
-ACKビットフィールドのRTT推定器にGood/Bad二状態UDP輻輳制御を追加してください。平滑化RTTが `250ms` を超えたら送信レートを `30Hz` から `10Hz` へ落とし、復帰後 `10秒` 以内に再発したら復帰待機時間を倍増（最大 `60秒`）させてください。
-```
-
-**タグ:** `game-dev` `networking` `transport`
-
-**関連用語:** [ACKビットフィールドとシーケンス番号ラップアラウンド](./networking.md#ackビットフィールドとシーケンス番号ラップアラウンド-ack-bitfield-sequence-wraparound) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [サーバーティックレートと送信レート](./networking.md#サーバーティックレートと送信レート-server-tick-rate-snapshot-send-rate) · [バックプレッシャー](../backend/concurrency-resilience.md#バックプレッシャー-backpressure) · [適応型同時実行数制限（Adaptive Concurrency Limiting）](../backend/concurrency-resilience.md#適応型同時実行数制限adaptive-concurrency-limiting-adaptive-concurrency-limiting) · [クライアント側アダプティブスロットリング](../devops/observability-and-sre.md#クライアント側アダプティブスロットリング-client-side-adaptive-throttling)
-
----
-
-## UDP接続トークンとチャレンジレスポンス・ハンドシェイク (UDP Connect Token & Challenge-Response Handshake)
-
-HTTPS認証バックエンドが発行した短命AEAD暗号化接続トークンをパディング済みリクエストで提示させ、さらにサーバーがステートレスなチャレンジ応答で送信元IPの実在性を確認してからセッション領域を確保する安全なUDP接続手順。
-
-**プロンプト例:**
-
-```text
-netcode.io方式のUDPハンドシェイクを実装してください。`1200` バイト以上にパディングされた接続要求で短命AEAD接続トークンを検証し、送信元IP/ポートに紐づくステートレスな暗号化チャレンジを返送して応答確認後にのみプレイヤースロットを確保してください。
-```
-
-**タグ:** `game-dev` `networking` `security`
-
-**関連用語:** [権威サーバーアーキテクチャ](./networking.md#権威サーバーアーキテクチャ-authoritative-server-architecture) · [NATトラバーサルとリレーフォールバック](./networking.md#natトラバーサルとリレーフォールバック-nat-punchthrough-relay-fallback) · [リライアブルUDP（カスタム信頼性レイヤー）](./networking.md#リライアブルudpカスタム信頼性レイヤー-reliable-udp-custom-reliability-layer) · [認証付き暗号（AEAD）](../security/cryptography-and-secrets.md#認証付き暗号aead-authenticated-encryption-aead) · [短命エフェメラル認証情報](../security/authentication-and-access-control.md#短命エフェメラル認証情報-short-lived-ephemeral-credentials) · [Nonce一意性と再利用防止](../security/cryptography-and-secrets.md#nonce一意性と再利用防止-nonce-uniqueness-reuse-prevention)
+**関連用語:** [インタレスト管理と関連性フィルタリング（AOI）](./networking.md#インタレスト管理と関連性フィルタリングaoi-interest-management-relevancy) · [ハイブリッド状態同期（入力駆動＋権威補正）](./networking.md#ハイブリッド状態同期入力駆動権威補正-hybrid-state-synchronization-input-authoritative-correction) · [スナップショットMTU分割と帯域フラッディング](./failure-modes.md#スナップショットmtu分割と帯域フラッディング-snapshot-mtu-fragmentation-bandwidth-flooding) · [優先度キューパターン（Priority Queue）](../backend/concurrency-resilience.md#優先度キューパターンpriority-queue-priority-queue-pattern)
 
 ---
 

@@ -16,14 +16,11 @@ tags:
 
 ## Terms on This Page
 
-- [Consumer-Driven Contract Testing (CDCT)](#consumer-driven-contract-testing-cdct)
-- [Provider Contract Verification](#provider-contract-verification)
 - [OpenAPI / Schema Contract Validation](#openapi-schema-contract-validation)
 - [Property-Based Testing (PBT)](#property-based-testing-pbt)
 - [Counterexample Shrinking](#counterexample-shrinking)
 - [Metamorphic Testing](#metamorphic-testing)
 - [Mutation Testing](#mutation-testing)
-- [Equivalent Mutant](#equivalent-mutant)
 - [Boundary Value Analysis (BVA)](#boundary-value-analysis-bva)
 - [Equivalence Partitioning](#equivalence-partitioning)
 - [Pairwise (All-Pairs) Testing](#pairwise-all-pairs-testing)
@@ -35,38 +32,6 @@ tags:
 - [Visual Regression Testing](#visual-regression-testing)
 - [Automated Accessibility Testing](#automated-accessibility-testing)
 - [Specification by Example (Tests as Data)](#specification-by-example-tests-as-data)
-
----
-
-## Consumer-Driven Contract Testing (CDCT)
-
-A contract-testing workflow (e.g., Pact) where each API consumer publishes executable expectations of the exact endpoints, fields, and status codes it relies on, preventing breaking provider changes without slow cross-service E2E suites.
-
-**Prompt Example:**
-
-```text
-Add Pact consumer-driven contract tests for the `BillingClient` calling `GET /v1/customers/:id`, asserting only the fields we actually read (`id`, `currency`, `tax_exempt`) so the provider can safely evolve unused fields.
-```
-
-**Tags:** `testing` `contract-testing` `microservices`
-
-**Related Terms:** [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [OpenAPI / Schema Contract Validation](./boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Accidental Breaking Schema Evolution](../backend/api-design.md#accidental-breaking-schema-evolution)
-
----
-
-## Provider Contract Verification
-
-The server-side half of contract testing that fetches published consumer contracts from a broker, seeds required provider states, and replays every interaction against the real service in CI before deployment.
-
-**Prompt Example:**
-
-```text
-Wire up a Pact provider verification test in the Customer API CI pipeline with state handlers (`customer exists`, `customer not found`) that replays all consumer contracts against the in-process server.
-```
-
-**Tags:** `testing` `contract-testing` `ci`
-
-**Related Terms:** [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [OpenAPI / Schema Contract Validation](./boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Test Harness](./test-architecture.md#test-harness)
 
 ---
 
@@ -82,7 +47,7 @@ Add an OpenAPI response-validator assertion to our HTTP integration harness so e
 
 **Tags:** `testing` `contract-testing` `api`
 
-**Related Terms:** [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Provider Contract Verification](./boundary-and-contract-testing.md#provider-contract-verification) · [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Accidental Breaking Schema Evolution](../backend/api-design.md#accidental-breaking-schema-evolution)
+**Related Terms:** [Mock Drift](./test-doubles-and-isolation.md#mock-drift) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Accidental Breaking Schema Evolution](../backend/api-design.md#accidental-breaking-schema-evolution)
 
 ---
 
@@ -146,23 +111,7 @@ Run Stryker mutation testing on `src/domain/pricing/` with a minimum 85% mutatio
 
 **Tags:** `testing` `test-quality` `verification`
 
-**Related Terms:** [Equivalent Mutant](./boundary-and-contract-testing.md#equivalent-mutant) · [Boundary Value Analysis (BVA)](./boundary-and-contract-testing.md#boundary-value-analysis-bva)
-
----
-
-## Equivalent Mutant
-
-A syntactically altered code mutant whose observable runtime behavior remains identical to the original program—impossible for any test to kill—used to calibrate realistic mutation-score targets and spot dead code.
-
-**Prompt Example:**
-
-```text
-Review the surviving mutants in `date-range.ts`, identify which ones are true equivalent mutants (e.g., redundant loop guard), simplify the dead branch where possible, and ignore the remaining equivalent mutant with a comment.
-```
-
-**Tags:** `testing` `mutation-testing` `analysis`
-
-**Related Terms:** [Mutation Testing](./boundary-and-contract-testing.md#mutation-testing)
+**Related Terms:** [Boundary Value Analysis (BVA)](./boundary-and-contract-testing.md#boundary-value-analysis-bva)
 
 ---
 
@@ -242,7 +191,7 @@ Write a differential test harness comparing our new Rust/WASM markdown parser ag
 
 **Tags:** `testing` `migration` `verification`
 
-**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Characterization Test](./test-architecture.md#characterization-test) · [Traffic Shadowing](../devops/deployment-and-release.md#traffic-shadowing) · [Pairwise Evaluation](../ai-engineering/evaluation-and-guardrails.md#pairwise-evaluation)
+**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Characterization Test](./test-architecture.md#characterization-test) · [Pairwise Evaluation](../ai-engineering/evaluation-and-guardrails.md#pairwise-evaluation)
 
 ---
 

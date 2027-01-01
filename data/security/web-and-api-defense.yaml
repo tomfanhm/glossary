@@ -69,7 +69,6 @@ terms:
       - webhook-signature-verification
       - open-redirect-prevention
       - indirect-prompt-injection
-      - gatekeeper-pattern
     translations:
       en:
         name: SSRF Prevention & Egress Allowlisting
@@ -167,7 +166,6 @@ terms:
     related:
       - csrf-synchronizer-token
       - http-security-headers
-      - gateway-offloading
     translations:
       en:
         name: Strict CORS Origin Allowlisting
@@ -216,7 +214,6 @@ terms:
       - content-security-policy
       - cors-strict-origin
       - subresource-integrity
-      - gateway-offloading
     translations:
       en:
         name: HTTP Security Headers Hardening
@@ -304,32 +301,6 @@ terms:
         summary: "`path.resolve` や `realpath` でファイルパスを正規化したうえで想定ベースディレクトリ配下にあることを厳密に検証し、`../` やシンボリックリンクによるディレクトリ脱出を防ぐ対策。"
         prompt_example: "エクスポートダウンロード処理にパストラバーサル対策を実装してください。ユーザー入力のファイル名をそのまま使わずサーバー側でストレージキーを生成し、`fs.realpathSync` で正規化後に `resolvedPath.startsWith(baseDir + path.sep)` を検証してください。"
 
-  - id: graphql-query-depth-limiting
-    term: GraphQL Depth & Complexity Limiting
-    tags:
-      - security
-      - graphql
-      - api
-    related:
-      - rate-limiting
-      - bola-idor-prevention
-      - dataloader-batching
-      - unbounded-response-payload
-      - denial-of-wallet
-    translations:
-      en:
-        name: GraphQL Depth & Complexity Limiting
-        summary: "Enforce maximum query nesting depth, weighted field complexity budgets, alias limits, and persisted queries so attackers cannot trigger exponential database load with a single crafted GraphQL request."
-        prompt_example: "Add GraphQL query protection plugins before execution: cap query depth at 6, enforce a cost-analysis complexity budget of 500 points per query, limit batched operations to 5, disable schema introspection in production, and support persisted query allowlists."
-      zh-Hant:
-        name: GraphQL 查詢深度與複雜度限制
-        summary: "在執行 GraphQL 查詢前強制限制最大巢狀深度、欄位權重複雜度預算與別名數量，並搭配持久化查詢白名單，防止攻擊者以單一惡意查詢耗盡資料庫資源。"
-        prompt_example: "請在 GraphQL 執行前加入防護外掛：限制最大查詢深度為 6、設定單次查詢複雜度預算上限 500 點、批次操作上限 5 筆、正式環境關閉 Schema Introspection，並支援持久化查詢（Persisted Queries）白名單。"
-      ja:
-        name: GraphQLクエリ深度・複雑度制限
-        summary: "クエリの最大ネスト深度、フィールド重み付け複雑度上限、エイリアス数制限、永続クエリ許可リストを強制し、1リクエストでDB負荷を爆発させるDoS攻撃を防ぐ仕組み。"
-        prompt_example: "GraphQL実行前プラグインでクエリ保護を追加してください。最大深度を6、コスト分析の複雑度上限を500ポイント、バッチ操作を最大5件に制限し、本番環境でIntrospectionを無効化して永続クエリ許可リストに対応してください。"
-
   - id: open-redirect-prevention
     term: Open Redirect Prevention
     tags:
@@ -352,29 +323,6 @@ terms:
         name: オープンリダイレクト対策
         summary: "ログイン後の `returnUrl` や `next` パラメータを検証済みの相対パス（`//evil.com` やスキーム付きURLを拒否）または厳密なホスト許可リストのみに限定し、フィッシングやトークン漏洩を防ぐ対策。"
         prompt_example: "`/auth/callback` の `next` クエリパラメータにオープンリダイレクト対策を実装してください。単一の `/` で始まる相対パスのみ許可し（`//`・`\\`・`https:` 等を拒否）、不正な値は安全に `/dashboard` へフォールバックしてください。"
-
-  - id: request-smuggling-mitigation
-    term: HTTP Request Smuggling Mitigation
-    tags:
-      - security
-      - http
-      - reverse-proxy
-    related:
-      - http-security-headers
-      - cors-strict-origin
-    translations:
-      en:
-        name: HTTP Request Smuggling Mitigation
-        summary: "Eliminate framing desynchronization between reverse proxies and backend servers by enforcing HTTP/2 end-to-end or strictly rejecting ambiguous `Content-Length` + `Transfer-Encoding` headers."
-        prompt_example: "Harden the reverse proxy and Node.js HTTP server against HTTP request smuggling: enable strict header parsing (`insecureHTTPParser: false`), reject any request containing both `Content-Length` and `Transfer-Encoding` or duplicate `Content-Length` headers, and disable HTTP/1.1 connection reuse on untrusted upstreams."
-      zh-Hant:
-        name: HTTP 請求走私防禦（Request Smuggling Mitigation）
-        summary: "透過端對端 HTTP/2 或嚴格拒絕同時包含 `Content-Length` 與 `Transfer-Encoding` 的模糊請求，消除反向代理與後端伺服器之間的封包邊界解析不一致問題。"
-        prompt_example: "請強化反向代理與 Node.js HTTP 伺服器的請求走私防禦（HTTP Request Smuggling Mitigation）：啟用嚴格標頭解析（`insecureHTTPParser: false`）、直接拒絕同時帶有 `Content-Length` 與 `Transfer-Encoding` 或重複 `Content-Length` 的請求，並停用不可信上游的 HTTP/1.1 連線重用。"
-      ja:
-        name: HTTPリクエストスマグリング対策
-        summary: "リバースプロキシとバックエンド間のフレーム境界解釈のズレをなくすため、エンドツーエンドHTTP/2の採用や `Content-Length` と `Transfer-Encoding` 併用リクエストの厳格拒否を行う対策。"
-        prompt_example: "リバースプロキシとNode.js HTTPサーバーにHTTPリクエストスマグリング対策を適用してください。厳格なヘッダーパース（`insecureHTTPParser: false`）を有効にし、`Content-Length` と `Transfer-Encoding` の同時指定や重複 `Content-Length` を即座に拒否してください。"
 
   - id: account-enumeration-defense
     term: Account Enumeration Defense
@@ -488,8 +436,6 @@ terms:
       - csrf-synchronizer-token
       - session-fixation-protection
       - subdomain-takeover
-      - device-bound-session-credentials
-      - gateway-offloading
       - theme-and-auth-flicker
     translations:
       en:

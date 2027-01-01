@@ -18,24 +18,18 @@ tags:
 
 - [Build Matrix](#build-matrix)
 - [Pipeline Artifact & Dependency Caching](#pipeline-artifact-dependency-caching)
-- [Hermetic Build](#hermetic-build)
 - [Reproducible Build](#reproducible-build)
 - [Trunk-Based Development](#trunk-based-development)
-- [Merge Queue](#merge-queue)
 - [Path-Filtered Triggers](#path-filtered-triggers)
 - [OIDC Workload Identity Federation](#oidc-workload-identity-federation)
-- [Artifact Signing](#artifact-signing)
 - [Build-Once, Promote-Everywhere](#build-once-promote-everywhere)
 - [Semantic Release Automation](#semantic-release-automation)
 - [Ephemeral CI Runner](#ephemeral-ci-runner)
 - [Pipeline Concurrency Control](#pipeline-concurrency-control)
 - [Deployment Environment Approval Gate](#deployment-environment-approval-gate)
 - [Monorepo Affected-Target Execution](#monorepo-affected-target-execution)
-- [Remote Build Cache](#remote-build-cache)
 - [Shift-Left Pipeline Quality Gates](#shift-left-pipeline-quality-gates)
-- [Policy as Code (OPA / Kyverno Gates)](#policy-as-code-opa-kyverno-gates)
 - [Strict Build, Release, Run Stage Separation](#strict-build-release-run-stage-separation)
-- [Automated Canary Analysis (ACA)](#automated-canary-analysis-aca)
 - [Push-on-Green Continuous Release](#push-on-green-continuous-release)
 
 ---
@@ -52,7 +46,7 @@ Add a GitHub Actions build matrix testing Node 20 and 22 across `ubuntu-latest` 
 
 **Tags:** `devops` `ci-cd` `testing` `automation`
 
-**Related Terms:** [Pipeline Artifact & Dependency Caching](./ci-cd-pipelines.md#pipeline-artifact-dependency-caching) · [Path-Filtered Triggers](./ci-cd-pipelines.md#path-filtered-triggers) · [Parallel Test Sharding](../testing/reliability-and-test-quality.md#parallel-test-sharding)
+**Related Terms:** [Pipeline Artifact & Dependency Caching](./ci-cd-pipelines.md#pipeline-artifact-dependency-caching) · [Path-Filtered Triggers](./ci-cd-pipelines.md#path-filtered-triggers)
 
 ---
 
@@ -68,23 +62,7 @@ Configure pipeline artifact and dependency caching in GitHub Actions using `acti
 
 **Tags:** `devops` `ci-cd` `performance` `caching`
 
-**Related Terms:** [Docker Layer Caching](./containers-and-orchestration.md#docker-layer-caching) · [Remote Build Cache](./ci-cd-pipelines.md#remote-build-cache) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [PRPL Pattern](../frontend/performance.md#prpl-pattern)
-
----
-
-## Hermetic Build
-
-A sandboxed build process that declares every compiler, toolchain, and dependency explicitly and blocks undeclared host files or network access, eliminating "works on my machine" failures.
-
-**Prompt Example:**
-
-```text
-Make our Bazel/Nix build hermetic by pinning the C++ toolchain and Go SDK versions in `MODULE.bazel`, disabling network access inside build actions, and removing implicit host `$PATH` lookups.
-```
-
-**Tags:** `devops` `ci-cd` `build-engineering` `reproducibility`
-
-**Related Terms:** [Reproducible Build](./ci-cd-pipelines.md#reproducible-build) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Remote Build Cache](./ci-cd-pipelines.md#remote-build-cache) · [Hermetic Test](../testing/test-architecture.md#hermetic-test)
+**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning)
 
 ---
 
@@ -100,7 +78,7 @@ Configure our Go and Docker build pipeline for reproducible builds: pass `-trimp
 
 **Tags:** `devops` `ci-cd` `supply-chain` `reproducibility`
 
-**Related Terms:** [Hermetic Build](./ci-cd-pipelines.md#hermetic-build) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere)
+**Related Terms:** [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere)
 
 ---
 
@@ -116,23 +94,7 @@ Set up GitHub branch protection and CI rules for trunk-based development: requir
 
 **Tags:** `devops` `ci-cd` `git-workflow` `release`
 
-**Related Terms:** [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Feature Flags](./deployment-and-release.md#feature-flags) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)
-
----
-
-## Merge Queue
-
-An automated CI gate that speculatively rebases and tests approved pull requests against the latest `main` plus queued predecessors before merging, preventing logical conflicts from breaking the main branch.
-
-**Prompt Example:**
-
-```text
-Update our GitHub Actions CI workflow to trigger on `merge_group` in addition to `pull_request` so GitHub Merge Queue validates combined PR batches against `main` before merging.
-```
-
-**Tags:** `devops` `ci-cd` `git-workflow` `reliability`
-
-**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Pipeline Concurrency Control](./ci-cd-pipelines.md#pipeline-concurrency-control) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine) · [Flaky Retry Masking](../testing/failure-modes-and-anti-patterns.md#flaky-retry-masking)
+**Related Terms:** [Feature Flags](./deployment-and-release.md#feature-flags)
 
 ---
 
@@ -148,7 +110,7 @@ Add path-filtered triggers to our monorepo workflows using `dorny/paths-filter` 
 
 **Tags:** `devops` `ci-cd` `monorepo` `optimization`
 
-**Related Terms:** [Monorepo Affected-Target Execution](./ci-cd-pipelines.md#monorepo-affected-target-execution) · [Build Matrix](./ci-cd-pipelines.md#build-matrix) · [Test Impact Analysis (TIA)](../testing/reliability-and-test-quality.md#test-impact-analysis-tia)
+**Related Terms:** [Monorepo Affected-Target Execution](./ci-cd-pipelines.md#monorepo-affected-target-execution) · [Build Matrix](./ci-cd-pipelines.md#build-matrix)
 
 ---
 
@@ -164,23 +126,7 @@ Replace static `AWS_ACCESS_KEY_ID` secrets in our deploy workflow with OIDC work
 
 **Tags:** `devops` `ci-cd` `security` `cloud`
 
-**Related Terms:** [Ephemeral CI Runner](./ci-cd-pipelines.md#ephemeral-ci-runner) · [Artifact Signing](./ci-cd-pipelines.md#artifact-signing) · [CI/CD Action SHA Pinning & OIDC Federation](../security/hardening-and-supply-chain.md#cicd-action-sha-pinning-oidc-federation) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials)
-
----
-
-## Artifact Signing
-
-Cryptographically sign container images and release binaries during CI (e.g., keyless Sigstore Cosign via OIDC) and verify signatures at Kubernetes admission time to block tampered or unauthorized artifacts.
-
-**Prompt Example:**
-
-```text
-Add keyless artifact signing to our release workflow using `sigstore/cosign-installer` and `cosign sign --yes` against the pushed image digest, plus a Kyverno `ClusterPolicy` that verifies the signature before pods start.
-```
-
-**Tags:** `devops` `ci-cd` `supply-chain` `security`
-
-**Related Terms:** [OIDC Workload Identity Federation](./ci-cd-pipelines.md#oidc-workload-identity-federation) · [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Binary Authorization & Admission Control](../security/hardening-and-supply-chain.md#binary-authorization-admission-control) · [Ed25519 Digital Signatures](../security/cryptography-and-secrets.md#ed25519-digital-signatures) · [LLM Supply Chain Vulnerabilities (OWASP LLM03)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-supply-chain-vulnerabilities-owasp-llm03)
+**Related Terms:** [Ephemeral CI Runner](./ci-cd-pipelines.md#ephemeral-ci-runner) · [CI/CD Action SHA Pinning & OIDC Federation](../security/hardening-and-supply-chain.md#cicd-action-sha-pinning-oidc-federation) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials)
 
 ---
 
@@ -196,7 +142,7 @@ Refactor our CD pipeline to follow build-once, promote-everywhere: build and pus
 
 **Tags:** `devops` `ci-cd` `deployment` `reproducibility`
 
-**Related Terms:** [Artifact Signing](./ci-cd-pipelines.md#artifact-signing) · [Reproducible Build](./ci-cd-pipelines.md#reproducible-build) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Deployment Environment Approval Gate](./ci-cd-pipelines.md#deployment-environment-approval-gate) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers)
+**Related Terms:** [Reproducible Build](./ci-cd-pipelines.md#reproducible-build) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Deployment Environment Approval Gate](./ci-cd-pipelines.md#deployment-environment-approval-gate) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -244,7 +190,7 @@ Add pipeline concurrency control to our GitHub Actions workflows: cancel stale P
 
 **Tags:** `devops` `ci-cd` `deployment` `reliability`
 
-**Related Terms:** [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Remote State Locking](./deployment-and-release.md#remote-state-locking) · [Test Run War](../testing/failure-modes-and-anti-patterns.md#test-run-war)
+**Related Terms:** [Test Run War](../testing/failure-modes-and-anti-patterns.md#test-run-war)
 
 ---
 
@@ -276,23 +222,7 @@ Configure Turborepo in CI for monorepo affected-target execution using `turbo ru
 
 **Tags:** `devops` `ci-cd` `monorepo` `build-optimization`
 
-**Related Terms:** [Path-Filtered Triggers](./ci-cd-pipelines.md#path-filtered-triggers) · [Remote Build Cache](./ci-cd-pipelines.md#remote-build-cache) · [Test Impact Analysis (TIA)](../testing/reliability-and-test-quality.md#test-impact-analysis-tia)
-
----
-
-## Remote Build Cache
-
-Share content-addressed build and test outputs across CI runners and developer machines via a remote cache server (e.g., Turborepo, Nx, or Bazel remote cache) so identical inputs are never rebuilt twice.
-
-**Prompt Example:**
-
-```text
-Enable a self-hosted S3-backed remote build cache for Turborepo in CI with read-write tokens on `main` and read-only cache access on untrusted fork PRs to prevent cache poisoning.
-```
-
-**Tags:** `devops` `ci-cd` `monorepo` `caching`
-
-**Related Terms:** [Monorepo Affected-Target Execution](./ci-cd-pipelines.md#monorepo-affected-target-execution) · [Pipeline Artifact & Dependency Caching](./ci-cd-pipelines.md#pipeline-artifact-dependency-caching) · [Hermetic Build](./ci-cd-pipelines.md#hermetic-build)
+**Related Terms:** [Path-Filtered Triggers](./ci-cd-pipelines.md#path-filtered-triggers)
 
 ---
 
@@ -308,23 +238,7 @@ Structure our PR CI pipeline with shift-left pipeline quality gates: run `gitlea
 
 **Tags:** `devops` `ci-cd` `quality` `security`
 
-**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Narrow Integration Test](../testing/test-architecture.md#narrow-integration-test)
-
----
-
-## Policy as Code (OPA / Kyverno Gates)
-
-Express security, compliance, and operational guardrails as version-controlled, machine-evaluated policies (OPA Rego, Conftest, Kyverno) enforced both in CI against Terraform/K8s manifests and at cluster admission time.
-
-**Prompt Example:**
-
-```text
-Write OPA Rego policies (evaluated via `conftest` in CI and Gatekeeper/Kyverno in-cluster) enforcing policy as code: reject any Kubernetes Deployment missing `runAsNonRoot: true`, `resources.limits`, or pinned `@sha256:` image digests.
-```
-
-**Tags:** `devops` `ci-cd` `security` `governance`
-
-**Related Terms:** [Shift-Left Pipeline Quality Gates](./ci-cd-pipelines.md#shift-left-pipeline-quality-gates) · [Binary Authorization & Admission Control](../security/hardening-and-supply-chain.md#binary-authorization-admission-control) · [Infrastructure as Code (IaC)](./deployment-and-release.md#infrastructure-as-code-iac) · [Non-Root Container User](./containers-and-orchestration.md#non-root-container-user) · [Image Digest Pinning](./containers-and-orchestration.md#image-digest-pinning) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege)
+**Related Terms:** [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [SAST & DAST Security Gates](../security/hardening-and-supply-chain.md#sast-dast-security-gates) · [Pre-Commit Secret Scanning & Push Protection](../security/cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Narrow Integration Test](../testing/test-architecture.md#narrow-integration-test)
 
 ---
 
@@ -340,23 +254,7 @@ Restructure our CI/CD workflow to enforce strict build, release, run separation:
 
 **Tags:** `devops` `ci-cd` `twelve-factor` `release-management`
 
-**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Hermetic Build](./ci-cd-pipelines.md#hermetic-build) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom)
-
----
-
-## Automated Canary Analysis (ACA)
-
-Replace manual dashboard eyeballing during canary rollouts with automated statistical comparison (e.g., Mann-Whitney U test via Kayenta or Argo Rollouts `AnalysisTemplate`) between canary and baseline pods across latency, error, and saturation SLIs to drive promote/abort decisions.
-
-**Prompt Example:**
-
-```text
-Define an Argo Rollouts `AnalysisTemplate` for automated canary analysis that compares canary vs. baseline Prometheus `http_request_duration_seconds` p99 and 5xx error rates every 2 minutes over 5 intervals, aborting and rolling back automatically on statistical regression.
-```
-
-**Tags:** `devops` `ci-cd` `sre` `progressive-delivery`
-
-**Related Terms:** [Canary Release](./deployment-and-release.md#canary-release) · [Progressive Delivery](./deployment-and-release.md#progressive-delivery) · [Automated Rollback](./deployment-and-release.md#automated-rollback) · [Service Level Indicator (SLI)](./observability-and-sre.md#service-level-indicator-sli) · [Threshold Test](../testing/reliability-and-test-quality.md#threshold-test) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)
+**Related Terms:** [Build-Once, Promote-Everywhere](./ci-cd-pipelines.md#build-once-promote-everywhere) · [Environment-Injected Configuration (12-Factor Config)](./deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Immutable Infrastructure](./deployment-and-release.md#immutable-infrastructure) · [Secrets Leakage in Client Bundles & Image Layers](../security/failure-modes-and-anti-patterns.md#secrets-leakage-in-client-bundles-image-layers)
 
 ---
 
@@ -372,4 +270,4 @@ Implement a push-on-green release pipeline on `main` that triggers a hermetic bu
 
 **Tags:** `devops` `ci-cd` `sre` `release-engineering`
 
-**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Merge Queue](./ci-cd-pipelines.md#merge-queue) · [Hermetic Build](./ci-cd-pipelines.md#hermetic-build) · [Automated Canary Analysis (ACA)](./ci-cd-pipelines.md#automated-canary-analysis-aca) · [Error Budget Policy & Automated Release Freeze](./observability-and-sre.md#error-budget-policy-automated-release-freeze) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite) · [Flaky Test Quarantine](../testing/reliability-and-test-quality.md#flaky-test-quarantine)
+**Related Terms:** [Trunk-Based Development](./ci-cd-pipelines.md#trunk-based-development) · [Smoke Test Suite](../testing/reliability-and-test-quality.md#smoke-test-suite)

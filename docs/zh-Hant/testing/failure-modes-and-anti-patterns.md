@@ -167,7 +167,7 @@ tags:
 
 **標籤:** `testing` `anti-pattern` `architecture`
 
-**相關術語:** [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [左移管線品質閘道](../devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates)
+**相關術語:** [測試獎盃模型](./test-architecture.md#測試獎盃模型-testing-trophy) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [左移管線品質閘道](../devops/ci-cd-pipelines.md#左移管線品質閘道-shift-left-pipeline-quality-gates)
 
 ---
 
@@ -215,7 +215,7 @@ tags:
 
 **標籤:** `testing` `anti-pattern` `flakiness`
 
-**相關術語:** [非同步輪詢斷言](./test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) · [虛擬時鐘／確定性時間](./test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time) · [不穩定測試隔離區](./reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine)
+**相關術語:** [非同步輪詢斷言](./test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) · [虛擬時鐘／確定性時間](./test-doubles-and-isolation.md#虛擬時鐘確定性時間-fake-clock-deterministic-time)
 
 ---
 
@@ -263,7 +263,7 @@ tags:
 
 **標籤:** `testing` `anti-pattern` `ci`
 
-**相關術語:** [不穩定測試隔離區](./reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [資料競態偵測](./reliability-and-test-quality.md#資料競態偵測-data-race-detection) · [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [亞穩態失效與重試放大風暴](../devops/failure-modes-and-anti-patterns.md#亞穩態失效與重試放大風暴-metastable-failure-retry-amplification) · [告警疲勞與告警抖動（反模式）](../devops/failure-modes-and-anti-patterns.md#告警疲勞與告警抖動反模式-alert-fatigue-flapping-alerts-anti-pattern)
+**相關術語:** [資料競態偵測](./reliability-and-test-quality.md#資料競態偵測-data-race-detection) · [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [告警疲勞與告警抖動（反模式）](../devops/failure-modes-and-anti-patterns.md#告警疲勞與告警抖動反模式-alert-fatigue-flapping-alerts-anti-pattern)
 
 ---
 
@@ -327,7 +327,7 @@ tags:
 
 **標籤:** `testing` `failure-mode` `database`
 
-**相關術語:** [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [關聯與 JSONB 混合結構](../backend/database-modeling.md#關聯與-jsonb-混合結構-hybrid-relational-jsonb-schema)
+**相關術語:** [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked)
 
 ---
 
@@ -343,7 +343,7 @@ tags:
 
 **標籤:** `testing` `anti-pattern` `maintainability`
 
-**相關術語:** [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) · [敏感相等斷言](./failure-modes-and-anti-patterns.md#敏感相等斷言-sensitive-equality) · [狀態驗證與行為驗證](./reliability-and-test-quality.md#狀態驗證與行為驗證-state-vs-behavior-verification) · [複合元件模式](../frontend/rendering-and-architecture.md#複合元件模式-compound-components) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix)
+**相關術語:** [實作細節耦合](./failure-modes-and-anti-patterns.md#實作細節耦合-implementation-detail-coupling) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) · [敏感相等斷言](./failure-modes-and-anti-patterns.md#敏感相等斷言-sensitive-equality) · [狀態驗證與行為驗證](./reliability-and-test-quality.md#狀態驗證與行為驗證-state-vs-behavior-verification) · [元件狀態矩陣](../ui-ux/information-architecture-and-systems.md#元件狀態矩陣-component-state-matrix)
 
 ---
 
@@ -423,4 +423,4 @@ tags:
 
 **標籤:** `testing` `concurrency` `flakiness`
 
-**相關術語:** [資料庫沙盒隔離](./test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [不穩定測試隔離區](./reliability-and-test-quality.md#不穩定測試隔離區-flaky-test-quarantine) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) · [管線併發控制](../devops/ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control)
+**相關術語:** [資料庫沙盒隔離](./test-doubles-and-isolation.md#資料庫沙盒隔離-database-sandbox) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) · [管線併發控制](../devops/ci-cd-pipelines.md#管線併發控制-pipeline-concurrency-control)

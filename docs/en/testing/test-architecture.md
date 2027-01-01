@@ -22,12 +22,9 @@ tags:
 - [Test Data Builder](#test-data-builder)
 - [Object Mother](#object-mother)
 - [Page Object Model (POM)](#page-object-model-pom)
-- [Screenplay Pattern](#screenplay-pattern)
 - [Characterization Test](#characterization-test)
 - [Approval Testing](#approval-testing)
 - [Table-Driven Testing](#table-driven-testing)
-- [London School TDD](#london-school-tdd)
-- [Chicago School TDD](#chicago-school-tdd)
 - [Sociable Unit Test](#sociable-unit-test)
 - [Solitary Unit Test](#solitary-unit-test)
 - [Test Harness](#test-harness)
@@ -89,7 +86,7 @@ Write acceptance tests for subscription upgrades using Given-When-Then scenario 
 
 **Tags:** `testing` `bdd` `specification`
 
-**Related Terms:** [Arrange-Act-Assert (AAA)](./test-architecture.md#arrange-act-assert-aaa) · [Outside-In Testing](./test-architecture.md#outside-in-testing) · [Screenplay Pattern](./test-architecture.md#screenplay-pattern)
+**Related Terms:** [Arrange-Act-Assert (AAA)](./test-architecture.md#arrange-act-assert-aaa) · [Outside-In Testing](./test-architecture.md#outside-in-testing)
 
 ---
 
@@ -137,23 +134,7 @@ Extract Playwright locators and checkout form actions into a `CheckoutPage` Page
 
 **Tags:** `testing` `e2e` `ui-automation`
 
-**Related Terms:** [Screenplay Pattern](./test-architecture.md#screenplay-pattern) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation)
-
----
-
-## Screenplay Pattern
-
-A SOLID, composition-based E2E architecture modeling tests around Actors who possess Abilities, perform reusable Tasks, and verify system state via Questions, avoiding monolithic Page Objects.
-
-**Prompt Example:**
-
-```text
-Refactor the multi-role approval E2E suite to the Screenplay Pattern with `Requester` and `Approver` actors, reusable `SubmitExpense` and `ApproveExpense` tasks, and a `PendingBalance` question.
-```
-
-**Tags:** `testing` `e2e` `architecture`
-
-**Related Terms:** [Page Object Model (POM)](./test-architecture.md#page-object-model-pom) · [Given-When-Then](./test-architecture.md#given-when-then)
+**Related Terms:** [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Accessible Name Computation](../frontend/accessibility-engineering.md#accessible-name-computation)
 
 ---
 
@@ -185,7 +166,7 @@ Use approval testing for the monthly billing statement generator: normalize time
 
 **Tags:** `testing` `golden-master` `regression`
 
-**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Test Harness](./test-architecture.md#test-harness) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval Transcript Review & Grader Calibration](../ai-engineering/evaluation-and-guardrails.md#eval-transcript-review-grader-calibration)
+**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Test Harness](./test-architecture.md#test-harness) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset)
 
 ---
 
@@ -205,38 +186,6 @@ Convert the repeated cron parser tests into a table-driven test suite with named
 
 ---
 
-## London School TDD
-
-An outside-in, mockist TDD style that starts at the entry boundary and uses test doubles for collaborators to discover clean interfaces and message-passing protocols before implementing downstream classes.
-
-**Prompt Example:**
-
-```text
-Implement the `RefundOrchestrator` using London School TDD: start from the controller/orchestrator contract, inject mocked `PaymentGateway` and `LedgerPort` interfaces to drive their signatures, then implement each port.
-```
-
-**Tags:** `testing` `tdd` `design`
-
-**Related Terms:** [Chicago School TDD](./test-architecture.md#chicago-school-tdd) · [Solitary Unit Test](./test-architecture.md#solitary-unit-test) · [Outside-In Testing](./test-architecture.md#outside-in-testing)
-
----
-
-## Chicago School TDD
-
-An inside-out, classicist TDD style that tests real collaborating domain objects via observable state changes, reserving test doubles strictly for external I/O boundaries to keep tests refactor-resilient.
-
-**Prompt Example:**
-
-```text
-Build the pricing discount engine using Chicago School TDD: test `PricingEngine` together with real `DiscountRule` and `Money` value objects, asserting final calculated totals rather than internal method calls.
-```
-
-**Tags:** `testing` `tdd` `design`
-
-**Related Terms:** [London School TDD](./test-architecture.md#london-school-tdd) · [Sociable Unit Test](./test-architecture.md#sociable-unit-test)
-
----
-
 ## Sociable Unit Test
 
 A unit test that exercises a unit alongside its real in-process domain collaborators, mocking only out-of-process dependencies (DB, HTTP, queues) to catch integration bugs without coupling to private internals.
@@ -249,7 +198,7 @@ Write sociable unit tests for `CartService` using the real `TaxCalculator` and `
 
 **Tags:** `testing` `unit-testing` `refactoring`
 
-**Related Terms:** [Solitary Unit Test](./test-architecture.md#solitary-unit-test) · [Chicago School TDD](./test-architecture.md#chicago-school-tdd) · [Testing Trophy](./test-architecture.md#testing-trophy) · [DDD Aggregate Root & Invariant Boundary](../backend/system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Modular Monolith](../backend/system-architecture.md#modular-monolith)
+**Related Terms:** [Solitary Unit Test](./test-architecture.md#solitary-unit-test) · [Testing Trophy](./test-architecture.md#testing-trophy) · [DDD Aggregate Root & Invariant Boundary](../backend/system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Modular Monolith](../backend/system-architecture.md#modular-monolith)
 
 ---
 
@@ -265,7 +214,7 @@ Write solitary unit tests for `RetryPolicy` with an injected fake sleeper and st
 
 **Tags:** `testing` `unit-testing` `isolation`
 
-**Related Terms:** [Sociable Unit Test](./test-architecture.md#sociable-unit-test) · [London School TDD](./test-architecture.md#london-school-tdd)
+**Related Terms:** [Sociable Unit Test](./test-architecture.md#sociable-unit-test)
 
 ---
 
@@ -281,7 +230,7 @@ Build a reusable `AppTestHarness` that boots the HTTP server on an ephemeral por
 
 **Tags:** `testing` `infrastructure` `automation`
 
-**Related Terms:** [Hermetic Test](./test-architecture.md#hermetic-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Long-Running Agent Harness](../ai-engineering/agent-workflows.md#long-running-agent-harness) · [Internal Developer Platform (Platform Engineering Golden Paths)](../devops/deployment-and-release.md#internal-developer-platform-platform-engineering-golden-paths)
+**Related Terms:** [Hermetic Test](./test-architecture.md#hermetic-test) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Long-Running Agent Harness](../ai-engineering/agent-workflows.md#long-running-agent-harness)
 
 ---
 
@@ -297,7 +246,7 @@ Make the webhook integration suite fully hermetic: eliminate all calls to stagin
 
 **Tags:** `testing` `determinism` `ci`
 
-**Related Terms:** [Test Harness](./test-architecture.md#test-harness) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Testing Trophy](./test-architecture.md#testing-trophy) · [Hermetic Build](../devops/ci-cd-pipelines.md#hermetic-build) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner)
+**Related Terms:** [Test Harness](./test-architecture.md#test-harness) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Testing Trophy](./test-architecture.md#testing-trophy) · [Ephemeral CI Runner](../devops/ci-cd-pipelines.md#ephemeral-ci-runner)
 
 ---
 
@@ -345,7 +294,7 @@ Develop the password-reset flow using Outside-In Testing: first write a failing 
 
 **Tags:** `testing` `tdd` `acceptance`
 
-**Related Terms:** [Given-When-Then](./test-architecture.md#given-when-then) · [London School TDD](./test-architecture.md#london-school-tdd) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing)
+**Related Terms:** [Given-When-Then](./test-architecture.md#given-when-then) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing)
 
 ---
 
@@ -393,7 +342,7 @@ Write narrow integration tests for `StripePaymentAdapter` using a local WireMock
 
 **Tags:** `testing` `integration` `boundary`
 
-**Related Terms:** [Broad-Stack Test](./test-architecture.md#broad-stack-test) · [Component Test](./test-architecture.md#component-test) · [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
+**Related Terms:** [Broad-Stack Test](./test-architecture.md#broad-stack-test) · [Component Test](./test-architecture.md#component-test) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Contract-First API Design](../backend/api-design.md#contract-first-api-design) · [Shift-Left Pipeline Quality Gates](../devops/ci-cd-pipelines.md#shift-left-pipeline-quality-gates)
 
 ---
 

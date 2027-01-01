@@ -189,7 +189,6 @@ terms:
     related:
       - testing-trophy
       - vertical-slice-testing
-      - parallel-test-sharding
       - shift-left-pipeline-checks
     translations:
       en:
@@ -263,7 +262,6 @@ terms:
     related:
       - async-polling-assertion
       - fake-clock
-      - flaky-test-quarantine
     translations:
       en:
         name: Sleep-Based Synchronization
@@ -336,10 +334,8 @@ terms:
       - anti-pattern
       - ci
     related:
-      - flaky-test-quarantine
       - race-condition-detector
       - test-order-randomization
-      - metastable-failure
       - alert-fatigue-and-flapping
     translations:
       en:
@@ -444,11 +440,9 @@ terms:
       - failure-mode
       - database
     related:
-      - ephemeral-testcontainers
       - transactional-test-rollback
       - transaction-isolation-levels
       - pessimistic-locking
-      - jsonb-hybrid-schema
     translations:
       en:
         name: Test-DB Dialect Parity Gap
@@ -474,7 +468,6 @@ terms:
       - over-mocking
       - sensitive-equality
       - state-vs-behavior-verification
-      - compound-components
       - component-state-matrix
     translations:
       en:
@@ -601,9 +594,7 @@ terms:
     related:
       - database-sandbox
       - hermetic-test
-      - parallel-test-sharding
       - ambient-state-leakage
-      - flaky-test-quarantine
       - ephemeral-ci-runner
       - pipeline-concurrency-control
     translations:

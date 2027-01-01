@@ -28,9 +28,7 @@ tags:
 - [コンテキスト対応出力エンコードとHTMLサニタイズ (Context-Aware Output Encoding & HTML Sanitization)](#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization)
 - [プロトタイプ汚染対策 (Prototype Pollution Defense)](#プロトタイプ汚染対策-prototype-pollution-defense)
 - [パストラバーサル対策とパス正規化 (Path Traversal Prevention & Canonicalization)](#パストラバーサル対策とパス正規化-path-traversal-prevention-canonicalization)
-- [GraphQLクエリ深度・複雑度制限 (GraphQL Depth & Complexity Limiting)](#graphqlクエリ深度複雑度制限-graphql-depth-complexity-limiting)
 - [オープンリダイレクト対策 (Open Redirect Prevention)](#オープンリダイレクト対策-open-redirect-prevention)
-- [HTTPリクエストスマグリング対策 (HTTP Request Smuggling Mitigation)](#httpリクエストスマグリング対策-http-request-smuggling-mitigation)
 - [アカウント列挙対策 (Account Enumeration Defense)](#アカウント列挙対策-account-enumeration-defense)
 - [安全なファイルアップロード検証とサンドボックス化 (Secure File Upload Validation & Sandboxing)](#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing)
 - [サブリソース完全性（SRI） (Subresource Integrity (SRI))](#サブリソース完全性sri-subresource-integrity-sri)
@@ -87,7 +85,7 @@ Webhook送信とURLプレビュー取得処理をSSRF対策で強化してくだ
 
 **タグ:** `security` `api` `network`
 
-**関連用語:** [Webhook HMAC署名検証とリプレイ防止](./web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [オープンリダイレクト対策](./web-and-api-defense.md#オープンリダイレクト対策-open-redirect-prevention) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [ゲートキーパーパターン（Gatekeeper）](../backend/api-design.md#ゲートキーパーパターンgatekeeper-gatekeeper-pattern)
+**関連用語:** [Webhook HMAC署名検証とリプレイ防止](./web-and-api-defense.md#webhook-hmac署名検証とリプレイ防止-webhook-hmac-signature-replay-protection) · [オープンリダイレクト対策](./web-and-api-defense.md#オープンリダイレクト対策-open-redirect-prevention) · [間接プロンプトインジェクション](../ai-engineering/evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection)
 
 ---
 
@@ -151,7 +149,7 @@ CORSミドルウェアを厳格なオリジン許可リスト方式に修正し�
 
 **タグ:** `security` `web` `api`
 
-**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening)
 
 ---
 
@@ -183,7 +181,7 @@ JSONパース前の生リクエストボディとタイムスタンプヘッダ�
 
 **タグ:** `security` `web` `headers`
 
-**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern)
+**関連用語:** [Nonceを用いたコンテンツセキュリティポリシー（CSP）](./web-and-api-defense.md#nonceを用いたコンテンツセキュリティポリシーcsp-content-security-policy-csp-with-nonces) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting) · [サブリソース完全性（SRI）](./web-and-api-defense.md#サブリソース完全性sri-subresource-integrity-sri)
 
 ---
 
@@ -235,22 +233,6 @@ JavaScriptのディープマージや動的キー代入で `__proto__`・`constr
 
 ---
 
-## GraphQLクエリ深度・複雑度制限 (GraphQL Depth & Complexity Limiting)
-
-クエリの最大ネスト深度、フィールド重み付け複雑度上限、エイリアス数制限、永続クエリ許可リストを強制し、1リクエストでDB負荷を爆発させるDoS攻撃を防ぐ仕組み。
-
-**プロンプト例:**
-
-```text
-GraphQL実行前プラグインでクエリ保護を追加してください。最大深度を6、コスト分析の複雑度上限を500ポイント、バッチ操作を最大5件に制限し、本番環境でIntrospectionを無効化して永続クエリ許可リストに対応してください。
-```
-
-**タグ:** `security` `graphql` `api`
-
-**関連用語:** [レート制限](../backend/api-design.md#レート制限-rate-limiting) · [BOLA／IDOR（オブジェクトレベル認可不備）対策](./web-and-api-defense.md#bolaidorオブジェクトレベル認可不備対策-bola-idor-prevention) · [DataLoaderバッチング](../backend/api-design.md#dataloaderバッチング-dataloader-batching) · [無制限レスポンスとペイロード増幅](../backend/api-design.md#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification) · [無制限消費とDenial of Wallet（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無制限消費とdenial-of-walletowasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
-
----
-
 ## オープンリダイレクト対策 (Open Redirect Prevention)
 
 ログイン後の `returnUrl` や `next` パラメータを検証済みの相対パス（`//evil.com` やスキーム付きURLを拒否）または厳密なホスト許可リストのみに限定し、フィッシングやトークン漏洩を防ぐ対策。
@@ -264,22 +246,6 @@ GraphQL実行前プラグインでクエリ保護を追加してください。�
 **タグ:** `security` `web` `authentication`
 
 **関連用語:** [SSRF対策と送信先許可リスト](./web-and-api-defense.md#ssrf対策と送信先許可リスト-ssrf-prevention-egress-allowlisting) · [PKCE（Proof Key for Code Exchange）](./authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange)
-
----
-
-## HTTPリクエストスマグリング対策 (HTTP Request Smuggling Mitigation)
-
-リバースプロキシとバックエンド間のフレーム境界解釈のズレをなくすため、エンドツーエンドHTTP/2の採用や `Content-Length` と `Transfer-Encoding` 併用リクエストの厳格拒否を行う対策。
-
-**プロンプト例:**
-
-```text
-リバースプロキシとNode.js HTTPサーバーにHTTPリクエストスマグリング対策を適用してください。厳格なヘッダーパース（`insecureHTTPParser: false`）を有効にし、`Content-Length` と `Transfer-Encoding` の同時指定や重複 `Content-Length` を即座に拒否してください。
-```
-
-**タグ:** `security` `http` `reverse-proxy`
-
-**関連用語:** [HTTPセキュリティヘッダー強化](./web-and-api-defense.md#httpセキュリティヘッダー強化-http-security-headers-hardening) · [厳格なCORSオリジン許可リスト](./web-and-api-defense.md#厳格なcorsオリジン許可リスト-strict-cors-origin-allowlisting)
 
 ---
 
@@ -359,7 +325,7 @@ WebアプリでTrusted Typesを有効化してください。CSPヘッダーに 
 
 **タグ:** `security` `cookies` `web`
 
-**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [サブドメイン乗っ取り（ダングリングDNS）](./failure-modes-and-anti-patterns.md#サブドメイン乗っ取りダングリングdns-subdomain-takeover-dangling-dns) · [デバイスバインドセッション資格情報（DBSC）](./authentication-and-access-control.md#デバイスバインドセッション資格情報dbsc-device-bound-session-credentials-dbsc) · [ゲートウェイオフロードパターン（Gateway Offloading）](../backend/api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）](../frontend/failure-modes-and-anti-patterns.md#テーマ認証フリッカークライアント専用ハイドレーション閃光-theme-auth-flicker-client-only-hydration-flash)
+**関連用語:** [CSRF対策とSameSite Cookie](./web-and-api-defense.md#csrf対策とsamesite-cookie-csrf-protection-samesite-cookies) · [セッション固定攻撃対策](./authentication-and-access-control.md#セッション固定攻撃対策-session-fixation-protection) · [サブドメイン乗っ取り（ダングリングDNS）](./failure-modes-and-anti-patterns.md#サブドメイン乗っ取りダングリングdns-subdomain-takeover-dangling-dns) · [テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）](../frontend/failure-modes-and-anti-patterns.md#テーマ認証フリッカークライアント専用ハイドレーション閃光-theme-auth-flicker-client-only-hydration-flash)
 
 ---
 

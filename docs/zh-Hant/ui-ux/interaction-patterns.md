@@ -37,9 +37,6 @@ tags:
 - [可行動錯誤狀態 (Actionable Error State)](#可行動錯誤狀態-actionable-error-state)
 - [空間連續性 (Spatial Continuity)](#空間連續性-spatial-continuity)
 - [工作表停靠點（可調高度底部工作表） (Sheet Detents (Resizable Bottom Sheets))](#工作表停靠點可調高度底部工作表-sheet-detents-resizable-bottom-sheets)
-- [容器變形轉場 (Container Transform Transition)](#容器變形轉場-container-transform-transition)
-- [共享軸線轉場 (Shared Axis Transition)](#共享軸線轉場-shared-axis-transition)
-- [預測式返回導覽 (Predictive Back Navigation)](#預測式返回導覽-predictive-back-navigation)
 - [彈簧載入導覽目標 (Spring-Loaded Navigation Targets)](#彈簧載入導覽目標-spring-loaded-navigation-targets)
 - [情境式權限引導 (Contextual Permission Priming)](#情境式權限引導-contextual-permission-priming)
 
@@ -89,7 +86,7 @@ tags:
 
 **標籤:** `ux` `loading` `perceived-performance`
 
-**相關術語:** [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [累積版面配置位移（CLS）防護](../frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [Suspense 邊界](../frontend/rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [無障礙無限動態流模式（`role="feed"`）](../frontend/accessibility-engineering.md#無障礙無限動態流模式rolefeed-accessible-infinite-feed-pattern-rolefeed) · [第三方元件外觀模式（Facade）](../frontend/performance.md#第三方元件外觀模式facade-third-party-facade-pattern)
+**相關術語:** [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [空狀態](./interaction-patterns.md#空狀態-empty-state) · [累積版面配置位移（CLS）防護](../frontend/performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [無障礙無限動態流模式（`role="feed"`）](../frontend/accessibility-engineering.md#無障礙無限動態流模式rolefeed-accessible-infinite-feed-pattern-rolefeed) · [第三方元件外觀模式（Facade）](../frontend/performance.md#第三方元件外觀模式facade-third-party-facade-pattern)
 
 ---
 
@@ -377,55 +374,7 @@ tags:
 
 **標籤:** `ux` `mobile` `interaction`
 
-**相關術語:** [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [輔助窗格標準版面](./visual-hierarchy-and-layout.md#輔助窗格標準版面-supporting-pane-canonical-layout) · [安全區域內距](./visual-hierarchy-and-layout.md#安全區域內距-safe-area-insets) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](../frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [捲動穿透與背景捲動外溢（Scroll Chaining & Bleed）](../frontend/failure-modes-and-anti-patterns.md#捲動穿透與背景捲動外溢scroll-chaining-bleed-scroll-chaining-background-scroll-bleed)
-
----
-
-## 容器變形轉場 (Container Transform Transition)
-
-讓觸發來源的持久容器（如卡片、清單列或浮動操作按鈕）直接平滑變形並展開為目標畫面邊界，使使用者清楚追蹤新視圖的空間來源與返回軌跡。
-
-**Prompt 範例:**
-
-```text
-請在點擊筆記卡片或「撰寫」浮動按鈕時套用容器變形轉場（Container Transform Transition）：平滑插值元素的邊界尺寸、圓角與表面層級至完整編輯頁，並在啟用 prefers-reduced-motion 時回退為快速淡入淡出。
-```
-
-**標籤:** `ux` `animation` `navigation`
-
-**相關術語:** [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [動態編排](./information-architecture-and-systems.md#動態編排-motion-choreography) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api) · [減少動態效果適配（prefers-reduced-motion）](../frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations)
-
----
-
-## 共享軸線轉場 (Shared Axis Transition)
-
-讓具結構關聯的視圖沿同一 X、Y 或 Z 軸協同移動——例如多步驟精靈或同層分頁沿 X 軸滑動、父子層級鑽取沿 Z 軸縮放淡入——藉此強化導覽方向感。
-
-**Prompt 範例:**
-
-```text
-請為多步驟引導精靈套用共享軸線轉場（Shared Axis Transition）：前進與返回時讓前後步驟沿 X 軸同步滑動並搭配淡入淡出（返回時反轉方向），同時在系統啟用減少動態偏好時停用位移。
-```
-
-**標籤:** `ux` `animation` `navigation`
-
-**相關術語:** [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [動態編排](./information-architecture-and-systems.md#動態編排-motion-choreography) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [減少動態效果適配（prefers-reduced-motion）](../frontend/accessibility-engineering.md#減少動態效果適配prefers-reduced-motion-reduced-motion-adaptation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
-
----
-
-## 預測式返回導覽 (Predictive Back Navigation)
-
-在使用者從螢幕邊緣滑動返回的過程中即時縮放當前畫面並透出上一頁目標，讓使用者在放開手指前就能預覽返回去向並隨時取消誤觸。
-
-**Prompt 範例:**
-
-```text
-請為行動版詳情頁支援預測式返回導覽（Predictive Back Navigation）：將邊緣側滑進度綁定至當前畫面的縮放與位移並即時顯露底層清單頁，滑動超過 35% 門檻才提交返回。
-```
-
-**標籤:** `ux` `mobile` `navigation`
-
-**相關術語:** [空間連續性](./interaction-patterns.md#空間連續性-spatial-continuity) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [尋路引導](./information-architecture-and-systems.md#尋路引導-wayfinding) · [動態編排](./information-architecture-and-systems.md#動態編排-motion-choreography) · [前進後退快取失效與恢復陷阱（bfcache Invalidation）](../frontend/failure-modes-and-anti-patterns.md#前進後退快取失效與恢復陷阱bfcache-invalidation-backforward-cache-bfcache-invalidation) · [View Transitions API](../frontend/rendering-and-architecture.md#view-transitions-api)
+**相關術語:** [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [直接操作](./interaction-patterns.md#直接操作-direct-manipulation) · [安全區域內距](./visual-hierarchy-and-layout.md#安全區域內距-safe-area-insets) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](../frontend/accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [焦點陷阱（Focus Trap）](../frontend/accessibility-engineering.md#焦點陷阱focus-trap-focus-trap) · [捲動穿透與背景捲動外溢（Scroll Chaining & Bleed）](../frontend/failure-modes-and-anti-patterns.md#捲動穿透與背景捲動外溢scroll-chaining-bleed-scroll-chaining-background-scroll-bleed)
 
 ---
 

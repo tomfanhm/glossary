@@ -20,25 +20,18 @@ tags:
 - [更新權杖輪換與重用偵測 (Refresh Token Rotation & Reuse Detection)](#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection)
 - [角色型存取控制（RBAC） (Role-Based Access Control (RBAC))](#角色型存取控制rbac-role-based-access-control-rbac)
 - [屬性型存取控制（ABAC） (Attribute-Based Access Control (ABAC))](#屬性型存取控制abac-attribute-based-access-control-abac)
-- [關聯型存取控制（ReBAC） (Relationship-Based Access Control (ReBAC))](#關聯型存取控制rebac-relationship-based-access-control-rebac)
 - [工作階段固定攻擊防護 (Session Fixation Protection)](#工作階段固定攻擊防護-session-fixation-protection)
 - [WebAuthn 與通行密鑰（Passkeys） (WebAuthn & Passkeys)](#webauthn-與通行密鑰passkeys-webauthn-passkeys)
-- [雙向 TLS（mTLS） (Mutual TLS (mTLS))](#雙向-tlsmtls-mutual-tls-mtls)
 - [OIDC 探索與 JWKS 金鑰驗證 (OIDC Discovery & JWKS Verification)](#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification)
 - [資料列層級安全性（RLS） (Row-Level Security (RLS))](#資料列層級安全性rls-row-level-security-rls)
 - [進階升級驗證（Step-Up Authentication） (Step-Up Authentication)](#進階升級驗證step-up-authentication-step-up-authentication)
 - [短效期臨時憑證 (Short-Lived Ephemeral Credentials)](#短效期臨時憑證-short-lived-ephemeral-credentials)
-- [權杖綁定（DPoP） (Token Binding (DPoP))](#權杖綁定dpop-token-binding-dpop)
 - [預設拒絕授權（Fail-Closed） (Fail-Closed Authorization)](#預設拒絕授權fail-closed-fail-closed-authorization)
 - [OAuth 2.0 裝置授權流程 (OAuth 2.0 Device Authorization Grant)](#oauth-20-裝置授權流程-oauth-20-device-authorization-grant)
 - [受限權限模擬與稽核軌跡 (Scoped Impersonation & Audit Trail)](#受限權限模擬與稽核軌跡-scoped-impersonation-audit-trail)
 - [多租戶隔離 (Multi-Tenant Isolation)](#多租戶隔離-multi-tenant-isolation)
 - [權限限定 API 金鑰與前綴設計 (Scoped API Keys & Prefixing)](#權限限定-api-金鑰與前綴設計-scoped-api-keys-prefixing)
-- [OAuth 2.0 推送授權請求（PAR） (OAuth 2.0 Pushed Authorization Requests (PAR))](#oauth-20-推送授權請求par-oauth-20-pushed-authorization-requests-par)
-- [OAuth 2.0 權杖交換（RFC 8693） (OAuth 2.0 Token Exchange (RFC 8693))](#oauth-20-權杖交換rfc-8693-oauth-20-token-exchange-rfc-8693)
 - [交易授權與動態連結 (Transaction Authorization & Dynamic Linking)](#交易授權與動態連結-transaction-authorization-dynamic-linking)
-- [裝置綁定工作階段憑證（DBSC） (Device-Bound Session Credentials (DBSC))](#裝置綁定工作階段憑證dbsc-device-bound-session-credentials-dbsc)
-- [嚴格 SAML 斷言與簽章驗證 (Strict SAML Assertion & Signature Validation)](#嚴格-saml-斷言與簽章驗證-strict-saml-assertion-signature-validation)
 
 ---
 
@@ -54,7 +47,7 @@ tags:
 
 **標籤:** `security` `oauth` `authentication`
 
-**相關術語:** [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [更新權杖輪換與重用偵測](./authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) · [權杖綁定（DPoP）](./authentication-and-access-control.md#權杖綁定dpop-token-binding-dpop) · [跨分頁狀態同步](../frontend/state-and-data-fetching.md#跨分頁狀態同步-cross-tab-state-synchronization)
+**相關術語:** [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [更新權杖輪換與重用偵測](./authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) · [跨分頁狀態同步](../frontend/state-and-data-fetching.md#跨分頁狀態同步-cross-tab-state-synchronization)
 
 ---
 
@@ -70,7 +63,7 @@ tags:
 
 **標籤:** `security` `jwt` `session-management`
 
-**相關術語:** [PKCE（授權碼交換證明金鑰）](./authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [權杖綁定（DPoP）](./authentication-and-access-control.md#權杖綁定dpop-token-binding-dpop)
+**相關術語:** [PKCE（授權碼交換證明金鑰）](./authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials)
 
 ---
 
@@ -86,7 +79,7 @@ tags:
 
 **標籤:** `security` `authorization` `access-control`
 
-**相關術語:** [屬性型存取控制（ABAC）](./authentication-and-access-control.md#屬性型存取控制abac-attribute-based-access-control-abac) · [關聯型存取控制（ReBAC）](./authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
+**相關術語:** [屬性型存取控制（ABAC）](./authentication-and-access-control.md#屬性型存取控制abac-attribute-based-access-control-abac) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
 
 ---
 
@@ -102,23 +95,7 @@ tags:
 
 **標籤:** `security` `authorization` `policy-engine`
 
-**相關術語:** [角色型存取控制（RBAC）](./authentication-and-access-control.md#角色型存取控制rbac-role-based-access-control-rbac) · [關聯型存取控制（ReBAC）](./authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
-
----
-
-## 關聯型存取控制（ReBAC） (Relationship-Based Access Control (ReBAC))
-
-透過遍歷主體與資源之間的關聯元組（如資料夾繼承、團隊成員或共享連結）來判斷權限，源自 Google Zanzibar 架構，適合協作型多層級資源授權。
-
-**Prompt 範例:**
-
-```text
-請以 ReBAC 關聯元組（`object#relation@subject`）建模工作區、資料夾與文件的分享權限，讓對上層資料夾擁有 `editor` 關聯的使用者能自動繼承子文件的 `viewer` 與 `commenter` 權限。
-```
-
-**標籤:** `security` `authorization` `graph`
-
-**相關術語:** [角色型存取控制（RBAC）](./authentication-and-access-control.md#角色型存取控制rbac-role-based-access-control-rbac) · [屬性型存取控制（ABAC）](./authentication-and-access-control.md#屬性型存取控制abac-attribute-based-access-control-abac) · [多租戶隔離](./authentication-and-access-control.md#多租戶隔離-multi-tenant-isolation) · [權限感知檢索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval)
+**相關術語:** [角色型存取控制（RBAC）](./authentication-and-access-control.md#角色型存取控制rbac-role-based-access-control-rbac) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization)
 
 ---
 
@@ -151,22 +128,6 @@ tags:
 **標籤:** `security` `authentication` `fido2`
 
 **相關術語:** [進階升級驗證（Step-Up Authentication）](./authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection)
-
----
-
-## 雙向 TLS（mTLS） (Mutual TLS (mTLS))
-
-客戶端與伺服器雙方皆須出示並驗證 X.509 憑證的雙向加密驗證機制，為微服務間通訊與高敏 B2B API 提供強加密身分保證。
-
-**Prompt 範例:**
-
-```text
-請為內部 gRPC 伺服器啟用雙向 TLS（mTLS）：使用內部 CA 憑證鏈強制驗證客戶端憑證，並從憑證的 SAN URI 擷取 SPIFFE ID 作為呼叫端服務的授權依據。
-```
-
-**標籤:** `security` `tls` `authentication`
-
-**相關術語:** [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [權杖綁定（DPoP）](./authentication-and-access-control.md#權杖綁定dpop-token-binding-dpop) · [邊車模式](../devops/containers-and-orchestration.md#邊車模式-sidecar-pattern) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
 
 ---
 
@@ -230,23 +191,7 @@ tags:
 
 **標籤:** `security` `credentials` `zero-trust`
 
-**相關術語:** [更新權杖輪換與重用偵測](./authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) · [雙向 TLS（mTLS）](./authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls) · [OIDC 工作負載身分聯合](../devops/ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) · [代客泊車金鑰模式（Valet Key）](../backend/api-design.md#代客泊車金鑰模式valet-key-valet-key-pattern) · [UDP 連線權杖與挑戰回應交握](../game-dev/networking.md#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake)
-
----
-
-## 權杖綁定（DPoP） (Token Binding (DPoP))
-
-透過 RFC 9449 DPoP 證明將 OAuth 存取與更新權杖加密綁定至客戶端持有的非對稱金鑰對，使遭竊的權杖無法在其他裝置上重放使用。
-
-**Prompt 範例:**
-
-```text
-請為權杖與資源端點加入 OAuth 2.0 DPoP 權杖綁定（Token Binding）：驗證 `DPoP` 標頭 JWT 簽章、`htm`、`htu` 與 `jti` 防重放快取，並核對其 JWK 指紋是否符合權杖的 `cnf.jkt` 宣告。
-```
-
-**標籤:** `security` `oauth` `cryptography`
-
-**相關術語:** [PKCE（授權碼交換證明金鑰）](./authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [更新權杖輪換與重用偵測](./authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) · [雙向 TLS（mTLS）](./authentication-and-access-control.md#雙向-tlsmtls-mutual-tls-mtls)
+**相關術語:** [更新權杖輪換與重用偵測](./authentication-and-access-control.md#更新權杖輪換與重用偵測-refresh-token-rotation-reuse-detection) · [OIDC 工作負載身分聯合](../devops/ci-cd-pipelines.md#oidc-工作負載身分聯合-oidc-workload-identity-federation) · [一次性 CI 執行器](../devops/ci-cd-pipelines.md#一次性-ci-執行器-ephemeral-ci-runner) · [代客泊車金鑰模式（Valet Key）](../backend/api-design.md#代客泊車金鑰模式valet-key-valet-key-pattern)
 
 ---
 
@@ -310,7 +255,7 @@ tags:
 
 **標籤:** `security` `multi-tenancy` `architecture`
 
-**相關術語:** [資料列層級安全性（RLS）](./authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [關聯型存取控制（ReBAC）](./authentication-and-access-control.md#關聯型存取控制rebac-relationship-based-access-control-rebac) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [權限感知檢索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [向量與嵌入弱點（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
+**相關術語:** [資料列層級安全性（RLS）](./authentication-and-access-control.md#資料列層級安全性rls-row-level-security-rls) · [預設拒絕授權（Fail-Closed）](./authentication-and-access-control.md#預設拒絕授權fail-closed-fail-closed-authorization) · [連線池管理](../backend/database-modeling.md#連線池管理-connection-pooling) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern) · [權限感知檢索（ACL-Aware Retrieval）](../ai-engineering/rag-and-retrieval.md#權限感知檢索acl-aware-retrieval-acl-aware-retrieval) · [向量與嵌入弱點（OWASP LLM08）](../ai-engineering/rag-and-retrieval.md#向量與嵌入弱點owasp-llm08-vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -330,38 +275,6 @@ tags:
 
 ---
 
-## OAuth 2.0 推送授權請求（PAR） (OAuth 2.0 Pushed Authorization Requests (PAR))
-
-一種 OAuth 2.0 擴充規範（RFC 9126），由客戶端先透過後端通道 `/par` 端點驗證身分並送出授權參數，再僅以短效不透明 `request_uri` 導向瀏覽器，徹底防範前端網址列參數遭竄改或外洩。
-
-**Prompt 範例:**
-
-```text
-請將我們的 OAuth 2.0 登入流程升級為推送授權請求（PAR）：先攜帶客戶端憑證將 `client_id`、`redirect_uri`、`scope`、`state` 與 PKCE `code_challenge` 以 POST 送至 IdP 的 `pushed_authorization_request_endpoint`，再僅用 `client_id` 與回傳的 `request_uri` 重新導向瀏覽器。
-```
-
-**標籤:** `security` `oauth` `authentication`
-
-**相關術語:** [PKCE（授權碼交換證明金鑰）](./authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [OAuth 混淆攻擊（Mix-Up）與登入 CSRF](./failure-modes-and-anti-patterns.md#oauth-混淆攻擊mix-up與登入-csrf-oauth-mix-up-login-csrf) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
-
----
-
-## OAuth 2.0 權杖交換（RFC 8693） (OAuth 2.0 Token Exchange (RFC 8693))
-
-一套標準化協定，讓中繼服務向安全權杖服務將收到的終端使用者權杖換發為僅限特定受眾與最小權限的下游權杖，避免在微服務間直接轉發權限過大的權杖而引發權限混淆。
-
-**Prompt 範例:**
-
-```text
-請以 OAuth 2.0 權杖交換（RFC 8693）取代 API 閘道至帳務服務的原始 Bearer 權杖轉發：將使用者 JWT 換發為效期 2 分鐘、限定 `aud: billing-service` 與 `scope: invoices:read` 的下游權杖，並在 `act` 宣告中保留呼叫端服務身分。
-```
-
-**標籤:** `security` `oauth` `microservices`
-
-**相關術語:** [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [困惑代理人問題（Confused Deputy Problem）](./failure-modes-and-anti-patterns.md#困惑代理人問題confused-deputy-problem-confused-deputy-problem) · [受限權限模擬與稽核軌跡](./authentication-and-access-control.md#受限權限模擬與稽核軌跡-scoped-impersonation-audit-trail) · [零信任服務間網路（Zero-Trust Networking）](./hardening-and-supply-chain.md#零信任服務間網路zero-trust-networking-zero-trust-service-to-service-networking) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [服務網格（控制平面與資料平面）](../devops/containers-and-orchestration.md#服務網格控制平面與資料平面-service-mesh-control-plane-data-plane) · [過度代理權限（OWASP LLM06）](../ai-engineering/failure-modes-and-anti-patterns.md#過度代理權限owasp-llm06-excessive-agency-owasp-llm06) · [代理工具混淆代理人問題（Confused Deputy）](../ai-engineering/failure-modes-and-anti-patterns.md#代理工具混淆代理人問題confused-deputy-confused-deputy-in-agent-tooling)
-
----
-
 ## 交易授權與動態連結 (Transaction Authorization & Dynamic Linking)
 
 將一次性加密授權證明（如 WebAuthn 挑戰值或簽章 OTP）直接與高風險交易的精確參數（受款人、金額、幣別與隨機數）綁定，防止擁有有效工作階段的攻擊者在使用者確認後竄改交易內容。
@@ -375,35 +288,3 @@ tags:
 **標籤:** `security` `authentication` `payments`
 
 **相關術語:** [進階升級驗證（Step-Up Authentication）](./authentication-and-access-control.md#進階升級驗證step-up-authentication-step-up-authentication) · [WebAuthn 與通行密鑰（Passkeys）](./authentication-and-access-control.md#webauthn-與通行密鑰passkeys-webauthn-passkeys) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures)
-
----
-
-## 裝置綁定工作階段憑證（DBSC） (Device-Bound Session Credentials (DBSC))
-
-透過將短效工作階段 Cookie 與儲存在使用者裝置硬體安全模組中的非對稱金鑰對綁定，並於更新工作階段時驗證簽章持有證明，有效阻斷惡意軟體竊取 Cookie 後的異地重放。
-
-**Prompt 範例:**
-
-```text
-請為短效工作階段 Cookie 實作裝置綁定工作階段憑證（DBSC）：登入時透過 `Sec-Session-Registration` 註冊客戶端裝置公鑰、核發 10 分鐘效期 Cookie，並要求 `/auth/session-refresh` 端點驗證簽章挑戰證明後才換發新 Cookie。
-```
-
-**標籤:** `security` `session-management` `authentication`
-
-**相關術語:** [權杖綁定（DPoP）](./authentication-and-access-control.md#權杖綁定dpop-token-binding-dpop) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection) · [Cookie 前綴強化（`__Host-` 與 `__Secure-`）](./web-and-api-defense.md#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-) · [短效期臨時憑證](./authentication-and-access-control.md#短效期臨時憑證-short-lived-ephemeral-credentials) · [跨分頁狀態同步](../frontend/state-and-data-fetching.md#跨分頁狀態同步-cross-tab-state-synchronization)
-
----
-
-## 嚴格 SAML 斷言與簽章驗證 (Strict SAML Assertion & Signature Validation)
-
-針對企業級 SAML 單一登入防範 XML 簽章包裝（XSW）、註解截斷偽造與斷言重放：強制驗證 XML 結構、確認簽章涵蓋實際解析的 `<Assertion>` 或 `<Response>` 節點，並嚴格核對 `InResponseTo`、`Audience`、`Recipient`、`NotOnOrAfter` 與重放快取。
-
-**Prompt 範例:**
-
-```text
-請強化 SAML 2.0 SP 回呼處理器：停用外部 XML 實體、以釘選的 IdP X.509 憑證驗證實際取出使用者身分之 `<Assertion>` 節點的 XMLDSig 簽章、拒絕含註解的 `NameID`、強制核對 `Audience`/`Recipient`/`NotOnOrAfter`，並將已使用的 Assertion ID 寫入 Redis 防重放。
-```
-
-**標籤:** `security` `sso` `authentication`
-
-**相關術語:** [XXE（XML 外部實體注入）與十億笑聲攻擊](./failure-modes-and-anti-patterns.md#xxexml-外部實體注入與十億笑聲攻擊-xxe-xml-external-entity-billion-laughs) · [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection)

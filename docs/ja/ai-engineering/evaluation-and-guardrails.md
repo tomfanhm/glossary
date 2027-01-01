@@ -30,7 +30,6 @@ tags:
 - [ハルシネーション検知 (Hallucination Detection)](#ハルシネーション検知-hallucination-detection)
 - [LLMトレーシングとスパン可観測性 (LLM Tracing & Span Observability)](#llmトレーシングとスパン可観測性-llm-tracing-span-observability)
 - [プロンプトバージョニングとレジストリ (Prompt Versioning & Registry)](#プロンプトバージョニングとレジストリ-prompt-versioning-registry)
-- [シャドウ評価（Shadow Evaluation） (Shadow Evaluation)](#シャドウ評価shadow-evaluation-shadow-evaluation)
 - [自動レッドチーミング (Automated Red Teaming)](#自動レッドチーミング-automated-red-teaming)
 - [評価ゲート型CI/CD (Eval-Gated CI/CD)](#評価ゲート型cicd-eval-gated-cicd)
 - [較正済み棄権応答（Calibrated Abstention） (Calibrated Abstention)](#較正済み棄権応答calibrated-abstention-calibrated-abstention)
@@ -39,7 +38,6 @@ tags:
 - [評価駆動開発（Eval-Driven Development） (Eval-Driven Development (EDD))](#評価駆動開発eval-driven-development-eval-driven-development-edd)
 - [本番トレース評価フライホイール（Production-Trace Eval Flywheel） (Production-Trace Eval Flywheel)](#本番トレース評価フライホイールproduction-trace-eval-flywheel-production-trace-eval-flywheel)
 - [不適切な出力処理対策（OWASP LLM05） (Improper Output Handling Defense)](#不適切な出力処理対策owasp-llm05-improper-output-handling-defense)
-- [評価トランスクリプト監査とグレーダー較正（Transcript Review） (Eval Transcript Review & Grader Calibration)](#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration)
 
 ---
 
@@ -135,7 +133,7 @@ RAGベンチマークを検索指標と生成指標に分離し、正解チャ�
 
 **タグ:** `ai-engineering` `evaluation` `agents`
 
-**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [サンプリングパラメータ](./llm-integration.md#サンプリングパラメータ-sampling-parameters) · [フレーキーテスト隔離（Quarantine）](../testing/reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [フレーキーリトライ隠蔽](../testing/failure-modes-and-anti-patterns.md#フレーキーリトライ隠蔽-flaky-retry-masking)
+**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [サンプリングパラメータ](./llm-integration.md#サンプリングパラメータ-sampling-parameters) · [フレーキーリトライ隠蔽](../testing/failure-modes-and-anti-patterns.md#フレーキーリトライ隠蔽-flaky-retry-masking)
 
 ---
 
@@ -247,7 +245,7 @@ RAGおよびエージェントパイプラインにOpenTelemetry GenAIセマン�
 
 **タグ:** `ai-engineering` `observability` `operations`
 
-**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft) · [プロンプトPIIマスキング・トークン化](./evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization) · [OpenTelemetry（OTel）計装](../devops/observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation)
+**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [初回トークン到達時間（TTFT）](./llm-integration.md#初回トークン到達時間ttft-time-to-first-token-ttft) · [プロンプトPIIマスキング・トークン化](./evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [相関ID伝播](../devops/observability-and-sre.md#相関id伝播-correlation-id-propagation)
 
 ---
 
@@ -263,23 +261,7 @@ RAGおよびエージェントパイプラインにOpenTelemetry GenAIセマン�
 
 **タグ:** `ai-engineering` `operations` `governance`
 
-**関連用語:** [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [シャドウ評価（Shadow Evaluation）](./evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation) · [GitOps](../devops/deployment-and-release.md#gitops)
-
----
-
-## シャドウ評価（Shadow Evaluation） (Shadow Evaluation)
-
-本番リクエストの一部を非同期で候補モデルや新プロンプトへ複製実行し、ユーザーへは影響を与えずに実トラフィック上の遅延・コスト・スキーマ適合率・品質スコアを比較検証する手法。
-
-**プロンプト例:**
-
-```text
-LLMゲートウェイに非同期シャドウ評価モードを追加してください。本番リクエストの5%をバックグラウンドで候補小型モデルへミラーリングし、ユーザー応答に影響させずに遅延・コスト差・品質スコアを比較記録してください。
-```
-
-**タグ:** `ai-engineering` `evaluation` `operations`
-
-**関連用語:** [ペアワイズ評価](./evaluation-and-guardrails.md#ペアワイズ評価-pairwise-evaluation) · [プロンプトバージョニングとレジストリ](./evaluation-and-guardrails.md#プロンプトバージョニングとレジストリ-prompt-versioning-registry) · [モデルルーティング](./llm-integration.md#モデルルーティング-model-routing) · [トラフィックシャドーイング](../devops/deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release)
+**関連用語:** [評価ゲート型CI/CD](./evaluation-and-guardrails.md#評価ゲート型cicd-eval-gated-cicd) · [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability)
 
 ---
 
@@ -295,7 +277,7 @@ LLMゲートウェイに非同期シャドウ評価モードを追加してく�
 
 **タグ:** `ai-engineering` `security` `evaluation`
 
-**関連用語:** [プロンプトインジェクション防御](./evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [入出力ガードレール](./evaluation-and-guardrails.md#入出力ガードレール-inputoutput-guardrails) · [STRIDE脅威モデリング](../security/hardening-and-supply-chain.md#stride脅威モデリング-stride-threat-modeling) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates)
+**関連用語:** [プロンプトインジェクション防御](./evaluation-and-guardrails.md#プロンプトインジェクション防御-prompt-injection-defense) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [入出力ガードレール](./evaluation-and-guardrails.md#入出力ガードレール-inputoutput-guardrails) · [SAST・DASTセキュリティゲート](../security/hardening-and-supply-chain.md#sastdastセキュリティゲート-sast-dast-security-gates)
 
 ---
 
@@ -359,7 +341,7 @@ SQLエージェント向けに階層型評価グレーダー（Tiered Eval Grade
 
 **タグ:** `ai-engineering` `evaluation` `reliability`
 
-**関連用語:** [LLM-as-a-Judge](./evaluation-and-guardrails.md#llm-as-a-judge) · [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [LLM評価者バイアス（位置・冗長性・自己選好）](./failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [評価トランスクリプト監査とグレーダー較正（Transcript Review）](./evaluation-and-guardrails.md#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration) · [テストオラクル設計](../testing/reliability-and-test-quality.md#テストオラクル設計-test-oracle-design) · [テスティングトロフィー](../testing/test-architecture.md#テスティングトロフィー-testing-trophy)
+**関連用語:** [LLM-as-a-Judge](./evaluation-and-guardrails.md#llm-as-a-judge) · [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [LLM評価者バイアス（位置・冗長性・自己選好）](./failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [テストオラクル設計](../testing/reliability-and-test-quality.md#テストオラクル設計-test-oracle-design) · [テスティングトロフィー](../testing/test-architecture.md#テスティングトロフィー-testing-trophy)
 
 ---
 
@@ -391,7 +373,7 @@ SQLエージェント向けに階層型評価グレーダー（Tiered Eval Grade
 
 **タグ:** `ai-engineering` `evaluation` `observability`
 
-**関連用語:** [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [プロンプトPIIマスキング・トークン化](./evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](./evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [OpenTelemetry（OTel）計装](../devops/observability-and-sre.md#opentelemetryotel計装-opentelemetry-otel-instrumentation) · [回帰テストガード](../testing/reliability-and-test-quality.md#回帰テストガード-regression-test-guard)
+**関連用語:** [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [プロンプトPIIマスキング・トークン化](./evaluation-and-guardrails.md#プロンプトpiiマスキングトークン化-pii-redaction-tokenization) · [ゴールデン評価データセット](./evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [能力評価と回帰評価の分離（Capability vs. Regression Evals）](./evaluation-and-guardrails.md#能力評価と回帰評価の分離capability-vs-regression-evals-capability-vs-regression-evals) · [分散トレーシング](../devops/observability-and-sre.md#分散トレーシング-distributed-tracing) · [回帰テストガード](../testing/reliability-and-test-quality.md#回帰テストガード-regression-test-guard)
 
 ---
 
@@ -408,19 +390,3 @@ AIレポート描画機能をOWASP LLM05の不適切な出力処理（Improper O
 **タグ:** `ai-engineering` `security` `guardrails`
 
 **関連用語:** [入出力ガードレール](./evaluation-and-guardrails.md#入出力ガードレール-inputoutput-guardrails) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [構造化出力](./llm-integration.md#構造化出力-structured-outputs) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [コンテキスト対応出力エンコードとHTMLサニタイズ](../security/web-and-api-defense.md#コンテキスト対応出力エンコードとhtmlサニタイズ-context-aware-output-encoding-html-sanitization) · [パラメータ化クエリとSQLインジェクション対策](../security/web-and-api-defense.md#パラメータ化クエリとsqlインジェクション対策-parameterized-queries-sql-injection-defense) · [OSコマンドインジェクションと引数インジェクション](../security/failure-modes-and-anti-patterns.md#osコマンドインジェクションと引数インジェクション-os-command-injection-argument-injection) · [DOM XSS対策のTrusted Types API](../security/web-and-api-defense.md#dom-xss対策のtrusted-types-api-trusted-types-api-for-dom-xss-prevention)
-
----
-
-## 評価トランスクリプト監査とグレーダー較正（Transcript Review） (Eval Transcript Review & Grader Calibration)
-
-集計合格率の裏に隠れた採点ルーブリックの欠陥・報酬ハッキング・環境バグ・微妙な失敗パターンを発見するため、マルチターン実行ログ全体とグレーダー判定を突き合わせて定期監査するプラクティス。
-
-**プロンプト例:**
-
-```text
-失敗およびボーダーラインの評価実行について、全ツール呼び出し履歴・最終状態差分・グレーダーの判定理由を簡潔なMarkdownにまとめるトランスクリプト監査CLIを追加し、スコア変動を信頼する前に採点精度を検証できるようにしてください。
-```
-
-**タグ:** `ai-engineering` `evaluation` `observability`
-
-**関連用語:** [トラジェクトリ評価（実行軌跡評価）](./evaluation-and-guardrails.md#トラジェクトリ評価実行軌跡評価-trajectory-evaluation) · [階層型評価グレーダー（Code・Model・Human）](./evaluation-and-guardrails.md#階層型評価グレーダーcodemodelhuman-tiered-eval-graders-code-model-human) · [LLM評価者バイアス（位置・冗長性・自己選好）](./failure-modes-and-anti-patterns.md#llm評価者バイアス位置冗長性自己選好-llm-judge-biases-position-verbosity-self-preference) · [LLMトレーシングとスパン可観測性](./evaluation-and-guardrails.md#llmトレーシングとスパン可観測性-llm-tracing-span-observability) · [テストオラクル設計](../testing/reliability-and-test-quality.md#テストオラクル設計-test-oracle-design) · [承認テスト（Approval Testing）](../testing/test-architecture.md#承認テストapproval-testing-approval-testing)

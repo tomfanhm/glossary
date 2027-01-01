@@ -37,9 +37,7 @@ tags:
 - [建置產物與映像層密鑰外洩 (Secrets Leakage in Client Bundles & Image Layers)](#建置產物與映像層密鑰外洩-secrets-leakage-in-client-bundles-image-layers)
 - [子網域接管（懸空 DNS 紀錄） (Subdomain Takeover (Dangling DNS))](#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns)
 - [JWT 標頭參數注入（`jku`、`kid`、`jwk`） (JWT Header Parameter Injection (`jku`, `kid`, `jwk`))](#jwt-標頭參數注入jkukidjwk-jwt-header-parameter-injection-jku-kid-jwk)
-- [客戶端不同步攻擊（CSD）與暫停式不同步 (Client-Side Desync (CSD) & Pause-Based Desync)](#客戶端不同步攻擊csd與暫停式不同步-client-side-desync-csd-pause-based-desync)
 - [單封包超限競爭條件 (Single-Packet Limit-Overrun Race Condition)](#單封包超限競爭條件-single-packet-limit-overrun-race-condition)
-- [GraphQL 別名與批次查詢繞過限流 (GraphQL Alias & Query Batching Rate-Limit Bypass)](#graphql-別名與批次查詢繞過限流-graphql-alias-query-batching-rate-limit-bypass)
 - [跨站側通道資訊洩漏（XS-Leaks） (Cross-Site Leaks (XS-Leaks))](#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
 - [DNS 重綁定與檢查期 IP 繞過 (DNS Rebinding & Time-of-Check IP Bypass)](#dns-重綁定與檢查期-ip-繞過-dns-rebinding-time-of-check-ip-bypass)
 
@@ -89,7 +87,7 @@ tags:
 
 **標籤:** `security` `jwt` `failure-mode`
 
-**相關術語:** [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures) · [HSM／KMS 託管非對稱簽章](./cryptography-and-secrets.md#hsmkms-託管非對稱簽章-hsm-kms-backed-asymmetric-signing)
+**相關術語:** [OIDC 探索與 JWKS 金鑰驗證](./authentication-and-access-control.md#oidc-探索與-jwks-金鑰驗證-oidc-discovery-jwks-verification) · [Ed25519 數位簽章](./cryptography-and-secrets.md#ed25519-數位簽章-ed25519-digital-signatures)
 
 ---
 
@@ -233,7 +231,7 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `caching` `web`
 
-**相關術語:** [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [HTTP 請求走私防禦（Request Smuggling Mitigation）](./web-and-api-defense.md#http-請求走私防禦request-smuggling-mitigation-http-request-smuggling-mitigation) · [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading)
+**相關術語:** [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading)
 
 ---
 
@@ -265,7 +263,7 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `network` `anti-pattern`
 
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging) · [UDP 反射放大與偽造來源洪泛漏洞](../game-dev/failure-modes.md#udp-反射放大與偽造來源洪泛漏洞-udp-amplification-spoofed-source-flood)
+**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [防竄改稽核日誌（Tamper-Evident Audit Logging）](./hardening-and-supply-chain.md#防竄改稽核日誌tamper-evident-audit-logging-tamper-evident-audit-logging) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [結構化日誌](../devops/observability-and-sre.md#結構化日誌-structured-logging)
 
 ---
 
@@ -345,7 +343,7 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `secrets` `anti-pattern`
 
-**相關術語:** [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [多階段 Docker 建置](../devops/containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [結構化日誌個資與機密遮罩](./cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [建置、發布、執行階段嚴格分離](../devops/ci-cd-pipelines.md#建置發布執行階段嚴格分離-strict-build-release-run-stage-separation)
+**相關術語:** [執行期機密注入（Runtime Secrets Injection）](./cryptography-and-secrets.md#執行期機密注入runtime-secrets-injection-runtime-secrets-injection) · [提交前機密掃描與推送保護](./cryptography-and-secrets.md#提交前機密掃描與推送保護-pre-commit-secret-scanning-push-protection) · [結構化日誌個資與機密遮罩](./cryptography-and-secrets.md#結構化日誌個資與機密遮罩-structured-pii-secret-redaction-in-logs) · [建置、發布、執行階段嚴格分離](../devops/ci-cd-pipelines.md#建置發布執行階段嚴格分離-strict-build-release-run-stage-separation)
 
 ---
 
@@ -381,22 +379,6 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 ---
 
-## 客戶端不同步攻擊（CSD）與暫停式不同步 (Client-Side Desync (CSD) & Pause-Based Desync)
-
-一種不需反向代理即可觸發的瀏覽器端請求走私失效模式：當端點（如重新導向或靜態路由）忽略 HTTP/1.1 請求的 `Content-Length` 內文卻保持連線存活，殘留於 Socket 的位元組會污染受害者瀏覽器在同一連線送出的下一個請求。
-
-**Prompt 範例:**
-
-```text
-請稽核 HTTP/1.1 邊緣伺服器與自訂處理器是否存在客戶端不同步（CSD）漏洞：確保所有處理器在回應前完整讀取請求主體，或在提前回傳錯誤／重新導向時強制送出 `Connection: close`、拒絕 `GET`/`HEAD` 夾帶主體，並優先採用端對端 HTTP/2。
-```
-
-**標籤:** `security` `http` `failure-mode`
-
-**相關術語:** [HTTP 請求走私防禦（Request Smuggling Mitigation）](./web-and-api-defense.md#http-請求走私防禦request-smuggling-mitigation-http-request-smuggling-mitigation) · [Web 快取投毒與快取欺騙](./failure-modes-and-anti-patterns.md#web-快取投毒與快取欺騙-web-cache-poisoning-cache-deception) · [HTTP Host 標頭注入](./failure-modes-and-anti-patterns.md#http-host-標頭注入-http-host-header-injection) · [閘道路由模式（Gateway Routing）](../backend/api-design.md#閘道路由模式gateway-routing-gateway-routing-pattern) · [Kubernetes Ingress 與 Gateway API 路由](../devops/containers-and-orchestration.md#kubernetes-ingress-與-gateway-api-路由-kubernetes-ingress-gateway-api-routing)
-
----
-
 ## 單封包超限競爭條件 (Single-Packet Limit-Overrun Race Condition)
 
 一種業務邏輯併發失效模式：攻擊者透過 HTTP/2 多工將數十個請求壓縮進單一 TCP 封包以消除網路抖動並於次毫秒內同時抵達，藉此繞過單次優惠券、餘額扣款、MFA 嘗試次數或限流器的非原子「讀取-檢查-寫入」防線。
@@ -410,22 +392,6 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 **標籤:** `security` `concurrency` `failure-mode`
 
 **相關術語:** [TOCTOU（檢查與使用時間差）競態條件](./failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [樂觀鎖](../backend/database-modeling.md#樂觀鎖-optimistic-locking) · [悲觀鎖（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲觀鎖for-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [冪等性](../backend/api-design.md#冪等性-idempotency)
-
----
-
-## GraphQL 別名與批次查詢繞過限流 (GraphQL Alias & Query Batching Rate-Limit Bypass)
-
-一種 GraphQL API 濫用失效模式：攻擊者在單一淺層 `POST /graphql` 請求中透過數百個欄位別名（如 `a1: login(...)`、`a2: login(...)`）或 JSON 陣列批次操作塞入大量暴力嘗試，輕易繞過僅計算 HTTP 請求數的限流與防暴力破解機制。
-
-**Prompt 範例:**
-
-```text
-請強化 GraphQL 伺服器以防範別名與批次查詢濫用：停用 HTTP JSON 陣列批次查詢（或上限設為 5）、新增驗證規則限制別名總數不超過 10 且禁止單次請求重複呼叫敏感變更（`login`、`verifyOtp`），並將限流改為依解析器呼叫成本計費而非僅計 HTTP 請求次數。
-```
-
-**標籤:** `security` `graphql` `failure-mode`
-
-**相關術語:** [GraphQL 查詢深度與複雜度限制](./web-and-api-defense.md#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [撞庫攻擊與自動化濫用防禦](./hardening-and-supply-chain.md#撞庫攻擊與自動化濫用防禦-credential-stuffing-automated-abuse-defense) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching)
 
 ---
 
@@ -457,4 +423,4 @@ CDN 與反向代理層的失效模式：快取投毒利用未納入快取鍵的�
 
 **標籤:** `security` `ssrf` `failure-mode`
 
-**相關術語:** [SSRF 防護與對外連線白名單](./web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [TOCTOU（檢查與使用時間差）競態條件](./failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [網路出站過濾（Network Egress Filtering）](./hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [Webhook](../backend/api-design.md#webhook) · [Kubernetes 網路原則](../devops/containers-and-orchestration.md#kubernetes-網路原則-kubernetes-networkpolicy)
+**相關術語:** [SSRF 防護與對外連線白名單](./web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [TOCTOU（檢查與使用時間差）競態條件](./failure-modes-and-anti-patterns.md#toctou檢查與使用時間差競態條件-toctou-time-of-check-to-time-of-use-race-condition) · [網路出站過濾（Network Egress Filtering）](./hardening-and-supply-chain.md#網路出站過濾network-egress-filtering-network-egress-filtering) · [Webhook](../backend/api-design.md#webhook)

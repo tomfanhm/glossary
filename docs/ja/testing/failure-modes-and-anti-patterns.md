@@ -167,7 +167,7 @@ Playwrightスイートにアイスクリームコーン・アンチパターン�
 
 **タグ:** `testing` `anti-pattern` `architecture`
 
-**関連用語:** [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+**関連用語:** [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
 
 ---
 
@@ -215,7 +215,7 @@ Playwrightスイートにアイスクリームコーン・アンチパターン�
 
 **タグ:** `testing` `anti-pattern` `flakiness`
 
-**関連用語:** [非同期ポーリングアサーション](./test-doubles-and-isolation.md#非同期ポーリングアサーション-async-polling-assertion-awaitility) · [フェイククロック／決定論的時刻制御](./test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time) · [フレーキーテスト隔離（Quarantine）](./reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine)
+**関連用語:** [非同期ポーリングアサーション](./test-doubles-and-isolation.md#非同期ポーリングアサーション-async-polling-assertion-awaitility) · [フェイククロック／決定論的時刻制御](./test-doubles-and-isolation.md#フェイククロック決定論的時刻制御-fake-clock-deterministic-time)
 
 ---
 
@@ -263,7 +263,7 @@ CIランナーで失敗テストを自動リトライ（`retries: 3` 等）し�
 
 **タグ:** `testing` `anti-pattern` `ci`
 
-**関連用語:** [フレーキーテスト隔離（Quarantine）](./reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [データ競合検出](./reliability-and-test-quality.md#データ競合検出-data-race-detection) · [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [準安定障害（メタステーブル障害）とリトライ増幅](../devops/failure-modes-and-anti-patterns.md#準安定障害メタステーブル障害とリトライ増幅-metastable-failure-retry-amplification) · [アラート疲れとフラッピング（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#アラート疲れとフラッピングアンチパターン-alert-fatigue-flapping-alerts-anti-pattern)
+**関連用語:** [データ競合検出](./reliability-and-test-quality.md#データ競合検出-data-race-detection) · [テスト実行順のランダム化](./reliability-and-test-quality.md#テスト実行順のランダム化-test-order-randomization) · [アラート疲れとフラッピング（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#アラート疲れとフラッピングアンチパターン-alert-fatigue-flapping-alerts-anti-pattern)
 
 ---
 
@@ -327,7 +327,7 @@ IEEE 754浮動小数点の演算結果を厳密な `===` で比較する（ま�
 
 **タグ:** `testing` `failure-mode` `database`
 
-**関連用語:** [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [リレーショナル×JSONBハイブリッドスキーマ](../backend/database-modeling.md#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
+**関連用語:** [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](../backend/database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked)
 
 ---
 
@@ -343,7 +343,7 @@ UI文言の微調整のたびに壊れる `checkout.spec.ts` の脆いテスト�
 
 **タグ:** `testing` `anti-pattern` `maintainability`
 
-**関連用語:** [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility) · [過敏な等価検証（センシティブ・イクオリティ）](./failure-modes-and-anti-patterns.md#過敏な等価検証センシティブイクオリティ-sensitive-equality) · [状態検証と振る舞い検証](./reliability-and-test-quality.md#状態検証と振る舞い検証-state-vs-behavior-verification) · [コンパウンドコンポーネント](../frontend/rendering-and-architecture.md#コンパウンドコンポーネント-compound-components) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix)
+**関連用語:** [実装詳細への結合](./failure-modes-and-anti-patterns.md#実装詳細への結合-implementation-detail-coupling) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility) · [過敏な等価検証（センシティブ・イクオリティ）](./failure-modes-and-anti-patterns.md#過敏な等価検証センシティブイクオリティ-sensitive-equality) · [状態検証と振る舞い検証](./reliability-and-test-quality.md#状態検証と振る舞い検証-state-vs-behavior-verification) · [コンポーネント状態マトリクス](../ui-ux/information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix)
 
 ---
 
@@ -423,4 +423,4 @@ SUTの公開APIを経由せずDBへ直接レコードを投入したり内部テ
 
 **タグ:** `testing` `concurrency` `flakiness`
 
-**関連用語:** [データベースサンドボックス](./test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [フレーキーテスト隔離（Quarantine）](./reliability-and-test-quality.md#フレーキーテスト隔離quarantine-flaky-test-quarantine) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner) · [パイプライン同時実行制御](../devops/ci-cd-pipelines.md#パイプライン同時実行制御-pipeline-concurrency-control)
+**関連用語:** [データベースサンドボックス](./test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [共有可変状態のリーク](./test-doubles-and-isolation.md#共有可変状態のリーク-shared-mutable-state-leakage) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner) · [パイプライン同時実行制御](../devops/ci-cd-pipelines.md#パイプライン同時実行制御-pipeline-concurrency-control)

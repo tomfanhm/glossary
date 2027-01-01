@@ -26,7 +26,6 @@ tags:
 - [シード固定PRNG (Seeded PRNG)](#シード固定prng-seeded-prng)
 - [ネットワーク層インターセプトモック (Network Interception Mocking)](#ネットワーク層インターセプトモック-network-interception-mocking)
 - [レコード＆リプレイ（VCR） (Record-and-Replay (VCR))](#レコードリプレイvcr-record-and-replay-vcr)
-- [一時テストコンテナ（Testcontainers） (Ephemeral Containers (Testcontainers))](#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers)
 - [トランザクションロールバック分離 (Transactional Test Rollback)](#トランザクションロールバック分離-transactional-test-rollback)
 - [過剰モック（モック起因の脆さ） (Over-Mocking (Mock-Induced Fragility))](#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility)
 - [モックドリフト (Mock Drift)](#モックドリフト-mock-drift)
@@ -119,7 +118,7 @@ tags:
 
 **タグ:** `testing` `test-double` `interaction-testing`
 
-**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility) · [ロンドン学派TDD](./test-architecture.md#ロンドン学派tdd-london-school-tdd)
+**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [過剰モック（モック起因の脆さ）](./test-doubles-and-isolation.md#過剰モックモック起因の脆さ-over-mocking-mock-induced-fragility)
 
 ---
 
@@ -203,22 +202,6 @@ GitHub GraphQL連携テストにレコード＆リプレイ（VCR）を導入し
 
 ---
 
-## 一時テストコンテナ（Testcontainers） (Ephemeral Containers (Testcontainers))
-
-テスト実行中だけ使い捨ての本番同等コンテナ（Postgres・Redis・Kafka等）をプログラムから起動し、SQL方言・マイグレーション・ロック挙動を実エンジンで検証する手法。
-
-**プロンプト例:**
-
-```text
-インメモリSQLiteでの代用テストを廃止し、Postgres 16のTestcontainersハーネスに置き換えてください。スイート開始時に本番マイグレーションを適用し、終了時に自動破棄してください。
-```
-
-**タグ:** `testing` `integration` `database`
-
-**関連用語:** [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [エフェメラルプレビュー環境](../devops/deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [マルチステージDockerビルド](../devops/containers-and-orchestration.md#マルチステージdockerビルド-multi-stage-docker-build) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
-
----
-
 ## トランザクションロールバック分離 (Transactional Test Rollback)
 
 各DBテストをトランザクション（またはセーブポイント）で包み、終了時に無条件ロールバックすることで、実RDBMS上でミリ秒単位の高速な状態初期化と分離を実現する手法。
@@ -231,7 +214,7 @@ GitHub GraphQL連携テストにレコード＆リプレイ（VCR）を導入し
 
 **タグ:** `testing` `database` `isolation`
 
-**関連用語:** [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels)
+**関連用語:** [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels)
 
 ---
 
@@ -327,7 +310,7 @@ CLIスキャフォルダーのテストを各ケース専用の `fs.mkdtemp` サ
 
 **タグ:** `testing` `resilience` `error-handling`
 
-**関連用語:** [テストスタブ](./test-doubles-and-isolation.md#テストスタブ-test-stub) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker) · [カオスエンジニアリング](../devops/observability-and-sre.md#カオスエンジニアリング-chaos-engineering) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [ポイズンピル対策（Poison Pill Handling）](../backend/concurrency-resilience.md#ポイズンピル対策poison-pill-handling-poison-pill-handling)
+**関連用語:** [テストスタブ](./test-doubles-and-isolation.md#テストスタブ-test-stub) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker) · [ジッター付き指数バックオフ](../backend/concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [ポイズンピル対策（Poison Pill Handling）](../backend/concurrency-resilience.md#ポイズンピル対策poison-pill-handling-poison-pill-handling)
 
 ---
 
@@ -343,7 +326,7 @@ CLIスキャフォルダーのテストを各ケース専用の `fs.mkdtemp` サ
 
 **タグ:** `testing` `test-doubles` `caching`
 
-**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [インメモリフェイク](./test-doubles-and-isolation.md#インメモリフェイク-in-memory-fake) · [レコード＆リプレイ（VCR）](./test-doubles-and-isolation.md#レコードリプレイvcr-record-and-replay-vcr) · [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [腐敗防止層（Anti-Corruption Layer / ACL）](../backend/system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl)
+**関連用語:** [テストダブル](./test-doubles-and-isolation.md#テストダブル-test-double) · [インメモリフェイク](./test-doubles-and-isolation.md#インメモリフェイク-in-memory-fake) · [レコード＆リプレイ（VCR）](./test-doubles-and-isolation.md#レコードリプレイvcr-record-and-replay-vcr) · [腐敗防止層（Anti-Corruption Layer / ACL）](../backend/system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl)
 
 ---
 
@@ -407,7 +390,7 @@ CLIスキャフォルダーのテストを各ケース専用の `fs.mkdtemp` サ
 
 **タグ:** `testing` `database` `isolation`
 
-**関連用語:** [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
+**関連用語:** [トランザクションロールバック分離](./test-doubles-and-isolation.md#トランザクションロールバック分離-transactional-test-rollback) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration)
 
 ---
 
@@ -423,4 +406,4 @@ Vitestのグローバルセットアップを変更し、ワーカーごとに�
 
 **タグ:** `testing` `database` `concurrency`
 
-**関連用語:** [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テーブル切り捨てティアダウン](./test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [並列テストシャーディング](./reliability-and-test-quality.md#並列テストシャーディング-parallel-test-sharding) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [開発／本番環境パリティ（Dev/Prod Parity）](../devops/deployment-and-release.md#開発本番環境パリティdevprod-parity-devprod-environment-parity)
+**関連用語:** [テーブル切り捨てティアダウン](./test-doubles-and-isolation.md#テーブル切り捨てティアダウン-table-truncation-teardown) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [トランザクション分離レベル](../backend/database-modeling.md#トランザクション分離レベル-transaction-isolation-levels) · [開発／本番環境パリティ（Dev/Prod Parity）](../devops/deployment-and-release.md#開発本番環境パリティdevprod-parity-devprod-environment-parity)

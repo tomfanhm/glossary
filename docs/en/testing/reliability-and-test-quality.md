@@ -16,7 +16,6 @@ tags:
 
 ## Terms on This Page
 
-- [Flaky Test Quarantine](#flaky-test-quarantine)
 - [Test Order Randomization](#test-order-randomization)
 - [Deterministic Concurrency Testing](#deterministic-concurrency-testing)
 - [Data Race Detection](#data-race-detection)
@@ -24,8 +23,6 @@ tags:
 - [Spike Testing](#spike-testing)
 - [Stress & Breakpoint Testing](#stress-breakpoint-testing)
 - [Branch & Condition Coverage](#branch-condition-coverage)
-- [Test Impact Analysis (TIA)](#test-impact-analysis-tia)
-- [Parallel Test Sharding](#parallel-test-sharding)
 - [Smoke Test Suite](#smoke-test-suite)
 - [Regression Test Guard](#regression-test-guard)
 - [Test Oracle Design](#test-oracle-design)
@@ -38,22 +35,6 @@ tags:
 - [Threshold Test](#threshold-test)
 - [Single-Slot Resource Pool Testing](#single-slot-resource-pool-testing)
 - [Automated Teardown](#automated-teardown)
-
----
-
-## Flaky Test Quarantine
-
-Isolating non-deterministic tests into a tracked, non-blocking quarantine suite with an explicit fix SLA so they stop eroding CI trust or training engineers to blindly click "re-run".
-
-**Prompt Example:**
-
-```text
-Tag the intermittent WebSocket reconnect test with `@quarantine` linked to issue #482, route quarantined specs to a non-blocking CI job with failure-rate reporting, and run it 20 times in a loop to diagnose the root cause.
-```
-
-**Tags:** `testing` `flakiness` `ci`
-
-**Related Terms:** [Test Order Randomization](./reliability-and-test-quality.md#test-order-randomization) · [Async Polling Assertion (Awaitility)](./test-doubles-and-isolation.md#async-polling-assertion-awaitility) · [Shared Mutable State Leakage](./test-doubles-and-isolation.md#shared-mutable-state-leakage) · [Merge Queue](../devops/ci-cd-pipelines.md#merge-queue) · [Trunk-Based Development](../devops/ci-cd-pipelines.md#trunk-based-development) · [Pass@k & Pass^k Reliability](../ai-engineering/evaluation-and-guardrails.md#passk-passk-reliability) · [Push-on-Green Continuous Release](../devops/ci-cd-pipelines.md#push-on-green-continuous-release) · [Error Budget Policy & Automated Release Freeze](../devops/observability-and-sre.md#error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -117,7 +98,7 @@ Create a k6 soak test script sustaining 200 RPS for 4 hours against staging, ass
 
 **Tags:** `testing` `performance` `reliability`
 
-**Related Terms:** [Memory & Resource Leak Testing](./reliability-and-test-quality.md#memory-resource-leak-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Connection Pool Exhaustion & Nested Checkout Deadlock](../backend/database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock)
+**Related Terms:** [Memory & Resource Leak Testing](./reliability-and-test-quality.md#memory-resource-leak-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Connection Pool Exhaustion & Nested Checkout Deadlock](../backend/database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -133,7 +114,7 @@ Write a k6 spike test jumping from 50 VUs to 1,000 VUs in 10 seconds, holding fo
 
 **Tags:** `testing` `performance` `scalability`
 
-**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Four Golden Signals](../devops/observability-and-sre.md#four-golden-signals) · [Load Shedding](../backend/concurrency-resilience.md#load-shedding) · [Backpressure](../backend/concurrency-resilience.md#backpressure)
+**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Stress & Breakpoint Testing](./reliability-and-test-quality.md#stress-breakpoint-testing) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Four Golden Signals](../devops/observability-and-sre.md#four-golden-signals) · [Load Shedding](../backend/concurrency-resilience.md#load-shedding) · [Backpressure](../backend/concurrency-resilience.md#backpressure)
 
 ---
 
@@ -149,7 +130,7 @@ Build a k6 breakpoint test ramping from 100 RPS to 3,000 RPS with `abortOnFail: 
 
 **Tags:** `testing` `performance` `capacity`
 
-**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits)
+**Related Terms:** [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors)
 
 ---
 
@@ -169,38 +150,6 @@ Configure Vitest/Istanbul coverage thresholds to enforce 90% branch coverage on 
 
 ---
 
-## Test Impact Analysis (TIA)
-
-Using the dependency graph or per-test coverage maps to execute only the subset of tests transitively affected by a commit's diff on PRs, dramatically shortening CI feedback loops while keeping full runs on main.
-
-**Prompt Example:**
-
-```text
-Configure Vitest `--changed origin/main` test impact analysis for PR feedback checks so developers only wait on affected suites, while retaining the full suite on merge queue and nightly builds.
-```
-
-**Tags:** `testing` `ci` `performance`
-
-**Related Terms:** [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Smoke Test Suite](./reliability-and-test-quality.md#smoke-test-suite) · [Monorepo Affected-Target Execution](../devops/ci-cd-pipelines.md#monorepo-affected-target-execution) · [Path-Filtered Triggers](../devops/ci-cd-pipelines.md#path-filtered-triggers)
-
----
-
-## Parallel Test Sharding
-
-Partitioning a large test suite into balanced shards across multiple CI workers (often weighted by historical test durations) to cut wall-clock CI time linearly without skipping any tests.
-
-**Prompt Example:**
-
-```text
-Split the Playwright E2E suite across 4 parallel CI shards using `--shard=${{ matrix.shard }}/4`, merge the blob reports afterward, and ensure every shard runs against isolated test tenants.
-```
-
-**Tags:** `testing` `ci` `scalability`
-
-**Related Terms:** [Test Impact Analysis (TIA)](./reliability-and-test-quality.md#test-impact-analysis-tia) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Build Matrix](../devops/ci-cd-pipelines.md#build-matrix)
-
----
-
 ## Smoke Test Suite
 
 A tiny, fast (<60s) post-deployment verification suite checking that the build boots, configuration/secrets load, database connectivity works, and top critical endpoints respond before routing full production traffic.
@@ -213,7 +162,7 @@ Create a post-deploy smoke test suite verifying `/healthz`, `/readyz` (DB + Redi
 
 **Tags:** `testing` `deployment` `ci`
 
-**Related Terms:** [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Canary Release](../devops/deployment-and-release.md#canary-release) · [Automated Canary Analysis (ACA)](../devops/ci-cd-pipelines.md#automated-canary-analysis-aca) · [Push-on-Green Continuous Release](../devops/ci-cd-pipelines.md#push-on-green-continuous-release) · [Symptom-Based Alerting (Black-Box vs. White-Box)](../devops/observability-and-sre.md#symptom-based-alerting-black-box-vs-white-box)
+**Related Terms:** [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Canary Release](../devops/deployment-and-release.md#canary-release) · [Push-on-Green Continuous Release](../devops/ci-cd-pipelines.md#push-on-green-continuous-release) · [Symptom-Based Alerting (Black-Box vs. White-Box)](../devops/observability-and-sre.md#symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -229,7 +178,7 @@ Before fixing the DST-transition double-billing bug (#914), write a failing regr
 
 **Tags:** `testing` `bug-fix` `workflow`
 
-**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Production-Trace Eval Flywheel](../ai-engineering/evaluation-and-guardrails.md#production-trace-eval-flywheel) · [Error Budget Policy & Automated Release Freeze](../devops/observability-and-sre.md#error-budget-policy-automated-release-freeze)
+**Related Terms:** [Characterization Test](./test-architecture.md#characterization-test) · [Counterexample Shrinking](./boundary-and-contract-testing.md#counterexample-shrinking) · [Eval-Gated CI/CD](../ai-engineering/evaluation-and-guardrails.md#eval-gated-cicd) · [Eval-Driven Development (EDD)](../ai-engineering/evaluation-and-guardrails.md#eval-driven-development-edd) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Production-Trace Eval Flywheel](../ai-engineering/evaluation-and-guardrails.md#production-trace-eval-flywheel)
 
 ---
 
@@ -245,7 +194,7 @@ Fix the tautological assertions in `amortization.spec.ts` by replacing the copie
 
 **Tags:** `testing` `specification` `verification`
 
-**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Tiered Eval Graders (Code, Model, Human)](../ai-engineering/evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [Eval Transcript Review & Grader Calibration](../ai-engineering/evaluation-and-guardrails.md#eval-transcript-review-grader-calibration)
+**Related Terms:** [Metamorphic Testing](./boundary-and-contract-testing.md#metamorphic-testing) · [Differential Testing](./boundary-and-contract-testing.md#differential-testing) · [Property-Based Testing (PBT)](./boundary-and-contract-testing.md#property-based-testing-pbt) · [Golden Evaluation Dataset](../ai-engineering/evaluation-and-guardrails.md#golden-evaluation-dataset) · [LLM-as-a-Judge](../ai-engineering/evaluation-and-guardrails.md#llm-as-a-judge) · [LLM-Judge Biases (Position, Verbosity & Self-Preference)](../ai-engineering/failure-modes-and-anti-patterns.md#llm-judge-biases-position-verbosity-self-preference) · [Tiered Eval Graders (Code, Model, Human)](../ai-engineering/evaluation-and-guardrails.md#tiered-eval-graders-code-model-human)
 
 ---
 
@@ -357,7 +306,7 @@ Add a threshold test to the CI pipeline for `GET /v1/dashboard` that fails if SQ
 
 **Tags:** `testing` `performance` `ci-cd`
 
-**Related Terms:** [Regression Test Guard](./reliability-and-test-quality.md#regression-test-guard) · [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Smoke Test Suite](./reliability-and-test-quality.md#smoke-test-suite) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Service Level Objective (SLO)](../devops/observability-and-sre.md#service-level-objective-slo) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Automated Canary Analysis (ACA)](../devops/ci-cd-pipelines.md#automated-canary-analysis-aca)
+**Related Terms:** [Regression Test Guard](./reliability-and-test-quality.md#regression-test-guard) · [Soak (Endurance) Testing](./reliability-and-test-quality.md#soak-endurance-testing) · [Spike Testing](./reliability-and-test-quality.md#spike-testing) · [Smoke Test Suite](./reliability-and-test-quality.md#smoke-test-suite) · [Capability vs. Regression Evals](../ai-engineering/evaluation-and-guardrails.md#capability-vs-regression-evals) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99)
 
 ---
 

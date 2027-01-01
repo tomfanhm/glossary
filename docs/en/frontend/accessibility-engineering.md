@@ -139,7 +139,7 @@ Replace all `outline: none` resets with a global `:focus-visible` ring (`outline
 
 **Tags:** `frontend` `accessibility` `css`
 
-**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Forced Colors & High Contrast Support](./accessibility-engineering.md#forced-colors-high-contrast-support) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [State Layer Overlays](../ui-ux/information-architecture-and-systems.md#state-layer-overlays)
+**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Forced Colors & High Contrast Support](./accessibility-engineering.md#forced-colors-high-contrast-support) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility)
 
 ---
 
@@ -171,7 +171,7 @@ Replace the generic layout `<div>`s with semantic landmarks (`<header>`, `<main>
 
 **Tags:** `frontend` `accessibility` `html`
 
-**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Adaptive Navigation Rail](../ui-ux/information-architecture-and-systems.md#adaptive-navigation-rail) · [Supporting Pane Canonical Layout](../ui-ux/visual-hierarchy-and-layout.md#supporting-pane-canonical-layout)
+**Related Terms:** [Skip Navigation Link](./accessibility-engineering.md#skip-navigation-link) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Automated Accessibility Testing](../testing/boundary-and-contract-testing.md#automated-accessibility-testing) · [Adaptive Navigation Rail](../ui-ux/information-architecture-and-systems.md#adaptive-navigation-rail)
 
 ---
 
@@ -203,7 +203,7 @@ Refactor the FAQ accordion trigger from a clickable `<div>` to a native `<button
 
 **Tags:** `frontend` `accessibility` `aria`
 
-**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+**Related Terms:** [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
 
 ---
 
@@ -251,7 +251,7 @@ Make the custom toggle switch and button variants resilient to Forced Colors Mod
 
 **Tags:** `frontend` `accessibility` `css`
 
-**Related Terms:** [`:focus-visible` Focus Ring Styling](./accessibility-engineering.md#focus-visible-focus-ring-styling) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Semantic Color System](../ui-ux/visual-hierarchy-and-layout.md#semantic-color-system) · [State Layer Overlays](../ui-ux/information-architecture-and-systems.md#state-layer-overlays) · [Dynamic Color & Tonal Palettes](../ui-ux/information-architecture-and-systems.md#dynamic-color-tonal-palettes) · [Tonal Elevation & Surface Container Roles](../ui-ux/visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles)
+**Related Terms:** [`:focus-visible` Focus Ring Styling](./accessibility-engineering.md#focus-visible-focus-ring-styling) · [Color-Independent Signifiers](../ui-ux/information-architecture-and-systems.md#color-independent-signifiers) · [Semantic Color System](../ui-ux/visual-hierarchy-and-layout.md#semantic-color-system)
 
 ---
 
@@ -363,7 +363,7 @@ Implement the analytics `<Tabs>` widget with manual activation per WAI-ARIA APG 
 
 **Tags:** `frontend` `accessibility` `keyboard`
 
-**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Compound Components](./rendering-and-architecture.md#compound-components) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
+**Related Terms:** [Roving tabindex](./accessibility-engineering.md#roving-tabindex) · [Accessible Name Computation](./accessibility-engineering.md#accessible-name-computation) · [Keyboard Flow & Focus Visibility](../ui-ux/information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [Progressive Disclosure](../ui-ux/interaction-patterns.md#progressive-disclosure)
 
 ---
 

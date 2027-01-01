@@ -28,9 +28,7 @@ tags:
 - [Context-Aware Output Encoding & HTML Sanitization](#context-aware-output-encoding-html-sanitization)
 - [Prototype Pollution Defense](#prototype-pollution-defense)
 - [Path Traversal Prevention & Canonicalization](#path-traversal-prevention-canonicalization)
-- [GraphQL Depth & Complexity Limiting](#graphql-depth-complexity-limiting)
 - [Open Redirect Prevention](#open-redirect-prevention)
-- [HTTP Request Smuggling Mitigation](#http-request-smuggling-mitigation)
 - [Account Enumeration Defense](#account-enumeration-defense)
 - [Secure File Upload Validation & Sandboxing](#secure-file-upload-validation-sandboxing)
 - [Subresource Integrity (SRI)](#subresource-integrity-sri)
@@ -87,7 +85,7 @@ Harden the webhook delivery and URL preview fetcher against SSRF: allow only `ht
 
 **Tags:** `security` `api` `network`
 
-**Related Terms:** [Webhook HMAC Signature & Replay Protection](./web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Open Redirect Prevention](./web-and-api-defense.md#open-redirect-prevention) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection) · [Gatekeeper Pattern](../backend/api-design.md#gatekeeper-pattern)
+**Related Terms:** [Webhook HMAC Signature & Replay Protection](./web-and-api-defense.md#webhook-hmac-signature-replay-protection) · [Open Redirect Prevention](./web-and-api-defense.md#open-redirect-prevention) · [Indirect Prompt Injection](../ai-engineering/evaluation-and-guardrails.md#indirect-prompt-injection)
 
 ---
 
@@ -151,7 +149,7 @@ Fix the CORS middleware to enforce strict origin allowlisting: compare `req.head
 
 **Tags:** `security` `web` `api`
 
-**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening)
 
 ---
 
@@ -183,7 +181,7 @@ Add a security headers middleware applying `Strict-Transport-Security: max-age=6
 
 **Tags:** `security` `web` `headers`
 
-**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern)
+**Related Terms:** [Content Security Policy (CSP) with Nonces](./web-and-api-defense.md#content-security-policy-csp-with-nonces) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting) · [Subresource Integrity (SRI)](./web-and-api-defense.md#subresource-integrity-sri)
 
 ---
 
@@ -235,22 +233,6 @@ Harden the static export download handler against path traversal: generate stora
 
 ---
 
-## GraphQL Depth & Complexity Limiting
-
-Enforce maximum query nesting depth, weighted field complexity budgets, alias limits, and persisted queries so attackers cannot trigger exponential database load with a single crafted GraphQL request.
-
-**Prompt Example:**
-
-```text
-Add GraphQL query protection plugins before execution: cap query depth at 6, enforce a cost-analysis complexity budget of 500 points per query, limit batched operations to 5, disable schema introspection in production, and support persisted query allowlists.
-```
-
-**Tags:** `security` `graphql` `api`
-
-**Related Terms:** [Rate Limiting](../backend/api-design.md#rate-limiting) · [BOLA / IDOR Prevention](./web-and-api-defense.md#bola-idor-prevention) · [DataLoader Batching](../backend/api-design.md#dataloader-batching) · [Unbounded Collection & Payload Amplification](../backend/api-design.md#unbounded-collection-payload-amplification) · [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-consumption-denial-of-wallet-owasp-llm10)
-
----
-
 ## Open Redirect Prevention
 
 Restrict post-login `returnUrl` or `next` redirect parameters to validated relative paths (rejecting `//evil.com` and scheme prefixes) or an exact host allowlist to stop phishing and token-leak chains.
@@ -264,22 +246,6 @@ Sanitize the `next` query parameter in `/auth/callback` against open redirects: 
 **Tags:** `security` `web` `authentication`
 
 **Related Terms:** [SSRF Prevention & Egress Allowlisting](./web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [PKCE (Proof Key for Code Exchange)](./authentication-and-access-control.md#pkce-proof-key-for-code-exchange)
-
----
-
-## HTTP Request Smuggling Mitigation
-
-Eliminate framing desynchronization between reverse proxies and backend servers by enforcing HTTP/2 end-to-end or strictly rejecting ambiguous `Content-Length` + `Transfer-Encoding` headers.
-
-**Prompt Example:**
-
-```text
-Harden the reverse proxy and Node.js HTTP server against HTTP request smuggling: enable strict header parsing (`insecureHTTPParser: false`), reject any request containing both `Content-Length` and `Transfer-Encoding` or duplicate `Content-Length` headers, and disable HTTP/1.1 connection reuse on untrusted upstreams.
-```
-
-**Tags:** `security` `http` `reverse-proxy`
-
-**Related Terms:** [HTTP Security Headers Hardening](./web-and-api-defense.md#http-security-headers-hardening) · [Strict CORS Origin Allowlisting](./web-and-api-defense.md#strict-cors-origin-allowlisting)
 
 ---
 
@@ -359,7 +325,7 @@ Rename our session and CSRF cookies to `__Host-session` and `__Host-csrf`: enfor
 
 **Tags:** `security` `cookies` `web`
 
-**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Subdomain Takeover (Dangling DNS)](./failure-modes-and-anti-patterns.md#subdomain-takeover-dangling-dns) · [Device-Bound Session Credentials (DBSC)](./authentication-and-access-control.md#device-bound-session-credentials-dbsc) · [Gateway Offloading Pattern](../backend/api-design.md#gateway-offloading-pattern) · [Theme & Auth Flicker (Client-Only Hydration Flash)](../frontend/failure-modes-and-anti-patterns.md#theme-auth-flicker-client-only-hydration-flash)
+**Related Terms:** [CSRF Protection & SameSite Cookies](./web-and-api-defense.md#csrf-protection-samesite-cookies) · [Session Fixation Protection](./authentication-and-access-control.md#session-fixation-protection) · [Subdomain Takeover (Dangling DNS)](./failure-modes-and-anti-patterns.md#subdomain-takeover-dangling-dns) · [Theme & Auth Flicker (Client-Only Hydration Flash)](../frontend/failure-modes-and-anti-patterns.md#theme-auth-flicker-client-only-hydration-flash)
 
 ---
 

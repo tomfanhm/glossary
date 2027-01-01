@@ -17,15 +17,11 @@ tags:
 ## 本頁術語
 
 - [水合 (Hydration)](#水合-hydration)
-- [選擇性水合 (Selective Hydration)](#選擇性水合-selective-hydration)
 - [串流伺服器端渲染（Streaming SSR） (Streaming SSR)](#串流伺服器端渲染streaming-ssr-streaming-ssr)
 - [群島架構 (Islands Architecture)](#群島架構-islands-architecture)
-- [伺服器元件（Server Components） (Server Components)](#伺服器元件server-components-server-components)
 - [協調與鍵值比對（Reconciliation） (Reconciliation & Keyed Diffing)](#協調與鍵值比對reconciliation-reconciliation-keyed-diffing)
 - [傳送門渲染（Portal） (Portal Rendering)](#傳送門渲染portal-portal-rendering)
 - [錯誤邊界 (Error Boundary)](#錯誤邊界-error-boundary)
-- [Suspense 邊界 (Suspense Boundary)](#suspense-邊界-suspense-boundary)
-- [複合元件模式 (Compound Components)](#複合元件模式-compound-components)
 - [無頭元件模式 (Headless Component Pattern)](#無頭元件模式-headless-component-pattern)
 - [Shadow DOM 封裝 (Shadow DOM Encapsulation)](#shadow-dom-封裝-shadow-dom-encapsulation)
 - [堆疊上下文隔離 (Stacking Context Isolation)](#堆疊上下文隔離-stacking-context-isolation)
@@ -37,10 +33,7 @@ tags:
 - [Resize Observer](#resize-observer)
 - [Mutation Observer](#mutation-observer)
 - [漸進式水合（Progressive Hydration） (Progressive Hydration)](#漸進式水合progressive-hydration-progressive-hydration)
-- [可恢復性渲染（Resumability） (Resumability)](#可恢復性渲染resumability-resumability)
-- [增量靜態生成（ISR） (Incremental Static Regeneration (ISR))](#增量靜態生成isr-incremental-static-regeneration-isr)
 - [關鍵渲染路徑與阻塞渲染控制 (Critical Rendering Path & Render-Blocking Control)](#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control)
-- [Render Props（控制反轉模式） (Render Props (Inversion of Control))](#render-props控制反轉模式-render-props-inversion-of-control)
 - [Service Worker 快取策略 (Service Worker Caching Strategies)](#service-worker-快取策略-service-worker-caching-strategies)
 
 ---
@@ -57,23 +50,7 @@ tags:
 
 **標籤:** `frontend` `ssr` `rendering`
 
-**相關術語:** [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [群島架構](./rendering-and-architecture.md#群島架構-islands-architecture) · [搭配 Nonce 的內容安全政策（CSP）](../security/web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces)
-
----
-
-## 選擇性水合 (Selective Hydration)
-
-將包裹在 Suspense 邊界內的獨立子樹以非阻塞方式分段水合，並在使用者點擊特定區域時自動優先水合該子樹。
-
-**Prompt 範例:**
-
-```text
-請將互動留言抽屜與相關文章側欄分別包裹在獨立的 `<Suspense>` 邊界中，讓選擇性水合（Selective Hydration）確保使用者在重型元件完成前就能操作導覽列。
-```
-
-**標籤:** `frontend` `ssr` `concurrency`
-
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary)
+**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [群島架構](./rendering-and-architecture.md#群島架構-islands-architecture) · [搭配 Nonce 的內容安全政策（CSP）](../security/web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces)
 
 ---
 
@@ -89,7 +66,7 @@ tags:
 
 **標籤:** `frontend` `ssr` `loading`
 
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io)
+**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [常數記憶體串流 I/O](../backend/concurrency-resilience.md#常數記憶體串流-io-constant-memory-streaming-io)
 
 ---
 
@@ -106,22 +83,6 @@ tags:
 **標籤:** `frontend` `architecture` `performance`
 
 **相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [程式碼分割](./performance.md#程式碼分割-code-splitting)
-
----
-
-## 伺服器元件（Server Components） (Server Components)
-
-僅在伺服器端執行的元件，可直接存取資料庫或大型解析器，並將序列化後的 UI 樹傳給瀏覽器，而不將其相依套件打包進前端 JS。
-
-**Prompt 範例:**
-
-```text
-請將 Markdown 解析器與語法高亮留在伺服器元件（Server Component）內，並把 `'use client'` 邊界下推到僅包含「複製程式碼」按鈕，避免把高亮套件打包給瀏覽器。
-```
-
-**標籤:** `frontend` `architecture` `bundling`
-
-**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [前端專屬後端（BFF）](../backend/api-design.md#前端專屬後端bff-backend-for-frontend-bff)
 
 ---
 
@@ -169,39 +130,7 @@ tags:
 
 **標籤:** `frontend` `resilience` `architecture`
 
-**相關術語:** [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [靜默失敗](../ui-ux/failure-modes-and-anti-patterns.md#靜默失敗-silent-failure) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)
-
----
-
-## Suspense 邊界 (Suspense Boundary)
-
-以宣告式協調非同步程式碼分割模組或資料請求的載入過渡畫面，將相關區塊一併呈現，避免畫面上同時出現零散跳動的載入圖示。
-
-**Prompt 範例:**
-
-```text
-請將個人資料頁首與簡介放在同一個 `<Suspense>` 邊界搭配骨架屏，動態消息則放在獨立的邊界內，讓基本資料無需等待動態查詢就能立即顯示。
-```
-
-**標籤:** `frontend` `async-ui` `rendering`
-
-**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [錯誤邊界](./rendering-and-architecture.md#錯誤邊界-error-boundary) · [骨架屏](../ui-ux/interaction-patterns.md#骨架屏-skeleton-screen) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner)
-
----
-
-## 複合元件模式 (Compound Components)
-
-由父容器透過 Context 隱含共享狀態給多個可自由組合的子元件（如 `<Tabs.List>`、`<Tabs.Trigger>`、`<Tabs.Panel>`），取代龐大且僵化的設定 props。
-
-**Prompt 範例:**
-
-```text
-請將 `<Accordion>` 從傳入 `items` 設定陣列重構為複合元件模式（`<Accordion>`、`<Accordion.Item>`、`<Accordion.Trigger>`、`<Accordion.Content>`），並以 Context 共享展開狀態。
-```
-
-**標籤:** `frontend` `component-design` `architecture`
-
-**相關術語:** [無頭元件模式](./rendering-and-architecture.md#無頭元件模式-headless-component-pattern) · [脆弱測試](../testing/failure-modes-and-anti-patterns.md#脆弱測試-fragile-test)
+**相關術語:** [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state) · [靜默失敗](../ui-ux/failure-modes-and-anti-patterns.md#靜默失敗-silent-failure) · [部分失敗與降級狀態介面](../ui-ux/failure-modes-and-anti-patterns.md#部分失敗與降級狀態介面-partial-failure-degraded-state-ui)
 
 ---
 
@@ -217,7 +146,7 @@ tags:
 
 **標籤:** `frontend` `component-design` `accessibility`
 
-**相關術語:** [複合元件模式](./rendering-and-architecture.md#複合元件模式-compound-components) · [皮下測試](../testing/test-architecture.md#皮下測試-subcutaneous-test) · [謙卑物件模式](../testing/test-architecture.md#謙卑物件模式-humble-object-pattern)
+**相關術語:** [皮下測試](../testing/test-architecture.md#皮下測試-subcutaneous-test) · [謙卑物件模式](../testing/test-architecture.md#謙卑物件模式-humble-object-pattern)
 
 ---
 
@@ -249,7 +178,7 @@ tags:
 
 **標籤:** `frontend` `css` `layout`
 
-**相關術語:** [傳送門渲染（Portal）](./rendering-and-architecture.md#傳送門渲染portal-portal-rendering) · [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [連鎖氣泡彈窗陷阱](../ui-ux/failure-modes-and-anti-patterns.md#連鎖氣泡彈窗陷阱-cascading-popover-trap) · [色調海拔與表面容器階層](../ui-ux/visual-hierarchy-and-layout.md#色調海拔與表面容器階層-tonal-elevation-surface-container-roles)
+**相關術語:** [傳送門渲染（Portal）](./rendering-and-architecture.md#傳送門渲染portal-portal-rendering) · [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [連鎖氣泡彈窗陷阱](../ui-ux/failure-modes-and-anti-patterns.md#連鎖氣泡彈窗陷阱-cascading-popover-trap)
 
 ---
 
@@ -281,7 +210,7 @@ tags:
 
 **標籤:** `frontend` `css` `responsive-design`
 
-**相關術語:** [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [內容優先級重排](../ui-ux/visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) · [便當盒網格](../ui-ux/visual-hierarchy-and-layout.md#便當盒網格-bento-grid) · [視窗尺寸分級（自適應斷點）](../ui-ux/information-architecture-and-systems.md#視窗尺寸分級自適應斷點-window-size-classes-adaptive-breakpoints) · [動態字級與自適應重排](../ui-ux/visual-hierarchy-and-layout.md#動態字級與自適應重排-dynamic-type-reflow-scaling) · [輔助窗格標準版面](../ui-ux/visual-hierarchy-and-layout.md#輔助窗格標準版面-supporting-pane-canonical-layout)
+**相關術語:** [CSS 侷限化（Containment）](./rendering-and-architecture.md#css-侷限化containment-css-containment) · [內容優先級重排](../ui-ux/visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) · [便當盒網格](../ui-ux/visual-hierarchy-and-layout.md#便當盒網格-bento-grid) · [動態字級與自適應重排](../ui-ux/visual-hierarchy-and-layout.md#動態字級與自適應重排-dynamic-type-reflow-scaling)
 
 ---
 
@@ -313,7 +242,7 @@ tags:
 
 **標籤:** `frontend` `animation` `browser-api`
 
-**相關術語:** [GPU 合成層動畫](./performance.md#gpu-合成層動畫-gpu-composited-animations) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [空間連續性](../ui-ux/interaction-patterns.md#空間連續性-spatial-continuity) · [容器變形轉場](../ui-ux/interaction-patterns.md#容器變形轉場-container-transform-transition) · [共享軸線轉場](../ui-ux/interaction-patterns.md#共享軸線轉場-shared-axis-transition) · [預測式返回導覽](../ui-ux/interaction-patterns.md#預測式返回導覽-predictive-back-navigation)
+**相關術語:** [GPU 合成層動畫](./performance.md#gpu-合成層動畫-gpu-composited-animations) · [微互動](../ui-ux/interaction-patterns.md#微互動-micro-interaction) · [空間連續性](../ui-ux/interaction-patterns.md#空間連續性-spatial-continuity)
 
 ---
 
@@ -345,7 +274,7 @@ tags:
 
 **標籤:** `frontend` `browser-api` `layout`
 
-**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [視窗尺寸分級（自適應斷點）](../ui-ux/information-architecture-and-systems.md#視窗尺寸分級自適應斷點-window-size-classes-adaptive-breakpoints)
+**相關術語:** [排版抖動](./performance.md#排版抖動-layout-thrashing) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup)
 
 ---
 
@@ -377,39 +306,7 @@ tags:
 
 **標籤:** `frontend` `ssr` `hydration`
 
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [群島架構](./rendering-and-architecture.md#群島架構-islands-architecture) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
-
----
-
-## 可恢復性渲染（Resumability） (Resumability)
-
-免除整頁水合步驟的渲染架構：由伺服器將應用狀態、元件邊界與延遲事件處理器參照直接序列化至 HTML 中，讓瀏覽器在頁面載入時零執行，直到使用者真正互動才按需恢復執行。
-
-**Prompt 範例:**
-
-```text
-請以可恢復性（Resumability）架構設計商店外殼：由伺服器將初始購物車狀態與事件監聽器參照序列化至 HTML 屬性中，確保在使用者點擊互動元件前不下載也不執行元件 JavaScript。
-```
-
-**標籤:** `frontend` `ssr` `architecture`
-
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [群島架構](./rendering-and-architecture.md#群島架構-islands-architecture) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
-
----
-
-## 增量靜態生成（ISR） (Incremental Static Regeneration (ISR))
-
-直接從邊緣快取提供預先生成的靜態頁面，同時依時間間隔或透過按需 Webhook 在背景單獨重新生成過期頁面，兼顧靜態速度與內容即時性而無須整站重建。
-
-**Prompt 範例:**
-
-```text
-請為商品目錄路由設定增量靜態生成（ISR）：為靜態 HTML 設定 300 秒重新驗證週期，並提供經簽章驗證的 Webhook 端點在庫存異動時觸發按需快取標籤失效。
-```
-
-**標籤:** `frontend` `ssr` `caching`
-
-**相關術語:** [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [過期即背景重新驗證（Stale-While-Revalidate）](./state-and-data-fetching.md#過期即背景重新驗證stale-while-revalidate-stale-while-revalidate-swr) · [查詢快取失效策略](./state-and-data-fetching.md#查詢快取失效策略-query-cache-invalidation) · [旁路快取模式（Cache-Aside）](../backend/system-architecture.md#旁路快取模式cache-aside-cache-aside-lazy-loading) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment)
+**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [群島架構](./rendering-and-architecture.md#群島架構-islands-architecture) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [程式碼分割](./performance.md#程式碼分割-code-splitting) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
 
 ---
 
@@ -426,22 +323,6 @@ tags:
 **標籤:** `frontend` `rendering` `browser-engine`
 
 **相關術語:** [資源提示](./performance.md#資源提示-resource-hints) · [累積版面配置位移（CLS）防護](./performance.md#累積版面配置位移cls防護-cumulative-layout-shift-cls-prevention) · [字型載入策略](./performance.md#字型載入策略-font-loading-strategy) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [首屏可視區](../ui-ux/visual-hierarchy-and-layout.md#首屏可視區-above-the-fold) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
-
----
-
-## Render Props（控制反轉模式） (Render Props (Inversion of Control))
-
-透過函式型別的 prop（或 function-as-children）將渲染決定權交回呼叫端，讓元件在不產生 HOC 屬性命名衝突的前提下，重用封裝好的狀態、鍵盤綁定或尺寸量測邏輯。
-
-**Prompt 範例:**
-
-```text
-請為 `<ComboboxField>` 提供 Render Props 介面，將 `{ inputProps, listProps, highlightedIndex, isOpen }` 傳給子函式，讓設計系統使用者可自由客製選項列外觀而無須重寫 ARIA 狀態。
-```
-
-**標籤:** `frontend` `component-design` `architecture`
-
-**相關術語:** [複合元件模式](./rendering-and-architecture.md#複合元件模式-compound-components) · [無頭元件模式](./rendering-and-architecture.md#無頭元件模式-headless-component-pattern)
 
 ---
 

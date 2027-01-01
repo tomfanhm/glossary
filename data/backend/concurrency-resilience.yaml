@@ -19,7 +19,6 @@ terms:
       - circuit-breaker
       - bounded-worker-pool
       - connection-pooling
-      - cascading-failure-overload
     translations:
       en:
         name: Bulkhead Isolation Pattern
@@ -41,7 +40,6 @@ terms:
       - resilience
       - distributed-systems
     related:
-      - retry-budget
       - circuit-breaker
       - idempotency
       - websocket-reconnection
@@ -73,10 +71,7 @@ terms:
       - bounded-worker-pool
       - load-shedding
       - use-metrics
-      - horizontal-pod-autoscaler
       - spike-load-testing
-      - grpc-message-and-stream-hardening
-      - udp-congestion-avoidance
       - ring-buffer-event-queue
     translations:
       en:
@@ -102,12 +97,8 @@ terms:
       - structured-concurrency
       - connection-pooling
       - competing-consumers
-      - readiness-probe
-      - pod-disruption-budget
       - rolling-update
       - zero-downtime-deployment
-      - prestop-endpoint-drain-race
-      - pdb-drain-deadlock
       - stateless-share-nothing-process
       - slow-startup-disposability-violation
       - automated-teardown
@@ -132,15 +123,10 @@ terms:
       - resilience
       - scalability
     related:
-      - adaptive-concurrency-limiting
       - rate-limiting
       - backpressure
-      - horizontal-pod-autoscaler
       - golden-signals
       - spike-load-testing
-      - cascading-failure-overload
-      - client-side-adaptive-throttling
-      - request-criticality-tiers
     translations:
       en:
         name: Load Shedding
@@ -154,31 +140,6 @@ terms:
         name: ロードシェディング（負荷制限・間引き）
         summary: 飽和しきい値を超えた際にサーバー入口で余剰または低優先度リクエストを意図的に早期拒否（HTTP 503）し、重要トラフィックの健全なレイテンシと生存性を守る過負荷対策。
         prompt_example: "イベントループ遅延と同時実行数を監視する優先度付きロードシェディングミドルウェアを追加し、過負荷時は低優先度の分析・検索リクエストをHTTP 503で早期拒否して決済エンドポイントの余力を守ってください。"
-
-  - id: distributed-lock
-    term: Distributed Lock & Fencing Tokens
-    tags:
-      - backend
-      - concurrency
-      - distributed-systems
-    related:
-      - leader-election
-      - optimistic-locking
-      - pessimistic-locking
-      - sticky-session-state-coupling
-    translations:
-      en:
-        name: Distributed Lock & Fencing Tokens
-        summary: Coordinate mutually exclusive access across multiple service replicas using a TTL-leased lock paired with a monotonically increasing fencing token checked by the storage layer to block stale lock holders after GC pauses.
-        prompt_example: "Guard the monthly billing run with a distributed lock (PostgreSQL advisory lock or Redis lease with unique owner token and renewal) and pass a monotonic fencing token to the ledger writer to reject stale holders."
-      zh-Hant:
-        name: 分散式鎖與隔離權杖（Fencing Token）
-        summary: 在多個服務副本間透過具 TTL 租約的鎖協調互斥存取，並搭配單調遞增的隔離權杖（Fencing Token）由儲存層驗證，防止因 GC 停頓而過期的舊持鎖者寫入髒資料。
-        prompt_example: "請以分散式鎖（Postgres advisory lock 或具唯一持有者識別與續約機制的 Redis 租約）保護月結帳單任務，並將單調遞增的 Fencing Token 傳入總帳寫入層以拒絕過期持鎖者的寫入。"
-      ja:
-        name: 分散ロックとフェンシングトークン
-        summary: 複数レプリカ間の排他制御をTTL付きリースロックで行いつつ、単調増加するフェンシングトークンをストレージ側で検証してGC停止後の期限切れ保持者による不正更新を防ぐ手法。
-        prompt_example: "月次請求バッチを分散ロック（所有者トークンと自動延長付きリース）で保護し、単調増加するフェンシングトークンを台帳書き込み層で検証して古いロック保持者の更新を拒否してください。"
 
   - id: structured-concurrency
     term: Structured Concurrency
@@ -216,11 +177,9 @@ terms:
     related:
       - structured-concurrency
       - circuit-breaker
-      - retry-budget
       - abort-controller-cancellation
       - distributed-tracing
       - correlation-id
-      - grpc-message-and-stream-hardening
       - effort-scaling-budget
     translations:
       en:
@@ -235,58 +194,6 @@ terms:
         name: タイムアウトとデッドライン伝播
         summary: 入口でリクエストの絶対期限（デッドライン）を決め、残り時間予算を全下流RPC・HTTP呼び出し・SQLの `statement_timeout` へ伝播させることで、呼び出し元が諦めた後の無駄な処理を防ぐ設計。
         prompt_example: "デッドライン伝播ミドルウェアを実装し、リクエストコンテキストに絶対期限を保持して下流へ `X-Request-Deadline`/`grpc-timeout` で残り予算を転送し、Postgresには `SET LOCAL statement_timeout` を適用してください。"
-
-  - id: retry-budget
-    term: Retry Budget
-    tags:
-      - backend
-      - resilience
-      - distributed-systems
-    related:
-      - exponential-backoff-jitter
-      - circuit-breaker
-      - load-shedding
-      - metastable-failure
-      - cascading-failure-overload
-      - client-side-adaptive-throttling
-    translations:
-      en:
-        name: Retry Budget
-        summary: Cap retries globally as a small percentage (e.g., 10–20%) of active traffic over a sliding window instead of blindly multiplying load across every client, preventing retry storms from turning minor degradation into total collapse.
-        prompt_example: "Add a sliding-window retry budget to our service-to-service HTTP client that allows retries only when retry ratio stays below 15% of recent requests (plus a small minimum allowance for low traffic)."
-      zh-Hant:
-        name: 重試預算（Retry Budget）
-        summary: 在滑動時間視窗內將全域重試比例限制為正常流量的一小部分（例如 10%–20%），防止所有客戶端無節制重試而引發放大效應，避免輕微降級演變成全站崩潰的重試風暴。
-        prompt_example: "請在服務間 HTTP 客戶端加入滑動視窗重試預算（Retry Budget）：僅在近期重試比例低於總請求量 15%（另保留低流量時的基礎配額）時才允許重試，超過則直接快速失敗。"
-      ja:
-        name: リトライバジェット（Retry Budget）
-        summary: スライディングウィンドウ内の全体リクエストに対するリトライ割合を上限（例：10〜20%）で制限し、全クライアントの同時リトライによる負荷増幅（リトライストーム）を防ぐ制御。
-        prompt_example: "サービス間HTTPクライアントにスライディングウィンドウ方式のリトライバジェットを追加し、直近リクエストの15%（低トラフィック時の最低枠を除く）を超えたらリトライを停止して即失敗させてください。"
-
-  - id: hedged-requests
-    term: Hedged Requests
-    tags:
-      - backend
-      - resilience
-      - performance
-      - distributed-systems
-    related:
-      - idempotency
-      - retry-budget
-      - structured-concurrency
-    translations:
-      en:
-        name: Hedged Requests
-        summary: Cut p99 tail latency on idempotent read operations by firing a secondary backup request to another replica if the primary has not responded within the p95 latency threshold, returning whichever finishes first and cancelling the other.
-        prompt_example: "Implement hedged requests for our read-only search replica client: if the first replica does not answer within 80ms (p95), dispatch a second hedged request to another replica, return the first winner, and cancel the slower call."
-      zh-Hant:
-        name: 對沖請求（Hedged Requests）
-        summary: 針對冪等的唯讀查詢，若主請求超過 p95 延遲門檻仍未回應，即向另一個副本發出備援請求，取最先完成者並取消另一筆，藉此大幅壓低 p99 長尾延遲。
-        prompt_example: "請為唯讀搜尋副本客戶端實作對沖請求（Hedged Requests）：若第一個副本在 80ms（p95）內未回應，即向另一副本發出第二筆請求、回傳先完成者並取消較慢的請求，同時受重試預算限制。"
-      ja:
-        name: ヘッジリクエスト（Hedged Requests）
-        summary: べき等な参照処理で最初のリクエストがp95レイテンシ閾値内に返らない場合、別レプリカへ予備リクエストを追加送信して先着結果を採用・他方をキャンセルし、p99テールレイテンシを劇的に削減する手法。
-        prompt_example: "読み取り専用検索クライアントにヘッジリクエストを実装してください。80ms（p95）以内に応答がなければ別レプリカへ予備リクエストを送り、先着レスポンスを返して遅い方をキャンセルしてください。"
 
   - id: bounded-worker-pool
     term: Bounded Worker Pool (Semaphore Concurrency)
@@ -321,12 +228,9 @@ terms:
       - architecture
     related:
       - circuit-breaker
-      - backend-for-frontend
       - cache-aside
       - feature-flags
-      - chaos-engineering
       - llm-fallback-chain
-      - grey-failure
       - reasoning-effort-tuning
     translations:
       en:
@@ -341,57 +245,6 @@ terms:
         name: グレースフルデグラデーション（段階的機能縮退）
         summary: 一部の下流サービス障害時に全体をHTTP 500で失敗させるのではなく、古いキャッシュや既定値の返却・非重要セクションの省略によって主要導線を維持する耐障害設計。
         prompt_example: "`GET /v1/product/:id` にグレースフルデグラデーションを実装し、レコメンドやレビューサービスがタイムアウト・サーキットオープン時は商品本体を正常返却しつつ `degraded_features` に縮退項目を記録してください。"
-
-  - id: leader-election
-    term: Leader Election
-    tags:
-      - backend
-      - distributed-systems
-      - concurrency
-    related:
-      - distributed-lock
-      - competing-consumers
-      - pod-anti-affinity
-      - declarative-reconciliation
-    translations:
-      en:
-        name: Leader Election
-        summary: Elect a single active coordinator among multiple stateless backend replicas using TTL-renewed leases (via Kubernetes Leases, etcd, Redis, or Postgres) so singleton schedulers or partition assigners never run duplicated work.
-        prompt_example: "Add leader election to the billing scheduler service using a PostgreSQL lease table with 15-second TTL and 5-second heartbeat renewal so only one replica runs cron jobs and another automatically takes over on crash."
-      zh-Hant:
-        name: 領導者選舉（Leader Election）
-        summary: 透過具 TTL 續約機制的租約（Kubernetes Lease、etcd、Redis 或 Postgres）在多個無狀態副本中選出唯一活躍主節點，確保排程任務或單例協調器不會重複執行且能自動故障轉移。
-        prompt_example: "請為帳務排程服務實作領導者選舉（Leader Election）：以 PostgreSQL 租約表搭配 15 秒 TTL 與每 5 秒心跳續約，確保僅有單一副本執行排程，主節點當機時其他副本能自動接手。"
-      ja:
-        name: リーダー選出（Leader Election）
-        summary: 複数レプリカ間でTTL更新付きリース（Kubernetes Lease・etcd・Redis・Postgres等）により単一のアクティブリーダーを選出し、定期バッチの重複実行防止と自動フェイルオーバーを実現する仕組み。
-        prompt_example: "請求スケジューラサービスにPostgreSQLリーステーブル（TTL 15秒、5秒ごとハートビート更新）を用いたリーダー選出を実装し、単一レプリカのみがジョブ実行し障害時は自動引き継ぎされるようにしてください。"
-
-  - id: adaptive-concurrency-limiting
-    term: Adaptive Concurrency Limiting
-    tags:
-      - backend
-      - resilience
-      - performance
-    related:
-      - load-shedding
-      - rate-limiting
-      - backpressure
-      - client-side-adaptive-throttling
-      - udp-congestion-avoidance
-    translations:
-      en:
-        name: Adaptive Concurrency Limiting
-        summary: Dynamically adjust the server's in-flight request limit using real-time latency signals (such as AIMD, Vegas, or Gradient algorithms derived from Little's Law) instead of fragile static rate limits that fail when downstream latency shifts.
-        prompt_example: "Implement an AIMD/Gradient adaptive concurrency limiter middleware that tracks minimum RTT vs current RTT, smoothly scales max in-flight requests up when healthy, and backs off rapidly when queueing latency spikes."
-      zh-Hant:
-        name: 自適應併發限制
-        summary: 依據即時延遲訊號（如源自利特爾法則的 AIMD、Vegas 或 Gradient 演算法）動態調整伺服器允許的進行中請求上限，取代在下游延遲波動時容易失效的靜態限流值。
-        prompt_example: "請實作 AIMD／Gradient 自適應併發限制（Adaptive Concurrency Limiting）中介軟體：追蹤基準最小 RTT 與即時 RTT，系統健康時緩步提高並發上限，排隊延遲飆升時迅速收縮並回傳 503。"
-      ja:
-        name: 適応型同時実行数制限（Adaptive Concurrency Limiting）
-        summary: 静的なレート上限ではなく、リトルの法則に基づくAIMD・Vegas・Gradientアルゴリズムでリアルタイムのレイテンシ変化から最大同時実行数を動的調整し、過負荷を防ぐ制御手法。
-        prompt_example: "最小RTTと現在RTTを比較するAIMD/Gradient方式の適応型同時実行数制限ミドルウェアを実装し、健全時は上限を緩やかに引き上げ、キュー遅延急増時は急速に引き下げて503を返すようにしてください。"
 
   - id: poison-pill-handling
     term: Poison Pill Handling
@@ -499,33 +352,6 @@ terms:
         summary: 複数リソースをロックする際に決定的な順序（例：アカウントID昇順ソート後に `SELECT ... FOR UPDATE`）を強制し、`lock_timeout` 設定とデッドロックエラー（`40P01`）のリトライを組み合わせて循環待ちを防ぐ設計。
         prompt_example: "`transferFunds(fromAccountId, toAccountId)` のデッドロックを防ぐため、2つのアカウントIDを昇順ソートしてから `SELECT ... FOR UPDATE` でロックし、`SET LOCAL lock_timeout = '3s'` とPostgres `SQLSTATE 40P01` のリトライを実装してください。"
 
-
-  - id: split-brain-syndrome
-    term: Split-Brain & Stale Leader Writes
-    tags:
-      - backend
-      - distributed-systems
-      - concurrency
-      - failure-mode
-    related:
-      - leader-election
-      - distributed-lock
-      - optimistic-locking
-      - chaos-engineering
-    translations:
-      en:
-        name: Split-Brain & Stale Leader Writes
-        summary: A distributed failure mode where a network partition or long GC pause causes two nodes to simultaneously believe they hold leadership or an exclusive lease, issuing conflicting writes that silently corrupt shared state unless storage validates monotonic fencing tokens.
-        prompt_example: "Harden our scheduled billing leader against split-brain and stale leader writes: issue a monotonic fencing epoch from etcd on lease acquisition and reject any DB mutation whose `epoch < current_epoch`."
-      zh-Hant:
-        name: 腦裂與過期主節點寫入
-        summary: 因網路分區或長時間 GC 停頓導致兩個節點同時誤認自己持有主節點身分或獨占租約，進而對共享儲存發起衝突寫入造成資料損毀；必須在儲存層驗證單調遞增的隔離權杖（Fencing Token）才能根治。
-        prompt_example: "請強化帳務排程主節點以防範腦裂與過期主節點寫入：在向 etcd 取得租約時核發單調遞增的 epoch 權杖，並在資料庫寫入端拒絕任何 `epoch < current_epoch` 的過期變更。"
-      ja:
-        name: スプリットブレインと古いリーダーの書き込み
-        summary: ネットワーク分断や長時間GC停止により2つのノードが同時にリーダーまたは排他リース保持者と誤認し、競合する書き込みでデータを破壊する分散障害。ストレージ側で単調増加フェンシングトークンを検証して防ぐ。
-        prompt_example: "課金スケジューラのリーダーをスプリットブレイン対策で堅牢化してください。etcdのリース取得時に単調増加するepochを発行し、`epoch < current_epoch` のDB更新をすべて拒否する条件を追加してください。"
-
   - id: head-of-line-blocking
     term: Head-of-Line (HoL) Blocking
     tags:
@@ -560,7 +386,6 @@ terms:
       - distributed-systems
       - edge-case
     related:
-      - distributed-lock
       - deadline-propagation
       - fake-clock
       - idempotent-background-jobs
@@ -580,7 +405,6 @@ terms:
         summary: 経過時間・タイムアウト・リース期限・分散順序の判定に単調クロックではなくウォールクロック（`Date.now()` 等）を使うことで、NTP時刻補正やノード間時刻ずれ時に負の経過時間や誤った期限切れ・更新上書きが起きる不具合。
         prompt_example: "レートリミッターとリース管理の非単調ウォールクロック依存を監査し、経過時間計測の `Date.now()` を `process.hrtime.bigint()` などの単調クロックへ置換し、分散順序付けには論理シーケンス番号を使ってください。"
 
-
   - id: event-loop-starvation
     term: Event Loop Starvation & Blocking Async Threads
     tags:
@@ -593,8 +417,6 @@ terms:
       - structured-concurrency
       - constant-memory-streaming
       - redos-prevention
-      - cfs-cpu-throttling
-      - liveness-probe-death-spiral
     translations:
       en:
         name: Event Loop Starvation & Blocking Async Threads
@@ -622,8 +444,6 @@ terms:
       - load-shedding
       - bulkhead-pattern
       - priority-queue-pattern
-      - horizontal-pod-autoscaler
-      - cascading-failure-overload
       - ring-buffer-event-queue
     translations:
       en:
@@ -652,7 +472,6 @@ terms:
       - head-of-line-blocking
       - load-shedding
       - bulkhead-pattern
-      - request-criticality-tiers
       - priority-accumulator
     translations:
       en:
@@ -667,57 +486,3 @@ terms:
         name: 優先度キューパターン（Priority Queue）
         summary: 優先度別の複数キューや重み付きポーリングを用いて高SLA・低遅延要件のジョブを低優先バッチ処理より先に実行し、最低枠確保やエイジングで低優先タスクの飢餓も防ぐパターン。
         prompt_example: "単一の通知キューを優先度キューパターンで分割してください。OTPや不正検知アラートを `notifications-high`、マーケティング要約を `notifications-low` へ振り分け、80/20の重み付きポーリングで飢餓を防ぎつつSLAを守ってください。"
-
-  - id: sequential-convoy
-    term: Sequential Convoy Pattern
-    tags:
-      - backend
-      - concurrency
-      - event-driven
-      - distributed-systems
-    related:
-      - competing-consumers
-      - out-of-order-event-delivery
-      - head-of-line-blocking
-      - hot-partition-skew
-      - idempotent-background-jobs
-    translations:
-      en:
-        name: Sequential Convoy Pattern
-        summary: Partition queued messages by entity or session key so related events are processed strictly in FIFO order by one consumer at a time, while unrelated keys scale horizontally in parallel across competing consumers.
-        prompt_example: "Implement the sequential convoy pattern for account ledger events: partition Kafka messages by `account_id` and process each partition sequentially per consumer instance so balance transitions stay ordered per account without blocking other accounts."
-      zh-Hant:
-        name: 循序車隊模式（Sequential Convoy）
-        summary: 依實體鍵或工作階段鍵對佇列訊息進行分區，確保同一群組的關聯事件嚴格按先進先出（FIFO）順序單一處理，同時讓不同群組的訊息可在多個競爭消費者間水平並行處理。
-        prompt_example: "請為帳戶帳本事件實作循序車隊模式（Sequential Convoy）：以 `account_id` 作為 Kafka 分區鍵，讓單一消費者實例對各分區嚴格依序處理餘額變動，同時不阻塞其他帳戶的並行處理。"
-      ja:
-        name: シーケンシャルコンボイパターン（Sequential Convoy）
-        summary: エンティティIDやセッションキー単位でキューをパーティショニングし、関連メッセージ群は厳密なFIFO順序で直列処理しつつ、無関係なキー同士は競合コンシューマー間で水平並列処理するパターン。
-        prompt_example: "口座元帳イベントにシーケンシャルコンボイパターンを実装してください。Kafkaメッセージを `account_id` でパーティショニングし、同一口座内の残高遷移は厳密に順序保証しつつ他口座の処理をブロックしないようにしてください。"
-
-  - id: scheduler-agent-supervisor
-    term: Scheduler Agent Supervisor Pattern
-    tags:
-      - backend
-      - resilience
-      - distributed-systems
-      - architecture
-    related:
-      - saga-pattern
-      - exponential-backoff-jitter
-      - idempotent-background-jobs
-      - dead-letter-queue
-      - deadline-propagation
-    translations:
-      en:
-        name: Scheduler Agent Supervisor Pattern
-        summary: Coordinate multi-step actions across unreliable remote services by separating a stateful Scheduler that dispatches steps, stateless Agents that execute and retry remote calls, and a Supervisor that detects stalled workflows and triggers recovery or compensation.
-        prompt_example: "Refactor our multi-vendor provisioning workflow with the scheduler-agent-supervisor pattern: persist step states in a Scheduler table, run idempotent worker Agents with bounded retries, and add a Supervisor cron that re-queues timed-out steps or triggers rollback."
-      zh-Hant:
-        name: 排程器－代理－監督者模式（Scheduler Agent Supervisor）
-        summary: 將跨不可靠遠端服務的多步驟流程拆分為三個職責：持久化狀態並派發步驟的排程器（Scheduler）、執行並重試遠端呼叫的代理（Agent），以及偵測逾時停滯並觸發恢復或補償的監督者（Supervisor）。
-        prompt_example: "請以排程器－代理－監督者模式重構跨供應商佈建流程：由排程器在資料表持久化各步驟狀態、由具冪等性的代理 worker 執行有上限重試，並由監督者定時掃描逾時步驟以重新派發或觸發補償。"
-      ja:
-        name: スケジューラー・エージェント・スーパーバイザーパターン
-        summary: 不安定なリモートサービスを跨ぐ複数ステップ処理を、状態管理と手順発行を担うスケジューラー、リトライ付きで実行するエージェント、停滞・タイムアウトを検知し復旧や補償を起動するスーパーバイザーの3役割へ分離するパターン。
-        prompt_example: "複数ベンダー連携のプロビジョニング処理をスケジューラー・エージェント・スーパーバイザーパターンで再設計してください。スケジューラーでステップ状態を永続化し、べき等なエージェントが上限付きリトライを実行し、スーパーバイザーがタイムアウト検知時に再投入またはロールバックを起動してください。"

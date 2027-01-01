@@ -22,12 +22,9 @@ tags:
 - [テストデータビルダー (Test Data Builder)](#テストデータビルダー-test-data-builder)
 - [オブジェクトマザー (Object Mother)](#オブジェクトマザー-object-mother)
 - [ページオブジェクトモデル（POM） (Page Object Model (POM))](#ページオブジェクトモデルpom-page-object-model-pom)
-- [スクリーンプレイパターン (Screenplay Pattern)](#スクリーンプレイパターン-screenplay-pattern)
 - [仕様化テスト（キャラクタリゼーションテスト） (Characterization Test)](#仕様化テストキャラクタリゼーションテスト-characterization-test)
 - [承認テスト（Approval Testing） (Approval Testing)](#承認テストapproval-testing-approval-testing)
 - [テーブル駆動テスト (Table-Driven Testing)](#テーブル駆動テスト-table-driven-testing)
-- [ロンドン学派TDD (London School TDD)](#ロンドン学派tdd-london-school-tdd)
-- [シカゴ学派TDD (Chicago School TDD)](#シカゴ学派tdd-chicago-school-tdd)
 - [協調的単体テスト（Sociable Unit Test） (Sociable Unit Test)](#協調的単体テストsociable-unit-test-sociable-unit-test)
 - [孤立的単体テスト（Solitary Unit Test） (Solitary Unit Test)](#孤立的単体テストsolitary-unit-test-solitary-unit-test)
 - [テストハーネス (Test Harness)](#テストハーネス-test-harness)
@@ -89,7 +86,7 @@ tags:
 
 **タグ:** `testing` `bdd` `specification`
 
-**関連用語:** [Arrange-Act-Assert（AAAパターン）](./test-architecture.md#arrange-act-assertaaaパターン-arrange-act-assert-aaa) · [アウトサイドインテスト](./test-architecture.md#アウトサイドインテスト-outside-in-testing) · [スクリーンプレイパターン](./test-architecture.md#スクリーンプレイパターン-screenplay-pattern)
+**関連用語:** [Arrange-Act-Assert（AAAパターン）](./test-architecture.md#arrange-act-assertaaaパターン-arrange-act-assert-aaa) · [アウトサイドインテスト](./test-architecture.md#アウトサイドインテスト-outside-in-testing)
 
 ---
 
@@ -137,23 +134,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `e2e` `ui-automation`
 
-**関連用語:** [スクリーンプレイパターン](./test-architecture.md#スクリーンプレイパターン-screenplay-pattern) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation)
-
----
-
-## スクリーンプレイパターン (Screenplay Pattern)
-
-巨大なPage Objectを避けるため、Actor（利用者）・Ability（能力）・Task（業務操作）・Question（状態確認）の合成でE2Eテストを構築するSOLID指向のアーキテクチャ。
-
-**プロンプト例:**
-
-```text
-複数ロールの承認フローE2Eテストをスクリーンプレイパターン（Screenplay Pattern）にリファクタリングしてください。`Requester` と `Approver` のActor、`SubmitExpense` / `ApproveExpense` タスク、`PendingBalance` クエスチョンに分割してください。
-```
-
-**タグ:** `testing` `e2e` `architecture`
-
-**関連用語:** [ページオブジェクトモデル（POM）](./test-architecture.md#ページオブジェクトモデルpom-page-object-model-pom) · [Given-When-Then記法](./test-architecture.md#given-when-then記法-given-when-then)
+**関連用語:** [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [アクセシブルネームの設計](../frontend/accessibility-engineering.md#アクセシブルネームの設計-accessible-name-computation)
 
 ---
 
@@ -185,7 +166,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `golden-master` `regression`
 
-**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset) · [評価トランスクリプト監査とグレーダー較正（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評価トランスクリプト監査とグレーダー較正transcript-review-eval-transcript-review-grader-calibration)
+**関連用語:** [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [ゴールデン評価データセット](../ai-engineering/evaluation-and-guardrails.md#ゴールデン評価データセット-golden-evaluation-dataset)
 
 ---
 
@@ -205,38 +186,6 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 ---
 
-## ロンドン学派TDD (London School TDD)
-
-境界から外側起点で進め、協調オブジェクトをテストダブルで置き換えることで下位クラス実装前にクリーンなインターフェースと責務分割を設計するモッキスト型TDD。
-
-**プロンプト例:**
-
-```text
-`RefundOrchestrator` をロンドン学派TDD（London School TDD）で実装してください。オーケストレーターの契約から着手し、`PaymentGateway` と `LedgerPort` のモックでインターフェースを設計した後に各実装を作ってください。
-```
-
-**タグ:** `testing` `tdd` `design`
-
-**関連用語:** [シカゴ学派TDD](./test-architecture.md#シカゴ学派tdd-chicago-school-tdd) · [孤立的単体テスト（Solitary Unit Test）](./test-architecture.md#孤立的単体テストsolitary-unit-test-solitary-unit-test) · [アウトサイドインテスト](./test-architecture.md#アウトサイドインテスト-outside-in-testing)
-
----
-
-## シカゴ学派TDD (Chicago School TDD)
-
-ドメイン内部から実オブジェクト同士を協調させて最終状態を検証し、テストダブルは外部I/O境界のみに限定することでリファクタリング耐性を高める古典派TDD。
-
-**プロンプト例:**
-
-```text
-割引計算エンジンをシカゴ学派TDD（Chicago School TDD）で実装してください。`PricingEngine` を実物の `DiscountRule` や `Money` 値オブジェクトと組み合わせてテストし、内部呼び出しではなく最終金額を検証してください。
-```
-
-**タグ:** `testing` `tdd` `design`
-
-**関連用語:** [ロンドン学派TDD](./test-architecture.md#ロンドン学派tdd-london-school-tdd) · [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test)
-
----
-
 ## 協調的単体テスト（Sociable Unit Test） (Sociable Unit Test)
 
 同一プロセス内の実ドメイン協調クラスをそのまま動かし、DBや外部HTTPなどのプロセス外境界だけを差し替える単体テスト。内部構造への過度な結合を防げる。
@@ -249,7 +198,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `unit-testing` `refactoring`
 
-**関連用語:** [孤立的単体テスト（Solitary Unit Test）](./test-architecture.md#孤立的単体テストsolitary-unit-test-solitary-unit-test) · [シカゴ学派TDD](./test-architecture.md#シカゴ学派tdd-chicago-school-tdd) · [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [DDD集約ルートと不変条件境界](../backend/system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [モジュラーモノリス](../backend/system-architecture.md#モジュラーモノリス-modular-monolith)
+**関連用語:** [孤立的単体テスト（Solitary Unit Test）](./test-architecture.md#孤立的単体テストsolitary-unit-test-solitary-unit-test) · [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [DDD集約ルートと不変条件境界](../backend/system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [モジュラーモノリス](../backend/system-architecture.md#モジュラーモノリス-modular-monolith)
 
 ---
 
@@ -265,7 +214,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `unit-testing` `isolation`
 
-**関連用語:** [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [ロンドン学派TDD](./test-architecture.md#ロンドン学派tdd-london-school-tdd)
+**関連用語:** [協調的単体テスト（Sociable Unit Test）](./test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test)
 
 ---
 
@@ -281,7 +230,7 @@ Playwrightの決済フォーム操作とロケーターを `CheckoutPage` のペ
 
 **タグ:** `testing` `infrastructure` `automation`
 
-**関連用語:** [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [長時間実行エージェントハーネス（Agent Harness）](../ai-engineering/agent-workflows.md#長時間実行エージェントハーネスagent-harness-long-running-agent-harness) · [内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス）](../devops/deployment-and-release.md#内部開発者プラットフォームプラットフォームエンジニアリングゴールデンパス-internal-developer-platform-platform-engineering-golden-paths)
+**関連用語:** [密閉テスト（Hermetic Test）](./test-architecture.md#密閉テストhermetic-test-hermetic-test) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [長時間実行エージェントハーネス（Agent Harness）](../ai-engineering/agent-workflows.md#長時間実行エージェントハーネスagent-harness-long-running-agent-harness)
 
 ---
 
@@ -297,7 +246,7 @@ Webhook統合テストを完全に密閉テスト（Hermetic Test）化してく
 
 **タグ:** `testing` `determinism` `ci`
 
-**関連用語:** [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [ハーメティックビルド](../devops/ci-cd-pipelines.md#ハーメティックビルド-hermetic-build) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner)
+**関連用語:** [テストハーネス](./test-architecture.md#テストハーネス-test-harness) · [テストフィクスチャ分離](./test-architecture.md#テストフィクスチャ分離-test-fixture-isolation) · [テスティングトロフィー](./test-architecture.md#テスティングトロフィー-testing-trophy) · [エフェメラルCIランナー](../devops/ci-cd-pipelines.md#エフェメラルciランナー-ephemeral-ci-runner)
 
 ---
 
@@ -345,7 +294,7 @@ HTTPエンドポイントからバリデーション、ドメインロジック�
 
 **タグ:** `testing` `tdd` `acceptance`
 
-**関連用語:** [Given-When-Then記法](./test-architecture.md#given-when-then記法-given-when-then) · [ロンドン学派TDD](./test-architecture.md#ロンドン学派tdd-london-school-tdd) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing)
+**関連用語:** [Given-When-Then記法](./test-architecture.md#given-when-then記法-given-when-then) · [バーティカルスライステスト](./test-architecture.md#バーティカルスライステスト-vertical-slice-testing)
 
 ---
 
@@ -393,7 +342,7 @@ UI層のすぐ下（プレゼンター、コントローラー、アプリケー
 
 **タグ:** `testing` `integration` `boundary`
 
-**関連用語:** [ブロードスタックテスト](./test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](./test-architecture.md#コンポーネントテスト-component-test) · [一時テストコンテナ（Testcontainers）](./test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
+**関連用語:** [ブロードスタックテスト](./test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](./test-architecture.md#コンポーネントテスト-component-test) · [ネットワーク層インターセプトモック](./test-doubles-and-isolation.md#ネットワーク層インターセプトモック-network-interception-mocking) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [シフトレフト品質ゲート](../devops/ci-cd-pipelines.md#シフトレフト品質ゲート-shift-left-pipeline-quality-gates)
 
 ---
 

@@ -107,7 +107,7 @@ AIやセルオートマトンの更新順序依存バグを解消するため、
 
 **タグ:** `game-dev` `architecture` `data-driven`
 
-**関連用語:** [エンティティ・コンポーネント・システム（ECS）](./mechanics.md#エンティティコンポーネントシステムecs-entity-component-system-ecs) · [フライウェイト（固有状態と外部状態の分離）](./engine-architecture.md#フライウェイト固有状態と外部状態の分離-flyweight-intrinsicextrinsic-split) · [サブクラスサンドボックス・パターン](./engine-architecture.md#サブクラスサンドボックスパターン-subclass-sandbox-pattern) · [リレーショナル×JSONBハイブリッドスキーマ](../backend/database-modeling.md#リレーショナルjsonbハイブリッドスキーマ-hybrid-relational-jsonb-schema)
+**関連用語:** [エンティティ・コンポーネント・システム（ECS）](./mechanics.md#エンティティコンポーネントシステムecs-entity-component-system-ecs) · [フライウェイト（固有状態と外部状態の分離）](./engine-architecture.md#フライウェイト固有状態と外部状態の分離-flyweight-intrinsicextrinsic-split) · [サブクラスサンドボックス・パターン](./engine-architecture.md#サブクラスサンドボックスパターン-subclass-sandbox-pattern)
 
 ---
 

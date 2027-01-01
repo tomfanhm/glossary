@@ -140,7 +140,6 @@ terms:
       - skip-navigation-link
       - forced-colors-mode
       - keyboard-flow-and-focus-visibility
-      - state-layer-overlays
     translations:
       en:
         name: "`:focus-visible` Focus Ring Styling"
@@ -190,7 +189,6 @@ terms:
       - accessible-name-computation
       - accessibility-conformance-testing
       - adaptive-navigation-rail
-      - supporting-pane-layout
     translations:
       en:
         name: Semantic Landmark Regions
@@ -238,7 +236,6 @@ terms:
       - accessibility
       - aria
     related:
-      - compound-components
       - accessible-name-computation
       - progressive-disclosure
     translations:
@@ -313,9 +310,6 @@ terms:
       - focus-visible-styling
       - color-independent-signifiers
       - semantic-color-system
-      - state-layer-overlays
-      - dynamic-color-tonal-palettes
-      - tonal-elevation-surfaces
     translations:
       en:
         name: Forced Colors & High Contrast Support
@@ -487,7 +481,6 @@ terms:
       - keyboard
     related:
       - roving-tabindex
-      - compound-components
       - accessible-name-computation
       - keyboard-flow-and-focus-visibility
       - progressive-disclosure

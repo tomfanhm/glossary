@@ -167,7 +167,7 @@ Run our multi-hour research agent on a durable execution engine (such as Tempora
 
 **Tags:** `ai-engineering` `agents` `reliability`
 
-**Related Terms:** [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Saga Pattern (Orchestration & Choreography)](../backend/system-architecture.md#saga-pattern-orchestration-choreography) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
+**Related Terms:** [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Idempotent Tool Design](./agent-workflows.md#idempotent-tool-design) · [Typed State Graph](./agent-workflows.md#typed-state-graph) · [Idempotent Background Jobs & Checkpointing](../backend/concurrency-resilience.md#idempotent-background-jobs-checkpointing)
 
 ---
 
@@ -279,7 +279,7 @@ Implement a loop guard in the agent runner that enforces `max_steps: 12`, `max_c
 
 **Tags:** `ai-engineering` `agents` `safety` `cost`
 
-**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget)
+**Related Terms:** [ReAct Loop](./agent-workflows.md#react-loop) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation)
 
 ---
 
@@ -423,4 +423,4 @@ Add an effort-scaling budget to our research orchestrator: classify queries into
 
 **Tags:** `ai-engineering` `agents` `workflows` `cost`
 
-**Related Terms:** [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation) · [Service Level Objective (SLO)](../devops/observability-and-sre.md#service-level-objective-slo)
+**Related Terms:** [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Timeout & Deadline Propagation](../backend/concurrency-resilience.md#timeout-deadline-propagation)

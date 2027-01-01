@@ -43,7 +43,6 @@ terms:
       - anti-pattern
     related:
       - prompt-caching
-      - kv-cache
       - time-to-first-token
     translations:
       en:
@@ -200,7 +199,6 @@ terms:
       - principle-of-least-privilege
       - confused-deputy-problem
       - broken-function-level-authorization
-      - oauth-token-exchange
     translations:
       en:
         name: Confused Deputy in Agent Tooling
@@ -275,7 +273,6 @@ terms:
     related:
       - semantic-chunking
       - parent-document-retrieval
-      - late-chunking
       - contextual-retrieval
     translations:
       en:
@@ -327,8 +324,6 @@ terms:
     related:
       - embedding-drift
       - acl-aware-retrieval
-      - change-data-capture
-      - read-replica-routing
     translations:
       en:
         name: Stale Index & Source-of-Truth Skew
@@ -402,7 +397,6 @@ terms:
     related:
       - eval-golden-dataset
       - eval-gated-ci
-      - shadow-evaluation-llm
     translations:
       en:
         name: Prompt Overfitting & Eval Contamination
@@ -456,9 +450,7 @@ terms:
       - token-budgeting
       - loop-guard
       - orchestrator-workers
-      - retry-budget
       - rate-limiting
-      - metastable-failure
       - bulkhead-pattern
     translations:
       en:
@@ -487,7 +479,6 @@ terms:
       - tool-sandboxing
       - principle-of-least-privilege
       - fail-closed-authorization
-      - oauth-token-exchange
     translations:
       en:
         name: Excessive Agency (OWASP LLM06)
@@ -540,8 +531,6 @@ terms:
       - unbounded-fanout-cost-explosion
       - token-budgeting
       - rate-limiting
-      - graphql-query-depth-limiting
-      - resource-requests-and-limits
     translations:
       en:
         name: Unbounded Consumption & Denial of Wallet (OWASP LLM10)
@@ -556,34 +545,6 @@ terms:
         summary: レート・トークン制限のないLLMエンドポイントに対し、巨大入力や長文誘発プロンプト・高頻度リクエストを送りつけることで、計算資源の枯渇と深刻な従量課金スパイクを引き起こす障害・攻撃モード。
         prompt_example: "公開AIチャットAPIをOWASP LLM10のDenial of Walletから保護してください。ユーザー単位のスライディングウィンドウ・トークン上限を設け、トークン化前に最大バイト数と `max_tokens` を制限し、課金サーキットブレーカーと高コスト推論ルートの認証必須化を実装してください。"
 
-  - id: data-and-model-poisoning
-    term: Data & Model Poisoning (OWASP LLM04)
-    tags:
-      - ai-engineering
-      - security
-      - data
-      - failure-modes
-    related:
-      - indirect-prompt-injection
-      - vector-and-embedding-security
-      - eval-golden-dataset
-      - threat-modeling-stride
-      - tamper-evident-audit-log
-      - quarantine-pattern
-    translations:
-      en:
-        name: Data & Model Poisoning (OWASP LLM04)
-        summary: Malicious or accidental contamination of pre-training corpora, fine-tuning datasets, or RAG knowledge bases that plants backdoors, sleeper triggers, or targeted factual corruption into model outputs.
-        prompt_example: "Add data-poisoning defenses to our fine-tuning and RAG ingestion pipelines: require cryptographic provenance checks on training datasets, quarantine untrusted user-submitted documents before indexing, and run trigger-sensitivity evals before promoting any fine-tuned checkpoint."
-      zh-Hant:
-        name: 資料與模型下毒（OWASP LLM04）
-        summary: 透過惡意或意外污染預訓練語料、微調資料集或 RAG 知識庫，在模型行為中植入後門、休眠觸發條件或蓄意事實扭曲的安全威脅。
-        prompt_example: "請為微調與 RAG 匯入管線加入資料下毒（Data & Model Poisoning）防禦：對訓練資料集執行來源雜湊驗證、在索引前隔離未經審核的使用者提交文件，並在釋出任何微調權重前執行觸發詞敏感度評估。"
-      ja:
-        name: データおよびモデルポイズニング（OWASP LLM04）
-        summary: 事前学習コーパス・ファインチューニング用データセット・RAG知識ベースに悪意あるデータを混入させ、バックドアや特定トリガーによる誤動作・意図的な誤情報生成を仕込む攻撃モード。
-        prompt_example: "ファインチューニングとRAG取り込みパイプラインにデータポイズニング対策を追加してください。学習データの出所ハッシュ検証を必須化し、未検証ユーザー投稿文書をインデックス前に隔離し、微調整チェックポイント昇格前にトリガー感度評価を実行してください。"
-
   - id: llm-supply-chain-tampering
     term: LLM Supply Chain Vulnerabilities (OWASP LLM03)
     tags:
@@ -594,9 +555,7 @@ terms:
     related:
       - model-context-protocol
       - tool-sandboxing
-      - sbom
       - dependency-pinning-lockfile
-      - artifact-signing
       - image-digest-pinning
     translations:
       en:

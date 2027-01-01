@@ -24,7 +24,6 @@ terms:
       - prompt-injection-defense
       - model-context-protocol
       - premature-permission-wall
-      - policy-as-code-admission
       - excessive-agency
     translations:
       en:
@@ -51,9 +50,7 @@ terms:
       - row-level-security
       - content-security-policy
       - prompt-injection-defense
-      - gatekeeper-pattern
       - system-prompt-leakage
-      - udp-packet-amplification-vulnerability
     translations:
       en:
         name: Defense in Depth
@@ -68,34 +65,6 @@ terms:
         summary: "ネットワーク・アプリケーション・データベース・ランタイムの各境界に独立したセキュリティ制御を重層配置し、単一のバグや設定ミスによる全面侵害を防ぐ設計思想。"
         prompt_example: "多層防御（Defense in Depth）でマルチテナントデータ保護を設計してください。APIミドルウェアでのJWTテナント認可、全リポジトリクエリの `tenant_id` 絞り込み、DB層でのPostgreSQL RLS、機密カラムのテナント別KMS暗号化を組み合わせてください。"
 
-  - id: sbom
-    term: Software Bill of Materials (SBOM)
-    tags:
-      - security
-      - supply-chain
-      - compliance
-    related:
-      - dependency-pinning-lockfile
-      - binary-authorization-admission
-      - sast-dast-pipeline
-      - image-digest-pinning
-      - shift-left-pipeline-checks
-      - build-release-run-separation
-      - llm-supply-chain-tampering
-    translations:
-      en:
-        name: Software Bill of Materials (SBOM)
-        summary: "Generate a machine-readable inventory (CycloneDX or SPDX) of every direct and transitive package, OS library, and exact version in a build artifact so zero-day vulnerabilities can be triaged in seconds."
-        prompt_example: "Add SBOM generation to our release CI workflow using Syft to emit a CycloneDX JSON SBOM for both the Node.js application and Docker image, attach it as a release artifact, and scan it with Grype to fail builds on critical CVEs."
-      zh-Hant:
-        name: 軟體物料清單（SBOM）
-        summary: "為每次建置產出機器可讀的 CycloneDX 或 SPDX 清單，完整記錄所有直接與間接相依套件、作業系統函式庫與精確版本，讓零日漏洞發生時能在數秒內完成盤點。"
-        prompt_example: "請在發佈 CI 流程中加入 Syft，為 Node.js 應用程式與 Docker 映像檔產生 CycloneDX JSON 格式的軟體物料清單（SBOM），隨發佈成品一併封存，並使用 Grype 掃描以在出現 Critical CVE 時中斷建置。"
-      ja:
-        name: ソフトウェア部品表（SBOM）
-        summary: "ビルド成果物に含まれる直接・間接依存パッケージやOSライブラリと厳密なバージョンをCycloneDX/SPDX形式で出力し、ゼロデイ脆弱性発生時の影響調査を即座に行えるようにする仕組み。"
-        prompt_example: "リリースCIにSyftを組み込み、Node.jsアプリとDockerイメージのCycloneDX JSON形式SBOMを生成してリリース成果物に添付し、GrypeでスキャンしてCritical CVE検出時にビルドを失敗させてください。"
-
   - id: dependency-pinning-lockfile
     term: Strict Lockfile & Hash Pinning
     tags:
@@ -103,10 +72,8 @@ terms:
       - supply-chain
       - ci-cd
     related:
-      - sbom
       - dependency-confusion-defense
       - supply-chain-action-pinning
-      - hermetic-build
       - pipeline-artifact-caching
       - shift-left-pipeline-checks
       - llm-supply-chain-tampering
@@ -136,7 +103,6 @@ terms:
       - principle-of-least-privilege
       - non-root-container
       - tool-sandboxing
-      - ebpf-kernel-observability
     translations:
       en:
         name: Seccomp & Linux Capabilities Dropping
@@ -176,33 +142,6 @@ terms:
         summary: "信頼できないデータに対して実行可能なオブジェクトデシリアライザ（`pickle`・`yaml.load`・Java `ObjectInputStream` 等）を一切使わず、JSON/Protobuf等のデータ専用形式と厳格なスキーマ・深度制限を適用する対策。"
         prompt_example: "全ペイロードパーサーとジョブキューの安全でないデシリアライズを監査してください。`pickle` や `yaml.load` を `json` や `yaml.safe_load` へ置き換え、厳格なスキーマ検証と最大ネスト深度（16）制限を強制してください。"
 
-  - id: binary-authorization-admission
-    term: Binary Authorization & Admission Control
-    tags:
-      - security
-      - supply-chain
-      - zero-trust
-    related:
-      - sbom
-      - digital-signature-ed25519
-      - supply-chain-action-pinning
-      - artifact-signing
-      - mutable-tag-dependency-drift
-      - policy-as-code-admission
-    translations:
-      en:
-        name: Binary Authorization & Admission Control
-        summary: "Enforce cryptographic deployment gates at cluster admission time (via Kyverno, OPA Gatekeeper, or cloud Binary Authorization) so only attested, vulnerability-scanned, digest-pinned artifacts can ever run in production."
-        prompt_example: "Write a Kyverno `ClusterPolicy` enforcing Binary Authorization in production namespaces: require container images to be pinned by `@sha256:` digest, verify their keyless Sigstore Cosign signature against our GitHub OIDC issuer, and block any image lacking a passing CVE attestation."
-      zh-Hant:
-        name: 二進位授權與准入控制（Binary Authorization）
-        summary: "在叢集准入階段透過 Kyverno、OPA Gatekeeper 或雲端 Binary Authorization 實施加密驗證關卡，確保只有經過簽章證明、漏洞掃描通過且以摘要釘選的成品才能在正式環境執行。"
-        prompt_example: "請撰寫一套用於正式環境命名空間的 Kyverno `ClusterPolicy` 落實二進位授權（Binary Authorization）：要求容器映像檔必須以 `@sha256:` 摘要釘選、針對我們的 GitHub OIDC 發行者驗證無金鑰 Sigstore Cosign 簽章，並阻擋缺少 CVE 掃描證明的映像檔。"
-      ja:
-        name: バイナリ認可とアドミッション制御
-        summary: "クラスタへのデプロイ時点（Kyverno・OPA Gatekeeper・Binary Authorization）で暗号署名・脆弱性スキャン証明・ダイジェスト固定を強制検証し、未検証の成果物が本番起動するのを防ぐ制御。"
-        prompt_example: "本番名前空間向けにバイナリ認可（Binary Authorization）を強制するKyverno `ClusterPolicy` を作成してください。`@sha256:` ダイジェスト固定と自社GitHub OIDC発行者に対するキーレスSigstore Cosign署名を必須とし、CVEスキャン証明のないイメージを拒否してください。"
-
   - id: sast-dast-pipeline
     term: SAST & DAST Security Gates
     tags:
@@ -210,9 +149,7 @@ terms:
       - devsecops
       - ci-cd
     related:
-      - sbom
       - secret-scanning-precommit
-      - threat-modeling-stride
       - shift-left-pipeline-checks
       - red-teaming-llm
     translations:
@@ -241,7 +178,6 @@ terms:
       - audit-log-table
       - double-entry-ledger
       - log-stream-stdout-decoupling
-      - data-and-model-poisoning
     translations:
       en:
         name: Tamper-Evident Audit Logging
@@ -256,33 +192,6 @@ terms:
         summary: "ログイン・権限変更・シークレット参照・データ出力などの重要イベントを追記専用かつハッシュチェーン化またはWORM（`S3 Object Lock`）保護されたストアへ保存し、侵害後の証跡隠滅を防ぐ仕組み。"
         prompt_example: "`{ timestamp, actorId, tenantId, action, resourceId, ip, outcome, prevHash, entryHash }` をSHA-256ハッシュチェーンで連結する追記専用監査ログサービスを実装し、ComplianceモードのS3 Object Lockバケットへアーカイブしてください。"
 
-  - id: zero-trust-networking
-    term: Zero-Trust Service-to-Service Networking
-    tags:
-      - security
-      - network
-      - zero-trust
-    related:
-      - mtls
-      - egress-filtering
-      - defense-in-depth
-      - kubernetes-network-policy
-      - sidecar-pattern
-      - ebpf-kernel-observability
-    translations:
-      en:
-        name: Zero-Trust Service-to-Service Networking
-        summary: "Never trust traffic simply because it originates inside the VPC or cluster; authenticate and authorize every internal service call using mTLS/SPIFFE identities and explicit default-deny network policies."
-        prompt_example: "Enforce Zero-Trust networking in our Kubernetes namespace: apply a default-deny `NetworkPolicy` for all ingress and egress, add explicit pod-selector allow rules only for documented service dependencies, and require strict mTLS via service mesh `PeerAuthentication`."
-      zh-Hant:
-        name: 零信任服務間網路（Zero-Trust Networking）
-        summary: "絕不因流量來自內部 VPC 或叢集而預設信任；透過 mTLS／SPIFFE 身分驗證與預設拒絕的網路政策，對每一次微服務間呼叫進行明確的身分驗證與授權。"
-        prompt_example: "請在 Kubernetes 命名空間落實零信任服務間網路（Zero-Trust Networking）：套用預設拒絕所有入站與出站流量的 `NetworkPolicy`，僅為已文件化的服務相依關係建立明確的 Pod 選擇器白名單，並透過服務網格 `PeerAuthentication` 強制嚴格 mTLS。"
-      ja:
-        name: ゼロトラストサービス間ネットワーキング
-        summary: "VPCやクラスタ内部の通信であっても暗黙に信頼せず、mTLS/SPIFFEによるワークロードID検証とデフォルト拒否のネットワークポリシーで全サービス間呼び出しを明示的に認証・認可する設計。"
-        prompt_example: "Kubernetes名前空間にゼロトラストネットワーキングを適用してください。全Ingress/Egressをデフォルト拒否する `NetworkPolicy` を配置し、文書化された依存関係のみPodセレクタで許可し、サービスメッシュの `PeerAuthentication` で厳格mTLSを強制してください。"
-
   - id: egress-filtering
     term: Network Egress Filtering
     tags:
@@ -290,9 +199,7 @@ terms:
       - network
       - hardening
     related:
-      - zero-trust-networking
       - ssrf-prevention
-      - kubernetes-network-policy
       - ephemeral-ci-runner
       - tool-sandboxing
     translations:
@@ -336,31 +243,6 @@ terms:
         summary: "ユーザー定義プラグインやAI生成コードをNode.jsの `vm` や `eval` ではなく、Firecracker・gVisor・WebAssembly（WASI）・独立V8 Isolateなどの強固な隔離環境でCPU/メモリ/時間制限・無ネットワークで実行する手法。"
         prompt_example: "ユーザースクリプト実行基盤のNode.js `vm.runInNewContext` を廃止し、WebAssembly（WASI）またはgVisor上の隔離ワーカーへ置き換えてください。CPU 50ms制限・メモリ32MB上限・FS/ネットワーク遮断を強制し、境界間はJSONデータのみ受け渡してください。"
 
-  - id: threat-modeling-stride
-    term: STRIDE Threat Modeling
-    tags:
-      - security
-      - architecture
-      - threat-modeling
-    related:
-      - defense-in-depth
-      - sast-dast-pipeline
-      - red-teaming-llm
-      - data-and-model-poisoning
-    translations:
-      en:
-        name: STRIDE Threat Modeling
-        summary: "Systematically analyze trust boundaries and data-flow diagrams against Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege before writing code."
-        prompt_example: "Before implementing our webhook and billing architecture, perform a STRIDE threat model across every trust boundary (browser -> API, API -> Postgres, API -> Stripe, worker -> user webhook URL) and list concrete mitigations and regression test cases for each identified threat."
-      zh-Hant:
-        name: STRIDE 威脅建模（Threat Modeling）
-        summary: "在動手寫程式前，針對系統資料流圖與信任邊界逐一盤點偽冒（Spoofing）、竄改（Tampering）、否認（Repudiation）、資訊洩漏、阻斷服務與權限提升六大威脅並規劃具體緩解措施。"
-        prompt_example: "請在實作 Webhook 與帳務架構前，針對每條信任邊界（瀏覽器→API、API→Postgres、API→Stripe、背景工作→使用者 Webhook URL）執行 STRIDE 威脅建模，並為每項威脅列出具體防禦實作與回歸測試案例。"
-      ja:
-        name: STRIDE脅威モデリング
-        summary: "実装着手前にデータフロー図と信頼境界に対して、なりすまし・改ざん・否認・情報漏洩・サービス拒否・権限昇格の6分類で体系的に脅威を洗い出し対策を設計する手法。"
-        prompt_example: "Webhookおよび課金アーキテクチャの実装前に、すべての信頼境界（ブラウザ→API、API→Postgres、API→Stripe、ワーカー→外部Webhook URL）でSTRIDE脅威モデリングを実施し、各脅威への具体的対策と回帰テスト要件を洗い出してください。"
-
   - id: security-txt-responsible-disclosure
     term: Vulnerability Disclosure & security.txt
     tags:
@@ -392,7 +274,6 @@ terms:
       - packages
     related:
       - dependency-pinning-lockfile
-      - sbom
       - mutable-tag-dependency-drift
     translations:
       en:
@@ -416,7 +297,6 @@ terms:
       - denial-of-service
     related:
       - rate-limiting
-      - graphql-query-depth-limiting
       - event-loop-starvation
     translations:
       en:
@@ -439,7 +319,6 @@ terms:
       - ci-cd
       - supply-chain
     related:
-      - binary-authorization-admission
       - short-lived-credentials
       - principle-of-least-privilege
       - oidc-workload-identity
@@ -487,33 +366,6 @@ terms:
         summary: "信頼できないHTML→PDF・SVG・Office・画像・動画変換エンジン（Headless Chromium・ImageMagick・Ghostscript・FFmpeg等）を、外部通信遮断・ローカルファイル参照無効・厳格なCPU/メモリ/時間上限付きの一時サンドボックスへ隔離し、SSRFやパーサーRCEを防ぐ手法。"
         prompt_example: "HTML→PDF生成と画像処理ワーカーをサンドボックス化してください。Headless ChromiumとImageMagickを外部通信・メタデータ遮断の一時コンテナで実行し、リクエスト遮断と厳格な `policy.xml` で `file://`・外部URL取得を禁止し、読み取り専用ルートFSと10秒タイムアウト・512MB上限を強制してください。"
 
-  - id: grpc-message-and-stream-hardening
-    term: gRPC Transport, Message-Size & Stream Hardening
-    tags:
-      - security
-      - grpc
-      - api
-    related:
-      - mtls
-      - fail-closed-authorization
-      - grpc-streaming
-      - rate-limiting
-      - deadline-propagation
-      - backpressure
-    translations:
-      en:
-        name: gRPC Transport, Message-Size & Stream Hardening
-        summary: "Harden gRPC services beyond standard HTTP middleware by enforcing TLS/mTLS, applying fail-closed authentication and authorization interceptors to both unary and streaming RPCs, capping `MaxRecvMsgSize` and concurrent streams, validating Protobuf payloads, and disabling server reflection in production."
-        prompt_example: "Harden our gRPC server setup: enforce mTLS, attach both unary and stream server interceptors that verify caller identity and per-method authorization, cap `MaxRecvMsgSize` at 2 MB and `MaxConcurrentStreams` at 100, require deadlines on all RPCs, validate incoming Protobuf messages with `protovalidate`, and disable gRPC reflection outside development."
-      zh-Hant:
-        name: gRPC 傳輸、訊息大小與串流強化
-        summary: "針對無法直接套用傳統 HTTP WAF 的 gRPC 服務，強制啟用 TLS／mTLS、為單次呼叫（Unary）與串流（Streaming）RPC 皆掛載預設拒絕的驗證授權攔截器、限制 `MaxRecvMsgSize` 與並發串流數、驗證 Protobuf 結構並於正式環境停用 Reflection。"
-        prompt_example: "請強化 gRPC 伺服器設定：強制啟用 mTLS、為 Unary 與 Stream 攔截器皆加上呼叫端身分與方法層級授權檢查、將 `MaxRecvMsgSize` 限制為 2 MB 且 `MaxConcurrentStreams` 限制為 100、強制所有 RPC 設定 Deadline、以 `protovalidate` 驗證 Protobuf 訊息，並於正式環境停用 Reflection。"
-      ja:
-        name: gRPCトランスポート・メッセージサイズ・ストリーム強化
-        summary: "従来のHTTP WAFが効かないgRPCサービスに対し、TLS/mTLSの強制、UnaryとStreaming両方のフェイルクローズ認可インターセプタ、`MaxRecvMsgSize`・同時ストリーム数上限、Protobuf検証、本番環境でのリフレクション無効化を徹底する手法。"
-        prompt_example: "gRPCサーバーをハードニングしてください。mTLSを強制し、Unary・Stream両方のインターセプタで呼び出し元認証とメソッド単位の認可を検証し、`MaxRecvMsgSize` を2MB・`MaxConcurrentStreams` を100に制限し、全RPCにデッドラインと `protovalidate` 検証を必須化、本番ではリフレクションを無効化してください。"
-
   - id: credential-stuffing-and-bot-mitigation
     term: Credential Stuffing & Automated Abuse Defense
     tags:
@@ -525,7 +377,6 @@ terms:
       - k-anonymity-breached-password-check
       - webauthn-passkeys
       - rate-limiting
-      - ingress-gateway-routing
     translations:
       en:
         name: Credential Stuffing & Automated Abuse Defense
@@ -539,30 +390,3 @@ terms:
         name: クレデンシャルスタッフィングおよび自動化悪用対策
         summary: "分散型ボットネットによるリスト型攻撃に対し、アカウント・IP・サブネット単位のスライディングウィンドウ制限、段階的遅延、漏洩パスワード検査、TLS/クライアント指紋分析、MFA/パスキーを多層適用し、正規ユーザーのロックアウトDoSを避けつつ防御する設計。"
         prompt_example: "`POST /auth/login` に多層クレデンシャルスタッフィング対策を実装してください。永久ロックアウトを避けて `(ip, subnet, normalized_email)` 単位のスライディングウィンドウ制限と指数バックオフを適用し、異常なASN・端末指紋ではMFA/WebAuthnを要求し、k-匿名性漏洩パスワード拒否と構造化メトリクスを追加してください。"
-
-  - id: virtual-patching-waf-rules
-    term: Virtual Patching & Compensating Edge Controls
-    tags:
-      - security
-      - waf
-      - incident-response
-    related:
-      - defense-in-depth
-      - sast-dast-pipeline
-      - http-security-headers
-      - gatekeeper-pattern
-      - ingress-gateway-routing
-      - zero-downtime-deployment
-    translations:
-      en:
-        name: Virtual Patching & Compensating Edge Controls
-        summary: "Deploy a targeted, temporary inspection rule at the WAF, API gateway, or reverse proxy to block exploitation of a newly disclosed vulnerability immediately while the permanent code fix is engineered and rolled out—always paired with an expiration ticket so temporary rules do not accumulate as permanent debt."
-        prompt_example: "Draft a scoped virtual patch rule for our Cloudflare WAF / Envoy edge proxy to block active exploitation of CVE-YYYY-NNNN on `/api/v1/export` (rejecting requests with malformed `template` parameters matching the exploit signature), run it first in `log` mode with synthetic exploit tests before switching to `block`, and attach an expiration date tied to the root-cause patch PR."
-      zh-Hant:
-        name: 虛擬修補與邊緣補償控制
-        summary: "在根本程式碼修補尚未完成測試與部署前，於 WAF、API 閘道或反向代理迅速部署具針對性的臨時檢查規則以即時阻斷新揭露漏洞（CVE）的利用，並強制綁定到期追蹤工單以避免臨時規則永久堆積。"
-        prompt_example: "請為 Cloudflare WAF／Envoy 邊緣代理撰寫精準的虛擬修補規則，針對 `/api/v1/export` 攔截符合 CVE-YYYY-NNNN 攻擊特徵的異常 `template` 參數：先以 `log` 模式搭配合成攻擊測試驗證無誤報後再切換為 `block`，並標註與根因修補 PR 關聯的移除期限。"
-      ja:
-        name: 仮想パッチとエッジ補償統制
-        summary: "新規公表された脆弱性（CVE）の根本修正を開発・検証・展開する間、WAF・APIゲートウェイ・リバースプロキシへ限定的な一時検査ルールを即時適用して悪用を遮断し、必ず失効チケットを紐付けて技術的負債化を防ぐ運用手法。"
-        prompt_example: "`/api/v1/export` のCVE-YYYY-NNNN悪用を遮断するCloudflare WAF／Envoy向け仮想パッチルールを作成してください。攻撃シグネチャに合致する不正 `template` パラメータをまず `log` モードと擬似攻撃テストで検証してから `block` へ切り替え、根本修正PRに紐づく削除期限を付与してください。"

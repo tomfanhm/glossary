@@ -26,11 +26,9 @@ tags:
 - [クエリ拡張・マルチクエリ検索 (Query Expansion & Multi-Query Retrieval)](#クエリ拡張マルチクエリ検索-query-expansion-multi-query-retrieval)
 - [メタデータ事前フィルタリング (Metadata Pre-Filtering)](#メタデータ事前フィルタリング-metadata-pre-filtering)
 - [最大周辺関連性（MMR） (Maximal Marginal Relevance (MMR))](#最大周辺関連性mmr-maximal-marginal-relevance-mmr)
-- [レイトチャンキング（Late Chunking） (Late Chunking)](#レイトチャンキングlate-chunking-late-chunking)
 - [コンテキスト圧縮抽出（Contextual Compression） (Contextual Compression)](#コンテキスト圧縮抽出contextual-compression-contextual-compression)
 - [引用グラウンディング (Citation Grounding)](#引用グラウンディング-citation-grounding)
 - [エージェンティックRAG（Agentic RAG） (Agentic RAG)](#エージェンティックragagentic-rag-agentic-rag)
-- [GraphRAG](#graphrag)
 - [埋め込みドリフトと再インデックス戦略 (Embedding Drift & Index Re-indexing)](#埋め込みドリフトと再インデックス戦略-embedding-drift-index-re-indexing)
 - [近似最近傍（ANN）インデックス (Approximate Nearest Neighbor (ANN) Index)](#近似最近傍annインデックス-approximate-nearest-neighbor-ann-index)
 - [権限対応検索（ACL-Aware Retrieval） (ACL-Aware Retrieval)](#権限対応検索acl-aware-retrieval-acl-aware-retrieval)
@@ -99,7 +97,7 @@ BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位�
 
 **タグ:** `ai-engineering` `rag` `indexing`
 
-**関連用語:** [親ドキュメント検索](./rag-and-retrieval.md#親ドキュメント検索-parent-document-retrieval) · [レイトチャンキング（Late Chunking）](./rag-and-retrieval.md#レイトチャンキングlate-chunking-late-chunking) · [コンテキスト付与型検索（Contextual Retrieval）](./rag-and-retrieval.md#コンテキスト付与型検索contextual-retrieval-contextual-retrieval)
+**関連用語:** [親ドキュメント検索](./rag-and-retrieval.md#親ドキュメント検索-parent-document-retrieval) · [コンテキスト付与型検索（Contextual Retrieval）](./rag-and-retrieval.md#コンテキスト付与型検索contextual-retrieval-contextual-retrieval)
 
 ---
 
@@ -131,7 +129,7 @@ BM25上位50件と密ベクトル検索上位50件を `k = 60` の相互順位�
 
 **タグ:** `ai-engineering` `rag` `indexing`
 
-**関連用語:** [ハイブリッド検索](./rag-and-retrieval.md#ハイブリッド検索-hybrid-search) · [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching) · [レイトチャンキング（Late Chunking）](./rag-and-retrieval.md#レイトチャンキングlate-chunking-late-chunking)
+**関連用語:** [ハイブリッド検索](./rag-and-retrieval.md#ハイブリッド検索-hybrid-search) · [プロンプトキャッシュ](./llm-integration.md#プロンプトキャッシュ-prompt-caching)
 
 ---
 
@@ -199,22 +197,6 @@ Qdrant検索クエリを更新し、上位K件取得後の後フィルタでは�
 
 ---
 
-## レイトチャンキング（Late Chunking） (Late Chunking)
-
-長文コンテキスト対応の埋め込みモデルに文書全体を通して全トークンが文書全体の文脈を参照した後に、チャンク境界ごとにプーリングして代名詞や照応関係を保持する手法。
-
-**プロンプト例:**
-
-```text
-技術仕様書の埋め込み処理を8k対応モデルのレイトチャンキング（Late Chunking）へ変更してください。章全体のトークン表現を先に計算してから段落スパンごとにプーリングし、指示語の文脈を保持してください。
-```
-
-**タグ:** `ai-engineering` `rag` `indexing`
-
-**関連用語:** [セマンティックチャンキング](./rag-and-retrieval.md#セマンティックチャンキング-semantic-chunking) · [コンテキスト付与型検索（Contextual Retrieval）](./rag-and-retrieval.md#コンテキスト付与型検索contextual-retrieval-contextual-retrieval)
-
----
-
 ## コンテキスト圧縮抽出（Contextual Compression） (Contextual Compression)
 
 検索チャンクを最終プロンプトへ渡す前に、軽量モデルや文単位スコアラーでクエリに関連する原文のみを抽出し、ノイズとトークン消費を削減する手法。
@@ -263,22 +245,6 @@ LLM出力のすべての事実主張に検索元チャンクIDと該当箇所を
 
 ---
 
-## GraphRAG
-
-文書から抽出したエンティティ・関係性・階層コミュニティ要約のナレッジグラフをベクトル検索と組み合わせ、単純なチャンク検索では解けない多段関係や全体俯瞰の質問に答える手法。
-
-**プロンプト例:**
-
-```text
-障害ポストモーテム向けにGraphRAGインデックス処理を設計してください。`(Service, depends_on, Service)` と `(Incident, caused_by, RootCause)` のトリプルをNeo4jへ抽出し、サービス間連鎖障害を2ホップ探索できるようにしてください。
-```
-
-**タグ:** `ai-engineering` `rag` `architecture`
-
-**関連用語:** [ハイブリッド検索](./rag-and-retrieval.md#ハイブリッド検索-hybrid-search) · [エージェンティックRAG（Agentic RAG）](./rag-and-retrieval.md#エージェンティックragagentic-rag-agentic-rag)
-
----
-
 ## 埋め込みドリフトと再インデックス戦略 (Embedding Drift & Index Re-indexing)
 
 埋め込みモデルやチャンク分割方式のバージョン差異によってベクトル空間が不整合になる問題と、バージョン別インデックスおよびブルーグリーン切替による安全な再構築運用。
@@ -323,7 +289,7 @@ HNSWやIVF-PQなどの専用ベクトルインデックス構造により、わ�
 
 **タグ:** `ai-engineering` `rag` `security`
 
-**関連用語:** [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [関係ベースアクセス制御（ReBAC）](../security/authentication-and-access-control.md#関係ベースアクセス制御rebac-relationship-based-access-control-rebac) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)
+**関連用語:** [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [指示階層（Instruction Hierarchy）](./llm-integration.md#指示階層instruction-hierarchy-instruction-hierarchy) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [フェイルクローズ認可](../security/authentication-and-access-control.md#フェイルクローズ認可-fail-closed-authorization) · [機能レベル認可不備（BFLA）](../security/failure-modes-and-anti-patterns.md#機能レベル認可不備bfla-broken-function-level-authorization-bfla)
 
 ---
 
@@ -339,7 +305,7 @@ RAGベクトルストアをOWASP LLM08のベクトル・埋め込み脆弱性（
 
 **タグ:** `ai-engineering` `rag` `security` `embeddings`
 
-**関連用語:** [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [データおよびモデルポイズニング（OWASP LLM04）](./failure-modes-and-anti-patterns.md#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04) · [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs)
+**関連用語:** [権限対応検索（ACL-Aware Retrieval）](./rag-and-retrieval.md#権限対応検索acl-aware-retrieval-acl-aware-retrieval) · [メタデータ事前フィルタリング](./rag-and-retrieval.md#メタデータ事前フィルタリング-metadata-pre-filtering) · [間接プロンプトインジェクション](./evaluation-and-guardrails.md#間接プロンプトインジェクション-indirect-prompt-injection) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [行レベルセキュリティ（RLS）](../security/authentication-and-access-control.md#行レベルセキュリティrls-row-level-security-rls) · [構造化ログのPII・シークレットマスキング](../security/cryptography-and-secrets.md#構造化ログのpiiシークレットマスキング-structured-pii-secret-redaction-in-logs)
 
 ---
 

@@ -35,10 +35,7 @@ tags:
 - [Heuristic Evaluation](#heuristic-evaluation)
 - [Edge-Case UI Stress Testing](#edge-case-ui-stress-testing)
 - [Anti-Dark-Pattern Design](#anti-dark-pattern-design)
-- [Window Size Classes (Adaptive Breakpoints)](#window-size-classes-adaptive-breakpoints)
 - [Adaptive Navigation Rail](#adaptive-navigation-rail)
-- [State Layer Overlays](#state-layer-overlays)
-- [Dynamic Color & Tonal Palettes](#dynamic-color-tonal-palettes)
 - [Semantic Haptic Feedback](#semantic-haptic-feedback)
 
 ---
@@ -295,7 +292,7 @@ Structure the new UI kit using an atomic design hierarchy: build primitive Badge
 
 **Tags:** `design-system` `architecture` `reusability`
 
-**Related Terms:** [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Compound Components](../frontend/rendering-and-architecture.md#compound-components) · [Headless Component Pattern](../frontend/rendering-and-architecture.md#headless-component-pattern)
+**Related Terms:** [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Headless Component Pattern](../frontend/rendering-and-architecture.md#headless-component-pattern)
 
 ---
 
@@ -343,23 +340,7 @@ Audit the subscription cancellation and cookie consent modals for anti-dark-patt
 
 **Tags:** `ethics` `trust` `ux`
 
-**Related Terms:** [UX Microcopy](./information-architecture-and-systems.md#ux-microcopy) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Aesthetic-Usability Effect](./ux-psychology.md#aesthetic-usability-effect) · [Clickjacking & DoubleClickjacking Defense](../security/web-and-api-defense.md#clickjacking-doubleclickjacking-defense)
-
----
-
-## Window Size Classes (Adaptive Breakpoints)
-
-Grouping viewport dimensions into opinionated structural buckets (such as Compact <600px, Medium 600–839px, and Expanded 840px+) that drive wholesale navigation and multi-pane architecture swaps rather than arbitrary per-device tweaks.
-
-**Prompt Example:**
-
-```text
-Refactor the app shell around Material window size classes: render a bottom navigation bar and single-pane view in Compact (<600px), switch to a navigation rail in Medium (600–839px), and unlock dual-pane list-detail in Expanded (840px+).
-```
-
-**Tags:** `responsive-design` `layout` `design-system`
-
-**Related Terms:** [Content Priority Reflow](./visual-hierarchy-and-layout.md#content-priority-reflow) · [Supporting Pane Canonical Layout](./visual-hierarchy-and-layout.md#supporting-pane-canonical-layout) · [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Adaptive Navigation Rail](./information-architecture-and-systems.md#adaptive-navigation-rail) · [Container Queries](../frontend/rendering-and-architecture.md#container-queries) · [Resize Observer](../frontend/rendering-and-architecture.md#resize-observer)
+**Related Terms:** [UX Microcopy](./information-architecture-and-systems.md#ux-microcopy) · [Destructive Confirmation](./interaction-patterns.md#destructive-confirmation) · [Clickjacking & DoubleClickjacking Defense](../security/web-and-api-defense.md#clickjacking-doubleclickjacking-defense)
 
 ---
 
@@ -375,39 +356,7 @@ Replace the mobile bottom tab bar with an adaptive navigation rail on tablet and
 
 **Tags:** `navigation` `responsive-design` `layout`
 
-**Related Terms:** [Window Size Classes (Adaptive Breakpoints)](./information-architecture-and-systems.md#window-size-classes-adaptive-breakpoints) · [Navigation Depth Balance](./information-architecture-and-systems.md#navigation-depth-balance) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Thumb Zone Ergonomics](./information-architecture-and-systems.md#thumb-zone-ergonomics) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Current Item Indication (`aria-current`)](../frontend/accessibility-engineering.md#current-item-indication-aria-current)
-
----
-
-## State Layer Overlays
-
-Communicating interactive component states (hover, focus, pressed, dragged) via standardized semi-transparent overlays tinted with the element's content color (e.g., 8% hover, 10% focus/press), ensuring consistent contrast across any container without multiplying color tokens.
-
-**Prompt Example:**
-
-```text
-Implement Material state layer overlays across all interactive buttons, list rows, and chips: apply a currentColor overlay at 8% opacity on hover, 10% on focus-visible and active press, and 16% while dragging instead of hand-picking custom hover hex codes.
-```
-
-**Tags:** `design-system` `interaction` `color`
-
-**Related Terms:** [Component State Matrix](./information-architecture-and-systems.md#component-state-matrix) · [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Tonal Elevation & Surface Container Roles](./visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles) · [Keyboard Flow & Focus Visibility](./information-architecture-and-systems.md#keyboard-flow-focus-visibility) · [`:focus-visible` Focus Ring Styling](../frontend/accessibility-engineering.md#focus-visible-focus-ring-styling) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support)
-
----
-
-## Dynamic Color & Tonal Palettes
-
-Algorithmically deriving full light and dark semantic color schemes from a single brand or user seed color across calibrated luminance tones (0–100), guaranteeing accessible foreground/container contrast pairs automatically.
-
-**Prompt Example:**
-
-```text
-Set up workspace theming with dynamic color tonal palettes: generate 13-step HCT tonal ramps from the tenant's brand seed color and map primary, primaryContainer, and onPrimaryContainer roles so custom themes always meet WCAG AA contrast.
-```
-
-**Tags:** `design-system` `color` `accessibility`
-
-**Related Terms:** [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Tonal Elevation & Surface Container Roles](./visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles) · [Color-Independent Signifiers](./information-architecture-and-systems.md#color-independent-signifiers) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support) · [Theme & Auth Flicker (Client-Only Hydration Flash)](../frontend/failure-modes-and-anti-patterns.md#theme-auth-flicker-client-only-hydration-flash)
+**Related Terms:** [Navigation Depth Balance](./information-architecture-and-systems.md#navigation-depth-balance) · [Wayfinding](./information-architecture-and-systems.md#wayfinding) · [Thumb Zone Ergonomics](./information-architecture-and-systems.md#thumb-zone-ergonomics) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions) · [Current Item Indication (`aria-current`)](../frontend/accessibility-engineering.md#current-item-indication-aria-current)
 
 ---
 

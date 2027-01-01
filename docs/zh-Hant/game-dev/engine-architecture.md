@@ -107,7 +107,7 @@ tags:
 
 **標籤:** `game-dev` `architecture` `data-driven`
 
-**相關術語:** [實體組件系統（ECS）](./mechanics.md#實體組件系統ecs-entity-component-system-ecs) · [享元模式：內在與外在狀態拆分](./engine-architecture.md#享元模式內在與外在狀態拆分-flyweight-intrinsicextrinsic-split) · [子類別沙盒模式](./engine-architecture.md#子類別沙盒模式-subclass-sandbox-pattern) · [關聯與 JSONB 混合結構](../backend/database-modeling.md#關聯與-jsonb-混合結構-hybrid-relational-jsonb-schema)
+**相關術語:** [實體組件系統（ECS）](./mechanics.md#實體組件系統ecs-entity-component-system-ecs) · [享元模式：內在與外在狀態拆分](./engine-architecture.md#享元模式內在與外在狀態拆分-flyweight-intrinsicextrinsic-split) · [子類別沙盒模式](./engine-architecture.md#子類別沙盒模式-subclass-sandbox-pattern)
 
 ---
 

@@ -16,14 +16,11 @@ tags:
 
 ## 本頁術語
 
-- [消費者驅動合約測試（CDCT） (Consumer-Driven Contract Testing (CDCT))](#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct)
-- [提供者合約驗證 (Provider Contract Verification)](#提供者合約驗證-provider-contract-verification)
 - [OpenAPI／結構合約驗證 (OpenAPI / Schema Contract Validation)](#openapi結構合約驗證-openapi-schema-contract-validation)
 - [性質導向測試（PBT） (Property-Based Testing (PBT))](#性質導向測試pbt-property-based-testing-pbt)
 - [反例縮減 (Counterexample Shrinking)](#反例縮減-counterexample-shrinking)
 - [蛻變測試 (Metamorphic Testing)](#蛻變測試-metamorphic-testing)
 - [變異測試 (Mutation Testing)](#變異測試-mutation-testing)
-- [等價變異體 (Equivalent Mutant)](#等價變異體-equivalent-mutant)
 - [邊界值分析（BVA） (Boundary Value Analysis (BVA))](#邊界值分析bva-boundary-value-analysis-bva)
 - [等價類劃分 (Equivalence Partitioning)](#等價類劃分-equivalence-partitioning)
 - [成對組合測試（All-Pairs） (Pairwise (All-Pairs) Testing)](#成對組合測試all-pairs-pairwise-all-pairs-testing)
@@ -35,38 +32,6 @@ tags:
 - [視覺回歸測試 (Visual Regression Testing)](#視覺回歸測試-visual-regression-testing)
 - [自動化無障礙測試 (Automated Accessibility Testing)](#自動化無障礙測試-automated-accessibility-testing)
 - [實例化規格（測試即資料） (Specification by Example (Tests as Data))](#實例化規格測試即資料-specification-by-example-tests-as-data)
-
----
-
-## 消費者驅動合約測試（CDCT） (Consumer-Driven Contract Testing (CDCT))
-
-由 API 消費者發布可執行合約（如 Pact），精準宣告實際依賴的端點、欄位與狀態碼，無需架設緩慢的跨服務端對端環境即可防止提供者破壞相容性。
-
-**Prompt 範例:**
-
-```text
-請為呼叫 `GET /v1/customers/:id` 的 `BillingClient` 建立 Pact 消費者驅動合約測試（CDCT），僅斷言實際讀取的欄位（`id`、`currency`、`tax_exempt`），讓提供者能安全演進其他未用欄位。
-```
-
-**標籤:** `testing` `contract-testing` `microservices`
-
-**相關術語:** [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [OpenAPI／結構合約驗證](./boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [意外破壞性結構演進](../backend/api-design.md#意外破壞性結構演進-accidental-breaking-schema-evolution)
-
----
-
-## 提供者合約驗證 (Provider Contract Verification)
-
-合約測試的伺服端驗證環節：在 CI 部署前從合約仲介拉取所有消費者合約、設定對應的提供者狀態，並對真實服務重播每個互動以確認相容。
-
-**Prompt 範例:**
-
-```text
-請在 Customer API 的 CI 流程中加入 Pact 提供者合約驗證（Provider Contract Verification），實作 `customer exists` 與 `customer not found` 狀態處理器，並對行程內伺服器重播所有消費者合約。
-```
-
-**標籤:** `testing` `contract-testing` `ci`
-
-**相關術語:** [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [OpenAPI／結構合約驗證](./boundary-and-contract-testing.md#openapi結構合約驗證-openapi-schema-contract-validation) · [測試治具](./test-architecture.md#測試治具-test-harness)
 
 ---
 
@@ -82,7 +47,7 @@ tags:
 
 **標籤:** `testing` `contract-testing` `api`
 
-**相關術語:** [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [提供者合約驗證](./boundary-and-contract-testing.md#提供者合約驗證-provider-contract-verification) · [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [意外破壞性結構演進](../backend/api-design.md#意外破壞性結構演進-accidental-breaking-schema-evolution)
+**相關術語:** [模擬偏移](./test-doubles-and-isolation.md#模擬偏移-mock-drift) · [契約優先 API 設計](../backend/api-design.md#契約優先-api-設計-contract-first-api-design) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [意外破壞性結構演進](../backend/api-design.md#意外破壞性結構演進-accidental-breaking-schema-evolution)
 
 ---
 
@@ -146,23 +111,7 @@ tags:
 
 **標籤:** `testing` `test-quality` `verification`
 
-**相關術語:** [等價變異體](./boundary-and-contract-testing.md#等價變異體-equivalent-mutant) · [邊界值分析（BVA）](./boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva)
-
----
-
-## 等價變異體 (Equivalent Mutant)
-
-語法雖被變異測試工具改動、但可觀察執行行為與原程式完全相同的變異體；任何測試都無法將其殺死，可用來校準變異分數門檻或揪出冗餘程式碼。
-
-**Prompt 範例:**
-
-```text
-請檢視 `date-range.ts` 中存活的變異體，辨識哪些屬於真正的等價變異體（Equivalent Mutant，如多餘的迴圈守衛），盡可能精簡冗餘分支並對無法消除者加上註解忽略。
-```
-
-**標籤:** `testing` `mutation-testing` `analysis`
-
-**相關術語:** [變異測試](./boundary-and-contract-testing.md#變異測試-mutation-testing)
+**相關術語:** [邊界值分析（BVA）](./boundary-and-contract-testing.md#邊界值分析bva-boundary-value-analysis-bva)
 
 ---
 
@@ -242,7 +191,7 @@ tags:
 
 **標籤:** `testing` `migration` `verification`
 
-**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [流量鏡像（影子流量）](../devops/deployment-and-release.md#流量鏡像影子流量-traffic-shadowing) · [成對比較評估](../ai-engineering/evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation)
+**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [成對比較評估](../ai-engineering/evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation)
 
 ---
 

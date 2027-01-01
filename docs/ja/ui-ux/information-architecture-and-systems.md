@@ -35,10 +35,7 @@ tags:
 - [ヒューリスティック評価 (Heuristic Evaluation)](#ヒューリスティック評価-heuristic-evaluation)
 - [エッジケースUIストレステスト (Edge-Case UI Stress Testing)](#エッジケースuiストレステスト-edge-case-ui-stress-testing)
 - [アンチ・ダークパターン設計 (Anti-Dark-Pattern Design)](#アンチダークパターン設計-anti-dark-pattern-design)
-- [ウィンドウサイズクラス（適応ブレークポイント） (Window Size Classes (Adaptive Breakpoints))](#ウィンドウサイズクラス適応ブレークポイント-window-size-classes-adaptive-breakpoints)
 - [アダプティブ・ナビゲーションレール (Adaptive Navigation Rail)](#アダプティブナビゲーションレール-adaptive-navigation-rail)
-- [ステートレイヤー・オーバーレイ (State Layer Overlays)](#ステートレイヤーオーバーレイ-state-layer-overlays)
-- [ダイナミックカラーとトーナルパレット (Dynamic Color & Tonal Palettes)](#ダイナミックカラーとトーナルパレット-dynamic-color-tonal-palettes)
 - [セマンティック触覚フィードバック（ハプティクス） (Semantic Haptic Feedback)](#セマンティック触覚フィードバックハプティクス-semantic-haptic-feedback)
 
 ---
@@ -295,7 +292,7 @@ UIを原子（最小要素）・分子（小部品）・生体（独立セクシ
 
 **タグ:** `design-system` `architecture` `reusability`
 
-**関連用語:** [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [コンポーネント状態マトリクス](./information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [コンパウンドコンポーネント](../frontend/rendering-and-architecture.md#コンパウンドコンポーネント-compound-components) · [ヘッドレスコンポーネントパターン](../frontend/rendering-and-architecture.md#ヘッドレスコンポーネントパターン-headless-component-pattern)
+**関連用語:** [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [コンポーネント状態マトリクス](./information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [ヘッドレスコンポーネントパターン](../frontend/rendering-and-architecture.md#ヘッドレスコンポーネントパターン-headless-component-pattern)
 
 ---
 
@@ -343,23 +340,7 @@ UIを原子（最小要素）・分子（小部品）・生体（独立セクシ
 
 **タグ:** `ethics` `trust` `ux`
 
-**関連用語:** [UXマイクロコピー](./information-architecture-and-systems.md#uxマイクロコピー-ux-microcopy) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [美的ユーザビリティ効果](./ux-psychology.md#美的ユーザビリティ効果-aesthetic-usability-effect) · [クリックジャッキングおよびダブルクリックジャッキング対策](../security/web-and-api-defense.md#クリックジャッキングおよびダブルクリックジャッキング対策-clickjacking-doubleclickjacking-defense)
-
----
-
-## ウィンドウサイズクラス（適応ブレークポイント） (Window Size Classes (Adaptive Breakpoints))
-
-画面幅を構造的な区分（Compact <600px、Medium 600–839px、Expanded 840px+ など）に分類し、端末ごとの場当たり調整ではなくナビゲーションやマルチペイン構成全体を切り替える設計体系。
-
-**プロンプト例:**
-
-```text
-アプリシェルをウィンドウサイズクラス（Window Size Classes）基準で再設計してください。Compact（<600px）はボトムバー＋単一ペイン、Mediumはナビゲーションレール、Expanded（840px+）は2ペインのリスト詳細表示へ切り替えてください。
-```
-
-**タグ:** `responsive-design` `layout` `design-system`
-
-**関連用語:** [コンテンツ優先度リフロー](./visual-hierarchy-and-layout.md#コンテンツ優先度リフロー-content-priority-reflow) · [サポーティングペイン・レイアウト](./visual-hierarchy-and-layout.md#サポーティングペインレイアウト-supporting-pane-canonical-layout) · [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [アダプティブ・ナビゲーションレール](./information-architecture-and-systems.md#アダプティブナビゲーションレール-adaptive-navigation-rail) · [コンテナクエリ](../frontend/rendering-and-architecture.md#コンテナクエリ-container-queries) · [Resize Observer](../frontend/rendering-and-architecture.md#resize-observer)
+**関連用語:** [UXマイクロコピー](./information-architecture-and-systems.md#uxマイクロコピー-ux-microcopy) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [クリックジャッキングおよびダブルクリックジャッキング対策](../security/web-and-api-defense.md#クリックジャッキングおよびダブルクリックジャッキング対策-clickjacking-doubleclickjacking-defense)
 
 ---
 
@@ -375,39 +356,7 @@ UIを原子（最小要素）・分子（小部品）・生体（独立セクシ
 
 **タグ:** `navigation` `responsive-design` `layout`
 
-**関連用語:** [ウィンドウサイズクラス（適応ブレークポイント）](./information-architecture-and-systems.md#ウィンドウサイズクラス適応ブレークポイント-window-size-classes-adaptive-breakpoints) · [ナビゲーション深度の最適化](./information-architecture-and-systems.md#ナビゲーション深度の最適化-navigation-depth-balance) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [サムゾーン（親指領域）エルゴノミクス](./information-architecture-and-systems.md#サムゾーン親指領域エルゴノミクス-thumb-zone-ergonomics) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [現在位置の明示（`aria-current`）](../frontend/accessibility-engineering.md#現在位置の明示aria-current-current-item-indication-aria-current)
-
----
-
-## ステートレイヤー・オーバーレイ (State Layer Overlays)
-
-ホバー・フォーカス・押下・ドラッグといった操作状態を、要素の前景色の一定透明度オーバーレイ（例：ホバー8%、フォーカス／押下10%）で統一表現し、どの背景色でも一貫したコントラストを保つ仕組み。
-
-**プロンプト例:**
-
-```text
-すべてのボタン・リスト行・チップにステートレイヤー・オーバーレイ（State Layer Overlays）を導入してください。個別のホバー色指定をやめ、currentColorの透過重ね（hover 8%、focus/active 10%、drag 16%）で統一してください。
-```
-
-**タグ:** `design-system` `interaction` `color`
-
-**関連用語:** [コンポーネント状態マトリクス](./information-architecture-and-systems.md#コンポーネント状態マトリクス-component-state-matrix) · [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [トーナルエレベーションとサーフェスコンテナ役割](./visual-hierarchy-and-layout.md#トーナルエレベーションとサーフェスコンテナ役割-tonal-elevation-surface-container-roles) · [キーボード動線とフォーカス可視性](./information-architecture-and-systems.md#キーボード動線とフォーカス可視性-keyboard-flow-focus-visibility) · [`:focus-visible` フォーカスリング設計](../frontend/accessibility-engineering.md#focus-visible-フォーカスリング設計-focus-visible-focus-ring-styling) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support)
-
----
-
-## ダイナミックカラーとトーナルパレット (Dynamic Color & Tonal Palettes)
-
-単一のブランドまたはユーザーのシードカラーから0〜100の明度階調パレットを自動生成し、ライト／ダーク双方の役割トークンへ割り当ててアクセシブルなコントラストを自動保証する設計。
-
-**プロンプト例:**
-
-```text
-ワークスペースのテーマ機能にダイナミックカラーとトーナルパレット（Dynamic Color & Tonal Palettes）を導入してください。シードカラーから明度階調を生成し、primaryやonPrimaryContainerを割り当ててWCAG AA準拠を自動担保してください。
-```
-
-**タグ:** `design-system` `color` `accessibility`
-
-**関連用語:** [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [トーナルエレベーションとサーフェスコンテナ役割](./visual-hierarchy-and-layout.md#トーナルエレベーションとサーフェスコンテナ役割-tonal-elevation-surface-container-roles) · [色に依存しないシグニファイア](./information-architecture-and-systems.md#色に依存しないシグニファイア-color-independent-signifiers) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support) · [テーマ・認証フリッカー（クライアント専用ハイドレーション閃光）](../frontend/failure-modes-and-anti-patterns.md#テーマ認証フリッカークライアント専用ハイドレーション閃光-theme-auth-flicker-client-only-hydration-flash)
+**関連用語:** [ナビゲーション深度の最適化](./information-architecture-and-systems.md#ナビゲーション深度の最適化-navigation-depth-balance) · [ウェイファインディング（現在地案内）](./information-architecture-and-systems.md#ウェイファインディング現在地案内-wayfinding) · [サムゾーン（親指領域）エルゴノミクス](./information-architecture-and-systems.md#サムゾーン親指領域エルゴノミクス-thumb-zone-ergonomics) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions) · [現在位置の明示（`aria-current`）](../frontend/accessibility-engineering.md#現在位置の明示aria-current-current-item-indication-aria-current)
 
 ---
 

@@ -27,7 +27,6 @@ tags:
 - [著色器變體裁剪與 PSO 預熱 (Shader Variant Stripping & PSO Prewarming)](#著色器變體裁剪與-pso-預熱-shader-variant-stripping-pso-prewarming)
 - [深度預渲染（Z-Prepass / Early-Z） (Depth Prepass (Early-Z))](#深度預渲染z-prepass-early-z-depth-prepass-early-z)
 - [GPU 計算粒子系統 (GPU Compute Particles)](#gpu-計算粒子系統-gpu-compute-particles)
-- [渲染圖（Render Graph / Frame Graph） (Render Graph (Frame Graph))](#渲染圖render-graph-frame-graph-render-graph-frame-graph)
 - [時間性抗鋸齒（TAA） (Temporal Anti-Aliasing (TAA))](#時間性抗鋸齒taa-temporal-anti-aliasing-taa)
 - [交換鏈緩衝與幀節奏控制 (Swapchain Buffering & Frame Pacing)](#交換鏈緩衝與幀節奏控制-swapchain-buffering-frame-pacing)
 - [陣列結構佈局（SoA） (Structure of Arrays (SoA))](#陣列結構佈局soa-structure-of-arrays-soa)
@@ -129,7 +128,7 @@ tags:
 
 **標籤:** `game-dev` `rendering` `shaders`
 
-**相關術語:** [深度預渲染（Z-Prepass / Early-Z）](./rendering.md#深度預渲染z-prepass-early-z-depth-prepass-early-z) · [渲染圖（Render Graph / Frame Graph）](./rendering.md#渲染圖render-graph-frame-graph-render-graph-frame-graph)
+**相關術語:** [深度預渲染（Z-Prepass / Early-Z）](./rendering.md#深度預渲染z-prepass-early-z-depth-prepass-early-z)
 
 ---
 
@@ -145,7 +144,7 @@ tags:
 
 **標籤:** `game-dev` `rendering` `shaders`
 
-**相關術語:** [渲染圖（Render Graph / Frame Graph）](./rendering.md#渲染圖render-graph-frame-graph-render-graph-frame-graph) · [時間性抗鋸齒（TAA）](./rendering.md#時間性抗鋸齒taa-temporal-anti-aliasing-taa)
+**相關術語:** [時間性抗鋸齒（TAA）](./rendering.md#時間性抗鋸齒taa-temporal-anti-aliasing-taa)
 
 ---
 
@@ -210,22 +209,6 @@ tags:
 **標籤:** `game-dev` `rendering` `shaders` `performance`
 
 **相關術語:** [繪製呼叫批次處理與 GPU 實例化](./rendering.md#繪製呼叫批次處理與-gpu-實例化-draw-call-batching-gpu-instancing) · [物件池](./mechanics.md#物件池-object-pooling) · [GPU 合成層動畫](../frontend/performance.md#gpu-合成層動畫-gpu-composited-animations)
-
----
-
-## 渲染圖（Render Graph / Frame Graph） (Render Graph (Frame Graph))
-
-將每幀所有渲染 Pass 及其貼圖／緩衝區讀寫依賴宣告為有向無環圖（DAG），讓引擎自動剔除無效 Pass、插入同步屏障並複用暫態 GPU 記憶體。
-
-**Prompt 範例:**
-
-```text
-請以宣告式渲染圖（Render Graph）重組渲染器，讓 `ShadowPass`、`ZPrepass`、`LightingPass` 與 `BloomPass` 各自宣告輸入輸出資源，由圖編譯器自動剔除未使用 Pass 並複用暫態渲染目標。
-```
-
-**標籤:** `game-dev` `rendering` `architecture`
-
-**相關術語:** [後製管線與離屏渲染目標](./rendering.md#後製管線與離屏渲染目標-post-processing-stack-render-targets) · [Forward+ 與延遲著色](./rendering.md#forward-與延遲著色-forward-deferred-shading)
 
 ---
 
@@ -321,4 +304,4 @@ tags:
 
 **標籤:** `game-dev` `architecture` `performance`
 
-**相關術語:** [陣列結構佈局（SoA）](./rendering.md#陣列結構佈局soa-structure-of-arrays-soa) · [渲染圖（Render Graph / Frame Graph）](./rendering.md#渲染圖render-graph-frame-graph-render-graph-frame-graph) · [記憶化](../frontend/performance.md#記憶化-memoization) · [衍生狀態](../frontend/state-and-data-fetching.md#衍生狀態-derived-state)
+**相關術語:** [陣列結構佈局（SoA）](./rendering.md#陣列結構佈局soa-structure-of-arrays-soa) · [記憶化](../frontend/performance.md#記憶化-memoization) · [衍生狀態](../frontend/state-and-data-fetching.md#衍生狀態-derived-state)

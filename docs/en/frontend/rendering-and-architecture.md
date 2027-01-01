@@ -17,15 +17,11 @@ tags:
 ## Terms on This Page
 
 - [Hydration](#hydration)
-- [Selective Hydration](#selective-hydration)
 - [Streaming SSR](#streaming-ssr)
 - [Islands Architecture](#islands-architecture)
-- [Server Components](#server-components)
 - [Reconciliation & Keyed Diffing](#reconciliation-keyed-diffing)
 - [Portal Rendering](#portal-rendering)
 - [Error Boundary](#error-boundary)
-- [Suspense Boundary](#suspense-boundary)
-- [Compound Components](#compound-components)
 - [Headless Component Pattern](#headless-component-pattern)
 - [Shadow DOM Encapsulation](#shadow-dom-encapsulation)
 - [Stacking Context Isolation](#stacking-context-isolation)
@@ -37,10 +33,7 @@ tags:
 - [Resize Observer](#resize-observer)
 - [Mutation Observer](#mutation-observer)
 - [Progressive Hydration](#progressive-hydration)
-- [Resumability](#resumability)
-- [Incremental Static Regeneration (ISR)](#incremental-static-regeneration-isr)
 - [Critical Rendering Path & Render-Blocking Control](#critical-rendering-path-render-blocking-control)
-- [Render Props (Inversion of Control)](#render-props-inversion-of-control)
 - [Service Worker Caching Strategies](#service-worker-caching-strategies)
 
 ---
@@ -57,23 +50,7 @@ Fix the hydration mismatch in `<Timestamp>` by rendering a deterministic ISO dat
 
 **Tags:** `frontend` `ssr` `rendering`
 
-**Related Terms:** [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Content Security Policy (CSP) with Nonces](../security/web-and-api-defense.md#content-security-policy-csp-with-nonces)
-
----
-
-## Selective Hydration
-
-Hydrate independent Suspense-wrapped subtrees non-blockingly and automatically reprioritize whichever subtree the user clicks or interacts with first.
-
-**Prompt Example:**
-
-```text
-Wrap the interactive comments drawer and related-articles rail in separate `<Suspense>` boundaries so selective hydration lets users interact with the navbar before heavy widgets finish hydrating.
-```
-
-**Tags:** `frontend` `ssr` `concurrency`
-
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary)
+**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Content Security Policy (CSP) with Nonces](../security/web-and-api-defense.md#content-security-policy-csp-with-nonces)
 
 ---
 
@@ -89,7 +66,7 @@ Convert the product detail route to Streaming SSR: send the header, gallery, and
 
 **Tags:** `frontend` `ssr` `loading`
 
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io)
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Constant-Memory Streaming I/O](../backend/concurrency-resilience.md#constant-memory-streaming-io)
 
 ---
 
@@ -106,22 +83,6 @@ Design the marketing documentation site with islands architecture: keep all pros
 **Tags:** `frontend` `architecture` `performance`
 
 **Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Code Splitting](./performance.md#code-splitting)
-
----
-
-## Server Components
-
-Components that execute exclusively on the server—accessing databases or heavy parsers directly—and stream serialized UI trees to the client without shipping their dependencies in the JS bundle.
-
-**Prompt Example:**
-
-```text
-Keep the Markdown renderer and syntax highlighter inside a Server Component and push the `'use client'` boundary down to only the copy-to-clipboard button so zero highlighter JS ships to the browser.
-```
-
-**Tags:** `frontend` `architecture` `bundling`
-
-**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Code Splitting](./performance.md#code-splitting) · [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Backend for Frontend (BFF)](../backend/api-design.md#backend-for-frontend-bff)
 
 ---
 
@@ -169,39 +130,7 @@ Isolate each dashboard widget in its own Error Boundary with a compact retry car
 
 **Tags:** `frontend` `resilience` `architecture`
 
-**Related Terms:** [Suspense Boundary](./rendering-and-architecture.md#suspense-boundary) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state) · [Silent Failure](../ui-ux/failure-modes-and-anti-patterns.md#silent-failure) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
-
----
-
-## Suspense Boundary
-
-A declarative boundary that coordinates loading fallbacks for async code-split modules or data fetches, preventing fragmented spinner pop-in by revealing coherent UI sections together.
-
-**Prompt Example:**
-
-```text
-Group the profile header and bio under one `<Suspense>` boundary with a skeleton fallback, and place the activity feed in a second boundary so the profile appears immediately without waiting for feed queries.
-```
-
-**Tags:** `frontend` `async-ui` `rendering`
-
-**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Error Boundary](./rendering-and-architecture.md#error-boundary) · [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Loading State Flicker (Flash of Spinner)](../ui-ux/failure-modes-and-anti-patterns.md#loading-state-flicker-flash-of-spinner)
-
----
-
-## Compound Components
-
-A component composition pattern where a parent container shares implicit state via Context with composable subcomponents (`<Tabs.List>`, `<Tabs.Trigger>`, `<Tabs.Panel>`) instead of prop-drilling giant config objects.
-
-**Prompt Example:**
-
-```text
-Refactor the `<Accordion>` API from a `items` config prop into compound components (`<Accordion>`, `<Accordion.Item>`, `<Accordion.Trigger>`, `<Accordion.Content>`) sharing state via Context.
-```
-
-**Tags:** `frontend` `component-design` `architecture`
-
-**Related Terms:** [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern) · [Fragile Test](../testing/failure-modes-and-anti-patterns.md#fragile-test)
+**Related Terms:** [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state) · [Silent Failure](../ui-ux/failure-modes-and-anti-patterns.md#silent-failure) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
 
 ---
 
@@ -217,7 +146,7 @@ Extract the combobox's filtering, keyboard selection, and ARIA prop getters into
 
 **Tags:** `frontend` `component-design` `accessibility`
 
-**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components) · [Subcutaneous Test](../testing/test-architecture.md#subcutaneous-test) · [Humble Object Pattern](../testing/test-architecture.md#humble-object-pattern)
+**Related Terms:** [Subcutaneous Test](../testing/test-architecture.md#subcutaneous-test) · [Humble Object Pattern](../testing/test-architecture.md#humble-object-pattern)
 
 ---
 
@@ -249,7 +178,7 @@ Add `isolation: isolate` to the `<Card>` root wrapper so its internal badge (`z-
 
 **Tags:** `frontend` `css` `layout`
 
-**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap) · [Tonal Elevation & Surface Container Roles](../ui-ux/visual-hierarchy-and-layout.md#tonal-elevation-surface-container-roles)
+**Related Terms:** [Portal Rendering](./rendering-and-architecture.md#portal-rendering) · [CSS Containment](./rendering-and-architecture.md#css-containment) · [Cascading Popover Trap](../ui-ux/failure-modes-and-anti-patterns.md#cascading-popover-trap)
 
 ---
 
@@ -281,7 +210,7 @@ Refactor `<ProductCard>` to use CSS Container Queries (`container-type: inline-s
 
 **Tags:** `frontend` `css` `responsive-design`
 
-**Related Terms:** [CSS Containment](./rendering-and-architecture.md#css-containment) · [Content Priority Reflow](../ui-ux/visual-hierarchy-and-layout.md#content-priority-reflow) · [Bento Grid](../ui-ux/visual-hierarchy-and-layout.md#bento-grid) · [Window Size Classes (Adaptive Breakpoints)](../ui-ux/information-architecture-and-systems.md#window-size-classes-adaptive-breakpoints) · [Dynamic Type & Reflow Scaling](../ui-ux/visual-hierarchy-and-layout.md#dynamic-type-reflow-scaling) · [Supporting Pane Canonical Layout](../ui-ux/visual-hierarchy-and-layout.md#supporting-pane-canonical-layout)
+**Related Terms:** [CSS Containment](./rendering-and-architecture.md#css-containment) · [Content Priority Reflow](../ui-ux/visual-hierarchy-and-layout.md#content-priority-reflow) · [Bento Grid](../ui-ux/visual-hierarchy-and-layout.md#bento-grid) · [Dynamic Type & Reflow Scaling](../ui-ux/visual-hierarchy-and-layout.md#dynamic-type-reflow-scaling)
 
 ---
 
@@ -313,7 +242,7 @@ Enhance the gallery-to-detail route change with the View Transitions API, assign
 
 **Tags:** `frontend` `animation` `browser-api`
 
-**Related Terms:** [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Spatial Continuity](../ui-ux/interaction-patterns.md#spatial-continuity) · [Container Transform Transition](../ui-ux/interaction-patterns.md#container-transform-transition) · [Shared Axis Transition](../ui-ux/interaction-patterns.md#shared-axis-transition) · [Predictive Back Navigation](../ui-ux/interaction-patterns.md#predictive-back-navigation)
+**Related Terms:** [GPU-Composited Animations](./performance.md#gpu-composited-animations) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Spatial Continuity](../ui-ux/interaction-patterns.md#spatial-continuity)
 
 ---
 
@@ -345,7 +274,7 @@ Attach a `ResizeObserver` to the canvas wrapper so the chart resizes accurately 
 
 **Tags:** `frontend` `browser-api` `layout`
 
-**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup) · [Window Size Classes (Adaptive Breakpoints)](../ui-ux/information-architecture-and-systems.md#window-size-classes-adaptive-breakpoints)
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [Subscription & Listener Cleanup](./performance.md#subscription-listener-cleanup)
 
 ---
 
@@ -377,39 +306,7 @@ Apply progressive hydration to the product page so the header and add-to-cart co
 
 **Tags:** `frontend` `ssr` `hydration`
 
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Selective Hydration](./rendering-and-architecture.md#selective-hydration) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [Code Splitting](./performance.md#code-splitting) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
-
----
-
-## Resumability
-
-A zero-hydration rendering model that serializes application state, component boundaries, and lazy event-handler references directly into server HTML so the client resumes execution on first user interaction without re-running component trees on load.
-
-**Prompt Example:**
-
-```text
-Design the storefront shell with resumability principles: serialize initial cart state and listener URLs into HTML attributes so zero component JavaScript downloads or executes until the user clicks an interactive control.
-```
-
-**Tags:** `frontend` `ssr` `architecture`
-
-**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
-
----
-
-## Incremental Static Regeneration (ISR)
-
-Serve pre-rendered static pages directly from the edge cache while regenerating individual stale pages in the background on a time window or via on-demand webhook revalidation, avoiding full-site rebuilds.
-
-**Prompt Example:**
-
-```text
-Configure the catalog product routes with Incremental Static Regeneration: cache static HTML with a 300-second revalidation window and expose a signed webhook endpoint for on-demand cache tag invalidation when inventory changes.
-```
-
-**Tags:** `frontend` `ssr` `caching`
-
-**Related Terms:** [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Stale-While-Revalidate (SWR)](./state-and-data-fetching.md#stale-while-revalidate-swr) · [Query Cache Invalidation](./state-and-data-fetching.md#query-cache-invalidation) · [Cache-Aside (Lazy Loading)](../backend/system-architecture.md#cache-aside-lazy-loading) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment)
+**Related Terms:** [Hydration](./rendering-and-architecture.md#hydration) · [Islands Architecture](./rendering-and-architecture.md#islands-architecture) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [Code Splitting](./performance.md#code-splitting) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
 
 ---
 
@@ -426,22 +323,6 @@ Optimize the document `<head>` for the Critical Rendering Path: inline critical 
 **Tags:** `frontend` `rendering` `browser-engine`
 
 **Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Cumulative Layout Shift (CLS) Prevention](./performance.md#cumulative-layout-shift-cls-prevention) · [Font Loading Strategy](./performance.md#font-loading-strategy) · [Streaming SSR](./rendering-and-architecture.md#streaming-ssr) · [Above the Fold](../ui-ux/visual-hierarchy-and-layout.md#above-the-fold) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
-
----
-
-## Render Props (Inversion of Control)
-
-Pass a function prop (or function-as-children) to a stateful container component so callers inject custom markup while reusing encapsulated state, keyboard bindings, or measurement logic without HOC prop collisions.
-
-**Prompt Example:**
-
-```text
-Expose a render-prop API on `<ComboboxField>` that supplies `{ inputProps, listProps, highlightedIndex, isOpen }` to its child function so design-system consumers can customize option rows without re-implementing ARIA state.
-```
-
-**Tags:** `frontend` `component-design` `architecture`
-
-**Related Terms:** [Compound Components](./rendering-and-architecture.md#compound-components) · [Headless Component Pattern](./rendering-and-architecture.md#headless-component-pattern)
 
 ---
 

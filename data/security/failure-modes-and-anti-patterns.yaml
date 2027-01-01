@@ -71,7 +71,6 @@ terms:
     related:
       - oidc-discovery
       - digital-signature-ed25519
-      - hsm-backed-signing
     translations:
       en:
         name: "JWT Algorithm Confusion (`alg: none` & Key Confusion)"
@@ -298,7 +297,6 @@ terms:
       - web
     related:
       - http-security-headers
-      - request-smuggling-mitigation
       - content-security-policy
       - cache-aside
     translations:
@@ -350,7 +348,6 @@ terms:
       - tamper-evident-audit-log
       - http-host-header-injection
       - structured-logging
-      - udp-packet-amplification-vulnerability
     translations:
       en:
         name: Proxy Header Spoofing (`X-Forwarded-For` Trust)
@@ -475,7 +472,6 @@ terms:
     related:
       - secrets-manager-injection
       - secret-scanning-precommit
-      - multi-stage-docker-build
       - pii-redaction-logging
       - build-release-run-separation
     translations:
@@ -543,32 +539,6 @@ terms:
         summary: "JWT検証処理が攻撃者制御のヘッダーを盲信し、埋め込み `jwk` での署名検証、任意の `jku`/`x5u` URL取得（SSRF・偽造鍵）、あるいは `kid` のファイルパス・SQL連結を許してしまう認証破綻モード。"
         prompt_example: "JWT検証ミドルウェアの `jku`・`jwk`・`x5u`・`kid` インジェクションを監査してください。埋め込み `jwk` や任意の `jku`/`x5u` を完全に無視し、厳格な英数字 `kid` で事前設定済みJWKSマップのみを参照し、未知の `kid` は即座に拒否してください。"
 
-  - id: client-side-desync
-    term: Client-Side Desync (CSD) & Pause-Based Desync
-    tags:
-      - security
-      - http
-      - failure-mode
-    related:
-      - request-smuggling-mitigation
-      - web-cache-poisoning-and-deception
-      - http-host-header-injection
-      - gateway-routing
-      - ingress-gateway-routing
-    translations:
-      en:
-        name: Client-Side Desync (CSD) & Pause-Based Desync
-        summary: "A browser-powered request smuggling failure mode that works even without a reverse proxy: when an endpoint ignores the `Content-Length` body of an HTTP/1.1 request (such as a redirect or static route) and keeps the connection alive, leftover bytes poison the victim browser's subsequent request on the same socket."
-        prompt_example: "Audit our HTTP/1.1 edge server and custom handlers for Client-Side Desync: ensure every handler either drains the full request body before responding or sends `Connection: close` on early error/redirect responses, reject bodies on `GET`/`HEAD` requests, and prefer HTTP/2 end-to-end."
-      zh-Hant:
-        name: 客戶端不同步攻擊（CSD）與暫停式不同步
-        summary: "一種不需反向代理即可觸發的瀏覽器端請求走私失效模式：當端點（如重新導向或靜態路由）忽略 HTTP/1.1 請求的 `Content-Length` 內文卻保持連線存活，殘留於 Socket 的位元組會污染受害者瀏覽器在同一連線送出的下一個請求。"
-        prompt_example: "請稽核 HTTP/1.1 邊緣伺服器與自訂處理器是否存在客戶端不同步（CSD）漏洞：確保所有處理器在回應前完整讀取請求主體，或在提前回傳錯誤／重新導向時強制送出 `Connection: close`、拒絕 `GET`/`HEAD` 夾帶主體，並優先採用端對端 HTTP/2。"
-      ja:
-        name: クライアントサイドデシンク（CSD）とポーズベースデシンク
-        summary: "リバースプロキシがない単一サーバー構成でも発生するブラウザ起因のリクエストスマグリング障害。リダイレクト等のエンドポイントがHTTP/1.1の `Content-Length` ボディを読まずにkeep-aliveを維持すると、残留バイトが同一ソケット上の後続リクエストを汚染する。"
-        prompt_example: "HTTP/1.1エッジサーバーとハンドラをクライアントサイドデシンク（CSD）観点で監査してください。応答前にリクエストボディを完全に読み切るか早期エラー・リダイレクト応答時に `Connection: close` を必ず送り、`GET`/`HEAD` のボディを拒否し、エンドツーエンドHTTP/2を優先してください。"
-
   - id: single-packet-limit-overrun
     term: Single-Packet Limit-Overrun Race Condition
     tags:
@@ -595,31 +565,6 @@ terms:
         name: シングルパケット上限超過競合状態
         summary: "攻撃者がHTTP/2多重化で多数のリクエストを単一TCPパケットに詰めてネットワークジッターを排除し同時到達させることで、使い切りクーポン・残高・MFA試行回数・レート制限の非アトミックな読込→検証→更新ガードを突破するビジネスロジック障害。"
         prompt_example: "クーポン適用と残高引き落としのシングルパケット上限超過競合を修正してください。アプリ層の読込後更新をやめ、アトミックなSQL `UPDATE ... SET uses = uses + 1 WHERE code = $1 AND uses < max_uses RETURNING *` と `(user_id, coupon_id)` 一意制約を導入し、並列バーストテストを追加してください。"
-
-  - id: graphql-alias-batching-abuse
-    term: GraphQL Alias & Query Batching Rate-Limit Bypass
-    tags:
-      - security
-      - graphql
-      - failure-mode
-    related:
-      - graphql-query-depth-limiting
-      - rate-limiting
-      - credential-stuffing-and-bot-mitigation
-      - dataloader-batching
-    translations:
-      en:
-        name: GraphQL Alias & Query Batching Rate-Limit Bypass
-        summary: "A GraphQL API abuse failure mode where attackers bypass HTTP-request-level rate limits and brute-force protections by packing hundreds of aliased mutations (e.g., `a1: login(...)`, `a2: login(...)`) or JSON-array batched operations into a single shallow `POST /graphql` request."
-        prompt_example: "Harden our GraphQL server against alias and query batching abuse: disable HTTP JSON-array query batching (or cap batch length to 5), add a validation rule rejecting queries with more than 10 aliases or repeated sensitive mutations (`login`, `verifyOtp`), and enforce cost-based rate limiting per resolver invocation rather than per HTTP request."
-      zh-Hant:
-        name: GraphQL 別名與批次查詢繞過限流
-        summary: "一種 GraphQL API 濫用失效模式：攻擊者在單一淺層 `POST /graphql` 請求中透過數百個欄位別名（如 `a1: login(...)`、`a2: login(...)`）或 JSON 陣列批次操作塞入大量暴力嘗試，輕易繞過僅計算 HTTP 請求數的限流與防暴力破解機制。"
-        prompt_example: "請強化 GraphQL 伺服器以防範別名與批次查詢濫用：停用 HTTP JSON 陣列批次查詢（或上限設為 5）、新增驗證規則限制別名總數不超過 10 且禁止單次請求重複呼叫敏感變更（`login`、`verifyOtp`），並將限流改為依解析器呼叫成本計費而非僅計 HTTP 請求次數。"
-      ja:
-        name: GraphQLエイリアス・バッチングによるレート制限回避
-        summary: "単一の浅い `POST /graphql` リクエスト内に多数のエイリアス付きミューテーション（`a1: login(...)`、`a2: login(...)`）やJSON配列バッチを詰め込み、HTTPリクエスト数ベースのレート制限やブルートフォース対策をすり抜けるAPI悪用障害。"
-        prompt_example: "GraphQLサーバーのエイリアスおよびクエリバッチング悪用を対策してください。JSON配列バッチングを無効化（または上限5件）し、エイリアス数上限10件と機密ミューテーション（`login`・`verifyOtp`）の重複呼び出し禁止ルールを追加し、HTTP件数ではなくリゾルバコスト単位のレート制限へ切り替えてください。"
 
   - id: xs-leaks-side-channel
     term: Cross-Site Leaks (XS-Leaks)
@@ -659,7 +604,6 @@ terms:
       - toctou-race-condition
       - egress-filtering
       - webhook
-      - kubernetes-network-policy
     translations:
       en:
         name: DNS Rebinding & Time-of-Check IP Bypass

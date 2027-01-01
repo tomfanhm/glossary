@@ -35,7 +35,6 @@ tags:
 - [幀率相依邏輯（未解耦時間步長反模式） (Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern))](#幀率相依邏輯未解耦時間步長反模式-frame-rate-dependent-gameplay-uncoupled-delta-time-anti-pattern)
 - [進度軟鎖（Softlock）與穿牆脫出邊界 (Progression Softlock & Geometry Out-of-Bounds Clip)](#進度軟鎖softlock與穿牆脫出邊界-progression-softlock-geometry-out-of-bounds-clip)
 - [顯式歐拉能量爆炸（積分器發散） (Explicit Euler Energy Blowup (Integrator Instability))](#顯式歐拉能量爆炸積分器發散-explicit-euler-energy-blowup-integrator-instability)
-- [UDP 反射放大與偽造來源洪泛漏洞 (UDP Amplification & Spoofed-Source Flood)](#udp-反射放大與偽造來源洪泛漏洞-udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -195,7 +194,7 @@ tags:
 
 **標籤:** `game-dev` `failure-modes` `rendering` `post-processing`
 
-**相關術語:** [時間性抗鋸齒（TAA）](./rendering.md#時間性抗鋸齒taa-temporal-anti-aliasing-taa) · [後製管線與離屏渲染目標](./rendering.md#後製管線與離屏渲染目標-post-processing-stack-render-targets) · [渲染圖（Render Graph / Frame Graph）](./rendering.md#渲染圖render-graph-frame-graph-render-graph-frame-graph)
+**相關術語:** [時間性抗鋸齒（TAA）](./rendering.md#時間性抗鋸齒taa-temporal-anti-aliasing-taa) · [後製管線與離屏渲染目標](./rendering.md#後製管線與離屏渲染目標-post-processing-stack-render-targets)
 
 ---
 
@@ -340,19 +339,3 @@ tags:
 **標籤:** `game-dev` `failure-modes` `physics` `simulation`
 
 **相關術語:** [半隱式（辛）歐拉積分](./physics.md#半隱式辛歐拉積分-semi-implicit-symplectic-euler-integration) · [四階龍格-庫塔積分（RK4）](./physics.md#四階龍格-庫塔積分rk4-runge-kutta-4th-order-rk4-integration) · [物理求解器爆炸與深穿透抖動](./failure-modes.md#物理求解器爆炸與深穿透抖動-solver-explosion-deep-penetration-jitter) · [固定時間步長累加器](./physics.md#固定時間步長累加器-fixed-timestep-accumulator) · [性質導向測試（PBT）](../testing/boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [浮點數精確相等陷阱](../testing/failure-modes-and-anti-patterns.md#浮點數精確相等陷阱-floating-point-equality-trap)
-
----
-
-## UDP 反射放大與偽造來源洪泛漏洞 (UDP Amplification & Spoofed-Source Flood)
-
-自訂 UDP 遊戲伺服器若對微小的未驗證請求回覆較大的交握或狀態封包，攻擊者即可偽造受害者 IP 將伺服器當成 DDoS 反射放大器，或迅速耗盡伺服器連線槽位的安全失效模式。
-
-**Prompt 範例:**
-
-```text
-請修補遊戲伺服器的 UDP 反射放大與連線槽耗盡漏洞：拒收小於 `1200` 位元組的未驗證連線請求（強制客戶端封包大於伺服器任何回應），並在驗證無狀態挑戰權杖通過前禁止配置任何客戶端記憶體。
-```
-
-**標籤:** `game-dev` `failure-modes` `networking` `security`
-
-**相關術語:** [UDP 連線權杖與挑戰回應交握](./networking.md#udp-連線權杖與挑戰回應交握-udp-connect-token-challenge-response-handshake) · [權威伺服器架構](./networking.md#權威伺服器架構-authoritative-server-architecture) · [快照 MTU 分片與頻寬洪泛](./failure-modes.md#快照-mtu-分片與頻寬洪泛-snapshot-mtu-fragmentation-bandwidth-flooding) · [代理標頭 IP 偽造（盲信 `X-Forwarded-For`）](../security/failure-modes-and-anti-patterns.md#代理標頭-ip-偽造盲信-x-forwarded-for-proxy-header-spoofing-x-forwarded-for-trust) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [縱深防禦（Defense in Depth）](../security/hardening-and-supply-chain.md#縱深防禦defense-in-depth-defense-in-depth)

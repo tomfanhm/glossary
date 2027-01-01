@@ -26,7 +26,6 @@ tags:
 - [固定種子偽隨機產生器 (Seeded PRNG)](#固定種子偽隨機產生器-seeded-prng)
 - [網路層攔截模擬 (Network Interception Mocking)](#網路層攔截模擬-network-interception-mocking)
 - [錄製重播測試（VCR） (Record-and-Replay (VCR))](#錄製重播測試vcr-record-and-replay-vcr)
-- [臨時測試容器（Testcontainers） (Ephemeral Containers (Testcontainers))](#臨時測試容器testcontainers-ephemeral-containers-testcontainers)
 - [交易回滾測試隔離 (Transactional Test Rollback)](#交易回滾測試隔離-transactional-test-rollback)
 - [過度模擬（模擬脆弱性） (Over-Mocking (Mock-Induced Fragility))](#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility)
 - [模擬偏移 (Mock Drift)](#模擬偏移-mock-drift)
@@ -119,7 +118,7 @@ tags:
 
 **標籤:** `testing` `test-double` `interaction-testing`
 
-**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility) · [倫敦學派 TDD](./test-architecture.md#倫敦學派-tdd-london-school-tdd)
+**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [過度模擬（模擬脆弱性）](./test-doubles-and-isolation.md#過度模擬模擬脆弱性-over-mocking-mock-induced-fragility)
 
 ---
 
@@ -203,22 +202,6 @@ tags:
 
 ---
 
-## 臨時測試容器（Testcontainers） (Ephemeral Containers (Testcontainers))
-
-在測試執行期間以程式自動啟動可拋棄的真實容器（如 Postgres、Redis、Kafka），確保 SQL 語法、資料庫遷移、索引與鎖定行為與正式環境完全一致。
-
-**Prompt 範例:**
-
-```text
-請將 SQLite 記憶體測試改為 Postgres 16 臨時測試容器（Testcontainers）治具：每個測試套件啟動時執行真實的資料庫遷移，並在測試結束後自動銷毀容器。
-```
-
-**標籤:** `testing` `integration` `database`
-
-**相關術語:** [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [測試治具](./test-architecture.md#測試治具-test-harness) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [臨時預覽環境](../devops/deployment-and-release.md#臨時預覽環境-ephemeral-preview-environment) · [多階段 Docker 建置](../devops/containers-and-orchestration.md#多階段-docker-建置-multi-stage-docker-build) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
-
----
-
 ## 交易回滾測試隔離 (Transactional Test Rollback)
 
 將每筆資料庫測試包覆在交易或儲存點中，並於測試結束時無條件回滾，在真實關聯式資料庫上實現毫秒級的狀態復原與隔離。
@@ -231,7 +214,7 @@ tags:
 
 **標籤:** `testing` `database` `isolation`
 
-**相關術語:** [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels)
+**相關術語:** [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels)
 
 ---
 
@@ -327,7 +310,7 @@ tags:
 
 **標籤:** `testing` `resilience` `error-handling`
 
-**相關術語:** [測試樁](./test-doubles-and-isolation.md#測試樁-test-stub) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [斷路器](../backend/api-design.md#斷路器-circuit-breaker) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [毒藥訊息處理（Poison Pill Handling）](../backend/concurrency-resilience.md#毒藥訊息處理poison-pill-handling-poison-pill-handling)
+**相關術語:** [測試樁](./test-doubles-and-isolation.md#測試樁-test-stub) · [網路層攔截模擬](./test-doubles-and-isolation.md#網路層攔截模擬-network-interception-mocking) · [斷路器](../backend/api-design.md#斷路器-circuit-breaker) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [毒藥訊息處理（Poison Pill Handling）](../backend/concurrency-resilience.md#毒藥訊息處理poison-pill-handling-poison-pill-handling)
 
 ---
 
@@ -343,7 +326,7 @@ tags:
 
 **標籤:** `testing` `test-doubles` `caching`
 
-**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [記憶體假物件](./test-doubles-and-isolation.md#記憶體假物件-in-memory-fake) · [錄製重播測試（VCR）](./test-doubles-and-isolation.md#錄製重播測試vcr-record-and-replay-vcr) · [消費者驅動合約測試（CDCT）](./boundary-and-contract-testing.md#消費者驅動合約測試cdct-consumer-driven-contract-testing-cdct) · [防腐層（Anti-Corruption Layer）](../backend/system-architecture.md#防腐層anti-corruption-layer-anti-corruption-layer-acl)
+**相關術語:** [測試替身](./test-doubles-and-isolation.md#測試替身-test-double) · [記憶體假物件](./test-doubles-and-isolation.md#記憶體假物件-in-memory-fake) · [錄製重播測試（VCR）](./test-doubles-and-isolation.md#錄製重播測試vcr-record-and-replay-vcr) · [防腐層（Anti-Corruption Layer）](../backend/system-architecture.md#防腐層anti-corruption-layer-anti-corruption-layer-acl)
 
 ---
 
@@ -407,7 +390,7 @@ tags:
 
 **標籤:** `testing` `database` `isolation`
 
-**相關術語:** [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
+**相關術語:** [交易回滾測試隔離](./test-doubles-and-isolation.md#交易回滾測試隔離-transactional-test-rollback) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [密封式測試](./test-architecture.md#密封式測試-hermetic-test) · [擴展與收縮遷移](../backend/database-modeling.md#擴展與收縮遷移-expand-and-contract-migration)
 
 ---
 
@@ -423,4 +406,4 @@ tags:
 
 **標籤:** `testing` `database` `concurrency`
 
-**相關術語:** [臨時測試容器（Testcontainers）](./test-doubles-and-isolation.md#臨時測試容器testcontainers-ephemeral-containers-testcontainers) · [資料表清空拆卸策略](./test-doubles-and-isolation.md#資料表清空拆卸策略-table-truncation-teardown) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [開發與正式環境一致性（Dev/Prod Parity）](../devops/deployment-and-release.md#開發與正式環境一致性devprod-parity-devprod-environment-parity)
+**相關術語:** [資料表清空拆卸策略](./test-doubles-and-isolation.md#資料表清空拆卸策略-table-truncation-teardown) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [交易隔離層級](../backend/database-modeling.md#交易隔離層級-transaction-isolation-levels) · [開發與正式環境一致性（Dev/Prod Parity）](../devops/deployment-and-release.md#開發與正式環境一致性devprod-parity-devprod-environment-parity)

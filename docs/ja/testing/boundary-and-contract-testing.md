@@ -16,14 +16,11 @@ tags:
 
 ## このページの用語
 
-- [コンシューマー駆動契約テスト（CDCT） (Consumer-Driven Contract Testing (CDCT))](#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct)
-- [プロバイダー契約検証 (Provider Contract Verification)](#プロバイダー契約検証-provider-contract-verification)
 - [OpenAPI／スキーマ契約検証 (OpenAPI / Schema Contract Validation)](#openapiスキーマ契約検証-openapi-schema-contract-validation)
 - [プロパティベーステスト（PBT） (Property-Based Testing (PBT))](#プロパティベーステストpbt-property-based-testing-pbt)
 - [反例の縮小（シュリンキング） (Counterexample Shrinking)](#反例の縮小シュリンキング-counterexample-shrinking)
 - [メタモルフィックテスト (Metamorphic Testing)](#メタモルフィックテスト-metamorphic-testing)
 - [ミューテーションテスト (Mutation Testing)](#ミューテーションテスト-mutation-testing)
-- [等価ミュータント (Equivalent Mutant)](#等価ミュータント-equivalent-mutant)
 - [境界値分析（BVA） (Boundary Value Analysis (BVA))](#境界値分析bva-boundary-value-analysis-bva)
 - [同値分割法 (Equivalence Partitioning)](#同値分割法-equivalence-partitioning)
 - [ペアワイズテスト（オールペア法） (Pairwise (All-Pairs) Testing)](#ペアワイズテストオールペア法-pairwise-all-pairs-testing)
@@ -35,38 +32,6 @@ tags:
 - [ビジュアルリグレッションテスト (Visual Regression Testing)](#ビジュアルリグレッションテスト-visual-regression-testing)
 - [自動アクセシビリティテスト (Automated Accessibility Testing)](#自動アクセシビリティテスト-automated-accessibility-testing)
 - [実例による仕様（テスト・アズ・データ） (Specification by Example (Tests as Data))](#実例による仕様テストアズデータ-specification-by-example-tests-as-data)
-
----
-
-## コンシューマー駆動契約テスト（CDCT） (Consumer-Driven Contract Testing (CDCT))
-
-API利用者（コンシューマー）が実際に依存するエンドポイント・フィールド・ステータスコードを実行可能な契約（Pact等）として定義し、重いE2Eなしで破壊的変更を防止する手法。
-
-**プロンプト例:**
-
-```text
-`GET /v1/customers/:id` を呼ぶ `BillingClient` にPactのコンシューマー駆動契約テスト（CDCT）を追加してください。実際に参照する `id`・`currency`・`tax_exempt` のみを検証し、未使用フィールドの進化を妨げないようにしてください。
-```
-
-**タグ:** `testing` `contract-testing` `microservices`
-
-**関連用語:** [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [OpenAPI／スキーマ契約検証](./boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [意図しない破壊的スキーマ変更](../backend/api-design.md#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
-
----
-
-## プロバイダー契約検証 (Provider Contract Verification)
-
-コンシューマー側が公開した契約をブローカーから取得し、必要なプロバイダー状態を準備したうえでCI上の実サービスに対してリプレイ検証するサーバー側の契約テスト工程。
-
-**プロンプト例:**
-
-```text
-Customer APIのCIにPactのプロバイダー契約検証（Provider Contract Verification）を組み込んでください。`customer exists` と `customer not found` の状態ハンドラーを用意し、プロセス内サーバーで全契約を検証してください。
-```
-
-**タグ:** `testing` `contract-testing` `ci`
-
-**関連用語:** [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [OpenAPI／スキーマ契約検証](./boundary-and-contract-testing.md#openapiスキーマ契約検証-openapi-schema-contract-validation) · [テストハーネス](./test-architecture.md#テストハーネス-test-harness)
 
 ---
 
@@ -82,7 +47,7 @@ HTTP統合テストハーネスにOpenAPIレスポンス検証（Schema Contract
 
 **タグ:** `testing` `contract-testing` `api`
 
-**関連用語:** [コンシューマー駆動契約テスト（CDCT）](./boundary-and-contract-testing.md#コンシューマー駆動契約テストcdct-consumer-driven-contract-testing-cdct) · [プロバイダー契約検証](./boundary-and-contract-testing.md#プロバイダー契約検証-provider-contract-verification) · [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [意図しない破壊的スキーマ変更](../backend/api-design.md#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
+**関連用語:** [モックドリフト](./test-doubles-and-isolation.md#モックドリフト-mock-drift) · [コントラクトファーストAPI設計](../backend/api-design.md#コントラクトファーストapi設計-contract-first-api-design) · [Problem Details（RFC 9457）](../backend/api-design.md#problem-detailsrfc-9457-problem-details-rfc-9457) · [意図しない破壊的スキーマ変更](../backend/api-design.md#意図しない破壊的スキーマ変更-accidental-breaking-schema-evolution)
 
 ---
 
@@ -146,23 +111,7 @@ StrykerやPITest等で `<` を `<=` に変える・条件を反転するなど�
 
 **タグ:** `testing` `test-quality` `verification`
 
-**関連用語:** [等価ミュータント](./boundary-and-contract-testing.md#等価ミュータント-equivalent-mutant) · [境界値分析（BVA）](./boundary-and-contract-testing.md#境界値分析bva-boundary-value-analysis-bva)
-
----
-
-## 等価ミュータント (Equivalent Mutant)
-
-構文は変更されているものの実行時の観測可能な振る舞いが元のコードと完全に同一で、どんなテストでも検知不可能なミュータント。冗長コードの発見や目標スコア調整に役立つ。
-
-**プロンプト例:**
-
-```text
-`date-range.ts` で生き残ったミュータントを精査し、真の等価ミュータント（Equivalent Mutant、冗長なガード条件など）を特定して不要分岐を整理し、残るものだけ理由付きで除外設定してください。
-```
-
-**タグ:** `testing` `mutation-testing` `analysis`
-
-**関連用語:** [ミューテーションテスト](./boundary-and-contract-testing.md#ミューテーションテスト-mutation-testing)
+**関連用語:** [境界値分析（BVA）](./boundary-and-contract-testing.md#境界値分析bva-boundary-value-analysis-bva)
 
 ---
 
@@ -242,7 +191,7 @@ VAT番号バリデータのテストを同値分割法（Equivalence Partitionin
 
 **タグ:** `testing` `migration` `verification`
 
-**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [トラフィックシャドーイング](../devops/deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [ペアワイズ評価](../ai-engineering/evaluation-and-guardrails.md#ペアワイズ評価-pairwise-evaluation)
+**関連用語:** [メタモルフィックテスト](./boundary-and-contract-testing.md#メタモルフィックテスト-metamorphic-testing) · [プロパティベーステスト（PBT）](./boundary-and-contract-testing.md#プロパティベーステストpbt-property-based-testing-pbt) · [仕様化テスト（キャラクタリゼーションテスト）](./test-architecture.md#仕様化テストキャラクタリゼーションテスト-characterization-test) · [ペアワイズ評価](../ai-engineering/evaluation-and-guardrails.md#ペアワイズ評価-pairwise-evaluation)
 
 ---
 

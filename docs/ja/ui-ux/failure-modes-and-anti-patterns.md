@@ -52,7 +52,7 @@ tags:
 
 **タグ:** `anti-pattern` `modals` `interaction`
 
-**関連用語:** [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [プログラム的フォーカス復元](../frontend/accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [HTML `inert` 属性](../frontend/accessibility-engineering.md#html-inert-属性-html-inert-attribute) · [Portal越しの合成イベントバブリング漏洩](../frontend/failure-modes-and-anti-patterns.md#portal越しの合成イベントバブリング漏洩-synthetic-event-bubbling-across-portals)
+**関連用語:** [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure) · [破壊的操作の確認](./interaction-patterns.md#破壊的操作の確認-destructive-confirmation) · [フォーカストラップ](../frontend/accessibility-engineering.md#フォーカストラップ-focus-trap) · [プログラム的フォーカス復元](../frontend/accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [HTML `inert` 属性](../frontend/accessibility-engineering.md#html-inert-属性-html-inert-attribute)
 
 ---
 
@@ -372,4 +372,4 @@ tags:
 
 **タグ:** `anti-pattern` `interaction` `layout`
 
-**関連用語:** [モーダルスタッキング（モーダル重ね）](./failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [シートディテント（可変高さボトムシート）](./interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [プログラム的フォーカス復元](../frontend/accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [Portal越しの合成イベントバブリング漏洩](../frontend/failure-modes-and-anti-patterns.md#portal越しの合成イベントバブリング漏洩-synthetic-event-bubbling-across-portals) · [アクセシブルなメニューボタンパターン](../frontend/accessibility-engineering.md#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern)
+**関連用語:** [モーダルスタッキング（モーダル重ね）](./failure-modes-and-anti-patterns.md#モーダルスタッキングモーダル重ね-modal-stacking-modal-on-modal) · [シートディテント（可変高さボトムシート）](./interaction-patterns.md#シートディテント可変高さボトムシート-sheet-detents-resizable-bottom-sheets) · [ネイティブPopover・`<dialog>` トップレイヤー](../frontend/accessibility-engineering.md#ネイティブpopoverdialog-トップレイヤー-native-popover-dialog-top-layer) · [プログラム的フォーカス復元](../frontend/accessibility-engineering.md#プログラム的フォーカス復元-programmatic-focus-restoration) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [アクセシブルなメニューボタンパターン](../frontend/accessibility-engineering.md#アクセシブルなメニューボタンパターン-accessible-menu-button-menubar-pattern)

@@ -27,7 +27,6 @@ tags:
 - [シェーダーバリアント削減とPSOプリウォーム (Shader Variant Stripping & PSO Prewarming)](#シェーダーバリアント削減とpsoプリウォーム-shader-variant-stripping-pso-prewarming)
 - [デプスプリパス（Early-Z） (Depth Prepass (Early-Z))](#デプスプリパスearly-z-depth-prepass-early-z)
 - [GPUコンピュートパーティクル (GPU Compute Particles)](#gpuコンピュートパーティクル-gpu-compute-particles)
-- [レンダーグラフ（フレームグラフ） (Render Graph (Frame Graph))](#レンダーグラフフレームグラフ-render-graph-frame-graph)
 - [テンポラルアンチエイリアシング（TAA） (Temporal Anti-Aliasing (TAA))](#テンポラルアンチエイリアシングtaa-temporal-anti-aliasing-taa)
 - [スワップチェーンバッファリングとフレームペーシング (Swapchain Buffering & Frame Pacing)](#スワップチェーンバッファリングとフレームペーシング-swapchain-buffering-frame-pacing)
 - [配列の構造体（SoA） (Structure of Arrays (SoA))](#配列の構造体soa-structure-of-arrays-soa)
@@ -129,7 +128,7 @@ Gバッファでジオメトリとライティングを分離するディファ�
 
 **タグ:** `game-dev` `rendering` `shaders`
 
-**関連用語:** [デプスプリパス（Early-Z）](./rendering.md#デプスプリパスearly-z-depth-prepass-early-z) · [レンダーグラフ（フレームグラフ）](./rendering.md#レンダーグラフフレームグラフ-render-graph-frame-graph)
+**関連用語:** [デプスプリパス（Early-Z）](./rendering.md#デプスプリパスearly-z-depth-prepass-early-z)
 
 ---
 
@@ -145,7 +144,7 @@ Gバッファでジオメトリとライティングを分離するディファ�
 
 **タグ:** `game-dev` `rendering` `shaders`
 
-**関連用語:** [レンダーグラフ（フレームグラフ）](./rendering.md#レンダーグラフフレームグラフ-render-graph-frame-graph) · [テンポラルアンチエイリアシング（TAA）](./rendering.md#テンポラルアンチエイリアシングtaa-temporal-anti-aliasing-taa)
+**関連用語:** [テンポラルアンチエイリアシング（TAA）](./rendering.md#テンポラルアンチエイリアシングtaa-temporal-anti-aliasing-taa)
 
 ---
 
@@ -210,22 +209,6 @@ PBRライティングパスの前に不透明メッシュ専用のZプリパス�
 **タグ:** `game-dev` `rendering` `shaders` `performance`
 
 **関連用語:** [ドローコールバッチングとGPUインスタンシング](./rendering.md#ドローコールバッチングとgpuインスタンシング-draw-call-batching-gpu-instancing) · [オブジェクトプール](./mechanics.md#オブジェクトプール-object-pooling) · [GPUコンポジットアニメーション](../frontend/performance.md#gpuコンポジットアニメーション-gpu-composited-animations)
-
----
-
-## レンダーグラフ（フレームグラフ） (Render Graph (Frame Graph))
-
-各レンダーパスとテクスチャ／バッファの読み書き依存を有向非巡回グラフ（DAG）として宣言し、不要パスの自動除外・同期バリア挿入・一時GPUメモリの再利用を自動化する設計。
-
-**プロンプト例:**
-
-```text
-宣言的レンダーグラフを中心にレンダラーを構築してください。`ShadowPass`・`ZPrepass`・`LightingPass`・`BloomPass` が入出力リソースを宣言し、未使用パスの削除と一時レンダーターゲットのエイリアシングを自動化してください。
-```
-
-**タグ:** `game-dev` `rendering` `architecture`
-
-**関連用語:** [ポストプロセススタックとレンダーターゲット](./rendering.md#ポストプロセススタックとレンダーターゲット-post-processing-stack-render-targets) · [Forward+とディファードシェーディング](./rendering.md#forwardとディファードシェーディング-forward-deferred-shading)
 
 ---
 
@@ -321,4 +304,4 @@ FIFO VSyncやメールボックス型トリプルバッファリング、同時�
 
 **タグ:** `game-dev` `architecture` `performance`
 
-**関連用語:** [配列の構造体（SoA）](./rendering.md#配列の構造体soa-structure-of-arrays-soa) · [レンダーグラフ（フレームグラフ）](./rendering.md#レンダーグラフフレームグラフ-render-graph-frame-graph) · [メモ化](../frontend/performance.md#メモ化-memoization) · [派生状態（Derived State）](../frontend/state-and-data-fetching.md#派生状態derived-state-derived-state)
+**関連用語:** [配列の構造体（SoA）](./rendering.md#配列の構造体soa-structure-of-arrays-soa) · [メモ化](../frontend/performance.md#メモ化-memoization) · [派生状態（Derived State）](../frontend/state-and-data-fetching.md#派生状態derived-state-derived-state)

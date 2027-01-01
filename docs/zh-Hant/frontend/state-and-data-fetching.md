@@ -211,7 +211,7 @@ tags:
 
 **標籤:** `frontend` `performance` `data-fetching`
 
-**相關術語:** [請求去重](./state-and-data-fetching.md#請求去重-request-deduplication) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [推測性預取](./performance.md#推測性預取-speculative-prefetching) · [閘道聚合模式（Gateway Aggregation）](../backend/api-design.md#閘道聚合模式gateway-aggregation-gateway-aggregation-pattern)
+**相關術語:** [請求去重](./state-and-data-fetching.md#請求去重-request-deduplication) · [推測性預取](./performance.md#推測性預取-speculative-prefetching)
 
 ---
 
@@ -291,7 +291,7 @@ tags:
 
 **標籤:** `frontend` `browser-api` `state-management`
 
-**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [不安全的 `postMessage` 來源驗證](../security/failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling) · [裝置綁定工作階段憑證（DBSC）](../security/authentication-and-access-control.md#裝置綁定工作階段憑證dbsc-device-bound-session-credentials-dbsc)
+**相關術語:** [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [PKCE（授權碼交換證明金鑰）](../security/authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange) · [不安全的 `postMessage` 來源驗證](../security/failure-modes-and-anti-patterns.md#不安全的-postmessage-來源驗證-insecure-postmessage-origin-handling)
 
 ---
 

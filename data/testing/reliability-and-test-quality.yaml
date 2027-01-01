@@ -9,35 +9,6 @@ description:
   zh-Hant: 用於消除不穩定測試、揭露競態條件與資源洩漏、驗證負載韌性，並維持 CI 測試套件快速、確定且高訊噪比的工程術語。
   ja: フレーキーテストの排除、競合状態・リークの検出、負荷耐性の検証、そしてCIテストスイートを高速かつ高信頼に保つためのエンジニアリング用語集。
 terms:
-  - id: flaky-test-quarantine
-    term: Flaky Test Quarantine
-    tags:
-      - testing
-      - flakiness
-      - ci
-    related:
-      - test-order-randomization
-      - async-polling-assertion
-      - ambient-state-leakage
-      - merge-queue
-      - trunk-based-development
-      - pass-at-k
-      - push-on-green-release
-      - error-budget-policy-gate
-    translations:
-      en:
-        name: Flaky Test Quarantine
-        summary: Isolating non-deterministic tests into a tracked, non-blocking quarantine suite with an explicit fix SLA so they stop eroding CI trust or training engineers to blindly click "re-run".
-        prompt_example: "Tag the intermittent WebSocket reconnect test with `@quarantine` linked to issue #482, route quarantined specs to a non-blocking CI job with failure-rate reporting, and run it 20 times in a loop to diagnose the root cause."
-      zh-Hant:
-        name: 不穩定測試隔離區
-        summary: 將非確定性測試移入受追蹤、不阻擋合併的隔離區並設定修復期限，避免其破壞團隊對 CI 的信任或養成盲目重跑的習慣。
-        prompt_example: "請將偶發失敗的 WebSocket 重連測試標記為 `@quarantine` 並關聯 Issue #482，在 CI 中將隔離測試分流至不阻擋合併的工作並統計失敗率，同時連續執行 20 次以追查根因。"
-      ja:
-        name: フレーキーテスト隔離（Quarantine）
-        summary: 非決定的に失敗するテストを修正期限付きでマージ非ブロッキングの隔離スイートへ退避し、CIへの信頼低下や思考停止のリラン習慣を防ぐ運用パターン。
-        prompt_example: "断続的に落ちるWebSocket再接続テストに `@quarantine` とIssue #482を付与し、CIでは非ブロッキングジョブで失敗率を集計しつつ20回連続実行して根本原因を特定してください。"
-
   - id: test-order-randomization
     term: Test Order Randomization
     tags:
@@ -124,7 +95,6 @@ terms:
       - memory-leak-test
       - spike-load-testing
       - stress-breakpoint-testing
-      - chaos-engineering
       - histogram-percentiles
       - connection-pool-exhaustion
     translations:
@@ -151,7 +121,6 @@ terms:
       - soak-testing
       - stress-breakpoint-testing
       - rate-limiting
-      - horizontal-pod-autoscaler
       - golden-signals
       - load-shedding
       - backpressure
@@ -179,7 +148,6 @@ terms:
       - soak-testing
       - spike-load-testing
       - use-metrics
-      - resource-requests-and-limits
     translations:
       en:
         name: Stress & Breakpoint Testing
@@ -217,55 +185,6 @@ terms:
         summary: 単なる行カバレッジではなく、すべての条件分岐と短絡評価（`&&`/`||`）の真偽両方の経路が実行されたかを計測する、はるかに実効性の高いカバレッジ指標。
         prompt_example: "Vitest／Istanbulのカバレッジ閾値で `src/domain/` に90%以上のブランチカバレッジ（Branch Coverage）を強制し、すべての三項演算子と `&&`/`||` ガードの真偽両経路をカバーするテストを追加してください。"
 
-  - id: test-impact-analysis
-    term: Test Impact Analysis (TIA)
-    tags:
-      - testing
-      - ci
-      - performance
-    related:
-      - parallel-test-sharding
-      - smoke-test-suite
-      - monorepo-affected-graph
-      - path-filtered-triggers
-    translations:
-      en:
-        name: Test Impact Analysis (TIA)
-        summary: Using the dependency graph or per-test coverage maps to execute only the subset of tests transitively affected by a commit's diff on PRs, dramatically shortening CI feedback loops while keeping full runs on main.
-        prompt_example: "Configure Vitest `--changed origin/main` test impact analysis for PR feedback checks so developers only wait on affected suites, while retaining the full suite on merge queue and nightly builds."
-      zh-Hant:
-        name: 測試影響分析（TIA）
-        summary: 透過相依關係圖或測試覆蓋對應表，在 PR 階段僅執行受本次程式碼變更遞移影響的測試子集，大幅縮短 CI 回饋時間，同時在主分支保留完整回歸測試。
-        prompt_example: "請在 PR 檢查階段啟用 Vitest `--changed origin/main` 測試影響分析（Test Impact Analysis），讓開發者只等待受影響的測試套件，並於合併佇列與夜間建置維持全量測試。"
-      ja:
-        name: テスト影響分析（TIA）
-        summary: 依存グラフやテスト別カバレッジマップを用いて差分から影響を受けるテストだけを選別実行し、PRのCIフィードバックを大幅に高速化する手法（mainでは全件実行を維持）。
-        prompt_example: "PRチェックにVitestの `--changed origin/main` によるテスト影響分析（TIA）を導入して影響範囲のみ高速検証し、マージキューと夜間ビルドでは全テストを実行する構成にしてください。"
-
-  - id: parallel-test-sharding
-    term: Parallel Test Sharding
-    tags:
-      - testing
-      - ci
-      - scalability
-    related:
-      - test-impact-analysis
-      - test-fixture-isolation
-      - build-matrix
-    translations:
-      en:
-        name: Parallel Test Sharding
-        summary: Partitioning a large test suite into balanced shards across multiple CI workers (often weighted by historical test durations) to cut wall-clock CI time linearly without skipping any tests.
-        prompt_example: "Split the Playwright E2E suite across 4 parallel CI shards using `--shard=${{ matrix.shard }}/4`, merge the blob reports afterward, and ensure every shard runs against isolated test tenants."
-      zh-Hant:
-        name: 平行測試分片
-        summary: 將大型測試套件（常依歷史執行時間加權平衡）切分為多個分片並交由多台 CI 工作節點同時執行，在不略過任何測試的前提下線性縮短總等待時間。
-        prompt_example: "請使用 `--shard=${{ matrix.shard }}/4` 將 Playwright 端對端測試套件切分為 4 個平行測試分片（Parallel Test Sharding），最後合併報告，並確保各分片使用隔離的測試租戶。"
-      ja:
-        name: 並列テストシャーディング
-        summary: 大規模テストスイートを（過去の実行時間などで均等化して）複数CIワーカーへ分割並列実行し、テストを間引かずにCIの壁時計時間を線形に短縮する手法。
-        prompt_example: "PlaywrightのE2Eスイートを `--shard=${{ matrix.shard }}/4` で4つの並列シャードに分割し、完了後にblobレポートを統合しつつ各シャードが独立したテストテナントを使うようにしてください。"
-
   - id: smoke-test-suite
     term: Smoke Test Suite
     tags:
@@ -277,7 +196,6 @@ terms:
       - vertical-slice-testing
       - blue-green-deployment
       - canary-release
-      - automated-canary-analysis
       - push-on-green-release
       - symptom-based-alerting
     translations:
@@ -307,7 +225,6 @@ terms:
       - eval-driven-development
       - capability-vs-regression-evals
       - production-trace-flywheel
-      - error-budget-policy-gate
     translations:
       en:
         name: Regression Test Guard
@@ -336,7 +253,6 @@ terms:
       - llm-as-a-judge
       - judge-bias-in-evals
       - tiered-eval-graders
-      - transcript-review-calibration
     translations:
       en:
         name: Test Oracle Design
@@ -511,9 +427,7 @@ terms:
       - spike-load-testing
       - smoke-test-suite
       - capability-vs-regression-evals
-      - service-level-objective
       - histogram-percentiles
-      - automated-canary-analysis
     translations:
       en:
         name: Threshold Test

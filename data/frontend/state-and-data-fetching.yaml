@@ -264,9 +264,7 @@ terms:
       - data-fetching
     related:
       - request-deduplication
-      - suspense-boundary
       - speculative-prefetching
-      - gateway-aggregation
     translations:
       en:
         name: Request Waterfall Elimination
@@ -390,7 +388,6 @@ terms:
       - memory-leak-cleanup
       - pkce
       - postmessage-origin-bypass
-      - device-bound-session-credentials
     translations:
       en:
         name: Cross-Tab State Synchronization

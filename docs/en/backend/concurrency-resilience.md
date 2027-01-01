@@ -21,27 +21,19 @@ tags:
 - [Backpressure](#backpressure)
 - [Graceful Shutdown](#graceful-shutdown)
 - [Load Shedding](#load-shedding)
-- [Distributed Lock & Fencing Tokens](#distributed-lock-fencing-tokens)
 - [Structured Concurrency](#structured-concurrency)
 - [Timeout & Deadline Propagation](#timeout-deadline-propagation)
-- [Retry Budget](#retry-budget)
-- [Hedged Requests](#hedged-requests)
 - [Bounded Worker Pool (Semaphore Concurrency)](#bounded-worker-pool-semaphore-concurrency)
 - [Graceful Degradation & Fallback](#graceful-degradation-fallback)
-- [Leader Election](#leader-election)
-- [Adaptive Concurrency Limiting](#adaptive-concurrency-limiting)
 - [Poison Pill Handling](#poison-pill-handling)
 - [Idempotent Background Jobs & Checkpointing](#idempotent-background-jobs-checkpointing)
 - [Constant-Memory Streaming I/O](#constant-memory-streaming-io)
 - [Deadlock Prevention & Canonical Lock Ordering](#deadlock-prevention-canonical-lock-ordering)
-- [Split-Brain & Stale Leader Writes](#split-brain-stale-leader-writes)
 - [Head-of-Line (HoL) Blocking](#head-of-line-hol-blocking)
 - [Clock Skew & Non-Monotonic Wall-Clock Bugs](#clock-skew-non-monotonic-wall-clock-bugs)
 - [Event Loop Starvation & Blocking Async Threads](#event-loop-starvation-blocking-async-threads)
 - [Queue-Based Load Leveling Pattern](#queue-based-load-leveling-pattern)
 - [Priority Queue Pattern](#priority-queue-pattern)
-- [Sequential Convoy Pattern](#sequential-convoy-pattern)
-- [Scheduler Agent Supervisor Pattern](#scheduler-agent-supervisor-pattern)
 
 ---
 
@@ -57,7 +49,7 @@ Apply the bulkhead pattern to our outbound HTTP clients: give the PDF renderer, 
 
 **Tags:** `backend` `resilience` `concurrency`
 
-**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Cascading Overload Failure (Domino Collapse)](../devops/failure-modes-and-anti-patterns.md#cascading-overload-failure-domino-collapse)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling)
 
 ---
 
@@ -73,7 +65,7 @@ Implement a retry helper for transient 5xx/network errors using exponential back
 
 **Tags:** `backend` `resilience` `distributed-systems`
 
-**Related Terms:** [Retry Budget](./concurrency-resilience.md#retry-budget) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Idempotency](./api-design.md#idempotency) · [Resilient WebSocket Client](../frontend/state-and-data-fetching.md#resilient-websocket-client) · [Fault Injection Double](../testing/test-doubles-and-isolation.md#fault-injection-double) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Idempotency](./api-design.md#idempotency) · [Resilient WebSocket Client](../frontend/state-and-data-fetching.md#resilient-websocket-client) · [Fault Injection Double](../testing/test-doubles-and-isolation.md#fault-injection-double) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain)
 
 ---
 
@@ -89,7 +81,7 @@ Refactor the webhook ingestion pipeline to enforce backpressure using a bounded 
 
 **Tags:** `backend` `concurrency` `streaming` `resilience`
 
-**Related Terms:** [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [gRPC Transport, Message-Size & Stream Hardening](../security/hardening-and-supply-chain.md#grpc-transport-message-size-stream-hardening) · [Binary Good/Bad Mode UDP Congestion Control](../game-dev/networking.md#binary-goodbad-mode-udp-congestion-control) · [Ring-Buffer Event Queue & Coalescing](../game-dev/engine-architecture.md#ring-buffer-event-queue-coalescing)
+**Related Terms:** [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [Ring-Buffer Event Queue & Coalescing](../game-dev/engine-architecture.md#ring-buffer-event-queue-coalescing)
 
 ---
 
@@ -105,7 +97,7 @@ Add graceful shutdown on `SIGTERM` and `SIGINT`: mark `/readyz` unhealthy, stop 
 
 **Tags:** `backend` `resilience` `lifecycle`
 
-**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Readiness Probe](../devops/containers-and-orchestration.md#readiness-probe) · [Pod Disruption Budget (PDB)](../devops/containers-and-orchestration.md#pod-disruption-budget-pdb) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Pod Termination & Endpoint Drain Race Condition](../devops/failure-modes-and-anti-patterns.md#pod-termination-endpoint-drain-race-condition) · [PodDisruptionBudget (PDB) Drain Deadlock](../devops/failure-modes-and-anti-patterns.md#poddisruptionbudget-pdb-drain-deadlock) · [Stateless Share-Nothing Process Architecture](../devops/containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Slow Startup & Non-Disposable Process Anti-Pattern](../devops/failure-modes-and-anti-patterns.md#slow-startup-non-disposable-process-anti-pattern) · [Automated Teardown](../testing/reliability-and-test-quality.md#automated-teardown)
+**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Stateless Share-Nothing Process Architecture](../devops/containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Slow Startup & Non-Disposable Process Anti-Pattern](../devops/failure-modes-and-anti-patterns.md#slow-startup-non-disposable-process-anti-pattern) · [Automated Teardown](../testing/reliability-and-test-quality.md#automated-teardown)
 
 ---
 
@@ -121,23 +113,7 @@ Add priority-aware load shedding middleware that monitors event-loop lag and act
 
 **Tags:** `backend` `resilience` `scalability`
 
-**Related Terms:** [Adaptive Concurrency Limiting](./concurrency-resilience.md#adaptive-concurrency-limiting) · [Rate Limiting](./api-design.md#rate-limiting) · [Backpressure](./concurrency-resilience.md#backpressure) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Four Golden Signals](../devops/observability-and-sre.md#four-golden-signals) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [Cascading Overload Failure (Domino Collapse)](../devops/failure-modes-and-anti-patterns.md#cascading-overload-failure-domino-collapse) · [Client-Side Adaptive Throttling](../devops/observability-and-sre.md#client-side-adaptive-throttling) · [Request Criticality Tiers & Priority Shedding](../devops/observability-and-sre.md#request-criticality-tiers-priority-shedding)
-
----
-
-## Distributed Lock & Fencing Tokens
-
-Coordinate mutually exclusive access across multiple service replicas using a TTL-leased lock paired with a monotonically increasing fencing token checked by the storage layer to block stale lock holders after GC pauses.
-
-**Prompt Example:**
-
-```text
-Guard the monthly billing run with a distributed lock (PostgreSQL advisory lock or Redis lease with unique owner token and renewal) and pass a monotonic fencing token to the ledger writer to reject stale holders.
-```
-
-**Tags:** `backend` `concurrency` `distributed-systems`
-
-**Related Terms:** [Leader Election](./concurrency-resilience.md#leader-election) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Sticky-Session & Local-Disk State Coupling (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#sticky-session-local-disk-state-coupling-anti-pattern)
+**Related Terms:** [Rate Limiting](./api-design.md#rate-limiting) · [Backpressure](./concurrency-resilience.md#backpressure) · [Four Golden Signals](../devops/observability-and-sre.md#four-golden-signals) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing)
 
 ---
 
@@ -169,39 +145,7 @@ Add deadline propagation middleware that attaches an absolute deadline to reques
 
 **Tags:** `backend` `resilience` `distributed-systems`
 
-**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Retry Budget](./concurrency-resilience.md#retry-budget) · [Request Cancellation (AbortController)](../frontend/state-and-data-fetching.md#request-cancellation-abortcontroller) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [Correlation ID Propagation](../devops/observability-and-sre.md#correlation-id-propagation) · [gRPC Transport, Message-Size & Stream Hardening](../security/hardening-and-supply-chain.md#grpc-transport-message-size-stream-hardening) · [Agent Effort-Scaling Budget](../ai-engineering/agent-workflows.md#agent-effort-scaling-budget)
-
----
-
-## Retry Budget
-
-Cap retries globally as a small percentage (e.g., 10–20%) of active traffic over a sliding window instead of blindly multiplying load across every client, preventing retry storms from turning minor degradation into total collapse.
-
-**Prompt Example:**
-
-```text
-Add a sliding-window retry budget to our service-to-service HTTP client that allows retries only when retry ratio stays below 15% of recent requests (plus a small minimum allowance for low traffic).
-```
-
-**Tags:** `backend` `resilience` `distributed-systems`
-
-**Related Terms:** [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Metastable Failure & Retry Amplification](../devops/failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Cascading Overload Failure (Domino Collapse)](../devops/failure-modes-and-anti-patterns.md#cascading-overload-failure-domino-collapse) · [Client-Side Adaptive Throttling](../devops/observability-and-sre.md#client-side-adaptive-throttling)
-
----
-
-## Hedged Requests
-
-Cut p99 tail latency on idempotent read operations by firing a secondary backup request to another replica if the primary has not responded within the p95 latency threshold, returning whichever finishes first and cancelling the other.
-
-**Prompt Example:**
-
-```text
-Implement hedged requests for our read-only search replica client: if the first replica does not answer within 80ms (p95), dispatch a second hedged request to another replica, return the first winner, and cancel the slower call.
-```
-
-**Tags:** `backend` `resilience` `performance` `distributed-systems`
-
-**Related Terms:** [Idempotency](./api-design.md#idempotency) · [Retry Budget](./concurrency-resilience.md#retry-budget) · [Structured Concurrency](./concurrency-resilience.md#structured-concurrency)
+**Related Terms:** [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Request Cancellation (AbortController)](../frontend/state-and-data-fetching.md#request-cancellation-abortcontroller) · [Distributed Tracing](../devops/observability-and-sre.md#distributed-tracing) · [Correlation ID Propagation](../devops/observability-and-sre.md#correlation-id-propagation) · [Agent Effort-Scaling Budget](../ai-engineering/agent-workflows.md#agent-effort-scaling-budget)
 
 ---
 
@@ -233,39 +177,7 @@ Implement graceful degradation on `GET /v1/product/:id`: if the recommendations 
 
 **Tags:** `backend` `resilience` `architecture`
 
-**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Feature Flags](../devops/deployment-and-release.md#feature-flags) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain) · [Grey Failure (Partial / Asymmetric Degradation)](../devops/failure-modes-and-anti-patterns.md#grey-failure-partial-asymmetric-degradation) · [Reasoning Effort Tuning](../ai-engineering/llm-integration.md#reasoning-effort-tuning)
-
----
-
-## Leader Election
-
-Elect a single active coordinator among multiple stateless backend replicas using TTL-renewed leases (via Kubernetes Leases, etcd, Redis, or Postgres) so singleton schedulers or partition assigners never run duplicated work.
-
-**Prompt Example:**
-
-```text
-Add leader election to the billing scheduler service using a PostgreSQL lease table with 15-second TTL and 5-second heartbeat renewal so only one replica runs cron jobs and another automatically takes over on crash.
-```
-
-**Tags:** `backend` `distributed-systems` `concurrency`
-
-**Related Terms:** [Distributed Lock & Fencing Tokens](./concurrency-resilience.md#distributed-lock-fencing-tokens) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Pod Anti-Affinity](../devops/containers-and-orchestration.md#pod-anti-affinity) · [Declarative Reconciliation Loop](../devops/deployment-and-release.md#declarative-reconciliation-loop)
-
----
-
-## Adaptive Concurrency Limiting
-
-Dynamically adjust the server's in-flight request limit using real-time latency signals (such as AIMD, Vegas, or Gradient algorithms derived from Little's Law) instead of fragile static rate limits that fail when downstream latency shifts.
-
-**Prompt Example:**
-
-```text
-Implement an AIMD/Gradient adaptive concurrency limiter middleware that tracks minimum RTT vs current RTT, smoothly scales max in-flight requests up when healthy, and backs off rapidly when queueing latency spikes.
-```
-
-**Tags:** `backend` `resilience` `performance`
-
-**Related Terms:** [Load Shedding](./concurrency-resilience.md#load-shedding) · [Rate Limiting](./api-design.md#rate-limiting) · [Backpressure](./concurrency-resilience.md#backpressure) · [Client-Side Adaptive Throttling](../devops/observability-and-sre.md#client-side-adaptive-throttling) · [Binary Good/Bad Mode UDP Congestion Control](../game-dev/networking.md#binary-goodbad-mode-udp-congestion-control)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Feature Flags](../devops/deployment-and-release.md#feature-flags) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain) · [Reasoning Effort Tuning](../ai-engineering/llm-integration.md#reasoning-effort-tuning)
 
 ---
 
@@ -333,22 +245,6 @@ Fix deadlocks in `transferFunds(fromAccountId, toAccountId)` by sorting the two 
 
 ---
 
-## Split-Brain & Stale Leader Writes
-
-A distributed failure mode where a network partition or long GC pause causes two nodes to simultaneously believe they hold leadership or an exclusive lease, issuing conflicting writes that silently corrupt shared state unless storage validates monotonic fencing tokens.
-
-**Prompt Example:**
-
-```text
-Harden our scheduled billing leader against split-brain and stale leader writes: issue a monotonic fencing epoch from etcd on lease acquisition and reject any DB mutation whose `epoch < current_epoch`.
-```
-
-**Tags:** `backend` `distributed-systems` `concurrency` `failure-mode`
-
-**Related Terms:** [Leader Election](./concurrency-resilience.md#leader-election) · [Distributed Lock & Fencing Tokens](./concurrency-resilience.md#distributed-lock-fencing-tokens) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering)
-
----
-
 ## Head-of-Line (HoL) Blocking
 
 A queueing bottleneck where a single slow job, oversized tenant payload, or stalled message at the front of a shared FIFO queue or ordered partition blocks unrelated fast work queued behind it.
@@ -377,7 +273,7 @@ Audit our rate limiter and lease manager for clock skew and non-monotonic wall-c
 
 **Tags:** `backend` `concurrency` `distributed-systems` `edge-case`
 
-**Related Terms:** [Distributed Lock & Fencing Tokens](./concurrency-resilience.md#distributed-lock-fencing-tokens) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Fake Clock / Deterministic Time](../testing/test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Idempotent Background Jobs & Checkpointing](./concurrency-resilience.md#idempotent-background-jobs-checkpointing) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff) · [Clock & Calendar Boundary Flakiness](../testing/failure-modes-and-anti-patterns.md#clock-calendar-boundary-flakiness)
+**Related Terms:** [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Fake Clock / Deterministic Time](../testing/test-doubles-and-isolation.md#fake-clock-deterministic-time) · [Idempotent Background Jobs & Checkpointing](./concurrency-resilience.md#idempotent-background-jobs-checkpointing) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff) · [Clock & Calendar Boundary Flakiness](../testing/failure-modes-and-anti-patterns.md#clock-calendar-boundary-flakiness)
 
 ---
 
@@ -393,7 +289,7 @@ Audit our Node.js API for event loop starvation: offload PDF generation, `zlib` 
 
 **Tags:** `backend` `concurrency` `performance` `anti-pattern`
 
-**Related Terms:** [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [CFS CPU Throttling](../devops/failure-modes-and-anti-patterns.md#cfs-cpu-throttling) · [Liveness Probe Death Spiral (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#liveness-probe-death-spiral-anti-pattern)
+**Related Terms:** [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Structured Concurrency](./concurrency-resilience.md#structured-concurrency) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex)
 
 ---
 
@@ -409,7 +305,7 @@ Decouple our webhook ingestion endpoint from the Postgres writer using queue-bas
 
 **Tags:** `backend` `resilience` `event-driven` `scalability`
 
-**Related Terms:** [Backpressure](./concurrency-resilience.md#backpressure) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Priority Queue Pattern](./concurrency-resilience.md#priority-queue-pattern) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Cascading Overload Failure (Domino Collapse)](../devops/failure-modes-and-anti-patterns.md#cascading-overload-failure-domino-collapse) · [Ring-Buffer Event Queue & Coalescing](../game-dev/engine-architecture.md#ring-buffer-event-queue-coalescing)
+**Related Terms:** [Backpressure](./concurrency-resilience.md#backpressure) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Priority Queue Pattern](./concurrency-resilience.md#priority-queue-pattern) · [Ring-Buffer Event Queue & Coalescing](../game-dev/engine-architecture.md#ring-buffer-event-queue-coalescing)
 
 ---
 
@@ -425,36 +321,4 @@ Split our single notification queue using the priority queue pattern: route OTP 
 
 **Tags:** `backend` `concurrency` `resilience` `event-driven`
 
-**Related Terms:** [Queue-Based Load Leveling Pattern](./concurrency-resilience.md#queue-based-load-leveling-pattern) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Head-of-Line (HoL) Blocking](./concurrency-resilience.md#head-of-line-hol-blocking) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Request Criticality Tiers & Priority Shedding](../devops/observability-and-sre.md#request-criticality-tiers-priority-shedding) · [Priority Accumulator (Bandwidth-Capped Replication)](../game-dev/networking.md#priority-accumulator-bandwidth-capped-replication)
-
----
-
-## Sequential Convoy Pattern
-
-Partition queued messages by entity or session key so related events are processed strictly in FIFO order by one consumer at a time, while unrelated keys scale horizontally in parallel across competing consumers.
-
-**Prompt Example:**
-
-```text
-Implement the sequential convoy pattern for account ledger events: partition Kafka messages by `account_id` and process each partition sequentially per consumer instance so balance transitions stay ordered per account without blocking other accounts.
-```
-
-**Tags:** `backend` `concurrency` `event-driven` `distributed-systems`
-
-**Related Terms:** [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Out-of-Order Event Delivery & Stale Overwrite](./system-architecture.md#out-of-order-event-delivery-stale-overwrite) · [Head-of-Line (HoL) Blocking](./concurrency-resilience.md#head-of-line-hol-blocking) · [Hot Partition (Key Skew) Bottleneck](./database-modeling.md#hot-partition-key-skew-bottleneck) · [Idempotent Background Jobs & Checkpointing](./concurrency-resilience.md#idempotent-background-jobs-checkpointing)
-
----
-
-## Scheduler Agent Supervisor Pattern
-
-Coordinate multi-step actions across unreliable remote services by separating a stateful Scheduler that dispatches steps, stateless Agents that execute and retry remote calls, and a Supervisor that detects stalled workflows and triggers recovery or compensation.
-
-**Prompt Example:**
-
-```text
-Refactor our multi-vendor provisioning workflow with the scheduler-agent-supervisor pattern: persist step states in a Scheduler table, run idempotent worker Agents with bounded retries, and add a Supervisor cron that re-queues timed-out steps or triggers rollback.
-```
-
-**Tags:** `backend` `resilience` `distributed-systems` `architecture`
-
-**Related Terms:** [Saga Pattern (Orchestration & Choreography)](./system-architecture.md#saga-pattern-orchestration-choreography) · [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Idempotent Background Jobs & Checkpointing](./concurrency-resilience.md#idempotent-background-jobs-checkpointing) · [Dead-Letter Queue (DLQ)](./system-architecture.md#dead-letter-queue-dlq) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation)
+**Related Terms:** [Queue-Based Load Leveling Pattern](./concurrency-resilience.md#queue-based-load-leveling-pattern) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Head-of-Line (HoL) Blocking](./concurrency-resilience.md#head-of-line-hol-blocking) · [Load Shedding](./concurrency-resilience.md#load-shedding) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Priority Accumulator (Bandwidth-Capped Replication)](../game-dev/networking.md#priority-accumulator-bandwidth-capped-replication)

@@ -159,29 +159,6 @@ terms:
         summary: システムが約400ms以内に視覚的応答を返すとユーザーの集中力と生産性が飛躍的に高まる法則。重い処理では即座にスケルトンや進捗表示を返す。
         prompt_example: "ドハティのしきい値（Doherty Threshold / 400ms未満）を意識し、タブ切替時に即座の押下状態とスケルトン表示を出し、1秒以上かかるエクスポートには明確なプログレスバーを表示してください。"
 
-  - id: jakobs-law
-    term: Jakob's Law
-    tags:
-      - ux-psychology
-      - mental-models
-      - navigation
-    related:
-      - mental-model-alignment
-      - affordance
-    translations:
-      en:
-        name: Jakob's Law
-        summary: Users spend most of their time on other products and expect yours to follow familiar conventions; innovate on core value, not by reinventing standard navigation, search, or checkout patterns.
-        prompt_example: "Follow Jakob's Law for the e-commerce header: keep the logo linked to home on the top-left, search bar centered, and account plus cart badge on the top-right instead of hiding them in a novel radial menu."
-      zh-Hant:
-        name: 雅各布定律
-        summary: 使用者大部分時間都在使用其他網站與應用，因此期待你的產品符合既有的慣例；應在核心價值上創新，而非重新發明導覽、搜尋或結帳互動。
-        prompt_example: "請依雅各布定律（Jakob's Law）設計電商標頭：左上角放回首頁的品牌標誌、中央放搜尋框、右上角放帳號與購物車徽章，不要將它們藏在標新立異的放射選單內。"
-      ja:
-        name: ヤコブの法則
-        summary: ユーザーは他の製品で培った操作習慣をあなたの製品にも期待するという法則。標準的なナビゲーションや検索・カート配置は慣例に従う。
-        prompt_example: "ヤコブの法則（Jakob's Law）に従い、ECヘッダーは左上にホームリンク付きロゴ、中央に検索バー、右上にアカウントとカートバッジを配置し、奇抜な独自メニューに隠さないでください。"
-
   - id: gestalt-proximity
     term: Law of Proximity
     tags:
@@ -254,29 +231,6 @@ terms:
         summary: 似た要素が並ぶ中で視覚的に異なる1つが最も目立ち記憶に残りやすい心理効果。推奨プランや最重要CTAの強調に絞って活用する。
         prompt_example: "3プランの料金表にフォン・レストルフ効果（Von Restorff Effect）を適用してください。StarterとEnterpriseは落ち着いた表現にし、「Pro」プランだけにアクセント枠・軽い影・「人気」バッジを付けてください。"
 
-  - id: peak-end-rule
-    term: Peak-End Rule
-    tags:
-      - ux-psychology
-      - emotional-design
-      - onboarding
-    related:
-      - micro-interaction
-      - actionable-error-state
-    translations:
-      en:
-        name: Peak-End Rule
-        summary: People judge an entire experience largely by its most intense moment (peak) and how it concludes (end); polish completion states, success confirmations, and error recoveries so the final impression inspires confidence.
-        prompt_example: "Design the order completion screen around the Peak-End Rule: show a crisp confirmation animation, a clear summary with expected delivery date, an instant receipt download, and a helpful next-step card."
-      zh-Hant:
-        name: 峰終定律
-        summary: 人們對整體體驗的評價高度取決於情緒最高點（峰）與結尾時刻（終）；精心打磨完成畫面、成功確認與錯誤復原流程，能顯著提升整體好感與信任。
-        prompt_example: "請依峰終定律（Peak-End Rule）設計訂單完成頁：呈現俐落的確認微動畫、清楚的預計送達日期摘要、即時收據下載按鈕，以及實用的後續引導卡片。"
-      ja:
-        name: ピーク・エンドの法則
-        summary: 体験全体の評価は「最も印象的な瞬間（ピーク）」と「終わり方（エンド）」で大きく決まる法則。完了画面やエラー回復の体験を丁寧に仕上げる。
-        prompt_example: "ピーク・エンドの法則（Peak-End Rule）を意識して注文完了画面を設計してください。心地よい完了アニメーション、配送予定日付きの概要、即時領収書ダウンロード、次のアクション案内を配置してください。"
-
   - id: zeigarnik-effect
     term: Zeigarnik Effect
     tags:
@@ -299,30 +253,6 @@ terms:
         name: ツァイガルニク効果
         summary: 完了した課題より未完了の課題のほうが記憶に残り完了させたくなる心理効果。進捗バーやセットアップチェックリストで完了率を高める。
         prompt_example: "ワークスペース初期設定にツァイガルニク効果（Zeigarnik Effect）を取り入れてください。「5ステップ中3つ完了（60%）」のプログレスバーと完了チェック、残り2項目への直接リンクを表示してください。"
-
-  - id: teslers-law
-    term: Tesler's Law
-    tags:
-      - ux-psychology
-      - complexity
-      - system-design
-    related:
-      - smart-defaults
-      - progressive-disclosure
-      - cognitive-load
-    translations:
-      en:
-        name: Tesler's Law
-        summary: Every application contains an irreducible amount of complexity that cannot be removed, only shifted; absorb that complexity into smart system automation rather than forcing users to manage it manually.
-        prompt_example: "Apply Tesler's Law to the CSV importer: instead of making users hand-map every column and date format, auto-detect delimiters, infer column mappings with confidence badges, and only ask the user to confirm ambiguous fields."
-      zh-Hant:
-        name: 特斯勒定律（複雜性守恆定律）
-        summary: 任何系統都存在無法徹底消除的固有複雜度，只能決定由誰承擔；應將複雜邏輯吸收進系統的智慧自動化中，而非轉嫁給使用者手動處理。
-        prompt_example: "請依特斯勒定律（Tesler's Law）重設 CSV 匯入流程：不要要求使用者逐欄手動對應與指定日期格式，改由系統自動偵測分隔符號與推斷欄位對應，僅請使用者確認有歧義的欄位。"
-      ja:
-        name: テスラーの法則（複雑性保存の法則）
-        summary: あらゆるシステムには削減できない固有の複雑さがあり、それをシステム側が吸収するかユーザーに押し付けるかの選択になるという法則。
-        prompt_example: "テスラーの法則（Tesler's Law）をCSVインポーターに適用してください。手動マッピングを強いる代わりに区切り文字や日付形式を自動検出し、推定マッピングを提示して曖昧な列だけユーザーに確認させてください。"
 
   - id: poka-yoke
     term: Poka-Yoke (Error Prevention)
@@ -356,7 +286,6 @@ terms:
       - information-architecture
       - terminology
     related:
-      - jakobs-law
       - recognition-over-recall
     translations:
       en:
@@ -390,9 +319,6 @@ terms:
       - progressive-hydration
       - critical-rendering-path
       - import-on-visibility
-      - resumability
-      - prpl-pattern
-      - predicted-outputs
     translations:
       en:
         name: Perceived Performance
@@ -453,30 +379,6 @@ terms:
         name: 選択のパラドックス（選択過多）
         summary: 似た選択肢が多すぎると決断麻痺や離脱を招く心理現象。表示件数を絞り、推奨案を明示し、ニッチな選択肢は二次ビューへ逃がすことで解消する。
         prompt_example: "テンプレート一覧の選択過多（Choice Overload）を解消してください。目的別に厳選した6件と「SaaS向け推奨」タグを優先表示し、残り40件は検索可能な「すべて見る」ビューにまとめてください。"
-
-  - id: aesthetic-usability-effect
-    term: Aesthetic-Usability Effect
-    tags:
-      - ux-psychology
-      - visual-design
-      - trust
-    related:
-      - visual-hierarchy
-      - micro-interaction
-      - negative-space
-    translations:
-      en:
-        name: Aesthetic-Usability Effect
-        summary: Users perceive visually polished, cohesive interfaces as more trustworthy and easier to use—and tolerate minor friction better—though visual craft must reinforce, never mask, solid underlying usability.
-        prompt_example: "Apply the Aesthetic-Usability Effect to the developer onboarding dashboard by unifying icon stroke weights, refining surface borders and spacing rhythm, and polishing hover/focus transitions without sacrificing scan speed."
-      zh-Hant:
-        name: 美感可用性效應
-        summary: 視覺精緻且協調的介面會讓使用者主觀感到更可信、更易用，對微小摩擦的容忍度也更高；但視覺打磨必須建立在紮實的可用性之上而非掩蓋缺陷。
-        prompt_example: "請運用美感可用性效應（Aesthetic-Usability Effect）打磨開發者入門儀表板：統一圖示線條粗細、精修卡片邊線與留白節奏，並細緻化懸停與聚焦過渡，同時維持高掃視效率。"
-      ja:
-        name: 美的ユーザビリティ効果
-        summary: 視覚的に洗練されたインターフェースは信頼性が高く使いやすいと認識されやすい心理効果。ただし装飾で使いにくさを隠すのではなく、本質的な操作性を引き立てるために活かす。
-        prompt_example: "美的ユーザビリティ効果（Aesthetic-Usability Effect）を活かし、開発者向けダッシュボードのアイコン線幅・表面の境界線・余白リズム・ホバー／フォーカス遷移を統一しつつ、一覧性を損なわないよう磨き上げてください。"
 
   - id: goal-gradient-effect
     term: Goal-Gradient Effect
@@ -550,30 +452,6 @@ terms:
         summary: 線やステッパートラック、コネクタなど視覚的に連結された要素は、近接や類似だけで並べられた要素よりも強い関係性を持つと知覚されるゲシュタルト原則。
         prompt_example: "CI/CDデプロイのタイムラインに均一連結の法則（Law of Uniform Connectedness）を適用してください。依存関係のあるステージ同士を連続した縦のトラックと状態ノードでつなぎ、実行順序を一目で追えるようにしてください。"
 
-  - id: gestalt-pragnanz
-    term: Law of Prägnanz (Good Figure)
-    tags:
-      - ux-psychology
-      - gestalt
-      - visual-design
-    related:
-      - cognitive-load
-      - figure-ground-separation
-      - chrome-minimization
-    translations:
-      en:
-        name: Law of Prägnanz (Good Figure)
-        summary: The human eye interprets complex or ambiguous visuals as the simplest possible symmetrical shapes to save mental effort; favor clean geometric primitives, unambiguous icons, and uncluttered overlays over ornate detail.
-        prompt_example: "Apply the Law of Prägnanz to the analytics chart legend and custom status badges: replace intricate multi-layered icons with distinct simple geometric shapes (circle, triangle, square) so series remain instantly readable at small sizes."
-      zh-Hant:
-        name: 簡潔法則（完形法則）
-        summary: 人眼會自動將複雜或模糊的視覺解讀為最簡單、對稱的形態以節省心智耗損；介面圖示、圖表標記與複合元件應採用簡潔明確的幾何形狀，避免繁複裝飾。
-        prompt_example: "請對分析圖表圖例與自訂狀態徽章套用簡潔法則（Law of Prägnanz）：以辨識度高的基礎幾何形狀（圓形、三角形、方形）取代繁雜的多層圖示，確保縮小後仍能瞬間分辨資料序列。"
-      ja:
-        name: プレグナンツの法則（簡潔性の法則）
-        summary: 人の視覚は複雑・曖昧な図形を最も単純で安定した形として解釈しようとする原則。アイコンやチャート記号は装飾を抑え、単純な幾何学形状で瞬時に判別できるように設計する。
-        prompt_example: "分析チャートの凡例とステータスバッジにプレグナンツの法則（Law of Prägnanz）を適用してください。複雑な多層アイコンを円・三角・四角などの単純な幾何形状へ置き換え、小サイズでも即座に見分けられるようにしてください。"
-
   - id: gestalt-similarity
     term: Law of Similarity
     tags:
@@ -597,51 +475,3 @@ terms:
         name: 類似の法則
         summary: 色・形・角丸・タイポグラフィなどの視覚属性が共通する要素は、離れて配置されていても同じ機能グループとして認識される原則。操作可能なUIと静的ラベルの見た目を明確に分ける必要がある。
         prompt_example: "イシューカードの類似の法則（Law of Similarity）の衝突を解消してください。読み取り専用のステータスバッジは控えめな背景色にとどめ、塗りつぶしや枠線スタイルはクリック可能なフィルタボタン専用にして誤タップを防いでください。"
-
-  - id: paradox-of-the-active-user
-    term: Paradox of the Active User
-    tags:
-      - ux-psychology
-      - onboarding
-      - usability
-    related:
-      - contextual-onboarding
-      - smart-defaults
-      - progressive-disclosure
-    translations:
-      en:
-        name: Paradox of the Active User
-        summary: Users rarely read manuals or lengthy intro modals—they jump straight into doing real work; replace upfront instruction walls with self-evident controls, starter templates, and just-in-time contextual tips.
-        prompt_example: "Design the workflow builder around the Paradox of the Active User: remove the 5-slide welcome modal and instead load a working sample pipeline with inline clickable hints that explain each node when first interacted with."
-      zh-Hant:
-        name: 主動使用者悖論
-        summary: 使用者幾乎不看說明書或冗長的新手教學彈窗，而是會直接動手嘗試操作；應以直覺控制項、可編輯範例範本與即時行內提示取代前置文字牆。
-        prompt_example: "請針對主動使用者悖論（Paradox of the Active User）重設流程編輯器：移除 5 頁式歡迎教學彈窗，改為直接載入可執行的範例管線，並在使用者首次互動節點時顯示即時行內提示。"
-      ja:
-        name: アクティブユーザーのパラドックス
-        summary: ユーザーはマニュアルや長い導入説明を読まずにすぐ操作を始める傾向があるという法則。事前説明の壁を廃し、動くサンプルテンプレートや操作時のインラインヒントで学べる設計にする。
-        prompt_example: "アクティブユーザーのパラドックス（Paradox of the Active User）を踏まえ、ワークフローエディタの5枚構成チュートリアルモーダルを廃止してください。代わりに動作するサンプルパイプラインを初期表示し、各ノードを触った瞬間に短いインラインヒントを出してください。"
-
-  - id: millers-law
-    term: Miller's Law
-    tags:
-      - ux-psychology
-      - memory
-      - information-architecture
-    related:
-      - chunking
-      - cognitive-load
-      - hicks-law
-    translations:
-      en:
-        name: Miller's Law
-        summary: Human working memory holds roughly 7 (±2) meaningful chunks at once; cap ungrouped items per menu or dashboard strip and format long identifiers (API keys, card numbers, verification codes) into short spaced groups.
-        prompt_example: "Apply Miller's Law to the billing and security settings: format 16-digit card inputs and 2FA recovery codes into 4-character spaced groups, and group the 14 uncategorized sidebar links into 3 labeled clusters of 4–5 items."
-      zh-Hant:
-        name: 米勒定律
-        summary: 人類工作記憶一次大約只能容納 7（±2）個有意義的資訊區塊；應限制單一選單或儀表板區塊的未分組項目數，並將長識別碼（如卡號、驗證碼）以空白分段提升可讀性。
-        prompt_example: "請以米勒定律（Miller's Law）優化帳單與安全設定：將 16 碼卡號輸入與雙因素備用碼自動分為每 4 字元一組，並將 14 個未分類側邊欄連結整併為 3 個各有 4–5 項的具名群組。"
-      ja:
-        name: ミラーの法則
-        summary: 人間のワーキングメモリが一度に保持できる情報塊はおおよそ7（±2）個であるという法則。未分類メニューの項目数を抑え、カード番号や認証コードなどの長い文字列は短い塊に区切って提示する。
-        prompt_example: "ミラーの法則（Miller's Law）に従い請求・セキュリティ画面を改善してください。16桁のカード番号や2FAリカバリコードは4文字区切りで表示し、14個の未分類サイドバー項目を各4〜5件の3グループに整理してください。"

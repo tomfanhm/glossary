@@ -89,7 +89,6 @@ terms:
       - indexing
     related:
       - parent-document-retrieval
-      - late-chunking
       - contextual-retrieval
     translations:
       en:
@@ -139,7 +138,6 @@ terms:
     related:
       - hybrid-search
       - prompt-caching
-      - late-chunking
     translations:
       en:
         name: Contextual Retrieval
@@ -251,29 +249,6 @@ terms:
         summary: クエリへの関連度を最大化しつつ既に選択したチャンクとの類似度にペナルティを課して選定し、重複した記述がコンテキスト枠を占有するのを防ぐ手法。
         prompt_example: "ベクトル検索上位30件に対して `lambda = 0.7` の最大周辺関連性（MMR）を適用し、類似ページの重複定型文を避けて多様な8チャンクを選定してください。"
 
-  - id: late-chunking
-    term: Late Chunking
-    tags:
-      - ai-engineering
-      - rag
-      - indexing
-    related:
-      - semantic-chunking
-      - contextual-retrieval
-    translations:
-      en:
-        name: Late Chunking
-        summary: Feed an entire long document through a long-context embedding transformer first so token representations attend across the whole document, then apply mean pooling per chunk boundary to preserve pronouns and cross-references.
-        prompt_example: "Switch our technical-spec embedding job to late chunking with a long-context embedder (8k tokens): compute token embeddings for the full chapter first, then pool vectors over each paragraph span so anaphoric references like 'it' stay grounded."
-      zh-Hant:
-        name: 延遲分塊（Late Chunking）
-        summary: 先將整篇長文件送入長上下文嵌入模型，讓每個詞元都能取得全文注意力語境，最後再依分段邊界各自池化出片段向量，完整保留代名詞與跨段指代。
-        prompt_example: "請將技術規格書的嵌入作業改為延遲分塊（Late Chunking）並搭配 8k 長上下文嵌入模型：先計算整章的詞元向量，再依段落區間進行池化，讓「它」這類代名詞仍保有完整語意。"
-      ja:
-        name: レイトチャンキング（Late Chunking）
-        summary: 長文コンテキスト対応の埋め込みモデルに文書全体を通して全トークンが文書全体の文脈を参照した後に、チャンク境界ごとにプーリングして代名詞や照応関係を保持する手法。
-        prompt_example: "技術仕様書の埋め込み処理を8k対応モデルのレイトチャンキング（Late Chunking）へ変更してください。章全体のトークン表現を先に計算してから段落スパンごとにプーリングし、指示語の文脈を保持してください。"
-
   - id: contextual-compression
     term: Contextual Compression
     tags:
@@ -345,29 +320,6 @@ terms:
         summary: 固定の1回検索パイプラインを動的ループに置き換え、LLM自身が検索要否・検索先の選択・結果の充足度判定・クエリ再構成を自律的に行うアーキテクチャ。
         prompt_example: "静的なRAGチェーンをエージェンティックRAG（Agentic RAG）へアップグレードしてください。`search_docs` と `search_tickets` ツールを提供し、根拠不足時は最大3回までクエリを再構成して再検索できるようにしてください。"
 
-  - id: graph-rag
-    term: GraphRAG
-    tags:
-      - ai-engineering
-      - rag
-      - architecture
-    related:
-      - hybrid-search
-      - agentic-rag
-    translations:
-      en:
-        name: GraphRAG
-        summary: Augment vector retrieval with an extracted knowledge graph of entities, relationships, and hierarchical community summaries to answer multi-hop relational and corpus-wide thematic questions that flat chunk search misses.
-        prompt_example: "Design a GraphRAG indexing job for our incident postmortems that extracts `(Service, depends_on, Service)` and `(Incident, caused_by, RootCause)` triples into Neo4j so queries about cascading cross-service failures traverse 2-hop neighborhoods."
-      zh-Hant:
-        name: 圖譜增強檢索（GraphRAG）
-        summary: 在向量檢索之外結合由文件萃取出的實體、關聯與階層社群摘要知識圖譜，以回答平面片段搜尋難以處理的多跳關聯與全域主題問題。
-        prompt_example: "請為事故檢討報告設計 GraphRAG 索引作業，將 `(Service, depends_on, Service)` 與 `(Incident, caused_by, RootCause)` 三元組寫入 Neo4j，使跨服務連鎖故障查詢能遍歷兩跳關聯鄰域。"
-      ja:
-        name: GraphRAG
-        summary: 文書から抽出したエンティティ・関係性・階層コミュニティ要約のナレッジグラフをベクトル検索と組み合わせ、単純なチャンク検索では解けない多段関係や全体俯瞰の質問に答える手法。
-        prompt_example: "障害ポストモーテム向けにGraphRAGインデックス処理を設計してください。`(Service, depends_on, Service)` と `(Incident, caused_by, RootCause)` のトリプルをNeo4jへ抽出し、サービス間連鎖障害を2ホップ探索できるようにしてください。"
-
   - id: embedding-drift
     term: Embedding Drift & Index Re-indexing
     tags:
@@ -429,7 +381,6 @@ terms:
       - metadata-filtering
       - instruction-hierarchy
       - row-level-security
-      - rebac
       - tenant-isolation
       - fail-closed-authorization
       - broken-function-level-authorization
@@ -456,7 +407,6 @@ terms:
       - embeddings
     related:
       - acl-aware-retrieval
-      - data-and-model-poisoning
       - metadata-filtering
       - indirect-prompt-injection
       - tenant-isolation

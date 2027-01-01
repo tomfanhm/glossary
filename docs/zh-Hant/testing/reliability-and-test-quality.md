@@ -16,7 +16,6 @@ tags:
 
 ## 本頁術語
 
-- [不穩定測試隔離區 (Flaky Test Quarantine)](#不穩定測試隔離區-flaky-test-quarantine)
 - [測試順序隨機化 (Test Order Randomization)](#測試順序隨機化-test-order-randomization)
 - [確定性併發測試 (Deterministic Concurrency Testing)](#確定性併發測試-deterministic-concurrency-testing)
 - [資料競態偵測 (Data Race Detection)](#資料競態偵測-data-race-detection)
@@ -24,8 +23,6 @@ tags:
 - [尖峰流量測試 (Spike Testing)](#尖峰流量測試-spike-testing)
 - [壓力與崩潰點測試 (Stress & Breakpoint Testing)](#壓力與崩潰點測試-stress-breakpoint-testing)
 - [分支與條件覆蓋率 (Branch & Condition Coverage)](#分支與條件覆蓋率-branch-condition-coverage)
-- [測試影響分析（TIA） (Test Impact Analysis (TIA))](#測試影響分析tia-test-impact-analysis-tia)
-- [平行測試分片 (Parallel Test Sharding)](#平行測試分片-parallel-test-sharding)
 - [冒煙測試套件 (Smoke Test Suite)](#冒煙測試套件-smoke-test-suite)
 - [回歸測試護欄 (Regression Test Guard)](#回歸測試護欄-regression-test-guard)
 - [測試預言機設計 (Test Oracle Design)](#測試預言機設計-test-oracle-design)
@@ -38,22 +35,6 @@ tags:
 - [門檻測試（品質閘門） (Threshold Test)](#門檻測試品質閘門-threshold-test)
 - [單槽資源池測試法 (Single-Slot Resource Pool Testing)](#單槽資源池測試法-single-slot-resource-pool-testing)
 - [自動化資源拆卸 (Automated Teardown)](#自動化資源拆卸-automated-teardown)
-
----
-
-## 不穩定測試隔離區 (Flaky Test Quarantine)
-
-將非確定性測試移入受追蹤、不阻擋合併的隔離區並設定修復期限，避免其破壞團隊對 CI 的信任或養成盲目重跑的習慣。
-
-**Prompt 範例:**
-
-```text
-請將偶發失敗的 WebSocket 重連測試標記為 `@quarantine` 並關聯 Issue #482，在 CI 中將隔離測試分流至不阻擋合併的工作並統計失敗率，同時連續執行 20 次以追查根因。
-```
-
-**標籤:** `testing` `flakiness` `ci`
-
-**相關術語:** [測試順序隨機化](./reliability-and-test-quality.md#測試順序隨機化-test-order-randomization) · [非同步輪詢斷言](./test-doubles-and-isolation.md#非同步輪詢斷言-async-polling-assertion-awaitility) · [共享可變狀態洩漏](./test-doubles-and-isolation.md#共享可變狀態洩漏-shared-mutable-state-leakage) · [合併佇列](../devops/ci-cd-pipelines.md#合併佇列-merge-queue) · [主幹開發模式](../devops/ci-cd-pipelines.md#主幹開發模式-trunk-based-development) · [Pass@k 與 Pass^k 可靠度指標](../ai-engineering/evaluation-and-guardrails.md#passk-與-passk-可靠度指標-passk-passk-reliability) · [綠燈自動發布（Push-on-Green）](../devops/ci-cd-pipelines.md#綠燈自動發布push-on-green-push-on-green-continuous-release) · [錯誤預算政策與自動化發布凍結閘道](../devops/observability-and-sre.md#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze)
 
 ---
 
@@ -117,7 +98,7 @@ tags:
 
 **標籤:** `testing` `performance` `reliability`
 
-**相關術語:** [記憶體與資源洩漏測試](./reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [混沌工程](../devops/observability-and-sre.md#混沌工程-chaos-engineering) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
+**相關術語:** [記憶體與資源洩漏測試](./reliability-and-test-quality.md#記憶體與資源洩漏測試-memory-resource-leak-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [連線池耗盡與巢狀借用死鎖](../backend/database-modeling.md#連線池耗盡與巢狀借用死鎖-connection-pool-exhaustion-nested-checkout-deadlock)
 
 ---
 
@@ -133,7 +114,7 @@ tags:
 
 **標籤:** `testing` `performance` `scalability`
 
-**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [水平 Pod 自動擴縮器（HPA）](../devops/containers-and-orchestration.md#水平-pod-自動擴縮器hpa-horizontal-pod-autoscaler-hpa) · [四大黃金訊號](../devops/observability-and-sre.md#四大黃金訊號-four-golden-signals) · [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure)
+**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [壓力與崩潰點測試](./reliability-and-test-quality.md#壓力與崩潰點測試-stress-breakpoint-testing) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [四大黃金訊號](../devops/observability-and-sre.md#四大黃金訊號-four-golden-signals) · [負載卸載（Load Shedding）](../backend/concurrency-resilience.md#負載卸載load-shedding-load-shedding) · [背壓控制（Backpressure）](../backend/concurrency-resilience.md#背壓控制backpressure-backpressure)
 
 ---
 
@@ -149,7 +130,7 @@ tags:
 
 **標籤:** `testing` `performance` `capacity`
 
-**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors) · [資源請求與上限](../devops/containers-and-orchestration.md#資源請求與上限-resource-requests-and-limits)
+**相關術語:** [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [USE 監控方法論（使用率、飽和度、錯誤）](../devops/observability-and-sre.md#use-監控方法論使用率飽和度錯誤-use-method-utilization-saturation-errors)
 
 ---
 
@@ -169,38 +150,6 @@ tags:
 
 ---
 
-## 測試影響分析（TIA） (Test Impact Analysis (TIA))
-
-透過相依關係圖或測試覆蓋對應表，在 PR 階段僅執行受本次程式碼變更遞移影響的測試子集，大幅縮短 CI 回饋時間，同時在主分支保留完整回歸測試。
-
-**Prompt 範例:**
-
-```text
-請在 PR 檢查階段啟用 Vitest `--changed origin/main` 測試影響分析（Test Impact Analysis），讓開發者只等待受影響的測試套件，並於合併佇列與夜間建置維持全量測試。
-```
-
-**標籤:** `testing` `ci` `performance`
-
-**相關術語:** [平行測試分片](./reliability-and-test-quality.md#平行測試分片-parallel-test-sharding) · [冒煙測試套件](./reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [Monorepo 受影響目標執行](../devops/ci-cd-pipelines.md#monorepo-受影響目標執行-monorepo-affected-target-execution) · [路徑過濾觸發器](../devops/ci-cd-pipelines.md#路徑過濾觸發器-path-filtered-triggers)
-
----
-
-## 平行測試分片 (Parallel Test Sharding)
-
-將大型測試套件（常依歷史執行時間加權平衡）切分為多個分片並交由多台 CI 工作節點同時執行，在不略過任何測試的前提下線性縮短總等待時間。
-
-**Prompt 範例:**
-
-```text
-請使用 `--shard=${{ matrix.shard }}/4` 將 Playwright 端對端測試套件切分為 4 個平行測試分片（Parallel Test Sharding），最後合併報告，並確保各分片使用隔離的測試租戶。
-```
-
-**標籤:** `testing` `ci` `scalability`
-
-**相關術語:** [測試影響分析（TIA）](./reliability-and-test-quality.md#測試影響分析tia-test-impact-analysis-tia) · [測試夾具隔離](./test-architecture.md#測試夾具隔離-test-fixture-isolation) · [建置矩陣](../devops/ci-cd-pipelines.md#建置矩陣-build-matrix)
-
----
-
 ## 冒煙測試套件 (Smoke Test Suite)
 
 部署後立即執行的極小、極快（60 秒內）健康驗證套件，在導入正式流量前確認服務能正常啟動、設定與密鑰載入正確、資料庫連通且核心端點可回應。
@@ -213,7 +162,7 @@ tags:
 
 **標籤:** `testing` `deployment` `ci`
 
-**相關術語:** [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release) · [自動化金絲雀分析（ACA）](../devops/ci-cd-pipelines.md#自動化金絲雀分析aca-automated-canary-analysis-aca) · [綠燈自動發布（Push-on-Green）](../devops/ci-cd-pipelines.md#綠燈自動發布push-on-green-push-on-green-continuous-release) · [症狀導向告警（黑箱與白箱監控分工）](../devops/observability-and-sre.md#症狀導向告警黑箱與白箱監控分工-symptom-based-alerting-black-box-vs-white-box)
+**相關術語:** [合成監控（主動撥測）](../devops/observability-and-sre.md#合成監控主動撥測-synthetic-monitoring) · [垂直切片測試](./test-architecture.md#垂直切片測試-vertical-slice-testing) · [藍綠部署](../devops/deployment-and-release.md#藍綠部署-blue-green-deployment) · [金絲雀發佈](../devops/deployment-and-release.md#金絲雀發佈-canary-release) · [綠燈自動發布（Push-on-Green）](../devops/ci-cd-pipelines.md#綠燈自動發布push-on-green-push-on-green-continuous-release) · [症狀導向告警（黑箱與白箱監控分工）](../devops/observability-and-sre.md#症狀導向告警黑箱與白箱監控分工-symptom-based-alerting-black-box-vs-white-box)
 
 ---
 
@@ -229,7 +178,7 @@ tags:
 
 **標籤:** `testing` `bug-fix` `workflow`
 
-**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [評估驅動開發（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評估驅動開發eval-driven-development-eval-driven-development-edd) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [線上追蹤評估飛輪（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel) · [錯誤預算政策與自動化發布凍結閘道](../devops/observability-and-sre.md#錯誤預算政策與自動化發布凍結閘道-error-budget-policy-automated-release-freeze)
+**相關術語:** [特性鎖定測試](./test-architecture.md#特性鎖定測試-characterization-test) · [反例縮減](./boundary-and-contract-testing.md#反例縮減-counterexample-shrinking) · [評估閘道式 CI/CD](../ai-engineering/evaluation-and-guardrails.md#評估閘道式-cicd-eval-gated-cicd) · [評估驅動開發（Eval-Driven Development）](../ai-engineering/evaluation-and-guardrails.md#評估驅動開發eval-driven-development-eval-driven-development-edd) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [線上追蹤評估飛輪（Production-Trace Eval Flywheel）](../ai-engineering/evaluation-and-guardrails.md#線上追蹤評估飛輪production-trace-eval-flywheel-production-trace-eval-flywheel)
 
 ---
 
@@ -245,7 +194,7 @@ tags:
 
 **標籤:** `testing` `specification` `verification`
 
-**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [分層評估評分器（Tiered Eval Graders）](../ai-engineering/evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human) · [評估軌跡審查與評分器校準（Transcript Review）](../ai-engineering/evaluation-and-guardrails.md#評估軌跡審查與評分器校準transcript-review-eval-transcript-review-grader-calibration)
+**相關術語:** [蛻變測試](./boundary-and-contract-testing.md#蛻變測試-metamorphic-testing) · [差分測試](./boundary-and-contract-testing.md#差分測試-differential-testing) · [性質導向測試（PBT）](./boundary-and-contract-testing.md#性質導向測試pbt-property-based-testing-pbt) · [黃金評估資料集](../ai-engineering/evaluation-and-guardrails.md#黃金評估資料集-golden-evaluation-dataset) · [LLM 裁判評估（LLM-as-a-Judge）](../ai-engineering/evaluation-and-guardrails.md#llm-裁判評估llm-as-a-judge-llm-as-a-judge) · [LLM 裁判評估偏差（位置、冗長與自我偏好）](../ai-engineering/failure-modes-and-anti-patterns.md#llm-裁判評估偏差位置冗長與自我偏好-llm-judge-biases-position-verbosity-self-preference) · [分層評估評分器（Tiered Eval Graders）](../ai-engineering/evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human)
 
 ---
 
@@ -357,7 +306,7 @@ tags:
 
 **標籤:** `testing` `performance` `ci-cd`
 
-**相關術語:** [回歸測試護欄](./reliability-and-test-quality.md#回歸測試護欄-regression-test-guard) · [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [冒煙測試套件](./reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [服務水準目標（SLO）](../devops/observability-and-sre.md#服務水準目標slo-service-level-objective-slo) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [自動化金絲雀分析（ACA）](../devops/ci-cd-pipelines.md#自動化金絲雀分析aca-automated-canary-analysis-aca)
+**相關術語:** [回歸測試護欄](./reliability-and-test-quality.md#回歸測試護欄-regression-test-guard) · [浸泡（耐久）測試](./reliability-and-test-quality.md#浸泡耐久測試-soak-endurance-testing) · [尖峰流量測試](./reliability-and-test-quality.md#尖峰流量測試-spike-testing) · [冒煙測試套件](./reliability-and-test-quality.md#冒煙測試套件-smoke-test-suite) · [能力評估與回歸評估分流（Capability vs. Regression Evals）](../ai-engineering/evaluation-and-guardrails.md#能力評估與回歸評估分流capability-vs-regression-evals-capability-vs-regression-evals) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99)
 
 ---
 

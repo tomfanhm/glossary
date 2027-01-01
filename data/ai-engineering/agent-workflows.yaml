@@ -194,7 +194,6 @@ terms:
       - human-in-the-loop
       - idempotent-tool-design
       - structured-agent-state
-      - saga-pattern
       - idempotent-background-jobs
     translations:
       en:
@@ -371,7 +370,6 @@ terms:
       - token-budgeting
       - tool-sandboxing
       - deadline-propagation
-      - retry-budget
     translations:
       en:
         name: Loop Guard & Step Budget
@@ -614,7 +612,6 @@ terms:
       - token-budgeting
       - unbounded-fanout-cost-explosion
       - deadline-propagation
-      - service-level-objective
     translations:
       en:
         name: Agent Effort-Scaling Budget

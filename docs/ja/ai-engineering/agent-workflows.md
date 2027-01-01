@@ -167,7 +167,7 @@ PRレビューにオーケストレーター・ワーカーパターンを実装
 
 **タグ:** `ai-engineering` `agents` `reliability`
 
-**関連用語:** [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [べき等ツール設計](./agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [型付きステートグラフ](./agent-workflows.md#型付きステートグラフ-typed-state-graph) · [Sagaパターン（オーケストレーション＆コレオグラフィ）](../backend/system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
+**関連用語:** [ヒューマン・イン・ザ・ループ（HITL）承認ゲート](./agent-workflows.md#ヒューマンインザループhitl承認ゲート-human-in-the-loop-hitl-approval) · [べき等ツール設計](./agent-workflows.md#べき等ツール設計-idempotent-tool-design) · [型付きステートグラフ](./agent-workflows.md#型付きステートグラフ-typed-state-graph) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
 
 ---
 
@@ -279,7 +279,7 @@ TypeScriptコンパイルエラー・失敗したユニットテスト・リン�
 
 **タグ:** `ai-engineering` `agents` `safety` `cost`
 
-**関連用語:** [ReActループ](./agent-workflows.md#reactループ-react-loop) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [リトライバジェット（Retry Budget）](../backend/concurrency-resilience.md#リトライバジェットretry-budget-retry-budget)
+**関連用語:** [ReActループ](./agent-workflows.md#reactループ-react-loop) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [ツール実行サンドボックス隔離](./agent-workflows.md#ツール実行サンドボックス隔離-tool-execution-sandboxing) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation)
 
 ---
 
@@ -423,4 +423,4 @@ DBマイグレーション規約をオンデマンド読込のエージェント
 
 **タグ:** `ai-engineering` `agents` `workflows` `cost`
 
-**関連用語:** [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation) · [サービスレベル目標（SLO）](../devops/observability-and-sre.md#サービスレベル目標slo-service-level-objective-slo)
+**関連用語:** [オーケストレーター・ワーカーパターン](./agent-workflows.md#オーケストレーターワーカーパターン-orchestrator-workers-pattern) · [ループガードとステップ予算](./agent-workflows.md#ループガードとステップ予算-loop-guard-step-budget) · [トークンバジェッティング](./llm-integration.md#トークンバジェッティング-token-budgeting) · [無制限エージェントファンアウト（コスト爆発）](./failure-modes-and-anti-patterns.md#無制限エージェントファンアウトコスト爆発-unbounded-agentic-fan-out-token-cost-explosion) · [タイムアウトとデッドライン伝播](../backend/concurrency-resilience.md#タイムアウトとデッドライン伝播-timeout-deadline-propagation)

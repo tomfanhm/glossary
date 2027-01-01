@@ -17,7 +17,6 @@ terms:
       - typography
     related:
       - focal-point
-      - squint-test
       - modular-type-scale
     translations:
       en:
@@ -211,7 +210,6 @@ terms:
       - conversion
     related:
       - visual-hierarchy
-      - squint-test
       - above-the-fold
     translations:
       en:
@@ -253,30 +251,6 @@ terms:
         summary: 背景の明度差・繊細な境界線・影の強さを段階的に使い分け、キャンバス・カード・ポップオーバー・モーダルの前後関係を直感的に示す設計体系。
         prompt_example: "ライト／ダーク両モードで4段階のエレベーション階層（Elevation Hierarchy）を定義してください。レベル0を背景、レベル1をカード、レベル2をポップオーバー、レベル3をバックドロップ付きモーダルにしてください。"
 
-  - id: squint-test
-    term: Squint Test
-    tags:
-      - visual-design
-      - critique
-      - hierarchy
-    related:
-      - visual-hierarchy
-      - focal-point
-      - figure-ground-separation
-    translations:
-      en:
-        name: Squint Test
-        summary: Evaluating a layout as if blurred so fine text disappears, verifying whether the primary CTA, section boundaries, and visual grouping remain immediately readable at a glance.
-        prompt_example: "Audit this dashboard layout against the squint test: strengthen section headings, unify card background contrast against the canvas, and ensure the primary action still stands out when fine details are ignored."
-      zh-Hant:
-        name: 瞇眼測試
-        summary: 模擬畫面模糊、看不清細部文字時檢視版面結構，確認主要行動按鈕、區塊邊界與群組關係是否仍能一眼辨識。
-        prompt_example: "請以瞇眼測試（Squint Test）檢視這個儀表板版面：強化區塊標題權重、拉開卡片與底層畫布的對比，並確保忽略細節文字時主要操作按鈕依然一目了然。"
-      ja:
-        name: スクイントテスト（細目テスト）
-        summary: 画面をぼかして見たときに細かい文字が見えなくても、主要CTA・セクション境界・グルーピングが一目で判別できるかを検証するレビュー手法。
-        prompt_example: "このダッシュボードをスクイントテスト（Squint Test）の観点で見直してください。セクション見出しを強め、カードと背景のコントラストを整え、細部を省いても主要アクションが際立つようにしてください。"
-
   - id: figure-ground-separation
     term: Figure-Ground Separation
     tags:
@@ -286,7 +260,6 @@ terms:
     related:
       - elevation-hierarchy
       - semantic-color-system
-      - squint-test
     translations:
       en:
         name: Figure-Ground Separation
@@ -470,33 +443,6 @@ terms:
         summary: 画面幅が狭くなる際にデスクトップ版を単に縮小するのではなく、どの情報や操作を残し、どれを折りたたみ・ドロワー化・非表示にするかを優先順位で設計する手法。
         prompt_example: "分析テーブルのコンテンツ優先度リフロー（Content Priority Reflow）を設計してください。モバイルでは項目名と主要KPIを残し、補助列は行展開詳細へ移し、フィルタはボトムシートに収納してください。"
 
-  - id: tonal-elevation-surfaces
-    term: Tonal Elevation & Surface Container Roles
-    tags:
-      - visual-design
-      - color
-      - design-system
-    related:
-      - elevation-hierarchy
-      - semantic-color-system
-      - design-tokens
-      - figure-ground-separation
-      - stacking-context
-      - forced-colors-mode
-    translations:
-      en:
-        name: Tonal Elevation & Surface Container Roles
-        summary: Communicating depth and containment through stepped surface tone tokens (lowest to highest container levels) rather than relying solely on drop shadows—essential in dark themes where shadows vanish against dark backgrounds.
-        prompt_example: "Refactor the dark-mode dashboard cards to use tonal elevation and surface container roles: map the page canvas to surfaceContainerLowest, cards to surfaceContainer, and active drawers to surfaceContainerHigh instead of stacking heavy drop shadows."
-      zh-Hant:
-        name: 色調海拔與表面容器階層
-        summary: 透過漸進式的表面色調角色（從最低到最高容器層級）表現前後景深與區塊包含關係，而非只依賴陰影——在陰影容易消失的深色模式中尤為關鍵。
-        prompt_example: "請以色調海拔與表面容器階層（Tonal Elevation & Surface Container Roles）重構深色模式儀表板：畫布底層對應 surfaceContainerLowest、卡片對應 surfaceContainer、浮動抽屜對應 surfaceContainerHigh，取代厚重陰影。"
-      ja:
-        name: トーナルエレベーションとサーフェスコンテナ役割
-        summary: ドロップシャドウだけに頼らず、段階的なサーフェス色調トークン（最低〜最高コンテナ層）で奥行きと包含関係を表現する手法。影が見えにくくなるダークモードで特に威力を発揮する。
-        prompt_example: "ダークモードのダッシュボードをトーナルエレベーション（Tonal Elevation）で整理してください。背景キャンバスをsurfaceContainerLowest、カードをsurfaceContainer、アクティブなドロワーをsurfaceContainerHighに割り当て、過剰な影を廃してください。"
-
   - id: safe-area-insets
     term: Safe Area Insets
     tags:
@@ -572,29 +518,3 @@ terms:
         name: 半透明マテリアルとバイブランシー
         summary: スクロールする背景の上にぼかし入り半透明サーフェスとコントラスト適応型の前景を重ねて空間文脈と奥行きを保つ設計。透明度を下げる設定時には不透明サーフェスへフォールバックする。
         prompt_example: "フローティングツールバーに半透明マテリアルとバイブランシー（Translucent Materials & Vibrancy）を適用してください。フロストガラスの背景ぼかしと高コントラストな前景トークンを使い、prefers-reduced-transparency有効時は不透明背景へフォールバックしてください。"
-
-  - id: supporting-pane-layout
-    term: Supporting Pane Canonical Layout
-    tags:
-      - layout
-      - responsive-design
-      - information-architecture
-    related:
-      - master-detail
-      - responsive-reflow-priority
-      - information-density
-      - container-queries
-      - semantic-landmarks
-    translations:
-      en:
-        name: Supporting Pane Canonical Layout
-        summary: A canonical multi-pane layout that allocates roughly two-thirds of a wide viewport to the primary workspace and one-third to a contextual supporting pane (comments, inspector, outline), collapsing the pane into a dismissible sheet on compact screens.
-        prompt_example: "Structure the document editor with a supporting pane layout: give the canvas 70% width and the comment/inspector pane 30% width on expanded screens, and collapse the supporting pane into a toggleable bottom sheet below 840px."
-      zh-Hant:
-        name: 輔助窗格標準版面
-        summary: 在寬螢幕上將約三分之二寬度分配給主工作區、三分之一給情境輔助窗格（如留言、屬性檢視器、大綱），並在精簡螢幕下收折為可切換抽屜或底部工作表的標準多窗格架構。
-        prompt_example: "請採用輔助窗格標準版面（Supporting Pane Layout）規劃文件編輯器：寬螢幕下主畫布佔 70%、留言與屬性檢視窗格佔 30%，視窗小於 840px 時將輔助窗格收折為可開關的底部工作表。"
-      ja:
-        name: サポーティングペイン・レイアウト
-        summary: 広い画面の約3分の2を主要ワークスペース、約3分の1を補助ペイン（コメント・インスペクタ・アウトライン）に割り当て、狭い画面では開閉可能なシートへ折りたたむ標準レイアウト。
-        prompt_example: "ドキュメントエディタをサポーティングペイン・レイアウト（Supporting Pane Layout）で構成してください。広画面では本文70%・コメント／インスペクタ30%に配分し、840px未満では補助ペインを切替式ボトムシートに収めてください。"

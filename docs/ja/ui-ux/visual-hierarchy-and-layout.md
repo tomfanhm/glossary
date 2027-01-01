@@ -26,7 +26,6 @@ tags:
 - [情報密度 (Information Density)](#情報密度-information-density)
 - [フォーカルポイント (Focal Point)](#フォーカルポイント-focal-point)
 - [エレベーション階層 (Elevation Hierarchy)](#エレベーション階層-elevation-hierarchy)
-- [スクイントテスト（細目テスト） (Squint Test)](#スクイントテスト細目テスト-squint-test)
 - [図と地の分離 (Figure-Ground Separation)](#図と地の分離-figure-ground-separation)
 - [セマンティックカラーシステム (Semantic Color System)](#セマンティックカラーシステム-semantic-color-system)
 - [等幅数字（タビュラー数字） (Tabular Numerals)](#等幅数字タビュラー数字-tabular-numerals)
@@ -35,11 +34,9 @@ tags:
 - [非対称バランス (Asymmetric Balance)](#非対称バランス-asymmetric-balance)
 - [UIクロームの最小化 (UI Chrome Minimization)](#uiクロームの最小化-ui-chrome-minimization)
 - [コンテンツ優先度リフロー (Content Priority Reflow)](#コンテンツ優先度リフロー-content-priority-reflow)
-- [トーナルエレベーションとサーフェスコンテナ役割 (Tonal Elevation & Surface Container Roles)](#トーナルエレベーションとサーフェスコンテナ役割-tonal-elevation-surface-container-roles)
 - [セーフエリアインセット (Safe Area Insets)](#セーフエリアインセット-safe-area-insets)
 - [ダイナミックタイプとリフロースケーリング (Dynamic Type & Reflow Scaling)](#ダイナミックタイプとリフロースケーリング-dynamic-type-reflow-scaling)
 - [半透明マテリアルとバイブランシー (Translucent Materials & Vibrancy)](#半透明マテリアルとバイブランシー-translucent-materials-vibrancy)
-- [サポーティングペイン・レイアウト (Supporting Pane Canonical Layout)](#サポーティングペインレイアウト-supporting-pane-canonical-layout)
 
 ---
 
@@ -55,7 +52,7 @@ tags:
 
 **タグ:** `visual-design` `layout` `typography`
 
-**関連用語:** [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [スクイントテスト（細目テスト）](./visual-hierarchy-and-layout.md#スクイントテスト細目テスト-squint-test) · [モジュラータイプスケール](./visual-hierarchy-and-layout.md#モジュラータイプスケール-modular-type-scale)
+**関連用語:** [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [モジュラータイプスケール](./visual-hierarchy-and-layout.md#モジュラータイプスケール-modular-type-scale)
 
 ---
 
@@ -183,7 +180,7 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 **タグ:** `visual-design` `hierarchy` `conversion`
 
-**関連用語:** [視覚的階層](./visual-hierarchy-and-layout.md#視覚的階層-visual-hierarchy) · [スクイントテスト（細目テスト）](./visual-hierarchy-and-layout.md#スクイントテスト細目テスト-squint-test) · [ファーストビュー](./visual-hierarchy-and-layout.md#ファーストビュー-above-the-fold)
+**関連用語:** [視覚的階層](./visual-hierarchy-and-layout.md#視覚的階層-visual-hierarchy) · [ファーストビュー](./visual-hierarchy-and-layout.md#ファーストビュー-above-the-fold)
 
 ---
 
@@ -203,22 +200,6 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 ---
 
-## スクイントテスト（細目テスト） (Squint Test)
-
-画面をぼかして見たときに細かい文字が見えなくても、主要CTA・セクション境界・グルーピングが一目で判別できるかを検証するレビュー手法。
-
-**プロンプト例:**
-
-```text
-このダッシュボードをスクイントテスト（Squint Test）の観点で見直してください。セクション見出しを強め、カードと背景のコントラストを整え、細部を省いても主要アクションが際立つようにしてください。
-```
-
-**タグ:** `visual-design` `critique` `hierarchy`
-
-**関連用語:** [視覚的階層](./visual-hierarchy-and-layout.md#視覚的階層-visual-hierarchy) · [フォーカルポイント](./visual-hierarchy-and-layout.md#フォーカルポイント-focal-point) · [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation)
-
----
-
 ## 図と地の分離 (Figure-Ground Separation)
 
 背景キャンバス（地）と前面のカードやモーダルなどの操作対象（図）を明度差やコントラストで明確に分け、空間の把握を容易にする原則。
@@ -231,7 +212,7 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 **タグ:** `visual-design` `gestalt` `contrast`
 
-**関連用語:** [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [スクイントテスト（細目テスト）](./visual-hierarchy-and-layout.md#スクイントテスト細目テスト-squint-test)
+**関連用語:** [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system)
 
 ---
 
@@ -347,22 +328,6 @@ SaaSのヒーローセクションをZ字型スキャンパターン（Z-Pattern
 
 ---
 
-## トーナルエレベーションとサーフェスコンテナ役割 (Tonal Elevation & Surface Container Roles)
-
-ドロップシャドウだけに頼らず、段階的なサーフェス色調トークン（最低〜最高コンテナ層）で奥行きと包含関係を表現する手法。影が見えにくくなるダークモードで特に威力を発揮する。
-
-**プロンプト例:**
-
-```text
-ダークモードのダッシュボードをトーナルエレベーション（Tonal Elevation）で整理してください。背景キャンバスをsurfaceContainerLowest、カードをsurfaceContainer、アクティブなドロワーをsurfaceContainerHighに割り当て、過剰な影を廃してください。
-```
-
-**タグ:** `visual-design` `color` `design-system`
-
-**関連用語:** [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [セマンティックカラーシステム](./visual-hierarchy-and-layout.md#セマンティックカラーシステム-semantic-color-system) · [デザイントークン](./information-architecture-and-systems.md#デザイントークン-design-tokens) · [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [スタッキングコンテキスト隔離](../frontend/rendering-and-architecture.md#スタッキングコンテキスト隔離-stacking-context-isolation) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support)
-
----
-
 ## セーフエリアインセット (Safe Area Insets)
 
 ノッチ・角丸・ホームインジケータなどのハードウェアやOS領域を避けて操作要素と本文を保護しつつ、背景やスクロール領域は画面端まで広げるレイアウト設計。
@@ -408,19 +373,3 @@ OSやブラウザのユーザー文字サイズ設定に合わせて文字とコ
 **タグ:** `visual-design` `depth` `accessibility`
 
 **関連用語:** [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [エレベーション階層](./visual-hierarchy-and-layout.md#エレベーション階層-elevation-hierarchy) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization) · [強制カラー・ハイコントラストモード対応](../frontend/accessibility-engineering.md#強制カラーハイコントラストモード対応-forced-colors-high-contrast-support)
-
----
-
-## サポーティングペイン・レイアウト (Supporting Pane Canonical Layout)
-
-広い画面の約3分の2を主要ワークスペース、約3分の1を補助ペイン（コメント・インスペクタ・アウトライン）に割り当て、狭い画面では開閉可能なシートへ折りたたむ標準レイアウト。
-
-**プロンプト例:**
-
-```text
-ドキュメントエディタをサポーティングペイン・レイアウト（Supporting Pane Layout）で構成してください。広画面では本文70%・コメント／インスペクタ30%に配分し、840px未満では補助ペインを切替式ボトムシートに収めてください。
-```
-
-**タグ:** `layout` `responsive-design` `information-architecture`
-
-**関連用語:** [マスター詳細パターン](./interaction-patterns.md#マスター詳細パターン-master-detail-pattern) · [コンテンツ優先度リフロー](./visual-hierarchy-and-layout.md#コンテンツ優先度リフロー-content-priority-reflow) · [情報密度](./visual-hierarchy-and-layout.md#情報密度-information-density) · [コンテナクエリ](../frontend/rendering-and-architecture.md#コンテナクエリ-container-queries) · [セマンティックランドマーク領域](../frontend/accessibility-engineering.md#セマンティックランドマーク領域-semantic-landmark-regions)

@@ -26,11 +26,9 @@ tags:
 - [Query Expansion & Multi-Query Retrieval](#query-expansion-multi-query-retrieval)
 - [Metadata Pre-Filtering](#metadata-pre-filtering)
 - [Maximal Marginal Relevance (MMR)](#maximal-marginal-relevance-mmr)
-- [Late Chunking](#late-chunking)
 - [Contextual Compression](#contextual-compression)
 - [Citation Grounding](#citation-grounding)
 - [Agentic RAG](#agentic-rag)
-- [GraphRAG](#graphrag)
 - [Embedding Drift & Index Re-indexing](#embedding-drift-index-re-indexing)
 - [Approximate Nearest Neighbor (ANN) Index](#approximate-nearest-neighbor-ann-index)
 - [ACL-Aware Retrieval](#acl-aware-retrieval)
@@ -99,7 +97,7 @@ Replace the fixed 500-character splitter in the ingestion worker with semantic c
 
 **Tags:** `ai-engineering` `rag` `indexing`
 
-**Related Terms:** [Parent-Document Retrieval](./rag-and-retrieval.md#parent-document-retrieval) · [Late Chunking](./rag-and-retrieval.md#late-chunking) · [Contextual Retrieval](./rag-and-retrieval.md#contextual-retrieval)
+**Related Terms:** [Parent-Document Retrieval](./rag-and-retrieval.md#parent-document-retrieval) · [Contextual Retrieval](./rag-and-retrieval.md#contextual-retrieval)
 
 ---
 
@@ -131,7 +129,7 @@ Upgrade the offline indexing pipeline to use Contextual Retrieval: cache the ful
 
 **Tags:** `ai-engineering` `rag` `indexing`
 
-**Related Terms:** [Hybrid Search](./rag-and-retrieval.md#hybrid-search) · [Prompt Caching](./llm-integration.md#prompt-caching) · [Late Chunking](./rag-and-retrieval.md#late-chunking)
+**Related Terms:** [Hybrid Search](./rag-and-retrieval.md#hybrid-search) · [Prompt Caching](./llm-integration.md#prompt-caching)
 
 ---
 
@@ -199,22 +197,6 @@ Apply Maximal Marginal Relevance (MMR) with `lambda = 0.7` over the top-30 vecto
 
 ---
 
-## Late Chunking
-
-Feed an entire long document through a long-context embedding transformer first so token representations attend across the whole document, then apply mean pooling per chunk boundary to preserve pronouns and cross-references.
-
-**Prompt Example:**
-
-```text
-Switch our technical-spec embedding job to late chunking with a long-context embedder (8k tokens): compute token embeddings for the full chapter first, then pool vectors over each paragraph span so anaphoric references like 'it' stay grounded.
-```
-
-**Tags:** `ai-engineering` `rag` `indexing`
-
-**Related Terms:** [Semantic Chunking](./rag-and-retrieval.md#semantic-chunking) · [Contextual Retrieval](./rag-and-retrieval.md#contextual-retrieval)
-
----
-
 ## Contextual Compression
 
 Filter or extract only the query-relevant sentences from retrieved chunks using a lightweight extractor or sentence-level scorer before injecting them into the final generation prompt.
@@ -263,22 +245,6 @@ Upgrade our static RAG chain to Agentic RAG with two search tools (`search_docs`
 
 ---
 
-## GraphRAG
-
-Augment vector retrieval with an extracted knowledge graph of entities, relationships, and hierarchical community summaries to answer multi-hop relational and corpus-wide thematic questions that flat chunk search misses.
-
-**Prompt Example:**
-
-```text
-Design a GraphRAG indexing job for our incident postmortems that extracts `(Service, depends_on, Service)` and `(Incident, caused_by, RootCause)` triples into Neo4j so queries about cascading cross-service failures traverse 2-hop neighborhoods.
-```
-
-**Tags:** `ai-engineering` `rag` `architecture`
-
-**Related Terms:** [Hybrid Search](./rag-and-retrieval.md#hybrid-search) · [Agentic RAG](./rag-and-retrieval.md#agentic-rag)
-
----
-
 ## Embedding Drift & Index Re-indexing
 
 Incompatibility between vector spaces produced by different embedding model versions or chunking schemas, requiring versioned index aliases and blue-green re-indexing during upgrades.
@@ -323,7 +289,7 @@ Implement ACL-aware retrieval for our enterprise wiki assistant by syncing `allo
 
 **Tags:** `ai-engineering` `rag` `security`
 
-**Related Terms:** [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Relationship-Based Access Control (ReBAC)](../security/authentication-and-access-control.md#relationship-based-access-control-rebac) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)
+**Related Terms:** [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Instruction Hierarchy](./llm-integration.md#instruction-hierarchy) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)
 
 ---
 
@@ -339,7 +305,7 @@ Harden our RAG vector store against OWASP LLM08 Vector & Embedding Weaknesses: i
 
 **Tags:** `ai-engineering` `rag` `security` `embeddings`
 
-**Related Terms:** [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Data & Model Poisoning (OWASP LLM04)](./failure-modes-and-anti-patterns.md#data-model-poisoning-owasp-llm04) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs)
+**Related Terms:** [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Metadata Pre-Filtering](./rag-and-retrieval.md#metadata-pre-filtering) · [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Structured PII & Secret Redaction in Logs](../security/cryptography-and-secrets.md#structured-pii-secret-redaction-in-logs)
 
 ---
 

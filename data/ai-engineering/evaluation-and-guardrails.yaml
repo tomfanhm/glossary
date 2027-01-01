@@ -143,7 +143,6 @@ terms:
       - trajectory-evaluation
       - eval-golden-dataset
       - sampling-parameters
-      - flaky-test-quarantine
       - flaky-retry-masking
     translations:
       en:
@@ -322,7 +321,6 @@ terms:
       - trajectory-evaluation
       - time-to-first-token
       - prompt-pii-redaction
-      - opentelemetry-instrumentation
       - distributed-tracing
       - correlation-id
     translations:
@@ -348,8 +346,6 @@ terms:
     related:
       - eval-gated-ci
       - llm-tracing
-      - shadow-evaluation-llm
-      - gitops
     translations:
       en:
         name: Prompt Versioning & Registry
@@ -364,32 +360,6 @@ terms:
         summary: プロンプトテンプレート・モデルID・サンプリング設定を型付き変数スキーマと環境ラベル付きの不変バージョンとして管理し、監査・差分比較・即時ロールバックを可能にする仕組み。
         prompt_example: "ハードコードされたシステムプロンプトを型付きプロンプトレジストリ（`prompts/<name>/v<n>.yaml`）へ抽出し、Zod変数検証とトレースへの不変ハッシュ記録、設定フラグ1つでの即時ロールバックを実装してください。"
 
-  - id: shadow-evaluation-llm
-    term: Shadow Evaluation
-    tags:
-      - ai-engineering
-      - evaluation
-      - operations
-    related:
-      - pairwise-evaluation
-      - prompt-versioning
-      - model-routing
-      - traffic-shadowing
-      - canary-release
-    translations:
-      en:
-        name: Shadow Evaluation
-        summary: Asynchronously replay a sampled percentage of live production requests against a candidate model or prompt without exposing candidate outputs to users, safely comparing latency, cost, schema validity, and judge scores on real traffic.
-        prompt_example: "Add an asynchronous shadow evaluation mode to the LLM gateway that mirrors 5% of production requests to the candidate smaller model in a background worker, logging latency, cost delta, and LLM-as-a-Judge parity without affecting user responses."
-      zh-Hant:
-        name: 影子評估（Shadow Evaluation）
-        summary: 將抽樣比例的線上真實請求非同步重播至候選模型或新版提示，且不將候選結果回傳給使用者，安全比較真實流量下的延遲、成本、格式合法性與評分表現。
-        prompt_example: "請在 LLM 閘道加入非同步影子評估（Shadow Evaluation）模式：於背景工作程式中將 5% 線上請求鏡像至候選小型模型，記錄延遲、成本差異與裁判評分對比，且完全不影響使用者回應。"
-      ja:
-        name: シャドウ評価（Shadow Evaluation）
-        summary: 本番リクエストの一部を非同期で候補モデルや新プロンプトへ複製実行し、ユーザーへは影響を与えずに実トラフィック上の遅延・コスト・スキーマ適合率・品質スコアを比較検証する手法。
-        prompt_example: "LLMゲートウェイに非同期シャドウ評価モードを追加してください。本番リクエストの5%をバックグラウンドで候補小型モデルへミラーリングし、ユーザー応答に影響させずに遅延・コスト差・品質スコアを比較記録してください。"
-
   - id: red-teaming-llm
     term: Automated Red Teaming
     tags:
@@ -400,7 +370,6 @@ terms:
       - prompt-injection-defense
       - indirect-prompt-injection
       - input-output-guardrails
-      - threat-modeling-stride
       - sast-dast-pipeline
     translations:
       en:
@@ -505,7 +474,6 @@ terms:
       - llm-as-a-judge
       - trajectory-evaluation
       - judge-bias-in-evals
-      - transcript-review-calibration
       - test-oracle-problem
       - testing-trophy
     translations:
@@ -562,7 +530,6 @@ terms:
       - eval-golden-dataset
       - capability-vs-regression-evals
       - distributed-tracing
-      - opentelemetry-instrumentation
       - regression-test-guard
     translations:
       en:
@@ -606,30 +573,3 @@ terms:
         name: 不適切な出力処理対策（OWASP LLM05）
         summary: LLMの生成結果をすべて信頼できない外部入力として扱い、ブラウザ描画やDB・シェル・下流APIへ渡す前にコンテキストに応じたサニタイズ、厳格なスキーマ検証、パラメータ化クエリを適用する防御設計。
         prompt_example: "AIレポート描画機能をOWASP LLM05の不適切な出力処理（Improper Output Handling）から防御してください。LLMのMarkdown出力をDOMPurifyでサニタイズして生HTMLや `javascript:` リンクを遮断し、チャート設定を厳格なZodスキーマで検証し、生SQLや `eval` への埋め込みを禁止してください。"
-
-  - id: transcript-review-calibration
-    term: Eval Transcript Review & Grader Calibration
-    tags:
-      - ai-engineering
-      - evaluation
-      - observability
-    related:
-      - trajectory-evaluation
-      - tiered-eval-graders
-      - judge-bias-in-evals
-      - llm-tracing
-      - test-oracle-problem
-      - approval-testing
-    translations:
-      en:
-        name: Eval Transcript Review & Grader Calibration
-        summary: Systematically inspect raw multi-turn agent transcripts alongside grader verdicts to expose flawed rubrics, reward hacking, environment bugs, and subtle failure patterns hidden behind aggregate pass-rate numbers.
-        prompt_example: "Add a transcript review CLI command that exports the full tool-call trace, final state diff, and grader rationale for all failed and borderline eval runs as a compact Markdown bundle so engineers can audit grader accuracy before trusting score changes."
-      zh-Hant:
-        name: 評估軌跡審查與評分器校準（Transcript Review）
-        summary: 定期將代理完整的多輪執行軌跡與評分器判定並列檢視，揪出被整體通過率掩蓋的評分準則漏洞、獎勵駭客行為、環境異常與隱性失效模式。
-        prompt_example: "請新增評估軌跡審查（Transcript Review）CLI 指令，將所有失敗與邊界案例的完整工具呼叫紀錄、最終狀態差異與評分理由匯出成精簡 Markdown 報告，方便工程師在採信分數變化前稽核評分器準確度。"
-      ja:
-        name: 評価トランスクリプト監査とグレーダー較正（Transcript Review）
-        summary: 集計合格率の裏に隠れた採点ルーブリックの欠陥・報酬ハッキング・環境バグ・微妙な失敗パターンを発見するため、マルチターン実行ログ全体とグレーダー判定を突き合わせて定期監査するプラクティス。
-        prompt_example: "失敗およびボーダーラインの評価実行について、全ツール呼び出し履歴・最終状態差分・グレーダーの判定理由を簡潔なMarkdownにまとめるトランスクリプト監査CLIを追加し、スコア変動を信頼する前に採点精度を検証できるようにしてください。"

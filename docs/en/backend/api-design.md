@@ -27,23 +27,16 @@ tags:
 - [Asynchronous Request-Reply (HTTP 202)](#asynchronous-request-reply-http-202)
 - [Contract-First API Design](#contract-first-api-design)
 - [API Versioning & Sunset Headers](#api-versioning-sunset-headers)
-- [Backend for Frontend (BFF)](#backend-for-frontend-bff)
 - [Sparse Fieldsets](#sparse-fieldsets)
-- [DataLoader Batching](#dataloader-batching)
 - [Request Coalescing (Singleflight)](#request-coalescing-singleflight)
-- [gRPC Streaming](#grpc-streaming)
 - [Structured Query Filtering & Sorting](#structured-query-filtering-sorting)
 - [Content Negotiation](#content-negotiation)
 - [Offset Pagination Drift & Deep-Page Degradation](#offset-pagination-drift-deep-page-degradation)
 - [Unbounded Collection & Payload Amplification](#unbounded-collection-payload-amplification)
 - [Accidental Breaking Schema Evolution](#accidental-breaking-schema-evolution)
 - [Partial Failure in Batch APIs](#partial-failure-in-batch-apis)
-- [Gateway Aggregation Pattern](#gateway-aggregation-pattern)
-- [Gateway Offloading Pattern](#gateway-offloading-pattern)
-- [Gateway Routing Pattern](#gateway-routing-pattern)
 - [Valet Key Pattern](#valet-key-pattern)
 - [Health Endpoint Monitoring Pattern](#health-endpoint-monitoring-pattern)
-- [Gatekeeper Pattern](#gatekeeper-pattern)
 
 ---
 
@@ -75,7 +68,7 @@ Add token-bucket rate limiting middleware to the public API (100 requests per mi
 
 **Tags:** `backend` `api` `resilience`
 
-**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Debounce](../frontend/performance.md#debounce) · [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Account Enumeration Defense](../security/web-and-api-defense.md#account-enumeration-defense) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [Scoped API Keys & Prefixing](../security/authentication-and-access-control.md#scoped-api-keys-prefixing) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [Proxy Header Spoofing (`X-Forwarded-For` Trust)](../security/failure-modes-and-anti-patterns.md#proxy-header-spoofing-x-forwarded-for-trust) · [GraphQL Alias & Query Batching Rate-Limit Bypass](../security/failure-modes-and-anti-patterns.md#graphql-alias-query-batching-rate-limit-bypass) · [Credential Stuffing & Automated Abuse Defense](../security/hardening-and-supply-chain.md#credential-stuffing-automated-abuse-defense) · [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-consumption-denial-of-wallet-owasp-llm10) · [UDP Amplification & Spoofed-Source Flood](../game-dev/failure-modes.md#udp-amplification-spoofed-source-flood)
+**Related Terms:** [Circuit Breaker](./api-design.md#circuit-breaker) · [Debounce](../frontend/performance.md#debounce) · [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Account Enumeration Defense](../security/web-and-api-defense.md#account-enumeration-defense) · [ReDoS Prevention & Bounded Regex](../security/hardening-and-supply-chain.md#redos-prevention-bounded-regex) · [Scoped API Keys & Prefixing](../security/authentication-and-access-control.md#scoped-api-keys-prefixing) · [Spike Testing](../testing/reliability-and-test-quality.md#spike-testing) · [Proxy Header Spoofing (`X-Forwarded-For` Trust)](../security/failure-modes-and-anti-patterns.md#proxy-header-spoofing-x-forwarded-for-trust) · [Credential Stuffing & Automated Abuse Defense](../security/hardening-and-supply-chain.md#credential-stuffing-automated-abuse-defense) · [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](../ai-engineering/failure-modes-and-anti-patterns.md#unbounded-consumption-denial-of-wallet-owasp-llm10)
 
 ---
 
@@ -123,7 +116,7 @@ Wrap the external payment gateway client in a circuit breaker that opens after 5
 
 **Tags:** `backend` `resilience` `distributed-systems`
 
-**Related Terms:** [Rate Limiting](./api-design.md#rate-limiting) · [Webhook](./api-design.md#webhook) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Automated Rollback](../devops/deployment-and-release.md#automated-rollback) · [Fault Injection Double](../testing/test-doubles-and-isolation.md#fault-injection-double) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain) · [Dynamic Service Discovery & Endpoint Resolution](../devops/containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution)
+**Related Terms:** [Rate Limiting](./api-design.md#rate-limiting) · [Webhook](./api-design.md#webhook) · [Automated Rollback](../devops/deployment-and-release.md#automated-rollback) · [Fault Injection Double](../testing/test-doubles-and-isolation.md#fault-injection-double) · [LLM Fallback Chain](../ai-engineering/llm-integration.md#llm-fallback-chain)
 
 ---
 
@@ -171,7 +164,7 @@ Implement `GET /v1/runs/:id/stream` using Server-Sent Events (`text/event-stream
 
 **Tags:** `backend` `api` `streaming`
 
-**Related Terms:** [gRPC Streaming](./api-design.md#grpc-streaming) · [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Server-Sent Events (SSE) Consumption](../frontend/state-and-data-fetching.md#server-sent-events-sse-consumption) · [Token Streaming](../ai-engineering/llm-integration.md#token-streaming)
+**Related Terms:** [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Server-Sent Events (SSE) Consumption](../frontend/state-and-data-fetching.md#server-sent-events-sse-consumption) · [Token Streaming](../ai-engineering/llm-integration.md#token-streaming)
 
 ---
 
@@ -203,7 +196,7 @@ Use contract-first API design: author the OpenAPI 3.1 spec in `openapi/orders.ya
 
 **Tags:** `backend` `api` `architecture`
 
-**Related Terms:** [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [gRPC Streaming](./api-design.md#grpc-streaming) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation) · [Mass Assignment Protection](../security/web-and-api-defense.md#mass-assignment-protection) · [Consumer-Driven Contract Testing (CDCT)](../testing/boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Narrow Integration Test](../testing/test-architecture.md#narrow-integration-test) · [Specification by Example (Tests as Data)](../testing/boundary-and-contract-testing.md#specification-by-example-tests-as-data)
+**Related Terms:** [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Schema-Driven Form Validation](../frontend/state-and-data-fetching.md#schema-driven-form-validation) · [Mass Assignment Protection](../security/web-and-api-defense.md#mass-assignment-protection) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation) · [Narrow Integration Test](../testing/test-architecture.md#narrow-integration-test) · [Specification by Example (Tests as Data)](../testing/boundary-and-contract-testing.md#specification-by-example-tests-as-data)
 
 ---
 
@@ -223,22 +216,6 @@ Deprecate `GET /v1/invoices` gracefully by adding `Deprecation: true`, `Sunset: 
 
 ---
 
-## Backend for Frontend (BFF)
-
-A dedicated backend aggregation layer tailored to a specific client type (web, mobile, TV) that composes multiple downstream service calls into lean, view-shaped payloads.
-
-**Prompt Example:**
-
-```text
-Create a mobile BFF endpoint `GET /bff/mobile/home` that fetches user profile, active orders, and recommendations in parallel, trims unused fields, and returns a single screen-ready payload with partial-failure fallbacks.
-```
-
-**Tags:** `backend` `api` `architecture`
-
-**Related Terms:** [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [DataLoader Batching](./api-design.md#dataloader-batching) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Server Components](../frontend/rendering-and-architecture.md#server-components)
-
----
-
 ## Sparse Fieldsets
 
 Allow API clients to request only specific attributes (e.g., `?fields=id,name,status`) so the backend projects only needed columns, cutting payload size and database I/O.
@@ -251,23 +228,7 @@ Support allowlisted sparse fieldsets on `GET /v1/products?fields=id,sku,price` t
 
 **Tags:** `backend` `api` `performance`
 
-**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting) · [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [Interest Management & Relevancy](../game-dev/networking.md#interest-management-relevancy)
-
----
-
-## DataLoader Batching
-
-Collect individual record lookups triggered within the same event-loop tick into a single batched query (`WHERE id IN (...)`) with per-request memoization, eliminating N+1 fetches in resolvers and aggregators.
-
-**Prompt Example:**
-
-```text
-Introduce a request-scoped DataLoader for `userById` in our GraphQL context so nested `author` resolvers batch all user IDs into a single `SELECT ... WHERE id = ANY($1)` query and return results in key order.
-```
-
-**Tags:** `backend` `api` `performance`
-
-**Related Terms:** [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [GraphQL Alias & Query Batching Rate-Limit Bypass](../security/failure-modes-and-anti-patterns.md#graphql-alias-query-batching-rate-limit-bypass)
+**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting) · [Interest Management & Relevancy](../game-dev/networking.md#interest-management-relevancy)
 
 ---
 
@@ -283,23 +244,7 @@ Wrap the `getExchangeRates(baseCurrency)` cache-miss loader in a singleflight re
 
 **Tags:** `backend` `api` `concurrency` `caching`
 
-**Related Terms:** [DataLoader Batching](./api-design.md#dataloader-batching) · [ETag & Conditional Requests](./api-design.md#etag-conditional-requests) · [Request Deduplication](../frontend/state-and-data-fetching.md#request-deduplication)
-
----
-
-## gRPC Streaming
-
-HTTP/2-based typed RPC supporting server, client, and bidirectional streaming over a single multiplexed connection with binary Protobuf serialization and built-in flow control.
-
-**Prompt Example:**
-
-```text
-Define a Protobuf service with a bidirectional gRPC stream `SyncInventory(stream InventoryDelta) returns (stream Ack)` that enforces per-stream deadlines, graceful cancellation, and flow control.
-```
-
-**Tags:** `backend` `api` `rpc` `streaming`
-
-**Related Terms:** [Contract-First API Design](./api-design.md#contract-first-api-design) · [Server-Sent Events (SSE)](./api-design.md#server-sent-events-sse) · [gRPC Transport, Message-Size & Stream Hardening](../security/hardening-and-supply-chain.md#grpc-transport-message-size-stream-hardening)
+**Related Terms:** [ETag & Conditional Requests](./api-design.md#etag-conditional-requests) · [Request Deduplication](../frontend/state-and-data-fetching.md#request-deduplication)
 
 ---
 
@@ -363,7 +308,7 @@ Audit all `GET` collection endpoints for unbounded response payloads: enforce a 
 
 **Tags:** `backend` `api` `resilience` `anti-pattern`
 
-**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [OOMKill (Exit Code 137) & Memory Limit Thrashing](../devops/failure-modes-and-anti-patterns.md#oomkill-exit-code-137-memory-limit-thrashing)
+**Related Terms:** [Cursor Pagination](./api-design.md#cursor-pagination) · [Sparse Fieldsets](./api-design.md#sparse-fieldsets) · [Constant-Memory Streaming I/O](./concurrency-resilience.md#constant-memory-streaming-io) · [OOMKill (Exit Code 137) & Memory Limit Thrashing](../devops/failure-modes-and-anti-patterns.md#oomkill-exit-code-137-memory-limit-thrashing)
 
 ---
 
@@ -379,7 +324,7 @@ Review this OpenAPI and Protobuf diff for accidental breaking schema evolution: 
 
 **Tags:** `backend` `api` `contracts` `failure-mode`
 
-**Related Terms:** [Contract-First API Design](./api-design.md#contract-first-api-design) · [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Consumer-Driven Contract Testing (CDCT)](../testing/boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
+**Related Terms:** [Contract-First API Design](./api-design.md#contract-first-api-design) · [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [OpenAPI / Schema Contract Validation](../testing/boundary-and-contract-testing.md#openapi-schema-contract-validation)
 
 ---
 
@@ -396,54 +341,6 @@ Design `POST /v1/invoices:batch` with explicit partial-failure batch semantics: 
 **Tags:** `backend` `api` `reliability` `edge-case`
 
 **Related Terms:** [Problem Details (RFC 9457)](./api-design.md#problem-details-rfc-9457) · [Idempotency](./api-design.md#idempotency) · [Bulk Actions](../ui-ux/interaction-patterns.md#bulk-actions) · [Asynchronous Request-Reply (HTTP 202)](./api-design.md#asynchronous-request-reply-http-202) · [Partial Failure & Degraded State UI](../ui-ux/failure-modes-and-anti-patterns.md#partial-failure-degraded-state-ui)
-
----
-
-## Gateway Aggregation Pattern
-
-Use an API gateway to accept a single coarse-grained client request, fan it out concurrently to multiple backend services, and aggregate the responses to eliminate chatty client-to-service round trips over high-latency networks.
-
-**Prompt Example:**
-
-```text
-Implement a gateway aggregation endpoint `GET /v1/dashboard` that fans out in parallel to the profile, billing, and notifications services with a 400ms per-upstream timeout, returning partial fallback data if notifications fail.
-```
-
-**Tags:** `backend` `api` `architecture` `performance`
-
-**Related Terms:** [Backend for Frontend (BFF)](./api-design.md#backend-for-frontend-bff) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Graceful Degradation & Fallback](./concurrency-resilience.md#graceful-degradation-fallback) · [Gateway Routing Pattern](./api-design.md#gateway-routing-pattern) · [Gateway Offloading Pattern](./api-design.md#gateway-offloading-pattern) · [Dynamic Service Discovery & Endpoint Resolution](../devops/containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Request Waterfall Elimination](../frontend/state-and-data-fetching.md#request-waterfall-elimination)
-
----
-
-## Gateway Offloading Pattern
-
-Centralize shared cross-cutting concerns—such as TLS termination, JWT verification, response compression, CORS headers, and rate limiting—at the API gateway so individual backend services remain focused on domain logic.
-
-**Prompt Example:**
-
-```text
-Apply gateway offloading in our Envoy/Nginx API gateway: move TLS termination, OIDC JWT signature validation, gzip/brotli compression, and per-tenant rate limiting to the edge, and forward verified identity claims via stripped internal headers.
-```
-
-**Tags:** `backend` `api` `architecture` `security`
-
-**Related Terms:** [Rate Limiting](./api-design.md#rate-limiting) · [Strict CORS Origin Allowlisting](../security/web-and-api-defense.md#strict-cors-origin-allowlisting) · [Gateway Routing Pattern](./api-design.md#gateway-routing-pattern) · [Gateway Aggregation Pattern](./api-design.md#gateway-aggregation-pattern) · [Gatekeeper Pattern](./api-design.md#gatekeeper-pattern) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing) · [Service Mesh (Control Plane & Data Plane)](../devops/containers-and-orchestration.md#service-mesh-control-plane-data-plane) · [Mutual TLS (mTLS)](../security/authentication-and-access-control.md#mutual-tls-mtls) · [HTTP Security Headers Hardening](../security/web-and-api-defense.md#http-security-headers-hardening) · [OAuth 2.0 Token Exchange (RFC 8693)](../security/authentication-and-access-control.md#oauth-20-token-exchange-rfc-8693) · [OAuth 2.0 Pushed Authorization Requests (PAR)](../security/authentication-and-access-control.md#oauth-20-pushed-authorization-requests-par) · [Cookie Prefixes (`__Host-` & `__Secure-`)](../security/web-and-api-defense.md#cookie-prefixes-host--secure-)
-
----
-
-## Gateway Routing Pattern
-
-Expose a single public endpoint that uses Layer 7 rules (path prefixes, hostnames, or version headers) to route requests to multiple backend services, decoupling clients from internal service topology and enabling zero-downtime migrations.
-
-**Prompt Example:**
-
-```text
-Configure gateway routing at our edge proxy so `/v2/orders/*` routes to the new Go order service while `/v1/orders/*` stays on the legacy monolith, with header-based canary routing (`X-Canary: true`) for internal QA.
-```
-
-**Tags:** `backend` `api` `architecture`
-
-**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Canary Release](../devops/deployment-and-release.md#canary-release) · [Gateway Offloading Pattern](./api-design.md#gateway-offloading-pattern) · [Gateway Aggregation Pattern](./api-design.md#gateway-aggregation-pattern) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing) · [Progressive Delivery](../devops/deployment-and-release.md#progressive-delivery) · [Dynamic Service Discovery & Endpoint Resolution](../devops/containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Client-Side Desync (CSD) & Pause-Based Desync](../security/failure-modes-and-anti-patterns.md#client-side-desync-csd-pause-based-desync)
 
 ---
 
@@ -475,20 +372,4 @@ Implement health endpoint monitoring in our API service: separate a zero-depende
 
 **Tags:** `backend` `api` `observability` `reliability`
 
-**Related Terms:** [Liveness Probe](../devops/containers-and-orchestration.md#liveness-probe) · [Readiness Probe](../devops/containers-and-orchestration.md#readiness-probe) · [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Graceful Degradation & Fallback](./concurrency-resilience.md#graceful-degradation-fallback) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Startup Probe](../devops/containers-and-orchestration.md#startup-probe) · [Slow Startup & Non-Disposable Process Anti-Pattern](../devops/failure-modes-and-anti-patterns.md#slow-startup-non-disposable-process-anti-pattern)
-
----
-
-## Gatekeeper Pattern
-
-Place a dedicated, minimally privileged edge service in front of trusted internal hosts to validate, sanitize, and reject malformed or untrusted requests before forwarding only vetted payloads over a private network.
-
-**Prompt Example:**
-
-```text
-Introduce a gatekeeper service in front of our privileged internal billing processor: run the gatekeeper with zero database credentials, enforce strict JSON schema validation and payload size caps, and forward only sanitized commands over an internal mTLS channel.
-```
-
-**Tags:** `backend` `api` `security` `architecture`
-
-**Related Terms:** [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Gateway Offloading Pattern](./api-design.md#gateway-offloading-pattern) · [SSRF Prevention & Egress Allowlisting](../security/web-and-api-defense.md#ssrf-prevention-egress-allowlisting) · [Rate Limiting](./api-design.md#rate-limiting) · [Virtual Patching & Compensating Edge Controls](../security/hardening-and-supply-chain.md#virtual-patching-compensating-edge-controls)
+**Related Terms:** [Synthetic Monitoring](../devops/observability-and-sre.md#synthetic-monitoring) · [Graceful Degradation & Fallback](./concurrency-resilience.md#graceful-degradation-fallback) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Slow Startup & Non-Disposable Process Anti-Pattern](../devops/failure-modes-and-anti-patterns.md#slow-startup-non-disposable-process-anti-pattern)

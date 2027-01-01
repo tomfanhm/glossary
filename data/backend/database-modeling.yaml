@@ -97,7 +97,6 @@ terms:
       - orm
       - performance
     related:
-      - dataloader-batching
       - composite-index
       - covering-index
     translations:
@@ -206,7 +205,6 @@ terms:
       - zero-downtime-deployment
       - rolling-update
       - blue-green-deployment
-      - ephemeral-testcontainers
       - poisoned-rollback-schema-skew
       - one-off-admin-processes
       - table-truncation-teardown
@@ -309,7 +307,6 @@ terms:
       - analytics
     related:
       - table-partitioning
-      - read-replica-routing
     translations:
       en:
         name: Materialized View
@@ -333,14 +330,10 @@ terms:
       - reliability
     related:
       - row-level-security
-      - read-replica-routing
       - tenant-isolation
       - use-metrics
-      - resource-requests-and-limits
       - object-pooling
       - attached-backing-services
-      - deterministic-backend-subsetting
-      - full-mesh-connection-explosion
       - resource-pool-size-one-testing
     translations:
       en:
@@ -379,54 +372,6 @@ terms:
         name: 原子的Upsert（ON CONFLICT / MERGE）
         summary: 存在確認してから挿入する非安全な処理の代わりに、`INSERT ... ON CONFLICT DO UPDATE` や `MERGE` で1文の原子的操作として実行し、同時実行時の競合エラーを防ぐ手法。
         prompt_example: "`syncExternalCustomer()` の事前SELECT＋INSERTを、`INSERT ... ON CONFLICT (external_id) DO UPDATE SET ... WHERE customers.updated_at < EXCLUDED.updated_at` の原子的Upsertに置き換えてください。"
-
-  - id: read-replica-routing
-    term: Read Replica Routing & Lag Handling
-    tags:
-      - backend
-      - database
-      - scalability
-    related:
-      - connection-pooling
-      - materialized-view
-    translations:
-      en:
-        name: Read Replica Routing & Lag Handling
-        summary: Offload read-heavy queries to asynchronous database replicas while routing read-your-own-writes flows back to the primary (or tracking LSN watermarks) to avoid stale-read bugs caused by replication lag.
-        prompt_example: "Add primary/replica routing to the DB client so analytics and list endpoints use read replicas, while any request within 5 seconds of a user's mutation pins reads to the primary to guarantee read-your-own-writes consistency."
-      zh-Hant:
-        name: 唯讀副本路由與複製延遲處理
-        summary: 將大量讀取查詢分流至非同步唯讀副本，同時針對使用者剛寫入後的讀取（Read-Your-Own-Writes）導回主庫或檢查 LSN 水位，避免複製延遲造成讀到舊資料。
-        prompt_example: "請在資料庫客戶端實作主從路由（Read Replica Routing）：報表與列表查詢走唯讀副本，但使用者執行寫入後的 5 秒內將其讀取固定導向主庫，確保讀到自己剛寫入的最新資料。"
-      ja:
-        name: リードレプリカルーティングと遅延対策
-        summary: 参照負荷を非同期リードレプリカへ逃がしつつ、直後の自己書き込み読み取り（Read-Your-Own-Writes）はプライマリへ戻すかLSNを追跡してレプリケーション遅延による不整合を防ぐ設計。
-        prompt_example: "DBクライアントにプライマリ/レプリカルーティングを導入し、一覧・分析クエリはリードレプリカへ振り分けつつ、ユーザーの更新直後5秒間はプライマリ固定にして自己書き込みの一貫性を保証してください。"
-
-  - id: jsonb-hybrid-schema
-    term: Hybrid Relational-JSONB Schema
-    tags:
-      - backend
-      - database
-      - modeling
-      - indexing
-    related:
-      - composite-index
-      - structured-query-filtering
-      - type-object-pattern
-    translations:
-      en:
-        name: Hybrid Relational-JSONB Schema
-        summary: Store core relational keys, constraints, and frequently queried attributes in typed SQL columns while placing sparse, variable metadata in a validated `JSONB` column indexed with GIN or expression indexes.
-        prompt_example: "Model `catalog_items` with typed columns for `(id, tenant_id, sku, price_cents)` and a `JSONB` `attributes` column backed by a `jsonb_path_ops` GIN index and a `CHECK` constraint validating required schema keys."
-      zh-Hant:
-        name: 關聯與 JSONB 混合結構
-        summary: 將核心關聯鍵、約束條件與高頻查詢欄位放在強型別 SQL 欄位，而將稀疏、多變的延伸屬性放進具結構驗證與 GIN 或運算式索引的 `JSONB` 欄位。
-        prompt_example: "請以關聯與 JSONB 混合結構設計 `catalog_items`：核心欄位 `(id, tenant_id, sku, price_cents)` 使用強型別欄位，多變規格放進 `attributes JSONB` 並加上 `jsonb_path_ops` GIN 索引與驗證約束。"
-      ja:
-        name: リレーショナル×JSONBハイブリッドスキーマ
-        summary: 主キー・外部キー・高頻度検索列は型付きSQLカラムに保持しつつ、可変・疎な属性をバリデーション付き `JSONB` とGIN/式インデックスで扱う実践的モデリング。
-        prompt_example: "`catalog_items` を `(id, tenant_id, sku, price_cents)` の型付きカラムと、`jsonb_path_ops` のGINインデックスおよびCHECK制約を備えた `attributes JSONB` 列のハイブリッド構造で設計してください。"
 
   - id: double-entry-ledger
     term: Double-Entry Ledger Modeling
@@ -483,33 +428,6 @@ terms:
         summary: スナップショット分離（`REPEATABLE READ`）で発生する見落としやすい同時実行バグ。2つのトランザクションが重複する行を読んで共通の不変条件を検証した後、互いに異なる行を更新するため書き込み競合が検知されず不変条件が破られる。
         prompt_example: "当直医師2人が同時にシフトを外れて無人になる `removeOnCallDoctor(shiftId, doctorId)` のライトスキューを修正してください。親の `shifts` 行を `SELECT ... FOR UPDATE` でロックするか、`SERIALIZABLE` 分離＋`40001` リトライを実装してください。"
 
-  - id: mvcc-bloat-and-vacuum-starvation
-    term: MVCC Bloat & Vacuum Starvation
-    tags:
-      - backend
-      - database
-      - performance
-      - failure-mode
-    related:
-      - connection-pooling
-      - transaction-isolation-levels
-      - deadline-propagation
-      - connection-pool-exhaustion
-      - soak-testing
-    translations:
-      en:
-        name: MVCC Bloat & Vacuum Starvation
-        summary: A database degradation failure mode where long-running or `idle in transaction` sessions pin the MVCC snapshot horizon, preventing autovacuum from reclaiming dead tuples and causing runaway table/index bloat and transaction ID wraparound risk.
-        prompt_example: "Prevent MVCC bloat and vacuum starvation in our PostgreSQL workers: move all external HTTP calls outside DB transactions, enforce `idle_in_transaction_session_timeout = '15s'`, and chunk bulk updates into 1,000-row batches."
-      zh-Hant:
-        name: MVCC 膨脹與 Vacuum 飢餓
-        summary: 當長時間執行或處於 `idle in transaction` 的資料庫工作階段固定住 MVCC 快照視野時，autovacuum 無法回收已失效的資料版本（dead tuples），導致資料表與索引急劇膨脹並引發交易 ID 迴繞風險。
-        prompt_example: "請防止 PostgreSQL worker 引發 MVCC 膨脹與 Vacuum 飢餓：將所有外部 HTTP 呼叫移出資料庫交易外、設定 `idle_in_transaction_session_timeout = '15s'`，並將批次更新拆分為每次 1,000 筆的小交易。"
-      ja:
-        name: MVCC肥大化とVacuum枯渇
-        summary: 長時間実行や `idle in transaction` のセッションがMVCCのスナップショット基準点を固定してしまい、autovacuumが不要タプルを回収できなくなってテーブル・インデックス肥大化やトランザクションID周回リスクを引き起こす障害。
-        prompt_example: "PostgreSQLワーカーのMVCC肥大化とVacuum枯渇を防いでください。外部HTTP呼び出しをトランザクション外へ移し、`idle_in_transaction_session_timeout = '15s'` を設定し、一括更新を1,000行バッチに分割してください。"
-
   - id: lock-queue-amplification
     term: DDL Lock Queue Amplification
     tags:
@@ -537,32 +455,6 @@ terms:
         summary: 1件の遅いクエリの完了を待って `ACCESS EXCLUSIVE` ロック待ちになった `ALTER TABLE` が、後続の通常の読み書きクエリすべてをロックキュー後方に詰まらせ、DDL自体は数ミリ秒でも全サービスを停止させてしまうマイグレーション障害。
         prompt_example: "マイグレーションスクリプトにDDLロックキュー増幅対策を入れてください。各 `ALTER TABLE` を `SET lock_timeout = '2s'` 付きのバックオフリトライループで囲み、インデックス作成は必ず `CREATE INDEX CONCURRENTLY` にしてください。"
 
-  - id: hot-partition-skew
-    term: Hot Partition (Key Skew) Bottleneck
-    tags:
-      - backend
-      - database
-      - scaling
-      - failure-mode
-    related:
-      - table-partitioning
-      - tenant-isolation
-      - cache-stampede-prevention
-      - competing-consumers
-    translations:
-      en:
-        name: Hot Partition (Key Skew) Bottleneck
-        summary: A scaling failure mode in sharded databases, caches, or Kafka topics where traffic concentrates disproportionately on one partition key (such as a mega-tenant, celebrity account, or monotonic timestamp), saturating a single node while the rest of the cluster sits idle.
-        prompt_example: "Fix the hot partition skew on our `events` Kafka topic and DynamoDB table: salt high-volume tenant partition keys (`tenantId#0..15`) for writes and scatter-gather reads, or isolate enterprise tenants onto dedicated shards."
-      zh-Hant:
-        name: 熱點分區（鍵值偏斜）瓶頸
-        summary: 在分片資料庫、快取或 Kafka 主題中，因分區鍵分布極度不均（如超大型租戶、網紅帳號或單調時間戳）導致流量過度集中於單一分區，使單節點過載而叢集其餘資源卻閒置。
-        prompt_example: "請解決 `events` Kafka 主題與 DynamoDB 資料表的熱點分區偏斜（Hot Partition Skew）：對高流量租戶的分區鍵加鹽（`tenantId#0..15`）並以分散彙整讀取，或將大型企業租戶隔離至專屬分片。"
-      ja:
-        name: ホットパーティション（キー偏り）ボトルネック
-        summary: シャーディングDB・キャッシュ・Kafkaトピックで、巨大テナントや人気アカウント、単調増加タイムスタンプなど特定のパーティションキーに負荷が集中し、クラスタ全体は余力があるのに単一ノードだけ飽和するスケーリング障害。
-        prompt_example: "`events` のKafkaトピックとDynamoDBテーブルのホットパーティション偏りを解消してください。高トラフィックテナントのキーにソルト（`tenantId#0..15`）を付与して分散書き込み・集約読み取りするか、専用シャードへ分離してください。"
-
   - id: connection-pool-exhaustion
     term: Connection Pool Exhaustion & Nested Checkout Deadlock
     tags:
@@ -574,10 +466,6 @@ terms:
       - connection-pooling
       - bulkhead-pattern
       - deadlock-prevention
-      - mvcc-bloat-and-vacuum-starvation
-      - conntrack-and-dns-ndots-exhaustion
-      - deterministic-backend-subsetting
-      - full-mesh-connection-explosion
       - resource-pool-size-one-testing
     translations:
       en:
@@ -592,56 +480,3 @@ terms:
         name: コネクションプール枯渇とネスト取得デッドロック
         summary: 遅い外部I/O中にDB接続を保持し続ける、例外時に返却漏れする、あるいは進行中トランザクション内で同じプールから2本目の接続をネスト取得することでプールが枯渇し、並列数がプール上限に達した瞬間に必ずデッドロックするアンチパターン。
         prompt_example: "`OrderService` のコネクションプール枯渇とネスト取得デッドロックを監査してください。ヘルパーRepositoryへ既存の `tx` ハンドルを引き渡し、プール取得タイムアウトを2秒に設定し、`finally` で確実に解放してください。"
-
-  - id: database-sharding
-    term: Horizontal Sharding Pattern
-    tags:
-      - backend
-      - database
-      - scalability
-      - distributed-systems
-    related:
-      - table-partitioning
-      - hot-partition-skew
-      - read-replica-routing
-      - connection-pooling
-      - kubernetes-operator-pattern
-      - automated-restore-verification
-    translations:
-      en:
-        name: Horizontal Sharding Pattern
-        summary: Distribute a dataset horizontally across multiple independent database instances (shards) using a shard key and lookup, range, or hash routing strategy to scale write throughput and storage beyond a single node.
-        prompt_example: "Design a horizontal sharding layer for `tenant_events` using a lookup shard map keyed by `tenant_id`, routing single-tenant queries directly to the owning shard and rejecting cross-shard joins at the repository layer."
-      zh-Hant:
-        name: 水平分片模式（Horizontal Sharding）
-        summary: 依據分片鍵與查表、範圍或雜湊路由策略，將資料水平切分至多個獨立資料庫執行個體（Shard），藉此突破單節點的寫入吞吐量與儲存容量上限。
-        prompt_example: "請為 `tenant_events` 設計水平分片（Horizontal Sharding）層：以 `tenant_id` 建立查表式分片對照表，將單一租戶查詢直接路由至所屬分片，並在 repository 層禁止跨分片 JOIN。"
-      ja:
-        name: 水平シャーディングパターン
-        summary: シャードキーとルックアップ・レンジ・ハッシュのいずれかのルーティング戦略を用いてデータを複数の独立したDBインスタンス（シャード）へ水平分割し、単一ノードの書き込み性能と容量限界を超える設計パターン。
-        prompt_example: "`tenant_events` 向けに `tenant_id` をキーとしたルックアップ型シャードマップの水平シャーディング層を設計し、単一テナントのクエリを担当シャードへ直接ルーティングしつつRepository層でクロスシャードJOINを禁止してください。"
-
-  - id: index-table-pattern
-    term: Index Table Pattern
-    tags:
-      - backend
-      - database
-      - performance
-    related:
-      - materialized-view
-      - covering-index
-      - cqrs
-      - database-sharding
-    translations:
-      en:
-        name: Index Table Pattern
-        summary: Maintain dedicated secondary lookup tables keyed by alternate query attributes when using key-value, wide-column, or sharded stores that lack native secondary indexes, trading write amplification for predictable O(1) reads.
-        prompt_example: "Implement the index table pattern for our DynamoDB `orders` table: maintain an `orders_by_customer_status` lookup table updated via DynamoDB Streams so support queries by `(customer_id, status)` avoid full-table scans."
-      zh-Hant:
-        name: 索引表模式（Index Table）
-        summary: 在缺乏原生二級索引的鍵值型、寬欄式或分片資料庫中，針對常見查詢欄位額外維護專屬的次要查表，以可控的寫入放大換取可預期的 O(1) 查詢效能。
-        prompt_example: "請為 DynamoDB 的 `orders` 資料表實作索引表模式（Index Table）：透過 DynamoDB Streams 同步維護 `orders_by_customer_status` 查詢表，讓客服依 `(customer_id, status)` 查詢時完全避免全表掃描。"
-      ja:
-        name: インデックステーブルパターン
-        summary: ネイティブなセカンダリインデックスを持たないKVS・ワイドカラム・シャードDBにおいて、代替検索キーごとの専用ルックアップテーブルを別途維持し、書き込み増幅と引き換えに予測可能なO(1)読み取りを実現する手法。
-        prompt_example: "DynamoDBの `orders` テーブルにインデックステーブルパターンを実装してください。DynamoDB Streams経由で `orders_by_customer_status` ルックアップテーブルを同期維持し、`(customer_id, status)` 検索でのフルスキャンをなくしてください。"

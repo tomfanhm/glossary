@@ -37,8 +37,6 @@ tags:
 - [Ack Bitfield & Sequence Wraparound](#ack-bitfield-sequence-wraparound)
 - [Smallest-Three Quaternion Compression](#smallest-three-quaternion-compression)
 - [Priority Accumulator (Bandwidth-Capped Replication)](#priority-accumulator-bandwidth-capped-replication)
-- [Binary Good/Bad Mode UDP Congestion Control](#binary-goodbad-mode-udp-congestion-control)
-- [UDP Connect Token & Challenge-Response Handshake](#udp-connect-token-challenge-response-handshake)
 - [Fixed-Size Packet Sequence Buffer](#fixed-size-packet-sequence-buffer)
 - [Hybrid State Synchronization (Input + Authoritative Correction)](#hybrid-state-synchronization-input-authoritative-correction)
 
@@ -296,7 +294,7 @@ Implement listen-server host migration: elect the next host by lowest average RT
 
 **Tags:** `game-dev` `networking` `multiplayer`
 
-**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback) · [Leader Election](../backend/concurrency-resilience.md#leader-election)
+**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback)
 
 ---
 
@@ -344,7 +342,7 @@ Add an ack-bitfield reliability header to our custom UDP transport: pack `uint16
 
 **Tags:** `game-dev` `networking` `transport`
 
-**Related Terms:** [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Fixed-Size Packet Sequence Buffer](./networking.md#fixed-size-packet-sequence-buffer) · [Binary Good/Bad Mode UDP Congestion Control](./networking.md#binary-goodbad-mode-udp-congestion-control) · [At-Least-Once Delivery & Idempotent Consumer](../backend/system-architecture.md#at-least-once-delivery-idempotent-consumer)
+**Related Terms:** [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Fixed-Size Packet Sequence Buffer](./networking.md#fixed-size-packet-sequence-buffer) · [At-Least-Once Delivery & Idempotent Consumer](../backend/system-architecture.md#at-least-once-delivery-idempotent-consumer)
 
 ---
 
@@ -376,39 +374,7 @@ Implement a priority accumulator in the server replication loop: each tick add `
 
 **Tags:** `game-dev` `networking` `optimization`
 
-**Related Terms:** [Interest Management & Relevancy](./networking.md#interest-management-relevancy) · [Hybrid State Synchronization (Input + Authoritative Correction)](./networking.md#hybrid-state-synchronization-input-authoritative-correction) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding) · [Priority Queue Pattern](../backend/concurrency-resilience.md#priority-queue-pattern) · [Request Criticality Tiers & Priority Shedding](../devops/observability-and-sre.md#request-criticality-tiers-priority-shedding)
-
----
-
-## Binary Good/Bad Mode UDP Congestion Control
-
-Protecting real-time UDP game streams from router bufferbloat without TCP's head-of-line blocking by tracking smoothed RTT and switching between a "good" send rate (e.g., 30 Hz) and a "bad" fallback rate (e.g., 10 Hz) with exponential penalty backoff if connections flap back into congestion.
-
-**Prompt Example:**
-
-```text
-Add binary good/bad mode UDP congestion control on top of the ack-bitfield RTT estimator: drop the client send rate from `30 Hz` to `10 Hz` whenever smoothed RTT exceeds `250ms`, and double the recovery hold timer (up to `60s`) if congestion recurs within `10s` of upgrading.
-```
-
-**Tags:** `game-dev` `networking` `transport`
-
-**Related Terms:** [Ack Bitfield & Sequence Wraparound](./networking.md#ack-bitfield-sequence-wraparound) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Server Tick Rate & Snapshot Send Rate](./networking.md#server-tick-rate-snapshot-send-rate) · [Backpressure](../backend/concurrency-resilience.md#backpressure) · [Adaptive Concurrency Limiting](../backend/concurrency-resilience.md#adaptive-concurrency-limiting) · [Client-Side Adaptive Throttling](../devops/observability-and-sre.md#client-side-adaptive-throttling)
-
----
-
-## UDP Connect Token & Challenge-Response Handshake
-
-Securing dedicated UDP game servers by having an HTTPS auth backend mint a short-lived AEAD-encrypted Connect Token that clients present inside a padded connection request, followed by a stateless server Challenge-Response verifying the client's return IP before allocating any session state.
-
-**Prompt Example:**
-
-```text
-Implement a netcode.io-style UDP handshake: verify the backend-signed, short-lived AEAD Connect Token on padded `>= 1200`-byte connection requests, reply with an encrypted stateless Challenge Token bound to the source IP/port, and allocate a player slot only after receiving the echoed challenge.
-```
-
-**Tags:** `game-dev` `networking` `security`
-
-**Related Terms:** [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [NAT Punchthrough & Relay Fallback](./networking.md#nat-punchthrough-relay-fallback) · [Reliable UDP (Custom Reliability Layer)](./networking.md#reliable-udp-custom-reliability-layer) · [Authenticated Encryption (AEAD)](../security/cryptography-and-secrets.md#authenticated-encryption-aead) · [Short-Lived Ephemeral Credentials](../security/authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Nonce Uniqueness & Reuse Prevention](../security/cryptography-and-secrets.md#nonce-uniqueness-reuse-prevention)
+**Related Terms:** [Interest Management & Relevancy](./networking.md#interest-management-relevancy) · [Hybrid State Synchronization (Input + Authoritative Correction)](./networking.md#hybrid-state-synchronization-input-authoritative-correction) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding) · [Priority Queue Pattern](../backend/concurrency-resilience.md#priority-queue-pattern)
 
 ---
 

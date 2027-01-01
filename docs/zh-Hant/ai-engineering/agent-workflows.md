@@ -167,7 +167,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `reliability`
 
-**相關術語:** [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [冪等工具設計](./agent-workflows.md#冪等工具設計-idempotent-tool-design) · [型別化狀態圖](./agent-workflows.md#型別化狀態圖-typed-state-graph) · [Saga 分散式交易模式](../backend/system-architecture.md#saga-分散式交易模式-saga-pattern-orchestration-choreography) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
+**相關術語:** [人工介入審批（HITL）](./agent-workflows.md#人工介入審批hitl-human-in-the-loop-hitl-approval) · [冪等工具設計](./agent-workflows.md#冪等工具設計-idempotent-tool-design) · [型別化狀態圖](./agent-workflows.md#型別化狀態圖-typed-state-graph) · [冪等背景任務與檢查點續跑](../backend/concurrency-resilience.md#冪等背景任務與檢查點續跑-idempotent-background-jobs-checkpointing)
 
 ---
 
@@ -279,7 +279,7 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `safety` `cost`
 
-**相關術語:** [ReAct 迴圈](./agent-workflows.md#react-迴圈-react-loop) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [重試預算（Retry Budget）](../backend/concurrency-resilience.md#重試預算retry-budget-retry-budget)
+**相關術語:** [ReAct 迴圈](./agent-workflows.md#react-迴圈-react-loop) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [工具執行沙箱隔離](./agent-workflows.md#工具執行沙箱隔離-tool-execution-sandboxing) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation)
 
 ---
 
@@ -423,4 +423,4 @@ tags:
 
 **標籤:** `ai-engineering` `agents` `workflows` `cost`
 
-**相關術語:** [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation) · [服務水準目標（SLO）](../devops/observability-and-sre.md#服務水準目標slo-service-level-objective-slo)
+**相關術語:** [協調者—工作者模式](./agent-workflows.md#協調者工作者模式-orchestrator-workers-pattern) · [迴圈防護與步數預算](./agent-workflows.md#迴圈防護與步數預算-loop-guard-step-budget) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting) · [無界代理扇出與成本暴衝](./failure-modes-and-anti-patterns.md#無界代理扇出與成本暴衝-unbounded-agentic-fan-out-token-cost-explosion) · [逾時與截止時間傳遞](../backend/concurrency-resilience.md#逾時與截止時間傳遞-timeout-deadline-propagation)

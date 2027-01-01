@@ -30,16 +30,10 @@ tags:
 - [Materialized View](#materialized-view)
 - [Connection Pooling](#connection-pooling)
 - [Atomic Upsert (ON CONFLICT / MERGE)](#atomic-upsert-on-conflict-merge)
-- [Read Replica Routing & Lag Handling](#read-replica-routing-lag-handling)
-- [Hybrid Relational-JSONB Schema](#hybrid-relational-jsonb-schema)
 - [Double-Entry Ledger Modeling](#double-entry-ledger-modeling)
 - [Write Skew Anomaly](#write-skew-anomaly)
-- [MVCC Bloat & Vacuum Starvation](#mvcc-bloat-vacuum-starvation)
 - [DDL Lock Queue Amplification](#ddl-lock-queue-amplification)
-- [Hot Partition (Key Skew) Bottleneck](#hot-partition-key-skew-bottleneck)
 - [Connection Pool Exhaustion & Nested Checkout Deadlock](#connection-pool-exhaustion-nested-checkout-deadlock)
-- [Horizontal Sharding Pattern](#horizontal-sharding-pattern)
-- [Index Table Pattern](#index-table-pattern)
 
 ---
 
@@ -103,7 +97,7 @@ Audit `getOrderSummaries()` for N+1 queries and refactor the ORM calls to eager-
 
 **Tags:** `backend` `database` `orm` `performance`
 
-**Related Terms:** [DataLoader Batching](./api-design.md#dataloader-batching) · [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Covering Index (Index-Only Scan)](./database-modeling.md#covering-index-index-only-scan)
+**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Covering Index (Index-Only Scan)](./database-modeling.md#covering-index-index-only-scan)
 
 ---
 
@@ -167,7 +161,7 @@ Plan an expand-and-contract migration to split `users.full_name` into `first_nam
 
 **Tags:** `backend` `database` `migrations` `reliability`
 
-**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Ephemeral Containers (Testcontainers)](../testing/test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [One-Off Admin & Migration Processes](../devops/deployment-and-release.md#one-off-admin-migration-processes) · [Table Truncation Teardown](../testing/test-doubles-and-isolation.md#table-truncation-teardown)
+**Related Terms:** [API Versioning & Sunset Headers](./api-design.md#api-versioning-sunset-headers) · [Atomic Upsert (ON CONFLICT / MERGE)](./database-modeling.md#atomic-upsert-on-conflict-merge) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Rolling Update](../devops/deployment-and-release.md#rolling-update) · [Blue-Green Deployment](../devops/deployment-and-release.md#blue-green-deployment) · [Non-Backward-Compatible Rollback (Schema & Version Skew)](../devops/failure-modes-and-anti-patterns.md#non-backward-compatible-rollback-schema-version-skew) · [One-Off Admin & Migration Processes](../devops/deployment-and-release.md#one-off-admin-migration-processes) · [Table Truncation Teardown](../testing/test-doubles-and-isolation.md#table-truncation-teardown)
 
 ---
 
@@ -231,7 +225,7 @@ Create a materialized view `daily_revenue_summary` with a unique index on `(tena
 
 **Tags:** `backend` `database` `performance` `analytics`
 
-**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling)
+**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning)
 
 ---
 
@@ -247,7 +241,7 @@ Configure database connection pooling with explicit `max`, `idleTimeoutMillis`, 
 
 **Tags:** `backend` `database` `scalability` `reliability`
 
-**Related Terms:** [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits) · [Object Pooling](../game-dev/mechanics.md#object-pooling) · [Backing Services as Attached Resources](../devops/deployment-and-release.md#backing-services-as-attached-resources) · [Deterministic Backend Subsetting](../devops/containers-and-orchestration.md#deterministic-backend-subsetting) · [Full-Mesh Connection Explosion (`M × N` Scaling Wall)](../devops/failure-modes-and-anti-patterns.md#full-mesh-connection-explosion-m-n-scaling-wall) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)
+**Related Terms:** [Row-Level Security (RLS)](../security/authentication-and-access-control.md#row-level-security-rls) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [USE Method (Utilization, Saturation, Errors)](../devops/observability-and-sre.md#use-method-utilization-saturation-errors) · [Object Pooling](../game-dev/mechanics.md#object-pooling) · [Backing Services as Attached Resources](../devops/deployment-and-release.md#backing-services-as-attached-resources) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)
 
 ---
 
@@ -264,38 +258,6 @@ Replace the check-then-insert logic in `syncExternalCustomer()` with an atomic P
 **Tags:** `backend` `database` `concurrency`
 
 **Related Terms:** [Idempotency](./api-design.md#idempotency) · [Optimistic Locking](./database-modeling.md#optimistic-locking) · [Deterministic Concurrency Testing](../testing/reliability-and-test-quality.md#deterministic-concurrency-testing)
-
----
-
-## Read Replica Routing & Lag Handling
-
-Offload read-heavy queries to asynchronous database replicas while routing read-your-own-writes flows back to the primary (or tracking LSN watermarks) to avoid stale-read bugs caused by replication lag.
-
-**Prompt Example:**
-
-```text
-Add primary/replica routing to the DB client so analytics and list endpoints use read replicas, while any request within 5 seconds of a user's mutation pins reads to the primary to guarantee read-your-own-writes consistency.
-```
-
-**Tags:** `backend` `database` `scalability`
-
-**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Materialized View](./database-modeling.md#materialized-view)
-
----
-
-## Hybrid Relational-JSONB Schema
-
-Store core relational keys, constraints, and frequently queried attributes in typed SQL columns while placing sparse, variable metadata in a validated `JSONB` column indexed with GIN or expression indexes.
-
-**Prompt Example:**
-
-```text
-Model `catalog_items` with typed columns for `(id, tenant_id, sku, price_cents)` and a `JSONB` `attributes` column backed by a `jsonb_path_ops` GIN index and a `CHECK` constraint validating required schema keys.
-```
-
-**Tags:** `backend` `database` `modeling` `indexing`
-
-**Related Terms:** [Composite Index (Leftmost Prefix)](./database-modeling.md#composite-index-leftmost-prefix) · [Structured Query Filtering & Sorting](./api-design.md#structured-query-filtering-sorting) · [Type Object Pattern (Data-Driven Archetypes)](../game-dev/engine-architecture.md#type-object-pattern-data-driven-archetypes)
 
 ---
 
@@ -331,22 +293,6 @@ Fix the write skew anomaly in `removeOnCallDoctor(shiftId, doctorId)` where two 
 
 ---
 
-## MVCC Bloat & Vacuum Starvation
-
-A database degradation failure mode where long-running or `idle in transaction` sessions pin the MVCC snapshot horizon, preventing autovacuum from reclaiming dead tuples and causing runaway table/index bloat and transaction ID wraparound risk.
-
-**Prompt Example:**
-
-```text
-Prevent MVCC bloat and vacuum starvation in our PostgreSQL workers: move all external HTTP calls outside DB transactions, enforce `idle_in_transaction_session_timeout = '15s'`, and chunk bulk updates into 1,000-row batches.
-```
-
-**Tags:** `backend` `database` `performance` `failure-mode`
-
-**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Transaction Isolation Levels](./database-modeling.md#transaction-isolation-levels) · [Timeout & Deadline Propagation](./concurrency-resilience.md#timeout-deadline-propagation) · [Connection Pool Exhaustion & Nested Checkout Deadlock](./database-modeling.md#connection-pool-exhaustion-nested-checkout-deadlock) · [Soak (Endurance) Testing](../testing/reliability-and-test-quality.md#soak-endurance-testing)
-
----
-
 ## DDL Lock Queue Amplification
 
 A production migration outage where an `ALTER TABLE` waiting for an `ACCESS EXCLUSIVE` lock behind one slow read query blocks all subsequent normal queries queued behind it, causing an instant application-wide pileup even when the DDL itself takes milliseconds.
@@ -363,22 +309,6 @@ Make our schema migration script safe against DDL lock queue amplification: wrap
 
 ---
 
-## Hot Partition (Key Skew) Bottleneck
-
-A scaling failure mode in sharded databases, caches, or Kafka topics where traffic concentrates disproportionately on one partition key (such as a mega-tenant, celebrity account, or monotonic timestamp), saturating a single node while the rest of the cluster sits idle.
-
-**Prompt Example:**
-
-```text
-Fix the hot partition skew on our `events` Kafka topic and DynamoDB table: salt high-volume tenant partition keys (`tenantId#0..15`) for writes and scatter-gather reads, or isolate enterprise tenants onto dedicated shards.
-```
-
-**Tags:** `backend` `database` `scaling` `failure-mode`
-
-**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern)
-
----
-
 ## Connection Pool Exhaustion & Nested Checkout Deadlock
 
 Starving a database pool by holding connections across slow network I/O, leaking connections on unhandled exceptions, or checking out a second nested connection inside an active transaction—which deterministically deadlocks once concurrent requests equal the pool size.
@@ -391,36 +321,4 @@ Audit `OrderService` for connection pool exhaustion and nested checkout deadlock
 
 **Tags:** `backend` `database` `concurrency` `anti-pattern`
 
-**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Deadlock Prevention & Canonical Lock Ordering](./concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [MVCC Bloat & Vacuum Starvation](./database-modeling.md#mvcc-bloat-vacuum-starvation) · [Conntrack Exhaustion & `ndots:5` DNS Amplification](../devops/failure-modes-and-anti-patterns.md#conntrack-exhaustion-ndots5-dns-amplification) · [Deterministic Backend Subsetting](../devops/containers-and-orchestration.md#deterministic-backend-subsetting) · [Full-Mesh Connection Explosion (`M × N` Scaling Wall)](../devops/failure-modes-and-anti-patterns.md#full-mesh-connection-explosion-m-n-scaling-wall) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)
-
----
-
-## Horizontal Sharding Pattern
-
-Distribute a dataset horizontally across multiple independent database instances (shards) using a shard key and lookup, range, or hash routing strategy to scale write throughput and storage beyond a single node.
-
-**Prompt Example:**
-
-```text
-Design a horizontal sharding layer for `tenant_events` using a lookup shard map keyed by `tenant_id`, routing single-tenant queries directly to the owning shard and rejecting cross-shard joins at the repository layer.
-```
-
-**Tags:** `backend` `database` `scalability` `distributed-systems`
-
-**Related Terms:** [Table Partitioning](./database-modeling.md#table-partitioning) · [Hot Partition (Key Skew) Bottleneck](./database-modeling.md#hot-partition-key-skew-bottleneck) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Connection Pooling](./database-modeling.md#connection-pooling) · [Kubernetes Operator Pattern (CRD + Controller)](../devops/containers-and-orchestration.md#kubernetes-operator-pattern-crd-controller) · [Automated Backup Restore Verification (Data Integrity Drill)](../devops/observability-and-sre.md#automated-backup-restore-verification-data-integrity-drill)
-
----
-
-## Index Table Pattern
-
-Maintain dedicated secondary lookup tables keyed by alternate query attributes when using key-value, wide-column, or sharded stores that lack native secondary indexes, trading write amplification for predictable O(1) reads.
-
-**Prompt Example:**
-
-```text
-Implement the index table pattern for our DynamoDB `orders` table: maintain an `orders_by_customer_status` lookup table updated via DynamoDB Streams so support queries by `(customer_id, status)` avoid full-table scans.
-```
-
-**Tags:** `backend` `database` `performance`
-
-**Related Terms:** [Materialized View](./database-modeling.md#materialized-view) · [Covering Index (Index-Only Scan)](./database-modeling.md#covering-index-index-only-scan) · [CQRS (Command Query Responsibility Segregation)](./system-architecture.md#cqrs-command-query-responsibility-segregation) · [Horizontal Sharding Pattern](./database-modeling.md#horizontal-sharding-pattern)
+**Related Terms:** [Connection Pooling](./database-modeling.md#connection-pooling) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Deadlock Prevention & Canonical Lock Ordering](./concurrency-resilience.md#deadlock-prevention-canonical-lock-ordering) · [Single-Slot Resource Pool Testing](../testing/reliability-and-test-quality.md#single-slot-resource-pool-testing)

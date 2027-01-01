@@ -26,7 +26,6 @@ tags:
 - [Seeded PRNG](#seeded-prng)
 - [Network Interception Mocking](#network-interception-mocking)
 - [Record-and-Replay (VCR)](#record-and-replay-vcr)
-- [Ephemeral Containers (Testcontainers)](#ephemeral-containers-testcontainers)
 - [Transactional Test Rollback](#transactional-test-rollback)
 - [Over-Mocking (Mock-Induced Fragility)](#over-mocking-mock-induced-fragility)
 - [Mock Drift](#mock-drift)
@@ -119,7 +118,7 @@ Use a mock object strictly at the outbound `EmailSender` boundary to verify `sen
 
 **Tags:** `testing` `test-double` `interaction-testing`
 
-**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility) · [London School TDD](./test-architecture.md#london-school-tdd)
+**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [Over-Mocking (Mock-Induced Fragility)](./test-doubles-and-isolation.md#over-mocking-mock-induced-fragility)
 
 ---
 
@@ -203,22 +202,6 @@ Set up VCR record-and-replay cassettes for the GitHub GraphQL integration tests,
 
 ---
 
-## Ephemeral Containers (Testcontainers)
-
-Programmatically spinning up real, disposable Docker containers (Postgres, Redis, Kafka) for the duration of a test suite so SQL dialects, migrations, indexes, and locks are verified against production engines.
-
-**Prompt Example:**
-
-```text
-Replace SQLite in-memory database tests with a Postgres 16 Testcontainers harness that runs our real Prisma/Drizzle migrations once per suite and tears down automatically after tests finish.
-```
-
-**Tags:** `testing` `integration` `database`
-
-**Related Terms:** [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Test Harness](./test-architecture.md#test-harness) · [Vertical Slice Testing](./test-architecture.md#vertical-slice-testing) · [Ephemeral Preview Environment](../devops/deployment-and-release.md#ephemeral-preview-environment) · [Multi-Stage Docker Build](../devops/containers-and-orchestration.md#multi-stage-docker-build) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
-
----
-
 ## Transactional Test Rollback
 
 Wrapping each database test inside a transaction (or savepoint) that unconditionally rolls back on teardown, delivering millisecond-fast fixture cleanup against a real RDBMS.
@@ -231,7 +214,7 @@ Configure the repository integration tests to begin a PostgreSQL transaction bef
 
 **Tags:** `testing` `database` `isolation`
 
-**Related Terms:** [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels)
+**Related Terms:** [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels)
 
 ---
 
@@ -327,7 +310,7 @@ Add a fault-injection stub for the downstream inventory API that fails the first
 
 **Tags:** `testing` `resilience` `error-handling`
 
-**Related Terms:** [Test Stub](./test-doubles-and-isolation.md#test-stub) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Circuit Breaker](../backend/api-design.md#circuit-breaker) · [Chaos Engineering](../devops/observability-and-sre.md#chaos-engineering) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Poison Pill Handling](../backend/concurrency-resilience.md#poison-pill-handling)
+**Related Terms:** [Test Stub](./test-doubles-and-isolation.md#test-stub) · [Network Interception Mocking](./test-doubles-and-isolation.md#network-interception-mocking) · [Circuit Breaker](../backend/api-design.md#circuit-breaker) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Poison Pill Handling](../backend/concurrency-resilience.md#poison-pill-handling)
 
 ---
 
@@ -343,7 +326,7 @@ Build a self-initializing fake for `GeoCodingClient` that calls the live API onc
 
 **Tags:** `testing` `test-doubles` `caching`
 
-**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [In-Memory Fake](./test-doubles-and-isolation.md#in-memory-fake) · [Record-and-Replay (VCR)](./test-doubles-and-isolation.md#record-and-replay-vcr) · [Consumer-Driven Contract Testing (CDCT)](./boundary-and-contract-testing.md#consumer-driven-contract-testing-cdct) · [Anti-Corruption Layer (ACL)](../backend/system-architecture.md#anti-corruption-layer-acl)
+**Related Terms:** [Test Double](./test-doubles-and-isolation.md#test-double) · [In-Memory Fake](./test-doubles-and-isolation.md#in-memory-fake) · [Record-and-Replay (VCR)](./test-doubles-and-isolation.md#record-and-replay-vcr) · [Anti-Corruption Layer (ACL)](../backend/system-architecture.md#anti-corruption-layer-acl)
 
 ---
 
@@ -407,7 +390,7 @@ Switch `outbox-worker.integration.spec.ts` from transactional rollback to table 
 
 **Tags:** `testing` `database` `isolation`
 
-**Related Terms:** [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
+**Related Terms:** [Transactional Test Rollback](./test-doubles-and-isolation.md#transactional-test-rollback) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Hermetic Test](./test-architecture.md#hermetic-test) · [Expand-and-Contract Migration](../backend/database-modeling.md#expand-and-contract-migration)
 
 ---
 
@@ -423,4 +406,4 @@ Configure the Jest/Vitest global setup to provision a per-worker Postgres databa
 
 **Tags:** `testing` `database` `concurrency`
 
-**Related Terms:** [Ephemeral Containers (Testcontainers)](./test-doubles-and-isolation.md#ephemeral-containers-testcontainers) · [Table Truncation Teardown](./test-doubles-and-isolation.md#table-truncation-teardown) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Parallel Test Sharding](./reliability-and-test-quality.md#parallel-test-sharding) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Dev/Prod Environment Parity](../devops/deployment-and-release.md#devprod-environment-parity)
+**Related Terms:** [Table Truncation Teardown](./test-doubles-and-isolation.md#table-truncation-teardown) · [Test Fixture Isolation](./test-architecture.md#test-fixture-isolation) · [Transaction Isolation Levels](../backend/database-modeling.md#transaction-isolation-levels) · [Dev/Prod Environment Parity](../devops/deployment-and-release.md#devprod-environment-parity)

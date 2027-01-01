@@ -47,11 +47,8 @@ terms:
       - release
     related:
       - blue-green-deployment
-      - progressive-delivery
       - automated-rollback
-      - strangler-fig-pattern
       - smoke-test-suite
-      - shadow-evaluation-llm
     translations:
       en:
         name: Canary Release
@@ -75,7 +72,6 @@ terms:
       - zero-downtime
     related:
       - zero-downtime-deployment
-      - readiness-probe
       - graceful-shutdown
       - expand-contract-migration
       - chunk-load-error
@@ -102,8 +98,6 @@ terms:
       - decoupling
     related:
       - canary-release
-      - progressive-delivery
-      - traffic-shadowing
       - graceful-degradation
     translations:
       en:
@@ -119,33 +113,6 @@ terms:
         summary: コードのデプロイと機能の公開を分離する実行時トグル機構。再デプロイなしで即時のキルスイッチ、段階的ロールアウト、特定ユーザー群への限定公開を実現する。
         prompt_example: "新しいレコメンドエンジンをOpenFeatureのフィーチャーフラグ（`new-recommender-v2`）でラップしてください。ユーザーIDによる決定論的バケット分割、プロバイダ障害時のv1フォールバック、緊急停止用のキルスイッチを実装してください。"
 
-  - id: traffic-shadowing
-    term: Traffic Shadowing
-    tags:
-      - devops
-      - deployment
-      - testing
-      - networking
-    related:
-      - canary-release
-      - progressive-delivery
-      - strangler-fig-pattern
-      - differential-testing
-      - shadow-evaluation-llm
-    translations:
-      en:
-        name: Traffic Shadowing
-        summary: Asynchronous mirroring of live production requests to a dark candidate service whose responses are discarded, validating real-world performance and behavior with zero user impact.
-        prompt_example: "Configure an Istio `VirtualService` to mirror 10% of production `GET /v1/search` requests via traffic shadowing to `search-v2`, discarding mirrored responses while logging diff metrics."
-      zh-Hant:
-        name: 流量鏡像（影子流量）
-        summary: 將正式環境的即時請求非同步複製一份導向暗中部署的候選版本並丟棄其回應，在不影響真實使用者的前提下以真實流量驗證效能與行為差異。
-        prompt_example: "請設定 Istio `VirtualService` 實作流量鏡像（Traffic Shadowing），將 10% 的正式環境 `GET /v1/search` 請求非同步鏡像至 `search-v2`，丟棄鏡像回應並記錄結果差異指標。"
-      ja:
-        name: トラフィックシャドーイング
-        summary: 本番リクエストを非同期に複製して待機中の新バージョンへ転送しレスポンスを破棄することで、ユーザーへ一切影響を与えずに実トラフィックでの性能・挙動を検証する手法。
-        prompt_example: "Istioの `VirtualService` を構成し、本番の `GET /v1/search` リクエストの10%をトラフィックシャドーイング（Traffic Shadowing）で `search-v2` へミラーリングしてください。ミラー側の応答は破棄し、差分メトリクスのみ記録するようにしてください。"
-
   - id: immutable-infrastructure
     term: Immutable Infrastructure
     tags:
@@ -157,7 +124,6 @@ terms:
       - infrastructure-as-code
       - blue-green-deployment
       - drift-detection
-      - deployment-stamps
     translations:
       en:
         name: Immutable Infrastructure
@@ -172,31 +138,6 @@ terms:
         summary: 稼働中サーバーへのSSHログインやインプレース更新を禁じ、バージョン管理されたマシン・コンテナイメージを毎回新規作成して丸ごと差し替えることで構成の雪片化を防ぐ設計思想。
         prompt_example: "インプレース更新のAnsible Playbookを廃止し、イミュータブルインフラストラクチャ（Immutable Infrastructure）へ移行してください。`main` マージ時にPackerで堅牢化済みAWS AMIをビルドし、Auto Scaling Groupのインスタンスリフレッシュで置換する構成にしてください。"
 
-  - id: gitops
-    term: GitOps
-    tags:
-      - devops
-      - kubernetes
-      - deployment
-      - automation
-    related:
-      - declarative-reconciliation
-      - drift-detection
-      - kustomize-overlays
-    translations:
-      en:
-        name: GitOps
-        summary: Treat a Git repository as the single source of truth for declarative infrastructure and application state, with an in-cluster controller continuously syncing live clusters to match Git.
-        prompt_example: "Set up an Argo CD `ApplicationSet` implementing GitOps with pull-based sync, automated pruning (`prune: true`), self-healing (`selfHeal: true`), and separate environment branches/overlays for staging and production."
-      zh-Hant:
-        name: GitOps
-        summary: 以 Git 儲存庫作為宣告式基礎設施與應用狀態的唯一真實來源，由叢集內的控制器持續拉取並自動將實際環境同步至與 Git 一致的狀態。
-        prompt_example: "請建立 Argo CD `ApplicationSet` 實作 GitOps 拉取式同步：啟用自動清理（`prune: true`）與自我修復（`selfHeal: true`），並透過目錄疊加區分 staging 與 production 環境。"
-      ja:
-        name: GitOps
-        summary: 宣言的なインフラ・アプリ定義の唯一の信頼できる情報源（SSOT）をGitリポジトリに置き、クラスタ内のコントローラが実環境をGitの状態へ継続的に同期する運用モデル。
-        prompt_example: "プル型同期を行うArgo CD `ApplicationSet` でGitOpsを構成してください。`prune: true` と `selfHeal: true` を有効にし、stagingとproductionで環境オーバーレイを分離してください。"
-
   - id: drift-detection
     term: Infrastructure Drift Detection
     tags:
@@ -206,9 +147,6 @@ terms:
       - governance
     related:
       - infrastructure-as-code
-      - gitops
-      - declarative-reconciliation
-      - external-configuration-store
     translations:
       en:
         name: Infrastructure Drift Detection
@@ -231,10 +169,8 @@ terms:
       - automation
       - reproducibility
     related:
-      - remote-state-locking
       - drift-detection
       - immutable-infrastructure
-      - deployment-stamps
     translations:
       en:
         name: Infrastructure as Code (IaC)
@@ -249,30 +185,6 @@ terms:
         summary: クラウドのネットワーク・コンピュート・IAMなどをバージョン管理された宣言的モジュールとして定義・管理し、レビュー可能かつ再現性の高い環境構築を実現するプラクティス。
         prompt_example: "このAWS VPCとRDS構成を再利用可能なTerraformのIaCモジュールとして構造化してください。厳格な入力バリデーション、プロバイダバージョンの明示的固定を行い、環境固有IDのハードコードを排除してください。"
 
-  - id: remote-state-locking
-    term: Remote State Locking
-    tags:
-      - devops
-      - iac
-      - terraform
-      - concurrency
-    related:
-      - infrastructure-as-code
-      - drift-detection
-    translations:
-      en:
-        name: Remote State Locking
-        summary: Store IaC state in a versioned, encrypted remote backend with distributed mutual-exclusion locks so concurrent CI runs or engineers cannot corrupt shared infrastructure state.
-        prompt_example: "Configure Terraform's S3 remote backend with server-side KMS encryption, S3 versioning, and native lockfile (`use_lockfile = true`) remote state locking so parallel CI runs fail fast instead of corrupting state."
-      zh-Hant:
-        name: 遠端狀態鎖定
-        summary: 將 IaC 狀態檔存放於具版本控制與加密的遠端儲存庫，並啟用分散式互斥鎖，防止多個 CI 工作或工程師同時套用變更而損毀共享基礎設施狀態。
-        prompt_example: "請設定 Terraform 的 S3 遠端後端與遠端狀態鎖定（Remote State Locking）：啟用 KMS 伺服端加密、S3 版本控制與原生鎖定檔（`use_lockfile = true`），確保併發 CI 執行時能快速失敗而不損毀狀態檔。"
-      ja:
-        name: リモートステートロック
-        summary: IaCのステートを暗号化・バージョニングされたリモートバックエンドに保管し、分散排他ロックをかけることで、同時実行されるCIや複数人の作業によるステート破損を防ぐ仕組み。
-        prompt_example: "TerraformのS3リモートバックエンドにKMSサーバー側暗号化、S3バージョニング、およびネイティブロック（`use_lockfile = true`）によるリモートステートロック（Remote State Locking）を構成し、並列CI実行時のステート破損を防いでください。"
-
   - id: ephemeral-environment
     term: Ephemeral Preview Environment
     tags:
@@ -282,9 +194,6 @@ terms:
       - automation
     related:
       - infrastructure-as-code
-      - gitops
-      - helm-chart-templating
-      - ephemeral-testcontainers
       - broad-stack-test
       - component-test
       - automated-teardown
@@ -312,7 +221,6 @@ terms:
     related:
       - canary-release
       - blue-green-deployment
-      - progressive-delivery
       - circuit-breaker
     translations:
       en:
@@ -328,59 +236,6 @@ terms:
         summary: 5xxエラー率・p99レイテンシ・クラッシュループなどのリアルタイム指標が閾値を超えた瞬間に、人手を介さず自動でロールアウトを中止し直前の正常リビジョンへ切り戻す仕組み。
         prompt_example: "Argo Rolloutsのカナリアパイプラインに自動ロールバック（Automated Rollback）を追加してください。60秒ごとにPrometheusを評価し、5xxエラー率が1%超またはp99レイテンシが400ms超になった時点で即座に安定版ReplicaSetへ切り戻してください。"
 
-  - id: progressive-delivery
-    term: Progressive Delivery
-    tags:
-      - devops
-      - deployment
-      - release
-      - automation
-    related:
-      - canary-release
-      - feature-flags
-      - automated-rollback
-      - traffic-shadowing
-      - gateway-routing
-    translations:
-      en:
-        name: Progressive Delivery
-        summary: An umbrella release discipline combining canary traffic shifting, feature flags, automated metric analysis, and rollback loops to expose new changes gradually to expanding user segments.
-        prompt_example: "Design a progressive delivery workflow for our checkout API: deploy dark behind a feature flag, enable for internal staff, run an automated 10% -> 50% -> 100% canary gated on checkout conversion and error metrics."
-      zh-Hant:
-        name: 漸進式交付
-        summary: 整合金絲雀流量切換、功能開關、自動化指標分析與自動回滾的現代發佈工程方法，將新變更依序、受控地逐步開放給更大範圍的使用者群體。
-        prompt_example: "請為結帳 API 設計漸進式交付（Progressive Delivery）流程：先在功能開關後暗中部署、僅對內部人員開啟，再依結帳轉換率與錯誤指標自動推進 10% → 50% → 100% 金絲雀放量。"
-      ja:
-        name: プログレッシブデリバリー
-        summary: カナリア移行・フィーチャーフラグ・自動メトリクス検証・自動ロールバックを統合し、新機能を段階的かつ制御された範囲でユーザーへ展開していくリリース手法の総称。
-        prompt_example: "決済API向けにプログレッシブデリバリー（Progressive Delivery）のワークフローを設計してください。フィーチャーフラグ配下でダークデプロイし、社内ユーザーで検証したあと、決済完了率とエラー率をゲートにして10%→50%→100%へ自動拡大してください。"
-
-  - id: declarative-reconciliation
-    term: Declarative Reconciliation Loop
-    tags:
-      - devops
-      - kubernetes
-      - gitops
-      - automation
-    related:
-      - gitops
-      - drift-detection
-      - leader-election
-      - secret-rotation
-    translations:
-      en:
-        name: Declarative Reconciliation Loop
-        summary: A control-plane loop that continuously observes actual cluster state, diffs it against the desired specification, and applies idempotent corrective actions until reality converges on intent.
-        prompt_example: "Write a Kubernetes Operator controller in Go using `controller-runtime` that implements an idempotent declarative reconciliation loop for our `TenantDatabase` CRD, requeuing with exponential backoff on transient cloud API errors."
-      zh-Hant:
-        name: 宣告式協調迴圈
-        summary: 控制平面持續觀察系統實際狀態、比對目標規格差異，並反覆執行具冪等性的修正操作，直到實際環境收斂至預期狀態的自動化核心機制。
-        prompt_example: "請使用 Go 與 `controller-runtime` 撰寫 Kubernetes Operator，為 `TenantDatabase` CRD 實作具冪等性的宣告式協調迴圈（Declarative Reconciliation Loop），遇到雲端 API 暫時性錯誤時以指數退避重新排程。"
-      ja:
-        name: 宣言的リコンシリエーションループ
-        summary: 実環境の現在状態を継続的に監視し、宣言された理想状態との差分を検出してべき等な修復処理を繰り返し適用することで、システムを意図した状態へ収束させる制御ループ。
-        prompt_example: "Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等な宣言的リコンシリエーションループ（Declarative Reconciliation Loop）を実装し、クラウドAPIの一時的エラー時は指数バックオフでリキューするOperatorを書いてください。"
-
   - id: zero-downtime-deployment
     term: Zero-Downtime Deployment
     tags:
@@ -395,9 +250,6 @@ terms:
       - graceful-shutdown
       - secret-rotation
       - lock-queue-amplification
-      - geode-pattern
-      - virtual-patching-waf-rules
-      - incremental-static-regeneration
       - service-worker-caching-strategies
     translations:
       en:
@@ -413,54 +265,6 @@ terms:
         summary: レディネスプローブ、接続のグレースフルドレイン、後方互換なDB移行、ローリング/ブルーグリーン切替を統合し、リリース中にユーザーリクエストを一切落とさないデプロイ設計。
         prompt_example: "ゼロダウンタイムデプロイメント（Zero-Downtime Deployment）の観点でデプロイ構成を監査してください。`readinessProbe`、`preStop` ドレイン、`maxUnavailable: 0`、ALBとのHTTP keep-aliveタイムアウト整合、およびDBスキーマの後方互換性を検証・修正してください。"
 
-  - id: helm-chart-templating
-    term: Helm Chart Templating
-    tags:
-      - devops
-      - kubernetes
-      - packaging
-      - deployment
-    related:
-      - kustomize-overlays
-      - gitops
-    translations:
-      en:
-        name: Helm Chart Templating
-        summary: Package parameterized Kubernetes manifests as versioned Helm charts with JSON Schema `values.schema.json` validation so teams deploy consistent, repeatable workloads across clusters.
-        prompt_example: "Create a production Helm chart for our API service with `_helpers.tpl` label templates, a `values.schema.json` enforcing required image digest and resource fields, and `helm template` lint checks."
-      zh-Hant:
-        name: Helm Chart 範本化封裝
-        summary: 將參數化的 Kubernetes 清單封裝為帶版本號的 Helm Chart，並搭配 `values.schema.json` 驗證設定值，讓團隊能在多個叢集一致且可重現地上線服務。
-        prompt_example: "請為 API 服務建立正式環境級的 Helm Chart 範本化封裝（Helm Chart Templating）：包含 `_helpers.tpl` 共用標籤範本、強制檢查映像檔摘要與資源設定的 `values.schema.json`，以及 `helm template` 靜態檢查。"
-      ja:
-        name: Helmチャートテンプレート化
-        summary: パラメータ化されたKubernetesマニフェストをバージョン管理されたHelmチャートとしてパッケージ化し、`values.schema.json` で設定値を検証することで複数クラスタへ一貫した展開を行う手法。
-        prompt_example: "APIサービス向けに本番品質のHelmチャート（Helm Chart Templating）を作成してください。`_helpers.tpl` の共通ラベル定義、イメージダイジェストとリソース指定を必須化する `values.schema.json`、および `helm template` の検証を含めてください。"
-
-  - id: kustomize-overlays
-    term: Kustomize Overlays
-    tags:
-      - devops
-      - kubernetes
-      - gitops
-      - configuration
-    related:
-      - helm-chart-templating
-      - gitops
-    translations:
-      en:
-        name: Kustomize Overlays
-        summary: Template-free Kubernetes manifest customization that layers environment-specific strategic merge patches (`dev`, `staging`, `prod`) on top of a clean shared `base/` directory.
-        prompt_example: "Refactor our duplicated Kubernetes YAML folders into Kustomize overlays: put shared Deployment/Service manifests in `k8s/base/` and apply replica counts, ingress hosts, and resource patches in `k8s/overlays/staging` and `k8s/overlays/prod`."
-      zh-Hant:
-        name: Kustomize 環境疊加層
-        summary: 無需樣板語法的 Kubernetes 清單客製化方式，在乾淨共用的 `base/` 目錄之上，以策略合併補丁分層套用 `dev`、`staging`、`prod` 等環境專屬差異設定。
-        prompt_example: "請將重複的 Kubernetes YAML 資料夾重構為 Kustomize 環境疊加層（Kustomize Overlays）：共用 Deployment 與 Service 放在 `k8s/base/`，並在 `k8s/overlays/staging` 與 `k8s/overlays/prod` 以補丁覆寫副本數、Ingress 網域與資源配額。"
-      ja:
-        name: Kustomizeオーバーレイ
-        summary: テンプレート構文を使わずに共通の `base/` マニフェストへ `dev`・`staging`・`prod` などの環境別パッチを階層的に重ね合わせるKubernetes設定管理手法。
-        prompt_example: "重複したKubernetes YAMLディレクトリをKustomizeオーバーレイ（Kustomize Overlays）に再構成してください。共通のDeployment/Serviceを `k8s/base/` に置き、`k8s/overlays/staging` と `k8s/overlays/prod` でレプリカ数・Ingressホスト・リソース差分をパッチ適用してください。"
-
   - id: twelve-factor-env-config
     term: Environment-Injected Configuration (12-Factor Config)
     tags:
@@ -473,7 +277,6 @@ terms:
       - secrets-manager-injection
       - secrets-in-build-artifacts
       - immutable-infrastructure
-      - external-configuration-store
       - secret-rotation
     translations:
       en:
@@ -499,9 +302,7 @@ terms:
     related:
       - twelve-factor-env-config
       - stateless-share-nothing-process
-      - service-discovery-dns
       - connection-pooling
-      - external-configuration-store
     translations:
       en:
         name: Backing Services as Attached Resources
@@ -525,7 +326,6 @@ terms:
       - developer-experience
     related:
       - attached-backing-services
-      - ephemeral-testcontainers
       - database-dialect-parity-gap
       - ephemeral-environment
       - database-sandbox
@@ -555,7 +355,6 @@ terms:
       - expand-contract-migration
       - immutable-infrastructure
       - twelve-factor-env-config
-      - init-container
       - idempotent-background-jobs
     translations:
       en:
@@ -570,30 +369,3 @@ terms:
         name: ワンオフ管理・マイグレーションプロセス
         summary: "DBマイグレーション、データバックフィル、保守スクリプトを本番コンテナへのSSHやアプリ起動時処理で行わず、本番と同一のリリースイメージ・設定を用いる隔離されたワンオフジョブ（Kubernetes `Job` やHelm `pre-upgrade` フック）として実行する原則。"
         prompt_example: "ワンオフ管理プロセス（One-Off Admin Processes）に従い、Prisma/Flywayマイグレーションをコンテナのエントリポイントから分離してKubernetes `Job`（Helm `pre-upgrade` フック）化してください。同一イメージダイジェストを使い、`backoffLimit: 1` と `activeDeadlineSeconds: 600` を設定してください。"
-
-  - id: internal-developer-platform
-    term: Internal Developer Platform (Platform Engineering Golden Paths)
-    tags:
-      - devops
-      - platform-engineering
-      - cloud-native
-      - developer-experience
-    related:
-      - gitops
-      - infrastructure-as-code
-      - helm-chart-templating
-      - kubernetes-operator-pattern
-      - test-harness
-    translations:
-      en:
-        name: Internal Developer Platform (Platform Engineering Golden Paths)
-        summary: "Build self-service, opinionated \"golden path\" templates and abstractions (service scaffolding, pre-wired CI/CD, observability, compliant IaC modules) so product teams provision and operate production services without manually stitching low-level cloud primitives."
-        prompt_example: "Create a Backstage Software Template and reusable Terraform/Helm golden-path module for our Internal Developer Platform that scaffolds a new Node.js microservice with pre-wired OTel tracing, GitOps Argo CD manifest, NetworkPolicy, and SLO burn-rate alerts in one self-service form."
-      zh-Hant:
-        name: 內部開發者平台（平台工程黃金路徑）
-        summary: "建置自助式、具意見性的「黃金路徑（Golden Path）」範本與平台抽象（涵蓋服務腳手架、預接 CI/CD、可觀測性與合規 IaC 模組），讓產品團隊無需手動拼裝底層雲端元件即可快速上線符合規範的服務。"
-        prompt_example: "請為內部開發者平台（Internal Developer Platform）建立 Backstage 軟體範本與可重用的 Terraform/Helm 黃金路徑模組，讓工程師填寫單一自助表單即可產生預接 OTel 追蹤、Argo CD GitOps 清單、NetworkPolicy 與 SLO 燃燒率告警的新微服務。"
-      ja:
-        name: 内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス）
-        summary: "サービス雛形、事前構成済みCI/CD、可観測性、準拠済みIaCモジュールをセルフサービスの「ゴールデンパス」として提供し、プロダクトチームが低レイヤーのクラウド設定を手組みせず安全に本番運用できる仕組み。"
-        prompt_example: "内部開発者プラットフォーム（Internal Developer Platform）向けにBackstageソフトウェアテンプレートと再利用可能なTerraform/Helmゴールデンパスモジュールを作成し、1フォームからOTel計装・Argo CD GitOps設定・NetworkPolicy・SLOアラート付きの新規マイクロサービスを生成できるようにしてください。"

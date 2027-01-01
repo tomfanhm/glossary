@@ -22,26 +22,19 @@ tags:
 - [チャンキング (Chunking)](#チャンキング-chunking)
 - [記憶より再認 (Recognition Over Recall)](#記憶より再認-recognition-over-recall)
 - [ドハティのしきい値 (Doherty Threshold)](#ドハティのしきい値-doherty-threshold)
-- [ヤコブの法則 (Jakob's Law)](#ヤコブの法則-jakobs-law)
 - [近接の法則 (Law of Proximity)](#近接の法則-law-of-proximity)
 - [共通領域の法則 (Law of Common Region)](#共通領域の法則-law-of-common-region)
 - [フォン・レストルフ効果（孤立効果） (Von Restorff Effect)](#フォンレストルフ効果孤立効果-von-restorff-effect)
-- [ピーク・エンドの法則 (Peak-End Rule)](#ピークエンドの法則-peak-end-rule)
 - [ツァイガルニク効果 (Zeigarnik Effect)](#ツァイガルニク効果-zeigarnik-effect)
-- [テスラーの法則（複雑性保存の法則） (Tesler's Law)](#テスラーの法則複雑性保存の法則-teslers-law)
 - [ポカヨケ（エラー防止設計） (Poka-Yoke (Error Prevention))](#ポカヨケエラー防止設計-poka-yoke-error-prevention)
 - [メンタルモデル整合 (Mental Model Alignment)](#メンタルモデル整合-mental-model-alignment)
 - [知覚パフォーマンス (Perceived Performance)](#知覚パフォーマンス-perceived-performance)
 - [バナーブラインドネス（バナー無視） (Banner Blindness)](#バナーブラインドネスバナー無視-banner-blindness)
 - [選択のパラドックス（選択過多） (Choice Overload)](#選択のパラドックス選択過多-choice-overload)
-- [美的ユーザビリティ効果 (Aesthetic-Usability Effect)](#美的ユーザビリティ効果-aesthetic-usability-effect)
 - [目標勾配効果 (Goal-Gradient Effect)](#目標勾配効果-goal-gradient-effect)
 - [系列位置効果 (Serial Position Effect)](#系列位置効果-serial-position-effect)
 - [均一連結の法則 (Law of Uniform Connectedness)](#均一連結の法則-law-of-uniform-connectedness)
-- [プレグナンツの法則（簡潔性の法則） (Law of Prägnanz (Good Figure))](#プレグナンツの法則簡潔性の法則-law-of-prägnanz-good-figure)
 - [類似の法則 (Law of Similarity)](#類似の法則-law-of-similarity)
-- [アクティブユーザーのパラドックス (Paradox of the Active User)](#アクティブユーザーのパラドックス-paradox-of-the-active-user)
-- [ミラーの法則 (Miller's Law)](#ミラーの法則-millers-law)
 
 ---
 
@@ -141,22 +134,6 @@ tags:
 
 ---
 
-## ヤコブの法則 (Jakob's Law)
-
-ユーザーは他の製品で培った操作習慣をあなたの製品にも期待するという法則。標準的なナビゲーションや検索・カート配置は慣例に従う。
-
-**プロンプト例:**
-
-```text
-ヤコブの法則（Jakob's Law）に従い、ECヘッダーは左上にホームリンク付きロゴ、中央に検索バー、右上にアカウントとカートバッジを配置し、奇抜な独自メニューに隠さないでください。
-```
-
-**タグ:** `ux-psychology` `mental-models` `navigation`
-
-**関連用語:** [メンタルモデル整合](./ux-psychology.md#メンタルモデル整合-mental-model-alignment) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance)
-
----
-
 ## 近接の法則 (Law of Proximity)
 
 距離が近い要素同士は同じグループとして知覚されるゲシュタルト原則。ラベルと入力欄を近づけ、項目間を広げることで枠線なしに関係性を示す。
@@ -205,22 +182,6 @@ tags:
 
 ---
 
-## ピーク・エンドの法則 (Peak-End Rule)
-
-体験全体の評価は「最も印象的な瞬間（ピーク）」と「終わり方（エンド）」で大きく決まる法則。完了画面やエラー回復の体験を丁寧に仕上げる。
-
-**プロンプト例:**
-
-```text
-ピーク・エンドの法則（Peak-End Rule）を意識して注文完了画面を設計してください。心地よい完了アニメーション、配送予定日付きの概要、即時領収書ダウンロード、次のアクション案内を配置してください。
-```
-
-**タグ:** `ux-psychology` `emotional-design` `onboarding`
-
-**関連用語:** [マイクロインタラクション](./interaction-patterns.md#マイクロインタラクション-micro-interaction) · [アクション可能なエラー状態](./interaction-patterns.md#アクション可能なエラー状態-actionable-error-state)
-
----
-
 ## ツァイガルニク効果 (Zeigarnik Effect)
 
 完了した課題より未完了の課題のほうが記憶に残り完了させたくなる心理効果。進捗バーやセットアップチェックリストで完了率を高める。
@@ -234,22 +195,6 @@ tags:
 **タグ:** `ux-psychology` `onboarding` `motivation`
 
 **関連用語:** [コンテキストオンボーディング](./interaction-patterns.md#コンテキストオンボーディング-contextual-onboarding) · [チャンキング](./ux-psychology.md#チャンキング-chunking)
-
----
-
-## テスラーの法則（複雑性保存の法則） (Tesler's Law)
-
-あらゆるシステムには削減できない固有の複雑さがあり、それをシステム側が吸収するかユーザーに押し付けるかの選択になるという法則。
-
-**プロンプト例:**
-
-```text
-テスラーの法則（Tesler's Law）をCSVインポーターに適用してください。手動マッピングを強いる代わりに区切り文字や日付形式を自動検出し、推定マッピングを提示して曖昧な列だけユーザーに確認させてください。
-```
-
-**タグ:** `ux-psychology` `complexity` `system-design`
-
-**関連用語:** [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults) · [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load)
 
 ---
 
@@ -281,7 +226,7 @@ tags:
 
 **タグ:** `ux-psychology` `information-architecture` `terminology`
 
-**関連用語:** [ヤコブの法則](./ux-psychology.md#ヤコブの法則-jakobs-law) · [記憶より再認](./ux-psychology.md#記憶より再認-recognition-over-recall)
+**関連用語:** [記憶より再認](./ux-psychology.md#記憶より再認-recognition-over-recall)
 
 ---
 
@@ -297,7 +242,7 @@ AIレポート生成画面の知覚パフォーマンス（Perceived Performance
 
 **タグ:** `ux-psychology` `loading` `feedback`
 
-**関連用語:** [ドハティのしきい値](./ux-psychology.md#ドハティのしきい値-doherty-threshold) · [スケルトンスクリーン](./interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [INP（Interaction to Next Paint）最適化](../frontend/performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [投機的プリフェッチ](../frontend/performance.md#投機的プリフェッチ-speculative-prefetching) · [ストリーミングSSR](../frontend/rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [LCPサブパート分解最適化](../frontend/performance.md#lcpサブパート分解最適化-lcp-sub-parts-breakdown) · [サードパーティファサードパターン](../frontend/performance.md#サードパーティファサードパターン-third-party-facade-pattern) · [プログレッシブハイドレーション](../frontend/rendering-and-architecture.md#プログレッシブハイドレーション-progressive-hydration) · [クリティカルレンダリングパスとレンダリングブロック制御](../frontend/rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [可視時インポート（Import on Visibility）](../frontend/performance.md#可視時インポートimport-on-visibility-import-on-visibility) · [リジューマビリティ（Resumability）](../frontend/rendering-and-architecture.md#リジューマビリティresumability-resumability) · [PRPLパターン](../frontend/performance.md#prplパターン-prpl-pattern) · [予測出力（Predicted Outputs）](../ai-engineering/llm-integration.md#予測出力predicted-outputs-predicted-outputs)
+**関連用語:** [ドハティのしきい値](./ux-psychology.md#ドハティのしきい値-doherty-threshold) · [スケルトンスクリーン](./interaction-patterns.md#スケルトンスクリーン-skeleton-screen) · [楽観的UI](../frontend/performance.md#楽観的ui-optimistic-ui) · [INP（Interaction to Next Paint）最適化](../frontend/performance.md#inpinteraction-to-next-paint最適化-interaction-to-next-paint-inp-optimization) · [投機的プリフェッチ](../frontend/performance.md#投機的プリフェッチ-speculative-prefetching) · [ストリーミングSSR](../frontend/rendering-and-architecture.md#ストリーミングssr-streaming-ssr) · [LCPサブパート分解最適化](../frontend/performance.md#lcpサブパート分解最適化-lcp-sub-parts-breakdown) · [サードパーティファサードパターン](../frontend/performance.md#サードパーティファサードパターン-third-party-facade-pattern) · [プログレッシブハイドレーション](../frontend/rendering-and-architecture.md#プログレッシブハイドレーション-progressive-hydration) · [クリティカルレンダリングパスとレンダリングブロック制御](../frontend/rendering-and-architecture.md#クリティカルレンダリングパスとレンダリングブロック制御-critical-rendering-path-render-blocking-control) · [可視時インポート（Import on Visibility）](../frontend/performance.md#可視時インポートimport-on-visibility-import-on-visibility)
 
 ---
 
@@ -330,22 +275,6 @@ AIレポート生成画面の知覚パフォーマンス（Perceived Performance
 **タグ:** `ux-psychology` `decision-making` `conversion`
 
 **関連用語:** [ヒックの法則](./ux-psychology.md#ヒックの法則-hicks-law) · [フォン・レストルフ効果（孤立効果）](./ux-psychology.md#フォンレストルフ効果孤立効果-von-restorff-effect) · [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure)
-
----
-
-## 美的ユーザビリティ効果 (Aesthetic-Usability Effect)
-
-視覚的に洗練されたインターフェースは信頼性が高く使いやすいと認識されやすい心理効果。ただし装飾で使いにくさを隠すのではなく、本質的な操作性を引き立てるために活かす。
-
-**プロンプト例:**
-
-```text
-美的ユーザビリティ効果（Aesthetic-Usability Effect）を活かし、開発者向けダッシュボードのアイコン線幅・表面の境界線・余白リズム・ホバー／フォーカス遷移を統一しつつ、一覧性を損なわないよう磨き上げてください。
-```
-
-**タグ:** `ux-psychology` `visual-design` `trust`
-
-**関連用語:** [視覚的階層](./visual-hierarchy-and-layout.md#視覚的階層-visual-hierarchy) · [マイクロインタラクション](./interaction-patterns.md#マイクロインタラクション-micro-interaction) · [ネガティブスペース（余白設計）](./visual-hierarchy-and-layout.md#ネガティブスペース余白設計-negative-space)
 
 ---
 
@@ -397,22 +326,6 @@ CI/CDデプロイのタイムラインに均一連結の法則（Law of Uniform 
 
 ---
 
-## プレグナンツの法則（簡潔性の法則） (Law of Prägnanz (Good Figure))
-
-人の視覚は複雑・曖昧な図形を最も単純で安定した形として解釈しようとする原則。アイコンやチャート記号は装飾を抑え、単純な幾何学形状で瞬時に判別できるように設計する。
-
-**プロンプト例:**
-
-```text
-分析チャートの凡例とステータスバッジにプレグナンツの法則（Law of Prägnanz）を適用してください。複雑な多層アイコンを円・三角・四角などの単純な幾何形状へ置き換え、小サイズでも即座に見分けられるようにしてください。
-```
-
-**タグ:** `ux-psychology` `gestalt` `visual-design`
-
-**関連用語:** [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [図と地の分離](./visual-hierarchy-and-layout.md#図と地の分離-figure-ground-separation) · [UIクロームの最小化](./visual-hierarchy-and-layout.md#uiクロームの最小化-ui-chrome-minimization)
-
----
-
 ## 類似の法則 (Law of Similarity)
 
 色・形・角丸・タイポグラフィなどの視覚属性が共通する要素は、離れて配置されていても同じ機能グループとして認識される原則。操作可能なUIと静的ラベルの見た目を明確に分ける必要がある。
@@ -426,35 +339,3 @@ CI/CDデプロイのタイムラインに均一連結の法則（Law of Uniform 
 **タグ:** `ux-psychology` `gestalt` `visual-design`
 
 **関連用語:** [近接の法則](./ux-psychology.md#近接の法則-law-of-proximity) · [共通領域の法則](./ux-psychology.md#共通領域の法則-law-of-common-region) · [アフォーダンス](./interaction-patterns.md#アフォーダンス-affordance)
-
----
-
-## アクティブユーザーのパラドックス (Paradox of the Active User)
-
-ユーザーはマニュアルや長い導入説明を読まずにすぐ操作を始める傾向があるという法則。事前説明の壁を廃し、動くサンプルテンプレートや操作時のインラインヒントで学べる設計にする。
-
-**プロンプト例:**
-
-```text
-アクティブユーザーのパラドックス（Paradox of the Active User）を踏まえ、ワークフローエディタの5枚構成チュートリアルモーダルを廃止してください。代わりに動作するサンプルパイプラインを初期表示し、各ノードを触った瞬間に短いインラインヒントを出してください。
-```
-
-**タグ:** `ux-psychology` `onboarding` `usability`
-
-**関連用語:** [コンテキストオンボーディング](./interaction-patterns.md#コンテキストオンボーディング-contextual-onboarding) · [スマートデフォルト](./interaction-patterns.md#スマートデフォルト-smart-defaults) · [段階的開示](./interaction-patterns.md#段階的開示-progressive-disclosure)
-
----
-
-## ミラーの法則 (Miller's Law)
-
-人間のワーキングメモリが一度に保持できる情報塊はおおよそ7（±2）個であるという法則。未分類メニューの項目数を抑え、カード番号や認証コードなどの長い文字列は短い塊に区切って提示する。
-
-**プロンプト例:**
-
-```text
-ミラーの法則（Miller's Law）に従い請求・セキュリティ画面を改善してください。16桁のカード番号や2FAリカバリコードは4文字区切りで表示し、14個の未分類サイドバー項目を各4〜5件の3グループに整理してください。
-```
-
-**タグ:** `ux-psychology` `memory` `information-architecture`
-
-**関連用語:** [チャンキング](./ux-psychology.md#チャンキング-chunking) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [ヒックの法則](./ux-psychology.md#ヒックの法則-hicks-law)

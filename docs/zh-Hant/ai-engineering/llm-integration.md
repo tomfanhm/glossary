@@ -22,23 +22,17 @@ tags:
 - [語意快取 (Semantic Caching)](#語意快取-semantic-caching)
 - [模型路由 (Model Routing)](#模型路由-model-routing)
 - [LLM 容錯備援鏈 (LLM Fallback Chain)](#llm-容錯備援鏈-llm-fallback-chain)
-- [推測解碼 (Speculative Decoding)](#推測解碼-speculative-decoding)
 - [詞元預算控管 (Token Budgeting)](#詞元預算控管-token-budgeting)
 - [上下文壓縮 (Context Compaction)](#上下文壓縮-context-compaction)
 - [中段資訊遺失效應 (Lost in the Middle)](#中段資訊遺失效應-lost-in-the-middle)
 - [詞元串流傳輸 (Token Streaming)](#詞元串流傳輸-token-streaming)
 - [首字延遲時間（TTFT） (Time to First Token (TTFT))](#首字延遲時間ttft-time-to-first-token-ttft)
-- [KV 快取 (KV Cache)](#kv-快取-kv-cache)
 - [批次推論 API (Batch Inference API)](#批次推論-api-batch-inference-api)
 - [對數機率（Logprobs） (Logprobs)](#對數機率logprobs-logprobs)
 - [採樣參數 (Sampling Parameters)](#採樣參數-sampling-parameters)
 - [指令權限階層 (Instruction Hierarchy)](#指令權限階層-instruction-hierarchy)
-- [模型蒸餾 (Model Distillation)](#模型蒸餾-model-distillation)
-- [預測性輸出（Predicted Outputs） (Predicted Outputs)](#預測性輸出predicted-outputs-predicted-outputs)
 - [推理力度調校（Reasoning Effort Tuning） (Reasoning Effort Tuning)](#推理力度調校reasoning-effort-tuning-reasoning-effort-tuning)
 - [結構化拒答處理（Structured Refusal Handling） (Structured Refusal Handling)](#結構化拒答處理structured-refusal-handling-structured-refusal-handling)
-- [強化式微調（Reinforcement Fine-Tuning, RFT） (Reinforcement Fine-Tuning (RFT))](#強化式微調reinforcement-fine-tuning-rft-reinforcement-fine-tuning-rft)
-- [直接偏好最佳化（Direct Preference Optimization, DPO） (Direct Preference Optimization (DPO))](#直接偏好最佳化direct-preference-optimization-dpo-direct-preference-optimization-dpo)
 - [確定性邏輯分流（Deterministic Logic Offloading） (Deterministic Logic Offloading)](#確定性邏輯分流deterministic-logic-offloading-deterministic-logic-offloading)
 
 ---
@@ -87,7 +81,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `performance` `cost`
 
-**相關術語:** [KV 快取](./llm-integration.md#kv-快取-kv-cache) · [語意快取](./llm-integration.md#語意快取-semantic-caching) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting)
+**相關術語:** [語意快取](./llm-integration.md#語意快取-semantic-caching) · [詞元預算控管](./llm-integration.md#詞元預算控管-token-budgeting)
 
 ---
 
@@ -119,7 +113,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `architecture` `cost`
 
-**相關術語:** [LLM 容錯備援鏈](./llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [語意快取](./llm-integration.md#語意快取-semantic-caching) · [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation)
+**相關術語:** [LLM 容錯備援鏈](./llm-integration.md#llm-容錯備援鏈-llm-fallback-chain) · [語意快取](./llm-integration.md#語意快取-semantic-caching)
 
 ---
 
@@ -136,22 +130,6 @@ tags:
 **標籤:** `ai-engineering` `llm` `resilience`
 
 **相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [斷路器](../backend/api-design.md#斷路器-circuit-breaker) · [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [指數退避與隨機抖動](../backend/concurrency-resilience.md#指數退避與隨機抖動-exponential-backoff-with-jitter) · [優雅降級與回退策略](../backend/concurrency-resilience.md#優雅降級與回退策略-graceful-degradation-fallback)
-
----
-
-## 推測解碼 (Speculative Decoding)
-
-透過小型草稿模型預先生成多個候選詞元，再由大型目標模型在單次前向傳播中並行驗證，在不改變輸出機率分布的前提下大幅提升生成速度。
-
-**Prompt 範例:**
-
-```text
-請在自架推論部署中啟用推測解碼（Speculative Decoding），以 1B 草稿模型搭配 70B 目標模型，並針對程式碼編輯工作負載基準測試每秒生成詞元數。
-```
-
-**標籤:** `ai-engineering` `llm` `inference` `performance`
-
-**相關術語:** [KV 快取](./llm-integration.md#kv-快取-kv-cache) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft)
 
 ---
 
@@ -231,23 +209,7 @@ tags:
 
 **標籤:** `ai-engineering` `llm` `performance` `metrics`
 
-**相關術語:** [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [提示快取](./llm-integration.md#提示快取-prompt-caching) · [推測解碼](./llm-integration.md#推測解碼-speculative-decoding) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [服務水準指標（SLI）](../devops/observability-and-sre.md#服務水準指標sli-service-level-indicator-sli) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
-
----
-
-## KV 快取 (KV Cache)
-
-Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記憶體緩衝區，讓自回歸解碼每一步都不必重複計算先前詞元。
-
-**Prompt 範例:**
-
-```text
-請在 vLLM 部署中啟用前綴快取並調整 PagedAttention 的 KV 快取（KV Cache）配置（`gpu-memory-utilization=0.9`），在避免 OOM 驅逐的前提下最大化長上下文並行工作階段數。
-```
-
-**標籤:** `ai-engineering` `llm` `inference` `performance`
-
-**相關術語:** [提示快取](./llm-integration.md#提示快取-prompt-caching) · [推測解碼](./llm-integration.md#推測解碼-speculative-decoding)
+**相關術語:** [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [提示快取](./llm-integration.md#提示快取-prompt-caching) · [延遲直方圖百分位數（p50/p95/p99）](../devops/observability-and-sre.md#延遲直方圖百分位數p50p95p99-latency-histogram-percentiles-p50p95p99) · [多爾蒂門檻](../ui-ux/ux-psychology.md#多爾蒂門檻-doherty-threshold)
 
 ---
 
@@ -263,7 +225,7 @@ Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記�
 
 **標籤:** `ai-engineering` `llm` `cost` `architecture`
 
-**相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation) · [非同步請求回應模式（HTTP 202）](../backend/api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern)
+**相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [非同步請求回應模式（HTTP 202）](../backend/api-design.md#非同步請求回應模式http-202-asynchronous-request-reply-http-202) · [競爭消費者模式（Competing Consumers）](../backend/system-architecture.md#競爭消費者模式competing-consumers-competing-consumers-pattern)
 
 ---
 
@@ -315,38 +277,6 @@ Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記�
 
 ---
 
-## 模型蒸餾 (Model Distillation)
-
-收集旗艦教師模型產生的優質輸入輸出配對（並經自動化驗證篩選），用來微調體積更小、推論更快且成本更低的學生模型以專精特定任務。
-
-**Prompt 範例:**
-
-```text
-請建立模型蒸餾（Model Distillation）管線：記錄旗艦模型在 SQL 生成任務的輸出，以測試資料庫執行成功作為過濾條件，匯出微調用 JSONL 資料集來訓練輕量學生模型。
-```
-
-**標籤:** `ai-engineering` `llm` `fine-tuning` `cost`
-
-**相關術語:** [模型路由](./llm-integration.md#模型路由-model-routing) · [批次推論 API](./llm-integration.md#批次推論-api-batch-inference-api)
-
----
-
-## 預測性輸出（Predicted Outputs） (Predicted Outputs)
-
-在生成請求中一併傳入已知的基準文本或原始程式碼，讓推論引擎能平行驗證未變動的區段，在局部修改與重構情境下大幅縮短完成延遲。
-
-**Prompt 範例:**
-
-```text
-請使用預測性輸出（Predicted Outputs）加速行內程式碼修復端點：在請求局部符號重新命名時透過 `prediction` 參數傳入現行檔案內容，並量測相較標準生成的 p95 端對端延遲改善幅度。
-```
-
-**標籤:** `ai-engineering` `llm` `performance`
-
-**相關術語:** [推測解碼](./llm-integration.md#推測解碼-speculative-decoding) · [首字延遲時間（TTFT）](./llm-integration.md#首字延遲時間ttft-time-to-first-token-ttft) · [詞元串流傳輸](./llm-integration.md#詞元串流傳輸-token-streaming) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance)
-
----
-
 ## 推理力度調校（Reasoning Effort Tuning） (Reasoning Effort Tuning)
 
 依路由或任務難度動態調整推理模型的內部思考預算（如 `reasoning_effort` 或思考 Token 上限），讓例行請求維持低延遲與低成本，複雜除錯則獲得充裕的深度推演。
@@ -376,38 +306,6 @@ Transformer 推論期間儲存已計算之 Key 與 Value 注意力張量的記�
 **標籤:** `ai-engineering` `llm` `reliability`
 
 **相關術語:** [結構化輸出](./llm-integration.md#結構化輸出-structured-outputs) · [校準式拒答（Calibrated Abstention）](./evaluation-and-guardrails.md#校準式拒答calibrated-abstention-calibrated-abstention) · [輸入／輸出安全護欄](./evaluation-and-guardrails.md#輸入輸出安全護欄-inputoutput-guardrails) · [問題詳情格式（RFC 9457）](../backend/api-design.md#問題詳情格式rfc-9457-problem-details-rfc-9457) · [可行動錯誤狀態](../ui-ux/interaction-patterns.md#可行動錯誤狀態-actionable-error-state)
-
----
-
-## 強化式微調（Reinforcement Fine-Tuning, RFT） (Reinforcement Fine-Tuning (RFT))
-
-不依賴靜態標準答案，而是透過可驗證任務的程式化獎勵評分器對推理模型進行後訓練，讓模型以相對精簡的標註資料習得領域專屬的高準確度推理策略。
-
-**Prompt 範例:**
-
-```text
-請為編譯錯誤修復任務準備強化式微調（Reinforcement Fine-Tuning, RFT）訓練流程：將 300 筆真實建置失敗提示詞搭配確定性 Python 獎勵評分器，依據單元測試通過率與最小差異度給分。
-```
-
-**標籤:** `ai-engineering` `llm` `fine-tuning`
-
-**相關術語:** [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation) · [分層評估評分器（Tiered Eval Graders）](./evaluation-and-guardrails.md#分層評估評分器tiered-eval-graders-tiered-eval-graders-code-model-human) · [直接偏好最佳化（Direct Preference Optimization, DPO）](./llm-integration.md#直接偏好最佳化direct-preference-optimization-dpo-direct-preference-optimization-dpo)
-
----
-
-## 直接偏好最佳化（Direct Preference Optimization, DPO） (Direct Preference Optimization (DPO))
-
-直接利用「較佳回應 vs. 較差回應」的成對偏好資料對齊模型的語氣、格式習慣或政策邊界，無需額外訓練獎勵模型或執行複雜不穩定的強化學習迴圈。
-
-**Prompt 範例:**
-
-```text
-請從人工審核過的客服回覆中匯出直接偏好最佳化（Direct Preference Optimization, DPO）資料集，將核准的精簡回覆（`preferred_output`）與冗長草稿（`non_preferred_output`）成對封裝，並於上傳前驗證 JSONL 格式。
-```
-
-**標籤:** `ai-engineering` `llm` `fine-tuning`
-
-**相關術語:** [強化式微調（Reinforcement Fine-Tuning, RFT）](./llm-integration.md#強化式微調reinforcement-fine-tuning-rft-reinforcement-fine-tuning-rft) · [模型蒸餾](./llm-integration.md#模型蒸餾-model-distillation) · [成對比較評估](./evaluation-and-guardrails.md#成對比較評估-pairwise-evaluation)
 
 ---
 

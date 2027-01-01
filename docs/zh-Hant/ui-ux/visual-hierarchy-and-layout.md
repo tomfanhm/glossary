@@ -26,7 +26,6 @@ tags:
 - [資訊密度 (Information Density)](#資訊密度-information-density)
 - [視覺焦點 (Focal Point)](#視覺焦點-focal-point)
 - [層級高度系統 (Elevation Hierarchy)](#層級高度系統-elevation-hierarchy)
-- [瞇眼測試 (Squint Test)](#瞇眼測試-squint-test)
 - [圖地分離 (Figure-Ground Separation)](#圖地分離-figure-ground-separation)
 - [語意化色彩系統 (Semantic Color System)](#語意化色彩系統-semantic-color-system)
 - [等寬數字 (Tabular Numerals)](#等寬數字-tabular-numerals)
@@ -35,11 +34,9 @@ tags:
 - [不對稱平衡 (Asymmetric Balance)](#不對稱平衡-asymmetric-balance)
 - [介面框架極簡化 (UI Chrome Minimization)](#介面框架極簡化-ui-chrome-minimization)
 - [內容優先級重排 (Content Priority Reflow)](#內容優先級重排-content-priority-reflow)
-- [色調海拔與表面容器階層 (Tonal Elevation & Surface Container Roles)](#色調海拔與表面容器階層-tonal-elevation-surface-container-roles)
 - [安全區域內距 (Safe Area Insets)](#安全區域內距-safe-area-insets)
 - [動態字級與自適應重排 (Dynamic Type & Reflow Scaling)](#動態字級與自適應重排-dynamic-type-reflow-scaling)
 - [半透明材質與鮮明度自適應 (Translucent Materials & Vibrancy)](#半透明材質與鮮明度自適應-translucent-materials-vibrancy)
-- [輔助窗格標準版面 (Supporting Pane Canonical Layout)](#輔助窗格標準版面-supporting-pane-canonical-layout)
 
 ---
 
@@ -55,7 +52,7 @@ tags:
 
 **標籤:** `visual-design` `layout` `typography`
 
-**相關術語:** [視覺焦點](./visual-hierarchy-and-layout.md#視覺焦點-focal-point) · [瞇眼測試](./visual-hierarchy-and-layout.md#瞇眼測試-squint-test) · [模組化字體比例尺](./visual-hierarchy-and-layout.md#模組化字體比例尺-modular-type-scale)
+**相關術語:** [視覺焦點](./visual-hierarchy-and-layout.md#視覺焦點-focal-point) · [模組化字體比例尺](./visual-hierarchy-and-layout.md#模組化字體比例尺-modular-type-scale)
 
 ---
 
@@ -183,7 +180,7 @@ tags:
 
 **標籤:** `visual-design` `hierarchy` `conversion`
 
-**相關術語:** [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) · [瞇眼測試](./visual-hierarchy-and-layout.md#瞇眼測試-squint-test) · [首屏可視區](./visual-hierarchy-and-layout.md#首屏可視區-above-the-fold)
+**相關術語:** [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) · [首屏可視區](./visual-hierarchy-and-layout.md#首屏可視區-above-the-fold)
 
 ---
 
@@ -203,22 +200,6 @@ tags:
 
 ---
 
-## 瞇眼測試 (Squint Test)
-
-模擬畫面模糊、看不清細部文字時檢視版面結構，確認主要行動按鈕、區塊邊界與群組關係是否仍能一眼辨識。
-
-**Prompt 範例:**
-
-```text
-請以瞇眼測試（Squint Test）檢視這個儀表板版面：強化區塊標題權重、拉開卡片與底層畫布的對比，並確保忽略細節文字時主要操作按鈕依然一目了然。
-```
-
-**標籤:** `visual-design` `critique` `hierarchy`
-
-**相關術語:** [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) · [視覺焦點](./visual-hierarchy-and-layout.md#視覺焦點-focal-point) · [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation)
-
----
-
 ## 圖地分離 (Figure-Ground Separation)
 
 透過明度與對比度清楚拉開背景畫布（地）與前景卡片、彈窗或互動區塊（圖）的界線，讓使用者瞬間辨識可操作區域。
@@ -231,7 +212,7 @@ tags:
 
 **標籤:** `visual-design` `gestalt` `contrast`
 
-**相關術語:** [層級高度系統](./visual-hierarchy-and-layout.md#層級高度系統-elevation-hierarchy) · [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [瞇眼測試](./visual-hierarchy-and-layout.md#瞇眼測試-squint-test)
+**相關術語:** [層級高度系統](./visual-hierarchy-and-layout.md#層級高度系統-elevation-hierarchy) · [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system)
 
 ---
 
@@ -347,22 +328,6 @@ tags:
 
 ---
 
-## 色調海拔與表面容器階層 (Tonal Elevation & Surface Container Roles)
-
-透過漸進式的表面色調角色（從最低到最高容器層級）表現前後景深與區塊包含關係，而非只依賴陰影——在陰影容易消失的深色模式中尤為關鍵。
-
-**Prompt 範例:**
-
-```text
-請以色調海拔與表面容器階層（Tonal Elevation & Surface Container Roles）重構深色模式儀表板：畫布底層對應 surfaceContainerLowest、卡片對應 surfaceContainer、浮動抽屜對應 surfaceContainerHigh，取代厚重陰影。
-```
-
-**標籤:** `visual-design` `color` `design-system`
-
-**相關術語:** [層級高度系統](./visual-hierarchy-and-layout.md#層級高度系統-elevation-hierarchy) · [語意化色彩系統](./visual-hierarchy-and-layout.md#語意化色彩系統-semantic-color-system) · [設計代幣（設計變數）](./information-architecture-and-systems.md#設計代幣設計變數-design-tokens) · [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [堆疊上下文隔離](../frontend/rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [強制色彩與高對比模式支援](../frontend/accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support)
-
----
-
 ## 安全區域內距 (Safe Area Insets)
 
 在螢幕瀏海、動態島、圓角邊緣與系統主畫面橫條周圍保留保護內距，確保按鈕與文字不被遮擋，同時允許背景與捲動清單延伸至滿版邊緣。
@@ -408,19 +373,3 @@ tags:
 **標籤:** `visual-design` `depth` `accessibility`
 
 **相關術語:** [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [層級高度系統](./visual-hierarchy-and-layout.md#層級高度系統-elevation-hierarchy) · [介面框架極簡化](./visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization) · [強制色彩與高對比模式支援](../frontend/accessibility-engineering.md#強制色彩與高對比模式支援-forced-colors-high-contrast-support)
-
----
-
-## 輔助窗格標準版面 (Supporting Pane Canonical Layout)
-
-在寬螢幕上將約三分之二寬度分配給主工作區、三分之一給情境輔助窗格（如留言、屬性檢視器、大綱），並在精簡螢幕下收折為可切換抽屜或底部工作表的標準多窗格架構。
-
-**Prompt 範例:**
-
-```text
-請採用輔助窗格標準版面（Supporting Pane Layout）規劃文件編輯器：寬螢幕下主畫布佔 70%、留言與屬性檢視窗格佔 30%，視窗小於 840px 時將輔助窗格收折為可開關的底部工作表。
-```
-
-**標籤:** `layout` `responsive-design` `information-architecture`
-
-**相關術語:** [主從檢視模式](./interaction-patterns.md#主從檢視模式-master-detail-pattern) · [內容優先級重排](./visual-hierarchy-and-layout.md#內容優先級重排-content-priority-reflow) · [資訊密度](./visual-hierarchy-and-layout.md#資訊密度-information-density) · [容器查詢（Container Queries）](../frontend/rendering-and-architecture.md#容器查詢container-queries-container-queries) · [語意化地標區域（Landmarks）](../frontend/accessibility-engineering.md#語意化地標區域landmarks-semantic-landmark-regions)

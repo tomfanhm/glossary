@@ -19,7 +19,6 @@ terms:
     related:
       - pipeline-artifact-caching
       - path-filtered-triggers
-      - parallel-test-sharding
     translations:
       en:
         name: Build Matrix
@@ -42,10 +41,7 @@ terms:
       - performance
       - caching
     related:
-      - docker-layer-caching
-      - remote-build-cache
       - dependency-pinning-lockfile
-      - prpl-pattern
     translations:
       en:
         name: Pipeline Artifact & Dependency Caching
@@ -60,32 +56,6 @@ terms:
         summary: ロックファイルのハッシュ値をキャッシュキーとし、`restore-keys` のフォールバックを併用してパッケージストアやビルド中間生成物を再利用することでCI実行時間を大幅に短縮する手法。
         prompt_example: "GitHub Actionsで `actions/cache@v4` を使ったパイプラインキャッシュ（Pipeline Artifact & Dependency Caching）を構成し、`${{ runner.os }}-pnpm-${{ hashFiles('**/pnpm-lock.yaml') }}` をキーにpnpmストアと `.next/cache` をキャッシュしてください。"
 
-  - id: hermetic-build
-    term: Hermetic Build
-    tags:
-      - devops
-      - ci-cd
-      - build-engineering
-      - reproducibility
-    related:
-      - reproducible-build
-      - dependency-pinning-lockfile
-      - remote-build-cache
-      - hermetic-test
-    translations:
-      en:
-        name: Hermetic Build
-        summary: A sandboxed build process that declares every compiler, toolchain, and dependency explicitly and blocks undeclared host files or network access, eliminating "works on my machine" failures.
-        prompt_example: "Make our Bazel/Nix build hermetic by pinning the C++ toolchain and Go SDK versions in `MODULE.bazel`, disabling network access inside build actions, and removing implicit host `$PATH` lookups."
-      zh-Hant:
-        name: 密封式建置
-        summary: 在沙盒環境中明確宣告所有編譯器、工具鏈與相依套件，完全阻斷未宣告的主機檔案與外部網路存取，徹底根除「在我電腦上可以跑」的建置差異。
-        prompt_example: "請將專案改為密封式建置（Hermetic Build）：在 `MODULE.bazel` 鎖定 C++ 工具鏈與 Go SDK 版本、在建置動作中停用網路存取，並移除所有對主機 `$PATH` 的隱性依賴。"
-      ja:
-        name: ハーメティックビルド
-        summary: すべてのコンパイラ・ツールチェーン・依存関係を明示的に宣言し、未宣言のホストファイルや外部ネットワークへのアクセスを遮断することで環境依存の不具合を排除するサンドボックス型ビルド。
-        prompt_example: "`MODULE.bazel` でC++ツールチェーンとGo SDKのバージョンを固定し、ビルドアクション内のネットワークアクセスとホスト `$PATH` への暗黙参照を排除してハーメティックビルド（Hermetic Build）を実現してください。"
-
   - id: reproducible-build
     term: Reproducible Build
     tags:
@@ -94,7 +64,6 @@ terms:
       - supply-chain
       - reproducibility
     related:
-      - hermetic-build
       - image-digest-pinning
       - build-once-deploy-many
     translations:
@@ -119,9 +88,7 @@ terms:
       - git-workflow
       - release
     related:
-      - merge-queue
       - feature-flags
-      - flaky-test-quarantine
     translations:
       en:
         name: Trunk-Based Development
@@ -136,32 +103,6 @@ terms:
         summary: 小さく短命なブランチを毎日 `main` へマージし、未完成機能はフィーチャーフラグで保護することで、マージ競合を最小化し `main` を常にリリース可能に保つ開発モデル。
         prompt_example: "トランクベース開発（Trunk-Based Development）に合わせてGitHubブランチ保護とCIを構成してください。線形履歴の強制、高速なPRチェック、および `main` マージごとのstaging自動デプロイを設定してください。"
 
-  - id: merge-queue
-    term: Merge Queue
-    tags:
-      - devops
-      - ci-cd
-      - git-workflow
-      - reliability
-    related:
-      - trunk-based-development
-      - pipeline-concurrency-control
-      - flaky-test-quarantine
-      - flaky-retry-masking
-    translations:
-      en:
-        name: Merge Queue
-        summary: An automated CI gate that speculatively rebases and tests approved pull requests against the latest `main` plus queued predecessors before merging, preventing logical conflicts from breaking the main branch.
-        prompt_example: "Update our GitHub Actions CI workflow to trigger on `merge_group` in addition to `pull_request` so GitHub Merge Queue validates combined PR batches against `main` before merging."
-      zh-Hant:
-        name: 合併佇列
-        summary: 在已核准的 PR 正式合入前，自動將其與最新 `main` 及前方排隊 PR 合併並執行完整 CI 測試的閘道機制，防止個別通過檢查但互相衝突的變更弄壞主幹分支。
-        prompt_example: "請更新 GitHub Actions 工作流程，除了 `pull_request` 外也監聽 `merge_group` 事件，讓 GitHub 合併佇列（Merge Queue）在正式合入前批次驗證多個 PR 與最新 `main` 的整合結果。"
-      ja:
-        name: マージキュー
-        summary: 承認済みPRを最新の `main` および先行待機PRと結合した状態で投機的にCIテストしてからマージすることで、論理的な競合による `main` ブランチの破損を防ぐゲート機構。
-        prompt_example: "GitHub ActionsのCIワークフローに `pull_request` に加えて `merge_group` トリガーを追加し、GitHubマージキュー（Merge Queue）が複数PRの結合バッチを事前検証してからマージするようにしてください。"
-
   - id: path-filtered-triggers
     term: Path-Filtered Triggers
     tags:
@@ -172,7 +113,6 @@ terms:
     related:
       - monorepo-affected-graph
       - build-matrix
-      - test-impact-analysis
     translations:
       en:
         name: Path-Filtered Triggers
@@ -196,7 +136,6 @@ terms:
       - cloud
     related:
       - ephemeral-ci-runner
-      - artifact-signing
       - supply-chain-action-pinning
       - short-lived-credentials
     translations:
@@ -213,34 +152,6 @@ terms:
         summary: リポジトリ・ブランチ・環境にスコープされた短命なOIDC JWTでCI/CDからAWS/GCP/Azureへ認証し、シークレット内の静的な長期クラウドアクセスキーを撤廃するセキュリティパターン。
         prompt_example: "デプロイワークフローの静的 `AWS_ACCESS_KEY_ID` をOIDCワークロードID連携（OIDC Workload Identity Federation）に置き換えてください。`id-token: write` を付与し、`aws-actions/configure-aws-credentials@v4` で `repo:org/app:environment:production` に限定したIAMロールを引き受ける構成にしてください。"
 
-  - id: artifact-signing
-    term: Artifact Signing
-    tags:
-      - devops
-      - ci-cd
-      - supply-chain
-      - security
-    related:
-      - oidc-workload-identity
-      - build-once-deploy-many
-      - image-digest-pinning
-      - binary-authorization-admission
-      - digital-signature-ed25519
-      - llm-supply-chain-tampering
-    translations:
-      en:
-        name: Artifact Signing
-        summary: Cryptographically sign container images and release binaries during CI (e.g., keyless Sigstore Cosign via OIDC) and verify signatures at Kubernetes admission time to block tampered or unauthorized artifacts.
-        prompt_example: "Add keyless artifact signing to our release workflow using `sigstore/cosign-installer` and `cosign sign --yes` against the pushed image digest, plus a Kyverno `ClusterPolicy` that verifies the signature before pods start."
-      zh-Hant:
-        name: 產物數位簽章
-        summary: 在 CI 建置階段以加密方式簽署容器映像檔與發佈執行檔（如透過 OIDC 進行無金鑰 Sigstore Cosign 簽署），並在 Kubernetes 准入控制時驗證簽章，阻擋遭竄改或未經授權的產物上線。
-        prompt_example: "請在發佈流程加入無金鑰產物數位簽章（Artifact Signing）：使用 `sigstore/cosign-installer` 對推送的映像檔摘要執行 `cosign sign --yes`，並撰寫 Kyverno `ClusterPolicy` 在 Pod 啟動前驗證簽章。"
-      ja:
-        name: アーティファクト署名
-        summary: CIビルド時にコンテナイメージやバイナリへ暗号署名（OIDCによるキーレスSigstore Cosignなど）を付与し、Kubernetesのアドミッション制御で検証することで改ざん・未承認の成果物実行を阻止する仕組み。
-        prompt_example: "リリースワークフローに `sigstore/cosign-installer` を使ったキーレスのアーティファクト署名（Artifact Signing）を追加し、イメージダイジェストへ署名したうえでPod起動前に検証するKyverno `ClusterPolicy` を作成してください。"
-
   - id: build-once-deploy-many
     term: Build-Once, Promote-Everywhere
     tags:
@@ -249,7 +160,6 @@ terms:
       - deployment
       - reproducibility
     related:
-      - artifact-signing
       - reproducible-build
       - image-digest-pinning
       - deployment-environment-gate
@@ -329,8 +239,6 @@ terms:
       - deployment
       - reliability
     related:
-      - merge-queue
-      - remote-state-locking
       - test-run-war
     translations:
       en:
@@ -380,8 +288,6 @@ terms:
       - build-optimization
     related:
       - path-filtered-triggers
-      - remote-build-cache
-      - test-impact-analysis
     translations:
       en:
         name: Monorepo Affected-Target Execution
@@ -396,31 +302,6 @@ terms:
         summary: "`origin/main` とのGit差分からワークスペース依存グラフを解析し、変更されたパッケージとその推移的依存先のみにlint・ビルド・テストを実行してモノレポCIを高速化する手法。"
         prompt_example: "CIにTurborepoのモノレポ影響範囲実行（Monorepo Affected-Target Execution）を導入してください。`fetch-depth: 0` で履歴を取得し、`turbo run lint test build --filter=...[origin/main...HEAD]` で未影響パッケージをスキップさせてください。"
 
-  - id: remote-build-cache
-    term: Remote Build Cache
-    tags:
-      - devops
-      - ci-cd
-      - monorepo
-      - caching
-    related:
-      - monorepo-affected-graph
-      - pipeline-artifact-caching
-      - hermetic-build
-    translations:
-      en:
-        name: Remote Build Cache
-        summary: Share content-addressed build and test outputs across CI runners and developer machines via a remote cache server (e.g., Turborepo, Nx, or Bazel remote cache) so identical inputs are never rebuilt twice.
-        prompt_example: "Enable a self-hosted S3-backed remote build cache for Turborepo in CI with read-write tokens on `main` and read-only cache access on untrusted fork PRs to prevent cache poisoning."
-      zh-Hant:
-        name: 遠端建置快取
-        summary: 透過內容定址的遠端快取伺服器（如 Turborepo、Nx 或 Bazel Remote Cache）在所有 CI 執行器與開發者本機間共享編譯與測試產物，相同輸入絕不重複建置。
-        prompt_example: "請為 CI 中的 Turborepo 啟用基於 S3 的遠端建置快取（Remote Build Cache）：`main` 分支使用可讀寫權杖，未受信任的外部 Fork PR 則僅限唯讀存取以防止快取投毒。"
-      ja:
-        name: リモートビルドキャッシュ
-        summary: コンテンツアドレス指定のキャッシュサーバー（Turborepo・Nx・Bazelなど）を介してCIランナーや開発者間でビルド・テスト成果物を共有し、同一入力の再ビルドを完全に省く仕組み。
-        prompt_example: "CIのTurborepo向けにS3バックエンドのリモートビルドキャッシュ（Remote Build Cache）を構成してください。`main` では読み書き権限を使い、外部フォークPRではキャッシュ汚染防止のため読み取り専用に制限してください。"
-
   - id: shift-left-pipeline-checks
     term: Shift-Left Pipeline Quality Gates
     tags:
@@ -430,7 +311,6 @@ terms:
       - security
     related:
       - dependency-pinning-lockfile
-      - sbom
       - sast-dast-pipeline
       - secret-scanning-precommit
       - eval-gated-ci
@@ -451,34 +331,6 @@ terms:
         summary: 時間のかかる統合テストやデプロイの前に、lint・型チェック・シークレットスキャン・IaCポリシー検証（Checkov等）・SASTをPR段階で高速実行し、欠陥を早期に遮断するCI設計。
         prompt_example: "PR用CIにシフトレフト品質ゲート（Shift-Left Pipeline Quality Gates）を組み込んでください。`gitleaks`・`tflint`・`checkov`・TypeScript型チェックを2分以内の並列プリフライトジョブで実行し、失敗時は後続のDockerビルドをブロックしてください。"
 
-  - id: policy-as-code-admission
-    term: Policy as Code (OPA / Kyverno Gates)
-    tags:
-      - devops
-      - ci-cd
-      - security
-      - governance
-    related:
-      - shift-left-pipeline-checks
-      - binary-authorization-admission
-      - infrastructure-as-code
-      - non-root-container
-      - image-digest-pinning
-      - principle-of-least-privilege
-    translations:
-      en:
-        name: Policy as Code (OPA / Kyverno Gates)
-        summary: "Express security, compliance, and operational guardrails as version-controlled, machine-evaluated policies (OPA Rego, Conftest, Kyverno) enforced both in CI against Terraform/K8s manifests and at cluster admission time."
-        prompt_example: "Write OPA Rego policies (evaluated via `conftest` in CI and Gatekeeper/Kyverno in-cluster) enforcing policy as code: reject any Kubernetes Deployment missing `runAsNonRoot: true`, `resources.limits`, or pinned `@sha256:` image digests."
-      zh-Hant:
-        name: 政策即程式碼（OPA / Kyverno 閘道）
-        summary: "將安全、合規與維運護欄撰寫為受版本控制、可由機器自動評估的政策檔案（如 OPA Rego、Conftest、Kyverno），同時在 CI 階段驗證 Terraform/Kubernetes 清單並於叢集准入階段強制攔截違規部署。"
-        prompt_example: "請撰寫 OPA Rego 規則以落實政策即程式碼（Policy as Code，於 CI 以 `conftest` 檢查並於叢集以 Gatekeeper/Kyverno 執行）：拒絕任何缺少 `runAsNonRoot: true`、`resources.limits` 或 `@sha256:` 摘要釘選的 Kubernetes Deployment。"
-      ja:
-        name: Policy as Code（OPA／Kyvernoゲート）
-        summary: "セキュリティ・コンプライアンス・運用ガードレールをバージョン管理された機械検証可能なポリシー（OPA Rego・Conftest・Kyverno）としてコード化し、CIでのIaC/マニフェスト検証とクラスタのアドミッション制御の双方で強制する手法。"
-        prompt_example: "Policy as CodeとしてOPA Regoポリシーを作成し、CIの `conftest` とクラスタ内Gatekeeper/Kyvernoの両方で `runAsNonRoot: true`・`resources.limits`・`@sha256:` ダイジェスト固定が欠落したKubernetes Deploymentを拒否してください。"
-
   - id: build-release-run-separation
     term: Strict Build, Release, Run Stage Separation
     tags:
@@ -490,9 +342,7 @@ terms:
       - build-once-deploy-many
       - twelve-factor-env-config
       - immutable-infrastructure
-      - hermetic-build
       - secrets-in-build-artifacts
-      - sbom
     translations:
       en:
         name: Strict Build, Release, Run Stage Separation
@@ -507,34 +357,6 @@ terms:
         summary: "ソースからビルド成果物を作る「ビルド」、環境設定と結合して一意の不変バージョンを作る「リリース」、プロセスを起動する「実行」の3段階を厳格に分離し、実行時のコード変更やホットパッチを禁止するTwelve-Factor原則。"
         prompt_example: "CI/CDをビルド・リリース・実行ステージの厳格分離（Build, Release, Run Separation）へ再設計してください。Buildジョブで不変OCIイメージを生成し、Releaseジョブで環境ConfigMapと結合してバージョン付きリリースを作成し、コンテナ起動時の `npm install` やビルド処理を禁止してください。"
 
-  - id: automated-canary-analysis
-    term: Automated Canary Analysis (ACA)
-    tags:
-      - devops
-      - ci-cd
-      - sre
-      - progressive-delivery
-    related:
-      - canary-release
-      - progressive-delivery
-      - automated-rollback
-      - service-level-indicator
-      - threshold-test
-      - smoke-test-suite
-    translations:
-      en:
-        name: Automated Canary Analysis (ACA)
-        summary: "Replace manual dashboard eyeballing during canary rollouts with automated statistical comparison (e.g., Mann-Whitney U test via Kayenta or Argo Rollouts `AnalysisTemplate`) between canary and baseline pods across latency, error, and saturation SLIs to drive promote/abort decisions."
-        prompt_example: "Define an Argo Rollouts `AnalysisTemplate` for automated canary analysis that compares canary vs. baseline Prometheus `http_request_duration_seconds` p99 and 5xx error rates every 2 minutes over 5 intervals, aborting and rolling back automatically on statistical regression."
-      zh-Hant:
-        name: 自動化金絲雀分析（ACA）
-        summary: "以自動化統計檢定（如透過 Kayenta 或 Argo Rollouts `AnalysisTemplate` 執行 Mann-Whitney U 檢定）取代人工盯盤，自動比對金絲雀與基準組 Pod 的延遲、錯誤率與飽和度 SLI，客觀決定晉升或中止回滾。"
-        prompt_example: "請撰寫 Argo Rollouts `AnalysisTemplate` 實作自動化金絲雀分析（Automated Canary Analysis）：每隔 2 分鐘共 5 輪比對金絲雀與基準組的 Prometheus `http_request_duration_seconds` p99 與 5xx 錯誤率，偵測到統計顯著退化即自動中止並回滾。"
-      ja:
-        name: 自動カナリア分析（ACA）
-        summary: "カナリアリリース時の目視ダッシュボード確認を排し、カナリア群とベースライン群のレイテンシ・エラー率・飽和度SLIを統計検定（KayentaやArgo Rolloutsの `AnalysisTemplate` 等）で自動比較して昇格・ロールバックを判定する仕組み。"
-        prompt_example: "自動カナリア分析（Automated Canary Analysis）用のArgo Rollouts `AnalysisTemplate` を作成してください。カナリアとベースラインのPrometheus `http_request_duration_seconds` p99および5xx率を2分間隔で5回比較し、劣化検知時に自動ロールバックするようにしてください。"
-
   - id: push-on-green-release
     term: Push-on-Green Continuous Release
     tags:
@@ -544,12 +366,7 @@ terms:
       - release-engineering
     related:
       - trunk-based-development
-      - merge-queue
-      - hermetic-build
-      - automated-canary-analysis
-      - error-budget-policy-gate
       - smoke-test-suite
-      - flaky-test-quarantine
     translations:
       en:
         name: Push-on-Green Continuous Release

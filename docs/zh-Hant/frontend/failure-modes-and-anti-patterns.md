@@ -17,11 +17,6 @@ tags:
 ## 本頁術語
 
 - [過期閉包（Stale Closure） (Stale Closure)](#過期閉包stale-closure-stale-closure)
-- [併發渲染畫面撕裂（Concurrent UI Tearing） (Concurrent UI Tearing)](#併發渲染畫面撕裂concurrent-ui-tearing-concurrent-ui-tearing)
-- [Effect 連鎖更新（Effect Cascade） (Effect Cascade (Render-Effect Waterfall))](#effect-連鎖更新effect-cascade-effect-cascade-render-effect-waterfall)
-- [渲染內聯元件定義反模式（Inline Component Definition） (Inline Component Definition Anti-Pattern)](#渲染內聯元件定義反模式inline-component-definition-inline-component-definition-anti-pattern)
-- [Context 重繪爆炸半徑（Context Blast Radius） (Context Re-Render Blast Radius)](#context-重繪爆炸半徑context-blast-radius-context-re-render-blast-radius)
-- [殭屍子元件問題（Zombie Child Problem） (Zombie Child Problem)](#殭屍子元件問題zombie-child-problem-zombie-child-problem)
 - [樂觀更新回滾不同步（Optimistic Rollback Desync） (Optimistic Update Rollback Desync)](#樂觀更新回滾不同步optimistic-rollback-desync-optimistic-update-rollback-desync)
 - [重複提交競態（Double-Submit Race） (Double-Submit & Duplicate Mutation Race)](#重複提交競態double-submit-race-double-submit-duplicate-mutation-race)
 - [舊版部署分塊載入錯誤（Chunk Load Error） (Stale Deployment Chunk Load Error)](#舊版部署分塊載入錯誤chunk-load-error-stale-deployment-chunk-load-error)
@@ -32,7 +27,6 @@ tags:
 - [行動裝置視埠高度陷阱（`100vh` vs `100dvh`） (Mobile Viewport Height Trap (`100vh` vs `100dvh`))](#行動裝置視埠高度陷阱100vh-vs-100dvh-mobile-viewport-height-trap-100vh-vs-100dvh)
 - [捲動穿透與背景捲動外溢（Scroll Chaining & Bleed） (Scroll Chaining & Background Scroll Bleed)](#捲動穿透與背景捲動外溢scroll-chaining-bleed-scroll-chaining-background-scroll-bleed)
 - [主題與權限閃爍（Theme & Auth Flicker） (Theme & Auth Flicker (Client-Only Hydration Flash))](#主題與權限閃爍theme-auth-flicker-theme-auth-flicker-client-only-hydration-flash)
-- [跨 Portal 合成事件冒泡洩漏（Portal Event Bubbling Leak） (Synthetic Event Bubbling Across Portals)](#跨-portal-合成事件冒泡洩漏portal-event-bubbling-leak-synthetic-event-bubbling-across-portals)
 - [Div 湯與過度 ARIA 化（違反 ARIA 第一原則） (Div Soup & ARIA Over-Engineering (First Rule of ARIA Violation))](#div-湯與過度-aria-化違反-aria-第一原則-div-soup-aria-over-engineering-first-rule-of-aria-violation)
 - [第三方腳本主執行緒劫持與前端單點故障（Frontend SPOF） (Third-Party Script Main-Thread Hijacking & Frontend SPOF)](#第三方腳本主執行緒劫持與前端單點故障frontend-spof-third-party-script-main-thread-hijacking-frontend-spof)
 - [物理方向 CSS 與譯文膨脹破版（i18n／RTL 邊界案例） (Physical CSS & Text-Expansion Breakage (i18n/RTL Edge Case))](#物理方向-css-與譯文膨脹破版i18nrtl-邊界案例-physical-css-text-expansion-breakage-i18nrtl-edge-case)
@@ -51,87 +45,7 @@ tags:
 
 **標籤:** `frontend` `state-management` `failure-mode`
 
-**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [請求取消（AbortController）](./state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller) · [Effect 連鎖更新（Effect Cascade）](./failure-modes-and-anti-patterns.md#effect-連鎖更新effect-cascade-effect-cascade-render-effect-waterfall)
-
----
-
-## 併發渲染畫面撕裂（Concurrent UI Tearing） (Concurrent UI Tearing)
-
-在可中斷的併發渲染過程中，外部可變狀態於渲染中途被修改，導致同一個提交畫面中不同元件顯示出彼此矛盾的狀態版本。
-
-**Prompt 範例:**
-
-```text
-請修正自訂狀態 Hook 的併發渲染畫面撕裂（Concurrent UI Tearing）：將手動的 `subscribe` 搭配 `useState` 改寫為 `useSyncExternalStore`，並提供快取的不可變快照與穩定的 `getServerSnapshot`。
-```
-
-**標籤:** `frontend` `concurrency` `failure-mode`
-
-**相關術語:** [選擇性水合](./rendering-and-architecture.md#選擇性水合-selective-hydration) · [選擇器訂閱模式](./state-and-data-fetching.md#選擇器訂閱模式-selector-based-subscriptions) · [原子化狀態管理](./state-and-data-fetching.md#原子化狀態管理-atomic-state-management)
-
----
-
-## Effect 連鎖更新（Effect Cascade） (Effect Cascade (Render-Effect Waterfall))
-
-在 Effect 中同步衍生狀態或串接多次 `setState`，迫使框架跨越數個提交週期重複渲染，造成多餘重繪、短暫不一致畫面甚至無限迴圈的反模式。
-
-**Prompt 範例:**
-
-```text
-請重構 `CheckoutForm` 以消除 Effect 連鎖更新（Effect Cascade）：移除用來同步 `subtotal`、`tax` 與 `isEligible` 的三個串聯 `useEffect`，改在渲染期間直接計算衍生狀態。
-```
-
-**標籤:** `frontend` `rendering` `anti-pattern`
-
-**相關術語:** [衍生狀態](./state-and-data-fetching.md#衍生狀態-derived-state) · [過期閉包（Stale Closure）](./failure-modes-and-anti-patterns.md#過期閉包stale-closure-stale-closure) · [互動至下次繪製（INP）優化](./performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization)
-
----
-
-## 渲染內聯元件定義反模式（Inline Component Definition） (Inline Component Definition Anti-Pattern)
-
-在父元件的渲染函式內部宣告子元件，導致每次渲染都產生新的函式參考，迫使框架整個卸載並重建子樹，進而遺失輸入焦點、內部狀態與 CSS 轉場效果。
-
-**Prompt 範例:**
-
-```text
-請修復 `SettingsModal` 每次輸入就遺失焦點的問題：將定義在渲染函式內部的 `FieldRow` 元件提升至模組頂層（避免 Inline Component Definition），改以 props 傳入回呼以保留 DOM 節點識別。
-```
-
-**標籤:** `frontend` `rendering` `anti-pattern`
-
-**相關術語:** [協調與鍵值比對（Reconciliation）](./rendering-and-architecture.md#協調與鍵值比對reconciliation-reconciliation-keyed-diffing) · [程式化焦點復原](./accessibility-engineering.md#程式化焦點復原-programmatic-focus-restoration) · [記憶化](./performance.md#記憶化-memoization)
-
----
-
-## Context 重繪爆炸半徑（Context Blast Radius） (Context Re-Render Blast Radius)
-
-將互不相關或高頻變動的狀態（如游標座標、表單草稿與登入資訊）塞進單一未拆分的 Context Provider，導致任一欄位更新就觸發所有訂閱子樹全面重繪的反模式。
-
-**Prompt 範例:**
-
-```text
-請縮小 `AppProvider` 的 Context 重繪爆炸半徑（Context Blast Radius）：將穩定的 dispatch 函式與高頻變動狀態拆分為獨立 Provider 並記憶化 value，或將 `activeTab` 等熱點欄位改用選擇器訂閱。
-```
-
-**標籤:** `frontend` `state-management` `anti-pattern`
-
-**相關術語:** [選擇器訂閱模式](./state-and-data-fetching.md#選擇器訂閱模式-selector-based-subscriptions) · [原子化狀態管理](./state-and-data-fetching.md#原子化狀態管理-atomic-state-management) · [記憶化](./performance.md#記憶化-memoization)
-
----
-
-## 殭屍子元件問題（Zombie Child Problem） (Zombie Child Problem)
-
-在外部狀態訂閱中，當某筆實體遭刪除時，子元件的監聽器早於父元件將其卸載前先一步執行，導致子元件以過期 props 查詢已不存在的資料而拋出例外。
-
-**Prompt 範例:**
-
-```text
-請為 `TaskCard` 的狀態選擇器防範殭屍子元件問題（Zombie Child Problem）：當刪除任務提交期間 `state.tasksById[props.taskId]` 已不存在時，安全回傳 `null` 而非直接存取 `task.title`。
-```
-
-**標籤:** `frontend` `state-management` `failure-mode`
-
-**相關術語:** [正規化狀態結構](./state-and-data-fetching.md#正規化狀態結構-normalized-state-shape) · [選擇器訂閱模式](./state-and-data-fetching.md#選擇器訂閱模式-selector-based-subscriptions) · [併發渲染畫面撕裂（Concurrent UI Tearing）](./failure-modes-and-anti-patterns.md#併發渲染畫面撕裂concurrent-ui-tearing-concurrent-ui-tearing)
+**相關術語:** [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [請求取消（AbortController）](./state-and-data-fetching.md#請求取消abortcontroller-request-cancellation-abortcontroller)
 
 ---
 
@@ -179,7 +93,7 @@ tags:
 
 **標籤:** `frontend` `bundling` `failure-mode`
 
-**相關術語:** [程式碼分割](./performance.md#程式碼分割-code-splitting) · [錯誤邊界](./rendering-and-architecture.md#錯誤邊界-error-boundary) · [Suspense 邊界](./rendering-and-architecture.md#suspense-邊界-suspense-boundary) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew)
+**相關術語:** [程式碼分割](./performance.md#程式碼分割-code-splitting) · [錯誤邊界](./rendering-and-architecture.md#錯誤邊界-error-boundary) · [零停機部署](../devops/deployment-and-release.md#零停機部署-zero-downtime-deployment) · [不可向後相容的回滾（結構與版本偏移）](../devops/failure-modes-and-anti-patterns.md#不可向後相容的回滾結構與版本偏移-non-backward-compatible-rollback-schema-version-skew)
 
 ---
 
@@ -195,7 +109,7 @@ tags:
 
 **標籤:** `frontend` `browser` `edge-case`
 
-**相關術語:** [高韌性 WebSocket 客戶端](./state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [預測式返回導覽](../ui-ux/interaction-patterns.md#預測式返回導覽-predictive-back-navigation) · [跨站側通道資訊洩漏（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
+**相關術語:** [高韌性 WebSocket 客戶端](./state-and-data-fetching.md#高韌性-websocket-客戶端-resilient-websocket-client) · [IndexedDB 本地持久化](./state-and-data-fetching.md#indexeddb-本地持久化-indexeddb-local-persistence) · [訂閱與監聽器清理](./performance.md#訂閱與監聽器清理-subscription-listener-cleanup) · [跨站側通道資訊洩漏（XS-Leaks）](../security/failure-modes-and-anti-patterns.md#跨站側通道資訊洩漏xs-leaks-cross-site-leaks-xs-leaks)
 
 ---
 
@@ -291,23 +205,7 @@ DOM 節點雖已從文件移除，卻仍被全域 `Map`、閉包或未釋放的�
 
 **標籤:** `frontend` `ssr` `failure-mode`
 
-**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner) · [動態色彩與色階調色盤](../ui-ux/information-architecture-and-systems.md#動態色彩與色階調色盤-dynamic-color-tonal-palettes) · [Cookie 前綴強化（`__Host-` 與 `__Secure-`）](../security/web-and-api-defense.md#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-)
-
----
-
-## 跨 Portal 合成事件冒泡洩漏（Portal Event Bubbling Leak） (Synthetic Event Bubbling Across Portals)
-
-即使彈窗或浮層已透過 Portal 渲染到 `document.body`，框架的合成事件仍會沿著虛擬元件樹向上冒泡，意外觸發外層卡片點擊跳轉或關閉監聽器的邊界陷阱。
-
-**Prompt 範例:**
-
-```text
-請修復點擊透過 Portal 渲染的 `ConfirmDeleteDialog` 卻誤觸父層 `ProjectCard` 跳轉的問題：在對話框根節點阻斷合成事件冒泡，或將 Portal 移出卡片的 `onClick` 容器。
-```
-
-**標籤:** `frontend` `events` `edge-case`
-
-**相關術語:** [傳送門渲染（Portal）](./rendering-and-architecture.md#傳送門渲染portal-portal-rendering) · [堆疊上下文隔離](./rendering-and-architecture.md#堆疊上下文隔離-stacking-context-isolation) · [原生 Popover 與 `<dialog>` 頂層（Top Layer）](./accessibility-engineering.md#原生-popover-與-dialog-頂層top-layer-native-popover-dialog-top-layer) · [連鎖氣泡彈窗陷阱](../ui-ux/failure-modes-and-anti-patterns.md#連鎖氣泡彈窗陷阱-cascading-popover-trap)
+**相關術語:** [水合](./rendering-and-architecture.md#水合-hydration) · [串流伺服器端渲染（Streaming SSR）](./rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [感知效能](../ui-ux/ux-psychology.md#感知效能-perceived-performance) · [載入狀態閃爍（轉圈快閃）](../ui-ux/failure-modes-and-anti-patterns.md#載入狀態閃爍轉圈快閃-loading-state-flicker-flash-of-spinner) · [Cookie 前綴強化（`__Host-` 與 `__Secure-`）](../security/web-and-api-defense.md#cookie-前綴強化host--與-secure--cookie-prefixes-host--secure-)
 
 ---
 

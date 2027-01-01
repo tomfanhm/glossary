@@ -20,24 +20,16 @@ tags:
 - [カナリアリリース (Canary Release)](#カナリアリリース-canary-release)
 - [ローリングアップデート (Rolling Update)](#ローリングアップデート-rolling-update)
 - [フィーチャーフラグ (Feature Flags)](#フィーチャーフラグ-feature-flags)
-- [トラフィックシャドーイング (Traffic Shadowing)](#トラフィックシャドーイング-traffic-shadowing)
 - [イミュータブルインフラストラクチャ (Immutable Infrastructure)](#イミュータブルインフラストラクチャ-immutable-infrastructure)
-- [GitOps](#gitops)
 - [インフラドリフト検知 (Infrastructure Drift Detection)](#インフラドリフト検知-infrastructure-drift-detection)
 - [Infrastructure as Code（IaC） (Infrastructure as Code (IaC))](#infrastructure-as-codeiac-infrastructure-as-code-iac)
-- [リモートステートロック (Remote State Locking)](#リモートステートロック-remote-state-locking)
 - [エフェメラルプレビュー環境 (Ephemeral Preview Environment)](#エフェメラルプレビュー環境-ephemeral-preview-environment)
 - [自動ロールバック (Automated Rollback)](#自動ロールバック-automated-rollback)
-- [プログレッシブデリバリー (Progressive Delivery)](#プログレッシブデリバリー-progressive-delivery)
-- [宣言的リコンシリエーションループ (Declarative Reconciliation Loop)](#宣言的リコンシリエーションループ-declarative-reconciliation-loop)
 - [ゼロダウンタイムデプロイメント (Zero-Downtime Deployment)](#ゼロダウンタイムデプロイメント-zero-downtime-deployment)
-- [Helmチャートテンプレート化 (Helm Chart Templating)](#helmチャートテンプレート化-helm-chart-templating)
-- [Kustomizeオーバーレイ (Kustomize Overlays)](#kustomizeオーバーレイ-kustomize-overlays)
 - [環境変数注入設定（Twelve-Factor Config） (Environment-Injected Configuration (12-Factor Config))](#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config)
 - [バッキングサービスのアタッチドリソース化 (Backing Services as Attached Resources)](#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources)
 - [開発／本番環境パリティ（Dev/Prod Parity） (Dev/Prod Environment Parity)](#開発本番環境パリティdevprod-parity-devprod-environment-parity)
 - [ワンオフ管理・マイグレーションプロセス (One-Off Admin & Migration Processes)](#ワンオフ管理マイグレーションプロセス-one-off-admin-migration-processes)
-- [内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス） (Internal Developer Platform (Platform Engineering Golden Paths))](#内部開発者プラットフォームプラットフォームエンジニアリングゴールデンパス-internal-developer-platform-platform-engineering-golden-paths)
 
 ---
 
@@ -69,7 +61,7 @@ NGINX Ingress経由で5%→20%→50%→100%と段階的にトラフィックを�
 
 **タグ:** `devops` `deployment` `progressive-delivery` `release`
 
-**関連用語:** [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [プログレッシブデリバリー](./deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [ストラングラーフィグパターン](../backend/system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite) · [シャドウ評価（Shadow Evaluation）](../ai-engineering/evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation)
+**関連用語:** [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [スモークテストスイート](../testing/reliability-and-test-quality.md#スモークテストスイート-smoke-test-suite)
 
 ---
 
@@ -85,7 +77,7 @@ Kubernetes Deploymentのローリングアップデート（Rolling Update）戦
 
 **タグ:** `devops` `deployment` `kubernetes` `zero-downtime`
 
-**関連用語:** [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [レディネスプローブ](./containers-and-orchestration.md#レディネスプローブ-readiness-probe) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [古いデプロイのチャンク読み込みエラー（Chunk Load Error）](../frontend/failure-modes-and-anti-patterns.md#古いデプロイのチャンク読み込みエラーchunk-load-error-stale-deployment-chunk-load-error)
+**関連用語:** [ゼロダウンタイムデプロイメント](./deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [古いデプロイのチャンク読み込みエラー（Chunk Load Error）](../frontend/failure-modes-and-anti-patterns.md#古いデプロイのチャンク読み込みエラーchunk-load-error-stale-deployment-chunk-load-error)
 
 ---
 
@@ -101,23 +93,7 @@ Kubernetes Deploymentのローリングアップデート（Rolling Update）戦
 
 **タグ:** `devops` `release` `progressive-delivery` `decoupling`
 
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [プログレッシブデリバリー](./deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [トラフィックシャドーイング](./deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [グレースフルデグラデーション（段階的機能縮退）](../backend/concurrency-resilience.md#グレースフルデグラデーション段階的機能縮退-graceful-degradation-fallback)
-
----
-
-## トラフィックシャドーイング (Traffic Shadowing)
-
-本番リクエストを非同期に複製して待機中の新バージョンへ転送しレスポンスを破棄することで、ユーザーへ一切影響を与えずに実トラフィックでの性能・挙動を検証する手法。
-
-**プロンプト例:**
-
-```text
-Istioの `VirtualService` を構成し、本番の `GET /v1/search` リクエストの10%をトラフィックシャドーイング（Traffic Shadowing）で `search-v2` へミラーリングしてください。ミラー側の応答は破棄し、差分メトリクスのみ記録するようにしてください。
-```
-
-**タグ:** `devops` `deployment` `testing` `networking`
-
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [プログレッシブデリバリー](./deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [ストラングラーフィグパターン](../backend/system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [差分テスト（Differential Testing）](../testing/boundary-and-contract-testing.md#差分テストdifferential-testing-differential-testing) · [シャドウ評価（Shadow Evaluation）](../ai-engineering/evaluation-and-guardrails.md#シャドウ評価shadow-evaluation-shadow-evaluation)
+**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [グレースフルデグラデーション（段階的機能縮退）](../backend/concurrency-resilience.md#グレースフルデグラデーション段階的機能縮退-graceful-degradation-fallback)
 
 ---
 
@@ -133,23 +109,7 @@ Istioの `VirtualService` を構成し、本番の `GET /v1/search` リクエス
 
 **タグ:** `devops` `infrastructure` `reliability` `reproducibility`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [デプロイスタンプパターン（セルベースアーキテクチャ）](../backend/system-architecture.md#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern)
-
----
-
-## GitOps
-
-宣言的なインフラ・アプリ定義の唯一の信頼できる情報源（SSOT）をGitリポジトリに置き、クラスタ内のコントローラが実環境をGitの状態へ継続的に同期する運用モデル。
-
-**プロンプト例:**
-
-```text
-プル型同期を行うArgo CD `ApplicationSet` でGitOpsを構成してください。`prune: true` と `selfHeal: true` を有効にし、stagingとproductionで環境オーバーレイを分離してください。
-```
-
-**タグ:** `devops` `kubernetes` `deployment` `automation`
-
-**関連用語:** [宣言的リコンシリエーションループ](./deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [Kustomizeオーバーレイ](./deployment-and-release.md#kustomizeオーバーレイ-kustomize-overlays)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection)
 
 ---
 
@@ -165,7 +125,7 @@ IaCの宣言状態と実際のクラウドリソースを定期比較し、コ�
 
 **タグ:** `devops` `iac` `reliability` `governance`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [宣言的リコンシリエーションループ](./deployment-and-release.md#宣言的リコンシリエーションループ-declarative-reconciliation-loop) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac)
 
 ---
 
@@ -181,23 +141,7 @@ IaCの宣言状態と実際のクラウドリソースを定期比較し、コ�
 
 **タグ:** `devops` `iac` `automation` `reproducibility`
 
-**関連用語:** [リモートステートロック](./deployment-and-release.md#リモートステートロック-remote-state-locking) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [デプロイスタンプパターン（セルベースアーキテクチャ）](../backend/system-architecture.md#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern)
-
----
-
-## リモートステートロック (Remote State Locking)
-
-IaCのステートを暗号化・バージョニングされたリモートバックエンドに保管し、分散排他ロックをかけることで、同時実行されるCIや複数人の作業によるステート破損を防ぐ仕組み。
-
-**プロンプト例:**
-
-```text
-TerraformのS3リモートバックエンドにKMSサーバー側暗号化、S3バージョニング、およびネイティブロック（`use_lockfile = true`）によるリモートステートロック（Remote State Locking）を構成し、並列CI実行時のステート破損を防いでください。
-```
-
-**タグ:** `devops` `iac` `terraform` `concurrency`
-
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection)
+**関連用語:** [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure)
 
 ---
 
@@ -213,7 +157,7 @@ PRごとにKubernetesネームスペース `pr-<number>` へエフェメラル�
 
 **タグ:** `devops` `deployment` `preview` `automation`
 
-**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [GitOps](./deployment-and-release.md#gitops) · [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [ブロードスタックテスト](../testing/test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](../testing/test-architecture.md#コンポーネントテスト-component-test) · [自動ティアダウン](../testing/reliability-and-test-quality.md#自動ティアダウン-automated-teardown)
+**関連用語:** [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [ブロードスタックテスト](../testing/test-architecture.md#ブロードスタックテスト-broad-stack-test) · [コンポーネントテスト](../testing/test-architecture.md#コンポーネントテスト-component-test) · [自動ティアダウン](../testing/reliability-and-test-quality.md#自動ティアダウン-automated-teardown)
 
 ---
 
@@ -229,39 +173,7 @@ Argo Rolloutsのカナリアパイプラインに自動ロールバック（Auto
 
 **タグ:** `devops` `deployment` `reliability` `release`
 
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [プログレッシブデリバリー](./deployment-and-release.md#プログレッシブデリバリー-progressive-delivery) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker)
-
----
-
-## プログレッシブデリバリー (Progressive Delivery)
-
-カナリア移行・フィーチャーフラグ・自動メトリクス検証・自動ロールバックを統合し、新機能を段階的かつ制御された範囲でユーザーへ展開していくリリース手法の総称。
-
-**プロンプト例:**
-
-```text
-決済API向けにプログレッシブデリバリー（Progressive Delivery）のワークフローを設計してください。フィーチャーフラグ配下でダークデプロイし、社内ユーザーで検証したあと、決済完了率とエラー率をゲートにして10%→50%→100%へ自動拡大してください。
-```
-
-**タグ:** `devops` `deployment` `release` `automation`
-
-**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [フィーチャーフラグ](./deployment-and-release.md#フィーチャーフラグ-feature-flags) · [自動ロールバック](./deployment-and-release.md#自動ロールバック-automated-rollback) · [トラフィックシャドーイング](./deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [ゲートウェイルーティングパターン（Gateway Routing）](../backend/api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern)
-
----
-
-## 宣言的リコンシリエーションループ (Declarative Reconciliation Loop)
-
-実環境の現在状態を継続的に監視し、宣言された理想状態との差分を検出してべき等な修復処理を繰り返し適用することで、システムを意図した状態へ収束させる制御ループ。
-
-**プロンプト例:**
-
-```text
-Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等な宣言的リコンシリエーションループ（Declarative Reconciliation Loop）を実装し、クラウドAPIの一時的エラー時は指数バックオフでリキューするOperatorを書いてください。
-```
-
-**タグ:** `devops` `kubernetes` `gitops` `automation`
-
-**関連用語:** [GitOps](./deployment-and-release.md#gitops) · [インフラドリフト検知](./deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [リーダー選出（Leader Election）](../backend/concurrency-resilience.md#リーダー選出leader-election-leader-election) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
+**関連用語:** [カナリアリリース](./deployment-and-release.md#カナリアリリース-canary-release) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [サーキットブレーカー](../backend/api-design.md#サーキットブレーカー-circuit-breaker)
 
 ---
 
@@ -277,39 +189,7 @@ Goと `controller-runtime` を用いて、`TenantDatabase` CRD向けのべき等
 
 **タグ:** `devops` `deployment` `availability` `zero-downtime`
 
-**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [DDLロックキュー増幅](../backend/database-modeling.md#ddlロックキュー増幅-ddl-lock-queue-amplification) · [ジオードパターン（Geode Pattern）](../backend/system-architecture.md#ジオードパターンgeode-pattern-geode-pattern) · [仮想パッチとエッジ補償統制](../security/hardening-and-supply-chain.md#仮想パッチとエッジ補償統制-virtual-patching-compensating-edge-controls) · [インクリメンタル静的再生成（ISR）](../frontend/rendering-and-architecture.md#インクリメンタル静的再生成isr-incremental-static-regeneration-isr) · [Service Workerキャッシュ戦略](../frontend/rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies)
-
----
-
-## Helmチャートテンプレート化 (Helm Chart Templating)
-
-パラメータ化されたKubernetesマニフェストをバージョン管理されたHelmチャートとしてパッケージ化し、`values.schema.json` で設定値を検証することで複数クラスタへ一貫した展開を行う手法。
-
-**プロンプト例:**
-
-```text
-APIサービス向けに本番品質のHelmチャート（Helm Chart Templating）を作成してください。`_helpers.tpl` の共通ラベル定義、イメージダイジェストとリソース指定を必須化する `values.schema.json`、および `helm template` の検証を含めてください。
-```
-
-**タグ:** `devops` `kubernetes` `packaging` `deployment`
-
-**関連用語:** [Kustomizeオーバーレイ](./deployment-and-release.md#kustomizeオーバーレイ-kustomize-overlays) · [GitOps](./deployment-and-release.md#gitops)
-
----
-
-## Kustomizeオーバーレイ (Kustomize Overlays)
-
-テンプレート構文を使わずに共通の `base/` マニフェストへ `dev`・`staging`・`prod` などの環境別パッチを階層的に重ね合わせるKubernetes設定管理手法。
-
-**プロンプト例:**
-
-```text
-重複したKubernetes YAMLディレクトリをKustomizeオーバーレイ（Kustomize Overlays）に再構成してください。共通のDeployment/Serviceを `k8s/base/` に置き、`k8s/overlays/staging` と `k8s/overlays/prod` でレプリカ数・Ingressホスト・リソース差分をパッチ適用してください。
-```
-
-**タグ:** `devops` `kubernetes` `gitops` `configuration`
-
-**関連用語:** [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [GitOps](./deployment-and-release.md#gitops)
+**関連用語:** [ローリングアップデート](./deployment-and-release.md#ローリングアップデート-rolling-update) · [ブルーグリーンデプロイメント](./deployment-and-release.md#ブルーグリーンデプロイメント-blue-green-deployment) · [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [グレースフルシャットダウン](../backend/concurrency-resilience.md#グレースフルシャットダウン-graceful-shutdown) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation) · [DDLロックキュー増幅](../backend/database-modeling.md#ddlロックキュー増幅-ddl-lock-queue-amplification) · [Service Workerキャッシュ戦略](../frontend/rendering-and-architecture.md#service-workerキャッシュ戦略-service-worker-caching-strategies)
 
 ---
 
@@ -325,7 +205,7 @@ APIサービス向けに本番品質のHelmチャート（Helm Chart Templating�
 
 **タグ:** `devops` `twelve-factor` `configuration` `release-management`
 
-**関連用語:** [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [ランタイムシークレット注入](../security/cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
+**関連用語:** [ビルドワン・デプロイエブリウェア（成果物昇格）](./ci-cd-pipelines.md#ビルドワンデプロイエブリウェア成果物昇格-build-once-promote-everywhere) · [ランタイムシークレット注入](../security/cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [クライアントバンドルおよびイメージ層へのシークレット漏洩](../security/failure-modes-and-anti-patterns.md#クライアントバンドルおよびイメージ層へのシークレット漏洩-secrets-leakage-in-client-bundles-image-layers) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [ゼロダウンタイムシークレットローテーション](../security/cryptography-and-secrets.md#ゼロダウンタイムシークレットローテーション-zero-downtime-secret-rotation)
 
 ---
 
@@ -341,7 +221,7 @@ DB・キャッシュ・メッセージキュー・SMTP・オブジェクトス�
 
 **タグ:** `devops` `twelve-factor` `architecture` `cloud-native`
 
-**関連用語:** [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [ステートレス・シェアナッシングプロセス設計](./containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [動的サービスディスカバリとエンドポイント解決](./containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling) · [外部構成ストアパターン（External Configuration Store）](../backend/system-architecture.md#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern)
+**関連用語:** [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [ステートレス・シェアナッシングプロセス設計](./containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [コネクションプーリング](../backend/database-modeling.md#コネクションプーリング-connection-pooling)
 
 ---
 
@@ -357,7 +237,7 @@ DB・キャッシュ・メッセージキュー・SMTP・オブジェクトス�
 
 **タグ:** `devops` `twelve-factor` `containers` `developer-experience`
 
-**関連用語:** [バッキングサービスのアタッチドリソース化](./deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [一時テストコンテナ（Testcontainers）](../testing/test-doubles-and-isolation.md#一時テストコンテナtestcontainers-ephemeral-containers-testcontainers) · [テストDB方言ギャップ](../testing/failure-modes-and-anti-patterns.md#テストdb方言ギャップ-test-db-dialect-parity-gap) · [エフェメラルプレビュー環境](./deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [データベースサンドボックス](../testing/test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [連鎖テスト（テスト間依存）](../testing/failure-modes-and-anti-patterns.md#連鎖テストテスト間依存-chained-tests-interacting-tests)
+**関連用語:** [バッキングサービスのアタッチドリソース化](./deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources) · [テストDB方言ギャップ](../testing/failure-modes-and-anti-patterns.md#テストdb方言ギャップ-test-db-dialect-parity-gap) · [エフェメラルプレビュー環境](./deployment-and-release.md#エフェメラルプレビュー環境-ephemeral-preview-environment) · [データベースサンドボックス](../testing/test-doubles-and-isolation.md#データベースサンドボックス-database-sandbox) · [連鎖テスト（テスト間依存）](../testing/failure-modes-and-anti-patterns.md#連鎖テストテスト間依存-chained-tests-interacting-tests)
 
 ---
 
@@ -373,20 +253,4 @@ DBマイグレーション、データバックフィル、保守スクリプト
 
 **タグ:** `devops` `twelve-factor` `kubernetes` `deployment`
 
-**関連用語:** [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [Initコンテナ](./containers-and-orchestration.md#initコンテナ-init-container) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)
-
----
-
-## 内部開発者プラットフォーム（プラットフォームエンジニアリング／ゴールデンパス） (Internal Developer Platform (Platform Engineering Golden Paths))
-
-サービス雛形、事前構成済みCI/CD、可観測性、準拠済みIaCモジュールをセルフサービスの「ゴールデンパス」として提供し、プロダクトチームが低レイヤーのクラウド設定を手組みせず安全に本番運用できる仕組み。
-
-**プロンプト例:**
-
-```text
-内部開発者プラットフォーム（Internal Developer Platform）向けにBackstageソフトウェアテンプレートと再利用可能なTerraform/Helmゴールデンパスモジュールを作成し、1フォームからOTel計装・Argo CD GitOps設定・NetworkPolicy・SLOアラート付きの新規マイクロサービスを生成できるようにしてください。
-```
-
-**タグ:** `devops` `platform-engineering` `cloud-native` `developer-experience`
-
-**関連用語:** [GitOps](./deployment-and-release.md#gitops) · [Infrastructure as Code（IaC）](./deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [Helmチャートテンプレート化](./deployment-and-release.md#helmチャートテンプレート化-helm-chart-templating) · [Kubernetes Operatorパターン（CRD＋コントローラー）](./containers-and-orchestration.md#kubernetes-operatorパターンcrdコントローラー-kubernetes-operator-pattern-crd-controller) · [テストハーネス](../testing/test-architecture.md#テストハーネス-test-harness)
+**関連用語:** [拡張・縮小マイグレーション（Expand-and-Contract）](../backend/database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [イミュータブルインフラストラクチャ](./deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure) · [環境変数注入設定（Twelve-Factor Config）](./deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [べき等バックグラウンドジョブとチェックポイント再開](../backend/concurrency-resilience.md#べき等バックグラウンドジョブとチェックポイント再開-idempotent-background-jobs-checkpointing)

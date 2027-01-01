@@ -44,7 +44,6 @@ tags:
 - [Third-Party Facade Pattern](#third-party-facade-pattern)
 - [Import on Interaction](#import-on-interaction)
 - [Import on Visibility](#import-on-visibility)
-- [PRPL Pattern](#prpl-pattern)
 
 ---
 
@@ -60,7 +59,7 @@ Implement optimistic UI for the comment like button: increment the count and fil
 
 **Tags:** `frontend` `state-management` `perceived-performance`
 
-**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Idempotency](../backend/api-design.md#idempotency) · [Undoable Action](../ui-ux/interaction-patterns.md#undoable-action) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Client-Side Prediction](../game-dev/networking.md#client-side-prediction) · [Predicted Outputs](../ai-engineering/llm-integration.md#predicted-outputs) · [Hybrid State Synchronization (Input + Authoritative Correction)](../game-dev/networking.md#hybrid-state-synchronization-input-authoritative-correction)
+**Related Terms:** [Skeleton Screen](../ui-ux/interaction-patterns.md#skeleton-screen) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Idempotency](../backend/api-design.md#idempotency) · [Undoable Action](../ui-ux/interaction-patterns.md#undoable-action) · [Optimistic Locking](../backend/database-modeling.md#optimistic-locking) · [Client-Side Prediction](../game-dev/networking.md#client-side-prediction) · [Hybrid State Synchronization (Input + Authoritative Correction)](../game-dev/networking.md#hybrid-state-synchronization-input-authoritative-correction)
 
 ---
 
@@ -348,7 +347,7 @@ Refactor the slide-over drawer animation from animating `right` and `width` to G
 
 **Tags:** `frontend` `animation` `rendering`
 
-**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [requestAnimationFrame Scheduling](./performance.md#requestanimationframe-scheduling) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Motion Choreography](../ui-ux/information-architecture-and-systems.md#motion-choreography) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling) · [Container Transform Transition](../ui-ux/interaction-patterns.md#container-transform-transition)
+**Related Terms:** [Layout Thrashing](./performance.md#layout-thrashing) · [requestAnimationFrame Scheduling](./performance.md#requestanimationframe-scheduling) · [Micro-interaction](../ui-ux/interaction-patterns.md#micro-interaction) · [Motion Choreography](../ui-ux/information-architecture-and-systems.md#motion-choreography) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling)
 
 ---
 
@@ -396,7 +395,7 @@ Add a `PerformanceObserver` subscribing to `long-animation-frame` entries and co
 
 **Tags:** `frontend` `observability` `core-web-vitals`
 
-**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Main-Thread Yielding (`scheduler.yield()`)](./performance.md#main-thread-yielding-scheduleryield) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](./failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation)
+**Related Terms:** [Interaction to Next Paint (INP) Optimization](./performance.md#interaction-to-next-paint-inp-optimization) · [Main-Thread Yielding (`scheduler.yield()`)](./performance.md#main-thread-yielding-scheduleryield) · [Frame Budget & Flamegraph Profiling](../game-dev/rendering.md#frame-budget-flamegraph-profiling) · [Third-Party Script Main-Thread Hijacking & Frontend SPOF](./failure-modes-and-anti-patterns.md#third-party-script-main-thread-hijacking-frontend-spof)
 
 ---
 
@@ -412,7 +411,7 @@ Configure our edge proxy to emit an HTTP `103 Early Hints` response with `Link` 
 
 **Tags:** `frontend` `network` `loading`
 
-**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [LCP Sub-Parts Breakdown](./performance.md#lcp-sub-parts-breakdown) · [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](../security/web-and-api-defense.md#cross-origin-isolation-coop-coep-corp) · [ETag & Conditional Requests](../backend/api-design.md#etag-conditional-requests) · [Kubernetes Ingress & Gateway API Routing](../devops/containers-and-orchestration.md#kubernetes-ingress-gateway-api-routing)
+**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [LCP Sub-Parts Breakdown](./performance.md#lcp-sub-parts-breakdown) · [Cross-Origin Isolation (`COOP`, `COEP`, `CORP`)](../security/web-and-api-defense.md#cross-origin-isolation-coop-coep-corp) · [ETag & Conditional Requests](../backend/api-design.md#etag-conditional-requests)
 
 ---
 
@@ -493,19 +492,3 @@ Wrap the below-the-fold interactive pricing chart in an import-on-visibility bou
 **Tags:** `frontend` `bundling` `loading`
 
 **Related Terms:** [Code Splitting](./performance.md#code-splitting) · [Intersection Observer](./rendering-and-architecture.md#intersection-observer) · [Import on Interaction](./performance.md#import-on-interaction) · [Progressive Hydration](./rendering-and-architecture.md#progressive-hydration) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
-
----
-
-## PRPL Pattern
-
-A web delivery blueprint—Preload the most important resources, Render the initial route as soon as possible, Pre-cache remaining assets via a Service Worker, and Lazy-load non-critical routes—to achieve fast first loads and instant repeat navigations.
-
-**Prompt Example:**
-
-```text
-Audit our PWA storefront against the PRPL pattern: preload the hero LCP asset and shell bundle, render the initial route with minimal JS, pre-cache secondary route chunks in the Service Worker, and lazy-load checkout modules.
-```
-
-**Tags:** `frontend` `architecture` `loading`
-
-**Related Terms:** [Resource Hints](./performance.md#resource-hints) · [Code Splitting](./performance.md#code-splitting) · [Service Worker Caching Strategies](./rendering-and-architecture.md#service-worker-caching-strategies) · [Critical Rendering Path & Render-Blocking Control](./rendering-and-architecture.md#critical-rendering-path-render-blocking-control) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance) · [Pipeline Artifact & Dependency Caching](../devops/ci-cd-pipelines.md#pipeline-artifact-dependency-caching)

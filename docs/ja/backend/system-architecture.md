@@ -18,14 +18,11 @@ tags:
 
 - [トランザクショナルアウトボックスパターン (Transactional Outbox Pattern)](#トランザクショナルアウトボックスパターン-transactional-outbox-pattern)
 - [トランザクショナルインボックスパターン (Transactional Inbox Pattern)](#トランザクショナルインボックスパターン-transactional-inbox-pattern)
-- [Sagaパターン（オーケストレーション＆コレオグラフィ） (Saga Pattern (Orchestration & Choreography))](#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography)
 - [CQRS（コマンドクエリ責務分離） (CQRS (Command Query Responsibility Segregation))](#cqrsコマンドクエリ責務分離-cqrs-command-query-responsibility-segregation)
 - [イベントソーシング (Event Sourcing)](#イベントソーシング-event-sourcing)
 - [デッドレターキュー（DLQ） (Dead-Letter Queue (DLQ))](#デッドレターキューdlq-dead-letter-queue-dlq)
-- [変更データキャプチャ（CDC） (Change Data Capture (CDC))](#変更データキャプチャcdc-change-data-capture-cdc)
 - [ヘキサゴナルアーキテクチャ（ポート＆アダプター） (Hexagonal Architecture (Ports & Adapters))](#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters)
 - [DDD集約ルートと不変条件境界 (DDD Aggregate Root & Invariant Boundary)](#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary)
-- [ストラングラーフィグパターン (Strangler Fig Pattern)](#ストラングラーフィグパターン-strangler-fig-pattern)
 - [キャッシュアサイド（遅延読み込み） (Cache-Aside (Lazy Loading))](#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)
 - [ライトスルー＆ライトビハインドキャッシュ (Write-Through & Write-Behind Caching)](#ライトスルーライトビハインドキャッシュ-write-through-write-behind-caching)
 - [キャッシュスタンピード対策 (Cache Stampede Prevention)](#キャッシュスタンピード対策-cache-stampede-prevention)
@@ -35,17 +32,9 @@ tags:
 - [At-Least-Once配信とべき等コンシューマー (At-Least-Once Delivery & Idempotent Consumer)](#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
 - [腐敗防止層（Anti-Corruption Layer / ACL） (Anti-Corruption Layer (ACL))](#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl)
 - [二重書き込み不整合アンチパターン（Dual-Write Problem） (Dual-Write Inconsistency Anti-Pattern)](#二重書き込み不整合アンチパターンdual-write-problem-dual-write-inconsistency-anti-pattern)
-- [分散モノリス・アンチパターン (Distributed Monolith Anti-Pattern)](#分散モノリスアンチパターン-distributed-monolith-anti-pattern)
 - [キャッシュ貫通とキャッシュ雪崩 (Cache Penetration & Cache Avalanche)](#キャッシュ貫通とキャッシュ雪崩-cache-penetration-cache-avalanche)
 - [順序逆転イベント配信と古い状態の上書き (Out-of-Order Event Delivery & Stale Overwrite)](#順序逆転イベント配信と古い状態の上書き-out-of-order-event-delivery-stale-overwrite)
-- [アンバサダーパターン（Ambassador Pattern） (Ambassador Pattern)](#アンバサダーパターンambassador-pattern-ambassador-pattern)
 - [クレームチェックパターン（Claim-Check Pattern） (Claim-Check Pattern)](#クレームチェックパターンclaim-check-pattern-claim-check-pattern)
-- [補償トランザクションパターン（Compensating Transaction） (Compensating Transaction Pattern)](#補償トランザクションパターンcompensating-transaction-compensating-transaction-pattern)
-- [コンピューティングリソース統合パターン (Compute Resource Consolidation Pattern)](#コンピューティングリソース統合パターン-compute-resource-consolidation-pattern)
-- [デプロイスタンプパターン（セルベースアーキテクチャ） (Deployment Stamps Pattern)](#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern)
-- [外部構成ストアパターン（External Configuration Store） (External Configuration Store Pattern)](#外部構成ストアパターンexternal-configuration-store-external-configuration-store-pattern)
-- [ジオードパターン（Geode Pattern） (Geode Pattern)](#ジオードパターンgeode-pattern-geode-pattern)
-- [メッセージングブリッジパターン（Messaging Bridge） (Messaging Bridge Pattern)](#メッセージングブリッジパターンmessaging-bridge-messaging-bridge-pattern)
 - [パイプ＆フィルターパターン（Pipes and Filters） (Pipes and Filters Pattern)](#パイプフィルターパターンpipes-and-filters-pipes-and-filters-pattern)
 - [検疫パターン（Quarantine Pattern） (Quarantine Pattern)](#検疫パターンquarantine-pattern-quarantine-pattern)
 
@@ -63,7 +52,7 @@ tags:
 
 **タグ:** `backend` `architecture` `event-driven` `reliability`
 
-**関連用語:** [トランザクショナルインボックスパターン](./system-architecture.md#トランザクショナルインボックスパターン-transactional-inbox-pattern) · [変更データキャプチャ（CDC）](./system-architecture.md#変更データキャプチャcdc-change-data-capture-cdc) · [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked)
+**関連用語:** [トランザクショナルインボックスパターン](./system-architecture.md#トランザクショナルインボックスパターン-transactional-inbox-pattern) · [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked)
 
 ---
 
@@ -83,22 +72,6 @@ tags:
 
 ---
 
-## Sagaパターン（オーケストレーション＆コレオグラフィ） (Saga Pattern (Orchestration & Choreography))
-
-複数サービスにまたがる業務フローをローカル・トランザクションの連鎖として実行し、途中失敗時は明示的な補償トランザクションで整合性を回復する分散トランザクション手法。
-
-**プロンプト例:**
-
-```text
-永続化された状態遷移（`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`）を持つオーケストレーション型チェックアウトSagaを実装し、失敗時にべき等な補償処理（`RELEASE_INVENTORY`・`REFUND_PAYMENT`）を実行してください。
-```
-
-**タグ:** `backend` `architecture` `distributed-systems`
-
-**関連用語:** [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [べき等性](./api-design.md#べき等性-idempotency) · [デッドレターキュー（DLQ）](./system-architecture.md#デッドレターキューdlq-dead-letter-queue-dlq) · [永続エージェント実行（Durable Execution）](../ai-engineering/agent-workflows.md#永続エージェント実行durable-execution-durable-agent-execution)
-
----
-
 ## CQRS（コマンドクエリ責務分離） (CQRS (Command Query Responsibility Segregation))
 
 ビジネス不変条件を担保する書き込みモデル（Command）と検索・表示向けに非正規化した読み取りモデル（Query）を分離し、双方のスキーマ設計とスケール戦略を独立させるアーキテクチャ。
@@ -111,7 +84,7 @@ tags:
 
 **タグ:** `backend` `architecture` `scalability`
 
-**関連用語:** [イベントソーシング](./system-architecture.md#イベントソーシング-event-sourcing) · [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling) · [ダブルバッファ・シミュレーション状態](../game-dev/engine-architecture.md#ダブルバッファシミュレーション状態-double-buffered-simulation-state)
+**関連用語:** [イベントソーシング](./system-architecture.md#イベントソーシング-event-sourcing) · [マテリアライズドビュー](./database-modeling.md#マテリアライズドビュー-materialized-view) · [ダブルバッファ・シミュレーション状態](../game-dev/engine-architecture.md#ダブルバッファシミュレーション状態-double-buffered-simulation-state)
 
 ---
 
@@ -143,23 +116,7 @@ tags:
 
 **タグ:** `backend` `architecture` `messaging` `resilience`
 
-**関連用語:** [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer) · [Sagaパターン（オーケストレーション＆コレオグラフィ）](./system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography)
-
----
-
-## 変更データキャプチャ（CDC） (Change Data Capture (CDC))
-
-DBの先行書き込みログ（WAL/binlog）からコミット済みの行変更をDebezium等でリアルタイム抽出し、ポーリングなしで検索インデックス・キャッシュ・分析基盤へ同期するアーキテクチャ。
-
-**プロンプト例:**
-
-```text
-PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで `outbox_events` テーブルを監視し、Outbox Event Router SMTで変換してKafkaへ配信するCDCパイプライン構成を作成してください。
-```
-
-**タグ:** `backend` `architecture` `database` `event-driven`
-
-**関連用語:** [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [CQRS（コマンドクエリ責務分離）](./system-architecture.md#cqrsコマンドクエリ責務分離-cqrs-command-query-responsibility-segregation) · [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub)
+**関連用語:** [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer)
 
 ---
 
@@ -195,22 +152,6 @@ PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで 
 
 ---
 
-## ストラングラーフィグパターン (Strangler Fig Pattern)
-
-レガシーシステムの前面にルーティング層を置き、機能やエンドポイントを少しずつ新サービスへ移行（シャドートラフィック検証を併用）して安全に旧システムを置き換える段階的刷新手法。
-
-**プロンプト例:**
-
-```text
-レガシーモノリスの前面にストラングラーフィグ型のプロキシルーターを設置し、`/v2/pricing/*` を割合ベースの機能フラグで新サービスへ段階切替しつつ、参照系リクエストのシャドー比較ログを出力してください。
-```
-
-**タグ:** `backend` `architecture` `migration`
-
-**関連用語:** [腐敗防止層（Anti-Corruption Layer / ACL）](./system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl) · [モジュラーモノリス](./system-architecture.md#モジュラーモノリス-modular-monolith) · [拡張・縮小マイグレーション（Expand-and-Contract）](./database-modeling.md#拡張縮小マイグレーションexpand-and-contract-expand-and-contract-migration) · [トラフィックシャドーイング](../devops/deployment-and-release.md#トラフィックシャドーイング-traffic-shadowing) · [カナリアリリース](../devops/deployment-and-release.md#カナリアリリース-canary-release)
-
----
-
 ## キャッシュアサイド（遅延読み込み） (Cache-Aside (Lazy Loading))
 
 アプリが先にキャッシュを参照し、ミス時のみDBから取得してTTL付きで書き戻し、DB更新時には対象キーを明示的に無効化する最も汎用的なキャッシングパターン。
@@ -223,7 +164,7 @@ PostgreSQLのロジカルレプリケーション（`pgoutput`）とDebeziumで 
 
 **タグ:** `backend` `architecture` `caching` `performance`
 
-**関連用語:** [ライトスルー＆ライトビハインドキャッシュ](./system-architecture.md#ライトスルーライトビハインドキャッシュ-write-through-write-behind-caching) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [セマンティックキャッシュ](../ai-engineering/llm-integration.md#セマンティックキャッシュ-semantic-caching) · [Webキャッシュポイズニングとキャッシュデセプション](../security/failure-modes-and-anti-patterns.md#webキャッシュポイズニングとキャッシュデセプション-web-cache-poisoning-cache-deception) · [ステートレス・シェアナッシングプロセス設計](../devops/containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [スティッキーセッション・ローカルディスク状態結合（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#スティッキーセッションローカルディスク状態結合アンチパターン-sticky-session-local-disk-state-coupling-anti-pattern) · [ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）](../ai-engineering/rag-and-retrieval.md#ジャストインタイムコンテキスト取得just-in-time-context-retrieval-just-in-time-context-retrieval) · [インクリメンタル静的再生成（ISR）](../frontend/rendering-and-architecture.md#インクリメンタル静的再生成isr-incremental-static-regeneration-isr)
+**関連用語:** [ライトスルー＆ライトビハインドキャッシュ](./system-architecture.md#ライトスルーライトビハインドキャッシュ-write-through-write-behind-caching) · [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [Stale-While-Revalidate（SWR）](../frontend/state-and-data-fetching.md#stale-while-revalidateswr-stale-while-revalidate-swr) · [セマンティックキャッシュ](../ai-engineering/llm-integration.md#セマンティックキャッシュ-semantic-caching) · [Webキャッシュポイズニングとキャッシュデセプション](../security/failure-modes-and-anti-patterns.md#webキャッシュポイズニングとキャッシュデセプション-web-cache-poisoning-cache-deception) · [ステートレス・シェアナッシングプロセス設計](../devops/containers-and-orchestration.md#ステートレスシェアナッシングプロセス設計-stateless-share-nothing-process-architecture) · [スティッキーセッション・ローカルディスク状態結合（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#スティッキーセッションローカルディスク状態結合アンチパターン-sticky-session-local-disk-state-coupling-anti-pattern) · [ジャストインタイム・コンテキスト取得（Just-in-Time Context Retrieval）](../ai-engineering/rag-and-retrieval.md#ジャストインタイムコンテキスト取得just-in-time-context-retrieval-just-in-time-context-retrieval)
 
 ---
 
@@ -255,7 +196,7 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 
 **タグ:** `backend` `architecture` `caching` `resilience`
 
-**関連用語:** [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [レート制限](./api-design.md#レート制限-rate-limiting) · [オートスケーラーのサンダリングハードとコールドスタート振動](../devops/failure-modes-and-anti-patterns.md#オートスケーラーのサンダリングハードとコールドスタート振動-autoscaler-thundering-herd-cold-start-oscillation)
+**関連用語:** [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [リクエスト結合（Singleflight）](./api-design.md#リクエスト結合singleflight-request-coalescing-singleflight) · [レート制限](./api-design.md#レート制限-rate-limiting)
 
 ---
 
@@ -271,7 +212,7 @@ Redisキャッシュラッパーにキャッシュスタンピード対策を組
 
 **タグ:** `backend` `architecture` `maintainability`
 
-**関連用語:** [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](./system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [協調的単体テスト（Sociable Unit Test）](../testing/test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [コンポーネントテスト](../testing/test-architecture.md#コンポーネントテスト-component-test)
+**関連用語:** [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](./system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [協調的単体テスト（Sociable Unit Test）](../testing/test-architecture.md#協調的単体テストsociable-unit-test-sociable-unit-test) · [コンポーネントテスト](../testing/test-architecture.md#コンポーネントテスト-component-test)
 
 ---
 
@@ -303,7 +244,7 @@ PDF生成ワーカーを競合コンシューマーパターン対応にリフ�
 
 **タグ:** `backend` `architecture` `messaging` `scalability`
 
-**関連用語:** [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub) · [デッドレターキュー（DLQ）](./system-architecture.md#デッドレターキューdlq-dead-letter-queue-dlq) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa) · [バッチ推論API](../ai-engineering/llm-integration.md#バッチ推論api-batch-inference-api)
+**関連用語:** [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub) · [デッドレターキュー（DLQ）](./system-architecture.md#デッドレターキューdlq-dead-letter-queue-dlq) · [悲観的ロック（FOR UPDATE / SKIP LOCKED）](./database-modeling.md#悲観的ロックfor-update-skip-locked-pessimistic-locking-for-update-skip-locked) · [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [バッチ推論API](../ai-engineering/llm-integration.md#バッチ推論api-batch-inference-api)
 
 ---
 
@@ -335,7 +276,7 @@ SQS/KafkaコンシューマーのAt-Least-Once安全性を監査し、DBコミ�
 
 **タグ:** `backend` `architecture` `domain-modeling`
 
-**関連用語:** [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](./system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [自己初期化フェイク](../testing/test-doubles-and-isolation.md#自己初期化フェイク-self-initializing-fake)
+**関連用語:** [ヘキサゴナルアーキテクチャ（ポート＆アダプター）](./system-architecture.md#ヘキサゴナルアーキテクチャポートアダプター-hexagonal-architecture-ports-adapters) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [自己初期化フェイク](../testing/test-doubles-and-isolation.md#自己初期化フェイク-self-initializing-fake)
 
 ---
 
@@ -351,23 +292,7 @@ PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストア�
 
 **タグ:** `backend` `architecture` `distributed-systems` `anti-pattern`
 
-**関連用語:** [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [変更データキャプチャ（CDC）](./system-architecture.md#変更データキャプチャcdc-change-data-capture-cdc) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [Sagaパターン（オーケストレーション＆コレオグラフィ）](./system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography)
-
----
-
-## 分散モノリス・アンチパターン (Distributed Monolith Anti-Pattern)
-
-ネットワーク越しにマイクロサービスへ分割したにもかかわらず、同期RPCの連鎖・共有DBテーブル・一斉リリースで密結合したままの状態。独立デプロイの利点を得られず分散システムの遅延と障害コストだけを背負う。
-
-**プロンプト例:**
-
-```text
-`orders`・`pricing`・`inventory` 間の分散モノリス結合を解消してください。共有テーブルへのクロスサービスSQL結合を廃止し、同期RPCチェーンをドメインイベント化するか、密結合モジュールをモジュラーモノリスへ統合してください。
-```
-
-**タグ:** `backend` `architecture` `microservices` `anti-pattern`
-
-**関連用語:** [モジュラーモノリス](./system-architecture.md#モジュラーモノリス-modular-monolith) · [DDD集約ルートと不変条件境界](./system-architecture.md#ddd集約ルートと不変条件境界-ddd-aggregate-root-invariant-boundary) · [腐敗防止層（Anti-Corruption Layer / ACL）](./system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern)
+**関連用語:** [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading)
 
 ---
 
@@ -383,7 +308,7 @@ PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストア�
 
 **タグ:** `backend` `caching` `resilience` `failure-mode`
 
-**関連用語:** [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [レート制限](./api-design.md#レート制限-rate-limiting) · [オートスケーラーのサンダリングハードとコールドスタート振動](../devops/failure-modes-and-anti-patterns.md#オートスケーラーのサンダリングハードとコールドスタート振動-autoscaler-thundering-herd-cold-start-oscillation) · [セマンティックキャッシュ誤ヒット（False Hit）](../ai-engineering/failure-modes-and-anti-patterns.md#セマンティックキャッシュ誤ヒットfalse-hit-semantic-cache-false-hit)
+**関連用語:** [キャッシュスタンピード対策](./system-architecture.md#キャッシュスタンピード対策-cache-stampede-prevention) · [キャッシュアサイド（遅延読み込み）](./system-architecture.md#キャッシュアサイド遅延読み込み-cache-aside-lazy-loading) · [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [レート制限](./api-design.md#レート制限-rate-limiting) · [セマンティックキャッシュ誤ヒット（False Hit）](../ai-engineering/failure-modes-and-anti-patterns.md#セマンティックキャッシュ誤ヒットfalse-hit-semantic-cache-false-hit)
 
 ---
 
@@ -403,22 +328,6 @@ PostgreSQLとKafka、DBとElasticsearchなど2つの独立した状態ストア�
 
 ---
 
-## アンバサダーパターン（Ambassador Pattern） (Ambassador Pattern)
-
-リトライ・サーキットブレーカー・mTLS・サービスディスカバリ・テレメトリといったアウトバウンド通信の関心事を同一ホスト上の別プロセスプロキシへ委譲し、レガシーや多言語サービスに一貫した耐障害性を付与するパターン。
-
-**プロンプト例:**
-
-```text
-レガシーなPHP課金ワーカーの横にEnvoyアンバサダープロキシを配置し、PHPコードを変更せずに決済API向け通信へmTLS・503時の指数バックオフリトライ・OpenTelemetryトレースを自動適用してください。
-```
-
-**タグ:** `backend` `architecture` `resilience` `distributed-systems`
-
-**関連用語:** [サイドカーパターン](../devops/containers-and-orchestration.md#サイドカーパターン-sidecar-pattern) · [サーキットブレーカー](./api-design.md#サーキットブレーカー-circuit-breaker) · [ジッター付き指数バックオフ](./concurrency-resilience.md#ジッター付き指数バックオフ-exponential-backoff-with-jitter) · [ゲートウェイオフロードパターン（Gateway Offloading）](./api-design.md#ゲートウェイオフロードパターンgateway-offloading-gateway-offloading-pattern) · [腐敗防止層（Anti-Corruption Layer / ACL）](./system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl) · [サービスメッシュ（コントロールプレーン／データプレーン）](../devops/containers-and-orchestration.md#サービスメッシュコントロールプレーンデータプレーン-service-mesh-control-plane-data-plane)
-
----
-
 ## クレームチェックパターン（Claim-Check Pattern） (Claim-Check Pattern)
 
 巨大なメッセージペイロードを外部オブジェクトストレージへ保存し、メッセージブローカーには軽量な参照トークン（引換券）のみを流すことで、ブローカーの容量制限エラーとコンシューマーのメモリ肥大化を防ぐパターン。
@@ -432,102 +341,6 @@ PDF請求書パイプラインにクレームチェックパターンを適用�
 **タグ:** `backend` `architecture` `event-driven` `performance`
 
 **関連用語:** [バレーキーパターン（Valet Key）](./api-design.md#バレーキーパターンvalet-key-valet-key-pattern) · [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub) · [競合コンシューマーパターン（Competing Consumers）](./system-architecture.md#競合コンシューマーパターンcompeting-consumers-competing-consumers-pattern) · [キューベース負荷平準化パターン（Queue-Based Load Leveling）](./concurrency-resilience.md#キューベース負荷平準化パターンqueue-based-load-leveling-queue-based-load-leveling-pattern) · [無制限レスポンスとペイロード増幅](./api-design.md#無制限レスポンスとペイロード増幅-unbounded-collection-payload-amplification) · [安全なファイルアップロード検証とサンドボックス化](../security/web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [KMSを用いたエンベロープ暗号化](../security/cryptography-and-secrets.md#kmsを用いたエンベロープ暗号化-envelope-encryption-with-kms) · [アーティファクト参照渡し（Artifact Pass-by-Reference）](../ai-engineering/agent-workflows.md#アーティファクト参照渡しartifact-pass-by-reference-artifact-pass-by-reference)
-
----
-
-## 補償トランザクションパターン（Compensating Transaction） (Compensating Transaction Pattern)
-
-結果整合性の分散処理で途中失敗した際、ACIDロールバックに頼らず明示的かつべき等な逆方向の業務処理で既コミット済みの影響を打ち消し、元の操作と取消履歴を不変の監査ログとして残すパターン。
-
-**プロンプト例:**
-
-```text
-航空券＋ホテル予約フローにべき等な補償トランザクションを実装してください。発券成功後にホテル確定が失敗した場合、`REFUND_REVERSAL` 仕訳を記録した上で元の `booking_id` を使い航空キャンセルAPIを呼び出してください。
-```
-
-**タグ:** `backend` `architecture` `distributed-systems` `reliability`
-
-**関連用語:** [Sagaパターン（オーケストレーション＆コレオグラフィ）](./system-architecture.md#sagaパターンオーケストレーションコレオグラフィ-saga-pattern-orchestration-choreography) · [スケジューラー・エージェント・スーパーバイザーパターン](./concurrency-resilience.md#スケジューラーエージェントスーパーバイザーパターン-scheduler-agent-supervisor-pattern) · [べき等性](./api-design.md#べき等性-idempotency) · [追記専用監査ログテーブル](./database-modeling.md#追記専用監査ログテーブル-append-only-audit-log) · [複式簿記レジャーモデリング](./database-modeling.md#複式簿記レジャーモデリング-double-entry-ledger-modeling)
-
----
-
-## コンピューティングリソース統合パターン (Compute Resource Consolidation Pattern)
-
-稼働率の低い複数のバックグラウンド処理や補完的なタスクを単一の計算ユニットへ同居させ、内部ワーカープールで障害分離を維持しつつアイドルコスト・コールドスタート・ネットワーク直列化 overhead を削減するパターン。
-
-**プロンプト例:**
-
-```text
-低トラフィックな5つの定期実行マイクロサービスにコンピューティングリソース統合を適用してください。1つのワーカーデプロイメントへ統合しつつ、ジョブ別の並列数上限プールとPrometheusメトリクスで障害分離を維持してください。
-```
-
-**タグ:** `backend` `architecture` `performance`
-
-**関連用語:** [モジュラーモノリス](./system-architecture.md#モジュラーモノリス-modular-monolith) · [分散モノリス・アンチパターン](./system-architecture.md#分散モノリスアンチパターン-distributed-monolith-anti-pattern) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [有界ワーカープール（セマフォ並列制御）](./concurrency-resilience.md#有界ワーカープールセマフォ並列制御-bounded-worker-pool-semaphore-concurrency) · [リソースリクエストとリミット](../devops/containers-and-orchestration.md#リソースリクエストとリミット-resource-requests-and-limits) · [Horizontal Pod Autoscaler（HPA）](../devops/containers-and-orchestration.md#horizontal-pod-autoscalerhpa-horizontal-pod-autoscaler-hpa)
-
----
-
-## デプロイスタンプパターン（セルベースアーキテクチャ） (Deployment Stamps Pattern)
-
-アプリケーションスタック一式の独立した複製（スタンプ／セル）を複数展開し、それぞれが上限付きのテナント群や特定リージョンを担当することで、単一クラスタの限界突破・データレジデンシ対応・障害影響範囲の局所化を実現するパターン。
-
-**プロンプト例:**
-
-```text
-B2B SaaS向けにデプロイスタンプ（セルベース）構成を設計してください。各スタンプに独立したAPIクラスタ・キュー・Postgresを配置して上限500テナントに制限し、前段のグローバルなテナント対スタンプルーティング表で振り分けてください。
-```
-
-**タグ:** `backend` `architecture` `scalability` `distributed-systems`
-
-**関連用語:** [マルチテナント分離](../security/authentication-and-access-control.md#マルチテナント分離-multi-tenant-isolation) · [水平シャーディングパターン](./database-modeling.md#水平シャーディングパターン-horizontal-sharding-pattern) · [ジオードパターン（Geode Pattern）](./system-architecture.md#ジオードパターンgeode-pattern-geode-pattern) · [バルクヘッド分離パターン（Bulkhead）](./concurrency-resilience.md#バルクヘッド分離パターンbulkhead-bulkhead-isolation-pattern) · [ゲートウェイルーティングパターン（Gateway Routing）](./api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [Infrastructure as Code（IaC）](../devops/deployment-and-release.md#infrastructure-as-codeiac-infrastructure-as-code-iac) · [イミュータブルインフラストラクチャ](../devops/deployment-and-release.md#イミュータブルインフラストラクチャ-immutable-infrastructure)
-
----
-
-## 外部構成ストアパターン（External Configuration Store） (External Configuration Store Pattern)
-
-非シークレットの実行時設定をデプロイパッケージから切り離し、バージョン管理された中央構成ストアへ外出ししてローカルキャッシュと動的リロードを組み合わせることで、再ビルド・再デプロイなしに全インスタンスへ設定反映するパターン。
-
-**プロンプト例:**
-
-```text
-ハードコードされたタイムアウトやレート制限閾値を外部構成ストアへ移行してください。起動時にバージョン付きJSON設定を読み込み、30秒ごとにスキーマ検証付きで動的更新しつつ、ストア障害時は直前の正常キャッシュへフォールバックしてください。
-```
-
-**タグ:** `backend` `architecture` `reliability`
-
-**関連用語:** [フィーチャーフラグ](../devops/deployment-and-release.md#フィーチャーフラグ-feature-flags) · [ランタイムシークレット注入](../security/cryptography-and-secrets.md#ランタイムシークレット注入-runtime-secrets-injection) · [スノーフレークサーバーと設定ドリフト（アンチパターン）](../devops/failure-modes-and-anti-patterns.md#スノーフレークサーバーと設定ドリフトアンチパターン-snowflake-server-configuration-drift-anti-pattern) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment) · [環境変数注入設定（Twelve-Factor Config）](../devops/deployment-and-release.md#環境変数注入設定twelve-factor-config-environment-injected-configuration-12-factor-config) · [インフラドリフト検知](../devops/deployment-and-release.md#インフラドリフト検知-infrastructure-drift-detection) · [バッキングサービスのアタッチドリソース化](../devops/deployment-and-release.md#バッキングサービスのアタッチドリソース化-backing-services-as-attached-resources)
-
----
-
-## ジオードパターン（Geode Pattern） (Geode Pattern)
-
-ステートレスなバックエンドを地理的に分散した複数のアクティブ-アクティブノード（ジオード）へ配置し、グローバルレプリケーションDBで支えることで、全ユーザーを最寄りリージョンから低遅延で処理し単一リージョン障害時も無停止を維持するパターン。
-
-**プロンプト例:**
-
-```text
-`us-east`・`eu-west`・`ap-northeast` に跨るアクティブ-アクティブのジオード構成を設計してください。Anycast/GeoDNSで最寄りのステートレスAPIジオードへ誘導し、明示的な競合解決ルールを持つマルチリージョンDBで永続化してください。
-```
-
-**タグ:** `backend` `architecture` `distributed-systems` `scalability`
-
-**関連用語:** [デプロイスタンプパターン（セルベースアーキテクチャ）](./system-architecture.md#デプロイスタンプパターンセルベースアーキテクチャ-deployment-stamps-pattern) · [水平シャーディングパターン](./database-modeling.md#水平シャーディングパターン-horizontal-sharding-pattern) · [リードレプリカルーティングと遅延対策](./database-modeling.md#リードレプリカルーティングと遅延対策-read-replica-routing-lag-handling) · [ゲートウェイルーティングパターン（Gateway Routing）](./api-design.md#ゲートウェイルーティングパターンgateway-routing-gateway-routing-pattern) · [動的サービスディスカバリとエンドポイント解決](../devops/containers-and-orchestration.md#動的サービスディスカバリとエンドポイント解決-dynamic-service-discovery-endpoint-resolution) · [ゼロダウンタイムデプロイメント](../devops/deployment-and-release.md#ゼロダウンタイムデプロイメント-zero-downtime-deployment)
-
----
-
-## メッセージングブリッジパターン（Messaging Bridge） (Messaging Bridge Pattern)
-
-互換性のないメッセージブローカー（レガシーJMSとクラウドKafka/SQSなど）間を専用ブリッジで接続し、エンベロープ・スキーマ・ACKセマンティクスを変換しつつべき等性とループ防止を担保するパターン。
-
-**プロンプト例:**
-
-```text
-レガシーなRabbitMQ注文ExchangeとKafkaの `orders.v2` を繋ぐメッセージングブリッジを実装してください。ヘッダーとAvroスキーマを変換し、Kafkaの送信確定後にのみRabbitMQへACKを返し、`x-bridge-origin` ヘッダーでループを防止してください。
-```
-
-**タグ:** `backend` `architecture` `event-driven` `distributed-systems`
-
-**関連用語:** [腐敗防止層（Anti-Corruption Layer / ACL）](./system-architecture.md#腐敗防止層anti-corruption-layer-acl-anti-corruption-layer-acl) · [ストラングラーフィグパターン](./system-architecture.md#ストラングラーフィグパターン-strangler-fig-pattern) · [トランザクショナルアウトボックスパターン](./system-architecture.md#トランザクショナルアウトボックスパターン-transactional-outbox-pattern) · [At-Least-Once配信とべき等コンシューマー](./system-architecture.md#at-least-once配信とべき等コンシューマー-at-least-once-delivery-idempotent-consumer) · [イベント駆動ファンアウト（Pub/Sub）](./system-architecture.md#イベント駆動ファンアウトpubsub-event-driven-fan-out-pubsub)
 
 ---
 
@@ -559,4 +372,4 @@ B2B SaaS向けにデプロイスタンプ（セルベース）構成を設計し
 
 **タグ:** `backend` `architecture` `security` `reliability`
 
-**関連用語:** [安全なファイルアップロード検証とサンドボックス化](../security/web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [バレーキーパターン（Valet Key）](./api-design.md#バレーキーパターンvalet-key-valet-key-pattern) · [多層防御（Defense in Depth）](../security/hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [パイプ＆フィルターパターン（Pipes and Filters）](./system-architecture.md#パイプフィルターパターンpipes-and-filters-pipes-and-filters-pattern) · [サーバー側ドキュメント・メディアレンダラーのサンドボックス化](../security/hardening-and-supply-chain.md#サーバー側ドキュメントメディアレンダラーのサンドボックス化-server-side-document-media-renderer-sandboxing) · [Zip Slipと展開爆弾（Decompression Bomb）](../security/failure-modes-and-anti-patterns.md#zip-slipと展開爆弾decompression-bomb-zip-slip-decompression-bombs) · [データおよびモデルポイズニング（OWASP LLM04）](../ai-engineering/failure-modes-and-anti-patterns.md#データおよびモデルポイズニングowasp-llm04-data-model-poisoning-owasp-llm04)
+**関連用語:** [安全なファイルアップロード検証とサンドボックス化](../security/web-and-api-defense.md#安全なファイルアップロード検証とサンドボックス化-secure-file-upload-validation-sandboxing) · [信頼できないコードのサンドボックス実行](../security/hardening-and-supply-chain.md#信頼できないコードのサンドボックス実行-sandboxed-untrusted-code-execution) · [バレーキーパターン（Valet Key）](./api-design.md#バレーキーパターンvalet-key-valet-key-pattern) · [多層防御（Defense in Depth）](../security/hardening-and-supply-chain.md#多層防御defense-in-depth-defense-in-depth) · [パイプ＆フィルターパターン（Pipes and Filters）](./system-architecture.md#パイプフィルターパターンpipes-and-filters-pipes-and-filters-pattern) · [サーバー側ドキュメント・メディアレンダラーのサンドボックス化](../security/hardening-and-supply-chain.md#サーバー側ドキュメントメディアレンダラーのサンドボックス化-server-side-document-media-renderer-sandboxing) · [Zip Slipと展開爆弾（Decompression Bomb）](../security/failure-modes-and-anti-patterns.md#zip-slipと展開爆弾decompression-bomb-zip-slip-decompression-bombs)

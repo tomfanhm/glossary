@@ -211,7 +211,7 @@ tags:
 
 **タグ:** `frontend` `performance` `data-fetching`
 
-**関連用語:** [リクエスト重複排除](./state-and-data-fetching.md#リクエスト重複排除-request-deduplication) · [Suspense境界](./rendering-and-architecture.md#suspense境界-suspense-boundary) · [投機的プリフェッチ](./performance.md#投機的プリフェッチ-speculative-prefetching) · [ゲートウェイ集約パターン（Gateway Aggregation）](../backend/api-design.md#ゲートウェイ集約パターンgateway-aggregation-gateway-aggregation-pattern)
+**関連用語:** [リクエスト重複排除](./state-and-data-fetching.md#リクエスト重複排除-request-deduplication) · [投機的プリフェッチ](./performance.md#投機的プリフェッチ-speculative-prefetching)
 
 ---
 
@@ -291,7 +291,7 @@ API契約と共有できる宣言的スキーマ（Zod/Valibot等）でフォー
 
 **タグ:** `frontend` `browser-api` `state-management`
 
-**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [安全でない `postMessage` オリジン検証](../security/failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling) · [デバイスバインドセッション資格情報（DBSC）](../security/authentication-and-access-control.md#デバイスバインドセッション資格情報dbsc-device-bound-session-credentials-dbsc)
+**関連用語:** [IndexedDBローカル永続化](./state-and-data-fetching.md#indexeddbローカル永続化-indexeddb-local-persistence) · [リスナー・購読のクリーンアップ](./performance.md#リスナー購読のクリーンアップ-subscription-listener-cleanup) · [PKCE（Proof Key for Code Exchange）](../security/authentication-and-access-control.md#pkceproof-key-for-code-exchange-pkce-proof-key-for-code-exchange) · [安全でない `postMessage` オリジン検証](../security/failure-modes-and-anti-patterns.md#安全でない-postmessage-オリジン検証-insecure-postmessage-origin-handling)
 
 ---
 

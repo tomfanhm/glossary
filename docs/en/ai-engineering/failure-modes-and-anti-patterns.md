@@ -37,7 +37,6 @@ tags:
 - [Excessive Agency (OWASP LLM06)](#excessive-agency-owasp-llm06)
 - [System Prompt Leakage (OWASP LLM07)](#system-prompt-leakage-owasp-llm07)
 - [Unbounded Consumption & Denial of Wallet (OWASP LLM10)](#unbounded-consumption-denial-of-wallet-owasp-llm10)
-- [Data & Model Poisoning (OWASP LLM04)](#data-model-poisoning-owasp-llm04)
 - [LLM Supply Chain Vulnerabilities (OWASP LLM03)](#llm-supply-chain-vulnerabilities-owasp-llm03)
 - [Premature Completion & One-Shotting Anti-Pattern](#premature-completion-one-shotting-anti-pattern)
 
@@ -71,7 +70,7 @@ Eliminate prompt cache busting in `buildSystemPrompt`: move the current UTC time
 
 **Tags:** `ai-engineering` `performance` `cost` `anti-pattern`
 
-**Related Terms:** [Prompt Caching](./llm-integration.md#prompt-caching) · [KV Cache](./llm-integration.md#kv-cache) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft)
+**Related Terms:** [Prompt Caching](./llm-integration.md#prompt-caching) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft)
 
 ---
 
@@ -167,7 +166,7 @@ Eliminate the confused deputy vulnerability in our support agent: replace the sh
 
 **Tags:** `ai-engineering` `agents` `security` `failure-mode`
 
-**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Confused Deputy Problem](../security/failure-modes-and-anti-patterns.md#confused-deputy-problem) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla) · [OAuth 2.0 Token Exchange (RFC 8693)](../security/authentication-and-access-control.md#oauth-20-token-exchange-rfc-8693)
+**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Confused Deputy Problem](../security/failure-modes-and-anti-patterns.md#confused-deputy-problem) · [Broken Function Level Authorization (BFLA)](../security/failure-modes-and-anti-patterns.md#broken-function-level-authorization-bfla)
 
 ---
 
@@ -215,7 +214,7 @@ Audit our Markdown/PDF ingestion pipeline for chunk boundary information splitti
 
 **Tags:** `ai-engineering` `rag` `chunking` `failure-mode`
 
-**Related Terms:** [Semantic Chunking](./rag-and-retrieval.md#semantic-chunking) · [Parent-Document Retrieval](./rag-and-retrieval.md#parent-document-retrieval) · [Late Chunking](./rag-and-retrieval.md#late-chunking) · [Contextual Retrieval](./rag-and-retrieval.md#contextual-retrieval)
+**Related Terms:** [Semantic Chunking](./rag-and-retrieval.md#semantic-chunking) · [Parent-Document Retrieval](./rag-and-retrieval.md#parent-document-retrieval) · [Contextual Retrieval](./rag-and-retrieval.md#contextual-retrieval)
 
 ---
 
@@ -247,7 +246,7 @@ Mitigate stale index skew in our knowledge-base indexer: consume change-data-cap
 
 **Tags:** `ai-engineering` `rag` `data-consistency` `failure-mode`
 
-**Related Terms:** [Embedding Drift & Index Re-indexing](./rag-and-retrieval.md#embedding-drift-index-re-indexing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval) · [Change Data Capture (CDC)](../backend/system-architecture.md#change-data-capture-cdc) · [Read Replica Routing & Lag Handling](../backend/database-modeling.md#read-replica-routing-lag-handling)
+**Related Terms:** [Embedding Drift & Index Re-indexing](./rag-and-retrieval.md#embedding-drift-index-re-indexing) · [ACL-Aware Retrieval](./rag-and-retrieval.md#acl-aware-retrieval)
 
 ---
 
@@ -295,7 +294,7 @@ Prevent prompt overfitting in `evals/`: split our dataset into a dev set for pro
 
 **Tags:** `ai-engineering` `evaluation` `anti-pattern`
 
-**Related Terms:** [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd) · [Shadow Evaluation](./evaluation-and-guardrails.md#shadow-evaluation)
+**Related Terms:** [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [Eval-Gated CI/CD](./evaluation-and-guardrails.md#eval-gated-cicd)
 
 ---
 
@@ -327,7 +326,7 @@ Prevent unbounded agentic fan-out in our orchestrator: enforce a shared per-requ
 
 **Tags:** `ai-engineering` `agents` `cost` `failure-mode`
 
-**Related Terms:** [Token Budgeting](./llm-integration.md#token-budgeting) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Retry Budget](../backend/concurrency-resilience.md#retry-budget) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Metastable Failure & Retry Amplification](../devops/failure-modes-and-anti-patterns.md#metastable-failure-retry-amplification) · [Bulkhead Isolation Pattern](../backend/concurrency-resilience.md#bulkhead-isolation-pattern)
+**Related Terms:** [Token Budgeting](./llm-integration.md#token-budgeting) · [Loop Guard & Step Budget](./agent-workflows.md#loop-guard-step-budget) · [Orchestrator-Workers Pattern](./agent-workflows.md#orchestrator-workers-pattern) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Bulkhead Isolation Pattern](../backend/concurrency-resilience.md#bulkhead-isolation-pattern)
 
 ---
 
@@ -343,7 +342,7 @@ Audit our support agent for OWASP LLM06 Excessive Agency: split the monolithic d
 
 **Tags:** `ai-engineering` `security` `agents` `failure-modes`
 
-**Related Terms:** [Confused Deputy in Agent Tooling](./failure-modes-and-anti-patterns.md#confused-deputy-in-agent-tooling) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization) · [OAuth 2.0 Token Exchange (RFC 8693)](../security/authentication-and-access-control.md#oauth-20-token-exchange-rfc-8693)
+**Related Terms:** [Confused Deputy in Agent Tooling](./failure-modes-and-anti-patterns.md#confused-deputy-in-agent-tooling) · [Human-in-the-Loop (HITL) Approval](./agent-workflows.md#human-in-the-loop-hitl-approval) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Principle of Least Privilege](../security/hardening-and-supply-chain.md#principle-of-least-privilege) · [Fail-Closed Authorization](../security/authentication-and-access-control.md#fail-closed-authorization)
 
 ---
 
@@ -375,23 +374,7 @@ Protect our public AI chat endpoint against OWASP LLM10 Denial of Wallet: enforc
 
 **Tags:** `ai-engineering` `security` `cost` `failure-modes`
 
-**Related Terms:** [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [GraphQL Depth & Complexity Limiting](../security/web-and-api-defense.md#graphql-depth-complexity-limiting) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits)
-
----
-
-## Data & Model Poisoning (OWASP LLM04)
-
-Malicious or accidental contamination of pre-training corpora, fine-tuning datasets, or RAG knowledge bases that plants backdoors, sleeper triggers, or targeted factual corruption into model outputs.
-
-**Prompt Example:**
-
-```text
-Add data-poisoning defenses to our fine-tuning and RAG ingestion pipelines: require cryptographic provenance checks on training datasets, quarantine untrusted user-submitted documents before indexing, and run trigger-sensitivity evals before promoting any fine-tuned checkpoint.
-```
-
-**Tags:** `ai-engineering` `security` `data` `failure-modes`
-
-**Related Terms:** [Indirect Prompt Injection](./evaluation-and-guardrails.md#indirect-prompt-injection) · [Vector & Embedding Weaknesses (OWASP LLM08)](./rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08) · [Golden Evaluation Dataset](./evaluation-and-guardrails.md#golden-evaluation-dataset) · [STRIDE Threat Modeling](../security/hardening-and-supply-chain.md#stride-threat-modeling) · [Tamper-Evident Audit Logging](../security/hardening-and-supply-chain.md#tamper-evident-audit-logging) · [Quarantine Pattern](../backend/system-architecture.md#quarantine-pattern)
+**Related Terms:** [Unbounded Agentic Fan-Out (Token & Cost Explosion)](./failure-modes-and-anti-patterns.md#unbounded-agentic-fan-out-token-cost-explosion) · [Token Budgeting](./llm-integration.md#token-budgeting) · [Rate Limiting](../backend/api-design.md#rate-limiting)
 
 ---
 
@@ -407,7 +390,7 @@ Harden our ML deployment pipeline against OWASP LLM03 Supply Chain Vulnerabiliti
 
 **Tags:** `ai-engineering` `security` `architecture` `failure-modes`
 
-**Related Terms:** [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Software Bill of Materials (SBOM)](../security/hardening-and-supply-chain.md#software-bill-of-materials-sbom) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Artifact Signing](../devops/ci-cd-pipelines.md#artifact-signing) · [Image Digest Pinning](../devops/containers-and-orchestration.md#image-digest-pinning)
+**Related Terms:** [Model Context Protocol (MCP)](./agent-workflows.md#model-context-protocol-mcp) · [Tool Execution Sandboxing](./agent-workflows.md#tool-execution-sandboxing) · [Strict Lockfile & Hash Pinning](../security/hardening-and-supply-chain.md#strict-lockfile-hash-pinning) · [Image Digest Pinning](../devops/containers-and-orchestration.md#image-digest-pinning)
 
 ---
 

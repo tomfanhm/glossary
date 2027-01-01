@@ -18,14 +18,11 @@ tags:
 
 - [Transactional Outbox Pattern](#transactional-outbox-pattern)
 - [Transactional Inbox Pattern](#transactional-inbox-pattern)
-- [Saga Pattern (Orchestration & Choreography)](#saga-pattern-orchestration-choreography)
 - [CQRS (Command Query Responsibility Segregation)](#cqrs-command-query-responsibility-segregation)
 - [Event Sourcing](#event-sourcing)
 - [Dead-Letter Queue (DLQ)](#dead-letter-queue-dlq)
-- [Change Data Capture (CDC)](#change-data-capture-cdc)
 - [Hexagonal Architecture (Ports & Adapters)](#hexagonal-architecture-ports-adapters)
 - [DDD Aggregate Root & Invariant Boundary](#ddd-aggregate-root-invariant-boundary)
-- [Strangler Fig Pattern](#strangler-fig-pattern)
 - [Cache-Aside (Lazy Loading)](#cache-aside-lazy-loading)
 - [Write-Through & Write-Behind Caching](#write-through-write-behind-caching)
 - [Cache Stampede Prevention](#cache-stampede-prevention)
@@ -35,17 +32,9 @@ tags:
 - [At-Least-Once Delivery & Idempotent Consumer](#at-least-once-delivery-idempotent-consumer)
 - [Anti-Corruption Layer (ACL)](#anti-corruption-layer-acl)
 - [Dual-Write Inconsistency Anti-Pattern](#dual-write-inconsistency-anti-pattern)
-- [Distributed Monolith Anti-Pattern](#distributed-monolith-anti-pattern)
 - [Cache Penetration & Cache Avalanche](#cache-penetration-cache-avalanche)
 - [Out-of-Order Event Delivery & Stale Overwrite](#out-of-order-event-delivery-stale-overwrite)
-- [Ambassador Pattern](#ambassador-pattern)
 - [Claim-Check Pattern](#claim-check-pattern)
-- [Compensating Transaction Pattern](#compensating-transaction-pattern)
-- [Compute Resource Consolidation Pattern](#compute-resource-consolidation-pattern)
-- [Deployment Stamps Pattern](#deployment-stamps-pattern)
-- [External Configuration Store Pattern](#external-configuration-store-pattern)
-- [Geode Pattern](#geode-pattern)
-- [Messaging Bridge Pattern](#messaging-bridge-pattern)
 - [Pipes and Filters Pattern](#pipes-and-filters-pattern)
 - [Quarantine Pattern](#quarantine-pattern)
 
@@ -63,7 +52,7 @@ Implement the transactional outbox pattern for order placement: insert the order
 
 **Tags:** `backend` `architecture` `event-driven` `reliability`
 
-**Related Terms:** [Transactional Inbox Pattern](./system-architecture.md#transactional-inbox-pattern) · [Change Data Capture (CDC)](./system-architecture.md#change-data-capture-cdc) · [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked)
+**Related Terms:** [Transactional Inbox Pattern](./system-architecture.md#transactional-inbox-pattern) · [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked)
 
 ---
 
@@ -83,22 +72,6 @@ Add a transactional inbox to the billing event consumer: insert `(message_id, co
 
 ---
 
-## Saga Pattern (Orchestration & Choreography)
-
-Coordinate multi-service business workflows as a sequence of local transactions where each step defines an explicit compensating action to undo prior effects if a downstream step fails.
-
-**Prompt Example:**
-
-```text
-Implement an orchestrated Checkout Saga with persisted state transitions (`RESERVE_INVENTORY` -> `CAPTURE_PAYMENT` -> `CREATE_SHIPMENT`) and idempotent compensating actions (`RELEASE_INVENTORY`, `REFUND_PAYMENT`) on failure.
-```
-
-**Tags:** `backend` `architecture` `distributed-systems`
-
-**Related Terms:** [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Idempotency](./api-design.md#idempotency) · [Dead-Letter Queue (DLQ)](./system-architecture.md#dead-letter-queue-dlq) · [Durable Agent Execution](../ai-engineering/agent-workflows.md#durable-agent-execution)
-
----
-
 ## CQRS (Command Query Responsibility Segregation)
 
 Separate write models (commands enforcing business invariants on normalized tables) from read models (denormalized projections optimized for specific queries), allowing independent scaling and schema design.
@@ -111,7 +84,7 @@ Refactor the order service using CQRS: keep normalized write repositories for `P
 
 **Tags:** `backend` `architecture` `scalability`
 
-**Related Terms:** [Event Sourcing](./system-architecture.md#event-sourcing) · [Materialized View](./database-modeling.md#materialized-view) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Double-Buffered Simulation State](../game-dev/engine-architecture.md#double-buffered-simulation-state)
+**Related Terms:** [Event Sourcing](./system-architecture.md#event-sourcing) · [Materialized View](./database-modeling.md#materialized-view) · [Double-Buffered Simulation State](../game-dev/engine-architecture.md#double-buffered-simulation-state)
 
 ---
 
@@ -143,23 +116,7 @@ Configure the `order-events` consumer to route messages to `order-events.dlq` af
 
 **Tags:** `backend` `architecture` `messaging` `resilience`
 
-**Related Terms:** [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer) · [Saga Pattern (Orchestration & Choreography)](./system-architecture.md#saga-pattern-orchestration-choreography)
-
----
-
-## Change Data Capture (CDC)
-
-Stream committed row-level inserts, updates, and deletes directly from the database write-ahead log (WAL/binlog) via connectors like Debezium into search indexes, caches, or analytics pipelines without polling queries.
-
-**Prompt Example:**
-
-```text
-Design a Debezium PostgreSQL CDC pipeline that tails our `outbox_events` table via logical replication (`pgoutput`), transforms payloads with the Outbox Event Router SMT, and publishes schema-validated events to Kafka.
-```
-
-**Tags:** `backend` `architecture` `database` `event-driven`
-
-**Related Terms:** [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [CQRS (Command Query Responsibility Segregation)](./system-architecture.md#cqrs-command-query-responsibility-segregation) · [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub)
+**Related Terms:** [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer)
 
 ---
 
@@ -195,22 +152,6 @@ Model `Order` as a DDD Aggregate Root that encapsulates `OrderLine` mutations, e
 
 ---
 
-## Strangler Fig Pattern
-
-Incrementally replace a legacy monolith by placing a routing facade in front of it and migrating individual routes or capabilities to new services one slice at a time—often validated with shadow traffic—until the old system can be retired.
-
-**Prompt Example:**
-
-```text
-Set up a Strangler Fig reverse-proxy router in front of the legacy PHP monolith that routes `/v2/pricing/*` to the new Node service behind a percentage feature flag while shadowing read requests to compare responses.
-```
-
-**Tags:** `backend` `architecture` `migration`
-
-**Related Terms:** [Anti-Corruption Layer (ACL)](./system-architecture.md#anti-corruption-layer-acl) · [Modular Monolith](./system-architecture.md#modular-monolith) · [Expand-and-Contract Migration](./database-modeling.md#expand-and-contract-migration) · [Traffic Shadowing](../devops/deployment-and-release.md#traffic-shadowing) · [Canary Release](../devops/deployment-and-release.md#canary-release)
-
----
-
 ## Cache-Aside (Lazy Loading)
 
 Application code checks the cache first, falls back to the database on a miss, populates the cache with a bounded TTL, and explicitly invalidates the cache key after database writes.
@@ -223,7 +164,7 @@ Implement cache-aside for `getProductById(id)` using Redis with a 5-minute TTL p
 
 **Tags:** `backend` `architecture` `caching` `performance`
 
-**Related Terms:** [Write-Through & Write-Behind Caching](./system-architecture.md#write-through-write-behind-caching) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Stale-While-Revalidate (SWR)](../frontend/state-and-data-fetching.md#stale-while-revalidate-swr) · [Semantic Caching](../ai-engineering/llm-integration.md#semantic-caching) · [Web Cache Poisoning & Cache Deception](../security/failure-modes-and-anti-patterns.md#web-cache-poisoning-cache-deception) · [Stateless Share-Nothing Process Architecture](../devops/containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Sticky-Session & Local-Disk State Coupling (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#sticky-session-local-disk-state-coupling-anti-pattern) · [Just-in-Time Context Retrieval](../ai-engineering/rag-and-retrieval.md#just-in-time-context-retrieval) · [Incremental Static Regeneration (ISR)](../frontend/rendering-and-architecture.md#incremental-static-regeneration-isr)
+**Related Terms:** [Write-Through & Write-Behind Caching](./system-architecture.md#write-through-write-behind-caching) · [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Stale-While-Revalidate (SWR)](../frontend/state-and-data-fetching.md#stale-while-revalidate-swr) · [Semantic Caching](../ai-engineering/llm-integration.md#semantic-caching) · [Web Cache Poisoning & Cache Deception](../security/failure-modes-and-anti-patterns.md#web-cache-poisoning-cache-deception) · [Stateless Share-Nothing Process Architecture](../devops/containers-and-orchestration.md#stateless-share-nothing-process-architecture) · [Sticky-Session & Local-Disk State Coupling (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#sticky-session-local-disk-state-coupling-anti-pattern) · [Just-in-Time Context Retrieval](../ai-engineering/rag-and-retrieval.md#just-in-time-context-retrieval)
 
 ---
 
@@ -255,7 +196,7 @@ Harden our Redis cache wrapper against cache stampedes by adding +/-15% TTL jitt
 
 **Tags:** `backend` `architecture` `caching` `resilience`
 
-**Related Terms:** [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Rate Limiting](./api-design.md#rate-limiting) · [Autoscaler Thundering Herd & Cold-Start Oscillation](../devops/failure-modes-and-anti-patterns.md#autoscaler-thundering-herd-cold-start-oscillation)
+**Related Terms:** [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Request Coalescing (Singleflight)](./api-design.md#request-coalescing-singleflight) · [Rate Limiting](./api-design.md#rate-limiting)
 
 ---
 
@@ -271,7 +212,7 @@ Organize `src/modules/{billing,inventory,orders}` as a modular monolith where cr
 
 **Tags:** `backend` `architecture` `maintainability`
 
-**Related Terms:** [Hexagonal Architecture (Ports & Adapters)](./system-architecture.md#hexagonal-architecture-ports-adapters) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern) · [Sociable Unit Test](../testing/test-architecture.md#sociable-unit-test) · [Component Test](../testing/test-architecture.md#component-test)
+**Related Terms:** [Hexagonal Architecture (Ports & Adapters)](./system-architecture.md#hexagonal-architecture-ports-adapters) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Sociable Unit Test](../testing/test-architecture.md#sociable-unit-test) · [Component Test](../testing/test-architecture.md#component-test)
 
 ---
 
@@ -303,7 +244,7 @@ Refactor the PDF-generation worker for the competing consumers pattern with conf
 
 **Tags:** `backend` `architecture` `messaging` `scalability`
 
-**Related Terms:** [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub) · [Dead-Letter Queue (DLQ)](./system-architecture.md#dead-letter-queue-dlq) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa) · [Batch Inference API](../ai-engineering/llm-integration.md#batch-inference-api)
+**Related Terms:** [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub) · [Dead-Letter Queue (DLQ)](./system-architecture.md#dead-letter-queue-dlq) · [Pessimistic Locking (FOR UPDATE / SKIP LOCKED)](./database-modeling.md#pessimistic-locking-for-update-skip-locked) · [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Batch Inference API](../ai-engineering/llm-integration.md#batch-inference-api)
 
 ---
 
@@ -335,7 +276,7 @@ Create an Anti-Corruption Layer in `integrations/erp/acl.ts` that validates and 
 
 **Tags:** `backend` `architecture` `domain-modeling`
 
-**Related Terms:** [Hexagonal Architecture (Ports & Adapters)](./system-architecture.md#hexagonal-architecture-ports-adapters) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Self-Initializing Fake](../testing/test-doubles-and-isolation.md#self-initializing-fake)
+**Related Terms:** [Hexagonal Architecture (Ports & Adapters)](./system-architecture.md#hexagonal-architecture-ports-adapters) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Self-Initializing Fake](../testing/test-doubles-and-isolation.md#self-initializing-fake)
 
 ---
 
@@ -351,23 +292,7 @@ Audit `CheckoutService` for the dual-write inconsistency anti-pattern: remove th
 
 **Tags:** `backend` `architecture` `distributed-systems` `anti-pattern`
 
-**Related Terms:** [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Change Data Capture (CDC)](./system-architecture.md#change-data-capture-cdc) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Saga Pattern (Orchestration & Choreography)](./system-architecture.md#saga-pattern-orchestration-choreography)
-
----
-
-## Distributed Monolith Anti-Pattern
-
-Splitting a system into network-separated microservices that remain tightly coupled through synchronous RPC call chains, shared database tables, or lockstep releases—paying full distributed-systems latency and failure costs without independent deployability.
-
-**Prompt Example:**
-
-```text
-Refactor our `orders`, `pricing`, and `inventory` services to eliminate distributed monolith coupling: stop cross-service SQL joins against shared tables, replace synchronous RPC fan-out with domain events, or consolidate tightly coupled modules into a modular monolith.
-```
-
-**Tags:** `backend` `architecture` `microservices` `anti-pattern`
-
-**Related Terms:** [Modular Monolith](./system-architecture.md#modular-monolith) · [DDD Aggregate Root & Invariant Boundary](./system-architecture.md#ddd-aggregate-root-invariant-boundary) · [Anti-Corruption Layer (ACL)](./system-architecture.md#anti-corruption-layer-acl) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern)
+**Related Terms:** [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading)
 
 ---
 
@@ -383,7 +308,7 @@ Harden our Redis product cache against cache penetration and cache avalanche: st
 
 **Tags:** `backend` `caching` `resilience` `failure-mode`
 
-**Related Terms:** [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Rate Limiting](./api-design.md#rate-limiting) · [Autoscaler Thundering Herd & Cold-Start Oscillation](../devops/failure-modes-and-anti-patterns.md#autoscaler-thundering-herd-cold-start-oscillation) · [Semantic Cache False Hit](../ai-engineering/failure-modes-and-anti-patterns.md#semantic-cache-false-hit)
+**Related Terms:** [Cache Stampede Prevention](./system-architecture.md#cache-stampede-prevention) · [Cache-Aside (Lazy Loading)](./system-architecture.md#cache-aside-lazy-loading) · [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Rate Limiting](./api-design.md#rate-limiting) · [Semantic Cache False Hit](../ai-engineering/failure-modes-and-anti-patterns.md#semantic-cache-false-hit)
 
 ---
 
@@ -403,22 +328,6 @@ Protect our order projection consumer from out-of-order event delivery and stale
 
 ---
 
-## Ambassador Pattern
-
-Offload outbound network concerns—such as retries, circuit breaking, mTLS, service discovery, and telemetry—into a co-located out-of-process proxy helper so legacy or polyglot services gain consistent resilience without language-specific SDKs.
-
-**Prompt Example:**
-
-```text
-Add an Envoy ambassador proxy alongside our legacy PHP billing worker so all outbound calls to the payment API automatically get mTLS, exponential backoff retries on 503s, and OpenTelemetry tracing without modifying PHP code.
-```
-
-**Tags:** `backend` `architecture` `resilience` `distributed-systems`
-
-**Related Terms:** [Sidecar Pattern](../devops/containers-and-orchestration.md#sidecar-pattern) · [Circuit Breaker](./api-design.md#circuit-breaker) · [Exponential Backoff with Jitter](./concurrency-resilience.md#exponential-backoff-with-jitter) · [Gateway Offloading Pattern](./api-design.md#gateway-offloading-pattern) · [Anti-Corruption Layer (ACL)](./system-architecture.md#anti-corruption-layer-acl) · [Service Mesh (Control Plane & Data Plane)](../devops/containers-and-orchestration.md#service-mesh-control-plane-data-plane)
-
----
-
 ## Claim-Check Pattern
 
 Store oversized message payloads in an external blob or object store and publish only a lightweight reference token (the claim check) through the message broker, preventing broker size-limit failures and consumer memory bloat.
@@ -432,102 +341,6 @@ Apply the claim-check pattern to our PDF invoice pipeline: upload the raw PDF to
 **Tags:** `backend` `architecture` `event-driven` `performance`
 
 **Related Terms:** [Valet Key Pattern](./api-design.md#valet-key-pattern) · [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub) · [Competing Consumers Pattern](./system-architecture.md#competing-consumers-pattern) · [Queue-Based Load Leveling Pattern](./concurrency-resilience.md#queue-based-load-leveling-pattern) · [Unbounded Collection & Payload Amplification](./api-design.md#unbounded-collection-payload-amplification) · [Secure File Upload Validation & Sandboxing](../security/web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [Envelope Encryption with KMS](../security/cryptography-and-secrets.md#envelope-encryption-with-kms) · [Artifact Pass-by-Reference](../ai-engineering/agent-workflows.md#artifact-pass-by-reference)
-
----
-
-## Compensating Transaction Pattern
-
-Undo previously committed steps of an eventually consistent distributed operation by executing explicit, idempotent inverse business actions rather than relying on ACID rollbacks, while preserving an immutable audit trail of both the original and reversal steps.
-
-**Prompt Example:**
-
-```text
-Implement idempotent compensating transactions for our flight-and-hotel booking workflow: if hotel confirmation fails after flight ticketing succeeds, record a `REFUND_REVERSAL` ledger entry and call the airline cancellation API with the original `booking_id`.
-```
-
-**Tags:** `backend` `architecture` `distributed-systems` `reliability`
-
-**Related Terms:** [Saga Pattern (Orchestration & Choreography)](./system-architecture.md#saga-pattern-orchestration-choreography) · [Scheduler Agent Supervisor Pattern](./concurrency-resilience.md#scheduler-agent-supervisor-pattern) · [Idempotency](./api-design.md#idempotency) · [Append-Only Audit Log](./database-modeling.md#append-only-audit-log) · [Double-Entry Ledger Modeling](./database-modeling.md#double-entry-ledger-modeling)
-
----
-
-## Compute Resource Consolidation Pattern
-
-Co-locate multiple low-utilization or complementary background tasks within a single compute unit or process to cut idle infrastructure costs, cold-start overhead, and network serialization while isolating failure domains with internal worker pools.
-
-**Prompt Example:**
-
-```text
-Apply compute resource consolidation to our five low-volume cron microservices: merge them into a single worker deployment with separate bounded concurrency pools and per-job Prometheus metrics so we cut idle pod overhead without losing fault isolation.
-```
-
-**Tags:** `backend` `architecture` `performance`
-
-**Related Terms:** [Modular Monolith](./system-architecture.md#modular-monolith) · [Distributed Monolith Anti-Pattern](./system-architecture.md#distributed-monolith-anti-pattern) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Bounded Worker Pool (Semaphore Concurrency)](./concurrency-resilience.md#bounded-worker-pool-semaphore-concurrency) · [Resource Requests and Limits](../devops/containers-and-orchestration.md#resource-requests-and-limits) · [Horizontal Pod Autoscaler (HPA)](../devops/containers-and-orchestration.md#horizontal-pod-autoscaler-hpa)
-
----
-
-## Deployment Stamps Pattern
-
-Replicate independent, self-contained copies (stamps or cells) of an entire application stack—each serving a bounded subset of tenants or regions—to scale horizontally past single-cluster limits, satisfy data residency, and cap blast radius.
-
-**Prompt Example:**
-
-```text
-Design a deployment stamps (cell-based) architecture for our B2B SaaS: provision each stamp with its own API cluster, queue, and Postgres instance capped at 500 tenants, fronted by a global tenant-to-stamp routing table.
-```
-
-**Tags:** `backend` `architecture` `scalability` `distributed-systems`
-
-**Related Terms:** [Multi-Tenant Isolation](../security/authentication-and-access-control.md#multi-tenant-isolation) · [Horizontal Sharding Pattern](./database-modeling.md#horizontal-sharding-pattern) · [Geode Pattern](./system-architecture.md#geode-pattern) · [Bulkhead Isolation Pattern](./concurrency-resilience.md#bulkhead-isolation-pattern) · [Gateway Routing Pattern](./api-design.md#gateway-routing-pattern) · [Infrastructure as Code (IaC)](../devops/deployment-and-release.md#infrastructure-as-code-iac) · [Immutable Infrastructure](../devops/deployment-and-release.md#immutable-infrastructure)
-
----
-
-## External Configuration Store Pattern
-
-Move non-secret runtime configuration out of application deployment packages into a centralized, versioned configuration store with local caching and live reload so settings update across fleets without rebuilding or redeploying binaries.
-
-**Prompt Example:**
-
-```text
-Migrate hardcoded timeout and rate-limit thresholds to an external configuration store: load versioned JSON config at startup, watch for push/poll updates every 30s with schema validation, and fall back to the last-known-good local cache if the store is unreachable.
-```
-
-**Tags:** `backend` `architecture` `reliability`
-
-**Related Terms:** [Feature Flags](../devops/deployment-and-release.md#feature-flags) · [Runtime Secrets Injection](../security/cryptography-and-secrets.md#runtime-secrets-injection) · [Snowflake Server & Configuration Drift (Anti-Pattern)](../devops/failure-modes-and-anti-patterns.md#snowflake-server-configuration-drift-anti-pattern) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Environment-Injected Configuration (12-Factor Config)](../devops/deployment-and-release.md#environment-injected-configuration-12-factor-config) · [Infrastructure Drift Detection](../devops/deployment-and-release.md#infrastructure-drift-detection) · [Backing Services as Attached Resources](../devops/deployment-and-release.md#backing-services-as-attached-resources)
-
----
-
-## Geode Pattern
-
-Deploy stateless backend services into geographically distributed active-active nodes (geodes) backed by a globally replicated data store so every user request is served from the nearest region with low latency and zero single-region failover downtime.
-
-**Prompt Example:**
-
-```text
-Design an active-active geode architecture across `us-east`, `eu-west`, and `ap-northeast`: route users via Anycast/GeoDNS to the nearest stateless API geode backed by a multi-region replicated database with explicit conflict-resolution rules.
-```
-
-**Tags:** `backend` `architecture` `distributed-systems` `scalability`
-
-**Related Terms:** [Deployment Stamps Pattern](./system-architecture.md#deployment-stamps-pattern) · [Horizontal Sharding Pattern](./database-modeling.md#horizontal-sharding-pattern) · [Read Replica Routing & Lag Handling](./database-modeling.md#read-replica-routing-lag-handling) · [Gateway Routing Pattern](./api-design.md#gateway-routing-pattern) · [Dynamic Service Discovery & Endpoint Resolution](../devops/containers-and-orchestration.md#dynamic-service-discovery-endpoint-resolution) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment)
-
----
-
-## Messaging Bridge Pattern
-
-Connect disparate systems running on incompatible message brokers (such as legacy JMS and cloud Kafka or SQS) using a dedicated bridge component that translates envelopes, schemas, and acknowledgment semantics while preserving idempotency and loop prevention.
-
-**Prompt Example:**
-
-```text
-Build a messaging bridge between our legacy RabbitMQ order exchange and Kafka `orders.v2`: translate headers and Avro schemas, commit RabbitMQ acks only after Kafka producer confirmation, and stamp a `x-bridge-origin` header to prevent echo loops.
-```
-
-**Tags:** `backend` `architecture` `event-driven` `distributed-systems`
-
-**Related Terms:** [Anti-Corruption Layer (ACL)](./system-architecture.md#anti-corruption-layer-acl) · [Strangler Fig Pattern](./system-architecture.md#strangler-fig-pattern) · [Transactional Outbox Pattern](./system-architecture.md#transactional-outbox-pattern) · [At-Least-Once Delivery & Idempotent Consumer](./system-architecture.md#at-least-once-delivery-idempotent-consumer) · [Event-Driven Fan-Out (Pub/Sub)](./system-architecture.md#event-driven-fan-out-pubsub)
 
 ---
 
@@ -559,4 +372,4 @@ Implement the quarantine pattern for user document uploads: land pre-signed uplo
 
 **Tags:** `backend` `architecture` `security` `reliability`
 
-**Related Terms:** [Secure File Upload Validation & Sandboxing](../security/web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Valet Key Pattern](./api-design.md#valet-key-pattern) · [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth) · [Pipes and Filters Pattern](./system-architecture.md#pipes-and-filters-pattern) · [Server-Side Document & Media Renderer Sandboxing](../security/hardening-and-supply-chain.md#server-side-document-media-renderer-sandboxing) · [Zip Slip & Decompression Bombs](../security/failure-modes-and-anti-patterns.md#zip-slip-decompression-bombs) · [Data & Model Poisoning (OWASP LLM04)](../ai-engineering/failure-modes-and-anti-patterns.md#data-model-poisoning-owasp-llm04)
+**Related Terms:** [Secure File Upload Validation & Sandboxing](../security/web-and-api-defense.md#secure-file-upload-validation-sandboxing) · [Sandboxed Untrusted Code Execution](../security/hardening-and-supply-chain.md#sandboxed-untrusted-code-execution) · [Valet Key Pattern](./api-design.md#valet-key-pattern) · [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth) · [Pipes and Filters Pattern](./system-architecture.md#pipes-and-filters-pattern) · [Server-Side Document & Media Renderer Sandboxing](../security/hardening-and-supply-chain.md#server-side-document-media-renderer-sandboxing) · [Zip Slip & Decompression Bombs](../security/failure-modes-and-anti-patterns.md#zip-slip-decompression-bombs)

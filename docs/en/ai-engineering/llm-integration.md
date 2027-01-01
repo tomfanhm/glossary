@@ -22,23 +22,17 @@ tags:
 - [Semantic Caching](#semantic-caching)
 - [Model Routing](#model-routing)
 - [LLM Fallback Chain](#llm-fallback-chain)
-- [Speculative Decoding](#speculative-decoding)
 - [Token Budgeting](#token-budgeting)
 - [Context Compaction](#context-compaction)
 - [Lost in the Middle](#lost-in-the-middle)
 - [Token Streaming](#token-streaming)
 - [Time to First Token (TTFT)](#time-to-first-token-ttft)
-- [KV Cache](#kv-cache)
 - [Batch Inference API](#batch-inference-api)
 - [Logprobs](#logprobs)
 - [Sampling Parameters](#sampling-parameters)
 - [Instruction Hierarchy](#instruction-hierarchy)
-- [Model Distillation](#model-distillation)
-- [Predicted Outputs](#predicted-outputs)
 - [Reasoning Effort Tuning](#reasoning-effort-tuning)
 - [Structured Refusal Handling](#structured-refusal-handling)
-- [Reinforcement Fine-Tuning (RFT)](#reinforcement-fine-tuning-rft)
-- [Direct Preference Optimization (DPO)](#direct-preference-optimization-dpo)
 - [Deterministic Logic Offloading](#deterministic-logic-offloading)
 
 ---
@@ -87,7 +81,7 @@ Restructure the prompt builder for prompt caching by placing static system rules
 
 **Tags:** `ai-engineering` `llm` `performance` `cost`
 
-**Related Terms:** [KV Cache](./llm-integration.md#kv-cache) · [Semantic Caching](./llm-integration.md#semantic-caching) · [Token Budgeting](./llm-integration.md#token-budgeting)
+**Related Terms:** [Semantic Caching](./llm-integration.md#semantic-caching) · [Token Budgeting](./llm-integration.md#token-budgeting)
 
 ---
 
@@ -119,7 +113,7 @@ Implement a model routing layer that uses a lightweight classifier to send simpl
 
 **Tags:** `ai-engineering` `llm` `architecture` `cost`
 
-**Related Terms:** [LLM Fallback Chain](./llm-integration.md#llm-fallback-chain) · [Semantic Caching](./llm-integration.md#semantic-caching) · [Model Distillation](./llm-integration.md#model-distillation)
+**Related Terms:** [LLM Fallback Chain](./llm-integration.md#llm-fallback-chain) · [Semantic Caching](./llm-integration.md#semantic-caching)
 
 ---
 
@@ -136,22 +130,6 @@ Wrap the chat completion client in an LLM fallback chain that retries transient 
 **Tags:** `ai-engineering` `llm` `resilience`
 
 **Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Circuit Breaker](../backend/api-design.md#circuit-breaker) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Exponential Backoff with Jitter](../backend/concurrency-resilience.md#exponential-backoff-with-jitter) · [Graceful Degradation & Fallback](../backend/concurrency-resilience.md#graceful-degradation-fallback)
-
----
-
-## Speculative Decoding
-
-Accelerate autoregressive generation by having a small draft model propose several tokens ahead and letting the large target model verify them in a single parallel forward pass without changing output distribution.
-
-**Prompt Example:**
-
-```text
-Enable speculative decoding in our self-hosted inference deployment using a 1B draft model paired with the 70B target model, and benchmark tokens-per-second on code-editing workloads.
-```
-
-**Tags:** `ai-engineering` `llm` `inference` `performance`
-
-**Related Terms:** [KV Cache](./llm-integration.md#kv-cache) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft)
 
 ---
 
@@ -231,23 +209,7 @@ Instrument our LLM gateway to emit p50, p95, and p99 Time to First Token (TTFT) 
 
 **Tags:** `ai-engineering` `llm` `performance` `metrics`
 
-**Related Terms:** [Token Streaming](./llm-integration.md#token-streaming) · [Prompt Caching](./llm-integration.md#prompt-caching) · [Speculative Decoding](./llm-integration.md#speculative-decoding) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Service Level Indicator (SLI)](../devops/observability-and-sre.md#service-level-indicator-sli) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
-
----
-
-## KV Cache
-
-Transformer inference memory buffer storing previously computed Key and Value attention tensors so autoregressive decoding avoids recomputing prior tokens at every step.
-
-**Prompt Example:**
-
-```text
-Configure our vLLM deployment with prefix caching and PagedAttention KV cache sizing (`gpu-memory-utilization=0.9`) to maximize concurrent long-context sessions without out-of-memory evictions.
-```
-
-**Tags:** `ai-engineering` `llm` `inference` `performance`
-
-**Related Terms:** [Prompt Caching](./llm-integration.md#prompt-caching) · [Speculative Decoding](./llm-integration.md#speculative-decoding)
+**Related Terms:** [Token Streaming](./llm-integration.md#token-streaming) · [Prompt Caching](./llm-integration.md#prompt-caching) · [Latency Histogram Percentiles (p50/p95/p99)](../devops/observability-and-sre.md#latency-histogram-percentiles-p50p95p99) · [Doherty Threshold](../ui-ux/ux-psychology.md#doherty-threshold)
 
 ---
 
@@ -263,7 +225,7 @@ Move the nightly product catalog enrichment pipeline off synchronous completions
 
 **Tags:** `ai-engineering` `llm` `cost` `architecture`
 
-**Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Model Distillation](./llm-integration.md#model-distillation) · [Asynchronous Request-Reply (HTTP 202)](../backend/api-design.md#asynchronous-request-reply-http-202) · [Competing Consumers Pattern](../backend/system-architecture.md#competing-consumers-pattern)
+**Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Asynchronous Request-Reply (HTTP 202)](../backend/api-design.md#asynchronous-request-reply-http-202) · [Competing Consumers Pattern](../backend/system-architecture.md#competing-consumers-pattern)
 
 ---
 
@@ -315,38 +277,6 @@ Enforce an explicit instruction hierarchy in the support bot: keep policy rules 
 
 ---
 
-## Model Distillation
-
-Capture high-quality input-output pairs generated by a frontier teacher model (and filtered by automated checks) to fine-tune a smaller, faster, cheaper student model for a specialized production task.
-
-**Prompt Example:**
-
-```text
-Build a model distillation pipeline that logs verified frontier-model outputs for our SQL-generation task, filters them by execution success against the test database, and exports an OpenAI fine-tuning JSONL dataset to train a compact student model.
-```
-
-**Tags:** `ai-engineering` `llm` `fine-tuning` `cost`
-
-**Related Terms:** [Model Routing](./llm-integration.md#model-routing) · [Batch Inference API](./llm-integration.md#batch-inference-api)
-
----
-
-## Predicted Outputs
-
-Pass the known baseline text or code file alongside a generation request so the model's inference engine can validate unchanged spans in parallel and dramatically cut completion latency on localized edits and refactors.
-
-**Prompt Example:**
-
-```text
-Speed up our inline code-fix endpoint using Predicted Outputs: attach the current file contents in the `prediction` parameter when requesting targeted symbol renames, and measure p95 end-to-end latency against standard generation.
-```
-
-**Tags:** `ai-engineering` `llm` `performance`
-
-**Related Terms:** [Speculative Decoding](./llm-integration.md#speculative-decoding) · [Time to First Token (TTFT)](./llm-integration.md#time-to-first-token-ttft) · [Token Streaming](./llm-integration.md#token-streaming) · [Optimistic UI](../frontend/performance.md#optimistic-ui) · [Perceived Performance](../ui-ux/ux-psychology.md#perceived-performance)
-
----
-
 ## Reasoning Effort Tuning
 
 Dynamically configure a reasoning model's internal thinking budget (such as `reasoning_effort` or thinking token limits) per route or task difficulty so routine queries stay fast while complex root-cause analysis gets deep deliberation.
@@ -376,38 +306,6 @@ Update our Structured Outputs wrapper to check `message.refusal` and `finish_rea
 **Tags:** `ai-engineering` `llm` `reliability`
 
 **Related Terms:** [Structured Outputs](./llm-integration.md#structured-outputs) · [Calibrated Abstention](./evaluation-and-guardrails.md#calibrated-abstention) · [Input/Output Guardrails](./evaluation-and-guardrails.md#inputoutput-guardrails) · [Problem Details (RFC 9457)](../backend/api-design.md#problem-details-rfc-9457) · [Actionable Error State](../ui-ux/interaction-patterns.md#actionable-error-state)
-
----
-
-## Reinforcement Fine-Tuning (RFT)
-
-Post-train a reasoning model using programmatic reward graders over verifiable tasks rather than static reference answers, enabling the model to learn domain-specific reasoning chains from relatively small labeled datasets.
-
-**Prompt Example:**
-
-```text
-Prepare a Reinforcement Fine-Tuning (RFT) training job for our compiler-error repair task: pair 300 real failing build prompts with a deterministic Python grader that scores candidate patches by unit-test pass rate and diff minimality.
-```
-
-**Tags:** `ai-engineering` `llm` `fine-tuning`
-
-**Related Terms:** [Model Distillation](./llm-integration.md#model-distillation) · [Tiered Eval Graders (Code, Model, Human)](./evaluation-and-guardrails.md#tiered-eval-graders-code-model-human) · [Direct Preference Optimization (DPO)](./llm-integration.md#direct-preference-optimization-dpo)
-
----
-
-## Direct Preference Optimization (DPO)
-
-Align a model's tone, formatting preferences, or policy boundaries directly from pairs of preferred and rejected completions without training a separate reward model or running unstable reinforcement learning loops.
-
-**Prompt Example:**
-
-```text
-Export a Direct Preference Optimization (DPO) dataset from our human-reviewed support replies—pairing each accepted concise answer (`preferred_output`) against the overly verbose draft (`non_preferred_output`)—and validate JSONL formatting before upload.
-```
-
-**Tags:** `ai-engineering` `llm` `fine-tuning`
-
-**Related Terms:** [Reinforcement Fine-Tuning (RFT)](./llm-integration.md#reinforcement-fine-tuning-rft) · [Model Distillation](./llm-integration.md#model-distillation) · [Pairwise Evaluation](./evaluation-and-guardrails.md#pairwise-evaluation)
 
 ---
 

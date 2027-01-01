@@ -26,7 +26,6 @@ tags:
 - [Information Density](#information-density)
 - [Focal Point](#focal-point)
 - [Elevation Hierarchy](#elevation-hierarchy)
-- [Squint Test](#squint-test)
 - [Figure-Ground Separation](#figure-ground-separation)
 - [Semantic Color System](#semantic-color-system)
 - [Tabular Numerals](#tabular-numerals)
@@ -35,11 +34,9 @@ tags:
 - [Asymmetric Balance](#asymmetric-balance)
 - [UI Chrome Minimization](#ui-chrome-minimization)
 - [Content Priority Reflow](#content-priority-reflow)
-- [Tonal Elevation & Surface Container Roles](#tonal-elevation-surface-container-roles)
 - [Safe Area Insets](#safe-area-insets)
 - [Dynamic Type & Reflow Scaling](#dynamic-type-reflow-scaling)
 - [Translucent Materials & Vibrancy](#translucent-materials-vibrancy)
-- [Supporting Pane Canonical Layout](#supporting-pane-canonical-layout)
 
 ---
 
@@ -55,7 +52,7 @@ Establish a stronger visual hierarchy on the pricing card: make the monthly pric
 
 **Tags:** `visual-design` `layout` `typography`
 
-**Related Terms:** [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [Squint Test](./visual-hierarchy-and-layout.md#squint-test) · [Modular Type Scale](./visual-hierarchy-and-layout.md#modular-type-scale)
+**Related Terms:** [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [Modular Type Scale](./visual-hierarchy-and-layout.md#modular-type-scale)
 
 ---
 
@@ -183,7 +180,7 @@ Give the checkout summary a single focal point: demote 'Apply Coupon' and 'Conti
 
 **Tags:** `visual-design` `hierarchy` `conversion`
 
-**Related Terms:** [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy) · [Squint Test](./visual-hierarchy-and-layout.md#squint-test) · [Above the Fold](./visual-hierarchy-and-layout.md#above-the-fold)
+**Related Terms:** [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy) · [Above the Fold](./visual-hierarchy-and-layout.md#above-the-fold)
 
 ---
 
@@ -203,22 +200,6 @@ Define a 4-tier elevation hierarchy for both light and dark modes: flat canvas a
 
 ---
 
-## Squint Test
-
-Evaluating a layout as if blurred so fine text disappears, verifying whether the primary CTA, section boundaries, and visual grouping remain immediately readable at a glance.
-
-**Prompt Example:**
-
-```text
-Audit this dashboard layout against the squint test: strengthen section headings, unify card background contrast against the canvas, and ensure the primary action still stands out when fine details are ignored.
-```
-
-**Tags:** `visual-design` `critique` `hierarchy`
-
-**Related Terms:** [Visual Hierarchy](./visual-hierarchy-and-layout.md#visual-hierarchy) · [Focal Point](./visual-hierarchy-and-layout.md#focal-point) · [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation)
-
----
-
 ## Figure-Ground Separation
 
 Creating clear tonal or contrast separation between the background canvas (ground) and foreground interactive cards, dialogs, or content blocks (figure) so users never lose spatial orientation.
@@ -231,7 +212,7 @@ Improve figure-ground separation in the workspace UI by shifting the page canvas
 
 **Tags:** `visual-design` `gestalt` `contrast`
 
-**Related Terms:** [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Squint Test](./visual-hierarchy-and-layout.md#squint-test)
+**Related Terms:** [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system)
 
 ---
 
@@ -347,22 +328,6 @@ Design a content priority reflow strategy for the analytics table: keep item nam
 
 ---
 
-## Tonal Elevation & Surface Container Roles
-
-Communicating depth and containment through stepped surface tone tokens (lowest to highest container levels) rather than relying solely on drop shadows—essential in dark themes where shadows vanish against dark backgrounds.
-
-**Prompt Example:**
-
-```text
-Refactor the dark-mode dashboard cards to use tonal elevation and surface container roles: map the page canvas to surfaceContainerLowest, cards to surfaceContainer, and active drawers to surfaceContainerHigh instead of stacking heavy drop shadows.
-```
-
-**Tags:** `visual-design` `color` `design-system`
-
-**Related Terms:** [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [Semantic Color System](./visual-hierarchy-and-layout.md#semantic-color-system) · [Design Tokens](./information-architecture-and-systems.md#design-tokens) · [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Stacking Context Isolation](../frontend/rendering-and-architecture.md#stacking-context-isolation) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support)
-
----
-
 ## Safe Area Insets
 
 Reserving protective margins around display cutouts, rounded corners, and OS home indicators so interactive controls remain unobstructed while full-bleed backgrounds and scrolling lists still extend edge-to-edge.
@@ -408,19 +373,3 @@ Style the floating media toolbar with translucent materials and vibrancy: apply 
 **Tags:** `visual-design` `depth` `accessibility`
 
 **Related Terms:** [Figure-Ground Separation](./visual-hierarchy-and-layout.md#figure-ground-separation) · [Elevation Hierarchy](./visual-hierarchy-and-layout.md#elevation-hierarchy) · [UI Chrome Minimization](./visual-hierarchy-and-layout.md#ui-chrome-minimization) · [Forced Colors & High Contrast Support](../frontend/accessibility-engineering.md#forced-colors-high-contrast-support)
-
----
-
-## Supporting Pane Canonical Layout
-
-A canonical multi-pane layout that allocates roughly two-thirds of a wide viewport to the primary workspace and one-third to a contextual supporting pane (comments, inspector, outline), collapsing the pane into a dismissible sheet on compact screens.
-
-**Prompt Example:**
-
-```text
-Structure the document editor with a supporting pane layout: give the canvas 70% width and the comment/inspector pane 30% width on expanded screens, and collapse the supporting pane into a toggleable bottom sheet below 840px.
-```
-
-**Tags:** `layout` `responsive-design` `information-architecture`
-
-**Related Terms:** [Master-Detail Pattern](./interaction-patterns.md#master-detail-pattern) · [Content Priority Reflow](./visual-hierarchy-and-layout.md#content-priority-reflow) · [Information Density](./visual-hierarchy-and-layout.md#information-density) · [Container Queries](../frontend/rendering-and-architecture.md#container-queries) · [Semantic Landmark Regions](../frontend/accessibility-engineering.md#semantic-landmark-regions)

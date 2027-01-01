@@ -35,7 +35,6 @@ tags:
 - [Frame-Rate-Dependent Gameplay (Uncoupled Delta-Time Anti-Pattern)](#frame-rate-dependent-gameplay-uncoupled-delta-time-anti-pattern)
 - [Progression Softlock & Geometry Out-of-Bounds Clip](#progression-softlock-geometry-out-of-bounds-clip)
 - [Explicit Euler Energy Blowup (Integrator Instability)](#explicit-euler-energy-blowup-integrator-instability)
-- [UDP Amplification & Spoofed-Source Flood](#udp-amplification-spoofed-source-flood)
 
 ---
 
@@ -195,7 +194,7 @@ Eliminate TAA ghosting on animated characters and foliage by outputting per-pixe
 
 **Tags:** `game-dev` `failure-modes` `rendering` `post-processing`
 
-**Related Terms:** [Temporal Anti-Aliasing (TAA)](./rendering.md#temporal-anti-aliasing-taa) · [Post-Processing Stack & Render Targets](./rendering.md#post-processing-stack-render-targets) · [Render Graph (Frame Graph)](./rendering.md#render-graph-frame-graph)
+**Related Terms:** [Temporal Anti-Aliasing (TAA)](./rendering.md#temporal-anti-aliasing-taa) · [Post-Processing Stack & Render Targets](./rendering.md#post-processing-stack-render-targets)
 
 ---
 
@@ -340,19 +339,3 @@ Fix the spring suspension and rope oscillation blowup by replacing explicit Eule
 **Tags:** `game-dev` `failure-modes` `physics` `simulation`
 
 **Related Terms:** [Semi-Implicit (Symplectic) Euler Integration](./physics.md#semi-implicit-symplectic-euler-integration) · [Runge-Kutta 4th-Order (RK4) Integration](./physics.md#runge-kutta-4th-order-rk4-integration) · [Solver Explosion & Deep-Penetration Jitter](./failure-modes.md#solver-explosion-deep-penetration-jitter) · [Fixed Timestep Accumulator](./physics.md#fixed-timestep-accumulator) · [Property-Based Testing (PBT)](../testing/boundary-and-contract-testing.md#property-based-testing-pbt) · [Floating-Point Equality Trap](../testing/failure-modes-and-anti-patterns.md#floating-point-equality-trap)
-
----
-
-## UDP Amplification & Spoofed-Source Flood
-
-A network security failure where a custom UDP game server replies with a larger handshake or server-info packet to a small unauthenticated request—allowing attackers to spoof a victim's IP and abuse the game server as a DDoS reflection amplifier or exhaust server connection slots.
-
-**Prompt Example:**
-
-```text
-Eliminate UDP amplification and connection-slot exhaustion on the game server: reject unauthenticated connection requests smaller than `1200` bytes (forcing client padding larger than any server reply) and validate a stateless challenge token before allocating per-client memory.
-```
-
-**Tags:** `game-dev` `failure-modes` `networking` `security`
-
-**Related Terms:** [UDP Connect Token & Challenge-Response Handshake](./networking.md#udp-connect-token-challenge-response-handshake) · [Authoritative Server Architecture](./networking.md#authoritative-server-architecture) · [Snapshot MTU Fragmentation & Bandwidth Flooding](./failure-modes.md#snapshot-mtu-fragmentation-bandwidth-flooding) · [Proxy Header Spoofing (`X-Forwarded-For` Trust)](../security/failure-modes-and-anti-patterns.md#proxy-header-spoofing-x-forwarded-for-trust) · [Rate Limiting](../backend/api-design.md#rate-limiting) · [Defense in Depth](../security/hardening-and-supply-chain.md#defense-in-depth)

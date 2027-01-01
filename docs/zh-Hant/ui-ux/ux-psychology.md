@@ -22,26 +22,19 @@ tags:
 - [組塊化 (Chunking)](#組塊化-chunking)
 - [辨識優於回憶 (Recognition Over Recall)](#辨識優於回憶-recognition-over-recall)
 - [多爾蒂門檻 (Doherty Threshold)](#多爾蒂門檻-doherty-threshold)
-- [雅各布定律 (Jakob's Law)](#雅各布定律-jakobs-law)
 - [接近性原則 (Law of Proximity)](#接近性原則-law-of-proximity)
 - [共同區域原則 (Law of Common Region)](#共同區域原則-law-of-common-region)
 - [馮·雷斯托夫效應（孤立效應） (Von Restorff Effect)](#馮雷斯托夫效應孤立效應-von-restorff-effect)
-- [峰終定律 (Peak-End Rule)](#峰終定律-peak-end-rule)
 - [蔡格尼克效應 (Zeigarnik Effect)](#蔡格尼克效應-zeigarnik-effect)
-- [特斯勒定律（複雜性守恆定律） (Tesler's Law)](#特斯勒定律複雜性守恆定律-teslers-law)
 - [防呆設計 (Poka-Yoke (Error Prevention))](#防呆設計-poka-yoke-error-prevention)
 - [心智模型對齊 (Mental Model Alignment)](#心智模型對齊-mental-model-alignment)
 - [感知效能 (Perceived Performance)](#感知效能-perceived-performance)
 - [橫幅盲視 (Banner Blindness)](#橫幅盲視-banner-blindness)
 - [選擇過載 (Choice Overload)](#選擇過載-choice-overload)
-- [美感可用性效應 (Aesthetic-Usability Effect)](#美感可用性效應-aesthetic-usability-effect)
 - [目標趨近效應 (Goal-Gradient Effect)](#目標趨近效應-goal-gradient-effect)
 - [序列位置效應 (Serial Position Effect)](#序列位置效應-serial-position-effect)
 - [一致連通法則 (Law of Uniform Connectedness)](#一致連通法則-law-of-uniform-connectedness)
-- [簡潔法則（完形法則） (Law of Prägnanz (Good Figure))](#簡潔法則完形法則-law-of-prägnanz-good-figure)
 - [相似性法則 (Law of Similarity)](#相似性法則-law-of-similarity)
-- [主動使用者悖論 (Paradox of the Active User)](#主動使用者悖論-paradox-of-the-active-user)
-- [米勒定律 (Miller's Law)](#米勒定律-millers-law)
 
 ---
 
@@ -141,22 +134,6 @@ tags:
 
 ---
 
-## 雅各布定律 (Jakob's Law)
-
-使用者大部分時間都在使用其他網站與應用，因此期待你的產品符合既有的慣例；應在核心價值上創新，而非重新發明導覽、搜尋或結帳互動。
-
-**Prompt 範例:**
-
-```text
-請依雅各布定律（Jakob's Law）設計電商標頭：左上角放回首頁的品牌標誌、中央放搜尋框、右上角放帳號與購物車徽章，不要將它們藏在標新立異的放射選單內。
-```
-
-**標籤:** `ux-psychology` `mental-models` `navigation`
-
-**相關術語:** [心智模型對齊](./ux-psychology.md#心智模型對齊-mental-model-alignment) · [可供性](./interaction-patterns.md#可供性-affordance)
-
----
-
 ## 接近性原則 (Law of Proximity)
 
 距離越接近的元素越容易被大腦視為同一群組；透過較緊密的組內間距（如標籤與輸入框 6px）與較寬的組間距（如欄位間 20px），不需邊框即可明確歸屬。
@@ -205,22 +182,6 @@ tags:
 
 ---
 
-## 峰終定律 (Peak-End Rule)
-
-人們對整體體驗的評價高度取決於情緒最高點（峰）與結尾時刻（終）；精心打磨完成畫面、成功確認與錯誤復原流程，能顯著提升整體好感與信任。
-
-**Prompt 範例:**
-
-```text
-請依峰終定律（Peak-End Rule）設計訂單完成頁：呈現俐落的確認微動畫、清楚的預計送達日期摘要、即時收據下載按鈕，以及實用的後續引導卡片。
-```
-
-**標籤:** `ux-psychology` `emotional-design` `onboarding`
-
-**相關術語:** [微互動](./interaction-patterns.md#微互動-micro-interaction) · [可行動錯誤狀態](./interaction-patterns.md#可行動錯誤狀態-actionable-error-state)
-
----
-
 ## 蔡格尼克效應 (Zeigarnik Effect)
 
 人類對尚未完成的任務比已完成的事印象更深且更具完成動力；透過進度條與明確的剩餘步驟清單，可自然引導使用者完成設定流程。
@@ -234,22 +195,6 @@ tags:
 **標籤:** `ux-psychology` `onboarding` `motivation`
 
 **相關術語:** [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding) · [組塊化](./ux-psychology.md#組塊化-chunking)
-
----
-
-## 特斯勒定律（複雜性守恆定律） (Tesler's Law)
-
-任何系統都存在無法徹底消除的固有複雜度，只能決定由誰承擔；應將複雜邏輯吸收進系統的智慧自動化中，而非轉嫁給使用者手動處理。
-
-**Prompt 範例:**
-
-```text
-請依特斯勒定律（Tesler's Law）重設 CSV 匯入流程：不要要求使用者逐欄手動對應與指定日期格式，改由系統自動偵測分隔符號與推斷欄位對應，僅請使用者確認有歧義的欄位。
-```
-
-**標籤:** `ux-psychology` `complexity` `system-design`
-
-**相關術語:** [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load)
 
 ---
 
@@ -281,7 +226,7 @@ tags:
 
 **標籤:** `ux-psychology` `information-architecture` `terminology`
 
-**相關術語:** [雅各布定律](./ux-psychology.md#雅各布定律-jakobs-law) · [辨識優於回憶](./ux-psychology.md#辨識優於回憶-recognition-over-recall)
+**相關術語:** [辨識優於回憶](./ux-psychology.md#辨識優於回憶-recognition-over-recall)
 
 ---
 
@@ -297,7 +242,7 @@ tags:
 
 **標籤:** `ux-psychology` `loading` `feedback`
 
-**相關術語:** [多爾蒂門檻](./ux-psychology.md#多爾蒂門檻-doherty-threshold) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [推測性預取](../frontend/performance.md#推測性預取-speculative-prefetching) · [串流伺服器端渲染（Streaming SSR）](../frontend/rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [LCP 四階段拆解優化](../frontend/performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [第三方元件外觀模式（Facade）](../frontend/performance.md#第三方元件外觀模式facade-third-party-facade-pattern) · [漸進式水合（Progressive Hydration）](../frontend/rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [關鍵渲染路徑與阻塞渲染控制](../frontend/rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [可見時動態載入（Import on Visibility）](../frontend/performance.md#可見時動態載入import-on-visibility-import-on-visibility) · [可恢復性渲染（Resumability）](../frontend/rendering-and-architecture.md#可恢復性渲染resumability-resumability) · [PRPL 效能架構模式](../frontend/performance.md#prpl-效能架構模式-prpl-pattern) · [預測性輸出（Predicted Outputs）](../ai-engineering/llm-integration.md#預測性輸出predicted-outputs-predicted-outputs)
+**相關術語:** [多爾蒂門檻](./ux-psychology.md#多爾蒂門檻-doherty-threshold) · [骨架屏](./interaction-patterns.md#骨架屏-skeleton-screen) · [樂觀 UI](../frontend/performance.md#樂觀-ui-optimistic-ui) · [互動至下次繪製（INP）優化](../frontend/performance.md#互動至下次繪製inp優化-interaction-to-next-paint-inp-optimization) · [推測性預取](../frontend/performance.md#推測性預取-speculative-prefetching) · [串流伺服器端渲染（Streaming SSR）](../frontend/rendering-and-architecture.md#串流伺服器端渲染streaming-ssr-streaming-ssr) · [LCP 四階段拆解優化](../frontend/performance.md#lcp-四階段拆解優化-lcp-sub-parts-breakdown) · [第三方元件外觀模式（Facade）](../frontend/performance.md#第三方元件外觀模式facade-third-party-facade-pattern) · [漸進式水合（Progressive Hydration）](../frontend/rendering-and-architecture.md#漸進式水合progressive-hydration-progressive-hydration) · [關鍵渲染路徑與阻塞渲染控制](../frontend/rendering-and-architecture.md#關鍵渲染路徑與阻塞渲染控制-critical-rendering-path-render-blocking-control) · [可見時動態載入（Import on Visibility）](../frontend/performance.md#可見時動態載入import-on-visibility-import-on-visibility)
 
 ---
 
@@ -330,22 +275,6 @@ tags:
 **標籤:** `ux-psychology` `decision-making` `conversion`
 
 **相關術語:** [希克定律](./ux-psychology.md#希克定律-hicks-law) · [馮·雷斯托夫效應（孤立效應）](./ux-psychology.md#馮雷斯托夫效應孤立效應-von-restorff-effect) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
-
----
-
-## 美感可用性效應 (Aesthetic-Usability Effect)
-
-視覺精緻且協調的介面會讓使用者主觀感到更可信、更易用，對微小摩擦的容忍度也更高；但視覺打磨必須建立在紮實的可用性之上而非掩蓋缺陷。
-
-**Prompt 範例:**
-
-```text
-請運用美感可用性效應（Aesthetic-Usability Effect）打磨開發者入門儀表板：統一圖示線條粗細、精修卡片邊線與留白節奏，並細緻化懸停與聚焦過渡，同時維持高掃視效率。
-```
-
-**標籤:** `ux-psychology` `visual-design` `trust`
-
-**相關術語:** [視覺層級](./visual-hierarchy-and-layout.md#視覺層級-visual-hierarchy) · [微互動](./interaction-patterns.md#微互動-micro-interaction) · [留白空間](./visual-hierarchy-and-layout.md#留白空間-negative-space)
 
 ---
 
@@ -397,22 +326,6 @@ tags:
 
 ---
 
-## 簡潔法則（完形法則） (Law of Prägnanz (Good Figure))
-
-人眼會自動將複雜或模糊的視覺解讀為最簡單、對稱的形態以節省心智耗損；介面圖示、圖表標記與複合元件應採用簡潔明確的幾何形狀，避免繁複裝飾。
-
-**Prompt 範例:**
-
-```text
-請對分析圖表圖例與自訂狀態徽章套用簡潔法則（Law of Prägnanz）：以辨識度高的基礎幾何形狀（圓形、三角形、方形）取代繁雜的多層圖示，確保縮小後仍能瞬間分辨資料序列。
-```
-
-**標籤:** `ux-psychology` `gestalt` `visual-design`
-
-**相關術語:** [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [圖地分離](./visual-hierarchy-and-layout.md#圖地分離-figure-ground-separation) · [介面框架極簡化](./visual-hierarchy-and-layout.md#介面框架極簡化-ui-chrome-minimization)
-
----
-
 ## 相似性法則 (Law of Similarity)
 
 共享顏色、形狀、圓角或字體等視覺特徵的元素，即使空間相距甚遠也會被視為同類功能群組；因此可互動控制項必須與靜態標籤維持明確的視覺區隔。
@@ -426,35 +339,3 @@ tags:
 **標籤:** `ux-psychology` `gestalt` `visual-design`
 
 **相關術語:** [接近性原則](./ux-psychology.md#接近性原則-law-of-proximity) · [共同區域原則](./ux-psychology.md#共同區域原則-law-of-common-region) · [可供性](./interaction-patterns.md#可供性-affordance)
-
----
-
-## 主動使用者悖論 (Paradox of the Active User)
-
-使用者幾乎不看說明書或冗長的新手教學彈窗，而是會直接動手嘗試操作；應以直覺控制項、可編輯範例範本與即時行內提示取代前置文字牆。
-
-**Prompt 範例:**
-
-```text
-請針對主動使用者悖論（Paradox of the Active User）重設流程編輯器：移除 5 頁式歡迎教學彈窗，改為直接載入可執行的範例管線，並在使用者首次互動節點時顯示即時行內提示。
-```
-
-**標籤:** `ux-psychology` `onboarding` `usability`
-
-**相關術語:** [情境式引導](./interaction-patterns.md#情境式引導-contextual-onboarding) · [智慧預設值](./interaction-patterns.md#智慧預設值-smart-defaults) · [漸進式揭露](./interaction-patterns.md#漸進式揭露-progressive-disclosure)
-
----
-
-## 米勒定律 (Miller's Law)
-
-人類工作記憶一次大約只能容納 7（±2）個有意義的資訊區塊；應限制單一選單或儀表板區塊的未分組項目數，並將長識別碼（如卡號、驗證碼）以空白分段提升可讀性。
-
-**Prompt 範例:**
-
-```text
-請以米勒定律（Miller's Law）優化帳單與安全設定：將 16 碼卡號輸入與雙因素備用碼自動分為每 4 字元一組，並將 14 個未分類側邊欄連結整併為 3 個各有 4–5 項的具名群組。
-```
-
-**標籤:** `ux-psychology` `memory` `information-architecture`
-
-**相關術語:** [組塊化](./ux-psychology.md#組塊化-chunking) · [認知負荷](./ux-psychology.md#認知負荷-cognitive-load) · [希克定律](./ux-psychology.md#希克定律-hicks-law)

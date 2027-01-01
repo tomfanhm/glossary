@@ -115,7 +115,6 @@ terms:
     related:
       - test-double
       - over-mocking
-      - london-school-tdd
     translations:
       en:
         name: Mock Object
@@ -255,33 +254,6 @@ terms:
         summary: 外部APIとの実HTTP通信を機密情報マスク付きでカセットファイルに録画し、CIではオフライン再生することでリアルなペイロードと高速・決定論的実行を両立する手法。
         prompt_example: "GitHub GraphQL連携テストにレコード＆リプレイ（VCR）を導入してください。保存前に `Authorization` ヘッダーとトークンをマスクし、CI実行時は外部通信を禁止設定にしてください。"
 
-  - id: ephemeral-testcontainers
-    term: Ephemeral Containers (Testcontainers)
-    tags:
-      - testing
-      - integration
-      - database
-    related:
-      - transactional-test-rollback
-      - test-harness
-      - vertical-slice-testing
-      - ephemeral-environment
-      - multi-stage-docker-build
-      - expand-contract-migration
-    translations:
-      en:
-        name: Ephemeral Containers (Testcontainers)
-        summary: Programmatically spinning up real, disposable Docker containers (Postgres, Redis, Kafka) for the duration of a test suite so SQL dialects, migrations, indexes, and locks are verified against production engines.
-        prompt_example: "Replace SQLite in-memory database tests with a Postgres 16 Testcontainers harness that runs our real Prisma/Drizzle migrations once per suite and tears down automatically after tests finish."
-      zh-Hant:
-        name: 臨時測試容器（Testcontainers）
-        summary: 在測試執行期間以程式自動啟動可拋棄的真實容器（如 Postgres、Redis、Kafka），確保 SQL 語法、資料庫遷移、索引與鎖定行為與正式環境完全一致。
-        prompt_example: "請將 SQLite 記憶體測試改為 Postgres 16 臨時測試容器（Testcontainers）治具：每個測試套件啟動時執行真實的資料庫遷移，並在測試結束後自動銷毀容器。"
-      ja:
-        name: 一時テストコンテナ（Testcontainers）
-        summary: テスト実行中だけ使い捨ての本番同等コンテナ（Postgres・Redis・Kafka等）をプログラムから起動し、SQL方言・マイグレーション・ロック挙動を実エンジンで検証する手法。
-        prompt_example: "インメモリSQLiteでの代用テストを廃止し、Postgres 16のTestcontainersハーネスに置き換えてください。スイート開始時に本番マイグレーションを適用し、終了時に自動破棄してください。"
-
   - id: transactional-test-rollback
     term: Transactional Test Rollback
     tags:
@@ -289,7 +261,6 @@ terms:
       - database
       - isolation
     related:
-      - ephemeral-testcontainers
       - test-fixture-isolation
       - transaction-isolation-levels
     translations:
@@ -433,7 +404,6 @@ terms:
       - test-stub
       - network-interception-mock
       - circuit-breaker
-      - chaos-engineering
       - exponential-backoff-jitter
       - poison-pill-handling
     translations:
@@ -460,7 +430,6 @@ terms:
       - test-double
       - in-memory-fake
       - vcr-record-replay
-      - consumer-driven-contract-testing
       - anti-corruption-layer
     translations:
       en:
@@ -561,7 +530,6 @@ terms:
       - isolation
     related:
       - transactional-test-rollback
-      - ephemeral-testcontainers
       - test-fixture-isolation
       - hermetic-test
       - expand-contract-migration
@@ -586,10 +554,8 @@ terms:
       - database
       - concurrency
     related:
-      - ephemeral-testcontainers
       - table-truncation-teardown
       - test-fixture-isolation
-      - parallel-test-sharding
       - transaction-isolation-levels
       - dev-prod-parity
     translations:

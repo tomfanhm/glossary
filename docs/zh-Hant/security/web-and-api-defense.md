@@ -28,9 +28,7 @@ tags:
 - [情境感知輸出編碼與 HTML 淨化 (Context-Aware Output Encoding & HTML Sanitization)](#情境感知輸出編碼與-html-淨化-context-aware-output-encoding-html-sanitization)
 - [原型鏈汙染防禦（Prototype Pollution Defense） (Prototype Pollution Defense)](#原型鏈汙染防禦prototype-pollution-defense-prototype-pollution-defense)
 - [路徑遍歷防護與路徑正規化 (Path Traversal Prevention & Canonicalization)](#路徑遍歷防護與路徑正規化-path-traversal-prevention-canonicalization)
-- [GraphQL 查詢深度與複雜度限制 (GraphQL Depth & Complexity Limiting)](#graphql-查詢深度與複雜度限制-graphql-depth-complexity-limiting)
 - [開放重新導向防護（Open Redirect Prevention） (Open Redirect Prevention)](#開放重新導向防護open-redirect-prevention-open-redirect-prevention)
-- [HTTP 請求走私防禦（Request Smuggling Mitigation） (HTTP Request Smuggling Mitigation)](#http-請求走私防禦request-smuggling-mitigation-http-request-smuggling-mitigation)
 - [帳號列舉防禦（Account Enumeration Defense） (Account Enumeration Defense)](#帳號列舉防禦account-enumeration-defense-account-enumeration-defense)
 - [安全檔案上傳驗證與沙箱隔離 (Secure File Upload Validation & Sandboxing)](#安全檔案上傳驗證與沙箱隔離-secure-file-upload-validation-sandboxing)
 - [子資源完整性（SRI） (Subresource Integrity (SRI))](#子資源完整性sri-subresource-integrity-sri)
@@ -87,7 +85,7 @@ tags:
 
 **標籤:** `security` `api` `network`
 
-**相關術語:** [Webhook HMAC 簽章驗證與防重放](./web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [開放重新導向防護（Open Redirect Prevention）](./web-and-api-defense.md#開放重新導向防護open-redirect-prevention-open-redirect-prevention) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection) · [守門人模式（Gatekeeper）](../backend/api-design.md#守門人模式gatekeeper-gatekeeper-pattern)
+**相關術語:** [Webhook HMAC 簽章驗證與防重放](./web-and-api-defense.md#webhook-hmac-簽章驗證與防重放-webhook-hmac-signature-replay-protection) · [開放重新導向防護（Open Redirect Prevention）](./web-and-api-defense.md#開放重新導向防護open-redirect-prevention-open-redirect-prevention) · [間接提示注入](../ai-engineering/evaluation-and-guardrails.md#間接提示注入-indirect-prompt-injection)
 
 ---
 
@@ -151,7 +149,7 @@ tags:
 
 **標籤:** `security` `web` `api`
 
-**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening)
 
 ---
 
@@ -183,7 +181,7 @@ tags:
 
 **標籤:** `security` `web` `headers`
 
-**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern)
+**相關術語:** [搭配 Nonce 的內容安全政策（CSP）](./web-and-api-defense.md#搭配-nonce-的內容安全政策csp-content-security-policy-csp-with-nonces) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting) · [子資源完整性（SRI）](./web-and-api-defense.md#子資源完整性sri-subresource-integrity-sri)
 
 ---
 
@@ -235,22 +233,6 @@ tags:
 
 ---
 
-## GraphQL 查詢深度與複雜度限制 (GraphQL Depth & Complexity Limiting)
-
-在執行 GraphQL 查詢前強制限制最大巢狀深度、欄位權重複雜度預算與別名數量，並搭配持久化查詢白名單，防止攻擊者以單一惡意查詢耗盡資料庫資源。
-
-**Prompt 範例:**
-
-```text
-請在 GraphQL 執行前加入防護外掛：限制最大查詢深度為 6、設定單次查詢複雜度預算上限 500 點、批次操作上限 5 筆、正式環境關閉 Schema Introspection，並支援持久化查詢（Persisted Queries）白名單。
-```
-
-**標籤:** `security` `graphql` `api`
-
-**相關術語:** [速率限制](../backend/api-design.md#速率限制-rate-limiting) · [BOLA／IDOR 越權存取防護](./web-and-api-defense.md#bolaidor-越權存取防護-bola-idor-prevention) · [DataLoader 批次載入](../backend/api-design.md#dataloader-批次載入-dataloader-batching) · [無界回應集合與負載放大](../backend/api-design.md#無界回應集合與負載放大-unbounded-collection-payload-amplification) · [無界資源消耗與荷包阻斷攻擊（OWASP LLM10）](../ai-engineering/failure-modes-and-anti-patterns.md#無界資源消耗與荷包阻斷攻擊owasp-llm10-unbounded-consumption-denial-of-wallet-owasp-llm10)
-
----
-
 ## 開放重新導向防護（Open Redirect Prevention） (Open Redirect Prevention)
 
 限制登入後的 `returnUrl` 或 `next` 跳轉參數僅能為已驗證的相對路徑（拒絕 `//evil.com` 與外部協定前綴）或精確主機白名單，防止釣魚跳轉與權杖外洩鏈。
@@ -264,22 +246,6 @@ tags:
 **標籤:** `security` `web` `authentication`
 
 **相關術語:** [SSRF 防護與對外連線白名單](./web-and-api-defense.md#ssrf-防護與對外連線白名單-ssrf-prevention-egress-allowlisting) · [PKCE（授權碼交換證明金鑰）](./authentication-and-access-control.md#pkce授權碼交換證明金鑰-pkce-proof-key-for-code-exchange)
-
----
-
-## HTTP 請求走私防禦（Request Smuggling Mitigation） (HTTP Request Smuggling Mitigation)
-
-透過端對端 HTTP/2 或嚴格拒絕同時包含 `Content-Length` 與 `Transfer-Encoding` 的模糊請求，消除反向代理與後端伺服器之間的封包邊界解析不一致問題。
-
-**Prompt 範例:**
-
-```text
-請強化反向代理與 Node.js HTTP 伺服器的請求走私防禦（HTTP Request Smuggling Mitigation）：啟用嚴格標頭解析（`insecureHTTPParser: false`）、直接拒絕同時帶有 `Content-Length` 與 `Transfer-Encoding` 或重複 `Content-Length` 的請求，並停用不可信上游的 HTTP/1.1 連線重用。
-```
-
-**標籤:** `security` `http` `reverse-proxy`
-
-**相關術語:** [HTTP 安全標頭強化](./web-and-api-defense.md#http-安全標頭強化-http-security-headers-hardening) · [嚴格 CORS 來源白名單](./web-and-api-defense.md#嚴格-cors-來源白名單-strict-cors-origin-allowlisting)
 
 ---
 
@@ -359,7 +325,7 @@ tags:
 
 **標籤:** `security` `cookies` `web`
 
-**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection) · [子網域接管（懸空 DNS 紀錄）](./failure-modes-and-anti-patterns.md#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns) · [裝置綁定工作階段憑證（DBSC）](./authentication-and-access-control.md#裝置綁定工作階段憑證dbsc-device-bound-session-credentials-dbsc) · [閘道卸載模式（Gateway Offloading）](../backend/api-design.md#閘道卸載模式gateway-offloading-gateway-offloading-pattern) · [主題與權限閃爍（Theme & Auth Flicker）](../frontend/failure-modes-and-anti-patterns.md#主題與權限閃爍theme-auth-flicker-theme-auth-flicker-client-only-hydration-flash)
+**相關術語:** [CSRF 防護與 SameSite Cookie](./web-and-api-defense.md#csrf-防護與-samesite-cookie-csrf-protection-samesite-cookies) · [工作階段固定攻擊防護](./authentication-and-access-control.md#工作階段固定攻擊防護-session-fixation-protection) · [子網域接管（懸空 DNS 紀錄）](./failure-modes-and-anti-patterns.md#子網域接管懸空-dns-紀錄-subdomain-takeover-dangling-dns) · [主題與權限閃爍（Theme & Auth Flicker）](../frontend/failure-modes-and-anti-patterns.md#主題與權限閃爍theme-auth-flicker-theme-auth-flicker-client-only-hydration-flash)
 
 ---
 

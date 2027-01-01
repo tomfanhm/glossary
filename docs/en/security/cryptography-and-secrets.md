@@ -27,17 +27,12 @@ tags:
 - [Blind Indexing for Encrypted Fields](#blind-indexing-for-encrypted-fields)
 - [Application-Layer Field-Level Encryption](#application-layer-field-level-encryption)
 - [Ed25519 Digital Signatures](#ed25519-digital-signatures)
-- [Certificate Pinning & Transparency](#certificate-pinning-transparency)
 - [Pre-Commit Secret Scanning & Push Protection](#pre-commit-secret-scanning-push-protection)
 - [Cryptographic Salt & Server-Side Pepper](#cryptographic-salt-server-side-pepper)
 - [Nonce Uniqueness & Reuse Prevention](#nonce-uniqueness-reuse-prevention)
-- [OPAQUE / Asymmetric PAKE Authentication](#opaque-asymmetric-pake-authentication)
-- [HSM / KMS-Backed Asymmetric Signing](#hsm-kms-backed-asymmetric-signing)
 - [Structured PII & Secret Redaction in Logs](#structured-pii-secret-redaction-in-logs)
-- [Post-Quantum Hybrid Key Exchange (ML-KEM)](#post-quantum-hybrid-key-exchange-ml-kem)
 - [Cryptographic Agility (Versioned Ciphertext Envelopes)](#cryptographic-agility-versioned-ciphertext-envelopes)
 - [k-Anonymity Breached Password Screening](#k-anonymity-breached-password-screening)
-- [Perfect Forward Secrecy (ECDHE)](#perfect-forward-secrecy-ecdhe)
 
 ---
 
@@ -69,7 +64,7 @@ Implement `encryptRecord` and `decryptRecord` using AES-256-GCM (AEAD) with a ra
 
 **Tags:** `security` `cryptography` `data-protection`
 
-**Related Terms:** [Nonce Uniqueness & Reuse Prevention](./cryptography-and-secrets.md#nonce-uniqueness-reuse-prevention) · [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [Application-Layer Field-Level Encryption](./cryptography-and-secrets.md#application-layer-field-level-encryption) · [UDP Connect Token & Challenge-Response Handshake](../game-dev/networking.md#udp-connect-token-challenge-response-handshake)
+**Related Terms:** [Nonce Uniqueness & Reuse Prevention](./cryptography-and-secrets.md#nonce-uniqueness-reuse-prevention) · [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [Application-Layer Field-Level Encryption](./cryptography-and-secrets.md#application-layer-field-level-encryption)
 
 ---
 
@@ -149,7 +144,7 @@ Refactor JWT signing and webhook HMAC verification to support zero-downtime secr
 
 **Tags:** `security` `secrets` `operations`
 
-**Related Terms:** [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Declarative Reconciliation Loop](../devops/deployment-and-release.md#declarative-reconciliation-loop) · [Environment-Injected Configuration (12-Factor Config)](../devops/deployment-and-release.md#environment-injected-configuration-12-factor-config)
+**Related Terms:** [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Runtime Secrets Injection](./cryptography-and-secrets.md#runtime-secrets-injection) · [Zero-Downtime Deployment](../devops/deployment-and-release.md#zero-downtime-deployment) · [Environment-Injected Configuration (12-Factor Config)](../devops/deployment-and-release.md#environment-injected-configuration-12-factor-config)
 
 ---
 
@@ -165,7 +160,7 @@ Remove hardcoded secrets and `.env.production` references from deployment config
 
 **Tags:** `security` `secrets` `cloud`
 
-**Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Zero-Downtime Secret Rotation](./cryptography-and-secrets.md#zero-downtime-secret-rotation) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Init Container](../devops/containers-and-orchestration.md#init-container) · [Environment-Injected Configuration (12-Factor Config)](../devops/deployment-and-release.md#environment-injected-configuration-12-factor-config) · [System Prompt Leakage (OWASP LLM07)](../ai-engineering/failure-modes-and-anti-patterns.md#system-prompt-leakage-owasp-llm07)
+**Related Terms:** [Short-Lived Ephemeral Credentials](./authentication-and-access-control.md#short-lived-ephemeral-credentials) · [Zero-Downtime Secret Rotation](./cryptography-and-secrets.md#zero-downtime-secret-rotation) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Environment-Injected Configuration (12-Factor Config)](../devops/deployment-and-release.md#environment-injected-configuration-12-factor-config) · [System Prompt Leakage (OWASP LLM07)](../ai-engineering/failure-modes-and-anti-patterns.md#system-prompt-leakage-owasp-llm07)
 
 ---
 
@@ -213,23 +208,7 @@ Implement license and release manifest signing using Ed25519 (`crypto.sign(null,
 
 **Tags:** `security` `cryptography` `signing`
 
-**Related Terms:** [HSM / KMS-Backed Asymmetric Signing](./cryptography-and-secrets.md#hsm-kms-backed-asymmetric-signing) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification) · [Artifact Signing](../devops/ci-cd-pipelines.md#artifact-signing)
-
----
-
-## Certificate Pinning & Transparency
-
-Pin expected SPKI (Subject Public Key Info) SHA-256 hashes—always alongside backup pins and remote kill-switch/rotation support—in mobile or desktop clients to block fraudulent CAs and local MITM proxies.
-
-**Prompt Example:**
-
-```text
-Add TLS SPKI public-key pinning to the mobile HTTP client for `api.example.com`: pin both the active intermediate CA public key hash and a pre-generated backup pin, enforce TLS 1.3 minimum, and fail closed with a clear telemetry event on pin mismatch.
-```
-
-**Tags:** `security` `tls` `mobile`
-
-**Related Terms:** [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [Clock Skew & Silent Certificate Expiry Cliff](../devops/failure-modes-and-anti-patterns.md#clock-skew-silent-certificate-expiry-cliff)
+**Related Terms:** [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification)
 
 ---
 
@@ -277,39 +256,7 @@ Audit all AES-256-GCM call sites for nonce reuse risk: eliminate any static or c
 
 **Tags:** `security` `cryptography` `aead`
 
-**Related Terms:** [Authenticated Encryption (AEAD)](./cryptography-and-secrets.md#authenticated-encryption-aead) · [Cryptographically Secure PRNG (CSPRNG)](./cryptography-and-secrets.md#cryptographically-secure-prng-csprng) · [UDP Connect Token & Challenge-Response Handshake](../game-dev/networking.md#udp-connect-token-challenge-response-handshake)
-
----
-
-## OPAQUE / Asymmetric PAKE Authentication
-
-Authenticate users with an Augmented Password-Authenticated Key Exchange (such as OPAQUE, RFC 9807) so the plaintext password never leaves the client device and the server cannot perform pre-computation attacks even if its database is stolen.
-
-**Prompt Example:**
-
-```text
-Design a passwordless-grade login protocol for our zero-knowledge vault using the OPAQUE (aPAKE) protocol: keep raw passwords strictly on the client, derive an export key on the client for vault decryption, and store only the OPAQUE registration record on the server.
-```
-
-**Tags:** `security` `cryptography` `authentication`
-
-**Related Terms:** [Argon2id Password Hashing](./cryptography-and-secrets.md#argon2id-password-hashing) · [WebAuthn & Passkeys](./authentication-and-access-control.md#webauthn-passkeys)
-
----
-
-## HSM / KMS-Backed Asymmetric Signing
-
-Keep private signing keys non-exportable inside a Hardware Security Module or cloud KMS and invoke remote `Sign` APIs for JWTs, certificates, or release artifacts so private key material never touches application memory.
-
-**Prompt Example:**
-
-```text
-Move OIDC ID-token signing from a local PEM file to AWS KMS asymmetric `ECDSA_SHA_256` (`ECC_NIST_P256`): call `kms.Sign` to produce JWT signatures, expose the KMS public key via `/.well-known/jwks.json`, and deny `kms:ExportKey` in IAM.
-```
-
-**Tags:** `security` `cryptography` `kms`
-
-**Related Terms:** [Ed25519 Digital Signatures](./cryptography-and-secrets.md#ed25519-digital-signatures) · [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [OIDC Discovery & JWKS Verification](./authentication-and-access-control.md#oidc-discovery-jwks-verification)
+**Related Terms:** [Authenticated Encryption (AEAD)](./cryptography-and-secrets.md#authenticated-encryption-aead) · [Cryptographically Secure PRNG (CSPRNG)](./cryptography-and-secrets.md#cryptographically-secure-prng-csprng)
 
 ---
 
@@ -325,23 +272,7 @@ Configure Pino structured logging with strict `redact` paths (`req.headers.autho
 
 **Tags:** `security` `logging` `privacy`
 
-**Related Terms:** [Application-Layer Field-Level Encryption](./cryptography-and-secrets.md#application-layer-field-level-encryption) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging) · [OpenTelemetry (OTel) Instrumentation](../devops/observability-and-sre.md#opentelemetry-otel-instrumentation) · [PII Redaction & Tokenization](../ai-engineering/evaluation-and-guardrails.md#pii-redaction-tokenization) · [Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)](../devops/observability-and-sre.md#log-stream-decoupling-unbuffered-stdoutstderr) · [Vector & Embedding Weaknesses (OWASP LLM08)](../ai-engineering/rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08)
-
----
-
-## Post-Quantum Hybrid Key Exchange (ML-KEM)
-
-Combine a classical elliptic-curve key agreement (X25519) with a NIST-standardized post-quantum lattice KEM (ML-KEM-768) in TLS 1.3 or key wrapping to defeat Harvest-Now-Decrypt-Later threats while preserving classical security guarantees.
-
-**Prompt Example:**
-
-```text
-Update our TLS 1.3 ingress and edge proxy configuration to enable hybrid post-quantum key exchange (`X25519MLKEM768` preferred, falling back to `X25519` for legacy clients), verify handshake negotiation in CI with OpenSSL 3.5+, and document our long-lived data migration timeline.
-```
-
-**Tags:** `security` `cryptography` `tls`
-
-**Related Terms:** [Cryptographic Agility (Versioned Ciphertext Envelopes)](./cryptography-and-secrets.md#cryptographic-agility-versioned-ciphertext-envelopes) · [Perfect Forward Secrecy (ECDHE)](./cryptography-and-secrets.md#perfect-forward-secrecy-ecdhe) · [Key Derivation Function (HKDF)](./cryptography-and-secrets.md#key-derivation-function-hkdf)
+**Related Terms:** [Application-Layer Field-Level Encryption](./cryptography-and-secrets.md#application-layer-field-level-encryption) · [Pre-Commit Secret Scanning & Push Protection](./cryptography-and-secrets.md#pre-commit-secret-scanning-push-protection) · [Structured Logging](../devops/observability-and-sre.md#structured-logging) · [PII Redaction & Tokenization](../ai-engineering/evaluation-and-guardrails.md#pii-redaction-tokenization) · [Log-Stream Decoupling (Unbuffered `stdout`/`stderr`)](../devops/observability-and-sre.md#log-stream-decoupling-unbuffered-stdoutstderr) · [Vector & Embedding Weaknesses (OWASP LLM08)](../ai-engineering/rag-and-retrieval.md#vector-embedding-weaknesses-owasp-llm08)
 
 ---
 
@@ -357,7 +288,7 @@ Refactor our encryption service for cryptographic agility: wrap every ciphertext
 
 **Tags:** `security` `cryptography` `architecture`
 
-**Related Terms:** [Post-Quantum Hybrid Key Exchange (ML-KEM)](./cryptography-and-secrets.md#post-quantum-hybrid-key-exchange-ml-kem) · [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [Zero-Downtime Secret Rotation](./cryptography-and-secrets.md#zero-downtime-secret-rotation) · [Authenticated Encryption (AEAD)](./cryptography-and-secrets.md#authenticated-encryption-aead)
+**Related Terms:** [Envelope Encryption with KMS](./cryptography-and-secrets.md#envelope-encryption-with-kms) · [Zero-Downtime Secret Rotation](./cryptography-and-secrets.md#zero-downtime-secret-rotation) · [Authenticated Encryption (AEAD)](./cryptography-and-secrets.md#authenticated-encryption-aead)
 
 ---
 
@@ -374,19 +305,3 @@ Add k-anonymity breached password screening to our registration and password-cha
 **Tags:** `security` `authentication` `privacy`
 
 **Related Terms:** [Argon2id Password Hashing](./cryptography-and-secrets.md#argon2id-password-hashing) · [Cryptographic Salt & Server-Side Pepper](./cryptography-and-secrets.md#cryptographic-salt-server-side-pepper) · [Credential Stuffing & Automated Abuse Defense](./hardening-and-supply-chain.md#credential-stuffing-automated-abuse-defense)
-
----
-
-## Perfect Forward Secrecy (ECDHE)
-
-Require ephemeral key-exchange suites (TLS 1.3 or TLS 1.2 ECDHE) so each session derives unique temporary session keys that are discarded immediately, preventing retrospective decryption of recorded traffic if the server's long-term private key is compromised.
-
-**Prompt Example:**
-
-```text
-Harden our Nginx and Envoy TLS listeners for Perfect Forward Secrecy: disable TLS 1.0/1.1 and static RSA key exchange, prefer TLS 1.3, restrict TLS 1.2 fallback to `ECDHE-ECDSA-AES256-GCM-SHA384` and `ECDHE-RSA-AES128-GCM-SHA256`, and disable TLS session ticket key reuse across long intervals.
-```
-
-**Tags:** `security` `cryptography` `tls`
-
-**Related Terms:** [Post-Quantum Hybrid Key Exchange (ML-KEM)](./cryptography-and-secrets.md#post-quantum-hybrid-key-exchange-ml-kem) · [Mutual TLS (mTLS)](./authentication-and-access-control.md#mutual-tls-mtls) · [Certificate Pinning & Transparency](./cryptography-and-secrets.md#certificate-pinning-transparency)

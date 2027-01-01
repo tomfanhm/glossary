@@ -9,56 +9,6 @@ description:
   zh-Hant: 涵蓋合約測試、性質導向測試、變異測試、組合設計與視覺／無障礙回歸防護的進階驗證技術，專抓一般範例測試容易漏掉的缺陷。
   ja: 契約テスト・プロパティベーステスト・ミューテーションテスト・組み合わせテスト・ビジュアル／アクセシビリティ検証など、通常の例示テストでは見逃す欠陥を捕捉する高度な検証手法。
 terms:
-  - id: consumer-driven-contract-testing
-    term: Consumer-Driven Contract Testing (CDCT)
-    tags:
-      - testing
-      - contract-testing
-      - microservices
-    related:
-      - provider-contract-verification
-      - schema-contract-validation
-      - mock-drift
-      - contract-first-api
-      - breaking-schema-evolution
-    translations:
-      en:
-        name: Consumer-Driven Contract Testing (CDCT)
-        summary: A contract-testing workflow (e.g., Pact) where each API consumer publishes executable expectations of the exact endpoints, fields, and status codes it relies on, preventing breaking provider changes without slow cross-service E2E suites.
-        prompt_example: "Add Pact consumer-driven contract tests for the `BillingClient` calling `GET /v1/customers/:id`, asserting only the fields we actually read (`id`, `currency`, `tax_exempt`) so the provider can safely evolve unused fields."
-      zh-Hant:
-        name: 消費者驅動合約測試（CDCT）
-        summary: 由 API 消費者發布可執行合約（如 Pact），精準宣告實際依賴的端點、欄位與狀態碼，無需架設緩慢的跨服務端對端環境即可防止提供者破壞相容性。
-        prompt_example: "請為呼叫 `GET /v1/customers/:id` 的 `BillingClient` 建立 Pact 消費者驅動合約測試（CDCT），僅斷言實際讀取的欄位（`id`、`currency`、`tax_exempt`），讓提供者能安全演進其他未用欄位。"
-      ja:
-        name: コンシューマー駆動契約テスト（CDCT）
-        summary: API利用者（コンシューマー）が実際に依存するエンドポイント・フィールド・ステータスコードを実行可能な契約（Pact等）として定義し、重いE2Eなしで破壊的変更を防止する手法。
-        prompt_example: "`GET /v1/customers/:id` を呼ぶ `BillingClient` にPactのコンシューマー駆動契約テスト（CDCT）を追加してください。実際に参照する `id`・`currency`・`tax_exempt` のみを検証し、未使用フィールドの進化を妨げないようにしてください。"
-
-  - id: provider-contract-verification
-    term: Provider Contract Verification
-    tags:
-      - testing
-      - contract-testing
-      - ci
-    related:
-      - consumer-driven-contract-testing
-      - schema-contract-validation
-      - test-harness
-    translations:
-      en:
-        name: Provider Contract Verification
-        summary: The server-side half of contract testing that fetches published consumer contracts from a broker, seeds required provider states, and replays every interaction against the real service in CI before deployment.
-        prompt_example: "Wire up a Pact provider verification test in the Customer API CI pipeline with state handlers (`customer exists`, `customer not found`) that replays all consumer contracts against the in-process server."
-      zh-Hant:
-        name: 提供者合約驗證
-        summary: 合約測試的伺服端驗證環節：在 CI 部署前從合約仲介拉取所有消費者合約、設定對應的提供者狀態，並對真實服務重播每個互動以確認相容。
-        prompt_example: "請在 Customer API 的 CI 流程中加入 Pact 提供者合約驗證（Provider Contract Verification），實作 `customer exists` 與 `customer not found` 狀態處理器，並對行程內伺服器重播所有消費者合約。"
-      ja:
-        name: プロバイダー契約検証
-        summary: コンシューマー側が公開した契約をブローカーから取得し、必要なプロバイダー状態を準備したうえでCI上の実サービスに対してリプレイ検証するサーバー側の契約テスト工程。
-        prompt_example: "Customer APIのCIにPactのプロバイダー契約検証（Provider Contract Verification）を組み込んでください。`customer exists` と `customer not found` の状態ハンドラーを用意し、プロセス内サーバーで全契約を検証してください。"
-
   - id: schema-contract-validation
     term: OpenAPI / Schema Contract Validation
     tags:
@@ -66,8 +16,6 @@ terms:
       - contract-testing
       - api
     related:
-      - consumer-driven-contract-testing
-      - provider-contract-verification
       - mock-drift
       - contract-first-api
       - problem-details
@@ -166,7 +114,6 @@ terms:
       - test-quality
       - verification
     related:
-      - equivalent-mutant
       - boundary-value-analysis
     translations:
       en:
@@ -181,28 +128,6 @@ terms:
         name: ミューテーションテスト
         summary: StrykerやPITest等で `<` を `<=` に変える・条件を反転するなど微小な人工バグ（ミュータント）を自動注入し、テストスイートが実際に失敗して検知できるかを測定する手法。
         prompt_example: "`src/domain/pricing/` に対してStrykerでミューテーションテスト（Mutation Testing）を実行し、スコア85%以上を基準として生き残った境界条件・分岐ミュータントをすべて撃破するアサーションを追加してください。"
-
-  - id: equivalent-mutant
-    term: Equivalent Mutant
-    tags:
-      - testing
-      - mutation-testing
-      - analysis
-    related:
-      - mutation-testing
-    translations:
-      en:
-        name: Equivalent Mutant
-        summary: A syntactically altered code mutant whose observable runtime behavior remains identical to the original program—impossible for any test to kill—used to calibrate realistic mutation-score targets and spot dead code.
-        prompt_example: "Review the surviving mutants in `date-range.ts`, identify which ones are true equivalent mutants (e.g., redundant loop guard), simplify the dead branch where possible, and ignore the remaining equivalent mutant with a comment."
-      zh-Hant:
-        name: 等價變異體
-        summary: 語法雖被變異測試工具改動、但可觀察執行行為與原程式完全相同的變異體；任何測試都無法將其殺死，可用來校準變異分數門檻或揪出冗餘程式碼。
-        prompt_example: "請檢視 `date-range.ts` 中存活的變異體，辨識哪些屬於真正的等價變異體（Equivalent Mutant，如多餘的迴圈守衛），盡可能精簡冗餘分支並對無法消除者加上註解忽略。"
-      ja:
-        name: 等価ミュータント
-        summary: 構文は変更されているものの実行時の観測可能な振る舞いが元のコードと完全に同一で、どんなテストでも検知不可能なミュータント。冗長コードの発見や目標スコア調整に役立つ。
-        prompt_example: "`date-range.ts` で生き残ったミュータントを精査し、真の等価ミュータント（Equivalent Mutant、冗長なガード条件など）を特定して不要分岐を整理し、残るものだけ理由付きで除外設定してください。"
 
   - id: boundary-value-analysis
     term: Boundary Value Analysis (BVA)
@@ -313,7 +238,6 @@ terms:
       - metamorphic-testing
       - property-based-testing
       - characterization-test
-      - traffic-shadowing
       - pairwise-evaluation
     translations:
       en:
