@@ -388,3 +388,177 @@ terms:
         name: メモリ／リソースリークテスト
         summary: コンポーネント・リスナー・接続の生成と破棄を反復実行し、ヒープ増加の上限・参照残留ゼロ・未解放タイマーやソケットハンドルがないことを自動検証するテスト手法。
         prompt_example: "`EventStreamClient` にメモリ／リソースリークテストを追加してください。接続・購読・1,000件配信・クローズを50回繰り返し、残留リスナーゼロ・未解放ソケットゼロ・GC後のヒープ使用量が横ばいであることを検証してください。"
+
+  - id: state-vs-behavior-verification
+    term: State vs. Behavior Verification
+    tags:
+      - testing
+      - verification
+      - refactoring
+    related:
+      - mock-object
+      - test-spy
+      - sociable-unit-test
+      - solitary-unit-test
+      - over-mocking
+      - implementation-detail-coupling
+    translations:
+      en:
+        name: State vs. Behavior Verification
+        summary: Choosing between asserting the resulting state and return values after exercising the SUT (state verification) versus asserting exact collaborator method invocations (behavior verification), preferring state verification to keep tests resilient to internal refactors.
+        prompt_example: "Rewrite `cart-service.spec.ts` to favor state verification over behavior verification: replace `expect(repo.save).toHaveBeenCalledWith(...)` mock assertions with an in-memory fake repository and assert the persisted cart totals and line items."
+      zh-Hant:
+        name: 狀態驗證與行為驗證
+        summary: 在驗證受測系統執行後的結果狀態與回傳值（狀態驗證），與驗證協作者方法是否以特定參數被呼叫（行為驗證）之間做取捨；通常優先採用狀態驗證以降低重構脆弱性。
+        prompt_example: "請重寫 `cart-service.spec.ts`，以狀態驗證取代過度行為驗證（State vs. Behavior Verification）：移除 `expect(repo.save).toHaveBeenCalledWith(...)` 斷言，改用記憶體內假 Repository 並驗證最終持久化的購物車總額與明細。"
+      ja:
+        name: 状態検証と振る舞い検証
+        summary: SUT実行後の状態や戻り値を検証する「状態検証」と、協調オブジェクトへのメソッド呼び出し履歴を検証する「振る舞い検証」の使い分け。リファクタリング耐性を高めるため、副作用自体が仕様でない限り状態検証を優先する。
+        prompt_example: "`cart-service.spec.ts` を振る舞い検証から状態検証（State vs. Behavior Verification）へ書き換えてください。`expect(repo.save).toHaveBeenCalledWith(...)` をインメモリフェイクに置き換え、永続化されたカート合計と明細を検証してください。"
+
+  - id: custom-assertion
+    term: Custom Assertion
+    tags:
+      - testing
+      - assertions
+      - readability
+    related:
+      - assertion-roulette
+      - arrange-act-assert
+      - test-oracle-problem
+    translations:
+      en:
+        name: Custom Assertion
+        summary: A domain-named assertion helper or matcher that encapsulates multi-field or invariant checks with rich diagnostic failure output, eliminating duplicated verification loops and Assertion Roulette across tests.
+        prompt_example: "Extract a custom assertion `expectValidMoneySplit(parts, totalCents)` in `tests/assertions/money.ts` that checks sum conservation, integer cents, and max 1-cent rounding variance, printing the exact diff on failure."
+      zh-Hant:
+        name: 自訂領域斷言
+        summary: 以領域語意命名、封裝多欄位或不變量檢查並附帶精準失敗診斷訊息的斷言輔助函式或比對器，可消除重複驗證樣板並防止斷言輪盤。
+        prompt_example: "請在 `tests/assertions/money.ts` 抽出自訂領域斷言（Custom Assertion）`expectValidMoneySplit(parts, totalCents)`，統一檢查總額守恆、整數分位與最大 1 分尾差，並在失敗時輸出精確差異。"
+      ja:
+        name: カスタムアサーション
+        summary: 複数フィールドやドメイン不変条件の検証を意図明示的な名前と詳細な診断メッセージでカプセル化した専用アサーションヘルパー。重複検証とアサーションルーレットを防ぐ。
+        prompt_example: "`tests/assertions/money.ts` にカスタムアサーション（Custom Assertion）`expectValidMoneySplit(parts, totalCents)` を作成し、合計保存・整数セント・最大1セント丸め誤差を一括検証して失敗時に差分を出力してください。"
+
+  - id: guard-assertion
+    term: Guard Assertion
+    tags:
+      - testing
+      - assertions
+      - diagnostics
+    related:
+      - conditional-test-logic
+      - arrange-act-assert
+      - custom-assertion
+    translations:
+      en:
+        name: Guard Assertion
+        summary: An upfront precondition assertion executed before the main Act or verification step that fails fast with an explicit message if fixture state is unexpected, replacing `if` guards that silently skip assertions or trigger opaque null-pointer errors.
+        prompt_example: "Add a guard assertion `expect(user.status).toBe('pending')` before calling `activateUser(user.id)` in `activation.spec.ts` so a broken seed fixture fails immediately on the precondition instead of producing a misleading activation failure."
+      zh-Hant:
+        name: 防護斷言（前置驗證）
+        summary: 在主要執行或驗證步驟前先執行的前置條件斷言：若測試裝置狀態不符預期立即以明確訊息失敗，取代會悄悄略過斷言或引發晦澀空指標錯誤的 `if` 判斷。
+        prompt_example: "請在 `activation.spec.ts` 呼叫 `activateUser(user.id)` 之前加上防護斷言（Guard Assertion）`expect(user.status).toBe('pending')`，避免前置資料異常時產生誤導性的啟用失敗訊息。"
+      ja:
+        name: ガードアサーション
+        summary: 主なActや検証の前に前提条件を確認し、フィクスチャが期待状態と異なれば明確なメッセージで即座に失敗させるアサーション。暗黙スキップや不可解なNull例外を招く `if` 分岐を置き換える。
+        prompt_example: "`activation.spec.ts` で `activateUser(user.id)` を呼ぶ直前にガードアサーション（Guard Assertion）`expect(user.status).toBe('pending')` を追加し、フィクスチャ不備を前提段階で即座に検出してください。"
+
+  - id: delta-assertion
+    term: Delta Assertion
+    tags:
+      - testing
+      - assertions
+      - maintainability
+    related:
+      - custom-assertion
+      - test-fixture-isolation
+      - regression-test-guard
+    translations:
+      en:
+        name: Delta Assertion
+        summary: Verifying a state-changing operation by asserting the relative difference between pre-action and post-action measurements (such as `afterCount - beforeCount === 1`) instead of hard-coding absolute totals, keeping assertions resilient to baseline fixture changes.
+        prompt_example: "Refactor the audit-log integration tests to use delta assertions: capture the count of `audit_events` for the tenant before invoking `revokeApiKey()`, then assert the count increased by exactly 1 rather than assuming an empty table."
+      zh-Hant:
+        name: 差量斷言
+        summary: 透過驗證操作前後的相對變化量（如 `afterCount - beforeCount === 1`）而非寫死絕對總數來驗證狀態變更，使測試在基準測試資料演進時依然穩健。
+        prompt_example: "請將稽核日誌整合測試重構為差量斷言（Delta Assertion）：在呼叫 `revokeApiKey()` 前先讀取該租戶的 `audit_events` 筆數，再斷言筆數精確增加 1，而非假設資料表原本為空。"
+      ja:
+        name: デルタアサーション（差分検証）
+        summary: 絶対件数をハードコードするのではなく、操作前後の相対変化量（例：`afterCount - beforeCount === 1`）を検証することで、ベースラインデータの変化に強いテストを書く手法。
+        prompt_example: "監査ログの統合テストをデルタアサーション（Delta Assertion）に書き換えてください。`revokeApiKey()` 実行前の該当テナントの `audit_events` 件数を取得し、空テーブルを前提にせず正確に+1増えたことを検証してください。"
+
+  - id: threshold-test
+    term: Threshold Test
+    tags:
+      - testing
+      - performance
+      - ci-cd
+    related:
+      - regression-test-guard
+      - soak-testing
+      - spike-load-testing
+      - smoke-test-suite
+    translations:
+      en:
+        name: Threshold Test
+        summary: An automated deployment-pipeline check that measures a quantitative attribute—such as p95 latency, SQL query count, memory footprint, or bundle size—and fails the build whenever the current build crosses an explicit numeric ceiling.
+        prompt_example: "Add a threshold test to the CI pipeline for `GET /v1/dashboard` that fails if SQL query count exceeds 6 (preventing N+1 regressions) or median response serialization exceeds 40ms on a 500-item fixture."
+      zh-Hant:
+        name: 門檻測試（品質閘門）
+        summary: 嵌入部署管線中的自動化量化檢查：量測 p95 延遲、SQL 查詢次數、記憶體用量或打包體積等指標，只要當前建置突破明確數值上限即讓建置失敗。
+        prompt_example: "請在 CI 管線為 `GET /v1/dashboard` 新增門檻測試（Threshold Test）：若在 500 筆資料下 SQL 查詢次數超過 6 次（防範 N+1 回歸）或中位數序列化時間超過 40ms，立即讓建置失敗。"
+      ja:
+        name: しきい値テスト（スレッショルドテスト）
+        summary: p95レイテンシ・SQLクエリ数・メモリ使用量・バンドルサイズなどの定量指標をデプロイパイプラインで計測し、明示的な上限値を超えたらビルドを失敗させる自動ゲートテスト。
+        prompt_example: "CIパイプラインに `GET /v1/dashboard` のしきい値テスト（Threshold Test）を追加してください。500件フィクスチャでSQLクエリ数が6回を超えた場合（N+1退行防止）やシリアライズ中央値が40msを超えた場合にビルドを失敗させてください。"
+
+  - id: resource-pool-size-one-testing
+    term: Single-Slot Resource Pool Testing
+    tags:
+      - testing
+      - concurrency
+      - resource-leaks
+    related:
+      - memory-leak-test
+      - connection-pool-exhaustion
+      - connection-pooling
+      - unawaited-async-leak
+    translations:
+      en:
+        name: Single-Slot Resource Pool Testing
+        summary: Configuring database connection or worker pools to a maximum size of 1 during integration tests so any code path that fails to release a borrowed resource immediately deadlocks or times out instead of silently leaking until production traffic exhausts the pool.
+        prompt_example: "Configure the integration test Postgres pool with `max: 1` and a 1-second acquire timeout so any leaked connection or nested checkout deadlock in `BillingRepository` fails immediately on the second query."
+      zh-Hant:
+        name: 單槽資源池測試法
+        summary: 在整合測試中刻意將資料庫連線池或工作執行緒池上限設為 1，讓任何忘記歸還資源或巢狀借用的程式碼路徑立刻觸發死鎖或逾時，避免洩漏潛伏到線上高流量才爆發。
+        prompt_example: "請將整合測試的 Postgres 連線池設為 `max: 1` 並加上 1 秒取得逾時（Single-Slot Resource Pool Testing），讓 `BillingRepository` 中任何未歸還連線或巢狀借用死鎖在第二次查詢時就立刻現形。"
+      ja:
+        name: プールサイズ1テスト（リソースリーク検出）
+        summary: 統合テストでDBコネクションプール等の最大サイズを意図的に1に設定し、リソース返却漏れやネスト取得によるデッドロックを本番枯渇前に即座に顕在化させる手法。
+        prompt_example: "統合テストのPostgres接続プールを `max: 1`・取得タイムアウト1秒に設定し（Single-Slot Resource Pool Testing）、`BillingRepository` の接続返却漏れやネスト取得デッドロックが2回目のクエリで即失敗するようにしてください。"
+
+  - id: automated-teardown
+    term: Automated Teardown
+    tags:
+      - testing
+      - fixtures
+      - reliability
+    related:
+      - test-fixture-isolation
+      - table-truncation-teardown
+      - unawaited-async-leak
+      - ambient-state-leakage
+    translations:
+      en:
+        name: Automated Teardown
+        summary: Registering every created test resource (temp files, DB rows, mock servers, timers) with a cleanup hook or disposal stack at creation time so teardown executes reliably in LIFO order even when a test aborts early on a failed assertion.
+        prompt_example: "Update the test fixture helpers in `tests/helpers/resources.ts` to use Automated Teardown via Vitest `onTestFinished` (or a `disposables` LIFO stack) so temporary directories and local HTTP servers are always cleaned up even when assertions fail."
+      zh-Hant:
+        name: 自動化資源拆卸
+        summary: 在建立每個測試資源（暫存檔、資料庫紀錄、本地伺服器、計時器）的當下即向清理堆疊註冊銷毀回呼，確保即使測試因斷言失敗而提前中止，所有資源仍能依後進先出順序可靠回收。
+        prompt_example: "請改寫 `tests/helpers/resources.ts` 的輔助函式以採用自動化資源拆卸（Automated Teardown，如 Vitest `onTestFinished` 或 LIFO 清理堆疊），確保即使斷言失敗，暫存目錄與本地 HTTP 伺服器仍會完整清理。"
+      ja:
+        name: 自動ティアダウン
+        summary: 一時ファイル・DB行・モックサーバーなどのテスト資源を生成時にクリーンアップスタックへ登録し、アサーション失敗でテストが途中終了してもLIFO順で確実に解放するパターン。
+        prompt_example: "`tests/helpers/resources.ts` のヘルパーを自動ティアダウン（Automated Teardown：Vitestの `onTestFinished` やLIFO破棄スタック）に対応させ、アサーション失敗時でも一時ディレクトリとローカルHTTPサーバーが必ず解放されるようにしてください。"

@@ -448,3 +448,153 @@ terms:
         name: フォールトインジェクションダブル
         summary: 接続リセット・HTTP 503・タイムアウト・破損JSONなどの障害モードを意図的に発生させ、リトライ・フォールバック・サーキットブレーカーの動作を検証するテストダブル。
         prompt_example: "下流の在庫API向けにフォールトインジェクションダブル（Fault Injection Double）を追加してください。最初の2回はHTTP 503で失敗し3回目で成功するケースと、ソケットタイムアウトでサーキットブレーカーが開くケースを検証してください。"
+
+  - id: self-initializing-fake
+    term: Self-Initializing Fake
+    tags:
+      - testing
+      - test-doubles
+      - caching
+    related:
+      - test-double
+      - in-memory-fake
+      - vcr-record-replay
+      - consumer-driven-contract-testing
+    translations:
+      en:
+        name: Self-Initializing Fake
+        summary: A test double that forwards the first invocation to the real external dependency, persists the returned payload locally, and serves that cached response on subsequent runs for fast, deterministic tests grounded in real data.
+        prompt_example: "Build a self-initializing fake for `GeoCodingClient` that calls the live API once when a local JSON fixture is missing, stores the normalized response under `tests/fixtures/geocode/`, and replays it offline on all subsequent CI runs."
+      zh-Hant:
+        name: 自我初始化假物件
+        summary: 首次呼叫時將請求轉發至真實外部相依並把回傳資料持久化於本地，後續測試直接回傳快取結果的測試替身，兼顧真實資料載荷與快速確定性。
+        prompt_example: "請為 `GeoCodingClient` 實作自我初始化假物件（Self-Initializing Fake）：本地 JSON Fixture 缺失時呼叫一次真實 API 並存入 `tests/fixtures/geocode/`，之後在 CI 中完全離線重播。"
+      ja:
+        name: 自己初期化フェイク
+        summary: 初回呼び出し時のみ実外部サービスへ問い合わせて応答をローカルに永続化し、2回目以降は保存済み応答を返すテストダブル。実データに基づく高速で決定的なテストを実現する。
+        prompt_example: "`GeoCodingClient` に自己初期化フェイク（Self-Initializing Fake）を実装してください。ローカルJSONが存在しない初回のみ実APIを呼び出して `tests/fixtures/geocode/` に保存し、以降のCI実行ではオフライン再生してください。"
+
+  - id: dummy-object
+    term: Dummy Object
+    tags:
+      - testing
+      - test-doubles
+      - readability
+    related:
+      - test-double
+      - test-stub
+      - test-spy
+      - mock-object
+    translations:
+      en:
+        name: Dummy Object
+        summary: A placeholder argument passed solely to satisfy a method's type signature or non-null constraint without ever being called or inspected, explicitly signaling to readers that the dependency is irrelevant to the test case.
+        prompt_example: "Replace the mocked `AuditLogger` in `price-calculator.spec.ts` with a strict `DummyAuditLogger` that throws if any method is invoked, making it explicit that price calculation must not interact with logging."
+      zh-Hant:
+        name: 啞物件（佔位替身）
+        summary: 僅用來滿足函式參數型別或非空約束、在測試過程中永遠不會被呼叫或讀取的佔位物件，明確向閱讀者傳達該相依與此測試情境無關。
+        prompt_example: "請將 `price-calculator.spec.ts` 中過度設定的 `AuditLogger` Mock 替換為啞物件（Dummy Object）`DummyAuditLogger`，只要任何方法被呼叫就直接拋錯，藉此明確表達計價邏輯不應觸發稽核記錄。"
+      ja:
+        name: ダミーオブジェクト
+        summary: メソッドの引数型や非null制約を満たすためだけに渡され、テスト中に一度も呼ばれないプレースホルダー。その依存がこのテストケースに無関係であることを読み手に明示する。
+        prompt_example: "`price-calculator.spec.ts` の過剰な `AuditLogger` モックを、どのメソッドが呼ばれても例外を投げる `DummyAuditLogger`（ダミーオブジェクト）に置き換え、価格計算がログ出力に依存しないことを明示してください。"
+
+  - id: test-specific-subclass
+    term: Test-Specific Subclass
+    tags:
+      - testing
+      - legacy-code
+      - test-doubles
+    related:
+      - test-seam
+      - humble-object
+      - characterization-test
+      - test-double
+    translations:
+      en:
+        name: Test-Specific Subclass
+        summary: Subclassing the System Under Test inside the test suite to override a single non-deterministic or external-facing protected method—or expose internal state—when full dependency injection refactoring is not yet safe in legacy code.
+        prompt_example: "To add characterization tests around the legacy `ReportGenerator` without changing its public constructor, extract its `fetchExchangeRates()` call to a protected method and override it in a `TestableReportGenerator` test-specific subclass."
+      zh-Hant:
+        name: 測試專用子類別
+        summary: 在尚未安全重構為完整相依注入的遺留程式碼中，於測試套件內繼承受測類別並覆寫單一非確定性或外部互動的受保護方法，以建立最小侵入的測試接縫。
+        prompt_example: "為了在不改動遺留 `ReportGenerator` 公開建構子的前提下補齊特徵測試，請將 `fetchExchangeRates()` 抽成 protected 方法，並在測試中以測試專用子類別（Test-Specific Subclass）`TestableReportGenerator` 覆寫它。"
+      ja:
+        name: テスト専用サブクラス
+        summary: レガシーコードで完全なDIリファクタリングがまだ安全でない場合に、テスト側でSUTを継承して非決定的な外部呼び出しメソッドだけをオーバーライドしテスト可能にする手法。
+        prompt_example: "レガシーな `ReportGenerator` の公開コンストラクタを変えずに仕様化テストを書くため、`fetchExchangeRates()` をprotectedメソッドに抽出し、テスト専用サブクラス（Test-Specific Subclass）`TestableReportGenerator` で差し替えてください。"
+
+  - id: configurable-test-double
+    term: Configurable Test Double
+    tags:
+      - testing
+      - test-doubles
+      - maintainability
+    related:
+      - test-double
+      - test-stub
+      - mock-object
+      - fault-injection-stub
+    translations:
+      en:
+        name: Configurable Test Double
+        summary: A reusable test double whose canned responses, error modes, or expectations are configured inline during each test's Arrange phase rather than hard-coded in separate classes, preventing double-class proliferation while keeping behavior visible.
+        prompt_example: "Consolidate `AlwaysAllowAuthStub`, `ExpiredTokenAuthStub`, and `RateLimitedAuthStub` into a single configurable test double `FakeAuthGateway` with `.respondWith({ status })` configured explicitly inside each test."
+      zh-Hant:
+        name: 可組態測試替身
+        summary: 在每個測試的準備階段動態設定回傳值、錯誤情境或驗證規則的可重用測試替身，避免為每種情境建立大量寫死的替身類別，同時讓測試意圖留在測試本體內。
+        prompt_example: "請將 `AlwaysAllowAuthStub`、`ExpiredTokenAuthStub` 與 `RateLimitedAuthStub` 整併為單一可組態測試替身（Configurable Test Double）`FakeAuthGateway`，並在各測試內以 `.respondWith({ status })` 明確設定行為。"
+      ja:
+        name: 設定可能テストダブル
+        summary: テストごとに別クラスを増殖させるのではなく、各テストのArrangeフェーズで戻り値・例外・期待挙動をインライン設定できる再利用可能なテストダブル。
+        prompt_example: "`AlwaysAllowAuthStub`・`ExpiredTokenAuthStub`・`RateLimitedAuthStub` を単一の設定可能テストダブル（Configurable Test Double）`FakeAuthGateway` に統合し、各テスト内で `.respondWith({ status })` を明示指定してください。"
+
+  - id: table-truncation-teardown
+    term: Table Truncation Teardown
+    tags:
+      - testing
+      - database
+      - isolation
+    related:
+      - transactional-test-rollback
+      - ephemeral-testcontainers
+      - test-fixture-isolation
+      - hermetic-test
+    translations:
+      en:
+        name: Table Truncation Teardown
+        summary: Resetting database state between integration tests by truncating mutated tables (`TRUNCATE ... RESTART IDENTITY CASCADE`) instead of rolling back a wrapping transaction—required when the SUT commits its own transactions or uses separate connections.
+        prompt_example: "Switch `outbox-worker.integration.spec.ts` from transactional rollback to table truncation teardown using `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE` in `beforeEach` because the worker reads committed rows on a separate DB pool."
+      zh-Hant:
+        name: 資料表清空拆卸策略
+        summary: 在整合測試之間以 `TRUNCATE ... RESTART IDENTITY CASCADE` 清空受影響資料表來重置狀態，而非依賴外層交易回滾；當受測程式自行提交交易或跨連線讀取時尤其必要。
+        prompt_example: "由於背景 Worker 會透過獨立連線池讀取已提交資料，請將 `outbox-worker.integration.spec.ts` 從交易回滾改為資料表清空拆卸策略（Table Truncation Teardown），於 `beforeEach` 執行 `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE`。"
+      ja:
+        name: テーブル切り捨てティアダウン
+        summary: 外側トランザクションのロールバックではなく `TRUNCATE ... RESTART IDENTITY CASCADE` で変更テーブルを初期化してテスト間の分離を保つ手法。SUTが独自コミットや別接続を使う場合に必須となる。
+        prompt_example: "バックグラウンドワーカーが別接続プールからコミット済み行を読むため、`outbox-worker.integration.spec.ts` をロールバック方式からテーブル切り捨てティアダウン（Table Truncation Teardown）へ変更し、`beforeEach` で `TRUNCATE TABLE orders, outbox_events RESTART IDENTITY CASCADE` を実行してください。"
+
+  - id: database-sandbox
+    term: Database Sandbox
+    tags:
+      - testing
+      - database
+      - concurrency
+    related:
+      - ephemeral-testcontainers
+      - table-truncation-teardown
+      - test-fixture-isolation
+      - parallel-test-sharding
+    translations:
+      en:
+        name: Database Sandbox
+        summary: Provisioning an isolated database instance or per-worker schema for each developer and parallel CI runner instead of sharing a single central test database, preventing cross-run data collisions and schema migration conflicts.
+        prompt_example: "Configure the Jest/Vitest global setup to provision a per-worker Postgres database sandbox (`test_db_worker_${VITEST_POOL_ID}`) with migrations applied once per worker so parallel integration suites never collide."
+      zh-Hant:
+        name: 資料庫沙盒隔離
+        summary: 為每位開發者或每個並行 CI 工作執行緒配置獨立的資料庫實例或專屬 Schema，取代共享單一中央測試資料庫，徹底消除跨執行資料碰撞與遷移衝突。
+        prompt_example: "請調整 Vitest 全域設定，為每個並行 Worker 建立獨立的資料庫沙盒（Database Sandbox，如 `test_db_worker_${VITEST_POOL_ID}`）並預先套用遷移，確保並行整合測試彼此互不干擾。"
+      ja:
+        name: データベースサンドボックス
+        summary: 単一の共有テストDBを使い回すのではなく、開発者や並列CIワーカーごとに独立したDBインスタンスまたは専用スキーマを割り当て、データ競合とマイグレーション衝突を根絶する分離手法。
+        prompt_example: "Vitestのグローバルセットアップを変更し、ワーカーごとに独立したデータベースサンドボックス（`test_db_worker_${VITEST_POOL_ID}`）とマイグレーションを割り当て、並列統合テスト同士が衝突しないようにしてください。"

@@ -455,3 +455,28 @@ terms:
         name: 自動アクセシビリティテスト
         summary: "`axe-core` 等のWCAG／ARIA自動検査に加え、キーボード操作・フォーカストラップ・アクセシブル名の検証をコンポーネント／E2Eテストへ組み込み、CIでa11y退行を防ぐ手法。"
         prompt_example: "モーダルダイアログのE2Eテストに `@axe-core/playwright` を組み込み、WCAG 2.1 AAの重大違反で失敗させたうえで、TabキーによるフォーカストラップとEscape終了時のフォーカス復帰を検証してください。"
+
+  - id: specification-by-example
+    term: Specification by Example (Tests as Data)
+    tags:
+      - testing
+      - specification
+      - domain-rules
+    related:
+      - given-when-then
+      - table-driven-testing
+      - approval-testing
+      - boundary-value-analysis
+    translations:
+      en:
+        name: Specification by Example (Tests as Data)
+        summary: Expressing complex business rules as structured, human-readable example tables or declarative data files—strictly separated from test-runner plumbing—so domain experts and automated suites share one executable source of truth.
+        prompt_example: "Refactor the tiered tax-bracket tests using Specification by Example (Tests as Data): move the input/expected scenarios into a concise declarative `tax-scenarios.json` table verified by a thin generic runner so new regional rules require zero new test code."
+      zh-Hant:
+        name: 實例化規格（測試即資料）
+        summary: 將複雜業務規則以結構化、人類可讀的範例表格或宣告式資料檔表達，並與測試執行管線徹底分離，讓領域專家與自動化測試共用單一可執行的真理來源。
+        prompt_example: "請以實例化規格（Specification by Example / Tests as Data）重構累進稅率測試：將輸入與預期結果抽成精簡的宣告式 `tax-scenarios.json` 表格並由單一薄型執行器驅動，讓新增地區規則無需撰寫重複測試程式碼。"
+      ja:
+        name: 実例による仕様（テスト・アズ・データ）
+        summary: 複雑な業務ルールをテスト実行コードから分離した構造化テーブルや宣言的データとして記述し、ドメイン専門家と自動テストが単一の実行可能な仕様を共有する手法。
+        prompt_example: "累進課税ロジックのテストを実例による仕様（Specification by Example / Tests as Data）へリファクタリングしてください。入力と期待結果のシナリオを宣言的な `tax-scenarios.json` へ分離し、薄い汎用ランナーで検証して新規ルール追加時のテストコード重複をなくしてください。"

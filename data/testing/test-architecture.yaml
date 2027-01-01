@@ -461,3 +461,178 @@ terms:
         name: アウトサイドインテスト
         summary: ユーザー視点の失敗する受け入れテストを外側に先に書き、それを満たすために内側の単体テストで実装を駆動していくダブルループ開発手法。
         prompt_example: "パスワード再設定フローをアウトサイドインテスト（Outside-In Testing）で実装してください。まずトークン発行〜利用の失敗するAPI受け入れテストを書き、内側のハッシュ検証・有効期限テストで駆動して外側をグリーンにしてください。"
+
+  - id: humble-object
+    term: Humble Object Pattern
+    tags:
+      - testing
+      - architecture
+      - testability
+    related:
+      - test-seam
+      - solitary-unit-test
+      - subcutaneous-test
+    translations:
+      en:
+        name: Humble Object Pattern
+        summary: Extracting all branching and domain logic out of hard-to-test boundaries (UI frameworks, async runtimes, or OS hooks) into a pure testable collaborator, leaving a thin logic-free wrapper that needs no unit tests.
+        prompt_example: "Refactor `CheckoutController` using the Humble Object pattern: move all discount, tax, and inventory branching into a pure `CheckoutDecisionEngine` class with fast unit tests, leaving the Express route handler as a thin delegation shell."
+      zh-Hant:
+        name: 謙卑物件模式
+        summary: 將難以測試的邊界元件（如 UI 框架、非同步排程或系統掛鉤）內所有條件分支與領域邏輯抽離至純粹的可測試協作者，只保留幾乎不含邏輯的薄包裝層。
+        prompt_example: "請以謙卑物件模式（Humble Object Pattern）重構 `CheckoutController`：將所有折扣、稅金與庫存判斷抽離至純函式化的 `CheckoutDecisionEngine` 並撰寫快速單元測試，讓路由處理器只剩薄薄的委派邏輯。"
+      ja:
+        name: ハンブルオブジェクトパターン
+        summary: UIフレームワークや非同期ランタイムなどテスト困難な境界から分岐・ドメインロジックをすべて純粋な協調オブジェクトへ抽出し、元の境界をロジックを持たない薄いラッパーにする設計パターン。
+        prompt_example: "`CheckoutController` をハンブルオブジェクトパターン（Humble Object Pattern）でリファクタリングしてください。割引・税計算・在庫判定を純粋な `CheckoutDecisionEngine` へ移して単体テストを書き、ルートハンドラは薄い委譲だけにしてください。"
+
+  - id: subcutaneous-test
+    term: Subcutaneous Test
+    tags:
+      - testing
+      - architecture
+      - functional
+    related:
+      - humble-object
+      - vertical-slice-testing
+      - broad-stack-test
+      - page-object-model
+    translations:
+      en:
+        name: Subcutaneous Test
+        summary: A functional test operating just beneath the user interface—invoking presenters, controllers, or application service endpoints directly—to verify end-to-end workflows without browser flakiness or UI rendering overhead.
+        prompt_example: "Replace the slow Playwright tests for bulk invoice approval with subcutaneous tests that call the `InvoiceApplicationService` directly with an authenticated principal and real test database, reserving the browser suite for a single smoke check."
+      zh-Hant:
+        name: 皮下測試
+        summary: 直接在 UI 層正下方（透過 Presenter、Controller 或應用服務介面）執行的功能測試，既能驗證端對端業務流程，又能避開瀏覽器與畫面渲染的緩慢與脆弱性。
+        prompt_example: "請將緩慢的批次發票核准 Playwright 測試改寫為皮下測試（Subcutaneous Test），直接以已驗證身分與真實測試資料庫呼叫 `InvoiceApplicationService`，只保留一條瀏覽器冒煙測試。"
+      ja:
+        name: 皮下テスト（サブキューテニアステスト）
+        summary: UI層のすぐ下（プレゼンター、コントローラー、アプリケーションサービス層）から直接業務フローを検証する機能テスト。ブラウザ操作の脆さや実行コストを避けつつ高い信頼性を得る。
+        prompt_example: "一括請求承認の遅いPlaywrightテストを皮下テスト（Subcutaneous Test）へ置き換えてください。認証済みコンテキストとテストDBで `InvoiceApplicationService` を直接呼び出し、ブラウザテストは1件のスモーク確認のみに絞ってください。"
+
+  - id: narrow-integration-test
+    term: Narrow Integration Test
+    tags:
+      - testing
+      - integration
+      - boundary
+    related:
+      - broad-stack-test
+      - component-test
+      - ephemeral-testcontainers
+      - network-interception-mock
+    translations:
+      en:
+        name: Narrow Integration Test
+        summary: An integration test scoped to a single external boundary—such as one repository against a local database container or one HTTP client against a local wire stub—verifying queries, serialization, and error mapping without booting the whole system.
+        prompt_example: "Write narrow integration tests for `StripePaymentAdapter` using a local WireMock server to verify idempotency headers, 429 retry-after parsing, and webhook signature verification without starting the full API server."
+      zh-Hant:
+        name: 窄範圍整合測試
+        summary: 將範圍精準鎖定在單一外部邊界（如單一 Repository 搭配本地資料庫容器，或單一 HTTP 用戶端搭配本地協定替身）的整合測試，無需啟動整套系統即可驗證查詢、序列化與錯誤映射。
+        prompt_example: "請為 `StripePaymentAdapter` 撰寫窄範圍整合測試（Narrow Integration Test）：以本地 WireMock 驗證冪等性標頭、429 Retry-After 解析與 Webhook 簽章驗證，無需啟動整個 API 伺服器。"
+      ja:
+        name: ナロー統合テスト
+        summary: 単一の外部境界（1つのリポジトリとローカルDBコンテナ、または1つのHTTPクライアントとローカルスタブなど）だけに範囲を絞り、システム全体を起動せずにSQLやシリアライズ、エラー変換を検証する統合テスト。
+        prompt_example: "`StripePaymentAdapter` のナロー統合テスト（Narrow Integration Test）を作成してください。APIサーバー全体は起動せず、ローカルのWireMockに対して冪等性ヘッダー、429 Retry-After解析、Webhook署名検証を確認してください。"
+
+  - id: broad-stack-test
+    term: Broad-Stack Test
+    tags:
+      - testing
+      - e2e
+      - strategy
+    related:
+      - narrow-integration-test
+      - component-test
+      - subcutaneous-test
+      - testing-trophy
+      - ice-cream-cone-anti-pattern
+    translations:
+      en:
+        name: Broad-Stack Test
+        summary: A full-stack test exercising most or all live layers of an application together—UI, API gateway, services, and persistence—to catch cross-layer wiring defects, intentionally kept scarce due to slow feedback and ambiguous failure localization.
+        prompt_example: "Audit our E2E folder and trim redundant broad-stack tests down to the 5 revenue-critical user journeys, pushing validation and permission edge cases down to narrow integration and component tests."
+      zh-Hant:
+        name: 寬堆疊測試
+        summary: 同時串聯執行應用程式絕大多數真實層級（UI、API 閘道、服務與資料庫）的全堆疊測試，用於捕捉跨層接線錯誤；因回饋慢且除錯範圍廣，應嚴格控制數量。
+        prompt_example: "請盤點 E2E 目錄並精簡重複的寬堆疊測試（Broad-Stack Test），只保留 5 條攸關營收的核心使用者旅程，將格式驗證與權限邊界案例下放至窄範圍整合測試與元件測試。"
+      ja:
+        name: ブロードスタックテスト
+        summary: UI・API・サービス・永続化層などアプリケーションのほぼ全層を通して実行するフルスタックテスト。層間の結線不具合を検出できる反面、遅く原因特定が難しいため必要最小限に抑える。
+        prompt_example: "E2Eディレクトリを精査し、冗長なブロードスタックテスト（Broad-Stack Test）を収益直結の5つのユーザージャーニーに絞り込み、入力検証や権限のエッジケースはナロー統合テストやコンポーネントテストへ移してください。"
+
+  - id: component-test
+    term: Component Test
+    tags:
+      - testing
+      - architecture
+      - microservices
+    related:
+      - narrow-integration-test
+      - broad-stack-test
+      - vertical-slice-testing
+      - test-double
+    translations:
+      en:
+        name: Component Test
+        summary: A test that exercises an entire cohesive architectural slice or microservice through its public boundary while substituting external downstream services with test doubles, balancing behavioral fidelity with execution speed.
+        prompt_example: "Add an in-process component test suite for the `billing-service` microservice that boots its HTTP API and real Postgres schema while replacing the external tax and email services with local stubs."
+      zh-Hant:
+        name: 元件測試（服務層級）
+        summary: 透過公開介面完整驗證單一內聚架構區塊或微服務的測試，並以測試替身取代外部下游服務，在行為真實度與執行速度之間取得最佳平衡。
+        prompt_example: "請為 `billing-service` 微服務新增行程內元件測試（Component Test）：啟動真實 HTTP API 與 Postgres 結構，並以本地 Stub 取代外部稅務與寄信服務。"
+      ja:
+        name: コンポーネントテスト
+        summary: 外部の下流サービスをテストダブルに置き換えつつ、1つの凝集したアーキテクチャ単位やマイクロサービスを公開境界越しに丸ごと検証するテスト。振る舞いの忠実さと実行速度を両立する。
+        prompt_example: "`billing-service` マイクロサービスのプロセス内コンポーネントテスト（Component Test）を追加してください。HTTP APIと実Postgresスキーマを起動し、外部の税計算・メール送信サービスのみローカルスタブに差し替えてください。"
+
+  - id: creation-method
+    term: Creation Method (Delegated Setup)
+    tags:
+      - testing
+      - fixtures
+      - maintainability
+    related:
+      - test-data-builder
+      - object-mother
+      - minimal-fixture
+      - mystery-guest
+    translations:
+      en:
+        name: Creation Method (Delegated Setup)
+        summary: An intent-revealing helper function that constructs valid test fixtures while accepting only the parameters relevant to a test's scenario, insulating the test suite from constructor or schema refactors without hiding causal inputs.
+        prompt_example: "Replace the repeated 20-line `new Subscription(...)` setup blocks across `billing.spec.ts` with intent-revealing creation methods like `createActiveSubscription({ plan: 'pro', seats: 5 })` so adding a required constructor field only touches one helper."
+      zh-Hant:
+        name: 建立方法（委派前置準備）
+        summary: 具備明確意圖名稱的輔助函式，封裝繁瑣的物件建構細節且只接收該測試情境關心的參數，既能隔絕建構子變動造成的大量改動，又不隱藏因果輸入。
+        prompt_example: "請將 `billing.spec.ts` 中重複出現的 20 行 `new Subscription(...)` 準備程式碼，重構為具意圖名稱的建立方法（Creation Method），如 `createActiveSubscription({ plan: 'pro', seats: 5 })`，讓未來新增必填欄位時只需修改單一函式。"
+      ja:
+        name: 生成メソッド（委譲セットアップ）
+        summary: テストシナリオに関係する引数だけを受け取って有効なフィクスチャを生成する意図明示的なヘルパー関数。因果入力を隠さずにコンストラクタやスキーマ変更の波及を1箇所に封じ込める。
+        prompt_example: "`billing.spec.ts` に散在する20行の `new Subscription(...)` 初期化を、`createActiveSubscription({ plan: 'pro', seats: 5 })` のような生成メソッド（Creation Method）へ集約し、必須引数追加時の修正箇所を1箇所にしてください。"
+
+  - id: minimal-fixture
+    term: Minimal Fixture
+    tags:
+      - testing
+      - fixtures
+      - readability
+    related:
+      - creation-method
+      - test-data-builder
+      - test-fixture-isolation
+      - mystery-guest
+    translations:
+      en:
+        name: Minimal Fixture
+        summary: Constructing only the smallest subset of objects, records, and attributes strictly necessary to exercise and verify a single test case, keeping tests fast, self-explanatory, and immune to unrelated schema drift.
+        prompt_example: "Trim the test fixture in `shipping-rate.spec.ts` down to a minimal fixture: construct only the destination country and parcel weight needed by the rate calculator instead of seeding full customer, payment, and inventory tables."
+      zh-Hant:
+        name: 最小化測試裝置
+        summary: 每個測試案例只建立執行與驗證該情境絕對必要的最少物件、資料列與欄位，讓測試快速、易讀且不受無關資料表結構變動影響。
+        prompt_example: "請將 `shipping-rate.spec.ts` 的測試前置資料精簡為最小化測試裝置（Minimal Fixture）：只建構運費計算所需的目的地國家與包裹重量，不要預先灌入完整的客戶、付款與庫存資料表。"
+      ja:
+        name: 最小フィクスチャ
+        summary: 単一テストケースの実行と検証に厳密に必要な最小限のオブジェクト・レコード・属性だけを構築する方針。テストを高速・自明に保ち、無関係なスキーマ変更の影響を断つ。
+        prompt_example: "`shipping-rate.spec.ts` のセットアップを最小フィクスチャ（Minimal Fixture）に絞り込んでください。顧客・決済・在庫テーブル一式をシードするのをやめ、送料計算に必要な配送先国と荷物重量だけを構築してください。"

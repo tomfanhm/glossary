@@ -460,3 +460,155 @@ terms:
         name: テストDB方言ギャップ
         summary: 統合テストでインメモリSQLiteやH2などの軽量DBを使いながら本番はPostgresやMySQLで運用することで、行ロック・JSONB演算子・照合順序・分離レベルの本番固有バグを見逃す失敗モード。
         prompt_example: "`orders.integration.spec.ts` のテストDB方言ギャップ（Test-DB Dialect Parity Gap）を解消するため、インメモリSQLiteをTestcontainersのPostgres 16へ置き換え、`FOR UPDATE SKIP LOCKED`・部分ユニークインデックス・JSONBクエリを忠実に検証してください。"
+
+  - id: fragile-test
+    term: Fragile Test
+    tags:
+      - testing
+      - anti-pattern
+      - maintainability
+    related:
+      - implementation-detail-coupling
+      - over-mocking
+      - sensitive-equality
+      - state-vs-behavior-verification
+    translations:
+      en:
+        name: Fragile Test
+        summary: A test that breaks during behavior-preserving refactors or unrelated changes—due to interface, behavior, data, or context sensitivity—turning the test suite from a refactoring safety net into a maintenance tax.
+        prompt_example: "Diagnose why `checkout.spec.ts` suffers from Fragile Tests across every UI copy tweak: replace CSS-class and exact-text selectors with accessible role queries, and decouple assertions from internal helper call counts."
+      zh-Hant:
+        name: 脆弱測試
+        summary: 在不改變外部行為的重構或無關變更下就會破損的測試（源於介面、行為、資料或環境過度敏感），使測試套件從重構安全網淪為沉重維護負擔。
+        prompt_example: "請診斷 `checkout.spec.ts` 每次調整介面文案就大面積失敗的脆弱測試（Fragile Test）問題：將 CSS 類別與完整字串選取器改為無障礙角色查詢，並移除對內部輔助函式呼叫次數的耦合斷言。"
+      ja:
+        name: 脆いテスト（フラジャイルテスト）
+        summary: 振る舞いを変えないリファクタリングや無関係な変更のたびに壊れてしまうテストスメル。インターフェース・振る舞い・データ・環境への過剰な敏感さが原因となり、安全網ではなく保守負荷になる。
+        prompt_example: "UI文言の微調整のたびに壊れる `checkout.spec.ts` の脆いテスト（Fragile Test）を改善してください。CSSクラスや完全一致テキストのセレクタをロールベースのアクセシブルクエリに置換し、内部呼び出し回数への結合を解いてください。"
+
+  - id: sensitive-equality
+    term: Sensitive Equality
+    tags:
+      - testing
+      - anti-pattern
+      - assertions
+    related:
+      - fragile-test
+      - snapshot-rubber-stamping
+      - custom-assertion
+      - implementation-detail-coupling
+    translations:
+      en:
+        name: Sensitive Equality
+        summary: A test smell where assertions compare whole serialized strings (`toString()`, pretty-printed JSON, raw HTML, or exact error prose) instead of structured fields, causing false failures whenever harmless formatting or copy changes occur.
+        prompt_example: "Eliminate Sensitive Equality in `error-formatter.spec.ts`: stop asserting exact multi-line error prose strings and instead assert the structured `error.code`, `error.field`, and key domain values."
+      zh-Hant:
+        name: 敏感相等斷言
+        summary: 測試直接比對整段序列化字串（如 `toString()`、排版後的 JSON、原始 HTML 或完整錯誤文案）而非結構化欄位，只要無傷大雅的縮排、欄位順序或措辭改變便引發誤報失敗。
+        prompt_example: "請消除 `error-formatter.spec.ts` 中的敏感相等斷言（Sensitive Equality）：停止比對完整多行錯誤文案字串，改為驗證結構化的 `error.code`、`error.field` 與關鍵領域數值。"
+      ja:
+        name: 過敏な等価検証（センシティブ・イクオリティ）
+        summary: 構造化フィールドではなく `toString()`・整形済みJSON・生HTML・エラー文言全文の完全一致で検証してしまい、無害な書式や文言変更で偽の失敗を起こすテストスメル。
+        prompt_example: "`error-formatter.spec.ts` の過敏な等価検証（Sensitive Equality）を解消してください。複数行エラー文言の完全一致比較をやめ、構造化された `error.code`・`error.field`・重要ドメイン値のみを検証してください。"
+
+  - id: general-fixture
+    term: General Fixture
+    tags:
+      - testing
+      - anti-pattern
+      - fixtures
+    related:
+      - minimal-fixture
+      - mystery-guest
+      - test-data-builder
+      - creation-method
+      - fragile-test
+    translations:
+      en:
+        name: General Fixture
+        summary: A test smell where a single bloated `beforeEach` or shared setup constructs a massive graph of objects to satisfy every test in a file, slowing execution, obscuring causal inputs, and breaking unrelated tests when modified.
+        prompt_example: "Break apart the 140-line General Fixture in `beforeEach` of `orders.spec.ts`: move only the truly common setup into lightweight creation methods and let each test build a minimal fixture declaring its exact preconditions."
+      zh-Hant:
+        name: 泛用肥大測試裝置
+        summary: 單一臃腫的 `beforeEach` 或共用前置區塊建立龐大物件圖來迎合整份檔案的所有測試，導致執行變慢、因果輸入不明，且一改動就波及無關測試的壞味道。
+        prompt_example: "請拆解 `orders.spec.ts` 中長達 140 行的泛用肥大測試裝置（General Fixture）：將共用邏輯改為輕量建立方法，讓每個測試各自以最小化裝置明確宣告其前置條件。"
+      ja:
+        name: 汎用フィクスチャ（肥大セットアップ）
+        summary: 単一の肥大な `beforeEach` や共有セットアップで全テスト向けの巨大なオブジェクト群を構築してしまい、実行遅延・意図の不透明化・変更時の連鎖破損を招くテストスメル。
+        prompt_example: "`orders.spec.ts` の140行に及ぶ汎用フィクスチャ（General Fixture）を解体してください。共通初期化を軽量な生成メソッドへ移し、各テストが自身の前提だけを最小フィクスチャで明示する構造にしてください。"
+
+  - id: chained-tests
+    term: Chained Tests (Interacting Tests)
+    tags:
+      - testing
+      - anti-pattern
+      - determinism
+    related:
+      - test-order-randomization
+      - test-fixture-isolation
+      - ambient-state-leakage
+      - hermetic-test
+    translations:
+      en:
+        name: Chained Tests (Interacting Tests)
+        summary: An erratic-test anti-pattern where a test relies on state mutated or created by a preceding test in a fixed execution order, causing cascading failures whenever tests run singly, in parallel, or in randomized order.
+        prompt_example: "Untangle the chained tests in `project-crud.spec.ts` where `test('update project')` and `test('delete project')` reuse the `createdProjectId` left by `test('create project')`; make each test self-contained with its own seeded record."
+      zh-Hant:
+        name: 鏈式相依測試
+        summary: 後續測試仰賴前面測試所遺留的狀態變更或建立的資料，必須依照固定順序執行才會通過；一旦單獨執行、並行跑或隨機排序就會引發連鎖失敗。
+        prompt_example: "請拆開 `project-crud.spec.ts` 中的鏈式相依測試（Chained Tests），消除 `update` 與 `delete` 測試對 `create` 測試所遺留 `createdProjectId` 的依賴，讓每個測試各自建立獨立資料。"
+      ja:
+        name: 連鎖テスト（テスト間依存）
+        summary: 前のテストが残した状態変更やレコードに後続テストが依存するアンチパターン。単独実行・並列実行・順序ランダム化を行うと連鎖的に失敗する。
+        prompt_example: "`project-crud.spec.ts` の連鎖テスト（Chained Tests）を解消してください。`update` と `delete` テストが `create` テストの残した `createdProjectId` に依存しないよう、各テストで独立したレコードを準備してください。"
+
+  - id: back-door-manipulation
+    term: Back Door Manipulation
+    tags:
+      - testing
+      - fixtures
+      - coupling
+    related:
+      - fragile-test
+      - implementation-detail-coupling
+      - test-fixture-isolation
+      - database-sandbox
+    translations:
+      en:
+        name: Back Door Manipulation
+        summary: Bypassing the SUT's public API to insert fixture rows directly into storage or query private tables for verification—useful sparingly to speed up complex setup, but hazardous when overused because it couples tests tightly to internal schemas.
+        prompt_example: "Audit `subscription.integration.spec.ts` for excessive Back Door Manipulation: keep raw SQL seeding only for legacy migration fixtures, and switch active-workflow setup and assertions back to the public `SubscriptionService` API."
+      zh-Hant:
+        name: 後門狀態操作
+        summary: 繞過受測系統公開 API，直接寫入底層資料庫建立測試資料或查詢內部資料表來驗證結果；偶爾可加速複雜前置準備，但濫用會讓測試緊密耦合於內部結構。
+        prompt_example: "請檢視 `subscription.integration.spec.ts` 是否濫用後門狀態操作（Back Door Manipulation）：僅在遺留資料遷移情境保留原始 SQL 種資料，其餘工作流程準備與驗證一律改回透過公開的 `SubscriptionService` API。"
+      ja:
+        name: バックドア操作（テストデータ直接操作）
+        summary: SUTの公開APIを経由せずDBへ直接レコードを投入したり内部テーブルを直接検証したりする手法。複雑な準備の短縮には有効だが、多用すると内部スキーマへの強い結合とテストの脆さを招く。
+        prompt_example: "`subscription.integration.spec.ts` の過度なバックドア操作（Back Door Manipulation）を見直してください。レガシー移行の前提投入以外は生SQLをやめ、公開の `SubscriptionService` API経由のセットアップと検証に戻してください。"
+
+  - id: test-run-war
+    term: Test Run War
+    tags:
+      - testing
+      - concurrency
+      - flakiness
+    related:
+      - database-sandbox
+      - hermetic-test
+      - parallel-test-sharding
+      - ambient-state-leakage
+      - flaky-test-quarantine
+    translations:
+      en:
+        name: Test Run War
+        summary: A non-deterministic failure mode where concurrent test runs—parallel workers, overlapping CI pipelines, or multiple developers—collide over a shared external resource such as a fixed port, shared database row, or static temp file path.
+        prompt_example: "Eliminate the Test Run War in `webhook.spec.ts`: replace the hardcoded port `8085`, static `/tmp/export.csv` path, and fixed `admin@example.com` fixture email with ephemeral port `0`, `mkdtemp`, and per-test UUIDs."
+      zh-Hant:
+        name: 測試執行資源爭奪戰
+        summary: 多個並行測試執行緒、重疊的 CI 建置或不同開發者同時搶用固定通訊埠、共享資料庫列或固定暫存檔路徑，導致彼此互相覆寫並產生隨機失敗的失效模式。
+        prompt_example: "請消除 `webhook.spec.ts` 中的測試執行資源爭奪戰（Test Run War）：將寫死的通訊埠 `8085`、固定路徑 `/tmp/export.csv` 與固定信箱 `admin@example.com` 改為動態埠 `0`、`mkdtemp` 與每測試獨立 UUID。"
+      ja:
+        name: テスト実行競合（テストラン・ウォー）
+        summary: 並列ワーカーや同時実行されるCIジョブが固定ポート・共有DBレコード・固定一時ファイルパスを取り合い、非決定的な失敗を引き起こす障害モード。
+        prompt_example: "`webhook.spec.ts` のテスト実行競合（Test Run War）を解消してください。固定ポート `8085`・固定パス `/tmp/export.csv`・固定メール `admin@example.com` を、動的ポート `0`・`mkdtemp`・テスト毎のUUIDへ置き換えてください。"
