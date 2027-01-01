@@ -1,0 +1,125 @@
+domain: ui-ux
+topic: interaction-patterns
+title:
+  en: Interaction Patterns
+  zh-Hant: 互動模式
+  ja: インタラクションパターン
+description:
+  en: High-leverage UI/UX interaction patterns that make interfaces feel clear, responsive, and intuitive.
+  zh-Hant: 讓介面更清晰、流暢且直覺的高槓桿 UI/UX 互動模式。
+  ja: インターフェースを明確で応答性が高く、直感的にするための高レバレッジなUI/UXインタラクションパターン。
+terms:
+  - id: progressive-disclosure
+    term: Progressive Disclosure
+    tags:
+      - ux
+      - information-architecture
+      - forms
+    related:
+      - affordance
+      - empty-state
+    translations:
+      en:
+        name: Progressive Disclosure
+        summary: Show only the essential options first and reveal advanced controls or details on demand so users are not overwhelmed.
+        prompt_example: "Refactor the settings form using progressive disclosure: show only the 3 basic fields by default and place advanced options behind an expandable 'Advanced settings' section."
+      zh-Hant:
+        name: 漸進式揭露
+        summary: 先只顯示最核心的選項，等使用者需要時再展開進階設定或細節，避免一次呈現過多資訊造成負擔。
+        prompt_example: "請用漸進式揭露（Progressive Disclosure）重構這個設定表單：預設只顯示 3 個基本欄位，將進階選項收在可展開的「進階設定」區塊內。"
+      ja:
+        name: 段階的開示
+        summary: 最初は必要最小限の選択肢だけを表示し、詳細や高度な設定はユーザーの操作に応じて展開することで認知負荷を下げる手法。
+        prompt_example: "設定フォームを段階的開示（Progressive Disclosure）でリファクタリングしてください。デフォルトでは基本の3項目のみを表示し、高度なオプションは折りたたみ可能な「詳細設定」セクションに収めてください。"
+
+  - id: empty-state
+    term: Empty State
+    tags:
+      - ux
+      - onboarding
+      - feedback
+    related:
+      - skeleton-screen
+      - progressive-disclosure
+    translations:
+      en:
+        name: Empty State
+        summary: A purposeful placeholder shown when a list, dashboard, or search result has no data yet, guiding the user toward their next action.
+        prompt_example: "Add an empty state to the projects list when there are no items: display a short explanation, a subtle icon, and a primary 'Create Project' CTA button."
+      zh-Hant:
+        name: 空狀態
+        summary: 當清單、儀表板或搜尋結果尚無資料時顯示的引導畫面，用來說明原因並提示使用者的下一步操作。
+        prompt_example: "請為專案列表加上空狀態（Empty State）：當沒有任何項目時，顯示簡短說明、柔和圖示，以及一個主要的「建立專案」行動呼籲按鈕。"
+      ja:
+        name: エンプティステート
+        summary: リストやダッシュボード、検索結果にデータがまだないときに表示する画面で、状況の説明と次のアクションへの導線を提供する。
+        prompt_example: "プロジェクト一覧にエンプティステート（Empty State）を追加してください。項目が0件のときに簡潔な説明、控えめなアイコン、そして「プロジェクトを作成」のプライマリCTAボタンを表示してください。"
+
+  - id: skeleton-screen
+    term: Skeleton Screen
+    tags:
+      - ux
+      - loading
+      - perceived-performance
+    related:
+      - optimistic-ui
+      - empty-state
+    translations:
+      en:
+        name: Skeleton Screen
+        summary: A low-fidelity wireframe placeholder that mimics the final layout while content loads, reducing perceived wait time and layout shift.
+        prompt_example: "Replace the full-page loading spinner on the user profile page with a skeleton screen that matches the avatar, header, and 3-card grid layout."
+      zh-Hant:
+        name: 骨架屏
+        summary: 在內容載入期間顯示與最終排版相似的低保真佔位區塊，以降低等待感並避免版面跳動。
+        prompt_example: "請將個人檔案頁面的全頁載入轉圈圖示替換成骨架屏（Skeleton Screen），排版需對應頭像、標題區與三欄卡片網格。"
+      ja:
+        name: スケルトンスクリーン
+        summary: コンテンツ読み込み中に最終レイアウトを模したプレースホルダーを表示し、体感待ち時間とレイアウトシフトを抑えるパターン。
+        prompt_example: "ユーザープロフィール画面の全画面ローディングスピナーをスケルトンスクリーン（Skeleton Screen）に置き換えてください。アバター、ヘッダー、3カラムカードのレイアウトに合わせてください。"
+
+  - id: affordance
+    term: Affordance
+    tags:
+      - ux
+      - visual-design
+      - usability
+    related:
+      - micro-interaction
+      - progressive-disclosure
+    translations:
+      en:
+        name: Affordance
+        summary: Visual or interactive cues on an element that immediately signal how a user can interact with it, such as clickable depth, drag handles, or cursor changes.
+        prompt_example: "Improve the affordance of the draggable Kanban cards by adding a subtle grip icon, hover elevation, and a grab cursor so users immediately know they can reorder them."
+      zh-Hant:
+        name: 可供性
+        summary: 介面元素上的視覺或互動線索，讓使用者一眼就知道該如何操作，例如按鈕陰影、拖曳手把或游標變化。
+        prompt_example: "請強化可拖曳看板卡片的可供性（Affordance）：加上低調的拖曳手把圖示、滑鼠懸停時的浮起效果，以及 grab 游標樣式，讓使用者一眼就知道可以重新排序。"
+      ja:
+        name: アフォーダンス
+        summary: 要素の見た目や振る舞いによって「押せる」「ドラッグできる」などの操作可能性を直感的に伝える視覚的手がかり。
+        prompt_example: "ドラッグ可能なカンバンカードのアフォーダンス（Affordance）を改善してください。控えめなグリップアイコン、ホバー時の浮き上がり表現、grabカーソルを追加して並べ替え可能であることを明確にしてください。"
+
+  - id: micro-interaction
+    term: Micro-interaction
+    tags:
+      - ux
+      - animation
+      - feedback
+    related:
+      - affordance
+      - optimistic-ui
+    translations:
+      en:
+        name: Micro-interaction
+        summary: A small, focused animation or tactile response tied to a single user action—like toggling a switch or copying text—that confirms the system heard the input.
+        prompt_example: "Add a subtle micro-interaction to the 'Copy API Key' button: briefly morph the copy icon into a checkmark with a 'Copied' tooltip for 1.5 seconds."
+      zh-Hant:
+        name: 微互動
+        summary: 綁定在單一操作上的細緻動畫或回饋（例如切換開關、複製文字），用來即時確認系統已收到使用者的操作。
+        prompt_example: "請為「複製 API 金鑰」按鈕加上細緻的微互動（Micro-interaction）：點擊後將複製圖示短暫轉為勾選圖示，並顯示 1.5 秒的「已複製」提示。"
+      ja:
+        name: マイクロインタラクション
+        summary: スイッチの切り替えやコピー操作など単一のアクションに対する小さなアニメーションやフィードバックで、操作が受け付けられたことを即座に伝える。
+        prompt_example: "「APIキーをコピー」ボタンに控えめなマイクロインタラクション（Micro-interaction）を追加してください。クリック時にコピーアイコンをチェックマークへ切り替え、1.5秒間「コピーしました」ツールチップを表示してください。"

@@ -1,0 +1,16 @@
+{
+  "name": "glossary",
+  "version": "1.0.0",
+  "description": "Multi-language, multi-domain technical glossary with AI coding agent prompt examples for GitHub and Obsidian.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build-docs.mjs",
+    "build:obsidian": "node scripts/build-obsidian.mjs"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "js-yaml": "^4.1.0"
+  }
+}

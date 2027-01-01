@@ -1,0 +1,125 @@
+domain: game-dev
+topic: mechanics
+title:
+  en: Game Feel & Core Mechanics
+  zh-Hant: 遊戲手感與核心機制
+  ja: ゲームフィールとコアメカニクス
+description:
+  en: Proven game engineering patterns that make controls feel crisp, impacts feel satisfying, and runtime performance stay smooth.
+  zh-Hant: 讓操作手感俐落、打擊回饋紮實且執行效能穩定的經典遊戲工程模式。
+  ja: 操作感を軽快にし、手触りやヒット感を高め、実行時パフォーマンスを安定させる定番のゲーム開発パターン。
+terms:
+  - id: coyote-time
+    term: Coyote Time
+    tags:
+      - game-dev
+      - game-feel
+      - platformer
+    related:
+      - input-buffering
+      - state-machine
+    translations:
+      en:
+        name: Coyote Time
+        summary: A brief grace window after a character walks off a ledge during which pressing jump still triggers a normal jump, making platforming feel fair and responsive.
+        prompt_example: "Add 120ms of coyote time to the player controller so pressing jump right after walking off a platform edge still executes a ground jump, and reset the timer on landing."
+      zh-Hant:
+        name: 土狼時間
+        summary: 角色離開平台邊緣後的極短寬限時間，在此期間按下跳躍仍會判定為有效起跳，讓平台跳躍手感更順手且公平。
+        prompt_example: "請在玩家控制器中加入 120ms 的土狼時間（Coyote Time），讓角色剛走出平台邊緣時按跳躍仍能正常起跳，並在著地時重設計時器。"
+      ja:
+        name: コヨーテタイム
+        summary: キャラクターが足場の端から離れた直後でも、わずかな猶予時間内であれば通常ジャンプを受け付けることで操作の納得感と快適さを高める技法。
+        prompt_example: "プレイヤーコントローラーに120msのコヨーテタイム（Coyote Time）を追加してください。足場から離れた直後のジャンプ入力でも地上ジャンプを発動させ、着地時にタイマーをリセットしてください。"
+
+  - id: input-buffering
+    term: Input Buffering
+    tags:
+      - game-dev
+      - game-feel
+      - controls
+    related:
+      - coyote-time
+      - state-machine
+    translations:
+      en:
+        name: Input Buffering
+        summary: Temporarily store an action button pressed slightly too early (such as just before landing) and execute it automatically the instant the character becomes able to act.
+        prompt_example: "Implement a 150ms jump input buffer in the character movement script so pressing jump slightly before touching the ground immediately fires the jump on the landing frame."
+      zh-Hant:
+        name: 輸入緩衝
+        summary: 將玩家稍微提早按下的指令（例如快著地前的跳躍或攻擊）短暫保留，待角色一進入可操作狀態就立刻自動觸發。
+        prompt_example: "請在角色移動腳本中實作 150ms 的跳躍輸入緩衝（Input Buffering），讓玩家在著地前稍微提早按下的跳躍鍵，於著地當幀立刻觸發起跳。"
+      ja:
+        name: 先行入力
+        summary: 着地直前や硬直終了間際など少し早く押されたボタン入力を一定時間保持し、行動可能になった瞬間に自動発動させる仕組み。
+        prompt_example: "キャラクター移動スクリプトに150msのジャンプ先行入力（Input Buffering）を実装してください。着地直前に押されたジャンプ入力を保持し、着地フレームで即座にジャンプを実行してください。"
+
+  - id: hitstop
+    term: Hitstop
+    tags:
+      - game-dev
+      - game-feel
+      - combat
+    related:
+      - micro-interaction
+      - state-machine
+    translations:
+      en:
+        name: Hitstop
+        summary: A brief freeze-frame pause (often 30–100ms) triggered on impact in combat to emphasize weight, power, and readable contact.
+        prompt_example: "Add a configurable hitstop manager that pauses attacker and target animations for 60ms on heavy melee hits while keeping camera shake and hit particles running."
+      zh-Hant:
+        name: 頓幀
+        summary: 攻擊命中瞬間短暫停格（通常為 30–100ms）的演出技巧，用來強化打擊重量感、力量感與命中辨識度。
+        prompt_example: "請實作可設定時間的頓幀（Hitstop）管理器：重攻擊命中時讓攻擊者與目標動畫停格 60ms，但同時保留鏡頭震動與命中粒子效果。"
+      ja:
+        name: ヒットストップ
+        summary: 攻撃がヒットした瞬間に数十ミリ秒だけ動きを止める演出で、攻撃の重みや爽快感、ヒットの視認性を高める技法。
+        prompt_example: "設定可能なヒットストップ（Hitstop）マネージャーを追加してください。強攻撃のヒット時に攻撃側と被弾側のアニメーションを60ms停止させつつ、カメラシェイクとヒットパーティクルは再生し続けてください。"
+
+  - id: object-pooling
+    term: Object Pooling
+    tags:
+      - game-dev
+      - performance
+      - memory
+    related:
+      - state-machine
+      - memoization
+    translations:
+      en:
+        name: Object Pooling
+        summary: Pre-allocate and reuse frequently spawned entities—like bullets, particles, or enemies—instead of repeatedly creating and destroying them to avoid garbage-collection spikes.
+        prompt_example: "Refactor the projectile spawner to use a generic object pool pre-warmed with 100 bullets that deactivates and recycles instances on collision instead of instantiating and destroying them."
+      zh-Hant:
+        name: 物件池
+        summary: 預先建立並重複使用高頻生成的物件（如子彈、粒子或敵人），避免不斷建立與銷毀造成的記憶體配置與垃圾回收卡頓。
+        prompt_example: "請將投射物生成器改用泛型物件池（Object Pooling）：預先建立 100 發子彈，碰撞時只停用並回收至池中，不再重複生成與銷毀實例。"
+      ja:
+        name: オブジェクトプール
+        summary: 弾丸やパーティクルなど頻繁に生成・破棄されるオブジェクトを事前に確保して再利用し、メモリ確保やGCスパイクによるフレーム落ちを防ぐ手法。
+        prompt_example: "弾丸スポーナーを汎用オブジェクトプール（Object Pooling）にリファクタリングしてください。100発分を事前生成し、衝突時は破棄せず非アクティブ化してプールへ戻してください。"
+
+  - id: state-machine
+    term: State Machine
+    tags:
+      - game-dev
+      - architecture
+      - controls
+    related:
+      - coyote-time
+      - input-buffering
+    translations:
+      en:
+        name: State Machine
+        summary: Model an entity's behavior as a discrete set of mutually exclusive states (such as Idle, Run, Jump, Fall) with explicit transition rules to eliminate tangled boolean flags.
+        prompt_example: "Refactor the player movement script from nested boolean flags (`isJumping`, `isDashing`, `isWallSliding`) into a finite state machine with `enter`, `update`, and `exit` hooks per state."
+      zh-Hant:
+        name: 狀態機
+        summary: 將實體行為拆分為互斥的離散狀態（如待機、奔跑、跳躍、下落）與明確的轉換規則，避免大量布林旗標交錯導致的狀態錯誤。
+        prompt_example: "請將玩家移動腳本中巢狀的布林旗標（`isJumping`、`isDashing`、`isWallSliding`）重構為有限狀態機（State Machine），每個狀態包含 `enter`、`update` 與 `exit` 生命週期鉤子。"
+      ja:
+        name: ステートマシン
+        summary: キャラクターの振る舞いを排他的な状態（待機・走行・ジャンプ・落下など）と明確な遷移ルールに整理し、複雑な真偽値フラグの絡み合いを防ぐ設計パターン。
+        prompt_example: "プレイヤー移動スクリプトのネストした真偽値フラグ（`isJumping`、`isDashing`、`isWallSliding`）を有限ステートマシン（State Machine）にリファクタリングし、各状態に `enter`・`update`・`exit` フックを持たせてください。"

@@ -1,0 +1,126 @@
+domain: frontend
+topic: performance
+title:
+  en: Frontend Performance
+  zh-Hant: 前端效能
+  ja: フロントエンドパフォーマンス
+description:
+  en: Practical browser and UI engineering techniques to keep web applications fast, responsive, and jank-free.
+  zh-Hant: 讓網頁應用程式保持快速、流暢且不卡頓的實用瀏覽器與前端工程技術。
+  ja: Webアプリケーションを高速・高応答かつ滑らかに保つための実践的なフロントエンド最適化手法。
+terms:
+  - id: optimistic-ui
+    term: Optimistic UI
+    tags:
+      - frontend
+      - state-management
+      - perceived-performance
+    related:
+      - skeleton-screen
+      - micro-interaction
+      - idempotency
+    translations:
+      en:
+        name: Optimistic UI
+        summary: Update the interface immediately when the user takes an action, assuming the server request will succeed, and roll back cleanly if it fails.
+        prompt_example: "Implement optimistic UI for the comment like button: increment the count and fill the heart immediately on click, then revert and show a toast error if the API request fails."
+      zh-Hant:
+        name: 樂觀 UI
+        summary: 在使用者執行操作後先假設後端請求會成功並立即更新畫面，若請求失敗再平順回滾並提示錯誤。
+        prompt_example: "請為留言按讚按鈕實作樂觀 UI（Optimistic UI）：點擊後立即增加讚數並填滿愛心圖示，若 API 請求失敗則回復原狀態並顯示錯誤提示。"
+      ja:
+        name: 楽観的UI
+        summary: サーバー処理の成功を見込んでユーザー操作直後に画面を先行更新し、万が一失敗した場合に元の状態へロールバックする手法。
+        prompt_example: "コメントのいいねボタンに楽観的UI（Optimistic UI）を実装してください。クリック直後にカウントを増やしてハートを塗りつぶし、APIリクエストが失敗した場合は元に戻してトーストエラーを表示してください。"
+
+  - id: debounce
+    term: Debounce
+    tags:
+      - frontend
+      - events
+      - network
+    related:
+      - rate-limiting
+      - virtual-scrolling
+    translations:
+      en:
+        name: Debounce
+        summary: Delay invoking a function until a burst of rapid events—such as typing or window resizing—pauses for a specified wait time.
+        prompt_example: "Debounce the search input handler by 300ms so the autocomplete API is only called after the user stops typing, and cancel any in-flight request on unmount."
+      zh-Hant:
+        name: 防抖
+        summary: 在連續快速觸發事件（如輸入文字或縮放視窗）時延後執行函式，直到停止觸發並超過指定時間後才真正執行一次。
+        prompt_example: "請為搜尋輸入框加上 300ms 的防抖（Debounce），讓自動補全 API 只在使用者停止輸入後才呼叫，並在元件卸載時取消進行中的請求。"
+      ja:
+        name: デバウンス
+        summary: キー入力やウィンドウリサイズなどの連続イベントが一定時間止まった後に一度だけ処理を実行し、不要な呼び出しを抑える手法。
+        prompt_example: "検索入力ハンドラに300msのデバウンス（Debounce）を適用し、ユーザーが入力を止めた後にのみオートコンプリートAPIを呼び出すようにしてください。アンマウント時には進行中のリクエストをキャンセルしてください。"
+
+  - id: virtual-scrolling
+    term: Virtual Scrolling
+    tags:
+      - frontend
+      - rendering
+      - lists
+    related:
+      - cursor-pagination
+      - memoization
+    translations:
+      en:
+        name: Virtual Scrolling
+        summary: Render only the items currently visible inside the scroll viewport (plus a small overscan buffer) instead of mounting thousands of DOM nodes at once.
+        prompt_example: "Refactor the 10,000-row audit log table to use virtual scrolling with fixed 44px row heights and a 10-row overscan buffer so scrolling stays at 60fps."
+      zh-Hant:
+        name: 虛擬捲動
+        summary: 只渲染目前出現在可視捲動範圍內的項目（加上少量緩衝區），避免一次掛載數千個 DOM 節點導致畫面卡頓。
+        prompt_example: "請將這張有一萬筆資料的稽核日誌表格改為虛擬捲動（Virtual Scrolling），每列固定高度 44px 並保留 10 列緩衝區，讓捲動維持在 60fps。"
+      ja:
+        name: 仮想スクロール
+        summary: 数千件のDOMノードをすべて描画するのではなく、スクロール表示領域内とわずかなバッファ分の項目だけを動的に描画する最適化手法。
+        prompt_example: "10,000行の監査ログテーブルを仮想スクロール（Virtual Scrolling）にリファクタリングしてください。行高は44px固定、オーバースキャンは10行として60fpsのスクロールを維持してください。"
+
+  - id: code-splitting
+    term: Code Splitting
+    tags:
+      - frontend
+      - bundling
+      - loading
+    related:
+      - skeleton-screen
+      - memoization
+    translations:
+      en:
+        name: Code Splitting
+        summary: Split a JavaScript bundle into smaller chunks loaded on demand per route or heavy component so the initial page load stays fast.
+        prompt_example: "Apply route-level code splitting to the admin analytics dashboard and lazy-load the charting library only when the user navigates to `/analytics`."
+      zh-Hant:
+        name: 程式碼分割
+        summary: 將 JavaScript 打包檔依路由或大型元件拆分為較小的區塊並按需載入，以縮短初次載入時間。
+        prompt_example: "請對後台分析儀表板套用路由層級的程式碼分割（Code Splitting），並在使用者進入 `/analytics` 時才延遲載入圖表函式庫。"
+      ja:
+        name: コード分割
+        summary: JavaScriptバンドルをルートや重いコンポーネント単位の小さなチャンクに分け、必要なときにオンデマンドで読み込むことで初期表示を高速化する手法。
+        prompt_example: "管理画面の分析ダッシュボードにルート単位のコード分割（Code Splitting）を適用し、ユーザーが `/analytics` に遷移したときにのみチャートライブラリを遅延読み込みしてください。"
+
+  - id: memoization
+    term: Memoization
+    tags:
+      - frontend
+      - rendering
+      - caching
+    related:
+      - virtual-scrolling
+      - code-splitting
+    translations:
+      en:
+        name: Memoization
+        summary: Cache the result of an expensive computation or component render and reuse it when inputs have not changed.
+        prompt_example: "Memoize the filtered and sorted dataset selector so toggling unrelated UI state does not recompute the 5,000-item list on every render."
+      zh-Hant:
+        name: 記憶化
+        summary: 快取耗時計算或元件渲染的結果，當輸入參數沒有變化時直接重用快取結果，避免不必要的重複運算。
+        prompt_example: "請對篩選與排序後的資料集計算加上記憶化（Memoization），確保切換無關的 UI 狀態時不會在每次渲染都重新運算這 5,000 筆資料。"
+      ja:
+        name: メモ化
+        summary: 計算コストの高い処理やコンポーネント描画の結果をキャッシュし、入力が変わらない限り再計算を省く最適化手法。
+        prompt_example: "フィルタ・ソート済みデータセットの算出処理をメモ化（Memoization）し、無関係なUI状態を切り替えた際に5,000件のリストが毎回再計算されないようにしてください。"

@@ -1,0 +1,125 @@
+domain: backend
+topic: api-design
+title:
+  en: API Design & Resilience
+  zh-Hant: API 設計與韌性
+  ja: API設計とレジリエンス
+description:
+  en: Essential backend patterns for building reliable, scalable, and fault-tolerant HTTP APIs and integrations.
+  zh-Hant: 打造可靠、可擴展且具容錯能力的 HTTP API 與系統整合的核心後端模式。
+  ja: 信頼性・拡張性・耐障害性の高いHTTP APIおよび外部連携を設計するための主要バックエンドパターン。
+terms:
+  - id: idempotency
+    term: Idempotency
+    tags:
+      - backend
+      - api
+      - reliability
+    related:
+      - webhook
+      - optimistic-ui
+    translations:
+      en:
+        name: Idempotency
+        summary: Guarantee that repeating the same API request multiple times produces the same server state as executing it once, preventing duplicate side effects on retries.
+        prompt_example: "Make `POST /v1/charges` idempotent by requiring an `Idempotency-Key` header, storing the response payload for 24 hours, and returning the cached result on duplicate keys."
+      zh-Hant:
+        name: 冪等性
+        summary: 確保同一個 API 請求重複送出多次時，對系統狀態造成的結果與只執行一次完全相同，避免重試導致重複扣款或重複建立資料。
+        prompt_example: "請讓 `POST /v1/charges` 具備冪等性（Idempotency）：要求帶入 `Idempotency-Key` 標頭，將回應結果快取 24 小時，遇到重複金鑰時直接回傳原本的結果。"
+      ja:
+        name: べき等性
+        summary: 同じAPIリクエストを複数回実行しても、1回だけ実行した場合とサーバー状態が同一になる性質で、リトライ時の重複処理を防ぐ。
+        prompt_example: "`POST /v1/charges` にべき等性（Idempotency）を実装してください。`Idempotency-Key` ヘッダーを必須とし、レスポンスを24時間保存して同じキーの再送時にはキャッシュ結果を返してください。"
+
+  - id: rate-limiting
+    term: Rate Limiting
+    tags:
+      - backend
+      - api
+      - resilience
+    related:
+      - circuit-breaker
+      - debounce
+    translations:
+      en:
+        name: Rate Limiting
+        summary: Cap how many requests a client or token can make within a time window to protect backend services from abuse and traffic spikes.
+        prompt_example: "Add token-bucket rate limiting middleware to the public API (100 requests per minute per API key) and return HTTP 429 with a `Retry-After` header when exceeded."
+      zh-Hant:
+        name: 速率限制
+        summary: 限制單一客戶端或金鑰在指定時間區間內可發送的請求次數，以保護後端服務免於濫用與突發流量衝擊。
+        prompt_example: "請為公開 API 加上權杖桶速率限制（Rate Limiting）中介軟體，每個 API 金鑰每分鐘上限 100 次請求，超限時回傳 HTTP 429 並附上 `Retry-After` 標頭。"
+      ja:
+        name: レート制限
+        summary: 一定時間内にクライアントやAPIキーが送信できるリクエスト数を制限し、悪用やトラフィック急増からバックエンドを保護する仕組み。
+        prompt_example: "公開APIにトークンバケット方式のレート制限（Rate Limiting）ミドルウェアを追加してください。APIキーごとに毎分100リクエストを上限とし、超過時は `Retry-After` ヘッダー付きのHTTP 429を返してください。"
+
+  - id: cursor-pagination
+    term: Cursor Pagination
+    tags:
+      - backend
+      - api
+      - database
+    related:
+      - virtual-scrolling
+      - idempotency
+    translations:
+      en:
+        name: Cursor Pagination
+        summary: Paginate large, frequently changing datasets using an opaque pointer to the last seen record instead of numeric page offsets, preventing skipped or duplicated items.
+        prompt_example: "Replace offset pagination on `GET /v1/events` with cursor pagination using an opaque base64 cursor based on `(created_at, id)` and return `next_cursor` and `has_more`."
+      zh-Hant:
+        name: 游標分頁
+        summary: 使用指向最後一筆資料的不透明游標取代傳統數字位移量來分頁，避免資料頻繁變動時出現漏項或重複，同時提升大表查詢效能。
+        prompt_example: "請將 `GET /v1/events` 的 offset 分頁改為游標分頁（Cursor Pagination），以 `(created_at, id)` 編碼為不透明的 base64 游標，並回傳 `next_cursor` 與 `has_more`。"
+      ja:
+        name: カーソルページネーション
+        summary: 数値オフセットの代わりに直前のレコードを指す不透明なカーソルを使ってページ送りを行い、データ更新時の重複・欠落と大規模テーブルの性能劣化を防ぐ手法。
+        prompt_example: "`GET /v1/events` のオフセットページネーションをカーソルページネーション（Cursor Pagination）に置き換えてください。`(created_at, id)` をbase64化した不透明カーソルを使い、`next_cursor` と `has_more` を返してください。"
+
+  - id: webhook
+    term: Webhook
+    tags:
+      - backend
+      - api
+      - event-driven
+    related:
+      - idempotency
+      - circuit-breaker
+    translations:
+      en:
+        name: Webhook
+        summary: An HTTP callback triggered automatically by one system to push real-time event notifications to another system's URL, eliminating constant polling.
+        prompt_example: "Implement a webhook receiver endpoint at `POST /webhooks/stripe` that verifies the HMAC signature header, processes events idempotently, and returns 200 quickly before async handling."
+      zh-Hant:
+        name: Webhook
+        summary: 由來源系統在事件發生時主動發送 HTTP 回呼通知至目標網址的機制，用來即時傳遞事件並避免不斷輪詢。
+        prompt_example: "請在 `POST /webhooks/stripe` 實作 Webhook 接收端點：驗證 HMAC 簽章標頭、以冪等方式處理事件，並在交給非同步佇列處理前快速回傳 200。"
+      ja:
+        name: Webhook
+        summary: あるシステムでイベントが発生した際に、登録済みのURLへ自動的にHTTPリクエストを送信してリアルタイム通知する仕組み。
+        prompt_example: "`POST /webhooks/stripe` にWebhook受信エンドポイントを実装してください。HMAC署名ヘッダーを検証し、べき等にイベントを処理したうえで非同期処理へ渡して素早く200を返してください。"
+
+  - id: circuit-breaker
+    term: Circuit Breaker
+    tags:
+      - backend
+      - resilience
+      - distributed-systems
+    related:
+      - rate-limiting
+      - webhook
+    translations:
+      en:
+        name: Circuit Breaker
+        summary: A fault-tolerance wrapper that temporarily stops calling a failing downstream dependency so the system can fail fast and recover instead of cascading outages.
+        prompt_example: "Wrap the external payment gateway client in a circuit breaker that opens after 5 consecutive failures, stays open for 30 seconds, and probes recovery in half-open state."
+      zh-Hant:
+        name: 斷路器
+        summary: 當下游相依服務持續失敗時暫時切斷呼叫的容錯保護機制，讓系統快速失敗並等待恢復，避免故障連鎖擴散。
+        prompt_example: "請用斷路器（Circuit Breaker）包裝外部金流客戶端：連續失敗 5 次後開啟斷路 30 秒，並在半開狀態下探測服務是否已恢復正常。"
+      ja:
+        name: サーキットブレーカー
+        summary: 障害が発生している下流サービスへの呼び出しを一時的に遮断し、高速に失敗させて連鎖障害を防ぎながら回復を待つ耐障害パターン。
+        prompt_example: "外部決済ゲートウェイクライアントをサーキットブレーカー（Circuit Breaker）でラップしてください。5回連続失敗でオープン状態にして30秒間遮断し、ハーフオープン状態で復旧を確認してください。"
